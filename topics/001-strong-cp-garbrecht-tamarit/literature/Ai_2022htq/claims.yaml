@@ -2,6 +2,300 @@ inspire_key: "Ai:2022htq"
 arxiv_eprint: 2205.15093v1
 title: The limits of the strong $CP$ problem
 items:
+  - id: "Ai:2022htq#ASSUMP-03"
+    kind: assumption
+    title: Completeness of the Hamiltonian eigenstates
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 93
+      line_end: 93
+      latex_label: null
+      snippet_sha256: 87c35376c08f0389ceccf9c90e1faa14ea64e33dec9a0eaebb924fe1df10eb6d
+    latex_verbatim: "Above, the path integration is such that the field trajectories are assumed to tend to $\\bar\\phi',\\bar\\phi$ for $t\\rightarrow -T/2,T/2$, respectively. $|\\bar\\phi\\rangle_t$ are eigenstates of the Heisenberg-picture field operators $\\hat\\phi(t)$, with eigenvalue $\\bar\\phi$.  Before the last equality in Eq.~\\eqref{eq:pathint} we have inserted the spectral decomposition of the identity into eigenstates of the Hamiltonian, $ H|n\\rangle = E_n|n\\rangle, \\sum_n |n\\rangle\\langle n|=\\mathbb{I}$. Clearly, the path integration in Eq.~\\eqref{eq:pathint} is a very different object than the vacuum partition function in Eq.~\\eqref{eq:ZQCD}. To recover the latter, one can consider two options, as detailed next."
+    mathematical_summary: The spectral expansion inserts a resolution of the identity in energy eigenstates. The displayed kernel fixes the unprimed field at −T/2 and the primed field at T/2.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:48:34Z"
+    notes: "The prose on this line interchanges the endpoints relative to eq:pathint. The equations on L90–92 and L104–110 agree."
+  - id: "Ai:2022htq#ASSUMP-04"
+    kind: assumption
+    title: Vacuum overlap for large Euclidean time
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 95
+      line_end: 95
+      latex_label: null
+      snippet_sha256: 384c608e83768302a81297b45557f9a86357d0279e8cfd4157d04adfc31a3ff8
+    latex_verbatim: "First, one might take $T\\rightarrow\\infty$, such that for finite $\\langle \\bar\\phi'|n\\rangle,\\langle n|\\bar\\phi\\rangle$ the contributions of the excited states in Eq.~\\eqref{eq:pathint} become infinitely suppressed with respect to the vacuum contribution. With $T\\rightarrow\\infty$, the spacetime volume $VT$ goes to infinity, and the boundary conditions remain arbitrary. It is generally expected from {} Picard-Lefschetz theory that the full path integral with {open} boundary conditions can be expressed as a sum over  path integrations over complexified  steepest descent field paths, each of them passing through  a saddle point of the Euclidean action \\cite{Witten:2010cx}. Over each  path, {$\\exp(-S_E)$ is maximal} %{\\color{blue}[[WY: should be minimal if we mean action $S_E$, but maximal for $-S_E$.]]} "
+    mathematical_summary: "Suppression relative to the vacuum uses finite endpoint overlaps and a nonzero vacuum contribution. An excited level with E_n > E_0 then carries exp(−(E_n − E_0)T) relative to the vacuum."
+    assumptions:
+      - "Ai:2022htq#ASSUMP-03"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:48:34Z"
+    notes: The nonzero overlap is implicit. Termwise suppression alone does not justify exchanging a limit and an infinite spectral sum.
+  - id: "Ai:2022htq#ASSUMP-05"
+    kind: assumption
+    title: Resolution of the identity at both time boundaries
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 103
+      line_end: 103
+      latex_label: null
+      snippet_sha256: 6c16ca50936005e5d3f5bab51879120273b597f583b5c46eabbed48a67d0a13c
+    latex_verbatim: "The alternative to an infinite spacetime volume is significantly more challenging. In order to ensure that one projects into the vacuum state, one should integrate over the boundary conditions $\\bar\\phi,\\bar\\phi'$ in Eq.~\\eqref{eq:pathint} with weights given by the vacuum wave functionals $\\langle 0|\\bar\\phi'\\rangle$, $\\langle 0|\\bar\\phi\\rangle$. Indeed, by appropriately inserting spectral resolutions of the identity in terms of field eigenstates, one has \\cite{Plascencia:2015pga}"
+    mathematical_summary: Integration over complete endpoint field bases with conjugate vacuum wave functionals projects the kernel onto the vacuum at finite T.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:48:34Z"
+  - id: "Ai:2022htq#LIMIT-02"
+    kind: validity_limit
+    title: Finite boundaries need not be pure gauge
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 111
+      line_end: 111
+      latex_label: null
+      snippet_sha256: 3433564b44f168aa40e4e1374307cb453f2cf11a745830ac1458887b8f68b46b
+    latex_verbatim: "The computation { of} all path integrations in Eq.~\\eqref{eq:pathint2} is a daunting task, not least because the vacuum wave functionals are unknown. Moreover, with the boundary conditions $\\bar\\phi,\\bar\\phi'$ applied at a finite surface, there is no reason that $\\bar\\phi,\\bar\\phi'$ correspond to pure gauge configurations, and as such the classification into equivalence classes with integer topological classes does not apply. Still, such an assumption is usually made in the literature. In this spirit,  starting without a $\\theta$ term in the action, the said term and the formal sum of Eq.~\\eqref{eq:Zsum} could be recovered for finite $\\Omega$  by assuming that the vacuum wave-functionals are a linear combination of $\\delta$ functionals with support on static pure gauge configurations (i.e. classical vacua). The latter can be classified with integer Chern-Simons numbers $k$ (so that in an appropriate gauge $\\Delta n= k(T/2)-k(-T/2)$) and when demanding gauge invariance the ensuing wave-functional corresponds to the usual $\\theta$ vacuum in the literature, $|0\\rangle=|\\theta\\rangle=\\sum_k \\exp({\\rm i} k\\theta)|k\\rangle$. Such a wave functional with no support outside classical vacua has no clear justification, and certainly  goes against the usual behaviour in quantum mechanics.% in which the static wave functions have a nonvanishing support {out of} the classical minima."
+    mathematical_summary: The paper questions restricting both vacuum wave functionals to delta support on classical vacua. The integer difference of their Chern–Simons numbers requires additional boundary input.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:48:34Z"
+  - id: "Ai:2022htq#ASSUMP-06"
+    kind: assumption
+    title: Matching the chiral correlators to an anomalous vertex
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 167
+      line_end: 167
+      latex_label: null
+      snippet_sha256: 4d348c9fd3506e947b8fa661a9e07e4c35f32b542e24d983a75da41b7aeac842
+    latex_verbatim: "Both the form of the partition functions in Eq.~\\eqref{eq:Zbeta0} and the alignment of correlators with the phases $\\alpha_i$ can be recovered as well with instanton calculus \\cite{Ai:2020ptm}.  When matching our results for fermion correlators with effective operators, in particular the 't~Hooft interactions with $2N_f$ fermion fields that are expected from anomalies, one infers that the phases of the `t~Hooft vertices are fixed by the $\\alpha_i$:"
+    mathematical_summary: "The authors identify the phase of a local 2N_f fermion vertex by matching the chiral phases of the spacetime-averaged correlators. This assumes the operator and phase conventions used in eq:eff:operator."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:48:34Z"
+  - id: "Ai:2022htq#LIMIT-03"
+    kind: validity_limit
+    title: Order of limits in the phase comparison
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 172
+      line_end: 172
+      latex_label: null
+      snippet_sha256: a565e9c35e451464ad04ffe262dc4785e8d1b2da15b9c525b8ed3ffacde218cf
+    latex_verbatim: "The former result applies regardless of whether one sums over topological sectors in the partition function or not. The only other QCD computation of the phase in the `t~Hooft vertices that we are aware of is that of `t~Hooft himself, who used instanton calculus in the dilute gas approximation, but assumed the opposite order of limits {than the one } used in Eq.~\\eqref{eq:finalcorrelators} and concluded that the phase $\\xi$ in Eq.~\\eqref{eq:eff:operator} was $\\xi=\\theta$ \\cite{tHooft:1976snw,tHooft:1986ooh}. Again, mathematical consistency demands the ordering of limits used in eq.~\\eqref{eq:finalcorrelators}, leading to $\\xi=-\\bar\\alpha$ (which complies with chiral symmetries) and no $CP$ violation."
+    mathematical_summary: The authors take infinite volume at fixed sector cutoff before removing that cutoff. They attribute the alternative matching to the reverse order in the dilute instanton gas.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:48:34Z"
+  - id: "Ai:2022htq#EQ-04"
+    kind: equation
+    title: Vacuum persistence amplitude
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 86
+      line_end: 88
+      latex_label: "eq:ZQCD"
+      snippet_sha256: 664fd70a16dd34d78a625d47dd63ca1d12e26bb98a271b38ec3ff151b7fdc293
+    latex_verbatim: |-
+      \begin{align}\label{eq:ZQCD}
+       Z[T]=\langle 0| {\rm e}^{-H T} |0\rangle={\rm e}^{-E_0 T}.
+      \end{align}
+    mathematical_summary: "For a normalized energy eigenstate |0⟩ the Euclidean vacuum amplitude over time T is Z[T] = exp(−E₀ T)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:48:34Z"
+  - id: "Ai:2022htq#EQ-05"
+    kind: equation
+    title: Spectral expansion of the fixed-boundary kernel
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 90
+      line_end: 92
+      latex_label: "eq:pathint"
+      snippet_sha256: ffd9b3811a7d9581c355b2b31abf4ada985b1e604c4b232bbe93fffab7395edd
+    latex_verbatim: |-
+      \begin{align}\label{eq:pathint}
+       {\int_{\phi(-T/2)=\bar\phi}^{\phi(T/2)=\bar\phi'}} {\cal D}\phi {\rm e}^{-{S_E[\phi;\,T]}}= {}_{T/2}\langle\bar\phi'|{\rm e}^{-H T} |\bar\phi\rangle_{-T/2}=\sum_n {}_{T/2}\langle\bar\phi'|n\rangle\langle n|\bar\phi\rangle_{-T/2} {\rm e}^{-E_n T}.
+      \end{align}
+    mathematical_summary: For fixed initial and final fields, the kernel sums exp(−E_n T) times the final and initial overlaps with level n. It contains excited-state contributions at finite T.
+    assumptions:
+      - "Ai:2022htq#ASSUMP-03"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:48:34Z"
+  - id: "Ai:2022htq#CLAIM-01"
+    kind: claim
+    title: Large-time prescription for the vacuum amplitude
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 113
+      line_end: 113
+      latex_label: null
+      snippet_sha256: 78e83c8b23b837620e503a24a19ff1ba4cac18b91aadab27368571ed0dda0065
+    latex_verbatim: "In conclusion, the only practical way to ensure that one is computing the vacuum partition function relies on taking the infinite spacetime volume limit, more explicitly taking $T\\rightarrow\\infty$, regardless of whether the spatial dimensions are infinite or compact without boundaries. Only after taking this limit one can assume that the field configurations fall into classes with integer $\\Delta n$."
+    mathematical_summary: With arbitrary endpoints, the authors advocate taking T to infinity before classifying integer sectors, including when space is compact without boundary.
+    assumptions:
+      - "Ai:2022htq#ASSUMP-04"
+    validity_limits:
+      - "Ai:2022htq#LIMIT-01"
+      - "Ai:2022htq#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:48:35Z"
+  - id: "Ai:2022htq#EQ-06"
+    kind: equation
+    title: Vacuum projection with integrated boundaries
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 104
+      line_end: 110
+      latex_label: "eq:pathint2"
+      snippet_sha256: 70e888de773a0f59408223d6fd824067eddd2a84112c8be8ffb0f0953cd99820
+    latex_verbatim: |-
+      \begin{align}\label{eq:pathint2}\begin{aligned}
+       \langle0|{\rm e}^{-HT}|0\rangle=&\,\int {\cal D}\bar\phi{\cal D}\bar\phi'\langle0|\bar\phi'\rangle_{T/2}
+      \,\,{}_{T/2}\langle\bar\phi'|{\rm e}^{-H T} |\bar\phi\rangle_{-T/2}\,\,{}_{-T/2}\langle\bar\phi|0\rangle\\
+        %%%%
+        =&\,\int {\cal D}\bar\phi{\cal D}\bar\phi'\langle0|\bar\phi'\rangle_{T/2}\,\,{}_{-T/2}\langle\bar\phi|0\rangle
+        { \int_{\phi(-T/2)=\bar\phi}^{\phi(T/2)=\bar\phi'}} {\cal D}\phi {\rm e}^{-{{S_E[\phi;\, T]}}}.
+      \end{aligned}\end{align}
+    mathematical_summary: "Integrate the fixed-boundary kernel against ⟨0|φ′⟩ at the final time and ⟨φ|0⟩ at the initial time to recover Z[T]. The two integrations retain the boundary phases."
+    assumptions:
+      - "Ai:2022htq#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:48:35Z"
+  - id: "Ai:2022htq#EQ-07"
+    kind: equation
+    title: Chiral phases of the effective ’t Hooft vertex
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 168
+      line_end: 171
+      latex_label: "eq:eff:operator"
+      snippet_sha256: 17ee7ccbe90f546a8c4e11b4e818d551ed847ea99b4ad5c4ceb6484eaedd881c
+    latex_verbatim: |-
+      \begin{align}
+      \label{eq:eff:operator}
+      {\cal L}_{\rm eff}\supset-\Gamma_{N_f} {\rm e}^{{\rm i}\xi} \prod_{j=1}^{N_f}(\bar\psi_j P_{\rm L}\psi_j)-\Gamma_{N_f}{\rm e}^{-{\rm i}\xi}\prod_{j=1}^{N_f}(\bar\psi_j P_{\rm R}\psi_j)\,, \quad \xi=-\bar\alpha.
+      \end{align}
+    mathematical_summary: The products of left and right bilinears carry conjugate coefficients −Γ exp(±iξ). The authors match ξ to −ᾱ, the negative sum of the quark mass phases.
+    assumptions:
+      - "Ai:2022htq#ASSUMP-06"
+    validity_limits:
+      - "Ai:2022htq#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:48:35Z"
+  - id: "Ai:2022htq#CLAIM-02"
+    kind: claim
+    title: Comparison of ξ = −ᾱ and ξ = θ
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 172
+      line_end: 172
+      latex_label: null
+      snippet_sha256: a565e9c35e451464ad04ffe262dc4785e8d1b2da15b9c525b8ed3ffacde218cf
+    latex_verbatim: "The former result applies regardless of whether one sums over topological sectors in the partition function or not. The only other QCD computation of the phase in the `t~Hooft vertices that we are aware of is that of `t~Hooft himself, who used instanton calculus in the dilute gas approximation, but assumed the opposite order of limits {than the one } used in Eq.~\\eqref{eq:finalcorrelators} and concluded that the phase $\\xi$ in Eq.~\\eqref{eq:eff:operator} was $\\xi=\\theta$ \\cite{tHooft:1976snw,tHooft:1986ooh}. Again, mathematical consistency demands the ordering of limits used in eq.~\\eqref{eq:finalcorrelators}, leading to $\\xi=-\\bar\\alpha$ (which complies with chiral symmetries) and no $CP$ violation."
+    mathematical_summary: The authors obtain ξ = −ᾱ with their ordering and report ξ = θ for the reversed ordering. Their difference modulo 2π is θ̄ = θ + ᾱ.
+    assumptions:
+      - "Ai:2022htq#ASSUMP-06"
+    validity_limits:
+      - "Ai:2022htq#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:48:35Z"
+    notes: The comparison is the account in this paper. It does not independently establish a resolution of strong CP.
   - id: "Ai:2022htq#LIMIT-01"
     kind: validity_limit
     title: Infinite Euclidean spacetime limit required for integer topological sectors
