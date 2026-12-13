@@ -9,7 +9,7 @@ import LeanHEP.Topics.StrongCP.Defs.SectorPartition
 # Order-of-Limits Claims in Topological Sector Summation (`Ai:2022htq`, `Ai:2024cnp`)
 
 Theorems on the order of limits in the sector expansion:
-1. Exact cancellation of `exp(i Δn θ̄)` within any fixed topological sector (`Ai:2022htq`, `L100-L101`).
+1. Cancellation of a shared phase at fixed sector and nonzero weight (`Ai:2022htq`, `L100-L101`).
 2. `θ̄`-independence of the `Ω → ∞` limit of `truncatedCorrelatorRatio` at fixed sector cutoff `N`
    under `UniformSectorRatioAsymptotic` (`Ai:2022htq#EQ-03`, `L151-L159`), explicitly surfacing
    the non-vanishing phase-window condition `phaseWindowSum θbar N ≠ 0`.
@@ -21,7 +21,7 @@ namespace LeanHEP.Topics.StrongCP
 /--
 **Micro-Task Claim (`T001-07`):** Within any single fixed topological sector `n : ℤ`
 with non-zero partition weight `M.g n Ω ≠ 0`, the global `exp(i n θ̄)` phase cancels out of
-normalized expectation values, rendering fixed-sector observables strictly `θ̄`-independent.
+the ratio when the numerator is that phase times a fixed observable weight.
 - **Inspire Key:** `Ai:2022htq` (`arXiv:2205.15093v1`)
 - **LaTeX Source:** `CP_proceedings_arxiv.tex:L100-L101` & `L135-L137` (`Ai:2022htq#EQ-01`)
 - **Proof by** `@philip-soerensen-physics` | `GPT-6.3-Astra` | `max`

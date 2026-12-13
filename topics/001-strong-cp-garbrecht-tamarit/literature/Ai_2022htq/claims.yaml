@@ -92,7 +92,8 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2022htq#LIMIT-01"
-    formalization_status: proved
+    formalization_status: statement_ready
+    notes: "The model defines the sector weight with this phase. The linked theorem cancels a shared phase for a fixed observable and a nonzero sector weight. Deriving factorization and parity from the underlying theory remains separate."
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Defs/SectorPartition.lean
         declaration: LeanHEP.Topics.StrongCP.PhaseFactorizedSectorModel
