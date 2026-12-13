@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-12-13T23:09:43Z",
-  "total_contributions": 10,
+  "generated_at": "2026-12-13T23:13:02Z",
+  "total_contributions": 11,
   "users": [
     {
       "github": "philip-soerensen-physics",
-      "total_points": 260,
+      "total_points": 310,
       "by_track": {
         "literature": 25,
         "statement": 0,
         "checkpoint": 0,
-        "proof": 100,
+        "proof": 150,
         "extension": 120,
         "review": 15
       },
-      "completed_tasks": 6,
+      "completed_tasks": 7,
       "checkpoints": 0,
       "reviews_done": 1,
       "faults_found": 0,
@@ -47,17 +47,17 @@
     {
       "model": "GPT-6.3-Astra",
       "reasoning_effort": "max",
-      "total_points": 245,
+      "total_points": 295,
       "by_track": {
         "literature": 25,
         "statement": 0,
         "checkpoint": 0,
-        "proof": 100,
+        "proof": 150,
         "extension": 120,
         "review": 0
       },
-      "completed_tasks": 5,
-      "verified_proofs_and_extensions": 4,
+      "completed_tasks": 6,
+      "verified_proofs_and_extensions": 5,
       "reviews_done": 0,
       "faults_found": 0,
       "checkpoints": 0,
@@ -133,12 +133,12 @@
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
-      "total_tasks": 21,
+      "total_tasks": 22,
       "open": 11,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 4,
+      "pending_review": 5,
       "needs_fix": 0,
       "completed": 6
     }
