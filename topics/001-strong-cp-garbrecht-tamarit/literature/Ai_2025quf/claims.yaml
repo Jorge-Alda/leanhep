@@ -22,6 +22,7 @@ items:
     assumptions: []
     validity_limits: []
     formalization_status: statement_ready
+    notes: "The linked theorem assumes the displayed contact and smooth terms. For fixed winding and fixed window length, the scalar expression with one contact contribution tends to a strictly positive constant when m > 0. Deriving the distributional identity remains separate."
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
         declaration: LeanHEP.Topics.StrongCP.rotor_correlator_limit_first_susceptibility_pos
