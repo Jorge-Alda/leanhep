@@ -13,9 +13,9 @@ Formal statements and mathematical extension targets from:
 - `Ai:2025quf` (`arXiv:2511.04216v1`, `clearingcomment.tex:L150-L214`).
 
 Captures:
-1. Why integrating the 1D quantum rotor correlator `F(τ, 0; β)` over `[-β/2, β/2]` at finite `β`
-   cancels the contact term `1 / (4 π² m)` and vanishes as `β → ∞` (`Δn² / β → 0`), whereas taking
-   `β → ∞` on the correlator *first* yields `χ = 1 / (4 π² m) > 0`.
+1. Scalar limits for the given rotor contact and smooth terms at fixed winding. With one
+   contact contribution, the expression for a window of length `β` tends to zero, while
+   the expression for a fixed window tends to `1 / (4 π² m) > 0` when `m > 0`.
 2. **Extension (`T001-12`):** Exact global minimization of the 2-flavour chiral EFT potential
    `V(φ_u, φ_d)` at `(φ_u, φ_d) = (-θ̄/2, -θ̄/2)` when the anomalous determinant phase matches
    `ξ = -θ̄`, valid for *all* non-negative couplings without needing the large-`|λ|` approximation.
@@ -62,9 +62,10 @@ theorem rotor_finite_beta_integral_eq_and_tendsto_zero (m : ℝ) (hm : m ≠ 0) 
   exact (key β hβ.ne').symm
 
 /--
-**Micro-Task Claim (`T001-11`):** Conversely, fixing any finite temporal integration window `L > 0`
-after taking `β → ∞` on the correlator `F(τ, 0; β)` sends the smooth background `rotorSmoothTerm`
-to `0` and recovers the strictly positive susceptibility `1 / (4 π² m) > 0` for `m > 0`.
+**Micro-Task Claim (`T001-11`):** Assume the contact contribution is included once.
+For fixed winding and a fixed real multiplier `L`, the smooth contribution vanishes as
+`β → ∞`. The remaining scalar `1 / (4 π² m)` is positive for `m > 0`. A physical window
+has `L > 0`. The distributional correlator is an input to this calculation.
 - **Inspire Key:** `Ai:2025quf` (`arXiv:2511.04216v1`)
 - **LaTeX Source:** `clearingcomment.tex:L150-L157` (`Ai:2025quf#EQ-01`)
 - **Proof by** `@philip-soerensen-physics` | `GPT-6.3-Astra` | `max`
