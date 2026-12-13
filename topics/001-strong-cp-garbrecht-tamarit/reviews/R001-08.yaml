@@ -1,0 +1,32 @@
+review_task_id: R001-08
+reviewed_task_id: T001-08
+reviewed_track: proof
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Only Thm_2 is proved (Thm_1 and Thm_3 are sorry). For fixed M : PhaseFactorizedSectorModel, fixed obsWeight : ℤ → ℝ → ℂ, fixed c : ℂ, fixed α_param : ℝ, and FIXED N : ℕ, assuming (1) M.g 0 Ω ≠ 0 eventually as Ω → +∞, (2) pointwise M.g n Ω / M.g 0 Ω → 1 as Ω → +∞ for n ∈ sectorWindow N, (3) obsWeight n Ω / (M.g 0 Ω : ℂ) → c (the same constant c for all n ∈ sectorWindow N), and (4) phaseWindowSum α_param N = ∑_{n ∈ sectorWindow N} exp(i n α_param) ≠ 0, Thm_2 proves that truncatedCorrelatorRatio obsWeight α_param N Ω → c as Ω → +∞. Critically: N is held fixed (no N → ∞ outer limit or IteratedLimit is taken), uniformity in n is not used, independence of c from n and α_param is assumed as an input in hObs, and hPhase excludes roots of unity where phaseWindowSum vanishes (and empty windows); under hPhase and g0_eventually_ne_zero the denominator is eventually nonzero so a/0=0 is not exploited in the asymptotic tail."
+stage1_sha256: 0d7ea62126e08a59902fb7ed0e43c7b880797a051937868882347b2b5ac2170e
+stage1_locked_at: "2026-12-13T20:10:47Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-13T20:10:54Z"
+edge_cases_tested: "Tested non-constant positive parity-even sector model g(n,Omega)=1/(1+n^2/(Omega^2+1)) with sector-dependent observable converging to c=2+I at N=1 for distinct angles theta_bar=0 and pi/2 (r001_08_nonvacuity_and_theta_independence); verified root-of-unity boundary theta_bar=2*pi/3, N=1 where phaseWindowSum vanishes (r001_08_third_root_phase_sum_vanishes), confirming hPhase excludes degenerate zero denominators; verified denominator is eventually nonzero under hPhase and g0_eventually_ne_zero; verified #print axioms uses only [propext, Classical.choice, Quot.sound]; verified claims.yaml Ai:2022htq#EQ-03 remains statement_ready with accurate scope notes and docstring."
+summary: "Certified T001-08: fixed_cutoff_infinite_volume_theta_independent is sound, axiom-clean, non-vacuous, and honestly scoped to a fixed cutoff N with nonzero phaseWindowSum (leaving the outer N -> infty limit and mass derivatives open, with Ai:2022htq#EQ-03 accurately kept at statement_ready)."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_08.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_08.tendsto_inv_sq_add_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_08.auditModel_asymp
+  - LeanHEP.Topics.StrongCP.Audits.R001_08.auditObs_tendsto
+  - LeanHEP.Topics.StrongCP.Audits.R001_08.phaseWindowSum_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_08.phaseWindowSum_zero_one_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_08.phaseWindowSum_pi_div_two_one_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_08.r001_08_nonvacuity_and_theta_independence
+  - LeanHEP.Topics.StrongCP.Audits.R001_08.r001_08_third_root_phase_sum_vanishes
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-13T20:18:33Z"
