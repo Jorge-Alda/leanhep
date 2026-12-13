@@ -72,7 +72,7 @@ items:
     mathematical_summary: "V(varphi_u, varphi_d) = -f_pi^2 B_0 [m_u cos(bar_theta/2 + varphi_u) + m_d cos(bar_theta/2 + varphi_d)] - 2 |lambda| f_pi^4 cos(xi - varphi_u - varphi_d)."
     assumptions: []
     validity_limits: []
-    formalization_status: statement_ready
+    formalization_status: extended
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
         declaration: LeanHEP.Topics.StrongCP.chiral_potential_global_min_at_aligned_xi
