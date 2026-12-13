@@ -2,6 +2,769 @@ inspire_key: "Ai:2024vfa"
 arxiv_eprint: 2403.00747v1
 title: The QCD theta-parameter in canonical quantization
 items:
+  - id: "Ai:2024vfa#ASSUMP-04"
+    kind: assumption
+    title: Spatially periodic representative and temporal gauge
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 228
+      line_end: 232
+      latex_label: "temporal:gauge"
+      snippet_sha256: cc33da884ccd185268cc34102f71cd768144d1f70eb54682748db7f2b1416b28
+    latex_verbatim: |-
+      Then we choose a gauge so that the gauge potential is periodic in the { three spatial directions}~\cite{Luscher:1982ma}, i.e., $A_\mu(x+a_i \hat e_i)=A_\mu(x)$ {for $i=1,2,3$}. This can be accomplished because we do not impose boundary conditions on the allowed gauge transformations on the three-faces at $x_4=0,a_4$. As a consequence of this gauge choice, the net flux of $K_\mu$ through the opposite three-faces $x_{1,2,3}=0$ and $x_{1,2,3}=a_{1,2,3}$ vanishes. In addition, we can impose temporal gauge so that
+      \begin{align}
+      \label{temporal:gauge}
+      A_0=0
+      \end{align}
+    mathematical_summary: Leaving gauge transformations unrestricted at the temporal faces allows a spatially periodic representative. Opposite spatial fluxes cancel. Temporal gauge sets A₀ = 0.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:27Z"
+  - id: "Ai:2024vfa#ASSUMP-05"
+    kind: assumption
+    title: Boundary of the temporal transition map
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 239
+      line_end: 239
+      latex_label: null
+      snippet_sha256: 4edbc8a1ffa1ae0b67e2d6e1bf81180824d33f56d19d315dd85f60a0f385ebe1
+    latex_verbatim: "be the set pertaining to these three-faces on which $U_4$ is defined corresponding to Eq.~(\\ref{transition:cube}). We can conclude that $U_4(\\mathbf y)=\\mathbbm 1$ for $\\mathbf y\\in \\partial F_4$ because of the periodicity of the gauge potential in the spatial directions that is assumed here. Therefore, we can identify the points in $\\partial F_4$ so that in this sense, the three-face is homeomorphic with $S^3$. Now given the winding number"
+    mathematical_summary: In the chosen representative U₄ is constant on ∂F₄. Collapsing this boundary identifies the domain for the winding map with S³.
+    assumptions:
+      - "Ai:2024vfa#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:27Z"
+  - id: "Ai:2024vfa#ASSUMP-06"
+    kind: assumption
+    title: One representative per gauge orbit
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 341
+      line_end: 341
+      latex_label: null
+      snippet_sha256: 6e49b916684b517443eee09dd1a0aefe1816b9e331182a9c505c0d27088c1484
+    latex_verbatim: "We first get back to the point that there is still some residual gauge freedom. As different gauges are redundant descriptions of the same physical system, it is possible to fix the gauge in such a way that there is a one-to-one correspondence between the functions $\\mathbf A(\\mathbf x)$ and classical physical  configurations, i.e. that there is a complete gauge fixing. This implies that we can express the inner product of two states as"
+    mathematical_summary: The gauge-fixed scalar product presumes a complete gauge choice with a single representative of each physical configuration. Existence of this choice is an input.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:28Z"
+  - id: "Ai:2024vfa#ASSUMP-07"
+    kind: assumption
+    title: Measure on the gauge slice
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 347
+      line_end: 347
+      latex_label: null
+      snippet_sha256: 55df2db7558d78e77da00ca92e2856b60aa3026e95f89e0f1b305f0de50fbeef
+    latex_verbatim: "where the subscript on the integral indicates complete gauge fixing. That is, we integrate over a manifold $\\cal A$ on which each gauge inequivalent configuration is being represented one time and one time only. The factor $f_{\\cal A}[\\mathbf A]$ is generally present in order to maintain the gauge covariance of the fixed integration measure, i.e. the measure ${\\cal D }\\mathbf A f_{\\cal A}[\\mathbf A]$ is translation invariant when restricted to ${\\cal A}$. For example, when fixing the gauge by inserting a gauge condition as an argument of a delta-function, $f_{\\cal A}(\\mathbf A)$ would be given by the absolute value of the inverse determinant of the gauge condition. That being said, we could also decide to integrate over redundant configurations if the corresponding integration volume is finite so that we can still properly normalize the states. Nonetheless, it should always be possible if not advantageous to use an inner product as in Eq.~(\\ref{inner:product:g.f.}) that does not extend over redundant configurations. {In turn,} noting that Eq.~\\eqref{inner:product:g.f.} can represent a physical transition amplitude, it should be gauge invariant, so that extending the integration over {an infinite measure of} gauge redundant configurations leads to unphysical infinite answers. In particular, {were there no gauge fixing}, the inner product of Eq.~\\eqref{inner:product:g.f.}  would lead to states of infinite norm, in contradiction with the postulates of quantum mechanics."
+    mathematical_summary: The weight f_𝒜 is chosen to maintain the transformation properties of the restricted measure. Integration over redundant configurations is allowed here only for finite redundant volume.
+    assumptions:
+      - "Ai:2024vfa#ASSUMP-06"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:28Z"
+  - id: "Ai:2024vfa#ASSUMP-08"
+    kind: assumption
+    title: Normalization in one winding cell
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 406
+      line_end: 410
+      latex_label: null
+      snippet_sha256: d95c4701a4b766286780b869f73cf392c2042d4328dec1d4095d7e5f3fd4ed62
+    latex_verbatim: |-
+      where we have assumed the normalization
+      \begin{align}
+      \int_{0\leq W[\mathbf A]< 1}{\cal D}\mathbf A
+      \psi^{(a)*}_{\theta^{(i)}}[\mathbf A] \psi^{(a)}_{\theta^{(j)}}[\mathbf A]=1\,.
+      \end{align}
+    mathematical_summary: The Bloch calculation normalizes the periodic factors on 0 ≤ W < 1 and uses an orthonormal basis for each fixed angle.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:28Z"
+  - id: "Ai:2024vfa#ASSUMP-09"
+    kind: assumption
+    title: Separation of gauge directions
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 504
+      line_end: 508
+      latex_label: "product:ansatz:indpendences"
+      snippet_sha256: 894ecc62273778dd56f770a3f5bf2abd6f92078ef2dad082012bf86c42800200
+    latex_verbatim: |-
+      \begin{align}
+      \label{product:ansatz:indpendences}
+      \frac{\delta}{\delta A(\sigma_\text{gauge})} \Psi_\text{g.i.}^{(a)}[\mathbf A]=0\,,\qquad
+      \frac{\delta}{\delta A(\sigma_\parallel)} p^{\prime (a)}[\mathbf A]=0
+      \end{align}
+    mathematical_summary: The product ansatz takes the invariant factor to be constant along gauge directions and the remaining phase to be constant along the tangent directions of the slice.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:28Z"
+  - id: "Ai:2024vfa#ASSUMP-10"
+    kind: assumption
+    title: Restriction on gauge phases
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 526
+      line_end: 531
+      latex_label: null
+      snippet_sha256: 854d66821dfcc37cd812fdeda227dc2184d91a150054c05ae9b118b74516326a
+    latex_verbatim: "The solutions to Eq.~(\\ref{eq:delta-p-prime}) however cannot be of the form $p'[\\mathbf A]=\\exp({\\rm i}\\varphi[\\mathbf A])$ assumed in Eq.~(\\ref{product:function:phase2}) unless $\\varphi[\\mathbf A]\\equiv 0$. This is because the solutions only depend on the gauge transformation and they can be written as product functions with respect to the particular directions $\\sigma_{\\text{gauge}}$. If they are pure phases, the derivatives in the directions of particular generators of gauge transformations must be constant for solutions to Eq.~(\\ref{eq:delta-p-prime}). Hence, they give rise to a representation of the gauge group\n\\begin{align}\n\\exp({\\rm i}\\varphi[\\mathbf{A}_{U_3}])=\\exp({\\rm i}\\varphi[\\mathbf{A}_{U_2}]) \\exp({\\rm i}\\varphi[\\mathbf{A}_{U_1}])\\,,\\quad \\text{where} \\quad U_3=U_2 U_1\\,,\n\\end{align}\nso that in particular $\\varphi[\\mathbf{A}_{U_2 U_1}-\\mathbf{A}_{U_1 U_2}]=0$.\nFor a non-Abelian gauge group, this is only possible if $\\varphi[\\mathbf{A}_U]\\equiv 0$. "
+    mathematical_summary: The argument represents a pure gauge-direction phase as a one-dimensional character and requires that character to be trivial.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:28Z"
+    notes: The last inference requires excluding nontrivial continuous characters of the relevant gauge group. Noncommutativity alone does not imply this for a general group.
+  - id: "Ai:2024vfa#LIMIT-01"
+    kind: validity_limit
+    title: Periodic potentials require a transition choice
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 373
+      line_end: 376
+      latex_label: null
+      snippet_sha256: 18027ddb9e5fa529fceb92551f65053aa5bcd9247ad09feff39ff6384fadd496
+    latex_verbatim: "To derive the Hamiltonian~(\\ref{Hamiltonian:gauge}), no extra gauge fixing in addition to the temporal gauge has been applied. This is the assumption that we are going to work with in the subsequent sections. Before going ahead, in this section we consider what happens when we fix the transition function because this way one may arrive at constructions on the three-torus that correspond to the $\\theta$-vacua usually discussed for infinite space. While the temporal gauge imposes no restriction on the transition function~(\\ref{transition:cube}), let us consider here $U_i=\\mathbbm 1$ for $i=1,2,3$. This way, the gauge potential is restricted to be periodic on the three torus and  $U_4=\\mathbbm 1$ on $\\partial F_4$. \n\n\nIt is essential to note that other choices of the  transition functions are also possible and generally lead to non-periodic gauge potentials $\\mathbf A$ on $T^3$ even though the physical configuration remains periodic. The assumption made in the present section, that one can simply ignore field configurations that are not periodic in $\\mathbf A$ when restricting the form of the wave functionals, is something that should therefore be verified. Fixing the gauge and thereby the transition function before quantization corresponds to constraints that are difficult to implement in non-Abelian gauge theories. In Section~\\ref{sec:quantum:constraints}, we therefore derive how to restrict the Hilbert space in order to allow for gauge fixing subsequent to quantization."
+    mathematical_summary: Setting the three spatial transition functions to the identity is an additional choice. General transition functions allow periodic physical configurations with nonperiodic vector potentials.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:28Z"
+  - id: "Ai:2024vfa#LIMIT-02"
+    kind: validity_limit
+    title: Loss of delta orthogonality on a single cell
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 418
+      line_end: 418
+      latex_label: null
+      snippet_sha256: d1e4d9831ca6f5094a71553f516d0273a10850c222abf38886c2d5b2c75f0c3a
+    latex_verbatim: "Going back to the general wave functionals  $\\Psi_{{\\theta^{(i)}}}(\\mathbf A)$, a particular gauge fixing may be imposed such that the condition $0\\leq W[\\mathbf A]< 1$ is obeyed along with additional constraints. But then with the corresponding gauge fixed inner product as in Eq.~(\\ref{inner:product:g.f.}), there is no sum over $\\nu$ so that states with $\\theta^{(i)}\\not=\\theta^{(j)}$ are no longer orthogonal."
+    mathematical_summary: Fixing the gauge to one winding cell removes the integer sum that enforces orthogonality between unequal Bloch angles.
+    assumptions:
+      - "Ai:2024vfa#ASSUMP-06"
+      - "Ai:2024vfa#ASSUMP-08"
+    validity_limits:
+      - "Ai:2024vfa#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:28Z"
+  - id: "Ai:2024vfa#LIMIT-03"
+    kind: validity_limit
+    title: Normalization with infinitely many gauge copies
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 424
+      line_end: 424
+      latex_label: null
+      snippet_sha256: b6f0ab7f97bed89359df8908b2efdd67a01531bea0532d620dbdb68eedb260d8
+    latex_verbatim: "We dismiss the requirement that there should be a gauge fixed inner product as in Eq.~(\\ref{inner:product:g.f.}). Instead, we take~(\\ref{prod:nonnormalizable}) as an inner product even though we integrate over gauge-redundant configurations, which as mentioned before leads to  states that are not properly normalizable. They are therefore not members of a Hilbert space, and taking these as physical states would be in conflict with the postulates of quantum mechanics."
+    mathematical_summary: The authors exclude individual delta-normalized Bloch states in the redundant inner product from the space of normalizable physical vectors.
+    assumptions:
+      - "Ai:2024vfa#ASSUMP-08"
+    validity_limits:
+      - "Ai:2024vfa#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:28Z"
+  - id: "Ai:2024vfa#LIMIT-04"
+    kind: validity_limit
+    title: Scope of the infinitesimal constraint
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 546
+      line_end: 546
+      latex_label: null
+      snippet_sha256: 37609ba8343544f3d50aa2e219487ac35ac1f03b543e863fc4e41806aa48bb0c
+    latex_verbatim: "In the diagonal basis of Eq.~\\eqref{Psi:prime}, this fixes the wave functional to be invariant under all gauge transformations that are continuously connected with the identity."
+    mathematical_summary: A zero derivative in every gauge direction gives invariance under the identity component. Disconnected transformations require a separate argument.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:29Z"
+  - id: "Ai:2024vfa#LIMIT-05"
+    kind: validity_limit
+    title: Boundary condition on the Gauss generator
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 614
+      line_end: 614
+      latex_label: null
+      snippet_sha256: 9b66d504761caada48413b9315bdb8994b4c34ff467016b175416d188fa79453
+    latex_verbatim: "We shall assume for now that the surface term in Eq.~(\\ref{Q:Omega}) vanishes. This is guaranteed if $\\Omega(\\mathbf x)=0$ for $\\mathbf x\\in\\partial V$. Since $D^i E^i\\,\\Psi=0$ for"
+    mathematical_summary: The charge argument drops a surface integral. A sufficient condition is Ω(x) = 0 on ∂V.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:29Z"
+    notes: The explicit Gauss law and its charge argument occur just after the gauge-direction constraints of Section 6.
+  - id: "Ai:2024vfa#DEF-03"
+    kind: definition
+    title: Transition functions on opposite faces
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 192
+      line_end: 196
+      latex_label: "transition:cube"
+      snippet_sha256: ca7e7f7183b5ca9469f778b98c31edacafc32ed80cd0507fd457966f97c820c4
+    latex_verbatim: |-
+      \begin{align}
+      \label{transition:cube}
+      A_\mu(\varepsilon,x_2,x_3,x_4)=&U_{1}^{-1}(x_2,x_3,x_4) A_\mu(a_1-\varepsilon,x_2,x_3,x_4) U_{1}(x_2,x_3,x_4)\notag\\
+      &+{\rm i} U_{1}^{-1}(x_2,x_3,x_4)\partial_\mu U_{1}(x_2,x_3,x_4)\,,
+      \end{align}
+    mathematical_summary: Each pair of faces is glued by a gauge transformation. For direction 1 the field at the near face is U₁⁻¹ A U₁ + i U₁⁻¹ ∂U₁ evaluated using the opposite face.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:29Z"
+  - id: "Ai:2024vfa#DEF-04"
+    kind: definition
+    title: Winding number of the temporal transition
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 240
+      line_end: 243
+      latex_label: "eq:nu"
+      snippet_sha256: 1d6cf95ea848332329f4f3543ba958541c30eb7cbb453d4f2c40f02df1723929
+    latex_verbatim: |-
+      \begin{align}\label{eq:nu}
+      \nu(U;S)=\frac{1}{4\pi^2}\varepsilon_{ijk}\int_{S}{\rm d}^3x\, \frac 16 {\rm tr}\left[ U^{-1} (\partial_i U) U^{-1}(\partial_j U) U^{-1} (\partial_k U)\right]\,,
+      \end{align}
+      the transition functions $U_4(\mathbf x)$ therefore constitute homotopy classes with integer winding number, i.e. $\nu(U_4;F_4)\in\mathbbm Z$ for $U_4=\text{constant}$ on $\partial F_4$.
+    mathematical_summary: The normalized cubic trace of U⁻¹dU defines ν(U;S). For a constant boundary value the temporal map has integer winding.
+    assumptions:
+      - "Ai:2024vfa#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:29Z"
+  - id: "Ai:2024vfa#DEF-05"
+    kind: definition
+    title: Chern–Simons functional on a spatial slice
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 246
+      line_end: 249
+      latex_label: "CS:functional"
+      snippet_sha256: 73c0448691a5f67643d82af6ae7c45fc8bb374150eb846e65dc19ce5a11c2030
+    latex_verbatim: |-
+      \begin{align}
+      \label{CS:functional}
+      W[\mathbf A]=\frac{1}{4\pi^2} \varepsilon_{ijk}\int_S {\rm d}^3x\,{\rm tr}\left[\frac12 A_i\partial_j A_k-\frac{\rm i}{3} A_i A_j A_k\right]
+      \end{align}
+    mathematical_summary: "W[A] integrates the quadratic derivative and cubic gauge-potential terms on the three-surface in the paper’s trace convention."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:29Z"
+  - id: "Ai:2024vfa#EQ-06"
+    kind: equation
+    title: Chern–Simons shift under a gauge transformation
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 256
+      line_end: 259
+      latex_label: "CS:diff"
+      snippet_sha256: e10c44fc957bc59393be034cc45e1f77abc7dc114a9f069168d3e07400a6e8fc
+    latex_verbatim: |-
+      \begin{align}
+      \label{CS:diff}
+      W[\mathbf A^\prime]-W[\mathbf A]=\nu(U;S)-\frac{{\rm i}}{8\pi^2}\varepsilon_{ijk}\int_{S}{\rm d}^3x\,\partial_j{\rm tr}\left[A_k(\partial_i U) U^{-1}\right]\,.
+      \end{align}
+    mathematical_summary: "The difference W[A′] − W[A] is the winding ν(U;S) minus a surface divergence. Dropping this term requires boundary information."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:29Z"
+  - id: "Ai:2024vfa#CLAIM-01"
+    kind: claim
+    title: From the surface flux to integer charge on the four-torus
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 260
+      line_end: 260
+      latex_label: null
+      snippet_sha256: 8fa3d1409eeebde6af27728c48fce65356d17d8eada8f3407d29053adda65be6
+    latex_verbatim: "Substituting $U=U_4$ and $S=F_4$, this is the difference between the Chern--Simons numbers that flows through the three-faces at $x_4=0$ and $x_4=a_4$. As we have made use of the gauge freedom so that $U_4$ is constant on $\\partial F_4$ and that $\\mathbf A$ is periodic on $F_4$, ${\\rm tr} [A_k (\\partial_i U_4)U^{-1}_4]$ is periodic on $F_4$ and the integral vanishes by Gauß' theorem. Furthermore, the Chern--Simons flux through the remaining faces vanishes and $\\nu(U_4,F_4)\\in \\mathbbm Z$. Hence, using Eq.~(\\ref{total:divergence}), we recognize that $\\Delta n=W[\\mathbf A^\\prime]-W[\\mathbf A]\\in\\mathbbm Z$, i.e. Eq.~(\\ref{topo:quant:torus}) holds. Since Eq.~(\\ref{topo:quant:torus}) is manifestly gauge invariant, we can change the above construction to general gauges without changing this result."
+    mathematical_summary: Spatial periodicity cancels the side fluxes and the total divergence. In this representative the remaining difference in W equals the integer winding of U₄. The four-dimensional charge is gauge invariant.
+    assumptions:
+      - "Ai:2024vfa#ASSUMP-04"
+      - "Ai:2024vfa#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:29Z"
+  - id: "Ai:2024vfa#EQ-07"
+    kind: equation
+    title: Topological charge on T⁴
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 170
+      line_end: 173
+      latex_label: "topo:quant:torus"
+      snippet_sha256: 2b488bb77e172278925b1769b09a6c145abfcb49f88e74bb725787823b36da35
+    latex_verbatim: |-
+      \begin{align}
+      \label{topo:quant:torus}
+      \Delta n=\frac{1}{16\pi^2}\int_{T^4} {\rm d}^4 x F \widetilde F\in\mathbbm{Z}\,.
+      \end{align}
+    mathematical_summary: In the stated conventions the integral of F times its dual divided by 16π² is an integer. The paper demonstrates this with a choice of transition functions.
+    assumptions:
+      - "Ai:2024vfa#ASSUMP-04"
+      - "Ai:2024vfa#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:29Z"
+  - id: "Ai:2024vfa#EQ-08"
+    kind: equation
+    title: Canonical momentum and the electric field
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 314
+      line_end: 321
+      latex_label: "can:mom:gauge"
+      snippet_sha256: 6c30e79624f78e51b6b0633499af921bdb8602cdd671d3d48a2a1bfca23bf500
+    latex_verbatim: |-
+      \begin{align}
+      \label{can:mom:gauge}
+      \mathbf{\Pi}^a=\frac{\delta}{{\rm i}\delta \mathbf A^a}+\theta_\Pi\frac{g}{8\pi^2} \mathbf{B}^a\,.
+      \end{align}
+      Here, $\theta_\Pi$ is an arbitrary constant that is real for $\mathbf \Pi^a$ to be Hermitian. Combining Eqs.~\eqref{eq:Pi-E-B} and~\eqref{can:mom:gauge} yields the operator $\mathbf{E}^a$,
+      \begin{align}\label{eq:Efield}
+      \mathbf{E}^a=-\left(g\frac{\delta}{\ii\delta\mathbf{A}^a}-\frac{g^2}{8\pi^2}\left(\theta-\theta_\Pi\right) \mathbf{B}^a\right)\,.
+      \end{align}
+    mathematical_summary: A real θ_Π can shift the functional representation of Π by a magnetic term. The electric field then depends on the difference θ − θ_Π.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:30Z"
+  - id: "Ai:2024vfa#EQ-09"
+    kind: equation
+    title: Scalar product restricted to the gauge slice
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 343
+      line_end: 346
+      latex_label: "inner:product:g.f."
+      snippet_sha256: be6545c4417557851199267e0b2eb4eb9f1e80756e388d6e3ace549677ec3d1a
+    latex_verbatim: |-
+      \begin{align}
+      \label{inner:product:g.f.}
+      \langle\Psi|\Phi\rangle=\int_{\cal A}{\cal D}\mathbf A f_{\cal A}[\mathbf A] \Psi^*[\mathbf A] \Phi[\mathbf A]\,,
+      \end{align}
+    mathematical_summary: "Integrate Ψ* Φ against the weighted configuration measure f_𝒜[A] 𝒟A on 𝒜."
+    assumptions:
+      - "Ai:2024vfa#ASSUMP-06"
+      - "Ai:2024vfa#ASSUMP-07"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:30Z"
+  - id: "Ai:2024vfa#EQ-10"
+    kind: equation
+    title: Bloch transformation under unit winding
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 379
+      line_end: 386
+      latex_label: "Psi:EV:U4"
+      snippet_sha256: 3c7cd993e79ba8c7281fdbf0497265d2c2e6ebb9c2a694705f80c543aa513f0d
+    latex_verbatim: "\\begin{align}\n\\label{Psi:EV:U4}\n\\Psi_{\\theta^{(i)}}[A_{(U_4^{(1)})^n}] ={\\rm e}^{{\\rm i}n \\theta^{(i)}} \\Psi_{\\theta^{(i)}}[\\mathbf A]\n\\end{align}\nwith some real $\\theta^{(i)}$. According to the Bloch theorem, these can be written as \n\\begin{align}\n\\Psi_{\\theta^{(i)}}[\\mathbf A]=\\psi_{\\theta^{(i)}}[\\mathbf A]{\\rm e}^{{\\rm i}W[\\mathbf A]\\theta^{(i)}}\\,,\n\\end{align}"
+    mathematical_summary: "After n unit-winding transformations the state gains exp(i n θ⁽ⁱ⁾). Its periodic factor is multiplied by exp(i W[A] θ⁽ⁱ⁾)."
+    assumptions: []
+    validity_limits:
+      - "Ai:2024vfa#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:30Z"
+  - id: "Ai:2024vfa#EQ-11"
+    kind: equation
+    title: Overlap before quotienting the repeated winding cells
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 398
+      line_end: 405
+      latex_label: "prod:nonnormalizable"
+      snippet_sha256: 23561dbdae5540d0875b32f8182c0aff4652cbe9dc136da5c52708e144946528
+    latex_verbatim: |-
+      \begin{align}
+      \int {\cal D}\mathbf A \Psi^{(a)*}_{\theta^{(i)}}[\mathbf A] \Psi^{(b)}_{\theta^{(j)}}[\mathbf A]=&\sum\limits_{\nu=-\infty}^\infty\int_{0\leq W[\mathbf A]< 1}{\cal D}\mathbf A
+      {\rm e}^{-{\rm i}(\theta^{(i)}-\theta^{(j)})(W[\mathbf A]+\nu)}\psi^{(a)*}_{\theta^{(i)}}[\mathbf A] \psi^{(b)}_{\theta^{(j)}}[\mathbf A]\notag\\
+      =&2\pi\delta(\theta^{(i)}-\theta^{(j)}) \int_{0\leq W[\mathbf A]< 1}{\cal D}\mathbf A
+      {\rm e}^{-{\rm i}(\theta^{(i)}-\theta^{(j)}) W[\mathbf A]}\psi^{(a)*}_{\theta^{(i)}}[\mathbf A] \psi^{(b)}_{\theta^{(j)}}[\mathbf A]\notag\\
+      =&2\pi\delta(\theta^{(i)}-\theta^{(j)}) \delta_{ab}\,,
+      \label{prod:nonnormalizable}
+      \end{align}
+    mathematical_summary: The integer sum of relative phases produces a periodic delta distribution, written as 2π δ(θ⁽ⁱ⁾ − θ⁽ʲ⁾) δ_ab on one angular period.
+    assumptions:
+      - "Ai:2024vfa#ASSUMP-08"
+    validity_limits:
+      - "Ai:2024vfa#LIMIT-01"
+      - "Ai:2024vfa#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:30Z"
+  - id: "Ai:2024vfa#CLAIM-02"
+    kind: claim
+    title: A common phase for the states on the slice
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 462
+      line_end: 466
+      latex_label: "product:function:phase2"
+      snippet_sha256: af4ff9bec420a3136948bef35a1c7487a49b903780c5cc70bf3796e79210d40b
+    latex_verbatim: |-
+      Note that the above equality must hold for any pair of states such that $\Psi^{(a)}$ and $\Psi^{(b)}$ are not necessarily orthogonal here. Therefore, it must be that $\varphi^{(a)}[\mathbf{A}]=\varphi^{(b)}[\mathbf{A}]=\varphi[\mathbf{A}]$. For the terms with derivatives acting on $\varphi[\mathbf A]$, the above equation holds because $\varphi[\mathbf A]$ is independent of $(a)$. This explains the Hermiticity of all derivatives in the directions $\sigma=\sigma_{\text{gauge}}$ because the remaining factor $\Psi_\text{g.i.}^{(a)}[\mathbf A]$ is gauge invariant. For all other directions $\sigma$ the variational derivative is equivalent to one that is tangential to $\cal A$. By the translation-invariance of ${\cal D}[\mathbf A]f_{\cal A}[\mathbf A]$ on $\cal A$, the above relation then follows from partial integration and vanishing boundary terms involving $|\Psi^{(a)*}_{\text{g.i.}}[\mathbf A]|^2$. {In some directions in field space, there arise improper boundaries when the physical field strengths become unbounded and the wave functional goes to zero. In other particular directions boundaries occur for finite physical fields from e.g. the constraint $0\leq W[\mathbf A]<1$. The configurations on such gauge-equivalent locations on the hypersurfaces $W[\mathbf A]=0$ and $W[\mathbf A]=1$ are related by gauge transformations which leave $|\Psi^{(a)*}_{\text{g.i.}}[\mathbf A]|^2$ invariant, so that the contributions from the hypersurfaces cancel}.  We conclude
+      \begin{align}
+      \label{product:function:phase2}
+      \Psi^{(a)}[\mathbf A]=\Psi_\text{g.i.}^{(a)}[\mathbf A]\exp({\rm i}\varphi[\mathbf A])\,,
+      \end{align}
+    mathematical_summary: The authors impose Hermiticity for arbitrary pairs of states and infer a state-independent gauge phase multiplying each invariant factor.
+    assumptions:
+      - "Ai:2024vfa#ASSUMP-06"
+      - "Ai:2024vfa#ASSUMP-07"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:30Z"
+  - id: "Ai:2024vfa#EQ-12"
+    kind: equation
+    title: Change of basis for the wave functional and Hamiltonian
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 484
+      line_end: 492
+      latex_label: "Psi:prime"
+      snippet_sha256: 3ad4dd09b23e65a2ed8aabc896d2b3e208ce97d2e5661a38242cfd010608e2f4
+    latex_verbatim: |-
+      \begin{align}
+       \Psi^\prime[\mathbf A]=&{\rm e}^{-{\rm i}(\theta-\theta_\Pi) W[\mathbf A] }\Psi[\mathbf A]\,,
+       \label{Psi:prime}
+      \\
+      { H}^\prime=&{\rm e}^{-{\rm i}(\theta-\theta_\Pi) W[\mathbf A] }{H}{\rm e}^{{\rm i}(\theta-\theta_\Pi) W[\mathbf A] }=
+      \frac{1}{2}\,\int{\rm d}^3 x\,{\rm tr}\left[-g^2\frac{\delta^2}{\delta\mathbf A^2}+\mathbf B^2\right
+      ]\notag\\
+      =&-\frac{g^2}{2}\int\limits_\sigma\hskip-.5cm\scalebox{1.}{$\sum$}  \frac{\delta^2}{\delta A^2(\sigma)}  +\frac{1}{2}\int{\rm d}^3 x\,{\rm tr}\,\mathbf B^2\label{H:prime}\,.
+      \end{align}
+    mathematical_summary: Conjugation by exp(−i(θ − θ_Π)W) removes the magnetic shift from the functional kinetic term, using δW/δA = g B/(8π²) on L479–482.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:30Z"
+  - id: "Ai:2024vfa#EQ-13"
+    kind: equation
+    title: Vanishing gauge derivative in the diagonal basis
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 542
+      line_end: 545
+      latex_label: "inv:Psi:prime"
+      snippet_sha256: 0f8122a6e42a11943ce2a6d3843e686a034e615805e4709f5a5777c7e99e8fde
+    latex_verbatim: |-
+      \begin{align}
+      \label{inv:Psi:prime}
+      \frac{\delta}{\delta  A(\sigma_{\rm gauge})} \Psi^\prime[\mathbf A]=\int{\rm d}^3 y \sum\limits_{i,a} G^a_i(\mathbf{y}; \sigma_\text{gauge}) \frac{\delta}{\delta A^a_i(\mathbf y)}\Psi^\prime[\mathbf A]=0\,.
+      \end{align}
+    mathematical_summary: The derivative of Ψ′ along every infinitesimal gauge direction vanishes in the authors’ pure-phase argument.
+    assumptions:
+      - "Ai:2024vfa#ASSUMP-09"
+      - "Ai:2024vfa#ASSUMP-10"
+    validity_limits:
+      - "Ai:2024vfa#LIMIT-04"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:30Z"
+  - id: "Ai:2024vfa#EQ-14"
+    kind: equation
+    title: Gauge-direction constraint in the original basis
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 571
+      line_end: 574
+      latex_label: "inv:Psi"
+      snippet_sha256: 1d8f3b1103914e184582d51a806f1784b3b7a73bcd9e9c50f98be201262ac4a8
+    latex_verbatim: |-
+      \begin{align}
+      \label{inv:Psi}
+      \frac{\delta}{\delta  A(\sigma_{\rm gauge})}\Psi^\prime[\mathbf A]=\int{\rm d}^3 y\, {\rm e}^{-{\rm i}(\theta-\theta_\Pi)W[\mathbf{A}]}\sum\limits_{i,a} G^a_i(\sigma_\text{gauge},\mathbf y) [D_{\mathbf A}]^a_i\Psi[\mathbf A]=0,
+      \end{align}
+    mathematical_summary: Project the covariant functional derivative of Ψ onto the gauge directions with the inverse basis phase. The result is the zero gauge derivative of Ψ′.
+    assumptions:
+      - "Ai:2024vfa#ASSUMP-09"
+      - "Ai:2024vfa#ASSUMP-10"
+    validity_limits:
+      - "Ai:2024vfa#LIMIT-04"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:30Z"
+  - id: "Ai:2024vfa#EQ-15"
+    kind: equation
+    title: Gauss law for physical states
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 596
+      line_end: 599
+      latex_label: "eq:Gauss:law"
+      snippet_sha256: 0fbc2ab1784d0b95464545af4c7cb2e7c796957fa9a1296516b4fd5f5fe7226f
+    latex_verbatim: |-
+      \begin{align}
+      \label{eq:Gauss:law}
+      \mathbf D\cdot\mathbf E^a\, \Psi[\mathbf A]=0
+      \end{align}
+    mathematical_summary: In temporal gauge the physical subspace is selected by (D·E)ᵃ Ψ = 0 for each color. This restriction is imposed separately from Hamiltonian evolution.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:31Z"
+  - id: "Ai:2024vfa#EQ-16"
+    kind: equation
+    title: Smeared gauge generator with its surface integral
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 603
+      line_end: 610
+      latex_label: "Q:Omega"
+      snippet_sha256: 337254fa1b8b814391e67253d3dcfebd6aaccb0ac5987afa00dfad35ebfdebde
+    latex_verbatim: |-
+      \begin{align}
+      Q(\Omega)
+      =&\frac{1}{g} \int {\rm d}^3 x\,{\rm tr}\left[\Pi^i (D^i \Omega)\right]
+      = \int_V{\rm d}^3 x \,{\rm tr}\left[\left(-E^i+\frac{g^2}{8\pi^2}\theta B^i \right) D^i \Omega\right]\notag\\
+      =& \int{\rm d}^3 x\, {\rm tr}\left[\Omega D^i \left(E^i-\frac{g^2}{8\pi^2}\theta B^i \right)\right]
+      +\int_{\partial V} {\rm d} a^i\, {\rm tr}\left[\Omega\left(-E^i+\frac{g^2}{8\pi^2}\theta B^i \right) \right]\,.
+      \label{Q:Omega}
+      \end{align}
+    mathematical_summary: Integration by parts in Q(Ω) produces a bulk covariant divergence of E − g²θ B/(8π²) and a surface flux with the opposite sign.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:31Z"
+  - id: "Ai:2024vfa#CLAIM-03"
+    kind: claim
+    title: Time evolution of the Gauss-law subspace
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 615
+      line_end: 620
+      latex_label: "H:Q:commute"
+      snippet_sha256: c525f2aa0e247d8e56ecef626046fe010e56a61d1a6e9de32a0bb0f7ece7cea5
+    latex_verbatim: |-
+      the states that observe Eq.~(\ref{eq:Gauss:law}) and $D^i B^i=0$ per Eq.~(\ref{B:field}), it follows that $Q(\Omega)\,\Psi=0$. Since $Q(\Omega)$ is the operator corresponding to the Noether charge associated with gauge transformations, it is a generator of the latter in the Hilbert space of wave functionals. So under gauge transformations that are connected with the identity and that are generated by some $\Omega$ that vanishes on $\partial V$, the $\Psi$ satisfying Eq.~(\ref{eq:Gauss:law}) are invariant. Since the $Q(\Omega)$ are Hermitian, states with a common eigenvalue of $Q$ define a subspace of the Hilbert space of wave functionals $\Psi[\mathbf A]$. And Furthermore, since these are Noether charges,
+      \begin{align}
+      \label{H:Q:commute}
+      [H,Q(\Omega)]=0
+      \end{align}
+      so that these subspaces have bases made up from eigenstates of the Hamiltonian and are thus invariant under time evolution. As $\Omega(\mathbf x)$ is arbitrary (up to the boundary condition $\Omega(\mathbf x)=0$ on $\partial V$), the states that satisfy Gau{\ss}' law~(\ref{eq:Gauss:law}) indeed constitute a subspace that is invariant under the Hamiltonian evolution. The requirement $\Omega({\bf x})=0$ on $\partial V$ is equivalent to that $U_4(\bf{x})$ is constant there.
+    mathematical_summary: "With the surface term absent, Gauss law and D·B = 0 give Q(Ω)Ψ = 0. The commutator [H,Q(Ω)] = 0 then preserves the joint kernel."
+    assumptions: []
+    validity_limits:
+      - "Ai:2024vfa#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:50:31Z"
   - id: "Ai:2024vfa#ASSUMP-01"
     kind: assumption
     title: Chern-Simons winding shift under U^(1) and sign reversal under spatial parity
