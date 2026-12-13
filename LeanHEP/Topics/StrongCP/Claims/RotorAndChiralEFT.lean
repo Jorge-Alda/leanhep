@@ -93,6 +93,7 @@ matching value `ξ = -θ̄`, `(φ_u, φ_d) = (-θ̄ / 2, -θ̄ / 2)` is an **exa
 `θ̄ + φ_u + φ_d` vanishes identically at this vacuum.
 - **Inspire Key:** `Ai:2025quf` (`arXiv:2511.04216v1`)
 - **LaTeX Source:** `clearingcomment.tex:L200-L214` (`Ai:2025quf#EQ-03`)
+- **Proof by** `@philip-soerensen-physics` | `GPT-6.3-Astra` | `max`
 -/
 theorem chiral_potential_global_min_at_aligned_xi
     (f_pi B0 m_u m_d lam θbar : ℝ)
@@ -101,7 +102,31 @@ theorem chiral_potential_global_min_at_aligned_xi
       chiralCondensatePotential f_pi B0 m_u m_d lam θbar (-θbar) (-θbar / 2) (-θbar / 2) ≤
         chiralCondensatePotential f_pi B0 m_u m_d lam θbar (-θbar) φ_u φ_d) ∧
       (θbar + (-θbar / 2) + (-θbar / 2) = 0) := by
-  sorry
+  refine ⟨?_, by ring⟩
+  intro φ_u φ_d
+  -- The aligned phases saturate all three cosine bounds simultaneously.
+  have hmass : θbar / 2 + -θbar / 2 = 0 := by ring
+  have hdet : -θbar - -θbar / 2 - -θbar / 2 = 0 := by ring
+  unfold chiralCondensatePotential
+  rw [hmass, hdet, Real.cos_zero]
+  apply sub_le_sub
+  · apply mul_le_mul_of_nonpos_left _ (neg_nonpos.mpr (mul_nonneg (sq_nonneg _) hB0))
+    exact add_le_add (mul_le_mul_of_nonneg_left (Real.cos_le_one _) hmu)
+      (mul_le_mul_of_nonneg_left (Real.cos_le_one _) hmd)
+  · exact mul_le_mul_of_nonneg_left (Real.cos_le_one _) (by positivity)
+
+def chiral_potential_global_min_provenance : ProvenanceRecord where
+  registryId := "Ai:2025quf#EQ-03"
+  leanDecl := "LeanHEP.Topics.StrongCP.chiral_potential_global_min_at_aligned_xi"
+  kind := .extension
+  source := {
+    inspireKey := "Ai:2025quf"
+    arxivEprint := "2511.04216v1"
+    file := "clearingcomment.tex"
+    lineStart := 200
+    lineEnd := 202
+  }
+  signedBy := ⟨"philip-soerensen-physics", "GPT-6.3-Astra", .max⟩
 
 def rotor_correlator_provenance : ProvenanceRecord where
   registryId := "Ai:2025quf#EQ-01"
