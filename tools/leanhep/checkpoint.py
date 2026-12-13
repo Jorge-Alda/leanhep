@@ -11,6 +11,7 @@ from typing import Any
 
 from .constants import ACTIVE_TASK_FILE, CONTRIBUTIONS_DIR, REPO_ROOT
 from .datafmt import dump_json, dump_yaml, load_yaml
+from .harvest import parse_lean_declarations
 from .latex import verify_topic_literature
 from .onboard import augmented_env
 from .session import format_commit_trailers, require_session, signature_block, utc_now_iso
@@ -27,23 +28,10 @@ def _month_folder() -> str:
 
 
 def _scan_lean_declarations(rel_lean_path: str) -> tuple[list[str], list[str]]:
-    """Return `(all_decls, sorry_containing_blocks)` in a Lean source file."""
-    path = REPO_ROOT / rel_lean_path
-    if not path.is_file():
-        return [], []
-    text = path.read_text(encoding="utf-8")
-    decl_re = re.compile(r"^\s*(?:private\s+|protected\s+|noncomputable\s+)*(theorem|lemma|def|structure|abbrev)\s+([A-Za-z0-9_']+)", re.MULTILINE)
-    matches = list(decl_re.finditer(text))
-    all_decls: list[str] = []
-    sorry_decls: list[str] = []
-    for idx, m in enumerate(matches):
-        name = m.group(2)
-        all_decls.append(name)
-        start = m.start()
-        end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
-        block = text[start:end]
-        if re.search(r"\bsorry\b", block):
-            sorry_decls.append(name)
+    """Return `(all_full_decls, sorry_containing_full_decls)` using comment-safe parser."""
+    parsed = parse_lean_declarations(rel_lean_path)
+    all_decls = [d["full_name"] for d in parsed]
+    sorry_decls = [d["full_name"] for d in parsed if d["has_direct_sorry"]]
     return all_decls, sorry_decls
 
 
@@ -273,7 +261,7 @@ def submit_completed_task(
         for lf in lean_targets:
             all_d, sorry_d = _scan_lean_declarations(lf)
             decls_to_audit = explicit_decls if explicit_decls else all_d
-            if must_forbid_sorry and sorry_d:
+            if must_forbid_sorry and not explicit_decls and sorry_d:
                 raise RuntimeError(
                     f"Cannot mark `{track}` task {canonical_id} complete while `sorry` remains in {lf}: {sorry_d}. "
                     f"Use `./leanhep-cli checkpoint {canonical_id}` for partial progress!"
@@ -313,6 +301,7 @@ def submit_completed_task(
             "verified_declarations": proved_decls_count,
             "literature_items_extracted": lit_items_by_user,
             "resumed_from_checkpoint": had_prior_checkpoint,
+            "decomposition_depth": int(spec.get("decomposition_depth", 0)),
         },
     )
 

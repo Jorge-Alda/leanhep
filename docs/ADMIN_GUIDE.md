@@ -77,7 +77,17 @@ Adding a new `hep-ph` research topic takes one command:
   --instructions "Encode ASSUMP-01..03 from Ai:2022htq as an explicit Lean 4 structure with ProvenanceRecord."
 ```
 
-### Publishing Micro-Tasks to GitHub Issues
+### Publishing Micro-Tasks & Automatic `sorry` Harvesting
+When a `statement` PR or a multi-lemma `checkpoint` PR is merged to `main`, `.github/workflows/update-scoreboard.yml` automatically runs:
+```bash
+./leanhep-cli admin harvest-sorrys --sync-issues
+```
+This enforces built-in anti-spam rules:
+- **Completed `statement` tasks:** Spawns 1 `track: proof` micro-task + GitHub Issue for each `:= by sorry` theorem statement.
+- **Checkpointed `proof` tasks:** Spawns parallel child `proof` micro-tasks (`T001-05a`, `T001-05b`, ..., worth `split_sublemma_points: 25` each) **only** when the parent theorem itself is `sorry`-free and reduced to **2–6 compilable helper `sorry` lemmas** at decomposition depth $\le 2$. Single-`sorry` checkpoints stay on the existing task to prevent 1-to-1 wrapper farming.
+- **Parent auto-completion:** Once all child sub-lemma tasks are completed, `harvest-sorrys` verifies `#print axioms` (`0 sorryAx`) on the parent theorem, marks the parent task `completed`, and closes its GitHub Issue.
+
+You can also sync manually created tasks anytime:
 ```bash
 # Dry-run preview:
 ./leanhep-cli admin sync-issues --topic 001 --dry-run

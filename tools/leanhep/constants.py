@@ -27,7 +27,10 @@ REASONING_EFFORTS = ("minimal", "low", "medium", "high", "max", "unknown")
 BUDGET_TIERS = ("micro", "standard", "deep")
 TRACKS = ("literature", "statement", "checkpoint", "proof", "extension")
 ARTIFACT_KINDS = ("equation", "assumption", "validity_limit", "definition", "claim", "extension")
-TASK_STATUSES = ("open", "claimed", "checkpointed", "completed")
+TASK_STATUSES = ("open", "claimed", "checkpointed", "decomposed", "completed")
+
+MAX_SORRY_DECOMPOSITION_DEPTH = 2
+MAX_AUTO_SUBTASKS_PER_CHECKPOINT = 6
 
 # Standard Lean 4 / Mathlib4 axioms permitted in verified proofs.
 ALLOWED_LEAN_AXIOMS = frozenset(

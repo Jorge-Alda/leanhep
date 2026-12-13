@@ -10,7 +10,7 @@ from .constants import CONTRIBUTIONS_DIR, SCOREBOARD_JSON, SCOREBOARD_MD, SCORIN
 from .datafmt import dump_json, load_json, load_yaml
 from .latex import list_topic_dirs
 from .session import normalize_github_handle, utc_now_iso
-from .tasks import effective_task_status, iter_all_tasks
+from .tasks import effective_task_status, find_task, iter_all_tasks
 
 DEFAULT_SCORING = {
     "tracks": {
@@ -78,6 +78,15 @@ def compute_submission_points(
 
     if track == "proof":
         p_cfg = tracks_cfg.get("proof", DEFAULT_SCORING["tracks"]["proof"])
+        depth = int(metrics.get("decomposition_depth", 0))
+        if depth == 0 and task_id:
+            try:
+                _, _, tspec = find_task(task_id)
+                depth = int(tspec.get("decomposition_depth", 0))
+            except KeyError:
+                depth = 0
+        if depth >= 1:
+            return int(p_cfg.get("split_sublemma_points", 25))
         if metrics.get("resumed_from_checkpoint"):
             return int(p_cfg.get("from_checkpoint_points", 35))
         return int(p_cfg.get("base_points", 50))

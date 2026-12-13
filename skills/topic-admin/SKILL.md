@@ -43,12 +43,16 @@ What this does automatically:
   --instructions "Translate extracted assumptions and EQ-01 into Lean 4 structures and theorem statements."
 ```
 
-## 4. Syncing Tasks to GitHub Issues
-Once the repository is pushed to GitHub:
-```bash
-# Preview issues first:
-./leanhep-cli admin sync-issues --topic 001 --dry-run
+## 4. Automatic `sorry` Harvesting & Syncing Tasks to GitHub Issues
+On every merge to `main`, `.github/workflows/update-scoreboard.yml` automatically runs `./leanhep-cli admin harvest-sorrys --sync-issues` to:
+- Spawn one `track: proof` micro-task per `sorry` theorem from newly completed `statement` tasks.
+- Split checkpointed `proof` tasks that reduced their main theorem to **2–6 helper `sorry` lemmas** (up to depth 2) into parallel child micro-tasks (`T001-05a`, `T001-05b`, ...) and mark the parent `decomposed` until all children pass `#print axioms`.
 
-# Create live GitHub Issues and record issue numbers in tasks/*.yaml:
-./leanhep-cli admin sync-issues --topic 001
+You can also run it locally anytime:
+```bash
+# Preview what sorry tasks would be spawned:
+./leanhep-cli admin harvest-sorrys --topic 001 --dry-run
+
+# Generate task YAMLs and sync GitHub Issues:
+./leanhep-cli admin harvest-sorrys --topic 001 --sync-issues
 ```

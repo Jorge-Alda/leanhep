@@ -24,6 +24,7 @@ tracks:
     description: "Kernel-verified Lean 4 theorem proof with zero `sorryAx` and zero custom global axioms"
     base_points: 50
     from_checkpoint_points: 35
+    split_sublemma_points: 25
 
   extension:
     description: "Beyond-the-paper formalization: solvable toy-model instantiations, new corollaries, or counterexamples to relaxed validity limits"

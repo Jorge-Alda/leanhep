@@ -1,4 +1,4 @@
-name: Rebuild Scoreboard & Topic Markdown Reports
+name: Harvest Sorrys, Sync Issues & Rebuild Scoreboard
 
 on:
   push:
@@ -12,9 +12,10 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
-  update-scoreboard:
+  harvest-and-scoreboard:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main
@@ -25,17 +26,39 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install elan and pinned Lean 4 toolchain
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Restore / Fetch Mathlib4 precompiled cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mathlib
+          key: mathlib-olean-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
+          restore-keys: |
+            mathlib-olean-
+
+      - name: Unpack Mathlib4 cache (`lake exe cache get`)
+        run: lake exe cache get
+
+      - name: Harvest `sorry` declarations into micro-tasks & sync GitHub Issues
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ./leanhep-cli admin harvest-sorrys --sync-issues
+
       - name: Regenerate Topic Reports and SCOREBOARD.md
         run: |
           ./leanhep-cli report
           ./leanhep-cli scoreboard
 
-      - name: Commit updated Scoreboard and Reports if changed
+      - name: Commit spawned tasks, updated Scoreboard, and Reports if changed
         run: |
           git config user.name "leanhep-bot[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add SCOREBOARD.md scoreboard/ topics/
           if ! git diff --cached --quiet; then
-            git commit -m "chore(scoreboard): update leaderboard and topic reports [skip ci]"
+            git commit -m "chore(bot): harvest sorry tasks, update reports & scoreboard [skip ci]"
             git push
           fi

@@ -9,7 +9,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from .constants import ACTIVE_TASK_FILE, BUDGET_TIERS, CLAIM_LEASE_HOURS, REPO_ROOT, TRACKS
+from .constants import ACTIVE_TASK_FILE, BUDGET_TIERS, CLAIM_LEASE_HOURS, CONTRIBUTIONS_DIR, REPO_ROOT, TRACKS
 from .datafmt import dump_json, load_json, load_yaml
 from .latex import list_topic_dirs, resolve_topic_dir
 from .onboard import augmented_env
@@ -131,16 +131,52 @@ def query_github_issue_lease(issue_number: int | None) -> dict[str, Any] | None:
     return {"issue_closed": False, "active_claimant": None}
 
 
+def has_completed_contribution(task_id: str) -> bool:
+    if not CONTRIBUTIONS_DIR.exists():
+        return False
+    target = task_id.strip().lower()
+    for cpath in CONTRIBUTIONS_DIR.rglob("*.json"):
+        rec = load_json(cpath)
+        if (
+            isinstance(rec, dict)
+            and str(rec.get("task_id", "")).lower() == target
+            and rec.get("status") == "complete"
+        ):
+            return True
+    return False
+
+
 def effective_task_status(topic_dir: Path, spec: dict[str, Any], check_github: bool = False) -> tuple[str, dict[str, Any]]:
     raw_status = str(spec.get("status", "open")).lower()
-    checkpoints = load_task_checkpoints(topic_dir, str(spec["id"]))
+    tid = str(spec["id"])
+    checkpoints = load_task_checkpoints(topic_dir, tid)
     meta: dict[str, Any] = {
         "checkpoint_count": len(checkpoints),
         "latest_checkpoint": checkpoints[-1] if checkpoints else None,
         "lease": None,
+        "child_tasks": spec.get("child_tasks") or [],
     }
-    if raw_status == "completed":
+    if raw_status == "completed" or has_completed_contribution(tid):
         return "completed", meta
+
+    if raw_status == "decomposed":
+        children = spec.get("child_tasks") or []
+        if children:
+            all_done = True
+            for cid in children:
+                cfile = topic_dir / "tasks" / f"{cid}.yaml"
+                if not cfile.is_file():
+                    all_done = False
+                    break
+                cspec = load_yaml(cfile, default={}) or {}
+                cspec.setdefault("id", cid)
+                cst, _ = effective_task_status(topic_dir, cspec, check_github=False)
+                if cst != "completed":
+                    all_done = False
+                    break
+            if all_done:
+                return "completed", meta
+        return "decomposed", meta
 
     if check_github and spec.get("github_issue"):
         lease = query_github_issue_lease(int(spec["github_issue"]))
@@ -219,6 +255,12 @@ def claim_task(task_id: str, post_github_comment: bool = True) -> dict[str, Any]
 
     if status == "completed":
         raise RuntimeError(f"Task {spec['id']} is already completed.")
+    if status == "decomposed":
+        children = ", ".join(spec.get("child_tasks") or [])
+        raise RuntimeError(
+            f"Task {spec['id']} was decomposed into parallel sub-lemma micro-tasks ({children}). "
+            f"Claim one of those child tasks instead!"
+        )
 
     lease = meta.get("lease")
     if lease and lease.get("active_claimant"):

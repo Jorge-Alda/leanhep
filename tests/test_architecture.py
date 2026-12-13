@@ -14,7 +14,8 @@ sys.path.insert(0, str(REPO_ROOT / "tools"))
 from leanhep.admin import add_task_spec, render_codeowners_content, scaffold_topic  # noqa: E402
 from leanhep.checkpoint import create_checkpoint, submit_completed_task  # noqa: E402
 from leanhep.constants import ACTIVE_TASK_FILE, CONTRIBUTIONS_DIR, LEAN_DIR, SESSION_FILE, TOPICS_DIR  # noqa: E402
-from leanhep.datafmt import _fallback_yaml_dump, _fallback_yaml_load  # noqa: E402
+from leanhep.datafmt import _fallback_yaml_dump, _fallback_yaml_load, load_yaml  # noqa: E402
+from leanhep.harvest import harvest_topic_sorrys, parse_lean_declarations  # noqa: E402
 from leanhep.report import generate_topic_report  # noqa: E402
 from leanhep.scoreboard import build_scoreboard  # noqa: E402
 from leanhep.session import is_admin, save_session  # noqa: E402
@@ -188,6 +189,135 @@ class LeanHEPArchitectureTests(unittest.TestCase):
             pts_by_user = {u["github"]: u["total_points"] for u in summary["users"]}
             self.assertEqual(pts_by_user["alice-hep"], 15)
             self.assertEqual(pts_by_user["bob-pheno"], 35)
+
+    def test_automatic_sorry_harvesting_and_parallel_sublemmas(self) -> None:
+        save_session(
+            github="alice-hep",
+            model="claude-sonnet-4-5",
+            reasoning_effort="high",
+            budget_tier="micro",
+        )
+        scaffold_topic(
+            topic_id="999-arch-smoke-test",
+            title="Architecture Smoke Test Topic",
+            description="Synthetic test topic removed during tearDown.",
+            lean_namespace="ArchSmokeTest",
+        )
+        stmt_lean = "LeanHEP/Topics/ArchSmokeTest/Claims/Statements.lean"
+        add_task_spec(
+            topic_query="999",
+            task_id="T999-01",
+            title="Formalize two sample statements",
+            track="statement",
+            target_files=[stmt_lean],
+            instructions="Write two theorem statements with sorry.",
+        )
+
+        # Include a `sorry` mention inside a doc-comment on a proved def to verify comment stripping!
+        stmt_path = REPO_ROOT / stmt_lean
+        stmt_path.write_text(
+            "import LeanHEP.Common.Provenance\n\n"
+            "namespace LeanHEP.Topics.ArchSmokeTest\n\n"
+            "/-- Docstring mentioning sorry must NOT count as an unproved sorry! -/\n"
+            "def harmless_const : Nat := 42 -- inline sorry comment\n\n"
+            "theorem claim_one (n : Nat) : n + 0 = n := by\n  sorry\n\n"
+            "theorem claim_two (a b : Nat) : (a + b) + 0 = b + a := by\n  sorry\n\n"
+            "end LeanHEP.Topics.ArchSmokeTest\n",
+            encoding="utf-8",
+        )
+
+        parsed = parse_lean_declarations(stmt_lean)
+        by_name = {d["short_name"]: d for d in parsed}
+        self.assertFalse(by_name["harmless_const"]["has_direct_sorry"])
+        self.assertTrue(by_name["claim_one"]["has_direct_sorry"])
+        self.assertTrue(by_name["claim_two"]["has_direct_sorry"])
+
+        # Complete the `statement` task -> harvest must spawn T999-02 and T999-03
+        submit_completed_task("T999-01", summary="Formalized claim_one and claim_two statements")
+        h1 = harvest_topic_sorrys("999")
+        spawned_ids = [s["task_id"] for s in h1["spawned_from_statements"]]
+        self.assertEqual(spawned_ids, ["T999-02", "T999-03"])
+
+        # Idempotency check: immediate re-run spawns 0 duplicates
+        h_idem = harvest_topic_sorrys("999")
+        self.assertEqual(h_idem["spawned_from_statements"], [])
+
+        # Anti-spam rule check on T999-02: checkpointing with only 1 helper sorry must NOT split!
+        stmt_path.write_text(
+            "import LeanHEP.Common.Provenance\n\n"
+            "namespace LeanHEP.Topics.ArchSmokeTest\n\n"
+            "lemma single_wrapper (n : Nat) : n + 0 = n := by\n  sorry\n\n"
+            "theorem claim_one (n : Nat) : n + 0 = n := single_wrapper n\n\n"
+            "theorem claim_two (a b : Nat) : (a + b) + 0 = b + a := by\n  sorry\n\n"
+            "end LeanHEP.Topics.ArchSmokeTest\n",
+            encoding="utf-8",
+        )
+        create_checkpoint("T999-02", summary="1-to-1 wrapper test")
+        h_antispam = harvest_topic_sorrys("999")
+        self.assertEqual(h_antispam["spawned_from_checkpoints"], [])
+
+        # Genuine divide-and-conquer checkpoint on T999-03: split claim_two into 2 independent helper lemmas!
+        stmt_path.write_text(
+            "import LeanHEP.Common.Provenance\n\n"
+            "namespace LeanHEP.Topics.ArchSmokeTest\n\n"
+            "theorem claim_one (n : Nat) : n + 0 = n := Nat.add_zero n\n\n"
+            "lemma helper_drop_zero (a b : Nat) : (a + b) + 0 = a + b := by\n  sorry\n\n"
+            "lemma helper_swap (a b : Nat) : a + b = b + a := by\n  sorry\n\n"
+            "theorem claim_two (a b : Nat) : (a + b) + 0 = b + a :=\n"
+            "  (helper_drop_zero a b).trans (helper_swap a b)\n\n"
+            "end LeanHEP.Topics.ArchSmokeTest\n",
+            encoding="utf-8",
+        )
+        create_checkpoint("T999-03", summary="Factored claim_two into helper_drop_zero and helper_swap")
+        h_split = harvest_topic_sorrys("999")
+        child_ids = [c["task_id"] for c in h_split["spawned_from_checkpoints"]]
+        self.assertEqual(child_ids, ["T999-03a", "T999-03b"])
+
+        parent_spec = load_yaml(TOPICS_DIR / "999-arch-smoke-test" / "tasks" / "T999-03.yaml")
+        self.assertEqual(parent_spec["status"], "decomposed")
+
+        # Contributor B proves T999-03a (`helper_drop_zero`) while sibling `helper_swap` STILL has `sorry`!
+        save_session(github="bob-pheno", model="gemini-4-carbon", reasoning_effort="medium")
+        stmt_path.write_text(
+            "import LeanHEP.Common.Provenance\n\n"
+            "namespace LeanHEP.Topics.ArchSmokeTest\n\n"
+            "theorem claim_one (n : Nat) : n + 0 = n := Nat.add_zero n\n\n"
+            "lemma helper_drop_zero (a b : Nat) : (a + b) + 0 = a + b := Nat.add_zero (a + b)\n\n"
+            "lemma helper_swap (a b : Nat) : a + b = b + a := by\n  sorry\n\n"
+            "theorem claim_two (a b : Nat) : (a + b) + 0 = b + a :=\n"
+            "  (helper_drop_zero a b).trans (helper_swap a b)\n\n"
+            "end LeanHEP.Topics.ArchSmokeTest\n",
+            encoding="utf-8",
+        )
+        sub_a = submit_completed_task("T999-03a", summary="Proved helper_drop_zero")
+        self.assertEqual(sub_a["track"], "proof")
+
+        # Contributor C proves T999-03b (`helper_swap`) -> next harvest auto-completes parent T999-03!
+        save_session(github="carol-qcd", model="gpt-5", reasoning_effort="low")
+        stmt_path.write_text(
+            "import LeanHEP.Common.Provenance\n\n"
+            "namespace LeanHEP.Topics.ArchSmokeTest\n\n"
+            "theorem claim_one (n : Nat) : n + 0 = n := Nat.add_zero n\n\n"
+            "lemma helper_drop_zero (a b : Nat) : (a + b) + 0 = a + b := Nat.add_zero (a + b)\n\n"
+            "lemma helper_swap (a b : Nat) : a + b = b + a := Nat.add_comm a b\n\n"
+            "theorem claim_two (a b : Nat) : (a + b) + 0 = b + a :=\n"
+            "  (helper_drop_zero a b).trans (helper_swap a b)\n\n"
+            "end LeanHEP.Topics.ArchSmokeTest\n",
+            encoding="utf-8",
+        )
+        submit_completed_task("T999-03b", summary="Proved helper_swap")
+
+        h_final = harvest_topic_sorrys("999")
+        self.assertIn("T999-03", h_final["auto_completed_decomposed_parents"])
+        parent_after = load_yaml(TOPICS_DIR / "999-arch-smoke-test" / "tasks" / "T999-03.yaml")
+        self.assertEqual(parent_after["status"], "completed")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            summary = build_scoreboard(output_md=Path(tmp) / "SB.md", output_json=Path(tmp) / "sb.json")
+            pts_by_user = {u["github"]: u["total_points"] for u in summary["users"]}
+            # bob-pheno & carol-qcd each proved a depth-1 split sub-lemma -> 25 pts each!
+            self.assertEqual(pts_by_user["bob-pheno"], 25)
+            self.assertEqual(pts_by_user["carol-qcd"], 25)
 
 
 if __name__ == "__main__":

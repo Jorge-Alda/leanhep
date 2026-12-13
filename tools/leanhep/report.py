@@ -25,6 +25,7 @@ TASK_BADGE = {
     "open": "⚪ Open",
     "claimed": "🟠 Claimed",
     "checkpointed": "🟡 Checkpointed",
+    "decomposed": "🔀 Split into Sub-Tasks",
     "completed": "✅ Completed",
 }
 
@@ -71,7 +72,7 @@ def generate_topic_report(topic_query: str) -> Path:
 
     # Collect tasks & checkpoints
     tasks_info = iter_all_tasks(topic_dir.name)
-    task_counts = {"open": 0, "claimed": 0, "checkpointed": 0, "completed": 0}
+    task_counts = {"open": 0, "claimed": 0, "checkpointed": 0, "decomposed": 0, "completed": 0}
     for _, _, spec in tasks_info:
         st, _ = effective_task_status(topic_dir, spec, check_github=False)
         task_counts[st] = task_counts.get(st, 0) + 1

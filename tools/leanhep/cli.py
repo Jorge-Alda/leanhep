@@ -10,6 +10,7 @@ from typing import Sequence
 from .admin import add_admin_user, add_task_spec, scaffold_topic, sync_codeowners, sync_topic_issues_to_github
 from .checkpoint import create_checkpoint, submit_completed_task
 from .constants import ARTIFACT_KINDS, BUDGET_TIERS, REASONING_EFFORTS, TRACKS
+from .harvest import harvest_all_topics, harvest_topic_sorrys
 from .inspire import search_inspire
 from .latex import (
     fetch_paper_into_topic,
@@ -71,7 +72,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_tlist.add_argument("--topic", help="Topic ID or prefix (e.g. 001)")
     p_tlist.add_argument("--track", choices=TRACKS)
     p_tlist.add_argument("--budget", choices=BUDGET_TIERS)
-    p_tlist.add_argument("--status", default="actionable", choices=("actionable", "open", "checkpointed", "claimed", "completed", "all"))
+    p_tlist.add_argument("--status", default="actionable", choices=("actionable", "open", "checkpointed", "claimed", "decomposed", "completed", "all"))
     p_tlist.add_argument("--check-github", action="store_true", help="Query live GitHub Issue comments for 48h lease status")
     p_tlist.add_argument("--json", action="store_true", dest="as_json")
 
@@ -190,6 +191,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_async = adm_sub.add_parser("sync-issues", help="Create GitHub Issues for unlinked tasks in a topic.")
     p_async.add_argument("--topic", required=True)
     p_async.add_argument("--dry-run", action="store_true")
+
+    p_aharv = adm_sub.add_parser(
+        "harvest-sorrys",
+        help="Auto-spawn `proof` micro-tasks from merged `statement` tasks and multi-lemma checkpoints.",
+    )
+    p_aharv.add_argument("--topic", help="Topic ID or prefix (harvests all topics if omitted)")
+    p_aharv.add_argument("--dry-run", action="store_true")
+    p_aharv.add_argument("--sync-issues", action="store_true", help="Also create/close linked GitHub Issues via `gh`")
 
     return parser
 
@@ -435,6 +444,13 @@ def main(argv: Sequence[str] | None = None) -> int:
             if args.admin_cmd == "sync-issues":
                 res = sync_topic_issues_to_github(args.topic, dry_run=args.dry_run)
                 print(json.dumps(res, indent=2))
+                return 0
+            if args.admin_cmd == "harvest-sorrys":
+                if args.topic:
+                    out = harvest_topic_sorrys(args.topic, dry_run=args.dry_run, sync_issues=args.sync_issues)
+                else:
+                    out = harvest_all_topics(dry_run=args.dry_run, sync_issues=args.sync_issues)
+                print(json.dumps(out, indent=2))
                 return 0
 
     except Exception as exc:
