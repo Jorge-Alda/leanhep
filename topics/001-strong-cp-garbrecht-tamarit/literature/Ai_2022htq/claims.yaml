@@ -1,185 +1,166 @@
-inspire_key: Ai:2022htq
+inspire_key: "Ai:2022htq"
 arxiv_eprint: 2205.15093v1
 title: The limits of the strong $CP$ problem
 items:
-- id: Ai:2022htq#LIMIT-01
-  kind: validity_limit
-  title: Infinite Euclidean spacetime limit required for integer topological sectors
-  inspire_key: Ai:2022htq
-  arxiv_eprint: 2205.15093v1
-  source_ref:
-    file: CP_proceedings_arxiv.tex
-    line_start: 95
-    line_end: 99
-    latex_label: eq:Zsum
-    snippet_sha256: 357df3ba5a1ac7a926378b7c4099cc6841bbf6bbe9c49f5f2cebc1b0d436b87c
-  latex_verbatim: "First, one might take $T\\rightarrow\\infty$, such that for finite $\\langle \\bar\\\
-    phi'|n\\rangle,\\langle n|\\bar\\phi\\rangle$ the contributions of the excited states in Eq.~\\eqref{eq:pathint}\
-    \ become infinitely suppressed with respect to the vacuum contribution. With $T\\rightarrow\\infty$,\
-    \ the spacetime volume $VT$ goes to infinity, and the boundary conditions remain arbitrary. It is\
-    \ generally expected from {} Picard-Lefschetz theory that the full path integral with {open} boundary\
-    \ conditions can be expressed as a sum over  path integrations over complexified  steepest descent\
-    \ field paths, each of them passing through  a saddle point of the Euclidean action \\cite{Witten:2010cx}.\
-    \ Over each  path, {$\\exp(-S_E)$ is maximal} %{\\color{blue}[[WY: should be minimal if we mean action\
-    \ $S_E$, but maximal for $-S_E$.]]} \nat the saddle, {so that if the saddles have $S_E>0$} one only\
-    \  needs to consider those with finite action. For $VT\\rightarrow\\infty$, finite action requires\
-    \ the fields to approach pure gauge configurations asymptotically. In this case the condition in Eq.~\\\
-    eqref{eq:Deltan} applies, and the saddle points fall into equivalence classes with integer topological\
-    \ charge $\\Delta n$. As the steepest descent field paths can be described by means of a continuous\
-    \ deformation from the saddle points, we expect each path to fall into a single equivalence class.\
-    \ Hence for $VT\\rightarrow\\infty$ one can write \n\\begin{align}\\label{eq:Zsum}\n Z=\\sum_{\\Delta\
-    \ n=-\\infty}^\\infty Z_{\\Delta n} \\text{ \\,\\,\\,                              for infinite spacetime\
-    \   }(T\\rightarrow\\infty).\n\\end{align}"
-  mathematical_summary: Finite Euclidean action requires asymptotic pure-gauge decay only as spacetime
-    volume VT -> infty, classifying steepest-descent saddles by integer topological charge Delta n.
-  assumptions: []
-  validity_limits: []
-  formalization_status: extracted
-  lean_refs: []
-  extracted_by:
-    github: Jorge-Alda
-    model: Gemini 4 Carbon
-    reasoning_effort: medium
-  recorded_at: '2026-12-13T09:27:17Z'
-- id: Ai:2022htq#ASSUMP-01
-  kind: assumption
-  title: Subvolume convolution of topological sector partition functions
-  inspire_key: Ai:2022htq
-  arxiv_eprint: 2205.15093v1
-  source_ref:
-    file: CP_proceedings_arxiv.tex
-    line_start: 130
-    line_end: 132
-    latex_label: eq:Zcluster
-    snippet_sha256: b2abb642341d10747a7a96cb4e08b7da92abe354d01f21172575fc6726e0e7bc
-  latex_verbatim: "\\begin{align}\\label{eq:Zcluster}\n Z_{\\Delta n}(\\Omega)=\\sum_{\\Delta n_1=-\\\
-    infty}^\\infty Z_{{\\Delta n}_1}(\\Omega_1) Z_{{\\Delta n}-{\\Delta n}_1}(\\Omega_2).\n\\end{align}"
-  mathematical_summary: Splitting spacetime volume Omega = Omega_1 + Omega_2 yields discrete convolution
-    Z_{Delta n}(Omega) = sum_{Delta n_1} Z_{Delta n_1}(Omega_1) Z_{Delta n - Delta n_1}(Omega_2).
-  assumptions: []
-  validity_limits: []
-  formalization_status: extracted
-  lean_refs: []
-  extracted_by:
-    github: Jorge-Alda
-    model: Gemini 4 Carbon
-    reasoning_effort: medium
-  recorded_at: '2026-12-13T09:27:17Z'
-- id: Ai:2022htq#ASSUMP-02
-  kind: assumption
-  title: Fixed-sector large-volume modified Bessel ratio approaches unity
-  inspire_key: Ai:2022htq
-  arxiv_eprint: 2205.15093v1
-  source_ref:
-    file: CP_proceedings_arxiv.tex
-    line_start: 158
-    line_end: 158
-    latex_label: null
-    snippet_sha256: 44b882b84b56e620f0e34406e8884829dc32755d4643d2911bbd9917bdd2df39
-  latex_verbatim: To arrive to the previous expressions, we used $\lim_{x\to\infty}I_{\Delta n}(x )/I_{\Delta
-    n^\prime}(x)=1$.
-  mathematical_summary: For any fixed integers Delta n and Delta n', lim_{x -> infty} I_{Delta n}(x) /
-    I_{Delta n'}(x) = 1.
-  assumptions: []
-  validity_limits: []
-  formalization_status: statement_ready
-  lean_refs:
-  - file: LeanHEP/Topics/StrongCP/Defs/SectorPartition.lean
-    declaration: LeanHEP.Topics.StrongCP.UniformSectorRatioAsymptotic
-  extracted_by:
-    github: Jorge-Alda
-    model: Gemini 4 Carbon
-    reasoning_effort: medium
-  recorded_at: '2026-12-13T09:27:17Z'
-- id: Ai:2022htq#EQ-01
-  kind: equation
-  title: Index-theorem phase factorization of Z_{Delta n}(Omega)
-  inspire_key: Ai:2022htq
-  arxiv_eprint: 2205.15093v1
-  source_ref:
-    file: CP_proceedings_arxiv.tex
-    line_start: 135
-    line_end: 137
-    latex_label: eq:Ztildeg
-    snippet_sha256: d3b66e6c9a1263be77188e4e8e13d6da47fc0bbd83abf1725425f7f491b38daf
-  latex_verbatim: "\\begin{align}\\label{eq:Ztildeg}\n Z_{\\Delta n}(\\Omega) =  {\\rm e}^{\\ic \\Delta\
-    \ n\\bar\\theta}\\tilde g_{\\Delta n}(\\Omega)\\quad \\text{   with     } \\quad\\tilde g_{\\Delta\
-    \ n}(\\Omega)\\in\\mathbb{R}.\n\\end{align} Equation~\\eqref{eq:Zcluster} then yields the relations"
-  mathematical_summary: Z_{Delta n}(Omega) = exp(i * Delta n * bar_theta) * tilde_g_{Delta n}(Omega) with
-    real parity-even weight tilde_g_{Delta n}(Omega).
-  assumptions: []
-  validity_limits:
-  - Ai:2022htq#LIMIT-01
-  formalization_status: statement_ready
-  lean_refs:
-  - file: LeanHEP/Topics/StrongCP/Defs/SectorPartition.lean
-    declaration: LeanHEP.Topics.StrongCP.PhaseFactorizedSectorModel
-  - file: LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
-    declaration: LeanHEP.Topics.StrongCP.single_sector_phase_cancels
-  extracted_by:
-    github: Jorge-Alda
-    model: Gemini 4 Carbon
-    reasoning_effort: medium
-  recorded_at: '2026-12-13T09:27:17Z'
-- id: Ai:2022htq#EQ-02
-  kind: equation
-  title: Modified-Bessel analytic solution for sector partition functions
-  inspire_key: Ai:2022htq
-  arxiv_eprint: 2205.15093v1
-  source_ref:
-    file: CP_proceedings_arxiv.tex
-    line_start: 147
-    line_end: 149
-    latex_label: eq:Zbeta0
-    snippet_sha256: 663bf2d5f8f9aedce5f80e81a2038b368b131acc5387c425270e4445ca14b151
-  latex_verbatim: "\\begin{align}\\label{eq:Zbeta0}\n Z_{\\Delta n}(\\Omega) =  I_{\\Delta n}(2\\beta\\\
-    Omega)   \\,{\\rm e}^{\\ic \\bar\\theta\\Delta n}\\,,\n\\end{align}"
-  mathematical_summary: Under subvolume convolution, parity symmetry, and analyticity in Omega, Z_{Delta
-    n}(Omega) = I_{Delta n}(2 * beta * Omega) * exp(i * bar_theta * Delta n).
-  assumptions:
-  - Ai:2022htq#ASSUMP-01
-  validity_limits:
-  - Ai:2022htq#LIMIT-01
-  formalization_status: extracted
-  lean_refs: []
-  extracted_by:
-    github: Jorge-Alda
-    model: Gemini 4 Carbon
-    reasoning_effort: medium
-  recorded_at: '2026-12-13T09:27:18Z'
-- id: Ai:2022htq#EQ-03
-  kind: equation
-  title: bar_theta-independent fermion correlators under lim_N lim_Omega ordering
-  inspire_key: Ai:2022htq
-  arxiv_eprint: 2205.15093v1
-  source_ref:
-    file: CP_proceedings_arxiv.tex
-    line_start: 151
-    line_end: 157
-    latex_label: eq:finalcorrelators
-    snippet_sha256: ba1a0a1431adb792ac53b8434d00f67b303001662779efa591b99596d7145b1e
-  latex_verbatim: "\\begin{align}\\label{eq:finalcorrelators}\\begin{aligned}\n  \\frac{1}{\\Omega}\\\
-    int d^4 x\\,\\langle \\bar\\psi_i P_{\\rm R} \\psi_i \\rangle\\equiv \\lim_{N\\rightarrow\\infty}\\\
-    lim_{\\Omega\\rightarrow\\infty}\\frac{\\sum_{|\\Delta n|<N}\\int d^4x \\langle \\bar\\psi_i P_{\\\
-    rm R} \\psi_i \\rangle_{\n\\Delta n}}{\\Omega \\sum_{|\\Delta m|<N} Z_{\\Delta m}} = {-}2\\mc^*_i\\\
-    ,\\partial_{\\mc_i \\mc^*_i} \\beta(\\mc_k \\mc^*_k),\\\\\n  %%%%\n  \\frac{1}{\\Omega}\\int d^4 x\\\
-    ,\\langle \\bar\\psi_i P_{L} \\psi_i \\rangle \\equiv\\lim_{N\\rightarrow\\infty}\\lim_{\\Omega\\\
-    rightarrow\\infty}\\frac{\\sum_{|\\Delta n|<N}\\int d^4x \\langle \\bar\\psi_i P_{\\rm L} \\psi_i\
-    \ \\rangle_{\n\\Delta n}}{\\Omega \\sum_{|\\Delta m|<N} Z_{\\Delta m}} ={-}2\\mc_i\\,\\partial_{\\\
-    mc_i \\mc^*_i} \\beta(\\mc_k \\mc^*_k).\n\\end{aligned}\\end{align}"
-  mathematical_summary: Taking Omega -> infty before topological sector cutoff N -> infty cancels exp(i
-    * Delta n * bar_theta) phases and yields -2 m_i^* d(beta)/d(|m_i|^2).
-  assumptions:
-  - Ai:2022htq#ASSUMP-01
-  - Ai:2022htq#ASSUMP-02
-  validity_limits:
-  - Ai:2022htq#LIMIT-01
-  formalization_status: statement_ready
-  lean_refs:
-  - file: LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
-    declaration: LeanHEP.Topics.StrongCP.fixed_cutoff_infinite_volume_theta_independent
-  extracted_by:
-    github: Jorge-Alda
-    model: Gemini 4 Carbon
-    reasoning_effort: medium
-  recorded_at: '2026-12-13T09:27:18Z'
+  - id: "Ai:2022htq#LIMIT-01"
+    kind: validity_limit
+    title: Infinite Euclidean spacetime limit required for integer topological sectors
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 95
+      line_end: 99
+      latex_label: "eq:Zsum"
+      snippet_sha256: 357df3ba5a1ac7a926378b7c4099cc6841bbf6bbe9c49f5f2cebc1b0d436b87c
+    latex_verbatim: "First, one might take $T\\rightarrow\\infty$, such that for finite $\\langle \\bar\\phi'|n\\rangle,\\langle n|\\bar\\phi\\rangle$ the contributions of the excited states in Eq.~\\eqref{eq:pathint} become infinitely suppressed with respect to the vacuum contribution. With $T\\rightarrow\\infty$, the spacetime volume $VT$ goes to infinity, and the boundary conditions remain arbitrary. It is generally expected from {} Picard-Lefschetz theory that the full path integral with {open} boundary conditions can be expressed as a sum over  path integrations over complexified  steepest descent field paths, each of them passing through  a saddle point of the Euclidean action \\cite{Witten:2010cx}. Over each  path, {$\\exp(-S_E)$ is maximal} %{\\color{blue}[[WY: should be minimal if we mean action $S_E$, but maximal for $-S_E$.]]} \nat the saddle, {so that if the saddles have $S_E>0$} one only  needs to consider those with finite action. For $VT\\rightarrow\\infty$, finite action requires the fields to approach pure gauge configurations asymptotically. In this case the condition in Eq.~\\eqref{eq:Deltan} applies, and the saddle points fall into equivalence classes with integer topological charge $\\Delta n$. As the steepest descent field paths can be described by means of a continuous deformation from the saddle points, we expect each path to fall into a single equivalence class. Hence for $VT\\rightarrow\\infty$ one can write \n\\begin{align}\\label{eq:Zsum}\n Z=\\sum_{\\Delta n=-\\infty}^\\infty Z_{\\Delta n} \\text{ \\,\\,\\,                              for infinite spacetime   }(T\\rightarrow\\infty).\n\\end{align}"
+    mathematical_summary: "Finite Euclidean action requires asymptotic pure-gauge decay only as spacetime volume VT -> infty, classifying steepest-descent saddles by integer topological charge Delta n."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: Gemini 4 Carbon
+      reasoning_effort: medium
+    recorded_at: "2026-12-13T09:27:17Z"
+  - id: "Ai:2022htq#ASSUMP-01"
+    kind: assumption
+    title: Subvolume convolution of topological sector partition functions
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 130
+      line_end: 132
+      latex_label: "eq:Zcluster"
+      snippet_sha256: b2abb642341d10747a7a96cb4e08b7da92abe354d01f21172575fc6726e0e7bc
+    latex_verbatim: |-
+      \begin{align}\label{eq:Zcluster}
+       Z_{\Delta n}(\Omega)=\sum_{\Delta n_1=-\infty}^\infty Z_{{\Delta n}_1}(\Omega_1) Z_{{\Delta n}-{\Delta n}_1}(\Omega_2).
+      \end{align}
+    mathematical_summary: "Splitting spacetime volume Omega = Omega_1 + Omega_2 yields discrete convolution Z_{Delta n}(Omega) = sum_{Delta n_1} Z_{Delta n_1}(Omega_1) Z_{Delta n - Delta n_1}(Omega_2)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: Gemini 4 Carbon
+      reasoning_effort: medium
+    recorded_at: "2026-12-13T09:27:17Z"
+  - id: "Ai:2022htq#ASSUMP-02"
+    kind: assumption
+    title: Fixed-sector large-volume modified Bessel ratio approaches unity
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 158
+      line_end: 158
+      latex_label: null
+      snippet_sha256: 44b882b84b56e620f0e34406e8884829dc32755d4643d2911bbd9917bdd2df39
+    latex_verbatim: "To arrive to the previous expressions, we used $\\lim_{x\\to\\infty}I_{\\Delta n}(x )/I_{\\Delta n^\\prime}(x)=1$."
+    mathematical_summary: "For any fixed integers Delta n and Delta n', lim_{x -> infty} I_{Delta n}(x) / I_{Delta n'}(x) = 1."
+    assumptions: []
+    validity_limits: []
+    formalization_status: statement_ready
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Defs/SectorPartition.lean
+        declaration: LeanHEP.Topics.StrongCP.UniformSectorRatioAsymptotic
+    extracted_by:
+      github: Jorge-Alda
+      model: Gemini 4 Carbon
+      reasoning_effort: medium
+    recorded_at: "2026-12-13T09:27:17Z"
+  - id: "Ai:2022htq#EQ-01"
+    kind: equation
+    title: "Index-theorem phase factorization of Z_{Delta n}(Omega)"
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 135
+      line_end: 137
+      latex_label: "eq:Ztildeg"
+      snippet_sha256: d3b66e6c9a1263be77188e4e8e13d6da47fc0bbd83abf1725425f7f491b38daf
+    latex_verbatim: |-
+      \begin{align}\label{eq:Ztildeg}
+       Z_{\Delta n}(\Omega) =  {\rm e}^{\ic \Delta n\bar\theta}\tilde g_{\Delta n}(\Omega)\quad \text{   with     } \quad\tilde g_{\Delta n}(\Omega)\in\mathbb{R}.
+      \end{align} Equation~\eqref{eq:Zcluster} then yields the relations
+    mathematical_summary: "Z_{Delta n}(Omega) = exp(i * Delta n * bar_theta) * tilde_g_{Delta n}(Omega) with real parity-even weight tilde_g_{Delta n}(Omega)."
+    assumptions: []
+    validity_limits:
+      - "Ai:2022htq#LIMIT-01"
+    formalization_status: statement_ready
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Defs/SectorPartition.lean
+        declaration: LeanHEP.Topics.StrongCP.PhaseFactorizedSectorModel
+      - file: LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
+        declaration: LeanHEP.Topics.StrongCP.single_sector_phase_cancels
+    extracted_by:
+      github: Jorge-Alda
+      model: Gemini 4 Carbon
+      reasoning_effort: medium
+    recorded_at: "2026-12-13T09:27:17Z"
+  - id: "Ai:2022htq#EQ-02"
+    kind: equation
+    title: Modified-Bessel analytic solution for sector partition functions
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 147
+      line_end: 149
+      latex_label: "eq:Zbeta0"
+      snippet_sha256: 663bf2d5f8f9aedce5f80e81a2038b368b131acc5387c425270e4445ca14b151
+    latex_verbatim: |-
+      \begin{align}\label{eq:Zbeta0}
+       Z_{\Delta n}(\Omega) =  I_{\Delta n}(2\beta\Omega)   \,{\rm e}^{\ic \bar\theta\Delta n}\,,
+      \end{align}
+    mathematical_summary: "Under subvolume convolution, parity symmetry, and analyticity in Omega, Z_{Delta n}(Omega) = I_{Delta n}(2 * beta * Omega) * exp(i * bar_theta * Delta n)."
+    assumptions:
+      - "Ai:2022htq#ASSUMP-01"
+    validity_limits:
+      - "Ai:2022htq#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: Gemini 4 Carbon
+      reasoning_effort: medium
+    recorded_at: "2026-12-13T09:27:18Z"
+  - id: "Ai:2022htq#EQ-03"
+    kind: equation
+    title: bar_theta-independent fermion correlators under lim_N lim_Omega ordering
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 151
+      line_end: 157
+      latex_label: "eq:finalcorrelators"
+      snippet_sha256: ba1a0a1431adb792ac53b8434d00f67b303001662779efa591b99596d7145b1e
+    latex_verbatim: |-
+      \begin{align}\label{eq:finalcorrelators}\begin{aligned}
+        \frac{1}{\Omega}\int d^4 x\,\langle \bar\psi_i P_{\rm R} \psi_i \rangle\equiv \lim_{N\rightarrow\infty}\lim_{\Omega\rightarrow\infty}\frac{\sum_{|\Delta n|<N}\int d^4x \langle \bar\psi_i P_{\rm R} \psi_i \rangle_{
+      \Delta n}}{\Omega \sum_{|\Delta m|<N} Z_{\Delta m}} = {-}2\mc^*_i\,\partial_{\mc_i \mc^*_i} \beta(\mc_k \mc^*_k),\\
+        %%%%
+        \frac{1}{\Omega}\int d^4 x\,\langle \bar\psi_i P_{L} \psi_i \rangle \equiv\lim_{N\rightarrow\infty}\lim_{\Omega\rightarrow\infty}\frac{\sum_{|\Delta n|<N}\int d^4x \langle \bar\psi_i P_{\rm L} \psi_i \rangle_{
+      \Delta n}}{\Omega \sum_{|\Delta m|<N} Z_{\Delta m}} ={-}2\mc_i\,\partial_{\mc_i \mc^*_i} \beta(\mc_k \mc^*_k).
+      \end{aligned}\end{align}
+    mathematical_summary: "Taking Omega -> infty before topological sector cutoff N -> infty cancels exp(i * Delta n * bar_theta) phases and yields -2 m_i^* d(beta)/d(|m_i|^2)."
+    assumptions:
+      - "Ai:2022htq#ASSUMP-01"
+      - "Ai:2022htq#ASSUMP-02"
+    validity_limits:
+      - "Ai:2022htq#LIMIT-01"
+    formalization_status: statement_ready
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
+        declaration: LeanHEP.Topics.StrongCP.fixed_cutoff_infinite_volume_theta_independent
+    extracted_by:
+      github: Jorge-Alda
+      model: Gemini 4 Carbon
+      reasoning_effort: medium
+    recorded_at: "2026-12-13T09:27:18Z"

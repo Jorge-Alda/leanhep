@@ -1,6 +1,6 @@
 id: T001-09
 topic: 001-strong-cp-garbrecht-tamarit
-title: Prove vanishing iterated winding-density limit (`winding_density_iterated_limit_zero`)
+title: "Prove vanishing iterated winding-density limit (`winding_density_iterated_limit_zero`)"
 track: proof
 budget_tier: micro
 estimated_tokens: 5k-12k
@@ -8,9 +8,7 @@ status: open
 github_issue: 10
 depends_on: []
 target_files:
-- LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
-instructions: Prove `winding_density_iterated_limit_zero` (`Ai:2024cnp#CLAIM-01`, `cpconservation.tex:L198`)
-  in `LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean` by exhibiting intermediate limit function `g
-  := fun _ => 0` in `IteratedLimit` and using `tendsto_const_nhds.div_atTop Filter.tendsto_id`.
+  - LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
+instructions: "Prove `winding_density_iterated_limit_zero` (`Ai:2024cnp#CLAIM-01`, `cpconservation.tex:L198`) in `LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean` by exhibiting intermediate limit function `g := fun _ => 0` in `IteratedLimit` and using `tendsto_const_nhds.div_atTop Filter.tendsto_id`."
 target_declarations:
-- LeanHEP.Topics.StrongCP.winding_density_iterated_limit_zero
+  - LeanHEP.Topics.StrongCP.winding_density_iterated_limit_zero

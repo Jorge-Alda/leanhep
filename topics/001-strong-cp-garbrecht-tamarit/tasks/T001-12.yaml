@@ -8,10 +8,7 @@ status: open
 github_issue: 13
 depends_on: []
 target_files:
-- LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
-instructions: Prove `chiral_potential_global_min_at_aligned_xi` in `LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean`
-  using `Real.cos_le_one` to establish that `(φ_u, φ_d) = (-θbar/2, -θbar/2)` is a global minimum of `V(φ_u,
-  φ_d)` for ALL non-negative couplings when `ξ = -θbar` (strengthening the perturbative large-`|λ|` analysis
-  of `Ai:2025quf` L203-L210).
+  - LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
+instructions: "Prove `chiral_potential_global_min_at_aligned_xi` in `LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean` using `Real.cos_le_one` to establish that `(φ_u, φ_d) = (-θbar/2, -θbar/2)` is a global minimum of `V(φ_u, φ_d)` for ALL non-negative couplings when `ξ = -θbar` (strengthening the perturbative large-`|λ|` analysis of `Ai:2025quf` L203-L210)."
 target_declarations:
-- LeanHEP.Topics.StrongCP.chiral_potential_global_min_at_aligned_xi
+  - LeanHEP.Topics.StrongCP.chiral_potential_global_min_at_aligned_xi

@@ -1,6 +1,6 @@
 id: T001-06
 topic: 001-strong-cp-garbrecht-tamarit
-title: Formalize physical-state ordinary parity eigenstates from hidden parity hat_P (Ai:2024vfa)
+title: "Formalize physical-state ordinary parity eigenstates from hidden parity hat_P (Ai:2024vfa)"
 track: statement
 budget_tier: standard
 estimated_tokens: 12k-22k
@@ -8,7 +8,5 @@ status: open
 github_issue: 7
 depends_on: []
 target_files:
-- LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
-instructions: Import LeanHEP.Topics.StrongCP.Defs.CanonicalParity. Formalize the primed diagonal-basis
-  functional Psi'[A] = exp(-i theta_eff W[A]) Psi[A] and state eq:hatPPsiprime through eq:parity_symmetry_physical
-  (torus.tex:L802-L826) with := by sorry. Merging will automatically spawn proof micro-tasks!
+  - LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
+instructions: "Import LeanHEP.Topics.StrongCP.Defs.CanonicalParity. Formalize the primed diagonal-basis functional Psi'[A] = exp(-i theta_eff W[A]) Psi[A] and state eq:hatPPsiprime through eq:parity_symmetry_physical (torus.tex:L802-L826) with := by sorry. Merging will automatically spawn proof micro-tasks!"

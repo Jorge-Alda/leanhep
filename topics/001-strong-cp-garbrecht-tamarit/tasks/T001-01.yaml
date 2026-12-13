@@ -1,6 +1,6 @@
 id: T001-01
 topic: 001-strong-cp-garbrecht-tamarit
-title: Digest boundary wave-functional projection & 't Hooft vertex matching in Ai:2022htq
+title: "Digest boundary wave-functional projection & 't Hooft vertex matching in Ai:2022htq"
 track: literature
 budget_tier: micro
 estimated_tokens: 6k-15k
@@ -8,8 +8,5 @@ status: open
 github_issue: 2
 depends_on: []
 target_files:
-- topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2022htq/claims.yaml
-instructions: Sync LaTeX via ./leanhep-cli lit sync --topic 001. Extract equations, hidden assumptions,
-  and validity limits from Section 2 (CP_proceedings_arxiv.tex:L83-L114, eq:pathint and eq:pathint2) and
-  Section 4 (L164-L175, eq:eff:operator matching xi = -bar_alpha vs xi = theta). Verify with ./leanhep-cli
-  lit verify --topic 001 --require-source.
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2022htq/claims.yaml
+instructions: "Sync LaTeX via ./leanhep-cli lit sync --topic 001. Extract equations, hidden assumptions, and validity limits from Section 2 (CP_proceedings_arxiv.tex:L83-L114, eq:pathint and eq:pathint2) and Section 4 (L164-L175, eq:eff:operator matching xi = -bar_alpha vs xi = theta). Verify with ./leanhep-cli lit verify --topic 001 --require-source."

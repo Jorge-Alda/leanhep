@@ -14,8 +14,10 @@ sys.path.insert(0, str(REPO_ROOT / "tools"))
 from leanhep.admin import add_task_spec, render_codeowners_content, scaffold_topic  # noqa: E402
 from leanhep.checkpoint import create_checkpoint, submit_completed_task  # noqa: E402
 from leanhep.constants import ACTIVE_TASK_FILE, CONTRIBUTIONS_DIR, LEAN_DIR, SESSION_FILE, TOPICS_DIR  # noqa: E402
+from leanhep import datafmt  # noqa: E402
 from leanhep.datafmt import _fallback_yaml_dump, _fallback_yaml_load, load_yaml  # noqa: E402
 from leanhep.harvest import harvest_topic_sorrys, parse_lean_declarations  # noqa: E402
+from leanhep.latex import list_topic_dirs, verify_topic_literature  # noqa: E402
 from leanhep.report import generate_topic_report  # noqa: E402
 from leanhep.scoreboard import build_scoreboard  # noqa: E402
 from leanhep.session import is_admin, save_session  # noqa: E402
@@ -58,6 +60,29 @@ class LeanHEPArchitectureTests(unittest.TestCase):
         self.assertEqual(reloaded["assumptions"], sample["assumptions"])
         self.assertEqual(reloaded["extracted_by"]["model"], "gemini-4-carbon")
         self.assertIn("E = m c^2", reloaded["latex_verbatim"])
+
+    def test_bare_python_no_pyyaml_ci_verification(self) -> None:
+        """Simulate a bare GitHub Actions Python runner (`_pyyaml = None`) across all committed YAML files."""
+        saved_pyyaml = datafmt._pyyaml
+        try:
+            all_yaml = sorted((REPO_ROOT / "config").rglob("*.yaml")) + sorted(TOPICS_DIR.rglob("*.yaml"))
+            for ypath in all_yaml:
+                txt = ypath.read_text(encoding="utf-8")
+                fb = _fallback_yaml_load(txt)
+                self.assertIsNotNone(fb, msg=f"Fallback YAML returned None for {ypath}")
+                if saved_pyyaml is not None:
+                    self.assertEqual(
+                        saved_pyyaml.safe_load(txt),
+                        fb,
+                        msg=f"PyYAML vs stdlib fallback mismatch in {ypath}",
+                    )
+
+            datafmt._pyyaml = None
+            for tdir in list_topic_dirs():
+                ok, errs = verify_topic_literature(tdir.name, require_source=False)
+                self.assertTrue(ok, msg=f"Bare-Python lit verify failed on {tdir.name}: {errs}")
+        finally:
+            datafmt._pyyaml = saved_pyyaml
 
     def test_admin_guardrails_and_codeowners(self) -> None:
         self.assertTrue(is_admin("Jorge-Alda"))

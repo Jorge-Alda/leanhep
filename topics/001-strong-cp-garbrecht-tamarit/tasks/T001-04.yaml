@@ -1,6 +1,6 @@
 id: T001-04
 topic: 001-strong-cp-garbrecht-tamarit
-title: Digest Yang-Mills vs quantum-rotor analogies & chiral spurion replies (Ai:2024cnp & Ai:2025quf)
+title: "Digest Yang-Mills vs quantum-rotor analogies & chiral spurion replies (Ai:2024cnp & Ai:2025quf)"
 track: literature
 budget_tier: micro
 estimated_tokens: 8k-18k
@@ -8,8 +8,6 @@ status: open
 github_issue: 5
 depends_on: []
 target_files:
-- topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
-- topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2025quf/claims.yaml
-instructions: Extract the explicit mathematical assumptions contrasting 4D Yang-Mills with the 1D quantum
-  rotor in reply_to_recents.tex (L71-L167 of Ai:2024cnp) and the chiral nucleon/pion spurion couplings
-  in clearingcomment.tex (L169-L265 of Ai:2025quf).
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2025quf/claims.yaml
+instructions: "Extract the explicit mathematical assumptions contrasting 4D Yang-Mills with the 1D quantum rotor in reply_to_recents.tex (L71-L167 of Ai:2024cnp) and the chiral nucleon/pion spurion couplings in clearingcomment.tex (L169-L265 of Ai:2025quf)."

@@ -1,8 +1,9 @@
 """Zero-dependency JSON and YAML serialization helpers.
 
-Uses PyYAML (`yaml`) automatically when installed, and falls back to a clean
-Python stdlib YAML subset reader/emitter (plus JSON-as-YAML compatibility) so
-`./leanhep-cli` runs out of the box on bare systems before any pip packages exist.
+Emits a deterministic, line-wrap-free YAML 1.2 subset (so git diffs are clean
+and identical whether PyYAML is installed or not), and includes a stdlib YAML
+subset parser capable of reading both canonical LeanHEP YAML and PyYAML-wrapped
+flow scalars on bare CI/contributor Python installs without `pip` packages.
 """
 
 from __future__ import annotations
@@ -29,6 +30,59 @@ def dump_json(data: Any, path: Path) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def _ends_with_unescaped_quote(s: str) -> bool:
+    if len(s) < 2 or not s.endswith('"'):
+        return False
+    backslashes = 0
+    i = len(s) - 2
+    while i >= 0 and s[i] == "\\":
+        backslashes += 1
+        i -= 1
+    return (backslashes % 2) == 0
+
+
+def _unescape_yaml_double_quoted(inner: str) -> str:
+    # Handle standard YAML/JSON escape sequences inside "..."
+    out: list[str] = []
+    i = 0
+    n = len(inner)
+    escapes = {
+        "n": "\n",
+        "r": "\r",
+        "t": "\t",
+        "\\": "\\",
+        '"': '"',
+        "/": "/",
+        "b": "\b",
+        "f": "\f",
+        "0": "\0",
+        " ": " ",
+    }
+    while i < n:
+        ch = inner[i]
+        if ch == "\\" and i + 1 < n:
+            nxt = inner[i + 1]
+            if nxt in escapes:
+                out.append(escapes[nxt])
+                i += 2
+                continue
+            if nxt == "u" and i + 5 < n:
+                out.append(chr(int(inner[i + 2 : i + 6], 16)))
+                i += 6
+                continue
+            if nxt == "U" and i + 9 < n:
+                out.append(chr(int(inner[i + 2 : i + 10], 16)))
+                i += 10
+                continue
+            if nxt == "x" and i + 3 < n:
+                out.append(chr(int(inner[i + 2 : i + 4], 16)))
+                i += 4
+                continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
 def _parse_scalar(token: str) -> Any:
     t = token.strip()
     if t == "" or t in ("null", "~", "Null", "NULL"):
@@ -41,12 +95,12 @@ def _parse_scalar(token: str) -> Any:
         return []
     if t == "{}":
         return {}
-    if (t.startswith('"') and t.endswith('"')) or (t.startswith("'") and t.endswith("'")):
-        if t.startswith('"'):
-            try:
-                return json.loads(t)
-            except json.JSONDecodeError:
-                return t[1:-1]
+    if t.startswith('"') and _ends_with_unescaped_quote(t):
+        try:
+            return json.loads(t)
+        except json.JSONDecodeError:
+            return _unescape_yaml_double_quoted(t[1:-1])
+    if len(t) >= 2 and t.startswith("'") and t.endswith("'"):
         return t[1:-1].replace("''", "'")
     if t.startswith("[") and t.endswith("]"):
         try:
@@ -82,6 +136,10 @@ def _strip_comment(line: str) -> str:
     return line.rstrip()
 
 
+_BLOCK_HEADER_RE = re.compile(r"^([|>])([+-]?)([0-9]*)$")
+_MAPPING_LINE_RE = re.compile(r'^("[^"]*"|\'[^\']*\'|[^"\':#][^:]*?):(?:\s+(.*))?$')
+
+
 def _fallback_yaml_load(text: str) -> Any:
     stripped = text.strip()
     if not stripped:
@@ -103,9 +161,15 @@ def _fallback_yaml_load(text: str) -> Any:
             idx += 1
         return n
 
-    def read_block_scalar(start_idx: int, parent_indent: int, folded: bool) -> tuple[str, int]:
+    def read_block_scalar(
+        start_idx: int,
+        parent_indent: int,
+        folded: bool,
+        chomp: str,
+        explicit_indent: int | None,
+    ) -> tuple[str, int]:
         collected: list[str] = []
-        block_indent: int | None = None
+        block_indent: int | None = (parent_indent + explicit_indent) if explicit_indent else None
         idx = start_idx
         while idx < n:
             raw = raw_lines[idx]
@@ -126,9 +190,90 @@ def _fallback_yaml_load(text: str) -> Any:
             collected.pop()
         if folded:
             paragraphs = "\n".join(collected).split("\n\n")
-            joined = "\n\n".join(" ".join(p.splitlines()).strip() for p in paragraphs)
-            return joined, idx
-        return "\n".join(collected) + ("\n" if collected else ""), idx
+            body = "\n\n".join(" ".join(p.splitlines()).strip() for p in paragraphs)
+        else:
+            body = "\n".join(collected)
+        if chomp != "-" and body:
+            body += "\n"
+        return body, idx
+
+    def read_value(v_str: str, idx: int, key_indent: int) -> tuple[Any, int]:
+        bm = _BLOCK_HEADER_RE.fullmatch(v_str)
+        if bm:
+            folded = bm.group(1) == ">"
+            chomp = bm.group(2)
+            exp_ind = int(bm.group(3)) if bm.group(3) else None
+            return read_block_scalar(idx + 1, key_indent, folded, chomp, exp_ind)
+
+        # Multi-line double-quoted flow scalar: "foo...\n  bar"
+        if v_str.startswith('"') and not _ends_with_unescaped_quote(v_str):
+            acc = v_str[1:]
+            cur_i = idx
+            while cur_i + 1 < n:
+                cur_i += 1
+                nxt_raw = raw_lines[cur_i].strip()
+                # Check if previous line ended with an unescaped line-continuation backslash
+                bs = 0
+                k = len(acc) - 1
+                while k >= 0 and acc[k] == "\\":
+                    bs += 1
+                    k -= 1
+                if (bs % 2) == 1:
+                    # YAML escaped line break: drop trailing `\` and optional leading `\ ` on next line
+                    acc = acc[:-1]
+                    if nxt_raw.startswith("\\ "):
+                        nxt_raw = " " + nxt_raw[2:]
+                    elif nxt_raw.startswith("\\"):
+                        nxt_raw = nxt_raw[1:]
+                    acc += nxt_raw
+                else:
+                    acc += (" " if nxt_raw else "\n") + nxt_raw
+
+                if _ends_with_unescaped_quote('"' + acc):
+                    return _parse_scalar('"' + acc), cur_i + 1
+            return _unescape_yaml_double_quoted(acc), cur_i + 1
+
+        # Multi-line single-quoted flow scalar: 'foo\n  bar'
+        if v_str.startswith("'") and not (len(v_str) >= 2 and v_str.endswith("'") and (v_str.count("'") % 2 == 0)):
+            acc_sq = v_str
+            cur_i = idx
+            pending_newlines = 0
+            while cur_i + 1 < n:
+                cur_i += 1
+                nxt_s = raw_lines[cur_i].strip()
+                if nxt_s == "":
+                    pending_newlines += 1
+                    continue
+                sep = ("\n" * pending_newlines) if pending_newlines > 0 else " "
+                pending_newlines = 0
+                acc_sq += sep + nxt_s
+                if acc_sq.endswith("'") and (acc_sq.count("'") % 2 == 0):
+                    return _parse_scalar(acc_sq), cur_i + 1
+            return _parse_scalar(acc_sq + "'"), cur_i + 1
+
+        # Single-line or multi-line wrapped plain unquoted scalar
+        if v_str and v_str[0] not in "'\"[{":
+            parts = [v_str]
+            cur_i = idx
+            while cur_i + 1 < n:
+                peek_raw = raw_lines[cur_i + 1]
+                if not peek_raw.strip():
+                    break
+                peek = _strip_comment(peek_raw)
+                if not peek.strip():
+                    cur_i += 1
+                    continue
+                p_indent = len(peek) - len(peek.lstrip(" "))
+                p_body = peek[p_indent:]
+                if p_indent <= key_indent:
+                    break
+                # Note: since `v_str` on `key:` was already non-empty and `p_indent > key_indent`,
+                # this indented line cannot be a sibling/child sequence or sibling key; it is a wrapped scalar line.
+                parts.append(p_body.strip())
+                cur_i += 1
+            return _parse_scalar(" ".join(parts)), cur_i + 1
+
+        return _parse_scalar(v_str), idx + 1
 
     def parse_node(idx: int, min_indent: int) -> tuple[Any, int]:
         idx = next_significant(idx)
@@ -157,34 +302,43 @@ def _fallback_yaml_load(text: str) -> Any:
                 if not rest:
                     val, idx = parse_node(idx + 1, indent + 1)
                     items.append(val)
-                elif ":" in rest and not rest.startswith(('"', "'")):
-                    k, _, v_part = rest.partition(":")
-                    v_str = v_part.strip()
-                    obj: dict[str, Any] = {}
-                    key_name = _parse_scalar(k)
-                    if v_str in ("|", "|-", ">", ">-"):
-                        val, idx = read_block_scalar(idx + 1, cur_indent + 2, v_str.startswith(">"))
-                        if v_str.endswith("-"):
-                            val = val.rstrip("\n")
-                        obj[str(key_name)] = val
-                    elif v_str == "":
-                        val, idx = parse_node(idx + 1, cur_indent + 2)
-                        obj[str(key_name)] = val
-                    else:
-                        obj[str(key_name)] = _parse_scalar(v_str)
-                        idx += 1
-                    extra_idx = next_significant(idx)
-                    if extra_idx < n:
-                        extra_line = _strip_comment(raw_lines[extra_idx])
-                        extra_indent = len(extra_line) - len(extra_line.lstrip(" "))
-                        if extra_indent >= cur_indent + 2 and not extra_line.lstrip().startswith("-"):
-                            more, idx = parse_node(extra_idx, cur_indent + 2)
-                            if isinstance(more, dict):
-                                obj.update(more)
-                    items.append(obj)
                 else:
-                    items.append(_parse_scalar(rest))
-                    idx += 1
+                    mm = _MAPPING_LINE_RE.match(rest)
+                    if mm:
+                        k = mm.group(1)
+                        v_str = (mm.group(2) or "").strip()
+                        obj: dict[str, Any] = {}
+                        key_name = str(_parse_scalar(k))
+                        if v_str == "":
+                            next_i = next_significant(idx + 1)
+                            if next_i < n:
+                                nl = _strip_comment(raw_lines[next_i])
+                                ni = len(nl) - len(nl.lstrip(" "))
+                                if ni > cur_indent + 2 or (ni >= cur_indent + 2 and nl.lstrip().startswith("-")):
+                                    val, idx = parse_node(next_i, cur_indent + 2)
+                                    obj[key_name] = val
+                                else:
+                                    obj[key_name] = None
+                                    idx += 1
+                            else:
+                                obj[key_name] = None
+                                idx = next_i
+                        else:
+                            val, idx = read_value(v_str, idx, cur_indent + 2)
+                            obj[key_name] = val
+
+                        extra_idx = next_significant(idx)
+                        if extra_idx < n:
+                            extra_line = _strip_comment(raw_lines[extra_idx])
+                            extra_indent = len(extra_line) - len(extra_line.lstrip(" "))
+                            if extra_indent >= cur_indent + 2 and not extra_line.lstrip().startswith("-"):
+                                more, idx = parse_node(extra_idx, cur_indent + 2)
+                                if isinstance(more, dict):
+                                    obj.update(more)
+                        items.append(obj)
+                    else:
+                        val, idx = read_value(rest, idx, cur_indent + 2)
+                        items.append(val)
             return items, idx
 
         mapping: dict[str, Any] = {}
@@ -197,17 +351,14 @@ def _fallback_yaml_load(text: str) -> Any:
             if cur_indent != indent:
                 break
             cur_body = cur[cur_indent:]
-            if cur_body.startswith("- ") or cur_body == "-" or ":" not in cur_body:
+            if cur_body.startswith("- ") or cur_body == "-":
                 break
-            k, _, v_part = cur_body.partition(":")
-            key_name = str(_parse_scalar(k))
-            v_str = v_part.strip()
-            if v_str in ("|", "|-", ">", ">-"):
-                val, idx = read_block_scalar(idx + 1, cur_indent, v_str.startswith(">"))
-                if v_str.endswith("-"):
-                    val = val.rstrip("\n")
-                mapping[key_name] = val
-            elif v_str == "":
+            mm = _MAPPING_LINE_RE.match(cur_body)
+            if not mm:
+                break
+            key_name = str(_parse_scalar(mm.group(1)))
+            v_str = (mm.group(2) or "").strip()
+            if v_str == "":
                 next_i = next_significant(idx + 1)
                 if next_i < n:
                     nl = _strip_comment(raw_lines[next_i])
@@ -222,8 +373,8 @@ def _fallback_yaml_load(text: str) -> Any:
                     mapping[key_name] = None
                     idx = next_i
             else:
-                mapping[key_name] = _parse_scalar(v_str)
-                idx += 1
+                val, idx = read_value(v_str, idx, cur_indent)
+                mapping[key_name] = val
         return mapping, idx
 
     result, _ = parse_node(0, 0)
@@ -238,11 +389,25 @@ def _format_scalar(val: Any) -> str:
     if isinstance(val, (int, float)):
         return str(val)
     s = str(val)
-    if s == "" or any(ch in s for ch in ":#{}[]&*!|>'\"%@`") or s.strip() != s:
+    if s == "" or "\n" in s or "\r" in s or "\t" in s:
         return json.dumps(s, ensure_ascii=False)
-    if s.lower() in ("null", "true", "false", "~") or re.fullmatch(r"-?\d+(\.\d+)?", s):
+    if any(ch in s for ch in ":#{}[]&*!|>'\"%@`\\") or s.strip() != s:
+        return json.dumps(s, ensure_ascii=False)
+    if s.lower() in ("null", "true", "false", "~", "yes", "no", "on", "off") or re.fullmatch(
+        r"-?\d+(\.\d+)?([eE][+-]?\d+)?", s
+    ):
         return json.dumps(s, ensure_ascii=False)
     return s
+
+
+def _can_use_clean_block_scalar(s: str) -> bool:
+    """True when `|-` block scalar round-trips byte-identically in both PyYAML and stdlib loader."""
+    if "\n" not in s or "\r" in s or "\t" in s or s.endswith("\n"):
+        return False
+    lines = s.split("\n")
+    if not lines or not lines[0] or lines[0].startswith(" "):
+        return False
+    return all(not ln.endswith(" ") for ln in lines)
 
 
 def _fallback_yaml_dump(data: Any, indent: int = 0) -> str:
@@ -253,10 +418,10 @@ def _fallback_yaml_dump(data: Any, indent: int = 0) -> str:
         lines: list[str] = []
         for k, v in data.items():
             key_s = _format_scalar(str(k))
-            if isinstance(v, str) and "\n" in v:
-                lines.append(f"{pad}{key_s}: |")
-                for sub in v.rstrip("\n").splitlines():
-                    lines.append(f"{pad}  {sub}")
+            if isinstance(v, str) and _can_use_clean_block_scalar(v):
+                lines.append(f"{pad}{key_s}: |-")
+                for sub in v.split("\n"):
+                    lines.append(f"{pad}  {sub}" if sub else "")
             elif isinstance(v, dict):
                 if not v:
                     lines.append(f"{pad}{key_s}: {{}}")
@@ -303,15 +468,7 @@ def load_yaml(path: Path, default: Any = None) -> Any:
 
 
 def dump_yaml(data: Any, path: Path) -> None:
+    """Always emit canonical line-wrap-free YAML so stdlib and PyYAML parse identically."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    if _pyyaml is not None:
-        rendered = _pyyaml.safe_dump(
-            data,
-            sort_keys=False,
-            allow_unicode=True,
-            default_flow_style=False,
-            width=100,
-        )
-    else:
-        rendered = _fallback_yaml_dump(data)
+    rendered = _fallback_yaml_dump(data)
     path.write_text(rendered, encoding="utf-8")

@@ -1,131 +1,101 @@
-inspire_key: Ai:2024cnp
+inspire_key: "Ai:2024cnp"
 arxiv_eprint: 2404.16026v2
 title: CP Conservation in the Strong Interactions
 items:
-- id: Ai:2024cnp#EQ-01
-  kind: equation
-  title: Infinite-volume-first topological sector sum Z[eta, bar_eta]
-  inspire_key: Ai:2024cnp
-  arxiv_eprint: 2404.16026v2
-  source_ref:
-    file: cpconservation.tex
-    line_start: 154
-    line_end: 160
-    latex_label: partition:function:sectors
-    snippet_sha256: 6190a59d3508e140e6b780d5a6ed5594994447fb53197ddccc50fbaf3ae515c1
-  latex_verbatim: '\begin{align}
-
-    \label{partition:function:sectors}
-
-    Z[\eta,\bar \eta]=
-
-    \sum\limits_{\Delta n}
-
-    \int{\cal D}\bar\psi\,{\cal D}\psi\,{\cal D}A_{\Delta n}
-
-    {\rm e}^{-\lim\limits_{\Omega\to\infty}\int_\Omega \dd^4x\,\left({\cal L}-\bar \eta\psi-\bar\psi \eta\right)}\,.
-
-    \end{align}'
-  mathematical_summary: Evaluates path integral over each topological sector thimble in the limit Omega
-    -> infty prior to summing over integer sectors Delta n.
-  assumptions: []
-  validity_limits: []
-  formalization_status: extracted
-  lean_refs: []
-  extracted_by:
-    github: Jorge-Alda
-    model: Gemini 4 Carbon
-    reasoning_effort: medium
-  recorded_at: '2026-12-13T09:27:19Z'
-- id: Ai:2024cnp#EQ-02
-  kind: equation
-  title: Conventional finite-volume pure-gauge-boundary limit ordering
-  inspire_key: Ai:2024cnp
-  arxiv_eprint: 2404.16026v2
-  source_ref:
-    file: cpconservation.tex
-    line_start: 173
-    line_end: 182
-    latex_label: partition:function:wrong:limits
-    snippet_sha256: eff8d63871e8fc486026c08335a69801b098c45418f5578e3516a48bf08a840d
-  latex_verbatim: '\label{partition:function:wrong:limits}
-
-    Z[\eta,\bar \eta^\dagger]\stackrel{?}{=}\lim\limits_{\Omega\to\infty}
-
-    \int{\cal D}\bar\psi\,{\cal D}\psi\,{\cal D}A\,
-
-    {\rm e}^{-\int_\Omega \dd^4x\,\left({\cal L}-\bar \eta\psi-\bar\psi \eta\right)}\,,
-
-    \end{align}
-
-    and at the same time specify boundary conditions on the finite surfaces $\partial \Omega$  such as
-
-    \begin{align}
-
-    \label{bc:pure:gauge:finite:surface}
-
-    A_\mu={\rm i}\omega \partial_\mu \omega^{-1}\;\text{on some finite}\;\partial\Omega\,,
-
-    \end{align}'
-  mathematical_summary: Imposes pure-gauge boundary conditions on finite partial_Omega to quantize Delta
-    n in finite volume before taking Omega -> infty.
-  assumptions: []
-  validity_limits: []
-  formalization_status: extracted
-  lean_refs: []
-  extracted_by:
-    github: Jorge-Alda
-    model: Gemini 4 Carbon
-    reasoning_effort: medium
-  recorded_at: '2026-12-13T09:27:19Z'
-- id: Ai:2024cnp#CLAIM-01
-  kind: claim
-  title: Non-commutativity of topological winding density limits
-  inspire_key: Ai:2024cnp
-  arxiv_eprint: 2404.16026v2
-  source_ref:
-    file: cpconservation.tex
-    line_start: 190
-    line_end: 201
-    latex_label: null
-    snippet_sha256: 5795e12f822f2dae272d7a8e9f5dd37102f80fb25de9db424675f3310f9d6ced
-  latex_verbatim: '\fbox{\begin{minipage}{0.9\textwidth}
-
-    \begin{minipage}{0.95\textwidth}
-
-    In the simplest terms, the reason for $CP$-conservation in the strong interactions can thus be stated
-    as follows:
-
-    \raggedright
-
-    \begin{itemize}
-
-    \item
-
-    For $\theta$ to be physical, we must have $\Delta n\in\mathbbm Z$ since $\theta$ is an angular variable.
-    Since fixed boundary conditions on a finite surface are not physical, this topological quantization
-    can only follow from $\Omega\to \infty$.
-
-    \item
-
-    Given the order of limits that is thus implied, there is no $CP$-violation for $\Omega\to\infty$ since
-    $\lim_{\Delta n\to\pm\infty }\lim_{\Omega\to\infty} \Delta n/\Omega=0$.
-
-    \end{itemize}
-
-    \end{minipage}\\[1mm]
-
-    \end{minipage}}\\[2mm]'
-  mathematical_summary: Summarizes that lim_{Delta n -> +-infty} lim_{Omega -> infty} (Delta n / Omega)
-    = 0 under open-boundary infinite-volume quantization.
-  assumptions: []
-  validity_limits: []
-  formalization_status: statement_ready
-  lean_refs:
-  - file: LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
-    declaration: LeanHEP.Topics.StrongCP.winding_density_iterated_limit_zero
-  extracted_by:
-    github: Jorge-Alda
-    model: Gemini 4 Carbon
-    reasoning_effort: medium
-  recorded_at: '2026-12-13T09:27:19Z'
+  - id: "Ai:2024cnp#EQ-01"
+    kind: equation
+    title: "Infinite-volume-first topological sector sum Z[eta, bar_eta]"
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 154
+      line_end: 160
+      latex_label: "partition:function:sectors"
+      snippet_sha256: 6190a59d3508e140e6b780d5a6ed5594994447fb53197ddccc50fbaf3ae515c1
+    latex_verbatim: |-
+      \begin{align}
+      \label{partition:function:sectors}
+      Z[\eta,\bar \eta]=
+      \sum\limits_{\Delta n}
+      \int{\cal D}\bar\psi\,{\cal D}\psi\,{\cal D}A_{\Delta n}
+      {\rm e}^{-\lim\limits_{\Omega\to\infty}\int_\Omega \dd^4x\,\left({\cal L}-\bar \eta\psi-\bar\psi \eta\right)}\,.
+      \end{align}
+    mathematical_summary: "Evaluates path integral over each topological sector thimble in the limit Omega -> infty prior to summing over integer sectors Delta n."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: Gemini 4 Carbon
+      reasoning_effort: medium
+    recorded_at: "2026-12-13T09:27:19Z"
+  - id: "Ai:2024cnp#EQ-02"
+    kind: equation
+    title: Conventional finite-volume pure-gauge-boundary limit ordering
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 173
+      line_end: 182
+      latex_label: "partition:function:wrong:limits"
+      snippet_sha256: eff8d63871e8fc486026c08335a69801b098c45418f5578e3516a48bf08a840d
+    latex_verbatim: |-
+      \label{partition:function:wrong:limits}
+      Z[\eta,\bar \eta^\dagger]\stackrel{?}{=}\lim\limits_{\Omega\to\infty}
+      \int{\cal D}\bar\psi\,{\cal D}\psi\,{\cal D}A\,
+      {\rm e}^{-\int_\Omega \dd^4x\,\left({\cal L}-\bar \eta\psi-\bar\psi \eta\right)}\,,
+      \end{align}
+      and at the same time specify boundary conditions on the finite surfaces $\partial \Omega$  such as
+      \begin{align}
+      \label{bc:pure:gauge:finite:surface}
+      A_\mu={\rm i}\omega \partial_\mu \omega^{-1}\;\text{on some finite}\;\partial\Omega\,,
+      \end{align}
+    mathematical_summary: "Imposes pure-gauge boundary conditions on finite partial_Omega to quantize Delta n in finite volume before taking Omega -> infty."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: Gemini 4 Carbon
+      reasoning_effort: medium
+    recorded_at: "2026-12-13T09:27:19Z"
+  - id: "Ai:2024cnp#CLAIM-01"
+    kind: claim
+    title: Non-commutativity of topological winding density limits
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 190
+      line_end: 201
+      latex_label: null
+      snippet_sha256: 5795e12f822f2dae272d7a8e9f5dd37102f80fb25de9db424675f3310f9d6ced
+    latex_verbatim: |-
+      \fbox{\begin{minipage}{0.9\textwidth}
+      \begin{minipage}{0.95\textwidth}
+      In the simplest terms, the reason for $CP$-conservation in the strong interactions can thus be stated as follows:
+      \raggedright
+      \begin{itemize}
+      \item
+      For $\theta$ to be physical, we must have $\Delta n\in\mathbbm Z$ since $\theta$ is an angular variable. Since fixed boundary conditions on a finite surface are not physical, this topological quantization can only follow from $\Omega\to \infty$.
+      \item
+      Given the order of limits that is thus implied, there is no $CP$-violation for $\Omega\to\infty$ since $\lim_{\Delta n\to\pm\infty }\lim_{\Omega\to\infty} \Delta n/\Omega=0$.
+      \end{itemize}
+      \end{minipage}\\[1mm]
+      \end{minipage}}\\[2mm]
+    mathematical_summary: "Summarizes that lim_{Delta n -> +-infty} lim_{Omega -> infty} (Delta n / Omega) = 0 under open-boundary infinite-volume quantization."
+    assumptions: []
+    validity_limits: []
+    formalization_status: statement_ready
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
+        declaration: LeanHEP.Topics.StrongCP.winding_density_iterated_limit_zero
+    extracted_by:
+      github: Jorge-Alda
+      model: Gemini 4 Carbon
+      reasoning_effort: medium
+    recorded_at: "2026-12-13T09:27:19Z"
