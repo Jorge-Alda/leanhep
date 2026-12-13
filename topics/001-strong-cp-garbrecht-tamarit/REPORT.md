@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-13T17:10:27Z`
+- **Last Generated:** `2026-12-13T17:17:04Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -16,8 +16,8 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Validity Limits (`LIMIT`) | 7 |
 | Formal Claims, Definitions & Extensions | 11 |
 | Proved / Partially Proved Claims (Pending Audit) | 1 |
-| Adversarially Audited / Extended Claims | 1 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `13 / 3 / 0 / 0` |
+| Adversarially Audited / Extended Claims | 2 |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `13 / 4 / 0 / 0` |
 
 ## 2. Locked Literature Sources
 
@@ -63,7 +63,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `Ai:2024vfa#EQ-01` | `equation` | [Ai:2024vfa (`torus.tex:L798-L800`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#ASSUMP-01`, `Ai:2024vfa#ASSUMP-02` | [`hiddenParityOp_sq`](../../LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean#L69) | 🟠 Proved (Pending Audit) | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
 | `Ai:2025quf#EQ-01` | `equation` | [Ai:2025quf (`clearingcomment.tex:L150-L153`)](literature/Ai_2025quf/claims.yaml) | — | [`rotor_correlator_limit_first_susceptibility_pos`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L71) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
 | `Ai:2025quf#EQ-02` | `equation` | [Ai:2025quf (`clearingcomment.tex:L161-L164`)](literature/Ai_2025quf/claims.yaml) | — | [`rotor_finite_beta_integral_eq_and_tendsto_zero`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L48) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2025quf#EQ-03` | `equation` | [Ai:2025quf (`clearingcomment.tex:L200-L202`)](literature/Ai_2025quf/claims.yaml) | — | [`chiral_potential_global_min_at_aligned_xi`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L97) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
+| `Ai:2025quf#EQ-03` | `equation` | [Ai:2025quf (`clearingcomment.tex:L200-L202`)](literature/Ai_2025quf/claims.yaml) | — | [`chiral_potential_global_min_at_aligned_xi`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L98) | 🧪 Extended | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
 | `Ai:2025quf#ASSUMP-01` | `assumption` | [Ai:2025quf (`clearingcomment.tex:L177-L177`)](literature/Ai_2025quf/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#ASSUMP-02` | `assumption` | [Ai:2025quf (`clearingcomment.tex:L193-L198`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#LIMIT-01` | `validity_limit` | [Ai:2025quf (`clearingcomment.tex:L203-L203`)](literature/Ai_2025quf/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
@@ -87,6 +87,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | :--- | :--- | :---: | :--- | :--- | :--- |
 | [`R001-04`](tasks/R001-04.yaml) | `review` | `micro` | ⚪ Open | [`R001-04.yaml`](reviews/R001-04.yaml) | — |
 | [`R001-10`](tasks/R001-10.yaml) | `review` | `micro` | ⚪ Open | [`R001-10.yaml`](reviews/R001-10.yaml), [`R001_10.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_10.lean) | — |
+| [`R001-12`](tasks/R001-12.yaml) | `review` | `micro` | ⚪ Open | [`R001-12.yaml`](reviews/R001-12.yaml), [`R001_12.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_12.lean) | — |
 | [`R001-13`](tasks/R001-13.yaml) | `review` | `micro` | ⚪ Open | [`R001-13.yaml`](reviews/R001-13.yaml), [`R001_13.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_13.lean) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | ⚪ Open | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
 | [`T001-02`](tasks/T001-02.yaml) | `literature` | `micro` | ⚪ Open | [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
@@ -99,7 +100,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-09`](tasks/T001-09.yaml) | `proof` | `micro` | ⚪ Open | [`OrderOfLimits.lean`](../../LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean) | — |
 | [`T001-10`](tasks/T001-10.yaml) | `proof` | `micro` | 🔍 Pending Adversarial Audit | [`RotorAndChiralEFT.lean`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean) | — |
 | [`T001-11`](tasks/T001-11.yaml) | `proof` | `micro` | ⚪ Open | [`RotorAndChiralEFT.lean`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean) | — |
-| [`T001-12`](tasks/T001-12.yaml) | `extension` | `micro` | ⚪ Open | [`RotorAndChiralEFT.lean`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean) | — |
+| [`T001-12`](tasks/T001-12.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`RotorAndChiralEFT.lean`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean) | — |
 | [`T001-13`](tasks/T001-13.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`LimitNoncommutativityModel.lean`](../../LeanHEP/Topics/StrongCP/Extensions/LimitNoncommutativityModel.lean) | — |
 
 ## 5. Independent Adversarial Reviews
@@ -112,4 +113,5 @@ _No adversarial reviews merged yet. Claim an open `R...` review task to audit a 
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `2026-12-13T13:54:00Z` | `T001-04` | `literature` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Distinguish rotor endpoints from Yang–Mills boundary flux and gauge projection. Trace the chiral spurion phases, nucleon field redefinition and charged-pion interactions across three mass conventions. All 31 excerpts match the pinned sources. |
 | `2026-12-13T13:43:21Z` | `T001-13` | `extension` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | With geometric weights and a parity insertion, volume first gives 0 at every θ. Cutoff first gives 4 when exp(iθ) = −1 and 0 otherwise. For the separate zero-sector insertion the volume-first limit fails at θ = 2π/3. |
+| `2026-12-13T13:38:30Z` | `T001-12` | `extension` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Prove the aligned chiral EFT vacuum minimizes the potential for all nonnegative couplings by saturating all three cosine bounds. No large-coupling approximation is needed. |
 | `2026-12-13T11:06:52Z` | `T001-10` | `proof` | `complete` | @Jorge-Alda | `claude-sonnet-5-5` (`medium`) | Proved rotor_finite_beta_integral_eq_and_tendsto_zero (Ai:2025quf#EQ-02): contact term cancels exactly giving Δn²/β, which tends to 0; axioms: propext, Classical.choice, Quot.sound only |
