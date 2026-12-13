@@ -8,9 +8,8 @@ import LeanHEP.Topics.StrongCP.Defs.SectorPartition
 /-!
 # Order-of-Limits Claims in Topological Sector Summation (`Ai:2022htq`, `Ai:2024cnp`)
 
-Formal theorem statements (with `sorry` proofs ready for citizen-science micro-tasks)
-capturing:
-1. Exact cancellation of `exp(i Δn θ̄)` within any fixed topological sector (`Ai:2022htq`, `L100-L101`).
+Theorems on the order of limits in the sector expansion:
+1. Cancellation of a shared phase at fixed sector and nonzero weight (`Ai:2022htq`, `L100-L101`).
 2. `θ̄`-independence of the `Ω → ∞` limit of `truncatedCorrelatorRatio` at fixed sector cutoff `N`
    given a common normalized observable limit, `UniformSectorRatioAsymptotic`
    (`Ai:2022htq#EQ-03`, `L151-L159`) and
@@ -23,9 +22,10 @@ namespace LeanHEP.Topics.StrongCP
 /--
 **Micro-Task Claim (`T001-07`):** Within any single fixed topological sector `n : ℤ`
 with non-zero partition weight `M.g n Ω ≠ 0`, the global `exp(i n θ̄)` phase cancels out of
-normalized expectation values, rendering fixed-sector observables strictly `θ̄`-independent.
+the ratio when the numerator is that phase times a fixed observable weight.
 - **Inspire Key:** `Ai:2022htq` (`arXiv:2205.15093v1`)
 - **LaTeX Source:** `CP_proceedings_arxiv.tex:L100-L101` & `L135-L137` (`Ai:2022htq#EQ-01`)
+- **Proof by** `@philip-soerensen-physics` | `GPT-6.3-Astra` | `max`
 -/
 theorem single_sector_phase_cancels
     (M : PhaseFactorizedSectorModel)
@@ -33,7 +33,17 @@ theorem single_sector_phase_cancels
     (hg : M.g n Ω ≠ 0) :
     (Complex.exp (Complex.I * (n : ℂ) * (θbar : ℂ)) * obs) / M.sectorZ θbar n Ω =
       obs / (M.g n Ω : ℂ) := by
-  sorry
+  have hw : (M.g n Ω : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hg
+  unfold PhaseFactorizedSectorModel.sectorZ
+  rw [div_eq_div_iff (mul_ne_zero (Complex.exp_ne_zero _) hw) hw, mul_assoc, mul_left_comm]
+
+def single_sector_phase_cancels_provenance : ProvenanceRecord where
+  registryId := "Ai:2022htq#EQ-01"
+  leanDecl := "LeanHEP.Topics.StrongCP.single_sector_phase_cancels"
+  kind := .equation
+  source := phaseFactorizedSectorModel_provenance.source
+  validityLimits := phaseFactorizedSectorModel_provenance.validityLimits
+  signedBy := ⟨"philip-soerensen-physics", "GPT-6.3-Astra", .max⟩
 
 /--
 **Micro-Task Claim (`T001-08`):** Taking `Ω → ∞` at fixed topological cutoff `N` yields a
