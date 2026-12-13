@@ -164,3 +164,39 @@ items:
       model: Gemini 4 Carbon
       reasoning_effort: medium
     recorded_at: "2026-12-13T09:27:18Z"
+  - id: "Ai:2022htq#EXT-01"
+    kind: extension
+    title: Order of limits for two observables in a geometric sector model
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 151
+      line_end: 157
+      latex_label: "eq:finalcorrelators"
+      snippet_sha256: ba1a0a1431adb792ac53b8434d00f67b303001662779efa591b99596d7145b1e
+    latex_verbatim: |-
+      \begin{align}\label{eq:finalcorrelators}\begin{aligned}
+        \frac{1}{\Omega}\int d^4 x\,\langle \bar\psi_i P_{\rm R} \psi_i \rangle\equiv \lim_{N\rightarrow\infty}\lim_{\Omega\rightarrow\infty}\frac{\sum_{|\Delta n|<N}\int d^4x \langle \bar\psi_i P_{\rm R} \psi_i \rangle_{
+      \Delta n}}{\Omega \sum_{|\Delta m|<N} Z_{\Delta m}} = {-}2\mc^*_i\,\partial_{\mc_i \mc^*_i} \beta(\mc_k \mc^*_k),\\
+        %%%%
+        \frac{1}{\Omega}\int d^4 x\,\langle \bar\psi_i P_{L} \psi_i \rangle \equiv\lim_{N\rightarrow\infty}\lim_{\Omega\rightarrow\infty}\frac{\sum_{|\Delta n|<N}\int d^4x \langle \bar\psi_i P_{\rm L} \psi_i \rangle_{
+      \Delta n}}{\Omega \sum_{|\Delta m|<N} Z_{\Delta m}} ={-}2\mc_i\,\partial_{\mc_i \mc^*_i} \beta(\mc_k \mc^*_k).
+      \end{aligned}\end{align}
+    mathematical_summary: "For q = 1 − exp(−Ω), weight each sector by q^|n|. With the insertion (1 − q)² (−1)^n, volume first gives zero for every real θ. Cutoff first gives four when exp(iθ) = −1 and zero otherwise. For a different insertion confined to n = 0 with weight 1 − q, volume first gives zero at θ = 0 and π, while cutoff first gives zero and two respectively. At θ = 2π/3 that second observable has volume limits zero for N = 3k and one for N = 3k + 1, so its outer cutoff limit does not exist."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extended
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/LimitNoncommutativityModel.lean
+        declaration: LeanHEP.Topics.StrongCP.GeometricSectors.parity_sector_limits
+      - file: LeanHEP/Topics/StrongCP/Extensions/LimitNoncommutativityModel.lean
+        declaration: LeanHEP.Topics.StrongCP.GeometricSectors.geometric_sector_limits
+      - file: LeanHEP/Topics/StrongCP/Extensions/LimitNoncommutativityModel.lean
+        declaration: LeanHEP.Topics.StrongCP.GeometricSectors.no_volume_first_at_third_angle
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:43:00Z"
+    notes: "The source Ai:2022htq#EQ-03 supplies the order of limits. The toy model uses its own weights and observables, with |n| ≤ N. Each comparison holds the observable fixed. The results make no claim about QCD."
