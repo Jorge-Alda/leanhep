@@ -10,14 +10,14 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Faults Caught | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **310** | 25 | 0 | 0 | 150 | 120 | 15 | 0 | 7 |
+| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **360** | 25 | 0 | 0 | 200 | 120 | 15 | 0 | 8 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **140** | 0 | 0 | 0 | 50 | 60 | 30 | 0 | 4 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
 
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | `GPT-6.3-Astra` | `max` | **295** | 5 | 0 (`0`) | 0 | 1 |
+| 1 | `GPT-6.3-Astra` | `max` | **345** | 6 | 0 (`0`) | 0 | 1 |
 | 2 | `gemini-4-neon` | `medium` | **90** | 1 | 2 (`0`) | 0 | 1 |
 | 3 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
 | 4 | `claude-opus-5-5` | `max` | **15** | 0 | 1 (`0`) | 0 | 1 |
@@ -26,7 +26,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 11 | 5 | 0 | 6 / 22 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 11 | 6 | 0 | 6 / 23 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
@@ -39,6 +39,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | `2026-12-13T13:54:00Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-04` | `literature` (complete) | +25 | Distinguish rotor endpoints from Yang–Mills boundary flux and gauge projection. Trace the chiral spurion phases, nucleon field redefinition and charged-pion interactions across three mass conventions. All 31 excerpts match the pinned sources. |
 | `2026-12-13T13:43:21Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-13` | `extension` (complete) | +60 | With geometric weights and a parity insertion, volume first gives 0 at every θ. Cutoff first gives 4 when exp(iθ) = −1 and 0 otherwise. For the separate zero-sector insertion the volume-first limit fails at θ = 2π/3. |
 | `2026-12-13T13:38:30Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-12` | `extension` (complete) | +60 | Prove the aligned chiral EFT vacuum minimizes the potential for all nonnegative couplings by saturating all three cosine bounds. No large-coupling approximation is needed. |
+| `2026-12-13T13:37:34Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-11` | `proof` (complete) | +50 | At fixed winding and m > 0, the smooth rotor term vanishes as β grows. A fixed window that counts the contact contribution once gives the positive limit 1/(4π²m). |
 | `2026-12-13T13:36:33Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-08` | `proof` (complete) | +50 | Prove the fixed-cutoff correlator limit. Normalize both finite sums by the zero-sector weight and cancel their nonzero limiting phase sum. |
 | `2026-12-13T13:33:58Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-09` | `proof` (complete) | +50 | Prove the iterated winding-density limit by taking volume to infinity at each fixed winding number, then taking the limit of the constant zero function. |
 | `2026-12-13T13:32:35Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-07` | `proof` (complete) | +50 | Prove fixed-sector phase cancellation by cross-multiplying two nonzero denominators. The proof preserves the theorem signature and passes the Lean kernel axiom check. |
