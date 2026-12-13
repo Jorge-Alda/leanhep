@@ -1,0 +1,25 @@
+id: R001-13
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-13
+excluded_reviewers:
+  - philip-soerensen-physics
+excluded_models:
+  - gpt-6-3-astra
+title: "Blind adversarial review of `T001-13` (Construct solvable toy sector model certifying `LimitsDisagree` between lim_N lim_Ω and lim_Ω lim_N)"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 31
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-13.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R001_13.lean
+instructions: |-
+  Independent blind adversarial audit of `T001-13` (`track: extension`).
+  Excluded original author(s): @philip-soerensen-physics.
+  Excluded exact model(s): gpt-6-3-astra (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-13`.
+  2. Perform Stage-1 blind back-translation from stripped code/LaTeX BEFORE reading the public summary, checking what entered as assumptions/fields vs. what Lean derived.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R001_13.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R001-13 --verdict <certified|fault_found> ...`.
