@@ -10,7 +10,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Faults Caught | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **195** | 25 | 0 | 0 | 50 | 120 | 0 | 0 | 4 |
+| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **210** | 25 | 0 | 0 | 50 | 120 | 15 | 0 | 5 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **80** | 0 | 0 | 0 | 50 | 0 | 30 | 0 | 3 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
@@ -20,17 +20,19 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | 1 | `GPT-6.3-Astra` | `max` | **195** | 3 | 0 (`0`) | 0 | 1 |
 | 2 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
 | 3 | `gemini-4-neon` | `medium` | **30** | 0 | 2 (`0`) | 0 | 1 |
+| 4 | `claude-opus-5-5` | `max` | **15** | 0 | 1 (`0`) | 0 | 1 |
 
 ## 3. Active Research Topics
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 12 | 3 | 0 | 4 / 19 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 11 | 2 | 0 | 6 / 19 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-13T21:45:36Z` | @philip-soerensen-physics | `claude-opus-5-5` (`max`) | `R001-10` | `review` (complete) | +15 | [Review CERTIFIED on T001-10] Certified T001-10: rotor_finite_beta_integral_eq_and_tendsto_zero is sound, axiom-clean, non-vacuous and honestly scoped: it proves the exact cancellation of the 1/(4π²m) contact term, giving Δn²/β for every β ≠ 0, and the vanishing limit at fixed winding sector Δn as β → ∞, with the statement unchanged from the task spec. The τ-integral is encoded definitionally and only the periodic case φ₊−φ₋ = 2πΔn of Ai:2025quf#EQ-02 is stated, so statement_ready is accurate; the witness adds the general-offset identity (φ₊−φ₋)²/(4π²β). Non-blocking note: the EQ-02 mathematical_summary gives only the periodic Δn²/β → 0 form and omits the general formula and the paper's caveat that this finite-β integral is not the vacuum-correlator definition of the susceptibility. |
 | `2026-12-13T20:18:33Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-08` | `review` (complete) | +15 | [Review CERTIFIED on T001-08] Certified T001-08: fixed_cutoff_infinite_volume_theta_independent is sound, axiom-clean, non-vacuous, and honestly scoped to a fixed cutoff N with nonzero phaseWindowSum (leaving the outer N -> infty limit and mass derivatives open, with Ai:2022htq#EQ-03 accurately kept at statement_ready). |
 | `2026-12-13T17:39:26Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-12` | `review` (complete) | +15 | [Review CERTIFIED on T001-12] Certified T001-12: chiral_potential_global_min_at_aligned_xi faithfully encodes Ai:2025quf#EQ-03, proves the exact non-perturbative global minimum at ξ = -θbar for all nonnegative couplings without overclaiming uniqueness or status, and passes non-vacuity and misaligned-ξ witnesses. |
 | `2026-12-13T13:54:00Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-04` | `literature` (complete) | +25 | Distinguish rotor endpoints from Yang–Mills boundary flux and gauge projection. Trace the chiral spurion phases, nucleon field redefinition and charged-pion interactions across three mass conventions. All 31 excerpts match the pinned sources. |
