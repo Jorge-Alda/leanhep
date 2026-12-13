@@ -152,7 +152,7 @@ items:
       latex_label: null
       snippet_sha256: a8de80bf69de113990ee9dea43a12f01814e21e6267d4042c7802f5ce70f0e7d
     latex_verbatim: "This means that in the coefficients in front of the chiral projection operators within the middle expression in Eq.~(\\ref{psipsibarDeltan}), we can replace $n,\\bar n\\to\\kappa \\Omega$. This basic behaviour, i.e. that the central value for the number of instantons is given by $\\kappa\\Omega$, is also reflected by the fact that for large arguments, the modified Bessel functions become independent of their index, i.e. $\\lim_{x\\to\\infty}I_{\\Delta n}(x)/I_{\\Delta n^\\prime}(x)=1$. Since all the modified Bessel functions in Eq.~(\\ref{psipsibarDeltan}) tend to the same value, we see directly from this expression that there is no relative $CP$ phase between the terms from the quark masses and instanton-induced breaking of chiral symmetry in the infinite-volume limit. Correspondingly, the partition function for fixed $\\Delta n$ turns out as~\\cite{Leutwyler:1992yt}"
-    mathematical_summary: For fixed k,l the argument uses I_k(x)/I_l(x) → 1 as x → ∞. This pointwise statement alone supplies no bound uniform in an unbounded sector cutoff.
+    mathematical_summary: For fixed k,l the argument uses I_k(x)/I_l(x) → 1 as x → ∞. This is a fixed-index estimate. It gives no uniform bound as the cutoff grows. Even at fixed cutoff, a vanishing leading phase sum prevents cancellation by this estimate alone.
     assumptions: []
     validity_limits: []
     formalization_status: extracted
@@ -444,7 +444,8 @@ items:
       +\kappa
       \bar h(x,x^\prime) m^{-1} {\rm e}^{-{\rm i}\alpha \gamma^5}\label{correlation:function}\,.
       \end{align}
-    mathematical_summary: The normalized two-point function at fixed cutoff tends to the free contribution plus κ times the averaged overlap times exp(−iαγ⁵)/m. The outer cutoff limit comes last.
+    mathematical_summary: The authors report the free contribution plus κ times the averaged overlap times exp(−iαγ⁵)/m after the volume limit followed by the cutoff limit.
+    notes: "Take x = 2κΩ → +∞, for example at fixed κ > 0. The fixed-index asymptotic in ASSUMP-02 then gives this cancellation at a fixed cutoff if the leading denominator is nonzero. For w = −exp(i(α + θ)) = exp(2πi/3), the sum of w^n over |n| ≤ N vanishes at N = 3k + 1. Such windows occur infinitely often. Taking the outer limit requires a separate analysis of those ratios."
     assumptions:
       - "Ai:2024cnp#ASSUMP-01"
       - "Ai:2024cnp#ASSUMP-02"
@@ -619,7 +620,8 @@ items:
       \langle {\cal O}_1\rangle=&\frac{\sum\limits_{\Delta n_1=-\infty}^\infty \int\limits_{\Delta n_1} {\cal D}\phi\,{{(-1)^{-N_f\Delta n_1}{\rm e}^{-{\rm i} \, \alpha \Delta n_1}}}{\cal O}_1\,{\rm e}^{-S_{\Omega_1}[\phi]}}{\sum\limits_{\Delta n_1=-\infty}^\infty \int\limits_{\Delta n_1} {\cal D}\phi\,{{(-1)^{-N_f\Delta n_1}{\rm e}^{-{\rm i}\,\alpha    \Delta n_1}}}{\rm e}^{-S_{\Omega_1}[\phi]}}
       \,.
       \end{align}
-    mathematical_summary: After Ω₂ → ∞ at fixed indices the common exterior factor cancels. Both remaining local sums weight sector k by (−1)^(−N_f k) exp(−iαk), with no explicit θ.
+    mathematical_summary: The authors cancel a common exterior factor after the Ω₂ limit. The resulting local sums weight sector k by (−1)^(−N_f k) exp(−iαk), with no explicit θ.
+    notes: "This step needs control of the leading exterior sector sum as well as a nonzero local normalization. If the leading sum cancels, fixed-index asymptotics alone do not justify division."
     assumptions:
       - "Ai:2024cnp#ASSUMP-02"
       - "Ai:2024cnp#ASSUMP-03"
