@@ -1,0 +1,25 @@
+{
+  "id": "20261213T135400Z_philip-soerensen-physics_T001-04_4f1c0a",
+  "task_id": "T001-04",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "literature",
+  "status": "complete",
+  "summary": "Distinguish rotor endpoints from Yang–Mills boundary flux and gauge projection. Trace the chiral spurion phases, nucleon field redefinition and charged-pion interactions across three mass conventions. All 31 excerpts match the pinned sources.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2025quf/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 0,
+    "literature_items_extracted": 31,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0
+  },
+  "github_issue": 5,
+  "created_at": "2026-12-13T13:54:00Z"
+}
