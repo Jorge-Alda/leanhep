@@ -31,7 +31,10 @@ theorem single_sector_phase_cancels
     (hg : M.g n Ω ≠ 0) :
     (Complex.exp (Complex.I * (n : ℂ) * (θbar : ℂ)) * obs) / M.sectorZ θbar n Ω =
       obs / (M.g n Ω : ℂ) := by
-  sorry
+  unfold PhaseFactorizedSectorModel.sectorZ
+  have hg' : (M.g n Ω : ℂ) ≠ 0 := by exact_mod_cast hg
+  have he := Complex.exp_ne_zero (Complex.I * (n : ℂ) * (θbar : ℂ))
+  rw [mul_div_mul_left _ _ he]
 
 /--
 **Micro-Task Claim (`T001-08`):** Taking `Ω → ∞` at fixed topological cutoff `N` yields a

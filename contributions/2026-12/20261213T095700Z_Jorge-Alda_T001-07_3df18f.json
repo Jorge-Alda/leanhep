@@ -1,0 +1,24 @@
+{
+  "id": "20261213T095700Z_Jorge-Alda_T001-07_3df18f",
+  "task_id": "T001-07",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "proof",
+  "status": "complete",
+  "summary": "Proved single_sector_phase_cancels (fixed-sector theta-bar phase cancellation)",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 1,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0
+  },
+  "github_issue": null,
+  "created_at": "2026-12-13T09:57:00Z"
+}
