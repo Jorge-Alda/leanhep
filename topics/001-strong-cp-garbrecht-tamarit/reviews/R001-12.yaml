@@ -1,0 +1,22 @@
+review_task_id: R001-12
+reviewed_task_id: T001-12
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Given real parameters f_pi, B0, m_u, m_d, lam, θbar with 0 ≤ B0, 0 ≤ m_u, 0 ≤ m_d, 0 ≤ lam and explicit potential def V(φ_u, φ_d) = -(f_pi^2 B0)(m_u cos(θbar/2 + φ_u) + m_d cos(θbar/2 + φ_d)) - 2 lam f_pi^4 cos(ξ - φ_u - φ_d), fixing ξ = -θbar implies V(-θbar/2, -θbar/2) ≤ V(φ_u, φ_d) for all φ_u, φ_d : ℝ (weak global minimum, no uniqueness claimed) and θbar + (-θbar/2) + (-θbar/2) = 0."
+edge_cases_tested: "Verified exact formula match to Ai:2025quf#EQ-03 (signs, f_pi^2/f_pi^4, lam = |λ| ≥ 0); no variable denominators (only /2); proved non-vacuity and strict separation at strictly positive couplings (1,2,3,5,7,2π) giving V(-π,-π) = -30 < 2 = V(0,0); proved ξ = -θbar is essential via misaligned counterexample at ξ=0, θbar=π where V(0,0) = -2 < 0 = V(-π/2,-π/2); confirmed degenerate couplings remain consistent with weak ≤ bound; verified Ai:2025quf#EQ-03 status is accurately extended and public summary matches theorem scope."
+summary: "Certified T001-12: chiral_potential_global_min_at_aligned_xi faithfully encodes Ai:2025quf#EQ-03, proves the exact non-perturbative global minimum at ξ = -θbar for all nonnegative couplings without overclaiming uniqueness or status, and passes non-vacuity and misaligned-ξ witnesses."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_12.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_12.r001_12_nonvacuity_and_strict_separation
+  - LeanHEP.Topics.StrongCP.Audits.R001_12.r001_12_misaligned_xi_counterexample
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-13T17:39:26Z"
