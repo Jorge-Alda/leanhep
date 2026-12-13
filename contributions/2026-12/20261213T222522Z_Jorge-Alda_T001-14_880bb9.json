@@ -1,0 +1,25 @@
+{
+  "id": "20261213T222522Z_Jorge-Alda_T001-14_880bb9",
+  "task_id": "T001-14",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized fixed-cutoff x -> infty limits of shiftedRatio at w = exp(2*pi*i/3) under explicit SubleadingSectorAsymptotic hypotheses (b_n -> 1, x*(b_n - 1) -> -n^2/2): proved limits equal 1 for N = 3k and 3k+2, and 1 - 2*i*sqrt(3) for N = 3k+1 (where the leading phase sum vanishes and subleading denominator is (2k+1)/2 != 0), hence no outer N -> infty iterated limit exists, with concrete non-vacuity witness toyBesselModel and zero sorryAx.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 35,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 33,
+  "created_at": "2026-12-13T22:25:22Z"
+}
