@@ -22,7 +22,7 @@ from leanhep.report import generate_topic_report  # noqa: E402
 from leanhep.scoreboard import build_scoreboard  # noqa: E402
 from leanhep.session import is_admin, save_session  # noqa: E402
 from leanhep.tasks import claim_task, resume_task  # noqa: E402
-from leanhep.verify import check_lean_axioms, verify_admin_guardrails  # noqa: E402
+from leanhep.verify import check_lean_axioms, parse_print_axioms_output, verify_admin_guardrails  # noqa: E402
 
 
 class LeanHEPArchitectureTests(unittest.TestCase):
@@ -125,6 +125,34 @@ class LeanHEPArchitectureTests(unittest.TestCase):
         self.assertTrue(ok, msg=str(errs))
         self.assertIn("LeanHEP.limitsDisagree_not_commute_same", ax_map)
         self.assertNotIn("sorryAx", ax_map["LeanHEP.limitsDisagree_not_commute_same"])
+
+        # Also test multi-line wrapped `#print axioms` output for long declaration names
+        wrapped_sample = (
+            "'LeanHEP.Topics.StrongCP.fixed_cutoff_infinite_volume_theta_independent' depends on axioms: [propext,\n"
+            " Classical.choice,\n"
+            " Quot.sound]\n"
+            "'LeanHEP.Topics.StrongCP.pure_rfl'\n"
+            "  does not depend on any axioms\n"
+        )
+        parsed_map, seen = parse_print_axioms_output(wrapped_sample)
+        self.assertEqual(
+            parsed_map["LeanHEP.Topics.StrongCP.fixed_cutoff_infinite_volume_theta_independent"],
+            ["propext", "Classical.choice", "Quot.sound"],
+        )
+        self.assertEqual(parsed_map["LeanHEP.Topics.StrongCP.pure_rfl"], [])
+        self.assertIn("LeanHEP.Topics.StrongCP.fixed_cutoff_infinite_volume_theta_independent", seen)
+
+        # Live kernel check on long declaration using all 3 standard axioms (`Complex.exp` -> wrapped list!)
+        ok_cp, cp_map, cp_errs = check_lean_axioms(
+            "LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean",
+            ["LeanHEP.Topics.StrongCP.hiddenParityOp_sq"],
+            forbid_sorry=True,
+        )
+        self.assertTrue(ok_cp, msg=str(cp_errs))
+        self.assertEqual(
+            set(cp_map["LeanHEP.Topics.StrongCP.hiddenParityOp_sq"]),
+            {"propext", "Classical.choice", "Quot.sound"},
+        )
 
     def test_end_to_end_checkpoint_resume_submit_report_and_scoreboard(self) -> None:
         save_session(

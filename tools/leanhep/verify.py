@@ -146,6 +146,34 @@ def module_name_from_path(rel_lean_path: str) -> str:
     return ".".join(no_ext.parts)
 
 
+def parse_print_axioms_output(output: str) -> tuple[dict[str, list[str]], set[str]]:
+    """Parse Lean 4 `#print axioms` output across arbitrary line-wrapping."""
+    axiom_map: dict[str, list[str]] = {}
+    seen: set[str] = set()
+
+    depends_re = re.compile(
+        r"'([^']+)'\s+depends\s+on\s+axioms:\s*\[([^\]]*)\]",
+        re.MULTILINE | re.DOTALL,
+    )
+    no_ax_re = re.compile(
+        r"'([^']+)'\s+does\s+not\s+depend\s+on\s+any\s+axioms",
+        re.MULTILINE | re.DOTALL,
+    )
+
+    for m_dep in depends_re.finditer(output):
+        dname = m_dep.group(1).strip()
+        axs = [a.strip() for a in m_dep.group(2).split(",") if a.strip()]
+        axiom_map[dname] = axs
+        seen.add(dname)
+
+    for m_no in no_ax_re.finditer(output):
+        dname = m_no.group(1).strip()
+        axiom_map[dname] = []
+        seen.add(dname)
+
+    return axiom_map, seen
+
+
 def check_lean_axioms(
     lean_file: str,
     declarations: list[str],
@@ -156,11 +184,12 @@ def check_lean_axioms(
         return True, {}, []
 
     mod = module_name_from_path(lean_file)
+    src_path = REPO_ROOT / lean_file
     olean_path = REPO_ROOT / ".lake" / "build" / "lib" / "lean" / Path(lean_file).with_suffix(".olean")
-    if olean_path.is_file():
+    if olean_path.is_file() and olean_path.stat().st_mtime >= src_path.stat().st_mtime:
         probe_lines = [f"import {mod}"]
     else:
-        probe_lines = [(REPO_ROOT / lean_file).read_text(encoding="utf-8")]
+        probe_lines = [src_path.read_text(encoding="utf-8")]
     for decl in declarations:
         probe_lines.append(f"#print axioms {decl}")
     probe_src = "\n".join(probe_lines) + "\n"
@@ -181,28 +210,9 @@ def check_lean_axioms(
         errors.append(f"Lean axiom audit failed on {lean_file}:\n{output}")
         return False, {}, errors
 
-    # Lean prints either:
-    #   'Decl' does not depend on any axioms
-    # or:
-    #   'Decl' depends on axioms: [propext, sorryAx, ...]
+    parsed_map, seen = parse_print_axioms_output(output)
     axiom_map: dict[str, list[str]] = {d: [] for d in declarations}
-    depends_re = re.compile(r"'([^']+)'\s+depends on axioms:\s*\[([^\]]*)\]")
-    no_ax_re = re.compile(r"'([^']+)'\s+does not depend on any axioms")
-
-    seen: set[str] = set()
-    for line in output.splitlines():
-        m_dep = depends_re.search(line)
-        if m_dep:
-            dname = m_dep.group(1)
-            axs = [a.strip() for a in m_dep.group(2).split(",") if a.strip()]
-            axiom_map[dname] = axs
-            seen.add(dname)
-            continue
-        m_no = no_ax_re.search(line)
-        if m_no:
-            dname = m_no.group(1)
-            axiom_map[dname] = []
-            seen.add(dname)
+    axiom_map.update(parsed_map)
 
     for decl in declarations:
         matched_key = next((k for k in seen if k == decl or k.endswith(f".{decl}")), None)
