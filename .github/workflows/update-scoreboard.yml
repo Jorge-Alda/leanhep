@@ -16,10 +16,14 @@ permissions:
 
 jobs:
   harvest-and-scoreboard:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main
         uses: actions/checkout@v6
+        with:
+          token: ${{ secrets.LEANHEP_ADMIN_TOKEN || secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v6
@@ -44,7 +48,7 @@ jobs:
 
       - name: Harvest `sorry` declarations into micro-tasks & sync GitHub Issues
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.LEANHEP_ADMIN_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           ./leanhep-cli admin harvest-sorrys --sync-issues
 
@@ -60,5 +64,6 @@ jobs:
           git add SCOREBOARD.md scoreboard/ topics/
           if ! git diff --cached --quiet; then
             git commit -m "chore(bot): harvest sorry tasks, update reports & scoreboard [skip ci]"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi

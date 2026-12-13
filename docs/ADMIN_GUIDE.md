@@ -13,10 +13,20 @@ Admin-only paths (`/config/`, `/.github/`, `/leanhep-cli`, `/tools/leanhep/`, `/
 3. **GitHub Issue Gatekeeper (`.github/workflows/issue-claim-bot.yml`):** Any `[TASK]` issue opened by a non-admin automatically has its `leanhep-task` label replaced with `needs-admin-approval`.
 
 ### Recommended One-Time GitHub Repository Settings
-After pushing the repository to GitHub, enable **Branch Protection** (or a **Repository Ruleset**) on `main`:
-- Require a Pull Request before merging
-- Require review from **Code Owners**
-- Require status check **`verify`** (from `verify-pr.yml`) to pass before merging
+On personal GitHub accounts, the built-in `github-actions` bot cannot be added directly to a branch bypass list, so configure **`Repository admin` bypass + a repo-scoped Fine-grained PAT (`LEANHEP_ADMIN_TOKEN`)**:
+
+1. **Create a Fine-grained Personal Access Token:**
+   - Go to **GitHub profile menu → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+   - **Repository access:** Select **Only select repositories** $\to$ **`Jorge-Alda/leanhep`**.
+   - **Repository permissions:**
+     - **`Contents`:** `Read and write` *(lets `update-scoreboard.yml` push `SCOREBOARD.md`, `REPORT.md`, and harvested task YAMLs to `main`)*
+     - **`Issues`:** `Read and write` *(lets `harvest-sorrys --sync-issues` open/close `[TASK]` GitHub Issues)*
+2. **Add the Repository Secret:**
+   - In `Jorge-Alda/leanhep`, go to **`Settings → Secrets and variables → Actions → New repository secret`**.
+   - Name: **`LEANHEP_ADMIN_TOKEN`** | Value: paste the token (`update-scoreboard.yml` picks this up automatically).
+3. **Configure Branch Protection or Ruleset on `main`:**
+   - **If using a Ruleset (`Settings → Rules → Rulesets`):** Under **Bypass list**, click **Add bypass** $\to$ select **`Repository admin`** (`Always`), and enable **Require a pull request before merging** (+ **Require review from Code Owners**) and **Require status checks to pass** (`verify`).
+   - **If using Classic Branch Protection (`Settings → Branches`):** Target `main`, enable **Require a pull request before merging** (+ **Require review from Code Owners**) and **Require status checks to pass** (`verify`), and keep **"Do not allow bypassing the above settings" unchecked** so `Repository admin` can bypass.
 
 ---
 
