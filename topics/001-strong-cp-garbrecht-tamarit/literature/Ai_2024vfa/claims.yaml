@@ -119,3 +119,174 @@ items:
       model: Gemini 4 Carbon
       reasoning_effort: medium
     recorded_at: "2026-12-13T09:27:19Z"
+  - id: "Ai:2024vfa#DEF-02"
+    kind: definition
+    title: Diagonal wave functional
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 711
+      line_end: 713
+      latex_label: "eq:Psi_vs_Psiprime"
+      snippet_sha256: 0c2cfa9b9ad624d90fed289335b9089c34850cf591dbdb80f3b29bbbbc30e59b
+    latex_verbatim: |-
+      \begin{align}\label{eq:Psi_vs_Psiprime}
+      \Psi[\mathbf A]=&{\rm e}^{{\rm i}(\theta-\theta_\Pi) W[\mathbf A] }\Psi'[\mathbf A]\,,
+      \end{align}
+    mathematical_summary: "Remove exp(i θ_eff W[A]) from Ψ[A] to obtain the diagonal-basis functional Ψ′[A]."
+    assumptions: []
+    validity_limits: []
+    formalization_status: statement_ready
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
+        declaration: LeanHEP.Topics.StrongCP.primedWaveFunctional
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:46:56Z"
+  - id: "Ai:2024vfa#EQ-02"
+    kind: equation
+    title: Hidden parity in the diagonal basis
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 802
+      line_end: 808
+      latex_label: "eq:hatPPsiprime"
+      snippet_sha256: a83722e80f330021d1399cfe46887fbd271a0013f924f8a64d4434faf1ed677a
+    latex_verbatim: "\\begin{align}\\label{eq:hatPPsiprime}\\begin{aligned}\n \\hat P \\Psi[{\\bf A}]=&\\,\\hat P {\\rm e}^{{\\rm i}(\\theta-\\theta_\\Pi) W[\\mathbf A] }\\Psi'[\\mathbf A] \n %%%\n  ={\\rm e}^{2{\\rm i}(\\theta-\\theta_\\Pi)W[{\\bf A}]} {\\rm e}^{{\\rm i}(\\theta-\\theta_\\Pi)W[\\widetilde U^{(1)}{\\mathbf A}^P] }\\Psi'[\\widetilde U^{(1)}{\\mathbf A}^P]\\\\\n  %%%\n  =&\\,{\\rm e}^{{\\rm i}(\\theta-\\theta_\\Pi)}{\\rm e}^{{\\rm i}(\\theta-\\theta_\\Pi) W[\\mathbf A] }\\Psi'[\\widetilde U^{(1)}{\\mathbf A}^P]\\,.\n\\end{aligned}\\end{align}"
+    mathematical_summary: "The winding shift W[U Aᴾ] = 1 − W[A] factors the hidden action into exp(i θ_eff), the basis phase and Ψ′[U Aᴾ]."
+    assumptions:
+      - "Ai:2024vfa#ASSUMP-01"
+      - "Ai:2024vfa#ASSUMP-02"
+    validity_limits: []
+    formalization_status: statement_ready
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
+        declaration: LeanHEP.Topics.StrongCP.hidden_parity_in_primed_basis
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:46:56Z"
+  - id: "Ai:2024vfa#EQ-03"
+    kind: equation
+    title: Parity eigenvalue and equivalent shifted parity laws
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 809
+      line_end: 812
+      latex_label: "eq:Psi'_P"
+      snippet_sha256: 74de927b972c246a3373b184bc87722e16ab77349e9779d73937abea1679c166
+    latex_verbatim: |-
+      Given Eq.~\eqref{eq:P2diag}, the allowed eigenvalues of $\hat{P}$ are $\pm {\rm e}^{{\rm i}(\theta-\theta_\Pi)}$. In terms of the $\Psi'$, Eq.~\eqref{eq:hatPPsiprime}  means that for  eigenstates of $H$ and $\hat{P}$ one has
+      \begin{align}\label{eq:Psi'_P}
+      \Psi'[\widetilde U^{(1)}{\mathbf A}^P]=\pm \Psi'[{\mathbf A}] \Leftrightarrow \Psi'[{\mathbf A}^P]=\pm \Psi'[(\widetilde U^{(1)P})^{-1}{\bf A}]\,,
+      \end{align}
+    mathematical_summary: A nonzero eigenstate has eigenvalue σ exp(i θ_eff), where σ is +1 or −1. The primed relation under U P is equivalent to ordinary parity with an inverse parity-transformed gauge action.
+    assumptions:
+      - "Ai:2024vfa#ASSUMP-01"
+      - "Ai:2024vfa#ASSUMP-02"
+    validity_limits: []
+    formalization_status: statement_ready
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
+        declaration: LeanHEP.Topics.StrongCP.hidden_parity_eigenvalue
+      - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
+        declaration: LeanHEP.Topics.StrongCP.primed_parity_relations
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:46:56Z"
+    notes: For involutive parity and the representative with (UP)² = 1, (PUP)⁻¹ = U. The shift in L814–816 is then the unit shift in ASSUMP-01.
+  - id: "Ai:2024vfa#EQ-04"
+    kind: equation
+    title: Parity of a general eigenfunctional
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 818
+      line_end: 820
+      latex_label: "eq:Parity_general"
+      snippet_sha256: 12ebcc827f96680e73e1d4bcf170d7c5e3f43a9c4dfc4ee7c9c306b7f953d7f2
+    latex_verbatim: |-
+      \begin{align}\label{eq:Parity_general}
+       \Psi[{\bf A}^P]=\pm{\rm e}^{-{\rm i}(\theta-\theta_\Pi)(1+2W[{\bf A}])}\Psi[(\widetilde U^{(1)P})^{-1}{\bf A}]\quad\text{for general eigenstates of $H,\hat P$.}
+      \end{align}
+    mathematical_summary: "The phase for Ψ[Aᴾ] relative to its gauge-shifted value is σ exp(−i θ_eff (1 + 2 W[A]))."
+    assumptions:
+      - "Ai:2024vfa#ASSUMP-01"
+      - "Ai:2024vfa#ASSUMP-02"
+    validity_limits: []
+    formalization_status: statement_ready
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
+        declaration: LeanHEP.Topics.StrongCP.parity_general
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:46:57Z"
+  - id: "Ai:2024vfa#ASSUMP-03"
+    kind: assumption
+    title: Gauge invariance of physical diagonal states
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 821
+      line_end: 821
+      latex_label: null
+      snippet_sha256: 7c823994b17b2743bd0f4deac3d4f38bf406b8545a633deaf48067435fcfba8d
+    latex_verbatim: "Equation~\\eqref{eq:Parity_general} has a profound implication: the $\\hat P$ symmetry of the Hamiltonian implies that the effect of a parity transformation is equivalent to a rephasing of the wave functional, together with a large gauge transformation.   {Parity conservation can then be seen explicitly when additionally} imposing the constraints on the Hilbert space of Section~\\ref{sec:quantum:constraints} that remove the gauge redundancy and ensure independence of the gauge fixing. As we have seen, the constraints  amount to $\\Psi'$ being invariant under all gauge transformations, in particular under $\\widetilde U^{(1)}$. Then Eqs.~\\eqref{eq:Psi'_P} and \\eqref{eq:Parity_general} lead to"
+    mathematical_summary: For the physical-state parity argument, invariance of Ψ′ under the representative U suffices. The paper imposes invariance under all gauge transformations.
+    assumptions: []
+    validity_limits: []
+    formalization_status: statement_ready
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
+        declaration: LeanHEP.Topics.StrongCP.parity_symmetry_physical
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:46:57Z"
+  - id: "Ai:2024vfa#EQ-05"
+    kind: equation
+    title: Ordinary parity of a physical hidden-parity eigenstate
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 822
+      line_end: 826
+      latex_label: "eq:parity_symmetry_physical"
+      snippet_sha256: d32dd860cdec221544306ed578850f7c8e5b0e1562a3f4d561ebaabe92868a88
+    latex_verbatim: |-
+      \begin{align}\label{eq:parity_symmetry_physical}\begin{aligned}
+       &\Psi'[{\mathbf A}^P]=\pm \Psi'[{\mathbf A}] \quad\text{for physical states, { diagonal} basis},\\
+       %%%%
+       &\Psi[{\mathbf A}^P]=\pm {\rm e}^{-2{\rm i}(\theta-\theta_\Pi)W[{\bf A}]}\Psi[{\bf A}] \quad\text{for physical states, general basis.}
+      \end{aligned}\end{align}
+    mathematical_summary: "On physical states Ψ′[Aᴾ] = σ Ψ′[A], while in the general basis the same sign is accompanied by exp(−2i θ_eff W[A])."
+    assumptions:
+      - "Ai:2024vfa#ASSUMP-01"
+      - "Ai:2024vfa#ASSUMP-02"
+      - "Ai:2024vfa#ASSUMP-03"
+    validity_limits: []
+    formalization_status: statement_ready
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
+        declaration: LeanHEP.Topics.StrongCP.parity_symmetry_physical
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:46:57Z"
