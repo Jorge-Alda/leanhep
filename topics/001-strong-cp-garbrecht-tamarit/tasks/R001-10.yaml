@@ -1,0 +1,25 @@
+id: R001-10
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-10
+excluded_reviewers:
+  - jorge-alda
+excluded_models:
+  - claude-sonnet-5-5
+title: "Blind adversarial review of `T001-10` (Prove 1D rotor finite-β integral contact cancellation & vanishing limit (`Ai:2025quf#EQ-02`))"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-10.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R001_10.lean
+instructions: |-
+  Independent blind adversarial audit of `T001-10` (`track: proof`).
+  Excluded original author(s): @jorge-alda.
+  Excluded exact model(s): claude-sonnet-5-5 (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-10`.
+  2. Perform Stage-1 blind back-translation from stripped code/LaTeX BEFORE reading the public summary, checking what entered as assumptions/fields vs. what Lean derived.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R001_10.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R001-10 --verdict <certified|fault_found> ...`.

@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-13T14:28:41Z`
+- **Last Generated:** `2026-12-13T16:38:20Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -15,8 +15,9 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Explicit Physical Assumptions (`ASSUMP`) | 10 |
 | Validity Limits (`LIMIT`) | 7 |
 | Formal Claims, Definitions & Extensions | 10 |
-| Kernel-Verified / Extended Claims | 4 |
-| Micro-Tasks (`Open / Checkpointed / Completed`) | `11 / 0 / 2` |
+| Proved / Partially Proved Claims (Pending Audit) | 1 |
+| Adversarially Audited / Extended Claims | 0 |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `13 / 2 / 0 / 0` |
 
 ## 2. Locked Literature Sources
 
@@ -55,10 +56,10 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `Ai:2024cnp#EQ-17` | `equation` | [Ai:2024cnp (`reply_to_recents.tex:L125-L129`)](literature/Ai_2024cnp/claims.yaml) | `Ai:2024cnp#ASSUMP-08`, `Ai:2024cnp#ASSUMP-09` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024cnp#EQ-18` | `equation` | [Ai:2024cnp (`reply_to_recents.tex:L131-L134`)](literature/Ai_2024cnp/claims.yaml) | `Ai:2024cnp#ASSUMP-08`, `Ai:2024cnp#ASSUMP-09` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024cnp#CLAIM-06` | `claim` | [Ai:2024cnp (`reply_to_recents.tex:L135-L135`)](literature/Ai_2024cnp/claims.yaml) | `Ai:2024cnp#ASSUMP-08`, `Ai:2024cnp#ASSUMP-09` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
-| `Ai:2024vfa#ASSUMP-01` | `assumption` | [Ai:2024vfa (`torus.tex:L756-L762`)](literature/Ai_2024vfa/claims.yaml) | — | [`CanonicalGaugeParityData`](../../LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean#L26) | ✅ Verified Proof | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2024vfa#ASSUMP-02` | `assumption` | [Ai:2024vfa (`torus.tex:L770-L772`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#ASSUMP-01` | [`CanonicalGaugeParityData`](../../LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean#L26) | ✅ Verified Proof | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2024vfa#DEF-01` | `definition` | [Ai:2024vfa (`torus.tex:L774-L776`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#ASSUMP-01`, `Ai:2024vfa#ASSUMP-02` | [`hiddenParityOp`](../../LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean#L47) | ✅ Verified Proof | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2024vfa#EQ-01` | `equation` | [Ai:2024vfa (`torus.tex:L798-L800`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#ASSUMP-01`, `Ai:2024vfa#ASSUMP-02` | [`hiddenParityOp_sq`](../../LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean#L69) | ✅ Verified Proof | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
+| `Ai:2024vfa#ASSUMP-01` | `assumption` | [Ai:2024vfa (`torus.tex:L756-L762`)](literature/Ai_2024vfa/claims.yaml) | — | [`CanonicalGaugeParityData`](../../LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean#L26) | ⚙️ Hypothesis Field | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
+| `Ai:2024vfa#ASSUMP-02` | `assumption` | [Ai:2024vfa (`torus.tex:L770-L772`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#ASSUMP-01` | [`CanonicalGaugeParityData`](../../LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean#L26) | ⚙️ Hypothesis Field | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
+| `Ai:2024vfa#DEF-01` | `definition` | [Ai:2024vfa (`torus.tex:L774-L776`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#ASSUMP-01`, `Ai:2024vfa#ASSUMP-02` | [`hiddenParityOp`](../../LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean#L47) | 📐 Defined | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
+| `Ai:2024vfa#EQ-01` | `equation` | [Ai:2024vfa (`torus.tex:L798-L800`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#ASSUMP-01`, `Ai:2024vfa#ASSUMP-02` | [`hiddenParityOp_sq`](../../LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean#L69) | 🟠 Proved (Pending Audit) | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
 | `Ai:2025quf#EQ-01` | `equation` | [Ai:2025quf (`clearingcomment.tex:L150-L153`)](literature/Ai_2025quf/claims.yaml) | — | [`rotor_correlator_limit_first_susceptibility_pos`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L71) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
 | `Ai:2025quf#EQ-02` | `equation` | [Ai:2025quf (`clearingcomment.tex:L161-L164`)](literature/Ai_2025quf/claims.yaml) | — | [`rotor_finite_beta_integral_eq_and_tendsto_zero`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L48) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
 | `Ai:2025quf#EQ-03` | `equation` | [Ai:2025quf (`clearingcomment.tex:L200-L202`)](literature/Ai_2025quf/claims.yaml) | — | [`chiral_potential_global_min_at_aligned_xi`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L97) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
@@ -83,21 +84,27 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Task ID | Track | Budget | Status | Target Files | Latest Checkpoint Note |
 | :--- | :--- | :---: | :--- | :--- | :--- |
+| [`R001-04`](tasks/R001-04.yaml) | `review` | `micro` | ⚪ Open | [`R001-04.yaml`](reviews/R001-04.yaml) | — |
+| [`R001-10`](tasks/R001-10.yaml) | `review` | `micro` | ⚪ Open | [`R001-10.yaml`](reviews/R001-10.yaml), [`R001_10.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_10.lean) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | ⚪ Open | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
 | [`T001-02`](tasks/T001-02.yaml) | `literature` | `micro` | ⚪ Open | [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
 | [`T001-03`](tasks/T001-03.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
-| [`T001-04`](tasks/T001-04.yaml) | `literature` | `micro` | ✅ Completed | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml), [`claims.yaml`](literature/Ai_2025quf/claims.yaml) | — |
+| [`T001-04`](tasks/T001-04.yaml) | `literature` | `micro` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml), [`claims.yaml`](literature/Ai_2025quf/claims.yaml) | — |
 | [`T001-05`](tasks/T001-05.yaml) | `statement` | `micro` | ⚪ Open | [`SubvolumeConvolution.lean`](../../LeanHEP/Topics/StrongCP/Claims/SubvolumeConvolution.lean) | — |
 | [`T001-06`](tasks/T001-06.yaml) | `statement` | `standard` | ⚪ Open | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
 | [`T001-07`](tasks/T001-07.yaml) | `proof` | `micro` | ⚪ Open | [`OrderOfLimits.lean`](../../LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean) | — |
 | [`T001-08`](tasks/T001-08.yaml) | `proof` | `standard` | ⚪ Open | [`OrderOfLimits.lean`](../../LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean) | — |
 | [`T001-09`](tasks/T001-09.yaml) | `proof` | `micro` | ⚪ Open | [`OrderOfLimits.lean`](../../LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean) | — |
-| [`T001-10`](tasks/T001-10.yaml) | `proof` | `micro` | ✅ Completed | [`RotorAndChiralEFT.lean`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean) | — |
+| [`T001-10`](tasks/T001-10.yaml) | `proof` | `micro` | 🔍 Pending Adversarial Audit | [`RotorAndChiralEFT.lean`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean) | — |
 | [`T001-11`](tasks/T001-11.yaml) | `proof` | `micro` | ⚪ Open | [`RotorAndChiralEFT.lean`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean) | — |
 | [`T001-12`](tasks/T001-12.yaml) | `extension` | `micro` | ⚪ Open | [`RotorAndChiralEFT.lean`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean) | — |
 | [`T001-13`](tasks/T001-13.yaml) | `extension` | `standard` | ⚪ Open | [`LimitNoncommutativityModel.lean`](../../LeanHEP/Topics/StrongCP/Extensions/LimitNoncommutativityModel.lean) | — |
 
-## 5. Recent Signed Contributions
+## 5. Independent Adversarial Reviews
+
+_No adversarial reviews merged yet. Claim an open `R...` review task to audit a submitted contribution!_
+
+## 6. Recent Signed Contributions
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |

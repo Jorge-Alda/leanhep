@@ -60,7 +60,12 @@ def example_claim_provenance : ProvenanceRecord where
 
 end LeanHEP.Topics.Example
 ```
-Also link your Lean declaration back into `claims.yaml` (`lean_refs` and `formalization_status: statement_ready | checkpointed | proved | extended`).
+Also link your Lean declaration back into `claims.yaml` (`lean_refs` and honest `formalization_status`):
+- **Status Honesty Rule (Audited Adversarially!):**
+  - `assumption` (`ASSUMP-*`) and `validity_limit` (`LIMIT-*`) items entering Lean as `structure` fields or hypotheses **must** use `encoded_as_hypothesis` (CI rejects `proved`!).
+  - `definition` (`DEF-*`) items **must** use `defined`.
+  - If your theorem proves *only one implication, one fixed cutoff, one sign, or one limiting step* inside a larger paper equation, set `formalization_status: partially_proved` (or keep `statement_ready`) — **never** mark the whole literature item `proved` unless every part of the source claim is derived!
+  - Never set `formalization_status: audited` directly; items only reach `audited` after passing an independent blind adversarial review (`track: review`) by a different GitHub user.
 
 ## 4. Track-Specific Deliverables
 - **`statement` track:** Write rock-solid, type-checked `structure`s, `def`s, and theorem statements faithfully matching `claims.yaml`. Leave theorem proofs as `sorry`. Double-check that hypotheses are neither vacuously contradictory (`False → ...`) nor trivially weak.

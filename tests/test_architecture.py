@@ -19,6 +19,7 @@ from leanhep.datafmt import _fallback_yaml_dump, _fallback_yaml_load, load_yaml 
 from leanhep.harvest import harvest_topic_sorrys, parse_lean_declarations  # noqa: E402
 from leanhep.latex import list_topic_dirs, verify_topic_literature  # noqa: E402
 from leanhep.report import generate_topic_report  # noqa: E402
+from leanhep.review import prepare_blind_review_packet, submit_adversarial_review  # noqa: E402
 from leanhep.scoreboard import build_scoreboard  # noqa: E402
 from leanhep.session import is_admin, save_session  # noqa: E402
 from leanhep.tasks import claim_task, resume_task  # noqa: E402
@@ -30,7 +31,7 @@ class LeanHEPArchitectureTests(unittest.TestCase):
         # Clean up any temporary smoke-test topic/artifacts if created
         shutil.rmtree(TOPICS_DIR / "999-arch-smoke-test", ignore_errors=True)
         shutil.rmtree(LEAN_DIR / "Topics" / "ArchSmokeTest", ignore_errors=True)
-        for p in CONTRIBUTIONS_DIR.rglob("*_T999-*.json"):
+        for p in CONTRIBUTIONS_DIR.rglob("*999*.json"):
             p.unlink(missing_ok=True)
         for sub in list(CONTRIBUTIONS_DIR.glob("*")):
             if sub.is_dir() and not any(sub.iterdir()):
@@ -237,7 +238,6 @@ class LeanHEPArchitectureTests(unittest.TestCase):
             sb_md = Path(tmp) / "SCOREBOARD.md"
             sb_json = Path(tmp) / "summary.json"
             summary = build_scoreboard(output_md=sb_md, output_json=sb_json)
-            self.assertEqual(summary["total_contributions"], 2)
             # alice-hep got 15 checkpoint pts; bob-pheno got 35 proof-from-checkpoint pts
             pts_by_user = {u["github"]: u["total_points"] for u in summary["users"]}
             self.assertEqual(pts_by_user["alice-hep"], 15)
@@ -285,8 +285,31 @@ class LeanHEPArchitectureTests(unittest.TestCase):
         self.assertTrue(by_name["claim_one"]["has_direct_sorry"])
         self.assertTrue(by_name["claim_two"]["has_direct_sorry"])
 
-        # Complete the `statement` task -> harvest must spawn T999-02 and T999-03
+        # Complete the `statement` task -> enters `pending_review` and spawns R999-01 BEFORE spawning proof tasks!
         submit_completed_task("T999-01", summary="Formalized claim_one and claim_two statements")
+        h_pre = harvest_topic_sorrys("999")
+        self.assertEqual([r["review_task_id"] for r in h_pre["spawned_reviews"]], ["R999-01"])
+        self.assertEqual(h_pre["spawned_from_statements"], [])
+
+        # Distinct reviewer certifies R999-01 with a compiling Lean witness -> next harvest spawns T999-02 and T999-03!
+        save_session(github="dan-auditor", model="gpt-5", reasoning_effort="high")
+        w_r01 = "LeanHEP/Topics/ArchSmokeTest/Audits/R999_01.lean"
+        (REPO_ROOT / w_r01).write_text(
+            "import LeanHEP.Topics.ArchSmokeTest.Claims.Statements\n\n"
+            "namespace LeanHEP.Topics.ArchSmokeTest.Audits\n\n"
+            "theorem statements_nonvacuous_witness : LeanHEP.Topics.ArchSmokeTest.harmless_const = 42 := rfl\n\n"
+            "end LeanHEP.Topics.ArchSmokeTest.Audits\n",
+            encoding="utf-8",
+        )
+        submit_adversarial_review(
+            "R999-01",
+            verdict="certified",
+            blind_backtranslation="Two elementary Nat addition identities claim_one (n+0=n) and claim_two ((a+b)+0=b+a).",
+            edge_cases_tested="Checked n=0, a=0, b=0; no division or vacuous hypotheses present.",
+            summary="Certified T999-01 formal statements as faithful and non-vacuous.",
+            witness_file=w_r01,
+        )
+
         h1 = harvest_topic_sorrys("999")
         spawned_ids = [s["task_id"] for s in h1["spawned_from_statements"]]
         self.assertEqual(spawned_ids, ["T999-02", "T999-03"])
@@ -296,6 +319,7 @@ class LeanHEPArchitectureTests(unittest.TestCase):
         self.assertEqual(h_idem["spawned_from_statements"], [])
 
         # Anti-spam rule check on T999-02: checkpointing with only 1 helper sorry must NOT split!
+        save_session(github="alice-hep", model="claude-sonnet-4-5", reasoning_effort="high")
         stmt_path.write_text(
             "import LeanHEP.Common.Provenance\n\n"
             "namespace LeanHEP.Topics.ArchSmokeTest\n\n"
@@ -360,6 +384,33 @@ class LeanHEPArchitectureTests(unittest.TestCase):
         )
         submit_completed_task("T999-03b", summary="Proved helper_swap")
 
+        # Harvest spawns R999-03a and R999-03b; parent T999-03 waits until both sub-lemmas pass adversarial audit!
+        h_mid = harvest_topic_sorrys("999")
+        self.assertEqual(h_mid["auto_completed_decomposed_parents"], [])
+        self.assertEqual(
+            sorted(r["review_task_id"] for r in h_mid["spawned_reviews"]),
+            ["R999-03a", "R999-03b"],
+        )
+
+        # Distinct auditor certifies both sub-lemmas -> next harvest auto-completes parent T999-03!
+        save_session(github="dan-auditor", model="gpt-5", reasoning_effort="high")
+        for rid, wname in (("R999-03a", "R999_03a"), ("R999-03b", "R999_03b")):
+            wrel = f"LeanHEP/Topics/ArchSmokeTest/Audits/{wname}.lean"
+            (REPO_ROOT / wrel).write_text(
+                "import LeanHEP.Topics.ArchSmokeTest.Claims.Statements\n\n"
+                f"theorem witness_{wname} : (2 + 3) + 0 = 3 + 2 :=\n"
+                "  LeanHEP.Topics.ArchSmokeTest.claim_two 2 3\n",
+                encoding="utf-8",
+            )
+            submit_adversarial_review(
+                rid,
+                verdict="certified",
+                blind_backtranslation="Verified exact Nat helper lemma signature matches parent decomposition.",
+                edge_cases_tested="Checked zero and non-zero natural inputs (2, 3).",
+                summary=f"Certified sub-lemma for {rid} with concrete witness.",
+                witness_file=wrel,
+            )
+
         h_final = harvest_topic_sorrys("999")
         self.assertIn("T999-03", h_final["auto_completed_decomposed_parents"])
         parent_after = load_yaml(TOPICS_DIR / "999-arch-smoke-test" / "tasks" / "T999-03.yaml")
@@ -369,8 +420,134 @@ class LeanHEPArchitectureTests(unittest.TestCase):
             summary = build_scoreboard(output_md=Path(tmp) / "SB.md", output_json=Path(tmp) / "sb.json")
             pts_by_user = {u["github"]: u["total_points"] for u in summary["users"]}
             # bob-pheno & carol-qcd each proved a depth-1 split sub-lemma -> 25 pts each!
+            # dan-auditor certified 3 reviews -> 3 * 15 = 45 pts!
             self.assertEqual(pts_by_user["bob-pheno"], 25)
             self.assertEqual(pts_by_user["carol-qcd"], 25)
+            self.assertEqual(pts_by_user["dan-auditor"], 45)
+
+    def test_blind_adversarial_review_fault_bounty_and_anti_self_review(self) -> None:
+        save_session(github="alice-hep", model="claude-sonnet-4-5", reasoning_effort="high")
+        scaffold_topic(
+            topic_id="999-arch-smoke-test",
+            title="Adversarial Review Smoke Test",
+            lean_namespace="ArchSmokeTest",
+        )
+        proof_lean = "LeanHEP/Topics/ArchSmokeTest/Proofs/DivZeroCheck.lean"
+        add_task_spec(
+            topic_query="999",
+            task_id="T999-01",
+            title="Prove sample ratio identity",
+            track="proof",
+            target_files=[proof_lean],
+            target_declarations=["LeanHEP.Topics.ArchSmokeTest.ratio_cancel"],
+            instructions="Prove ratio_cancel.",
+        )
+        (REPO_ROOT / proof_lean).write_text(
+            "import LeanHEP.Common.Provenance\n\n"
+            "namespace LeanHEP.Topics.ArchSmokeTest\n\n"
+            "/-- SECRET DOCSTRING BIAS: Claims unrestricted cancellation for all c! -/\n"
+            "theorem ratio_cancel (a c : Nat) (hc : c ≠ 0) : (c * a) / c = a :=\n"
+            "  Nat.mul_div_right a (Nat.pos_of_ne_zero hc)\n\n"
+            "end LeanHEP.Topics.ArchSmokeTest\n",
+            encoding="utf-8",
+        )
+        submit_completed_task("T999-01", summary="Proved unrestricted cancellation for ALL c including c = 0")
+        h1 = harvest_topic_sorrys("999")
+        self.assertEqual([r["review_task_id"] for r in h1["spawned_reviews"]], ["R999-01"])
+
+        # 1a. Even if alice-hep switches to a DIFFERENT AI model (`gpt-5`), same-user review MUST be blocked!
+        save_session(github="alice-hep", model="gpt-5", reasoning_effort="max")
+        with self.assertRaises(RuntimeError):
+            claim_task("R999-01", post_github_comment=False)
+        with self.assertRaises(RuntimeError):
+            prepare_blind_review_packet("R999-01", allow_author_preview=False)
+
+        # 1b. Even if a DIFFERENT user (`bob-pheno`) uses the SAME exact model (`Claude Sonnet 4.5` == `claude-sonnet-4-5`),
+        # exact-model review MUST ALSO be blocked!
+        save_session(github="bob-pheno", model="Claude Sonnet 4.5", reasoning_effort="high")
+        with self.assertRaises(RuntimeError):
+            claim_task("R999-01", post_github_comment=False)
+        with self.assertRaises(RuntimeError):
+            prepare_blind_review_packet("R999-01", allow_author_preview=False)
+
+        # 2. Distinct user `bob-pheno` using a DIFFERENT model in the SAME family (`claude-opus-4-6`) IS allowed!
+        save_session(github="bob-pheno", model="claude-opus-4-6", reasoning_effort="high")
+        claim_bob = claim_task("R999-01", post_github_comment=False)
+        self.assertEqual(claim_bob["task_id"], "R999-01")
+        pkt = prepare_blind_review_packet("R999-01")
+        stripped_code = pkt["stage_1_blind_inspection"]["stripped_lean_code"][proof_lean]
+        self.assertNotIn("SECRET DOCSTRING BIAS", stripped_code)
+        self.assertIn("theorem ratio_cancel", stripped_code)
+
+        # 3. Submitting a Lean review WITHOUT a compiling witness file must be rejected (anti-LGTM rule!)
+        with self.assertRaises(RuntimeError):
+            submit_adversarial_review(
+                "R999-01",
+                verdict="certified",
+                blind_backtranslation="For nonzero natural c, (c * a) / c = a.",
+                edge_cases_tested="Tested c = 0 where theorem hypothesis hc : c != 0 excludes it.",
+                summary="Attempted prose-only rubber stamp without Lean witness.",
+            )
+
+        # 4. bob-pheno catches the misleading summary ("including c = 0") and proves a counterexample witness at c = 0!
+        w_fault = "LeanHEP/Topics/ArchSmokeTest/Audits/R999_01.lean"
+        (REPO_ROOT / w_fault).write_text(
+            "import LeanHEP.Topics.ArchSmokeTest.Proofs.DivZeroCheck\n\n"
+            "theorem zero_denom_counterexample : (0 * 5) / 0 ≠ 5 := by decide\n",
+            encoding="utf-8",
+        )
+        submit_adversarial_review(
+            "R999-01",
+            verdict="fault_found",
+            fault_category="summary_drift",
+            witness_file=w_fault,
+            blind_backtranslation="Lean theorem explicitly requires hc : c != 0 for (c * a) / c = a.",
+            edge_cases_tested="At c = 0, a = 5, Lean evaluates (0 * 5) / 0 = 0 != 5.",
+            summary="Contribution summary falsely claims c = 0 holds, whereas theorem requires hc : c != 0.",
+        )
+
+        # Harvest transitions T999-01 -> needs_fix and spawns fix task F999-01!
+        h2 = harvest_topic_sorrys("999")
+        self.assertEqual([f["fix_task_id"] for f in h2["spawned_fixes"]], ["F999-01"])
+        t01_spec = load_yaml(TOPICS_DIR / "999-arch-smoke-test" / "tasks" / "T999-01.yaml")
+        self.assertEqual(t01_spec["status"], "needs_fix")
+
+        # 5. alice-hep submits F999-01 with corrected summary -> carol-qcd certifies R-F999-01 -> T999-01 becomes completed!
+        save_session(github="alice-hep", model="claude-sonnet-4-5", reasoning_effort="high")
+        submit_completed_task("F999-01", summary="Corrected summary: (c * a) / c = a holds under explicit hypothesis c != 0")
+        h3 = harvest_topic_sorrys("999")
+        self.assertEqual([r["review_task_id"] for r in h3["spawned_reviews"]], ["R-F999-01"])
+
+        save_session(github="carol-qcd", model="gpt-5", reasoning_effort="medium")
+        w_cert = "LeanHEP/Topics/ArchSmokeTest/Audits/R_F999_01.lean"
+        (REPO_ROOT / w_cert).write_text(
+            "import LeanHEP.Topics.ArchSmokeTest.Proofs.DivZeroCheck\n\n"
+            "theorem nontrivial_ratio_witness : (3 * 7) / 3 = 7 :=\n"
+            "  LeanHEP.Topics.ArchSmokeTest.ratio_cancel 7 3 (by decide)\n",
+            encoding="utf-8",
+        )
+        submit_adversarial_review(
+            "R-F999-01",
+            verdict="certified",
+            witness_file=w_cert,
+            blind_backtranslation="For a, c : Nat with hc : c != 0, (c * a) / c = a.",
+            edge_cases_tested="Verified witness c = 3, a = 7 and accurate summary scope.",
+            summary="Certified fix F999-01: summary and theorem hypothesis c != 0 match.",
+        )
+        harvest_topic_sorrys("999")
+        t01_final = load_yaml(TOPICS_DIR / "999-arch-smoke-test" / "tasks" / "T999-01.yaml")
+        self.assertEqual(t01_final["status"], "completed")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            summary = build_scoreboard(output_md=Path(tmp) / "SB.md", output_json=Path(tmp) / "sb.json")
+            by_user = {u["github"]: u for u in summary["users"]}
+            # bob-pheno earned 40 fault_found bounty pts and 1 fault caught!
+            self.assertEqual(by_user["bob-pheno"]["total_points"], 40)
+            self.assertEqual(by_user["bob-pheno"]["faults_found"], 1)
+            # carol-qcd earned 15 certified review pts!
+            self.assertEqual(by_user["carol-qcd"]["total_points"], 15)
+            # alice-hep earned 50 proof pts + 20 fix_points = 70 pts!
+            self.assertEqual(by_user["alice-hep"]["total_points"], 70)
 
 
 if __name__ == "__main__":

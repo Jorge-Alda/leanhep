@@ -25,7 +25,14 @@ tracks:
     base_points: 50
     from_checkpoint_points: 35
     split_sublemma_points: 25
+    fix_points: 20
 
   extension:
     description: "Beyond-the-paper formalization: solvable toy-model instantiations, new corollaries, or counterexamples to relaxed validity limits"
     base_points: 60
+    fix_points: 25
+
+  review:
+    description: "Independent blind adversarial review by a distinct GitHub user (type back-translation + compiling Lean witness or verified fault discovery)"
+    certified_points: 15
+    fault_found_points: 40

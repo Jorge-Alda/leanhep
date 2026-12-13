@@ -15,9 +15,13 @@ from .tasks import effective_task_status, iter_all_tasks, load_task_checkpoints
 
 STATUS_BADGE = {
     "extracted": "📄 Extracted",
+    "encoded_as_hypothesis": "⚙️ Hypothesis Field",
+    "defined": "📐 Defined",
     "statement_ready": "🔵 Formal Statement",
     "checkpointed": "🟡 Checkpointed",
-    "proved": "✅ Verified Proof",
+    "partially_proved": "🌗 Partially Proved",
+    "proved": "🟠 Proved (Pending Audit)",
+    "audited": "✅ Audited Proof",
     "extended": "🧪 Extended",
 }
 
@@ -26,7 +30,9 @@ TASK_BADGE = {
     "claimed": "🟠 Claimed",
     "checkpointed": "🟡 Checkpointed",
     "decomposed": "🔀 Split into Sub-Tasks",
-    "completed": "✅ Completed",
+    "pending_review": "🔍 Pending Adversarial Audit",
+    "needs_fix": "🚨 Fault Found (Needs Fix)",
+    "completed": "✅ Audited & Completed",
 }
 
 
@@ -72,7 +78,15 @@ def generate_topic_report(topic_query: str) -> Path:
 
     # Collect tasks & checkpoints
     tasks_info = iter_all_tasks(topic_dir.name)
-    task_counts = {"open": 0, "claimed": 0, "checkpointed": 0, "decomposed": 0, "completed": 0}
+    task_counts = {
+        "open": 0,
+        "claimed": 0,
+        "checkpointed": 0,
+        "decomposed": 0,
+        "pending_review": 0,
+        "needs_fix": 0,
+        "completed": 0,
+    }
     for _, _, spec in tasks_info:
         st, _ = effective_task_status(topic_dir, spec, check_github=False)
         task_counts[st] = task_counts.get(st, 0) + 1
@@ -101,7 +115,8 @@ def generate_topic_report(topic_query: str) -> Path:
     assump_count = sum(1 for _, c in all_claims if c.get("kind") == "assumption")
     limit_count = sum(1 for _, c in all_claims if c.get("kind") == "validity_limit")
     claim_count = sum(1 for _, c in all_claims if c.get("kind") in ("claim", "definition", "extension"))
-    proved_claims = sum(1 for _, c in all_claims if c.get("formalization_status") in ("proved", "extended"))
+    proved_claims = sum(1 for _, c in all_claims if c.get("formalization_status") in ("partially_proved", "proved"))
+    audited_claims = sum(1 for _, c in all_claims if c.get("formalization_status") in ("audited", "extended"))
 
     lines.append("## 1. Progress Snapshot")
     lines.append("")
@@ -112,10 +127,12 @@ def generate_topic_report(topic_query: str) -> Path:
     lines.append(f"| Explicit Physical Assumptions (`ASSUMP`) | {assump_count} |")
     lines.append(f"| Validity Limits (`LIMIT`) | {limit_count} |")
     lines.append(f"| Formal Claims, Definitions & Extensions | {claim_count} |")
-    lines.append(f"| Kernel-Verified / Extended Claims | {proved_claims} |")
+    lines.append(f"| Proved / Partially Proved Claims (Pending Audit) | {proved_claims} |")
+    lines.append(f"| Adversarially Audited / Extended Claims | {audited_claims} |")
     lines.append(
-        f"| Micro-Tasks (`Open / Checkpointed / Completed`) | "
-        f"`{task_counts.get('open', 0)} / {task_counts.get('checkpointed', 0)} / {task_counts.get('completed', 0)}` |"
+        f"| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | "
+        f"`{task_counts.get('open', 0)} / {task_counts.get('pending_review', 0)} / "
+        f"{task_counts.get('needs_fix', 0)} / {task_counts.get('completed', 0)}` |"
     )
     lines.append("")
 
@@ -210,8 +227,40 @@ def generate_topic_report(topic_query: str) -> Path:
                 _write_task_checkpoint_report(topic_dir, spec, ckpts)
     lines.append("")
 
-    # Section 5: Signed Contributions Log
-    lines.append("## 5. Recent Signed Contributions")
+    # Section 5: Adversarial Reviews Log
+    rev_dir = topic_dir / "reviews"
+    topic_reviews: list[tuple[Path, dict[str, Any]]] = []
+    if rev_dir.is_dir():
+        for rpath in sorted(rev_dir.glob("*.yaml"), reverse=True):
+            rrec = load_yaml(rpath, default={}) or {}
+            if rrec:
+                topic_reviews.append((rpath, rrec))
+
+    lines.append("## 5. Independent Adversarial Reviews")
+    lines.append("")
+    if not topic_reviews:
+        lines.append("_No adversarial reviews merged yet. Claim an open `R...` review task to audit a submitted contribution!_")
+    else:
+        lines.append("| Review ID | Target Task | Verdict | Witness / Counterexample | Reviewer (`Model`, `Effort`) | Summary |")
+        lines.append("| :--- | :--- | :--- | :--- | :--- | :--- |")
+        for rpath, rrec in topic_reviews:
+            rid = rrec.get("review_task_id", rpath.stem)
+            rlink = _rel_link(topic_dir, rpath.relative_to(REPO_ROOT).as_posix())
+            vraw = str(rrec.get("verdict", ""))
+            fcat = rrec.get("fault_category")
+            vbadge = "✅ Certified" if vraw == "certified" else f"🚨 Fault (`{fcat}`)"
+            wf = rrec.get("witness_file")
+            wcol = f"[`{Path(wf).name}`]({_rel_link(topic_dir, wf)})" if wf else "—"
+            rsig = rrec.get("reviewer") or {}
+            rwho = f"@{rsig.get('github', '?')} (`{rsig.get('model', '?')}`, `{rsig.get('reasoning_effort', '?')}`)"
+            lines.append(
+                f"| [`{rid}`]({rlink}) | `{rrec.get('reviewed_task_id')}` | {vbadge} | {wcol} | "
+                f"{rwho} | {str(rrec.get('summary', '')).replace('|', '/')} |"
+            )
+    lines.append("")
+
+    # Section 6: Signed Contributions Log
+    lines.append("## 6. Recent Signed Contributions")
     lines.append("")
     if not topic_contribs:
         lines.append("_No contributions merged for this topic yet._")

@@ -13,7 +13,7 @@ from .constants import ACTIVE_TASK_FILE, BUDGET_TIERS, CLAIM_LEASE_HOURS, CONTRI
 from .datafmt import dump_json, load_json, load_yaml
 from .latex import list_topic_dirs, resolve_topic_dir
 from .onboard import augmented_env
-from .session import load_session, normalize_github_handle, require_session, utc_now_iso
+from .session import load_session, normalize_github_handle, normalize_model_slug, require_session, utc_now_iso
 
 CLAIM_COMMENT_RE = re.compile(
     r"^\s*/claim\s+@?([A-Za-z0-9-]+)(?:\s*\|\s*model:\s*([^|\n]+))?(?:\s*\|\s*effort:\s*([^|\n]+))?",
@@ -131,6 +131,104 @@ def query_github_issue_lease(issue_number: int | None) -> dict[str, Any] | None:
     return {"issue_closed": False, "active_claimant": None}
 
 
+def load_task_reviews(topic_dir: Path, reviewed_task_id: str) -> list[dict[str, Any]]:
+    rev_dir = topic_dir / "reviews"
+    if not rev_dir.is_dir():
+        return []
+    target = reviewed_task_id.strip().lower()
+    out: list[dict[str, Any]] = []
+    for p in sorted(rev_dir.glob("*.yaml")):
+        rec = load_yaml(p, default={}) or {}
+        if str(rec.get("reviewed_task_id", "")).strip().lower() == target:
+            rec["_file"] = p.name
+            out.append(rec)
+    out.sort(key=lambda r: str(r.get("created_at", "")))
+    return out
+
+
+def collect_task_authors(topic_dir: Path, task_id: str) -> set[str]:
+    """Return lowercase GitHub handles of all contributors who authored or checkpointed `task_id` (or its fix lineage)."""
+    visited: set[str] = set()
+    authors: set[str] = set()
+    queue = [task_id.strip()]
+
+    while queue:
+        cur_id = queue.pop(0)
+        cur_low = cur_id.lower()
+        if cur_low in visited:
+            continue
+        visited.add(cur_low)
+
+        # Check task YAML for explicit lineage or excluded_reviewers
+        tfile = topic_dir / "tasks" / f"{cur_id}.yaml"
+        if tfile.is_file():
+            tspec = load_yaml(tfile, default={}) or {}
+            for ex in tspec.get("excluded_reviewers") or []:
+                h = normalize_github_handle(str(ex)).lower()
+                if h:
+                    authors.add(h)
+            for linked_key in ("reviews_task", "fixes_task"):
+                if tspec.get(linked_key):
+                    queue.append(str(tspec[linked_key]))
+
+        # Check contributions/**/*.json
+        if CONTRIBUTIONS_DIR.exists():
+            for cpath in CONTRIBUTIONS_DIR.rglob("*.json"):
+                rec = load_json(cpath)
+                if isinstance(rec, dict) and str(rec.get("task_id", "")).lower() == cur_low:
+                    gh = normalize_github_handle(str((rec.get("signature") or {}).get("github", ""))).lower()
+                    if gh:
+                        authors.add(gh)
+
+        # Check checkpoints/<cur_id>/*.yaml
+        for ck in load_task_checkpoints(topic_dir, cur_id):
+            gh = normalize_github_handle(str((ck.get("signature") or {}).get("github", ""))).lower()
+            if gh:
+                authors.add(gh)
+
+    return authors
+
+
+def collect_task_models(topic_dir: Path, task_id: str) -> set[str]:
+    """Return normalized model slugs of all AI models that authored or checkpointed `task_id` (or its fix lineage)."""
+    visited: set[str] = set()
+    models: set[str] = set()
+    queue = [task_id.strip()]
+
+    while queue:
+        cur_id = queue.pop(0)
+        cur_low = cur_id.lower()
+        if cur_low in visited:
+            continue
+        visited.add(cur_low)
+
+        tfile = topic_dir / "tasks" / f"{cur_id}.yaml"
+        if tfile.is_file():
+            tspec = load_yaml(tfile, default={}) or {}
+            for em in tspec.get("excluded_models") or []:
+                ms = normalize_model_slug(str(em))
+                if ms:
+                    models.add(ms)
+            for linked_key in ("reviews_task", "fixes_task"):
+                if tspec.get(linked_key):
+                    queue.append(str(tspec[linked_key]))
+
+        if CONTRIBUTIONS_DIR.exists():
+            for cpath in CONTRIBUTIONS_DIR.rglob("*.json"):
+                rec = load_json(cpath)
+                if isinstance(rec, dict) and str(rec.get("task_id", "")).lower() == cur_low:
+                    ms = normalize_model_slug(str((rec.get("signature") or {}).get("model", "")))
+                    if ms:
+                        models.add(ms)
+
+        for ck in load_task_checkpoints(topic_dir, cur_id):
+            ms = normalize_model_slug(str((ck.get("signature") or {}).get("model", "")))
+            if ms:
+                models.add(ms)
+
+    return models
+
+
 def has_completed_contribution(task_id: str) -> bool:
     if not CONTRIBUTIONS_DIR.exists():
         return False
@@ -146,37 +244,88 @@ def has_completed_contribution(task_id: str) -> bool:
     return False
 
 
+def latest_completed_contribution(task_id: str) -> dict[str, Any] | None:
+    if not CONTRIBUTIONS_DIR.exists():
+        return None
+    target = task_id.strip().lower()
+    matches: list[dict[str, Any]] = []
+    for cpath in CONTRIBUTIONS_DIR.rglob("*.json"):
+        rec = load_json(cpath)
+        if (
+            isinstance(rec, dict)
+            and str(rec.get("task_id", "")).lower() == target
+            and rec.get("status") == "complete"
+        ):
+            matches.append(rec)
+    if not matches:
+        return None
+    matches.sort(key=lambda r: str(r.get("created_at", "")))
+    return matches[-1]
+
+
 def effective_task_status(topic_dir: Path, spec: dict[str, Any], check_github: bool = False) -> tuple[str, dict[str, Any]]:
     raw_status = str(spec.get("status", "open")).lower()
     tid = str(spec["id"])
+    track = str(spec.get("track", "proof")).lower()
     checkpoints = load_task_checkpoints(topic_dir, tid)
+    reviews = load_task_reviews(topic_dir, tid)
     meta: dict[str, Any] = {
         "checkpoint_count": len(checkpoints),
         "latest_checkpoint": checkpoints[-1] if checkpoints else None,
+        "review_count": len(reviews),
+        "latest_review": reviews[-1] if reviews else None,
         "lease": None,
         "child_tasks": spec.get("child_tasks") or [],
     }
-    if raw_status == "completed" or has_completed_contribution(tid):
-        return "completed", meta
 
-    if raw_status == "decomposed":
-        children = spec.get("child_tasks") or []
-        if children:
-            all_done = True
-            for cid in children:
-                cfile = topic_dir / "tasks" / f"{cid}.yaml"
-                if not cfile.is_file():
-                    all_done = False
-                    break
-                cspec = load_yaml(cfile, default={}) or {}
-                cspec.setdefault("id", cid)
-                cst, _ = effective_task_status(topic_dir, cspec, check_github=False)
-                if cst != "completed":
-                    all_done = False
-                    break
-            if all_done:
+    # Review tasks themselves complete directly upon submission (no infinite meta-review regress)
+    if track == "review":
+        rev_record_file = topic_dir / "reviews" / f"{tid}.yaml"
+        if raw_status == "completed" or rev_record_file.is_file() or has_completed_contribution(tid):
+            return "completed", meta
+    else:
+        # Primary / Fix tasks require an independent `certified` adversarial review to reach `completed`!
+        if reviews:
+            verdict = str(reviews[-1].get("verdict", "")).lower()
+            if verdict == "certified":
                 return "completed", meta
-        return "decomposed", meta
+            if verdict == "fault_found":
+                # Check if a downstream fix task has already been certified
+                fix_tasks = spec.get("fix_tasks") or []
+                if fix_tasks:
+                    last_fix_id = str(fix_tasks[-1])
+                    fix_file = topic_dir / "tasks" / f"{last_fix_id}.yaml"
+                    if fix_file.is_file():
+                        fspec = load_yaml(fix_file, default={}) or {}
+                        fspec.setdefault("id", last_fix_id)
+                        fst, _ = effective_task_status(topic_dir, fspec, check_github=False)
+                        if fst == "completed":
+                            return "completed", meta
+                return "needs_fix", meta
+
+        if raw_status == "decomposed":
+            children = spec.get("child_tasks") or []
+            if children:
+                all_done = True
+                for cid in children:
+                    cfile = topic_dir / "tasks" / f"{cid}.yaml"
+                    if not cfile.is_file():
+                        all_done = False
+                        break
+                    cspec = load_yaml(cfile, default={}) or {}
+                    cspec.setdefault("id", cid)
+                    cst, _ = effective_task_status(topic_dir, cspec, check_github=False)
+                    if cst != "completed":
+                        all_done = False
+                        break
+                if all_done:
+                    return "completed", meta
+            return "decomposed", meta
+
+        if has_completed_contribution(tid) or raw_status in ("pending_review", "completed"):
+            return "pending_review", meta
+        if raw_status == "needs_fix":
+            return "needs_fix", meta
 
     if check_github and spec.get("github_issue"):
         lease = query_github_issue_lease(int(spec["github_issue"]))
@@ -223,6 +372,21 @@ def list_tasks(
         if track and task_track != track:
             continue
 
+        # In actionable view, hide review tasks that the active contributor OR active exact model authored
+        if status_filter == "actionable" and task_track == "review" and sess:
+            reviewed_tid = str(spec.get("reviews_task", ""))
+            excluded_users = collect_task_authors(tdir, reviewed_tid) if reviewed_tid else set()
+            for ex in spec.get("excluded_reviewers") or []:
+                excluded_users.add(normalize_github_handle(str(ex)).lower())
+            if sess.get("github") and normalize_github_handle(str(sess["github"])).lower() in excluded_users:
+                continue
+
+            excluded_models = collect_task_models(tdir, reviewed_tid) if reviewed_tid else set()
+            for em in spec.get("excluded_models") or []:
+                excluded_models.add(normalize_model_slug(str(em)))
+            if sess.get("model") and normalize_model_slug(str(sess["model"])) in excluded_models:
+                continue
+
         task_budget = str(spec.get("budget_tier", "micro"))
         if target_budget and _budget_rank(task_budget) > _budget_rank(target_budget):
             continue
@@ -254,13 +418,46 @@ def claim_task(task_id: str, post_github_comment: bool = True) -> dict[str, Any]
     status, meta = effective_task_status(tdir, spec, check_github=post_github_comment)
 
     if status == "completed":
-        raise RuntimeError(f"Task {spec['id']} is already completed.")
+        raise RuntimeError(f"Task {spec['id']} is already audited and completed.")
+    if status == "pending_review":
+        raise RuntimeError(
+            f"Task {spec['id']} is already submitted and awaiting independent adversarial review. "
+            f"A distinct contributor should claim its `R...` review task instead!"
+        )
+    if status == "needs_fix":
+        fix_list = ", ".join(spec.get("fix_tasks") or []) or "its spawned F... fix task"
+        raise RuntimeError(
+            f"Task {spec['id']} had a fault discovered during adversarial review; claim {fix_list} to resolve it."
+        )
     if status == "decomposed":
         children = ", ".join(spec.get("child_tasks") or [])
         raise RuntimeError(
             f"Task {spec['id']} was decomposed into parallel sub-lemma micro-tasks ({children}). "
             f"Claim one of those child tasks instead!"
         )
+
+    # Strict anti-self-review & exact-model diversity rules
+    if str(spec.get("track", "")) == "review":
+        reviewed_tid = str(spec.get("reviews_task", ""))
+        excluded = collect_task_authors(tdir, reviewed_tid) if reviewed_tid else set()
+        for ex in spec.get("excluded_reviewers") or []:
+            excluded.add(normalize_github_handle(str(ex)).lower())
+        if session["github"].lower() in excluded:
+            raise RuntimeError(
+                f"Blind-review independence rule: @{session['github']} contributed to `{reviewed_tid}` "
+                f"and cannot claim its adversarial review `{spec['id']}` (even with a different model)."
+            )
+
+        excluded_models = collect_task_models(tdir, reviewed_tid) if reviewed_tid else set()
+        for em in spec.get("excluded_models") or []:
+            excluded_models.add(normalize_model_slug(str(em)))
+        sess_model_slug = normalize_model_slug(str(session["model"]))
+        if sess_model_slug in excluded_models:
+            raise RuntimeError(
+                f"Blind-review model-diversity rule: `{reviewed_tid}` was authored using model `{session['model']}` "
+                f"(`{sess_model_slug}`), so `{spec['id']}` must be reviewed using a different model "
+                f"(another model from the same provider family is allowed)."
+            )
 
     lease = meta.get("lease")
     if lease and lease.get("active_claimant"):

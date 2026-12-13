@@ -27,12 +27,13 @@ def _month_folder() -> str:
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m")
 
 
-def _scan_lean_declarations(rel_lean_path: str) -> tuple[list[str], list[str]]:
-    """Return `(all_full_decls, sorry_containing_full_decls)` using comment-safe parser."""
+def _scan_lean_declarations(rel_lean_path: str) -> tuple[list[str], list[str], list[str]]:
+    """Return `(all_full_decls, theorem_or_lemma_decls, sorry_containing_full_decls)` using comment-safe parser."""
     parsed = parse_lean_declarations(rel_lean_path)
     all_decls = [d["full_name"] for d in parsed]
+    thm_decls = [d["full_name"] for d in parsed if d["kind"] in ("theorem", "lemma")]
     sorry_decls = [d["full_name"] for d in parsed if d["has_direct_sorry"]]
-    return all_decls, sorry_decls
+    return all_decls, thm_decls, sorry_decls
 
 
 def _write_contribution_manifest(
@@ -175,8 +176,8 @@ def create_checkpoint(
     auto_proved: list[str] = []
     auto_sorry: list[str] = []
     for lf in lean_targets:
-        all_d, sorry_d = _scan_lean_declarations(lf)
-        for d in all_d:
+        _, thm_d, sorry_d = _scan_lean_declarations(lf)
+        for d in thm_d:
             if d in sorry_d:
                 auto_sorry.append(f"{lf}:{d}")
             else:
@@ -237,6 +238,11 @@ def submit_completed_task(
     topic_dir, _, spec = find_task(task_id)
     canonical_id = str(spec["id"])
     track = str(spec.get("track", "proof"))
+    if track == "review":
+        raise RuntimeError(
+            f"Task {canonical_id} is an adversarial review task. "
+            f"Submit it with `./leanhep-cli review submit {canonical_id} ...`."
+        )
     target_files = [str(f) for f in (spec.get("target_files") or [])]
 
     # 1. Verify literature provenance
@@ -259,7 +265,7 @@ def submit_completed_task(
         must_forbid_sorry = track in ("proof", "extension")
         explicit_decls = list(spec.get("target_declarations") or [])
         for lf in lean_targets:
-            all_d, sorry_d = _scan_lean_declarations(lf)
+            all_d, thm_d, sorry_d = _scan_lean_declarations(lf)
             decls_to_audit = explicit_decls if explicit_decls else all_d
             if must_forbid_sorry and not explicit_decls and sorry_d:
                 raise RuntimeError(
@@ -273,7 +279,13 @@ def submit_completed_task(
             )
             if not ok_ax:
                 raise RuntimeError("Kernel axiom audit failed:\n- " + "\n- ".join(ax_errs))
-            proved_decls_count += len(ax_map)
+            # Count only theorem/lemma declarations (never definitions or ProvenanceRecord metadata!)
+            thm_set = set(thm_d)
+            proved_decls_count += sum(
+                1
+                for k in ax_map
+                if any(k == td or k.endswith(f".{td}") or td.endswith(f".{k}") for td in thm_set)
+            )
 
     # Count extracted literature items if this is a literature task
     lit_items_by_user = 0
@@ -302,6 +314,7 @@ def submit_completed_task(
             "literature_items_extracted": lit_items_by_user,
             "resumed_from_checkpoint": had_prior_checkpoint,
             "decomposition_depth": int(spec.get("decomposition_depth", 0)),
+            "is_fix_task": bool(spec.get("fixes_task")),
         },
     )
 

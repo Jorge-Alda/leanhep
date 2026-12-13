@@ -9,8 +9,9 @@ from typing import Sequence
 
 from .admin import add_admin_user, add_task_spec, scaffold_topic, sync_codeowners, sync_topic_issues_to_github
 from .checkpoint import create_checkpoint, submit_completed_task
-from .constants import ARTIFACT_KINDS, BUDGET_TIERS, REASONING_EFFORTS, TRACKS
+from .constants import ARTIFACT_KINDS, BUDGET_TIERS, FAULT_CATEGORIES, REASONING_EFFORTS, REVIEW_VERDICTS, TRACKS
 from .harvest import harvest_all_topics, harvest_topic_sorrys
+from .review import format_blind_packet_markdown, prepare_blind_review_packet, submit_adversarial_review
 from .inspire import search_inspire
 from .latex import (
     fetch_paper_into_topic,
@@ -72,7 +73,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_tlist.add_argument("--topic", help="Topic ID or prefix (e.g. 001)")
     p_tlist.add_argument("--track", choices=TRACKS)
     p_tlist.add_argument("--budget", choices=BUDGET_TIERS)
-    p_tlist.add_argument("--status", default="actionable", choices=("actionable", "open", "checkpointed", "claimed", "decomposed", "completed", "all"))
+    p_tlist.add_argument(
+        "--status",
+        default="actionable",
+        choices=("actionable", "open", "checkpointed", "claimed", "decomposed", "pending_review", "needs_fix", "completed", "all"),
+    )
     p_tlist.add_argument("--check-github", action="store_true", help="Query live GitHub Issue comments for 48h lease status")
     p_tlist.add_argument("--json", action="store_true", dest="as_json")
 
@@ -141,6 +146,25 @@ def build_parser() -> argparse.ArgumentParser:
     p_sub.add_argument("task_id")
     p_sub.add_argument("--summary", required=True, help="Summary of completed proof, statement, or literature extraction")
     p_sub.add_argument("--open-pr", action="store_true", help="Commit signed trailers, push branch & open PR")
+
+    # 6b. review (blind adversarial review track)
+    p_rev = sub.add_parser("review", help="Prepare blind back-translation packets and submit adversarial reviews.")
+    rev_sub = p_rev.add_subparsers(dest="review_cmd", required=True)
+
+    p_rprep = rev_sub.add_parser("prepare", help="Generate docstring-stripped blind audit packet for a review task.")
+    p_rprep.add_argument("task_id", help="Review task ID (e.g. R001-10) or target task ID (e.g. T001-10)")
+    p_rprep.add_argument("--json", action="store_true", dest="as_json")
+    p_rprep.add_argument("--allow-author-preview", action="store_true", help="Inspect packet locally even if current session authored target")
+
+    p_rsub = rev_sub.add_parser("submit", help="Verify Lean witness + cross-user independence and submit adversarial review.")
+    p_rsub.add_argument("review_task_id", help="Review task ID (e.g. R001-10)")
+    p_rsub.add_argument("--verdict", required=True, choices=REVIEW_VERDICTS)
+    p_rsub.add_argument("--blind-backtranslation", required=True, help="Stage-1 claim derived solely from stripped Lean types/LaTeX")
+    p_rsub.add_argument("--edge-cases-tested", required=True, help="Roots of unity, zero denominators, offsets, or degenerate couplings tested")
+    p_rsub.add_argument("--summary", required=True, help="Concise review verdict summary")
+    p_rsub.add_argument("--witness-file", help="Path to compiling sorry-free Lean witness/counterexample file under LeanHEP/Topics/*/Audits/")
+    p_rsub.add_argument("--fault-category", choices=FAULT_CATEGORIES, help="Required when --verdict fault_found")
+    p_rsub.add_argument("--open-pr", action="store_true", help="Commit signed trailers, push branch & open PR")
 
     # 7. verify
     p_ver = sub.add_parser("verify", help="Run pre-flight or CI checks (admin guardrails, signatures, provenance, Lean build & axioms).")
@@ -366,6 +390,31 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             print(json.dumps(res, indent=2))
             return 0
+
+        if args.cmd == "review":
+            if args.review_cmd == "prepare":
+                pkt = prepare_blind_review_packet(
+                    args.task_id,
+                    allow_author_preview=args.allow_author_preview,
+                )
+                if args.as_json:
+                    print(json.dumps(pkt, indent=2))
+                else:
+                    print(format_blind_packet_markdown(pkt))
+                return 0
+            if args.review_cmd == "submit":
+                res = submit_adversarial_review(
+                    review_task_id=args.review_task_id,
+                    verdict=args.verdict,
+                    blind_backtranslation=args.blind_backtranslation,
+                    edge_cases_tested=args.edge_cases_tested,
+                    summary=args.summary,
+                    witness_file=args.witness_file,
+                    fault_category=args.fault_category,
+                    open_pr=args.open_pr,
+                )
+                print(json.dumps(res, indent=2))
+                return 0
 
         if args.cmd == "verify":
             ok, errs = run_full_verification(

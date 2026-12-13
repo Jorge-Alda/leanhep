@@ -24,10 +24,12 @@ from .constants import (
     MAX_SORRY_DECOMPOSITION_DEPTH,
     REPO_ROOT,
 )
-from .datafmt import dump_yaml
+from .datafmt import dump_yaml, load_yaml
 from .latex import list_topic_dirs, resolve_topic_dir
 from .onboard import augmented_env
 from .tasks import (
+    collect_task_authors,
+    collect_task_models,
     effective_task_status,
     has_completed_contribution,
     iter_all_tasks,
@@ -236,6 +238,26 @@ def _matches_decl(target: str, decl: dict[str, Any]) -> bool:
     return target == decl["full_name"] or target == decl["short_name"] or decl["full_name"].endswith(f".{target}")
 
 
+def _next_review_task_id(target_tid: str, existing_ids: set[str]) -> str:
+    base = ("R" + target_tid[1:]) if target_tid.startswith("T") else f"R-{target_tid}"
+    if base not in existing_ids:
+        return base
+    round_num = 2
+    while f"{base}-r{round_num}" in existing_ids:
+        round_num += 1
+    return f"{base}-r{round_num}"
+
+
+def _next_fix_task_id(target_tid: str, existing_ids: set[str]) -> str:
+    base = ("F" + target_tid[1:]) if target_tid.startswith("T") else f"F-{target_tid}"
+    if base not in existing_ids:
+        return base
+    round_num = 2
+    while f"{base}-r{round_num}" in existing_ids:
+        round_num += 1
+    return f"{base}-r{round_num}"
+
+
 def harvest_topic_sorrys(
     topic_query: str,
     dry_run: bool = False,
@@ -243,22 +265,162 @@ def harvest_topic_sorrys(
 ) -> dict[str, Any]:
     """Scan a topic's tasks and Lean files to auto-spawn `proof` micro-tasks from `sorry` declarations."""
     topic_dir = resolve_topic_dir(topic_query)
+    topic_cfg = load_yaml(topic_dir / "topic.yaml", default={}) or {}
+    lean_root = str(topic_cfg.get("lean_root", f"LeanHEP/Topics/{topic_dir.name}"))
     tasks_entries = iter_all_tasks(topic_dir.name)
 
     existing_ids: set[str] = {str(sp["id"]) for _, _, sp in tasks_entries}
     assigned_proof_targets: set[tuple[str, str]] = set()
 
-    # Pass 0: Reconcile task YAML `status` on main from merged `contributions/`
+    # Track existing open/active review tasks and fix tasks so we remain 100% idempotent
+    active_review_for_target: dict[str, str] = {}
+    fix_for_review_id: dict[str, str] = {}
+    for _, _, sp in tasks_entries:
+        if sp.get("track") == "review" and sp.get("reviews_task"):
+            rev_st, _ = effective_task_status(topic_dir, sp, check_github=False)
+            if rev_st != "completed":
+                active_review_for_target[str(sp["reviews_task"])] = str(sp["id"])
+        if sp.get("triggered_by_review"):
+            fix_for_review_id[str(sp["triggered_by_review"])] = str(sp["id"])
+
+    # Pass 0: Reconcile task YAML `status` on main, spawn `[REVIEW]` tasks for `pending_review` work,
+    # and spawn `[FIX]` tasks when an adversarial review reports `fault_found`!
     status_updates: list[str] = []
+    spawned_reviews: list[dict[str, Any]] = []
+    spawned_fixes: list[dict[str, Any]] = []
+
     for _, fpath, spec in tasks_entries:
         tid = str(spec["id"])
-        if spec.get("status") != "completed" and has_completed_contribution(tid):
-            spec["status"] = "completed"
-            status_updates.append(tid)
+        track = str(spec.get("track", "proof"))
+        eff_st, meta = effective_task_status(topic_dir, spec, check_github=False)
+
+        if (
+            spec.get("status") != "decomposed"
+            and spec.get("status") != eff_st
+            and eff_st in ("pending_review", "needs_fix", "completed")
+        ):
+            was_prev = spec.get("status")
+            spec["status"] = eff_st
+            status_updates.append(f"{tid}:{was_prev}->{eff_st}")
             if not dry_run:
                 dump_yaml(spec, fpath)
+                if eff_st == "completed" and track != "review" and sync_issues and spec.get("github_issue"):
+                    latest_rev = meta.get("latest_review") or {}
+                    rev_by = (latest_rev.get("reviewer") or {}).get("github", "reviewer")
+                    env = augmented_env()
+                    subprocess.run(
+                        [
+                            "gh",
+                            "issue",
+                            "close",
+                            str(spec["github_issue"]),
+                            "--comment",
+                            f"Certified by independent adversarial review `{latest_rev.get('review_task_id', '')}` (@{rev_by})!",
+                        ],
+                        cwd=REPO_ROOT,
+                        env=env,
+                        capture_output=True,
+                        check=False,
+                    )
 
-        if spec.get("track") in ("proof", "extension"):
+        # Spawn `[REVIEW]` micro-task for newly submitted `pending_review` tasks
+        if track != "review" and eff_st == "pending_review" and tid not in active_review_for_target:
+            rev_id = _next_review_task_id(tid, existing_ids)
+            existing_ids.add(rev_id)
+            active_review_for_target[tid] = rev_id
+            excluded = sorted(collect_task_authors(topic_dir, tid))
+            excluded_models = sorted(collect_task_models(topic_dir, tid))
+            rev_yaml_rel = f"topics/{topic_dir.name}/reviews/{rev_id}.yaml"
+            rev_targets = [rev_yaml_rel]
+            witness_instruction = ""
+            if track in ("statement", "proof", "extension"):
+                witness_rel = f"{lean_root}/Audits/{rev_id.replace('-', '_')}.lean"
+                rev_targets.append(witness_rel)
+                witness_instruction = (
+                    f"3. Create `{witness_rel}` proving at least one `sorry`-free `theorem` or `lemma` "
+                    f"(either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).\n"
+                )
+            else:
+                witness_instruction = (
+                    "3. Reconstruct formulas from `mathematical_summary` alone at a non-trivial input (non-zero endpoint offset, shifted window, sign convention) and compare against the pinned LaTeX excerpt.\n"
+                )
+
+            rev_spec = {
+                "id": rev_id,
+                "topic": topic_dir.name,
+                "reviews_task": tid,
+                "excluded_reviewers": excluded,
+                "excluded_models": excluded_models,
+                "title": f"Blind adversarial review of `{tid}` ({spec.get('title', '')})",
+                "track": "review",
+                "budget_tier": "micro",
+                "estimated_tokens": "6k-15k",
+                "status": "open",
+                "github_issue": None,
+                "depends_on": [],
+                "target_files": rev_targets,
+                "instructions": (
+                    f"Independent blind adversarial audit of `{tid}` (`track: {track}`).\n"
+                    f"Excluded original author(s): {', '.join('@' + h for h in excluded) or 'none'}.\n"
+                    f"Excluded exact model(s): {', '.join(excluded_models) or 'none'} (other models in the same family are permitted).\n"
+                    f"1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare {rev_id}`.\n"
+                    f"2. Perform Stage-1 blind back-translation from stripped code/LaTeX BEFORE reading the public summary, checking what entered as assumptions/fields vs. what Lean derived.\n"
+                    f"{witness_instruction}"
+                    f"4. Submit via `./leanhep-cli review submit {rev_id} --verdict <certified|fault_found> ...`."
+                ),
+            }
+            if not dry_run:
+                dump_yaml(rev_spec, topic_dir / "tasks" / f"{rev_id}.yaml")
+            spawned_reviews.append(
+                {
+                    "review_task_id": rev_id,
+                    "reviews_task": tid,
+                    "excluded_reviewers": excluded,
+                    "excluded_models": excluded_models,
+                }
+            )
+
+        # Spawn `[FIX]` micro-task when latest adversarial review found a fault
+        if track != "review" and eff_st == "needs_fix":
+            latest_rev = meta.get("latest_review") or {}
+            trig_rev_id = str(latest_rev.get("review_task_id", ""))
+            if trig_rev_id and trig_rev_id not in fix_for_review_id:
+                fix_id = _next_fix_task_id(tid, existing_ids)
+                existing_ids.add(fix_id)
+                fix_for_review_id[trig_rev_id] = fix_id
+                fault_cat = latest_rev.get("fault_category", "other")
+                fault_sum = latest_rev.get("summary", "")
+                fix_spec = {
+                    "id": fix_id,
+                    "topic": topic_dir.name,
+                    "fixes_task": tid,
+                    "triggered_by_review": trig_rev_id,
+                    "title": f"Fix `{fault_cat}` discovered in `{tid}` (review `{trig_rev_id}`)",
+                    "track": track,
+                    "budget_tier": "micro",
+                    "estimated_tokens": "6k-18k",
+                    "status": "open",
+                    "github_issue": None,
+                    "depends_on": [trig_rev_id],
+                    "target_files": spec.get("target_files", []),
+                    "target_declarations": spec.get("target_declarations", []),
+                    "instructions": (
+                        f"Resolve the `{fault_cat}` fault identified by adversarial review `{trig_rev_id}` "
+                        f"(`topics/{topic_dir.name}/reviews/{trig_rev_id}.yaml`).\n"
+                        f"Reviewer finding: {fault_sum}\n"
+                        f"Verify locally with `./leanhep-cli verify --task {fix_id}` and submit with `./leanhep-cli submit {fix_id}`."
+                    ),
+                }
+                fix_list = list(spec.get("fix_tasks") or [])
+                if fix_id not in fix_list:
+                    fix_list.append(fix_id)
+                spec["fix_tasks"] = fix_list
+                if not dry_run:
+                    dump_yaml(fix_spec, topic_dir / "tasks" / f"{fix_id}.yaml")
+                    dump_yaml(spec, fpath)
+                spawned_fixes.append({"fix_task_id": fix_id, "fixes_task": tid, "triggered_by_review": trig_rev_id})
+
+        if track in ("proof", "extension"):
             for lf in spec.get("target_files") or []:
                 for td in spec.get("target_declarations") or []:
                     assigned_proof_targets.add((str(lf), str(td)))
@@ -518,13 +680,15 @@ def harvest_topic_sorrys(
                     )
 
     synced_issues: list[dict[str, Any]] = []
-    if sync_issues and (spawned_from_statements or spawned_from_checkpoints):
+    if sync_issues and (spawned_from_statements or spawned_from_checkpoints or spawned_reviews or spawned_fixes):
         synced_issues = sync_topic_issues_to_github(topic_dir.name, dry_run=dry_run)
 
     return {
         "topic": topic_dir.name,
         "dry_run": dry_run,
-        "reconciled_completed_tasks": status_updates,
+        "reconciled_task_statuses": status_updates,
+        "spawned_reviews": spawned_reviews,
+        "spawned_fixes": spawned_fixes,
         "spawned_from_statements": spawned_from_statements,
         "spawned_from_checkpoints": spawned_from_checkpoints,
         "auto_completed_decomposed_parents": auto_completed_parents,

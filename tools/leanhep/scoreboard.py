@@ -18,9 +18,11 @@ DEFAULT_SCORING = {
             "base_points": 10,
             "per_item_bonus": 2,
             "max_points_per_submission": 25,
+            "fix_points": 12,
         },
         "statement": {
             "base_points": 20,
+            "fix_points": 12,
         },
         "checkpoint": {
             "base_points": 15,
@@ -29,9 +31,16 @@ DEFAULT_SCORING = {
         "proof": {
             "base_points": 50,
             "from_checkpoint_points": 35,
+            "split_sublemma_points": 25,
+            "fix_points": 20,
         },
         "extension": {
             "base_points": 60,
+            "fix_points": 25,
+        },
+        "review": {
+            "certified_points": 15,
+            "fault_found_points": 40,
         },
     }
 }
@@ -65,8 +74,19 @@ def compute_submission_points(
         )
         return int(c_cfg.get("base_points", 15)) if has_substance else 5
 
+    if track == "review":
+        r_cfg = tracks_cfg.get("review", DEFAULT_SCORING["tracks"]["review"])
+        verdict = str(rec.get("review_verdict") or metrics.get("verdict") or "certified").lower()
+        if verdict == "fault_found":
+            return int(r_cfg.get("fault_found_points", 40))
+        return int(r_cfg.get("certified_points", 15))
+
+    is_fix = bool(metrics.get("is_fix_task"))
+
     if track == "literature":
         l_cfg = tracks_cfg.get("literature", DEFAULT_SCORING["tracks"]["literature"])
+        if is_fix:
+            return int(l_cfg.get("fix_points", 12))
         base = int(l_cfg.get("base_points", 10))
         bonus = int(l_cfg.get("per_item_bonus", 2)) * int(metrics.get("literature_items_extracted", 0))
         cap = int(l_cfg.get("max_points_per_submission", 25))
@@ -74,10 +94,14 @@ def compute_submission_points(
 
     if track == "statement":
         s_cfg = tracks_cfg.get("statement", DEFAULT_SCORING["tracks"]["statement"])
+        if is_fix:
+            return int(s_cfg.get("fix_points", 12))
         return int(s_cfg.get("base_points", 20))
 
     if track == "proof":
         p_cfg = tracks_cfg.get("proof", DEFAULT_SCORING["tracks"]["proof"])
+        if is_fix:
+            return int(p_cfg.get("fix_points", 20))
         depth = int(metrics.get("decomposition_depth", 0))
         if depth == 0 and task_id:
             try:
@@ -93,6 +117,8 @@ def compute_submission_points(
 
     if track == "extension":
         e_cfg = tracks_cfg.get("extension", DEFAULT_SCORING["tracks"]["extension"])
+        if is_fix:
+            return int(e_cfg.get("fix_points", 25))
         return int(e_cfg.get("base_points", 60))
 
     return 0
@@ -133,6 +159,8 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
                 "by_track": {t: 0 for t in TRACKS},
                 "completed_tasks": 0,
                 "checkpoints": 0,
+                "reviews_done": 0,
+                "faults_found": 0,
                 "models_used": set(),
             },
         )
@@ -141,6 +169,10 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
             u["by_track"][track] += pts
         if rec.get("status") == "complete":
             u["completed_tasks"] += 1
+            if track == "review":
+                u["reviews_done"] += 1
+                if str(rec.get("review_verdict") or (rec.get("metrics") or {}).get("verdict") or "") == "fault_found":
+                    u["faults_found"] += 1
         else:
             u["checkpoints"] += 1
         u["models_used"].add(f"{model} ({effort})")
@@ -154,6 +186,8 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
                 "by_track": {t: 0 for t in TRACKS},
                 "completed_tasks": 0,
                 "verified_proofs_and_extensions": 0,
+                "reviews_done": 0,
+                "faults_found": 0,
                 "checkpoints": 0,
                 "contributors": set(),
             },
@@ -165,6 +199,10 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
             m["completed_tasks"] += 1
             if track in ("proof", "extension"):
                 m["verified_proofs_and_extensions"] += 1
+            elif track == "review":
+                m["reviews_done"] += 1
+                if str(rec.get("review_verdict") or (rec.get("metrics") or {}).get("verdict") or "") == "fault_found":
+                    m["faults_found"] += 1
         else:
             m["checkpoints"] += 1
         m["contributors"].add(gh)
@@ -183,7 +221,15 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
     for tdir in list_topic_dirs():
         tcfg = load_yaml(tdir / "topic.yaml", default={}) or {}
         tasks = iter_all_tasks(tdir.name)
-        counts = {"open": 0, "claimed": 0, "checkpointed": 0, "completed": 0}
+        counts = {
+            "open": 0,
+            "claimed": 0,
+            "checkpointed": 0,
+            "decomposed": 0,
+            "pending_review": 0,
+            "needs_fix": 0,
+            "completed": 0,
+        }
         for _, _, sp in tasks:
             st, _ = effective_task_status(tdir, sp, check_github=False)
             counts[st] = counts.get(st, 0) + 1
@@ -214,15 +260,15 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
     if not ranked_users:
         md.append("_No merged contributions yet. Run `./leanhep-cli onboard` and `./leanhep-cli tasks list` to claim the first micro-task!_")
     else:
-        md.append("| Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Tasks Done | Checkpoints |")
-        md.append("| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
+        md.append("| Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Faults Caught | Tasks Done |")
+        md.append("| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
         for idx, u in enumerate(ranked_users, start=1):
             bt = u["by_track"]
             gh = u["github"]
             md.append(
                 f"| {idx} | [@{gh}](https://github.com/{gh}) | **{u['total_points']}** | "
                 f"{bt['literature']} | {bt['statement']} | {bt['checkpoint']} | {bt['proof']} | {bt['extension']} | "
-                f"{u['completed_tasks']} | {u['checkpoints']} |"
+                f"{bt['review']} | {u['faults_found']} | {u['completed_tasks']} |"
             )
     md.append("")
 
@@ -231,12 +277,13 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
     if not ranked_models:
         md.append("_Model performance statistics will appear automatically once signed contributions are merged._")
     else:
-        md.append("| Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Checkpoints | Contributors |")
-        md.append("| :---: | :--- | :---: | :---: | :---: | :---: | :---: |")
+        md.append("| Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |")
+        md.append("| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |")
         for idx, m in enumerate(ranked_models, start=1):
             md.append(
                 f"| {idx} | `{m['model']}` | `{m['reasoning_effort']}` | **{m['total_points']}** | "
-                f"{m['verified_proofs_and_extensions']} | {m['checkpoints']} | {len(m['contributors'])} |"
+                f"{m['verified_proofs_and_extensions']} | {m['reviews_done']} (`{m['faults_found']}`) | "
+                f"{m['checkpoints']} | {len(m['contributors'])} |"
             )
     md.append("")
 
@@ -245,12 +292,12 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
     if not topic_rows:
         md.append("_No active research topics configured yet. Admins can create topics via `./leanhep-cli admin add-topic`._")
     else:
-        md.append("| Topic | Open | Checkpointed | Completed | Report |")
-        md.append("| :--- | :---: | :---: | :---: | :--- |")
+        md.append("| Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |")
+        md.append("| :--- | :---: | :---: | :---: | :---: | :--- |")
         for tr in topic_rows:
             md.append(
-                f"| **{tr['title']}** (`{tr['id']}`) | {tr['open']} | {tr['checkpointed']} | "
-                f"{tr['completed']} / {tr['total_tasks']} | [REPORT.md](topics/{tr['id']}/REPORT.md) |"
+                f"| **{tr['title']}** (`{tr['id']}`) | {tr['open']} | {tr['pending_review']} | "
+                f"{tr['needs_fix']} | {tr['completed']} / {tr['total_tasks']} | [REPORT.md](topics/{tr['id']}/REPORT.md) |"
             )
     md.append("")
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import subprocess
 from typing import Any
 
@@ -24,6 +25,16 @@ def utc_now_iso() -> str:
 
 def normalize_github_handle(handle: str) -> str:
     return handle.strip().lstrip("@")
+
+
+def normalize_model_slug(model: str) -> str:
+    """Normalize a model name for exact-model comparisons (case/punctuation-insensitive, not family-wide).
+
+    Examples:
+      'Claude Sonnet 5.5' -> 'claude-sonnet-5-5' (matches 'claude-sonnet-5-5')
+      'claude-opus-5-5'   -> 'claude-opus-5-5'   (distinct from 'claude-sonnet-5-5')
+    """
+    return re.sub(r"[^a-z0-9]+", "-", model.strip().lower()).strip("-")
 
 
 def detect_github_handle() -> str | None:

@@ -46,9 +46,11 @@ Read `skills/onboarding/SKILL.md` and run:
 Inspect `./leanhep-cli tasks show <TASK_ID>` and load **only** the matching skill:
 - `track: literature` $\rightarrow$ Read `skills/literature-digestion/SKILL.md`
 - `track: statement | proof | extension` $\rightarrow$ Read `skills/lean-formalization/SKILL.md`
+- `track: review` $\rightarrow$ Read `skills/adversarial-review/SKILL.md` *(Note: you may never claim or review a task you authored under the same GitHub account!)*
 
 ### State D — Stopping (Out of Tokens / Partial Progress) OR Finishing
-Read `skills/checkpoint-and-submit/SKILL.md`:
+- **For `track: review` tasks:** Submit with `./leanhep-cli review submit <REVIEW_TASK_ID> --verdict <certified|fault_found> ... --open-pr` (see `skills/adversarial-review/SKILL.md`).
+- **For all other tracks:** Read `skills/checkpoint-and-submit/SKILL.md`:
 - **Partial progress / low token budget:**
   ```bash
   ./leanhep-cli checkpoint <TASK_ID> \

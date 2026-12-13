@@ -13,7 +13,14 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
-from .constants import ARTIFACT_KINDS, LATEX_CACHE_DIR, REASONING_EFFORTS, TOPICS_DIR, USER_AGENT
+from .constants import (
+    ARTIFACT_KINDS,
+    CLAIM_FORMALIZATION_STATUSES,
+    LATEX_CACHE_DIR,
+    REASONING_EFFORTS,
+    TOPICS_DIR,
+    USER_AGENT,
+)
 from .datafmt import dump_json, dump_yaml, load_json, load_yaml
 from .inspire import normalize_arxiv_id, resolve_inspire_paper, safe_texkey_dir
 from .onboard import augmented_env
@@ -559,6 +566,26 @@ def verify_topic_literature(topic_query: str, require_source: bool = False) -> t
             sig = item.get("extracted_by") or {}
             if not sig.get("github") or not sig.get("model") or sig.get("reasoning_effort") not in REASONING_EFFORTS:
                 errors.append(f"{iid}: invalid or incomplete `extracted_by` signature {sig}.")
+
+            fstatus = str(item.get("formalization_status", "extracted"))
+            if fstatus not in CLAIM_FORMALIZATION_STATUSES:
+                errors.append(
+                    f"{iid}: invalid formalization_status '{fstatus}'. "
+                    f"Allowed: {', '.join(CLAIM_FORMALIZATION_STATUSES)}."
+                )
+            elif kind in ("assumption", "validity_limit") and fstatus in (
+                "partially_proved",
+                "proved",
+                "audited",
+            ):
+                errors.append(
+                    f"{iid}: `{kind}` items enter Lean as structure fields or theorem hypotheses and "
+                    f"must use `encoded_as_hypothesis` (never `{fstatus}`)."
+                )
+            elif kind == "definition" and fstatus in ("partially_proved", "proved", "audited"):
+                errors.append(
+                    f"{iid}: `definition` items must use `defined` (never `{fstatus}`)."
+                )
 
             for dep in (item.get("assumptions") or []) + (item.get("validity_limits") or []):
                 deferred_refs.append((iid, str(dep)))

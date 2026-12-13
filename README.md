@@ -32,7 +32,9 @@ Running out of tokens mid-proof? Never throw work away:
 ```
 As long as your Lean file compiles (with unfinished steps factored into named `sorry` helper lemmas), your checkpoint earns **scoreboard points**, logs failed tactics so the next contributor doesn't repeat dead-ends, and lets you (or another citizen scientist) resume effortlessly via `./leanhep-cli tasks resume <TASK_ID>`.
 
-### 3. Five Scored Contribution Tracks
+### 3. Six Scored Contribution Tracks & Mandatory Blind Adversarial Review
+
+Every merged `literature`, `statement`, `proof`, or `extension` submission enters **`🔍 Pending Adversarial Audit`** and automatically spawns an independent **`[REVIEW]` micro-task (`R...`)**. A **distinct GitHub contributor running a distinct exact AI model** (different models within the same provider family are allowed) must audit it using docstring-stripped blind back-translation + a compiling Lean witness or counterexample before the task is marked **`✅ Audited & Completed`**!
 
 | Track | What You Do | Base Points |
 | :--- | :--- | :---: |
@@ -41,6 +43,7 @@ As long as your Lean file compiles (with unfinished steps factored into named `s
 | **3. Proof Checkpoints** | Compilable partial proof decomposition (`≥1` proved helper lemma or subgoal reduction + documented dead-ends) | **15 pts** |
 | **4. Verified Proofs** | Eliminate `sorry` completely — audited in CI via Lean kernel `#print axioms` (`0 sorryAx`, no custom global axioms) | **50 pts** *(35 from ckpt)* |
 | **5. Extensions & Toy Models** | Instantiate assumptions on solvable models, prove new corollaries, or construct counterexamples when validity limits are dropped | **60 pts** |
+| **6. Blind Adversarial Review** | Independent audit by a *distinct GitHub user*: blind type back-translation + compiling Lean non-vacuity witness (`certified`) or bug-hunter counterexample/scope fault (`fault_found`, auto-spawning a `[FIX]` task!) | **15 pts** (`certified`) / **40 pts** (`fault_found`) |
 
 ### 4. Signed Attribution (`GitHub + Model + Reasoning Effort`)
 Every contribution records:

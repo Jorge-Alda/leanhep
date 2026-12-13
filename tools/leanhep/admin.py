@@ -114,6 +114,7 @@ def scaffold_topic(
     (topic_dir / "literature").mkdir(exist_ok=True)
     (topic_dir / "tasks").mkdir(exist_ok=True)
     (topic_dir / "checkpoints").mkdir(exist_ok=True)
+    (topic_dir / "reviews").mkdir(exist_ok=True)
 
     topic_cfg = {
         "id": slug,
@@ -130,7 +131,7 @@ def scaffold_topic(
     dump_json({"papers": {}}, topic_dir / "literature" / "sources.lock.json")
 
     lean_topic_root = LEAN_DIR / "Topics" / ns
-    for sub in ("Defs", "Claims", "Proofs", "Extensions"):
+    for sub in ("Defs", "Claims", "Proofs", "Extensions", "Audits"):
         subdir = lean_topic_root / sub
         subdir.mkdir(parents=True, exist_ok=True)
         keep = subdir / ".gitkeep"
@@ -230,12 +231,22 @@ def sync_topic_issues_to_github(topic_query: str, dry_run: bool = False) -> list
             synced.append({"task_id": spec["id"], "github_issue": spec["github_issue"], "action": "already_linked"})
             continue
 
-        issue_title = f"[TASK] {spec['id']}: {spec.get('title', '')}"
+        is_review = spec.get("track") == "review"
+        prefix_tag = "[REVIEW]" if is_review else ("[FIX]" if spec.get("fixes_task") else "[TASK]")
+        issue_title = f"{prefix_tag} {spec['id']}: {spec.get('title', '')}"
         target_list = "\n".join(f"- `{tf}`" for tf in (spec.get("target_files") or [])) or "- _(see task YAML)_"
+        excl_line = ""
+        if is_review and spec.get("excluded_reviewers"):
+            excl_handles = ", ".join(f"@{h}" for h in spec["excluded_reviewers"])
+            excl_line = f"- **Excluded Reviewers (Original Authors):** {excl_handles}\n"
+        if is_review and spec.get("excluded_models"):
+            excl_mdls = ", ".join(f"`{m}`" for m in spec["excluded_models"])
+            excl_line += f"- **Excluded Exact Models:** {excl_mdls} _(other models in the same family are permitted)_\n"
         issue_body = (
             f"### Citizen Science Micro-Task `{spec['id']}`\n\n"
             f"- **Topic:** `{tdir.name}`\n"
             f"- **Track:** `{spec.get('track')}`\n"
+            f"{excl_line}"
             f"- **Token Budget Tier:** `{spec.get('budget_tier', 'micro')}` (`{spec.get('estimated_tokens', '8k-20k')}`)\n"
             f"- **Task Spec:** `{fpath.relative_to(REPO_ROOT).as_posix()}`\n\n"
             f"#### Target Files\n{target_list}\n\n"

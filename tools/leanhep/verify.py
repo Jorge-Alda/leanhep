@@ -11,17 +11,20 @@ from typing import Any
 from .constants import (
     ALLOWED_LEAN_AXIOMS,
     CONTRIBUTIONS_DIR,
+    FAULT_CATEGORIES,
+    LEAN_DIR,
     PROTECTED_ADMIN_GLOBS,
     REASONING_EFFORTS,
     REPO_ROOT,
+    REVIEW_VERDICTS,
     TASK_STATUSES,
     TRACKS,
 )
 from .datafmt import load_json, load_yaml
 from .latex import list_topic_dirs, verify_topic_literature
 from .onboard import augmented_env
-from .session import is_admin, normalize_github_handle
-from .tasks import find_task
+from .session import is_admin, normalize_github_handle, normalize_model_slug
+from .tasks import collect_task_authors, collect_task_models, find_task
 
 
 def get_changed_files(base_ref: str) -> list[str]:
@@ -99,10 +102,165 @@ def verify_contribution_records(
             errors.append(f"{rel}: invalid signature {sig}.")
         if expected_actor and rel in changed_set:
             actor_norm = normalize_github_handle(expected_actor)
-            if gh.lower() != actor_norm.lower() and not is_admin(actor_norm):
+            if rec.get("track") == "review":
+                # Strict anti-spoofing & anti-self-review on reviews: even admins must match actor and not self-review
+                if gh.lower() != actor_norm.lower():
+                    errors.append(
+                        f"{rel}: review signature.github '@{gh}' must strictly match PR author '@{actor_norm}'."
+                    )
+                reviewed_tid = str(rec.get("reviewed_task_id", ""))
+                if reviewed_tid and rec.get("topic"):
+                    tdir = REPO_ROOT / "topics" / str(rec["topic"])
+                    if tdir.is_dir():
+                        excluded = collect_task_authors(tdir, reviewed_tid)
+                        if gh.lower() in excluded:
+                            errors.append(
+                                f"{rel}: blind-review violation — '@{gh}' contributed to `{reviewed_tid}` "
+                                f"and cannot review their own work."
+                            )
+                        excluded_models = collect_task_models(tdir, reviewed_tid)
+                        if normalize_model_slug(mdl) in excluded_models:
+                            errors.append(
+                                f"{rel}: blind-review model-diversity violation — model '{mdl}' authored `{reviewed_tid}` "
+                                f"and cannot review it (use a different model)."
+                            )
+            elif gh.lower() != actor_norm.lower() and not is_admin(actor_norm):
                 errors.append(
                     f"{rel}: signature.github '@{gh}' does not match PR author '@{actor_norm}'."
                 )
+    return len(errors) == 0, errors
+
+
+def discover_unbuilt_lean_files() -> list[str]:
+    """Find any `.lean` files under `LeanHEP/` whose `.olean` is missing or older than `.lean` (un-imported modules!)."""
+    if not LEAN_DIR.is_dir():
+        return []
+    stale_or_unimported: list[str] = []
+    for lpath in sorted(LEAN_DIR.rglob("*.lean")):
+        rel = lpath.relative_to(REPO_ROOT).as_posix()
+        olean = REPO_ROOT / ".lake" / "build" / "lib" / "lean" / Path(rel).with_suffix(".olean")
+        if not olean.is_file() or olean.stat().st_mtime < lpath.stat().st_mtime:
+            stale_or_unimported.append(rel)
+    return stale_or_unimported
+
+
+def verify_review_records(
+    changed_files: list[str] | None = None,
+    expected_actor: str | None = None,
+) -> tuple[bool, list[str]]:
+    """Audit all `topics/*/reviews/*.yaml` adversarial review records, witnesses, and cross-user independence."""
+    from .harvest import parse_lean_declarations
+
+    errors: list[str] = []
+    changed_set = set(changed_files or [])
+
+    for tdir in list_topic_dirs():
+        rev_dir = tdir / "reviews"
+        certified_target_files: set[str] = set()
+
+        if rev_dir.is_dir():
+            for rpath in sorted(rev_dir.glob("*.yaml")):
+                rel = rpath.relative_to(REPO_ROOT).as_posix()
+                rec = load_yaml(rpath, default={}) or {}
+                for req in (
+                    "review_task_id",
+                    "reviewed_task_id",
+                    "reviewed_track",
+                    "verdict",
+                    "blind_backtranslation",
+                    "edge_cases_tested",
+                    "summary",
+                    "reviewer",
+                ):
+                    if not rec.get(req):
+                        errors.append(f"{rel}: missing required review field '{req}'.")
+
+                verdict = rec.get("verdict")
+                if verdict not in REVIEW_VERDICTS:
+                    errors.append(f"{rel}: invalid verdict '{verdict}'.")
+                if verdict == "fault_found" and rec.get("fault_category") not in FAULT_CATEGORIES:
+                    errors.append(f"{rel}: verdict=fault_found requires a valid `fault_category`.")
+
+                reviewer = rec.get("reviewer") or {}
+                rev_gh = normalize_github_handle(str(reviewer.get("github", "")))
+                rev_mdl = str(reviewer.get("model", "")).strip()
+                rev_eff = str(reviewer.get("reasoning_effort", "")).strip().lower()
+                if not rev_gh or not rev_mdl or rev_eff not in REASONING_EFFORTS:
+                    errors.append(f"{rel}: invalid `reviewer` signature {reviewer}.")
+
+                reviewed_tid = str(rec.get("reviewed_task_id", ""))
+                if reviewed_tid:
+                    excluded = collect_task_authors(tdir, reviewed_tid)
+                    if rev_gh.lower() in excluded:
+                        errors.append(
+                            f"{rel}: blind-review violation — '@{rev_gh}' authored/checkpointed `{reviewed_tid}` "
+                            f"and cannot review their own contribution."
+                        )
+                    excluded_models = collect_task_models(tdir, reviewed_tid)
+                    if normalize_model_slug(rev_mdl) in excluded_models:
+                        errors.append(
+                            f"{rel}: blind-review model-diversity violation — model '{rev_mdl}' authored/checkpointed "
+                            f"`{reviewed_tid}` and cannot review it."
+                        )
+                    if verdict == "certified":
+                        try:
+                            _, _, tspec = find_task(reviewed_tid)
+                            for tf in tspec.get("target_files") or []:
+                                certified_target_files.add(str(tf))
+                        except KeyError:
+                            pass
+
+                if expected_actor and rel in changed_set:
+                    actor_norm = normalize_github_handle(expected_actor)
+                    if rev_gh.lower() != actor_norm.lower():
+                        errors.append(
+                            f"{rel}: reviewer '@{rev_gh}' must match PR author '@{actor_norm}'."
+                        )
+
+                # Enforce compiling `sorry`-free Lean witness theorem for Lean tracks
+                rtrack = str(rec.get("reviewed_track", ""))
+                wfile = rec.get("witness_file")
+                if rtrack in ("statement", "proof", "extension") and not wfile:
+                    errors.append(f"{rel}: review of `{rtrack}` task requires a compiling `witness_file` in Lean.")
+                if wfile:
+                    wpath = REPO_ROOT / str(wfile)
+                    if not wpath.is_file():
+                        errors.append(f"{rel}: witness_file '{wfile}' does not exist.")
+                    else:
+                        ok_c, c_out = compile_lean_files([str(wfile)])
+                        if not ok_c:
+                            errors.append(f"{rel}: witness_file '{wfile}' failed compilation:\n{c_out}")
+                        else:
+                            wdecls = [
+                                d["full_name"]
+                                for d in parse_lean_declarations(str(wfile))
+                                if d["kind"] in ("theorem", "lemma")
+                            ]
+                            if not wdecls:
+                                errors.append(f"{rel}: witness_file '{wfile}' contains no `theorem` or `lemma`.")
+                            else:
+                                ok_ax, _, ax_errs = check_lean_axioms(str(wfile), wdecls, forbid_sorry=True)
+                                if not ok_ax:
+                                    errors.extend(ax_errs)
+
+        # Ensure no `claims.yaml` item claims `formalization_status: audited` without a certified review
+        lit_dir = tdir / "literature"
+        if lit_dir.is_dir():
+            for claims_path in sorted(lit_dir.glob("*/claims.yaml")):
+                rel_claims = claims_path.relative_to(REPO_ROOT).as_posix()
+                doc = load_yaml(claims_path, default={}) or {}
+                for it in doc.get("items", []):
+                    if it.get("formalization_status") == "audited":
+                        lrefs = [str(lr.get("file", "")) for lr in (it.get("lean_refs") or [])]
+                        covered = (rel_claims in certified_target_files) or any(
+                            lf in certified_target_files for lf in lrefs
+                        )
+                        if not covered:
+                            errors.append(
+                                f"{it.get('id')}: cannot set `formalization_status: audited` before an "
+                                f"independent `certified` review exists in {tdir.name}/reviews/."
+                            )
+
     return len(errors) == 0, errors
 
 
@@ -276,6 +434,10 @@ def run_full_verification(
     if not ok_tasks:
         errors.extend(task_errs)
 
+    ok_rev, rev_errs = verify_review_records(changed_files, pr_actor)
+    if not ok_rev:
+        errors.extend(rev_errs)
+
     for tdir in list_topic_dirs():
         ok_lit, lit_errs = verify_topic_literature(tdir.name, require_source=require_latex_source)
         if not ok_lit:
@@ -283,12 +445,15 @@ def run_full_verification(
 
     if task_id:
         _, _, spec = find_task(task_id)
-        lean_targets = [f for f in (spec.get("target_files") or []) if str(f).endswith(".lean")]
+        lean_targets = [f for f in (spec.get("target_files") or []) if str(f).endswith(".lean") and (REPO_ROOT / str(f)).is_file()]
         ok_lean, lean_out = compile_lean_files(lean_targets if lean_targets else None)
         if not ok_lean:
             errors.append(f"Lean build failed:\n{lean_out}")
         elif lean_targets and spec.get("target_declarations"):
-            must_be_sorry_free = forbid_sorry_on_task or (spec.get("track") in ("proof", "extension") and spec.get("status") == "completed")
+            must_be_sorry_free = forbid_sorry_on_task or (
+                spec.get("track") in ("proof", "extension")
+                and (spec.get("status") in ("pending_review", "completed") or forbid_sorry_on_task)
+            )
             for lf in lean_targets:
                 ok_ax, _, ax_errs = check_lean_axioms(
                     lf,
@@ -301,5 +466,46 @@ def run_full_verification(
         ok_lean, lean_out = compile_lean_files(None)
         if not ok_lean:
             errors.append(f"Lean workspace build failed:\n{lean_out}")
+        else:
+            # Compile EVERY un-imported or stale `.lean` file under `LeanHEP/` (closes PR #21-#23 blind spot!)
+            extra_lean = discover_unbuilt_lean_files()
+            if changed_files:
+                for cf in changed_files:
+                    if cf.endswith(".lean") and (REPO_ROOT / cf).is_file() and cf not in extra_lean:
+                        extra_lean.append(cf)
+            if extra_lean:
+                ok_extra, extra_out = compile_lean_files(extra_lean)
+                if not ok_extra:
+                    errors.append(f"Un-imported or changed Lean module build failed:\n{extra_out}")
+
+        # Also run task-level `#print axioms` audit on every task submitted in this PR diff!
+        if changed_files:
+            for cf in changed_files:
+                if cf.startswith("contributions/") and cf.endswith(".json") and (REPO_ROOT / cf).is_file():
+                    rec = load_json(REPO_ROOT / cf, default={}) or {}
+                    sub_tid = rec.get("task_id")
+                    sub_track = rec.get("track")
+                    sub_status = rec.get("status")
+                    if sub_tid and sub_status == "complete" and sub_track in ("proof", "extension"):
+                        try:
+                            _, _, tspec = find_task(str(sub_tid))
+                            t_lean = [
+                                str(f)
+                                for f in (tspec.get("target_files") or [])
+                                if str(f).endswith(".lean") and (REPO_ROOT / str(f)).is_file()
+                            ]
+                            from .harvest import parse_lean_declarations
+
+                            for lf in t_lean:
+                                decls = list(tspec.get("target_declarations") or []) or [
+                                    d["full_name"]
+                                    for d in parse_lean_declarations(lf)
+                                    if d["kind"] in ("theorem", "lemma")
+                                ]
+                                ok_ax, _, ax_errs = check_lean_axioms(lf, decls, forbid_sorry=True)
+                                if not ok_ax:
+                                    errors.extend(ax_errs)
+                        except KeyError as exc:
+                            errors.append(str(exc))
 
     return len(errors) == 0, errors

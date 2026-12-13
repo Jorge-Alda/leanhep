@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T14:28:41Z",
+  "generated_at": "2026-12-13T16:38:20Z",
   "total_contributions": 2,
   "users": [
     {
@@ -10,10 +10,13 @@
         "statement": 0,
         "checkpoint": 0,
         "proof": 50,
-        "extension": 0
+        "extension": 0,
+        "review": 0
       },
       "completed_tasks": 1,
       "checkpoints": 0,
+      "reviews_done": 0,
+      "faults_found": 0,
       "models_used": [
         "claude-sonnet-5-5 (medium)"
       ]
@@ -26,10 +29,13 @@
         "statement": 0,
         "checkpoint": 0,
         "proof": 0,
-        "extension": 0
+        "extension": 0,
+        "review": 0
       },
       "completed_tasks": 1,
       "checkpoints": 0,
+      "reviews_done": 0,
+      "faults_found": 0,
       "models_used": [
         "GPT-6.3-Astra (max)"
       ]
@@ -45,10 +51,13 @@
         "statement": 0,
         "checkpoint": 0,
         "proof": 50,
-        "extension": 0
+        "extension": 0,
+        "review": 0
       },
       "completed_tasks": 1,
       "verified_proofs_and_extensions": 1,
+      "reviews_done": 0,
+      "faults_found": 0,
       "checkpoints": 0,
       "contributors": [
         "Jorge-Alda"
@@ -63,10 +72,13 @@
         "statement": 0,
         "checkpoint": 0,
         "proof": 0,
-        "extension": 0
+        "extension": 0,
+        "review": 0
       },
       "completed_tasks": 1,
       "verified_proofs_and_extensions": 0,
+      "reviews_done": 0,
+      "faults_found": 0,
       "checkpoints": 0,
       "contributors": [
         "philip-soerensen-physics"
@@ -77,11 +89,14 @@
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
-      "total_tasks": 13,
-      "open": 11,
+      "total_tasks": 15,
+      "open": 13,
       "claimed": 0,
       "checkpointed": 0,
-      "completed": 2
+      "decomposed": 0,
+      "pending_review": 2,
+      "needs_fix": 0,
+      "completed": 0
     }
   ]
 }

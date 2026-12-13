@@ -24,7 +24,7 @@ items:
     mathematical_summary: "Unit large gauge transformation shifts W[U^(1) A] = W[A] + 1 while spatial parity flips sign W[A^P] = -W[A]."
     assumptions: []
     validity_limits: []
-    formalization_status: proved
+    formalization_status: encoded_as_hypothesis
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean
         declaration: LeanHEP.Topics.StrongCP.CanonicalGaugeParityData
@@ -52,7 +52,7 @@ items:
     assumptions:
       - "Ai:2024vfa#ASSUMP-01"
     validity_limits: []
-    formalization_status: proved
+    formalization_status: encoded_as_hypothesis
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean
         declaration: LeanHEP.Topics.StrongCP.CanonicalGaugeParityData
@@ -81,7 +81,7 @@ items:
       - "Ai:2024vfa#ASSUMP-01"
       - "Ai:2024vfa#ASSUMP-02"
     validity_limits: []
-    formalization_status: proved
+    formalization_status: defined
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean
         declaration: LeanHEP.Topics.StrongCP.hiddenParityOp

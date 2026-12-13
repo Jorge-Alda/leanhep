@@ -25,9 +25,38 @@ CLAIM_LEASE_HOURS = 48
 
 REASONING_EFFORTS = ("minimal", "low", "medium", "high", "max", "unknown")
 BUDGET_TIERS = ("micro", "standard", "deep")
-TRACKS = ("literature", "statement", "checkpoint", "proof", "extension")
+TRACKS = ("literature", "statement", "checkpoint", "proof", "extension", "review")
 ARTIFACT_KINDS = ("equation", "assumption", "validity_limit", "definition", "claim", "extension")
-TASK_STATUSES = ("open", "claimed", "checkpointed", "decomposed", "completed")
+TASK_STATUSES = (
+    "open",
+    "claimed",
+    "checkpointed",
+    "decomposed",
+    "pending_review",
+    "needs_fix",
+    "completed",
+)
+REVIEW_VERDICTS = ("certified", "fault_found")
+FAULT_CATEGORIES = (
+    "overclaimed_status",
+    "division_by_zero",
+    "missing_hypothesis",
+    "vacuous_assumption",
+    "summary_drift",
+    "formula_mismatch",
+    "other",
+)
+CLAIM_FORMALIZATION_STATUSES = (
+    "extracted",
+    "encoded_as_hypothesis",
+    "defined",
+    "statement_ready",
+    "checkpointed",
+    "partially_proved",
+    "proved",
+    "audited",
+    "extended",
+)
 
 MAX_SORRY_DECOMPOSITION_DEPTH = 2
 MAX_AUTO_SUBTASKS_PER_CHECKPOINT = 6

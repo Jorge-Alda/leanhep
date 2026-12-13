@@ -1,0 +1,24 @@
+id: R001-04
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-04
+excluded_reviewers:
+  - philip-soerensen-physics
+excluded_models:
+  - gpt-6-3-astra
+title: "Blind adversarial review of `T001-04` (Digest Yang-Mills vs quantum-rotor analogies & chiral spurion replies (Ai:2024cnp & Ai:2025quf))"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-04.yaml
+instructions: |-
+  Independent blind adversarial audit of `T001-04` (`track: literature`).
+  Excluded original author(s): @philip-soerensen-physics.
+  Excluded exact model(s): gpt-6-3-astra (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-04`.
+  2. Perform Stage-1 blind back-translation from stripped code/LaTeX BEFORE reading the public summary, checking what entered as assumptions/fields vs. what Lean derived.
+  3. Reconstruct formulas from `mathematical_summary` alone at a non-trivial input (non-zero endpoint offset, shifted window, sign convention) and compare against the pinned LaTeX excerpt.
+  4. Submit via `./leanhep-cli review submit R001-04 --verdict <certified|fault_found> ...`.
