@@ -67,6 +67,7 @@ after taking `β → ∞` on the correlator `F(τ, 0; β)` sends the smooth back
 to `0` and recovers the strictly positive susceptibility `1 / (4 π² m) > 0` for `m > 0`.
 - **Inspire Key:** `Ai:2025quf` (`arXiv:2511.04216v1`)
 - **LaTeX Source:** `clearingcomment.tex:L150-L157` (`Ai:2025quf#EQ-01`)
+- **Proof by** `@philip-soerensen-physics` | `GPT-6.3-Astra` | `max`
 -/
 theorem rotor_correlator_limit_first_susceptibility_pos (m L : ℝ) (hm : 0 < m) (Δn : ℤ) :
     Filter.Tendsto
@@ -74,7 +75,16 @@ theorem rotor_correlator_limit_first_susceptibility_pos (m L : ℝ) (hm : 0 < m)
         Filter.atTop
         (nhds (rotorContactSusceptibility m)) ∧
       0 < rotorContactSusceptibility m := by
-  sorry
+  have hscale : 0 < 4 * Real.pi ^ 2 := by positivity
+  have hden := (Filter.tendsto_id.const_mul_atTop hscale).atTop_mul_const hm
+  have hwind := Filter.tendsto_id.const_div_atTop (2 * Real.pi * (Δn : ℝ))
+  have hsmooth : Filter.Tendsto (fun β => rotorSmoothTerm m β (2 * Real.pi * (Δn : ℝ)))
+      Filter.atTop (nhds 0) := by
+    simpa [rotorSmoothTerm] using
+      (hden.const_div_atTop 1).neg.add ((hwind.pow 2).div_const (4 * Real.pi ^ 2))
+  constructor
+  · simpa using (hsmooth.const_mul L).const_add (rotorContactSusceptibility m)
+  · exact one_div_pos.mpr (mul_pos hscale hm)
 
 /--
 Two-flavour chiral EFT condensate phase potential `V(φ_u, φ_d)` (`Ai:2025quf#EQ-03`,
