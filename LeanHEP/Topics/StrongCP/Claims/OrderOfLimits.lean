@@ -14,7 +14,7 @@ capturing:
 2. `θ̄`-independence of the `Ω → ∞` limit of `truncatedCorrelatorRatio` at fixed sector cutoff `N`
    under `UniformSectorRatioAsymptotic` (`Ai:2022htq#EQ-03`, `L151-L159`), explicitly surfacing
    the non-vanishing phase-window condition `phaseWindowSum θbar N ≠ 0`.
-3. Disagreement of iterated limits for topological winding density `Δn / Ω` (`Ai:2024cnp#CLAIM-01`).
+3. Vanishing volume-first iterated limit of `n / Ω` for natural winding `n` (`Ai:2024cnp#CLAIM-01`).
 -/
 
 namespace LeanHEP.Topics.StrongCP
