@@ -1,0 +1,20 @@
+id: ANOM-001-02
+topic: 001-strong-cp-garbrecht-tamarit
+status: proposed
+kind: derivation_gap
+title: "Poisson-summation recovery of nonzero 1/(4*pi^2*m) rotor susceptibility from finite-beta integral Delta n^2 / beta"
+summary: "In Ai:2025quf#EQ-02 (clearingcomment.tex:L161-L164), integrating F(tau, 0; beta) over [-beta/2, beta/2] at fixed Delta n gives Delta n^2 / beta -> 0, which the paper cites to explain the zero susceptibility in Refs. [Benabou:2025viy, Albandea:2024fui]. However, summing Delta n^2 / beta over all sectors k in Z with the rotor's Gaussian weights w_k(beta) = exp(-(m/(2*beta))*(2*pi*k + Delta_phi_0)^2 + i*k*theta) at finite beta BEFORE taking beta -> +infty yields via exact Poisson summation: lim_{beta->infty} <k^2>_beta / beta = 1/(4*pi^2*m) > 0 at theta in 2*pi*Z, and connected susceptibility (<k^2> - <k>^2)/beta -> 1/(4*pi^2*m) > 0 for all theta not in pi*(2Z+1), matching the canonical ground-state susceptibility. Vanishing only occurs if beta -> infty is taken at fixed k (or fixed finite cutoff |k| <= N) before summing over k in Z, violating Dominated Convergence since |k| ~ sqrt(beta). Additionally, the algebraic identity in T001-10 holds for beta != 0 whereas the oriented integral requires beta > 0."
+proposed_extension: "Formalize the Poisson-summation identity and large-beta connected susceptibility limit (<k^2> - <k>^2)/beta -> 1/(4*pi^2*m) for the 1D quantum rotor in RotorAndChiralEFT.lean, contrasting sum-first vs beta-first limits."
+source_task_id: T001-10
+claim_ids:
+  - "Ai:2025quf#EQ-01"
+  - "Ai:2025quf#EQ-02"
+note_file: null
+witness_file: null
+discovered_by:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+created_at: "2026-12-13T23:55:34Z"
+github_issue: null
+spawned_task_id: null
