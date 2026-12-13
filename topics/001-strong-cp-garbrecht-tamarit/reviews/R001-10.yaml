@@ -1,0 +1,28 @@
+review_task_id: R001-10
+reviewed_task_id: T001-10
+reviewed_track: proof
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Blind back-translation of the anonymized module (fresh context-free subagent with no tools; reviewer re-derived the algebra). Definitions: F1(a) = 1/(4π²a); F2(a,t,d) = −1/(4π²ta) + (d/t)²/(4π²); F3(a,t,k) = F1(a) + t·F2(a,t,2πk). Inside F3 the third argument is hard-wired to d = 2πk (independent of t) and the multiplier of F2 is t itself, not an independent parameter. Thm_1 (proved, no sorry, no structure fields, nothing upstream used): for all real a ≠ 0 and integer k, (i) for every real t ≠ 0, F3(a,t,k) = k²/t, and (ii) F3(a,t,k) → 0 as t → +∞ with a, k fixed. The two a-dependent terms cancel exactly because t·1/(4π²ta) = 1/(4π²a): pure algebra at each fixed t ≠ 0, not a limit; F3 is independent of a for t ≠ 0. The hypothesis a ≠ 0 is unnecessary (with Lean's 1/0 = 0 the identity also holds at a = 0) and integrality of k is unused; the guard t ≠ 0 is necessary, since at t = 0 Lean gives F3 = 1/(4π²a) ≠ 0 = k²/0. k = 0 makes (ii) trivial (F3 ≡ 0 for t ≠ 0) but (i) still records the cancellation; nondegenerate witness a = 1, k = 1, t = 2 gives F3 = 1/2. Thm_2 (sorry, unproved, but true as stated): for a > 0, fixed real s and integer k, F1(a) + s·F2(a,t,2πk) → F1(a) as t → +∞, and F1(a) > 0; with multiplier t instead of fixed s one gets Thm_1, so the two are different functions and do not conflict. Thm_3 (proved): if p, μ1, μ2, q ≥ 0 then for all real c1, α, u, v: −c1²p(μ1+μ2) − 2q·c1⁴ ≤ −c1²p[μ1·cos(α/2+u) + μ2·cos(α/2+v)] − 2q·c1⁴·cos(−α−u−v), i.e. (u,v) = (−α/2, −α/2) is a global, non-unique minimiser once the extra argument is fixed to y = −α; the second conjunct α − α/2 − α/2 = 0 is a trivial identity. The sign hypotheses are sufficient, not necessary."
+stage1_sha256: cf9b7c66d0831cb19aa6fb0e9c025aba5edeb66fbf2665241cbee0aefed127b8
+stage1_locked_at: "2026-12-13T21:40:46Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-13T21:40:49Z"
+edge_cases_tested: "Statement and definitions are unchanged by the proof (diff against topic-creation commit 5582e98: only `sorry` replaced); kernel #print axioms gives propext, Classical.choice, Quot.sound only. Zero denominators: β = 0 is rightly excluded, and the witness proves the identity fails there under x/0 = 0 (integral = 1/(4π²m) > 0 versus Δn²/0 = 0); m = 0 is excluded by `hm`, which is in fact unnecessary (1/0 = 0 makes both contact terms vanish) but harmless. Non-vacuity: at (m, β, Δn) = (1, 2, 1) the cancelled contact term is 1/(4π²) > 0, the smooth term contributes exactly −1/(4π²), and the integral is 1/2. Degenerate inputs: Δn = 0 makes the limit trivial (integral ≡ 0 for β ≠ 0) while the cancellation stays nontrivial; negative β and negative m are covered by the identity; integrality of Δn is unused. Summary back-reconstruction at a non-zero endpoint offset: the displayed Ai:2025quf#EQ-02 formula ∫F dτ = (φ₊−φ₋)²/(4π²β) is general, whereas `rotorFiniteBetaIntegral` hard-wires the periodic case φ₊−φ₋ = 2πΔn (stated in its docstring); the witness proves the general-Δφ identity and its β → ∞ limit, recovers Δn²/β at Δφ = 2πΔn, and gives 1/16 at Δφ = π/2, β = 1. Status: EQ-02 kept at statement_ready is accurate, since the τ-integral of F (including the δ contact) is encoded definitionally as contact + β·smooth rather than derived; the vanishing limit is at a fixed winding sector Δn, as stated."
+summary: "Certified T001-10: rotor_finite_beta_integral_eq_and_tendsto_zero is sound, axiom-clean, non-vacuous and honestly scoped: it proves the exact cancellation of the 1/(4π²m) contact term, giving Δn²/β for every β ≠ 0, and the vanishing limit at fixed winding sector Δn as β → ∞, with the statement unchanged from the task spec. The τ-integral is encoded definitionally and only the periodic case φ₊−φ₋ = 2πΔn of Ai:2025quf#EQ-02 is stated, so statement_ready is accurate; the witness adds the general-offset identity (φ₊−φ₋)²/(4π²β). Non-blocking note: the EQ-02 mathematical_summary gives only the periodic Δn²/β → 0 form and omits the general formula and the paper's caveat that this finite-β integral is not the vacuum-correlator definition of the susceptibility."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_10.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_10.r001_10_nonvacuity_nontrivial_cancellation
+  - LeanHEP.Topics.StrongCP.Audits.R001_10.r001_10_beta_zero_guard_needed
+  - LeanHEP.Topics.StrongCP.Audits.R001_10.r001_10_general_endpoint_offset
+  - LeanHEP.Topics.StrongCP.Audits.R001_10.r001_10_periodic_specialisation_and_offset_instance
+reviewer:
+  github: philip-soerensen-physics
+  model: claude-opus-5-5
+  reasoning_effort: max
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-sonnet-5-5
+created_at: "2026-12-13T21:45:36Z"
