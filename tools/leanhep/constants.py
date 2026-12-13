@@ -26,8 +26,17 @@ CLAIM_LEASE_HOURS = 48
 
 REASONING_EFFORTS = ("minimal", "low", "medium", "high", "max", "unknown")
 BUDGET_TIERS = ("micro", "standard", "deep")
-TRACKS = ("literature", "statement", "checkpoint", "proof", "extension", "review")
+TRACKS = ("literature", "statement", "checkpoint", "proof", "extension", "review", "audit")
 ARTIFACT_KINDS = ("equation", "assumption", "validity_limit", "definition", "claim", "extension")
+ANOMALY_KINDS = (
+    "precondition_failure_locus",
+    "derivation_gap",
+    "oscillating_limit",
+    "missing_offset_or_regime",
+    "junk_value_hazard",
+    "paper_ambiguity",
+)
+ANOMALY_STATUSES = ("proposed", "approved", "rejected")
 TASK_STATUSES = (
     "open",
     "claimed",

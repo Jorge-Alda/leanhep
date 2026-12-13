@@ -304,7 +304,7 @@ def harvest_topic_sorrys(
             status_updates.append(f"{tid}:{was_prev}->{eff_st}")
             if not dry_run:
                 dump_yaml(spec, fpath)
-                if eff_st == "completed" and track != "review" and sync_issues and spec.get("github_issue"):
+                if eff_st == "completed" and track not in ("review", "audit") and sync_issues and spec.get("github_issue"):
                     latest_rev = meta.get("latest_review") or {}
                     rev_by = (latest_rev.get("reviewer") or {}).get("github", "reviewer")
                     env = augmented_env()
@@ -324,7 +324,7 @@ def harvest_topic_sorrys(
                     )
 
         # Spawn `[REVIEW]` micro-task for newly submitted `pending_review` tasks
-        if track != "review" and eff_st == "pending_review" and tid not in active_review_for_target:
+        if track not in ("review", "audit") and eff_st == "pending_review" and tid not in active_review_for_target:
             rev_id = _next_review_task_id(tid, existing_ids)
             existing_ids.add(rev_id)
             active_review_for_target[tid] = rev_id
@@ -381,7 +381,7 @@ def harvest_topic_sorrys(
             )
 
         # Spawn `[FIX]` micro-task when latest adversarial review found a fault
-        if track != "review" and eff_st == "needs_fix":
+        if track not in ("review", "audit") and eff_st == "needs_fix":
             latest_rev = meta.get("latest_review") or {}
             trig_rev_id = str(latest_rev.get("review_task_id", ""))
             if trig_rev_id and trig_rev_id not in fix_for_review_id:
@@ -679,8 +679,19 @@ def harvest_topic_sorrys(
                         check=False,
                     )
 
+    has_unlinked_anomalies = any(
+        (load_yaml(ap, default={}) or {}).get("status") == "proposed"
+        and not (load_yaml(ap, default={}) or {}).get("github_issue")
+        for ap in ((topic_dir / "anomalies").glob("*.yaml") if (topic_dir / "anomalies").is_dir() else [])
+    )
     synced_issues: list[dict[str, Any]] = []
-    if sync_issues and (spawned_from_statements or spawned_from_checkpoints or spawned_reviews or spawned_fixes):
+    if sync_issues and (
+        spawned_from_statements
+        or spawned_from_checkpoints
+        or spawned_reviews
+        or spawned_fixes
+        or has_unlinked_anomalies
+    ):
         synced_issues = sync_topic_issues_to_github(topic_dir.name, dry_run=dry_run)
 
     return {

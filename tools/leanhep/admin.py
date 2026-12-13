@@ -115,6 +115,8 @@ def scaffold_topic(
     (topic_dir / "tasks").mkdir(exist_ok=True)
     (topic_dir / "checkpoints").mkdir(exist_ok=True)
     (topic_dir / "reviews").mkdir(exist_ok=True)
+    (topic_dir / "anomalies").mkdir(exist_ok=True)
+    (topic_dir / "notes").mkdir(exist_ok=True)
 
     topic_cfg = {
         "id": slug,
@@ -232,7 +234,12 @@ def sync_topic_issues_to_github(topic_query: str, dry_run: bool = False) -> list
             continue
 
         is_review = spec.get("track") == "review"
-        prefix_tag = "[REVIEW]" if is_review else ("[FIX]" if spec.get("fixes_task") else "[TASK]")
+        is_audit = spec.get("track") == "audit"
+        prefix_tag = (
+            "[REVIEW]"
+            if is_review
+            else ("[AUDIT]" if is_audit else ("[FIX]" if spec.get("fixes_task") else "[TASK]"))
+        )
         issue_title = f"{prefix_tag} {spec['id']}: {spec.get('title', '')}"
         target_list = "\n".join(f"- `{tf}`" for tf in (spec.get("target_files") or [])) or "- _(see task YAML)_"
         excl_line = ""
@@ -293,4 +300,127 @@ def sync_topic_issues_to_github(topic_query: str, dry_run: bool = False) -> list
                 synced.append({"task_id": spec["id"], "url": url, "action": "created_unparsed"})
         else:
             synced.append({"task_id": spec["id"], "error": proc.stderr.strip(), "action": "failed"})
+
+    # Also auto-open `[PROPOSAL]` GitHub Issues for any newly merged `proposed` paper anomalies!
+    anom_dir = tdir / "anomalies"
+    if anom_dir.is_dir():
+        for apath in sorted(anom_dir.glob("*.yaml")):
+            arec = load_yaml(apath, default={}) or {}
+            if arec.get("status") != "proposed" or arec.get("github_issue"):
+                continue
+            aid = str(arec.get("id", apath.stem))
+            atitle = f"[PROPOSAL] {aid}: {arec.get('title', '')}"
+            disc = arec.get("discovered_by") or {}
+            abody = (
+                f"### Discovered Paper Anomaly / Follow-Up Proposal `{aid}`\n\n"
+                f"- **Topic:** `{tdir.name}`\n"
+                f"- **Anomaly Kind:** `{arec.get('kind')}`\n"
+                f"- **Source Task:** `{arec.get('source_task_id') or '(standalone)'}`\n"
+                f"- **Linked Claims:** `{', '.join(arec.get('claim_ids') or []) or '(none)'}`\n"
+                f"- **Discovered By:** @{disc.get('github', '?')} (`{disc.get('model', '?')}`, `{disc.get('reasoning_effort', '?')}`)\n"
+                f"- **Record:** `{apath.relative_to(REPO_ROOT).as_posix()}`\n\n"
+                f"#### Mathematical Finding\n{arec.get('summary', '')}\n\n"
+                f"#### Proposed Follow-Up Extension Task\n{arec.get('proposed_extension') or '_(Admin to specify)_'}\n\n"
+                f"---\n"
+                f"**Admin Action:** Run `./leanhep-cli admin approve-anomaly {aid} --spawn-task T...` to promote into an official task and award the `+25 pt` Discovery Bounty!"
+            )
+            alabels = ["extension-proposal", "needs-admin-approval", f"topic:{tdir.name.split('-')[0]}"]
+            if dry_run:
+                synced.append({"anomaly_id": aid, "title": atitle, "labels": alabels, "action": "dry_run"})
+                continue
+            cmd = ["gh", "issue", "create", "--title", atitle, "--body", abody]
+            for lb in alabels:
+                cmd.extend(["--label", lb])
+            proc = subprocess.run(cmd, cwd=REPO_ROOT, env=env, capture_output=True, text=True, check=False)
+            if proc.returncode != 0:
+                proc = subprocess.run(
+                    ["gh", "issue", "create", "--title", atitle, "--body", abody],
+                    cwd=REPO_ROOT,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+            if proc.returncode == 0:
+                url = proc.stdout.strip().splitlines()[-1]
+                m = re.search(r"/issues/([0-9]+)$", url)
+                if m:
+                    inum = int(m.group(1))
+                    arec["github_issue"] = inum
+                    dump_yaml(arec, apath)
+                    synced.append({"anomaly_id": aid, "github_issue": inum, "url": url, "action": "created"})
     return synced
+
+
+def seed_derivation_audits(
+    topic_query: str,
+    task_ids: list[str] | None = None,
+    include_completed: bool = True,
+) -> list[str]:
+    """Seed retrospective `D...` (`track: audit`) micro-tasks (including on tasks that ALREADY passed their second review!)."""
+    from .tasks import effective_task_status
+
+    tdir = resolve_topic_dir(topic_query)
+    all_entries = iter_all_tasks(tdir.name)
+    existing_ids: set[str] = {str(sp["id"]) for _, _, sp in all_entries}
+    already_audited_targets: set[str] = {
+        str(sp["audits_task"]) for _, _, sp in all_entries if sp.get("track") == "audit" and sp.get("audits_task")
+    }
+    wanted = {t.strip() for t in (task_ids or []) if t.strip()}
+
+    seeded: list[str] = []
+    for _, _, spec in all_entries:
+        tid = str(spec["id"])
+        track = str(spec.get("track", ""))
+        if track in ("review", "audit", "literature"):
+            if not (wanted and tid in wanted):
+                continue
+        eff_st, _ = effective_task_status(tdir, spec, check_github=False)
+        if wanted:
+            if tid not in wanted:
+                continue
+        else:
+            # By default, target already-certified (`completed`) Lean tasks so retrospective audits run cleanly!
+            if eff_st != "completed" or not include_completed:
+                continue
+
+        if tid in already_audited_targets:
+            continue
+
+        base_audit_id = ("D" + tid[1:]) if tid.startswith("T") else f"D-{tid}"
+        audit_id = base_audit_id
+        seq = 2
+        while audit_id in existing_ids:
+            audit_id = f"{base_audit_id}-{seq}"
+            seq += 1
+        existing_ids.add(audit_id)
+        already_audited_targets.add(tid)
+
+        note_rel = f"topics/{tdir.name}/notes/{audit_id}.md"
+        audit_spec: dict[str, Any] = {
+            "id": audit_id,
+            "topic": tdir.name,
+            "audits_task": tid,
+            "title": f"Post-review regime, precondition & numerical grid audit of `{tid}` ({spec.get('title', '')})",
+            "track": "audit",
+            "budget_tier": "micro",
+            "estimated_tokens": "6k-15k",
+            "status": "open",
+            "github_issue": None,
+            "depends_on": [],
+            "target_files": [note_rel],
+            "instructions": (
+                f"Deep post-review regime, precondition failure-locus, and numerical grid audit of `{tid}` "
+                f"(current status: `{eff_st}` — running this audit does NOT revoke `{tid}`'s certification).\n"
+                f"1. Read `skills/derivation-audit/SKILL.md` and run `./leanhep-cli audit prepare {audit_id}`.\n"
+                f"2. Classify where every theorem hypothesis `(h : ...)` in `{tid}` fails over the paper's physical domain "
+                f"(empty vs isolated points vs infinitely many cutoffs / physical submanifold), and check all Mathlib junk-value operators (`/`, `∑'`, `limUnder`).\n"
+                f"3. Run `./leanhep-cli audit fuzz --num \"...\" --den \"...\"` across roots of unity and cutoffs to test what the paper's actual formula does where defensive preconditions fail.\n"
+                f"4. Delegate anonymized equation steps to a Blind Math Worker subagent, then submit via `./leanhep-cli audit submit {audit_id} ...` "
+                f"(attach `--anomaly-kind ... --anomaly-title ... --anomaly-summary ...` if you uncover an unmodeled paper-level gap for the `+25 pt` Discovery Bounty!)."
+            ),
+        }
+        dump_yaml(audit_spec, tdir / "tasks" / f"{audit_id}.yaml")
+        seeded.append(audit_id)
+
+    return seeded

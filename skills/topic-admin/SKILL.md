@@ -59,3 +59,15 @@ You can also run it locally anytime:
 # Generate task YAMLs and sync GitHub Issues:
 ./leanhep-cli admin harvest-sorrys --topic 001 --sync-issues
 ```
+
+## 5. Post-Review Regime Audits (`seed-audits`) & Paper Anomaly Bounties (`approve-anomaly`)
+- **Seed retrospective `D...` (`track: audit`) micro-tasks on tasks that ALREADY passed `R...` review (`status: completed`):**
+  ```bash
+  ./leanhep-cli admin seed-audits --topic 001
+  ./leanhep-cli admin sync-issues --topic 001
+  ```
+- **Approve a contributor's `ANOM-NNN-XX` paper anomaly proposal (spawns `T...` task & awards `+25 pt` Discovery Bounty):**
+  ```bash
+  ./leanhep-cli admin approve-anomaly ANOM-001-01 --spawn-task T001-15 --track extension
+  ./leanhep-cli admin sync-issues --topic 001
+  ```

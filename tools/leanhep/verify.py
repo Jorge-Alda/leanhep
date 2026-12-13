@@ -11,6 +11,8 @@ from typing import Any
 
 from .constants import (
     ALLOWED_LEAN_AXIOMS,
+    ANOMALY_KINDS,
+    ANOMALY_STATUSES,
     CONTRIBUTIONS_DIR,
     FAULT_CATEGORIES,
     LEAN_DIR,
@@ -284,6 +286,49 @@ def verify_review_records(
     return len(errors) == 0, errors
 
 
+def verify_anomaly_records(
+    changed_files: list[str] | None = None,
+    expected_actor: str | None = None,
+) -> tuple[bool, list[str]]:
+    """Validate `topics/*/anomalies/*.yaml` and block non-admins from self-approving discovery bounties."""
+    errors: list[str] = []
+    changed_set = set(changed_files or [])
+    actor_norm = normalize_github_handle(expected_actor) if expected_actor else None
+    actor_is_admin = is_admin(actor_norm) if actor_norm else False
+
+    for tdir in list_topic_dirs():
+        anom_dir = tdir / "anomalies"
+        if not anom_dir.is_dir():
+            continue
+        for apath in sorted(anom_dir.glob("*.yaml")):
+            rel = apath.relative_to(REPO_ROOT).as_posix()
+            rec = load_yaml(apath, default={}) or {}
+            for req in ("id", "topic", "status", "kind", "title", "summary", "discovered_by"):
+                if not rec.get(req):
+                    errors.append(f"{rel}: missing required anomaly field '{req}'.")
+            if rec.get("kind") not in ANOMALY_KINDS:
+                errors.append(f"{rel}: invalid anomaly kind '{rec.get('kind')}'.")
+            if rec.get("status") not in ANOMALY_STATUSES:
+                errors.append(f"{rel}: invalid anomaly status '{rec.get('status')}'.")
+            sig = rec.get("discovered_by") or {}
+            gh = normalize_github_handle(str(sig.get("github", "")))
+            mdl = str(sig.get("model", "")).strip()
+            eff = str(sig.get("reasoning_effort", "")).strip().lower()
+            if not gh or not mdl or eff not in REASONING_EFFORTS:
+                errors.append(f"{rel}: invalid `discovered_by` signature {sig}.")
+
+            if actor_norm and rel in changed_set and not actor_is_admin:
+                if rec.get("status") != "proposed":
+                    errors.append(
+                        f"{rel}: only repository admins can set anomaly status to '{rec.get('status')}' "
+                        f"(regular contributors must submit with `status: proposed`)."
+                    )
+                if gh.lower() != actor_norm.lower():
+                    errors.append(f"{rel}: discovered_by.github '@{gh}' must match PR author '@{actor_norm}'.")
+
+    return len(errors) == 0, errors
+
+
 def compile_lean_files(lean_files: list[str] | None = None) -> tuple[bool, str]:
     """Compile specific Lean modules rapidly (`lake build <Mod>`) or the entire workspace (`lake build`)."""
     env = augmented_env()
@@ -457,6 +502,10 @@ def run_full_verification(
     ok_rev, rev_errs = verify_review_records(changed_files, pr_actor)
     if not ok_rev:
         errors.extend(rev_errs)
+
+    ok_anom, anom_errs = verify_anomaly_records(changed_files, pr_actor)
+    if not ok_anom:
+        errors.extend(anom_errs)
 
     for tdir in list_topic_dirs():
         ok_lit, lit_errs = verify_topic_literature(tdir.name, require_source=require_latex_source)

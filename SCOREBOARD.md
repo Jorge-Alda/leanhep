@@ -8,10 +8,10 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 ## 1. Citizen Scientists Leaderboard
 
-| Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Faults Caught | Tasks Done |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **360** | 25 | 0 | 0 | 200 | 120 | 15 | 0 | 8 |
-| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **140** | 0 | 0 | 0 | 50 | 60 | 30 | 0 | 4 |
+| Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Faults & Anomalies | Tasks Done |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **360** | 25 | 0 | 0 | 200 | 120 | 15 | 0 | 0 | 8 |
+| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **140** | 0 | 0 | 0 | 50 | 60 | 30 | 0 | 0 | 4 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
 

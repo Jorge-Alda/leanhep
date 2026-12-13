@@ -7,9 +7,32 @@ import json
 import sys
 from typing import Sequence
 
-from .admin import add_admin_user, add_task_spec, scaffold_topic, sync_codeowners, sync_topic_issues_to_github
+from .admin import (
+    add_admin_user,
+    add_task_spec,
+    scaffold_topic,
+    seed_derivation_audits,
+    sync_codeowners,
+    sync_topic_issues_to_github,
+)
+from .audit import (
+    approve_paper_anomaly,
+    lint_topic_or_task,
+    prepare_derivation_audit_packet,
+    record_paper_anomaly,
+    run_numerical_grid_fuzz,
+    submit_derivation_audit,
+)
 from .checkpoint import create_checkpoint, submit_completed_task
-from .constants import ARTIFACT_KINDS, BUDGET_TIERS, FAULT_CATEGORIES, REASONING_EFFORTS, REVIEW_VERDICTS, TRACKS
+from .constants import (
+    ANOMALY_KINDS,
+    ARTIFACT_KINDS,
+    BUDGET_TIERS,
+    FAULT_CATEGORIES,
+    REASONING_EFFORTS,
+    REVIEW_VERDICTS,
+    TRACKS,
+)
 from .harvest import harvest_all_topics, harvest_topic_sorrys
 from .review import (
     format_blind_packet_markdown,
@@ -192,7 +215,69 @@ def build_parser() -> argparse.ArgumentParser:
     p_rsub.add_argument("--summary", required=True, help="Concise review verdict summary")
     p_rsub.add_argument("--witness-file", help="Path to compiling sorry-free Lean witness/counterexample file under LeanHEP/Topics/*/Audits/")
     p_rsub.add_argument("--fault-category", choices=FAULT_CATEGORIES, help="Required when --verdict fault_found")
+    p_rsub.add_argument("--anomaly-kind", choices=ANOMALY_KINDS, help="Optional: propose a paper-level anomaly / follow-up task (+25 pt bounty on admin approval)")
+    p_rsub.add_argument("--anomaly-title", help="Short title for discovered paper anomaly")
+    p_rsub.add_argument("--anomaly-summary", help="Mathematical summary of paper anomaly / infinite failure locus")
+    p_rsub.add_argument("--proposed-extension", help="Proposed follow-up Lean extension task")
+    p_rsub.add_argument("--anomaly-note", help="Optional Markdown/Lean note file documenting the anomaly")
     p_rsub.add_argument("--open-pr", action="store_true", help="Commit signed trailers, push branch & open PR")
+
+    # 6c. audit (junk-value linter, numerical grid fuzzer, post-review derivation audits & anomaly discoveries)
+    p_aud = sub.add_parser(
+        "audit",
+        help="Mathlib junk-value linter, root-of-unity numerical fuzzer, post-review audits & paper anomaly reports.",
+    )
+    aud_sub = p_aud.add_subparsers(dest="audit_cmd", required=True)
+
+    p_alint = aud_sub.add_parser(
+        "lint",
+        help="Scan Lean theorems (including already-reviewed `completed` tasks!) for totalized junk values & defensive preconditions.",
+    )
+    p_alint.add_argument("--topic", help="Topic ID or prefix (scans all topics if omitted)")
+    p_alint.add_argument("--task", dest="task_id", help="Scan a specific task ID (works on completed tasks too)")
+    p_alint.add_argument("--exclude-completed", action="store_true", help="Skip already-certified `completed` tasks")
+    p_alint.add_argument("--json", action="store_true", dest="as_json")
+
+    p_afuzz = aud_sub.add_parser(
+        "fuzz",
+        help="Deterministically probe an analytic expression across rational angles 2*pi*p/q, cutoffs N, and large volumes x.",
+    )
+    p_afuzz.add_argument("--num", required=True, help="Numerator Python math expression using theta, w (=e^{i*theta}), N, x, bessel_I_scaled(n, x)")
+    p_afuzz.add_argument("--den", default="1.0", help="Denominator Python math expression (flags recurring |den| < 1e-10 across N)")
+    p_afuzz.add_argument("--max-n", type=int, default=12, help="Maximum cutoff N to probe (default: 12)")
+    p_afuzz.add_argument("--json", action="store_true", dest="as_json")
+
+    p_aprep = aud_sub.add_parser("prepare", help="Build a derivation-step & regime audit packet (works on already-completed tasks!).")
+    p_aprep.add_argument("task_id", help="Audit task ID (e.g. D001-08) or completed target task ID (e.g. T001-08)")
+    p_aprep.add_argument("--json", action="store_true", dest="as_json")
+
+    p_asub = aud_sub.add_parser("submit", help="Submit a `track: audit` (`D...`) regime audit and optional paper anomaly proposal.")
+    p_asub.add_argument("audit_task_id", help="Audit task ID (e.g. D001-08)")
+    p_asub.add_argument("--regime-classification", required=True, help="Failure-locus classification of every precondition & junk operator")
+    p_asub.add_argument("--fuzz-summary", required=True, help="Results of numerical grid probe across roots of unity & cutoffs")
+    p_asub.add_argument("--summary", required=True, help="Overall audit finding summary")
+    p_asub.add_argument("--note-file", help="Path to Markdown note under topics/<topic>/notes/")
+    p_asub.add_argument("--witness-file", help="Optional Lean witness file")
+    p_asub.add_argument("--anomaly-kind", choices=ANOMALY_KINDS, help="Optional: attach a paper anomaly proposal (+25 pt bounty on approval)")
+    p_asub.add_argument("--anomaly-title", help="Title of discovered paper anomaly")
+    p_asub.add_argument("--anomaly-summary", help="Mathematical summary of discovered paper anomaly")
+    p_asub.add_argument("--proposed-extension", help="Proposed follow-up Lean extension task")
+    p_asub.add_argument("--open-pr", action="store_true", help="Commit signed trailers, push branch & open PR")
+
+    p_aanom = aud_sub.add_parser(
+        "report-anomaly",
+        help="Propose a discovered paper anomaly / unmodeled singular regime standalone (even on already-completed tasks!).",
+    )
+    p_aanom.add_argument("--topic", required=True, help="Topic ID or prefix (e.g. 001)")
+    p_aanom.add_argument("--kind", required=True, choices=ANOMALY_KINDS)
+    p_aanom.add_argument("--title", required=True)
+    p_aanom.add_argument("--summary", required=True)
+    p_aanom.add_argument("--source-task", help="Source task ID (e.g. already-completed T001-08 or T001-10)")
+    p_aanom.add_argument("--claims", default="", help="Comma-separated claim IDs (e.g. Ai:2024cnp#EQ-05)")
+    p_aanom.add_argument("--proposed-extension", help="Proposed follow-up Lean extension task")
+    p_aanom.add_argument("--note-file", help="Optional Markdown evidence note")
+    p_aanom.add_argument("--witness-file", help="Optional Lean witness file")
+    p_aanom.add_argument("--open-pr", action="store_true", help="Commit signed trailers, push branch & open PR")
 
     # 7. verify
     p_ver = sub.add_parser("verify", help="Run pre-flight or CI checks (admin guardrails, signatures, provenance, Lean build & axioms).")
@@ -251,6 +336,25 @@ def build_parser() -> argparse.ArgumentParser:
     p_aharv.add_argument("--topic", help="Topic ID or prefix (harvests all topics if omitted)")
     p_aharv.add_argument("--dry-run", action="store_true")
     p_aharv.add_argument("--sync-issues", action="store_true", help="Also create/close linked GitHub Issues via `gh`")
+
+    p_aappr = adm_sub.add_parser(
+        "approve-anomaly",
+        help="Approve a proposed paper anomaly (`ANOM-...`), spawn an official task (`T...`), and award +25 Discovery Bounty pts.",
+    )
+    p_aappr.add_argument("anomaly_id", help="Anomaly ID (e.g. ANOM-001-01)")
+    p_aappr.add_argument("--spawn-task", required=True, help="New official task ID to spawn (e.g. T001-15)")
+    p_aappr.add_argument("--title", help="Custom title for spawned task")
+    p_aappr.add_argument("--track", default="extension", choices=TRACKS)
+    p_aappr.add_argument("--target-file", action="append", default=[], dest="target_files")
+    p_aappr.add_argument("--budget", default="standard", choices=BUDGET_TIERS)
+    p_aappr.add_argument("--instructions", help="Custom task instructions")
+
+    p_aseed = adm_sub.add_parser(
+        "seed-audits",
+        help="Seed retrospective `D...` (`track: audit`) micro-tasks on already-certified (`completed`) tasks.",
+    )
+    p_aseed.add_argument("--topic", required=True, help="Topic ID or prefix (e.g. 001)")
+    p_aseed.add_argument("--task", action="append", default=[], dest="task_ids", help="Specific task IDs to seed (defaults to all `completed` Lean tasks)")
 
     return parser
 
@@ -466,6 +570,94 @@ def main(argv: Sequence[str] | None = None) -> int:
                     summary=args.summary,
                     witness_file=args.witness_file,
                     fault_category=args.fault_category,
+                    anomaly_kind=args.anomaly_kind,
+                    anomaly_title=args.anomaly_title,
+                    anomaly_summary=args.anomaly_summary,
+                    proposed_extension=args.proposed_extension,
+                    anomaly_note_file=args.anomaly_note,
+                    open_pr=args.open_pr,
+                )
+                print(json.dumps(res, indent=2))
+                return 0
+
+        if args.cmd == "audit":
+            if args.audit_cmd == "lint":
+                rep = lint_topic_or_task(
+                    topic_query=args.topic,
+                    task_id=args.task_id,
+                    include_completed=not args.exclude_completed,
+                )
+                if args.as_json:
+                    print(json.dumps(rep, indent=2))
+                else:
+                    for item in rep:
+                        print(f"=== [{item['task_id']}] (status: {item['task_status']} | track: {item['track']}) ===")
+                        for aud in item["audits"]:
+                            print(f"  File: {aud['file']}")
+                            if not aud["declarations"]:
+                                print("    (no junk-value operators or theorem preconditions flagged)")
+                            for d in aud["declarations"]:
+                                print(f"    * {d['kind']} {d['declaration']} (L{d['line_start']})")
+                                for hz in d["junk_value_hazards"]:
+                                    print(f"      [JUNK:{hz['hazard']}] lines={hz['lines']} :: {hz['audit_prompt']}")
+                                for pc in d["defensive_preconditions"]:
+                                    print(f"      [PRECOND] ({pc['name']} : {pc['type']})")
+                                    print(f"        -> {pc['failure_locus_question']}")
+                return 0
+
+            if args.audit_cmd == "fuzz":
+                fres = run_numerical_grid_fuzz(
+                    num_expr=args.num,
+                    den_expr=args.den,
+                    max_cutoff_N=args.max_n,
+                )
+                if args.as_json:
+                    print(json.dumps(fres, indent=2))
+                else:
+                    print(f"Fuzzing ({fres['num_expr']}) / ({fres['den_expr']}) across N=1..{fres['max_cutoff_N']}, x={fres['x_grid']}:")
+                    print(f"Theta-dependent across convergent angles: {fres['theta_dependent_across_convergent_angles']}")
+                    if fres["anomalies_detected"]:
+                        print("\nANOMALIES DETECTED:")
+                        for a in fres["anomalies_detected"]:
+                            print(f"  [!] {a}")
+                    else:
+                        print("\nNo zero-denominator recurrences or cutoff oscillations detected on standard rational grid.")
+                return 0
+
+            if args.audit_cmd == "prepare":
+                pkt = prepare_derivation_audit_packet(args.task_id)
+                print(json.dumps(pkt, indent=2))
+                return 0
+
+            if args.audit_cmd == "submit":
+                res = submit_derivation_audit(
+                    audit_task_id=args.audit_task_id,
+                    regime_classification=args.regime_classification,
+                    fuzz_summary=args.fuzz_summary,
+                    summary=args.summary,
+                    note_file=args.note_file,
+                    witness_file=args.witness_file,
+                    anomaly_kind=args.anomaly_kind,
+                    anomaly_title=args.anomaly_title,
+                    anomaly_summary=args.anomaly_summary,
+                    proposed_extension=args.proposed_extension,
+                    open_pr=args.open_pr,
+                )
+                print(json.dumps(res, indent=2))
+                return 0
+
+            if args.audit_cmd == "report-anomaly":
+                cids = [x.strip() for x in args.claims.split(",") if x.strip()]
+                res = record_paper_anomaly(
+                    topic_query=args.topic,
+                    kind=args.kind,
+                    title=args.title,
+                    summary=args.summary,
+                    claim_ids=cids,
+                    source_task_id=args.source_task,
+                    proposed_extension=args.proposed_extension,
+                    note_file=args.note_file,
+                    witness_file=args.witness_file,
                     open_pr=args.open_pr,
                 )
                 print(json.dumps(res, indent=2))
@@ -555,6 +747,26 @@ def main(argv: Sequence[str] | None = None) -> int:
                 else:
                     out = harvest_all_topics(dry_run=args.dry_run, sync_issues=args.sync_issues)
                 print(json.dumps(out, indent=2))
+                return 0
+            if args.admin_cmd == "approve-anomaly":
+                out = approve_paper_anomaly(
+                    anomaly_id=args.anomaly_id,
+                    spawn_task_id=args.spawn_task,
+                    task_title=args.title,
+                    track=args.track,
+                    target_files=args.target_files or None,
+                    budget_tier=args.budget,
+                    instructions=args.instructions,
+                )
+                print(json.dumps(out, indent=2))
+                return 0
+            if args.admin_cmd == "seed-audits":
+                seeded = seed_derivation_audits(
+                    topic_query=args.topic,
+                    task_ids=args.task_ids or None,
+                    include_completed=True,
+                )
+                print(json.dumps({"topic": args.topic, "seeded_audit_tasks": seeded}, indent=2))
                 return 0
 
     except Exception as exc:

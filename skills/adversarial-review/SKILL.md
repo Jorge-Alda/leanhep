@@ -42,6 +42,11 @@ Now unlock the symbol legend, original task title, scoreboard `summary`, and `cl
 ./leanhep-cli review prepare <REVIEW_TASK_ID> --stage 2
 ```
 Compare your pre-locked Stage-1 sentence against Stage 2 and probe every failure mode:
+- **Run the Deterministic Numerical Grid Fuzzer (`0.1s`):** Probe quotients across rational angles $\theta = 2\pi p/q$ ($w = e^{i\theta}$) and cutoffs $N$ before guessing algebraically:
+  ```bash
+  ./leanhep-cli audit fuzz --num "<NUM_EXPR>" --den "<DEN_EXPR>" --max-n 12
+  ```
+- **Inspect the Automated Junk-Value & Precondition Linter (embedded in Stage 1):** For every theorem hypothesis `(h : ...)` flagged by the linter, classify where `h` **fails** in the paper's physical domain (empty vs. isolated points vs. infinitely many cutoffs / singular submanifold).
 - **Division-by-zero (`a / 0 = 0` in Lean fields):** Test roots of unity! At $w = e^{2\pi i / 3}$, $\sum_{n=-N}^N w^n = 0$ for **infinitely many** cutoffs $N = 3k + 1$. Check every quotient's denominator for eventual or sequence-wide zeros.
 - **Subsequences & fixed observables:** Check whether subsequences (e.g. $N = 3k$ vs $N = 3k+1$) disagree, and check that the *same* observable, regulator, and angle are held fixed in both limit orders.
 - **Scope & `claims.yaml` status honesty:**
@@ -69,5 +74,10 @@ lake build LeanHEP.Topics.<Topic>.Audits.<ReviewID_With_Underscores>
   --edge-cases-tested "Tested roots of unity, zero denominators, degenerate couplings, and prose back-reconstruction..." \
   --summary "Concise verdict summary..." \
   [--fault-category <overclaimed_status|division_by_zero|missing_hypothesis|vacuous_assumption|summary_drift|formula_mismatch|other>] \
+  [--anomaly-kind <precondition_failure_locus|derivation_gap|oscillating_limit|missing_offset_or_regime|junk_value_hazard|paper_ambiguity>] \
+  [--anomaly-title "Paper-level mathematical anomaly title (+25 pt bounty on admin approval)"] \
+  [--anomaly-summary "Exact mathematical behavior where defensive hypothesis or paper step fails"] \
+  [--proposed-extension "Proposed follow-up Lean extension task"] \
   --open-pr
 ```
+*(Tip: Even when certifying `--verdict certified` on a faithfully scoped Lean formalization, you can attach `--anomaly-kind ... --anomaly-title ... --anomaly-summary ...` if you uncovered an unmodeled paper-level singular regime or derivation gap — earning an extra **`+25 pt` Discovery Bounty** when approved by an admin!)*

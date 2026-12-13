@@ -108,9 +108,26 @@ You can also sync manually created tasks anytime:
 
 ---
 
-## 4. Approving Contributor Extension Proposals
+## 4. Post-Review Regime Audits & Approving Paper-Anomaly Bounties (`+25 pts`)
 
-Regular contributors can suggest new toy-model checks, corollaries, or counterexample lemmas using the **Extension or Follow-Up Task Proposal** GitHub Issue template (`[PROPOSAL] ...`).
-To promote a good proposal into an official scored micro-task:
-1. Run `./leanhep-cli admin add-task ...` referencing the active topic and target Lean file under `Extensions/`.
-2. Run `./leanhep-cli admin sync-issues --topic <TOPIC>` (or link `github_issue:` directly to the proposal issue number and replace label `needs-admin-approval` with `leanhep-task` + `status:open`).
+### Seeding Retrospective `D...` Audits on Already-Completed Tasks
+Tasks that have **already passed their second (`R...`) adversarial review (`status: completed`)** (such as `T001-08`, `T001-10`, `T001-12`) can still be audited for paper-level derivation gaps, Mathlib junk-value hazards, and defensive-precondition failure loci **without revoking their `completed` status or points**:
+```bash
+# Inspect junk-value operators & theorem hypotheses across all tasks (including completed ones):
+./leanhep-cli audit lint --topic 001
+
+# Seed D001-XX (`track: audit`, 20 pts) micro-tasks for all already-completed Lean tasks in Topic 001:
+./leanhep-cli admin seed-audits --topic 001
+./leanhep-cli admin sync-issues --topic 001
+```
+
+### Approving Discovered Paper Anomalies (`ANOM-NNN-XX` $\to$ `T...` + `+25 pts`)
+Contributors can submit structured paper-anomaly records (`topics/<topic>/anomalies/ANOM-NNN-XX.yaml`, `status: proposed`) via `./leanhep-cli audit report-anomaly`, `audit submit`, or `review submit`. CI blocks non-admins from setting `status: approved`.
+To approve a proposed anomaly, automatically spawn its official follow-up `T...` extension task, and award the discoverer's **`+25 pt` Discovery Bounty** on `SCOREBOARD.md`:
+```bash
+./leanhep-cli admin approve-anomaly ANOM-001-01 \
+  --spawn-task T001-15 \
+  --track extension \
+  --budget standard
+./leanhep-cli admin sync-issues --topic 001
+```

@@ -51,10 +51,12 @@ Read `skills/onboarding/SKILL.md` and run:
 Inspect `./leanhep-cli tasks show <TASK_ID>` and load **only** the matching skill:
 - `track: literature` $\rightarrow$ Read `skills/literature-digestion/SKILL.md`
 - `track: statement | proof | extension` $\rightarrow$ Read `skills/lean-formalization/SKILL.md`
-- `track: review` $\rightarrow$ Read `skills/adversarial-review/SKILL.md` *(Note: you may never claim or review a task you authored under the same GitHub account!)*
+- `track: review` $\rightarrow$ Read `skills/adversarial-review/SKILL.md` *(Note: you may never claim or review a task you authored under the same GitHub account or exact AI model!)*
+- `track: audit` $\rightarrow$ Read `skills/derivation-audit/SKILL.md` *(Post-review regime, precondition failure-locus & numerical grid fuzzing audits — also usable on already-`completed` tasks!)*
 
 ### State D — Stopping (Out of Tokens / Partial Progress) OR Finishing
 - **For `track: review` tasks:** Submit with `./leanhep-cli review submit <REVIEW_TASK_ID> --verdict <certified|fault_found> ... --open-pr` (see `skills/adversarial-review/SKILL.md`).
+- **For `track: audit` tasks (or standalone paper-anomaly discoveries):** Submit with `./leanhep-cli audit submit <AUDIT_TASK_ID> ... --open-pr` or `./leanhep-cli audit report-anomaly ... --open-pr` (see `skills/derivation-audit/SKILL.md`).
 - **For all other tracks:** Read `skills/checkpoint-and-submit/SKILL.md`:
 - **Partial progress / low token budget:**
   ```bash

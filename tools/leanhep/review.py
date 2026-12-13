@@ -300,6 +300,9 @@ def prepare_blind_review_packet(
                 )
 
     if stage == 1:
+        from .audit import lint_lean_file_for_junk_and_preconditions
+
+        junk_lint = [lint_lean_file_for_junk_and_preconditions(lf) for lf in lean_files]
         if symbol_maps:
             BLIND_REVIEWS_DIR.mkdir(parents=True, exist_ok=True)
             dump_json(symbol_maps, BLIND_REVIEWS_DIR / f"{rev_key}_symbols.json")
@@ -321,6 +324,7 @@ def prepare_blind_review_packet(
                 ),
                 "stripped_lean_code": stripped_lean_modules,
                 "declarations": kernel_declarations,
+                "junk_value_and_precondition_lint": junk_lint,
                 "pinned_latex_sources": pinned_latex_sources if target_spec.get("track") == "literature" or not anonymize else [],
                 "next_command": f'./leanhep-cli review lock-stage1 {rev_key} --backtranslation "<STRONGEST_CLAIM_JUSTIFIED_BY_TYPES_ALONE>"',
             },
@@ -432,6 +436,16 @@ def format_blind_packet_markdown(packet: dict[str, Any]) -> str:
             lines.append(code)
             lines.append("```")
             lines.append("")
+        if s1.get("junk_value_and_precondition_lint"):
+            lines.append("## Automated Junk-Value & Defensive-Precondition Linter")
+            for f_rep in s1["junk_value_and_precondition_lint"]:
+                for d_rep in f_rep.get("declarations", []):
+                    lines.append(f"- **`{d_rep['declaration']}`** (L{d_rep['line_start']}):")
+                    for hz in d_rep.get("junk_value_hazards", []):
+                        lines.append(f"  - ⚠️ `{hz['hazard']}` (lines {hz['lines']}): {hz['audit_prompt']}")
+                    for pc in d_rep.get("defensive_preconditions", []):
+                        lines.append(f"  - 🔎 `{pc['name']} : {pc['type']}` — {pc['failure_locus_question']}")
+            lines.append("")
         if s1["pinned_latex_sources"]:
             lines.append("## Pinned Verbatim LaTeX Excerpts")
             for src in s1["pinned_latex_sources"]:
@@ -486,6 +500,11 @@ def submit_adversarial_review(
     blind_backtranslation: str | None = None,
     witness_file: str | None = None,
     fault_category: str | None = None,
+    anomaly_kind: str | None = None,
+    anomaly_title: str | None = None,
+    anomaly_summary: str | None = None,
+    proposed_extension: str | None = None,
+    anomaly_note_file: str | None = None,
     open_pr: bool = False,
 ) -> dict[str, Any]:
     """Validate pre-locked Stage-1 hash, Lean witness, and dual independence, then record review."""
@@ -603,6 +622,29 @@ def submit_adversarial_review(
     }
     dump_yaml(review_record, review_path)
 
+    # 5b. Optional Paper-Anomaly Proposal (even when verdict == 'certified'!)
+    anomaly_info: dict[str, Any] | None = None
+    if anomaly_kind or anomaly_title or anomaly_summary:
+        if not (anomaly_kind and anomaly_title and anomaly_summary):
+            raise ValueError(
+                "Provide all three of --anomaly-kind, --anomaly-title, and --anomaly-summary when reporting a paper anomaly."
+            )
+        from .audit import record_paper_anomaly
+
+        anomaly_info = record_paper_anomaly(
+            topic_query=tdir.name,
+            kind=anomaly_kind,
+            title=anomaly_title,
+            summary=anomaly_summary,
+            source_task_id=reviewed_tid,
+            proposed_extension=proposed_extension,
+            note_file=anomaly_note_file,
+            witness_file=resolved_witness,
+            open_pr=False,
+        )
+        review_record["paper_anomaly_id"] = anomaly_info["anomaly_id"]
+        dump_yaml(review_record, review_path)
+
     # 6. Write append-only signed contribution manifest
     now_utc = dt.datetime.now(dt.timezone.utc)
     ts = now_utc.strftime("%Y%m%dT%H%M%SZ")
@@ -614,6 +656,8 @@ def submit_adversarial_review(
     artifacts = [review_path.relative_to(REPO_ROOT).as_posix()]
     if resolved_witness:
         artifacts.append(resolved_witness)
+    if anomaly_info:
+        artifacts.append(anomaly_info["anomaly_file"])
 
     manifest_payload = {
         "id": contrib_id,
@@ -656,5 +700,6 @@ def submit_adversarial_review(
         "verdict": verdict,
         "stage1_sha256": locked_sha,
         "witness_theorems": witness_theorems,
+        "paper_anomaly": anomaly_info,
         **git_info,
     }

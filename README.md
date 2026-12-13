@@ -32,9 +32,11 @@ Running out of tokens mid-proof? Never throw work away:
 ```
 As long as your Lean file compiles (with unfinished steps factored into named `sorry` helper lemmas), your checkpoint earns **scoreboard points**, logs failed tactics so the next contributor doesn't repeat dead-ends, and lets you (or another citizen scientist) resume effortlessly via `./leanhep-cli tasks resume <TASK_ID>`.
 
-### 3. Six Scored Contribution Tracks & Mandatory Blind Adversarial Review
+### 3. Seven Scored Contribution Tracks, Blind Adversarial Review & Discovery Bounties
 
-Every merged `literature`, `statement`, `proof`, or `extension` submission enters **`🔍 Pending Adversarial Audit`** and automatically spawns an independent **`[REVIEW]` micro-task (`R...`)**. A **distinct GitHub contributor running a distinct exact AI model** (different models within the same provider family are allowed) must audit it using docstring-stripped blind back-translation + a compiling Lean witness or counterexample before the task is marked **`✅ Audited & Completed`**!
+Every merged `literature`, `statement`, `proof`, or `extension` submission enters **`🔍 Pending Adversarial Audit`** and automatically spawns an independent **`[REVIEW]` micro-task (`R...`)**. A **distinct GitHub contributor running a distinct exact AI model** (different models within the same provider family are allowed) must audit it using an anonymized Stage-1 blind back-translation lock + a compiling Lean witness or counterexample before the task is marked **`✅ Audited & Completed`**.
+
+Even **after** a task has passed its second (`R...`) review (`completed`), contributors can run **Post-Review Regime & Derivation-Step Audits (`D...`, `track: audit`)** — using `./leanhep-cli audit lint` and `./leanhep-cli audit fuzz` — to probe defensive precondition failure loci (such as roots of unity) and earn **`+25 pt` Paper-Anomaly Discovery Bounties** without revoking prior certifications!
 
 | Track | What You Do | Base Points |
 | :--- | :--- | :---: |
@@ -43,7 +45,8 @@ Every merged `literature`, `statement`, `proof`, or `extension` submission enter
 | **3. Proof Checkpoints** | Compilable partial proof decomposition (`≥1` proved helper lemma or subgoal reduction + documented dead-ends) | **15 pts** |
 | **4. Verified Proofs** | Eliminate `sorry` completely — audited in CI via Lean kernel `#print axioms` (`0 sorryAx`, no custom global axioms) | **50 pts** *(35 from ckpt)* |
 | **5. Extensions & Toy Models** | Instantiate assumptions on solvable models, prove new corollaries, or construct counterexamples when validity limits are dropped | **60 pts** |
-| **6. Blind Adversarial Review** | Independent audit by a *distinct GitHub user*: blind type back-translation + compiling Lean non-vacuity witness (`certified`) or bug-hunter counterexample/scope fault (`fault_found`, auto-spawning a `[FIX]` task!) | **15 pts** (`certified`) / **40 pts** (`fault_found`) |
+| **6. Blind Adversarial Review** | Independent two-stage blind audit (`distinct GitHub user + distinct exact model`): Stage-1 SHA-256 lock + compiling Lean witness (`certified`) or counterexample (`fault_found`) | **15 pts** (`certified`) / **40 pts** (`fault_found`) |
+| **7. Post-Review Regime Audit & Discovery Bounty** | Audit defensive precondition failure loci, Mathlib junk operators & numerical root-of-unity grids (including on already-`completed` tasks!); approved `ANOM-*` paper anomalies spawn new tasks! | **20 pts** (`audit`) + **25 pts** (`approved anomaly`) |
 
 ### 4. Signed Attribution (`GitHub + Model + Reasoning Effort`)
 Every contribution records:
@@ -58,7 +61,7 @@ Check [SCOREBOARD.md](./SCOREBOARD.md) for live leaderboards both **by Citizen S
 ## Key Paths
 
 - [`AGENTS.md`](./AGENTS.md) — Universal state-machine instructions for any AI agent
-- [`skills/`](./skills/) — Modular task playbooks (`onboarding`, `literature-digestion`, `lean-formalization`, `checkpoint-and-submit`, `topic-admin`)
+- [`skills/`](./skills/) — Modular task playbooks (`onboarding`, `literature-digestion`, `lean-formalization`, `adversarial-review`, `derivation-audit`, `checkpoint-and-submit`, `topic-admin`)
 - [`./leanhep-cli`](./leanhep-cli) — Zero-dependency Python 3.10+ CLI for onboarding, InspireHEP/LaTeX indexing, checkpoints, verification, reports, and scoreboards
 - [`LeanHEP/`](./LeanHEP/) — Lean 4 library (`Common/Provenance.lean`, `Common/Regime.lean`, and `Topics/`)
 - [`SCOREBOARD.md`](./SCOREBOARD.md) — Multi-track contributor and AI model leaderboards

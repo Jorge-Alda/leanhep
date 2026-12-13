@@ -278,8 +278,8 @@ def effective_task_status(topic_dir: Path, spec: dict[str, Any], check_github: b
         "child_tasks": spec.get("child_tasks") or [],
     }
 
-    # Review tasks themselves complete directly upon submission (no infinite meta-review regress)
-    if track == "review":
+    # Review & Derivation-Audit tasks themselves complete directly upon submission (no infinite meta-review regress)
+    if track in ("review", "audit"):
         rev_record_file = topic_dir / "reviews" / f"{tid}.yaml"
         if raw_status == "completed" or rev_record_file.is_file() or has_completed_contribution(tid):
             return "completed", meta

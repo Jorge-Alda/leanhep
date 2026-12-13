@@ -33,6 +33,11 @@ tracks:
     fix_points: 25
 
   review:
-    description: "Independent blind adversarial review by a distinct GitHub user (type back-translation + compiling Lean witness or verified fault discovery)"
+    description: "Independent blind adversarial review by a distinct GitHub user & distinct exact model (type back-translation + compiling Lean witness or verified fault discovery)"
     certified_points: 15
     fault_found_points: 40
+
+  audit:
+    description: "Deep derivation-step & post-review regime audit (precondition failure-locus analysis, numerical grid fuzzing, and paper-level anomaly discovery — runnable even on already-certified tasks)"
+    base_points: 20
+    discovery_bounty_points: 25

@@ -11,7 +11,14 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
-from leanhep.admin import add_task_spec, render_codeowners_content, scaffold_topic  # noqa: E402
+from leanhep.admin import add_task_spec, render_codeowners_content, scaffold_topic, seed_derivation_audits  # noqa: E402
+from leanhep.audit import (  # noqa: E402
+    approve_paper_anomaly,
+    lint_topic_or_task,
+    prepare_derivation_audit_packet,
+    run_numerical_grid_fuzz,
+    submit_derivation_audit,
+)
 from leanhep.checkpoint import create_checkpoint, submit_completed_task  # noqa: E402
 from leanhep.constants import ACTIVE_TASK_FILE, BLIND_REVIEWS_DIR, CONTRIBUTIONS_DIR, LEAN_DIR, SESSION_FILE, TOPICS_DIR  # noqa: E402
 from leanhep import datafmt  # noqa: E402
@@ -23,7 +30,7 @@ from leanhep.review import lock_stage1_backtranslation, prepare_blind_review_pac
 from leanhep.scoreboard import build_scoreboard  # noqa: E402
 from leanhep.session import is_admin, save_session  # noqa: E402
 from leanhep.tasks import claim_task, resume_task  # noqa: E402
-from leanhep.verify import check_lean_axioms, parse_print_axioms_output, verify_admin_guardrails  # noqa: E402
+from leanhep.verify import check_lean_axioms, parse_print_axioms_output, verify_admin_guardrails, verify_anomaly_records  # noqa: E402
 
 
 class LeanHEPArchitectureTests(unittest.TestCase):
@@ -611,6 +618,146 @@ class LeanHEPArchitectureTests(unittest.TestCase):
         # Surrounding prose on line 538 and line 554 must be excluded in math_only mode!
         self.assertNotIn("central value for the number of instantons", sliced["content"])
         self.assertNotIn("dropping the divergent extensive contributions", sliced["content"])
+
+    def test_post_review_audit_fuzzer_linter_and_anomaly_bounty(self) -> None:
+        # 1. Verify junk-value & precondition linter runs cleanly on ALREADY-COMPLETED T001-08!
+        lint_t08 = lint_topic_or_task(task_id="T001-08", include_completed=True)
+        self.assertEqual(len(lint_t08), 1)
+        self.assertEqual(lint_t08[0]["task_status"], "completed")
+        decls_t08 = lint_t08[0]["audits"][0]["declarations"]
+        self.assertTrue(any(d["junk_value_hazards"] for d in decls_t08))
+        self.assertTrue(
+            any(
+                pc["name"] == "hPhase"
+                for d in decls_t08
+                for pc in d["defensive_preconditions"]
+            )
+        )
+
+        # 2. Verify pure-stdlib numerical grid fuzzer catches BOTH recurring zero denominator AND Bessel oscillation at theta=2*pi/3!
+        fuzz_lead = run_numerical_grid_fuzz(
+            num_expr="sum((w**n) for n in range(-N, N + 1))",
+            den_expr="sum((w**n) for n in range(-N, N + 1))",
+            max_cutoff_N=10,
+        )
+        self.assertTrue(
+            any("RECURRING ZERO DENOMINATOR at theta=2*pi/3" in a for a in fuzz_lead["anomalies_detected"]),
+            msg=f"Expected recurring zero denominator at 2*pi/3, got: {fuzz_lead['anomalies_detected']}",
+        )
+
+        fuzz_bessel = run_numerical_grid_fuzz(
+            num_expr="sum((w**n) * bessel_I_scaled(n + 1, x) for n in range(-N, N + 1))",
+            den_expr="sum((w**n) * bessel_I_scaled(n, x) for n in range(-N, N + 1))",
+            max_cutoff_N=10,
+        )
+        self.assertTrue(
+            any("SUBSEQUENCE OSCILLATION" in a and "theta=2*pi/3" in a for a in fuzz_bessel["anomalies_detected"]),
+            msg=f"Expected subsequence oscillation at 2*pi/3, got: {fuzz_bessel['anomalies_detected']}",
+        )
+
+        # 3. End-to-end retrospective post-review audit (`D999-01`) on an ALREADY-REVIEWED (`completed`) task (`T999-01`)!
+        save_session(github="alice-hep", model="claude-sonnet-4-5", reasoning_effort="high")
+        scaffold_topic(
+            topic_id="999-arch-smoke-test",
+            title="Post-Review Discovery Audit Smoke Test",
+            lean_namespace="ArchSmokeTest",
+        )
+        proof_lean = "LeanHEP/Topics/ArchSmokeTest/Proofs/CompletedRatio.lean"
+        add_task_spec(
+            topic_query="999",
+            task_id="T999-01",
+            title="Prove conditional ratio identity",
+            track="proof",
+            target_files=[proof_lean],
+            target_declarations=["LeanHEP.Topics.ArchSmokeTest.cond_ratio"],
+            instructions="Prove cond_ratio.",
+        )
+        (REPO_ROOT / proof_lean).write_text(
+            "import LeanHEP.Common.Provenance\n\n"
+            "namespace LeanHEP.Topics.ArchSmokeTest\n\n"
+            "theorem cond_ratio (a c : Nat) (hDen : c ≠ 0) : (c * a) / c = a :=\n"
+            "  Nat.mul_div_right a (Nat.pos_of_ne_zero hDen)\n\n"
+            "end LeanHEP.Topics.ArchSmokeTest\n",
+            encoding="utf-8",
+        )
+        submit_completed_task("T999-01", summary="Proved (c * a) / c = a under explicit hypothesis hDen : c != 0.")
+        harvest_topic_sorrys("999")
+
+        # Pass second (`R999-01`) adversarial review so T999-01 is ALREADY `completed`!
+        save_session(github="bob-pheno", model="gpt-5", reasoning_effort="high")
+        lock_stage1_backtranslation(
+            "R999-01",
+            backtranslation="Under explicit hypothesis hDen : c != 0 on Nat, (c * a) / c = a.",
+            subagent_used=True,
+        )
+        w_cert = "LeanHEP/Topics/ArchSmokeTest/Audits/R999_01.lean"
+        (REPO_ROOT / w_cert).write_text(
+            "import LeanHEP.Topics.ArchSmokeTest.Proofs.CompletedRatio\n\n"
+            "theorem cond_ratio_witness : (4 * 9) / 4 = 9 :=\n"
+            "  LeanHEP.Topics.ArchSmokeTest.cond_ratio 9 4 (by decide)\n",
+            encoding="utf-8",
+        )
+        submit_adversarial_review(
+            "R999-01",
+            verdict="certified",
+            witness_file=w_cert,
+            edge_cases_tested="Verified concrete witness c = 4, a = 9 and accurate conditional summary.",
+            summary="Certified T999-01: theorem and summary match cleanly.",
+        )
+        harvest_topic_sorrys("999")
+        t01_completed = load_yaml(TOPICS_DIR / "999-arch-smoke-test" / "tasks" / "T999-01.yaml")
+        self.assertEqual(t01_completed["status"], "completed")
+
+        # Now seed retrospective `D...` audit tasks on already-completed tasks in topic 999!
+        seeded_audits = seed_derivation_audits("999")
+        self.assertEqual(seeded_audits, ["D999-01"])
+
+        save_session(github="carol-qcd", model="gemini-4-pro", reasoning_effort="high")
+        pkt_aud = prepare_derivation_audit_packet("D999-01")
+        self.assertEqual(pkt_aud["audited_target_task_id"], "T999-01")
+        self.assertEqual(pkt_aud["audited_target_status"], "completed")
+        self.assertTrue(pkt_aud["can_run_on_completed_tasks"])
+
+        aud_res = submit_derivation_audit(
+            "D999-01",
+            regime_classification="Hypothesis hDen : c != 0 fails infinitely often on periodic root-of-unity lattice c_N = 0.",
+            fuzz_summary="Grid fuzzer flagged recurring zero denominator at N = 3k + 1 and mod-3 subleading oscillation.",
+            summary="Completed retrospective regime audit of T999-01 and proposed subleading anomaly extension.",
+            anomaly_kind="precondition_failure_locus",
+            anomaly_title="Infinite zero-denominator failure locus of hDen at rational roots of unity",
+            anomaly_summary="When leading denominator vanishes at N = 3k + 1, subleading 1/x terms yield mod-3 oscillation.",
+            proposed_extension="Formalize exact mod-3 subleading fixed-cutoff limits and outer divergence.",
+        )
+        anom_rel = aud_res["anomaly"]["anomaly_file"]
+        self.assertEqual(aud_res["anomaly"]["anomaly_id"], "ANOM-999-01")
+
+        # Harvest marks D999-01 completed directly (no recursive R-D999-01!) while keeping T999-01 completed!
+        h_post = harvest_topic_sorrys("999")
+        self.assertEqual(h_post["spawned_reviews"], [])
+        self.assertEqual(load_yaml(TOPICS_DIR / "999-arch-smoke-test" / "tasks" / "D999-01.yaml")["status"], "completed")
+        self.assertEqual(load_yaml(TOPICS_DIR / "999-arch-smoke-test" / "tasks" / "T999-01.yaml")["status"], "completed")
+
+        # Non-admin self-approving ANOM-999-01 MUST be blocked by `verify_anomaly_records`!
+        ok_prop, errs_prop = verify_anomaly_records(changed_files=[anom_rel], expected_actor="carol-qcd")
+        self.assertTrue(ok_prop, msg=f"Proposed anomaly by discoverer should pass: {errs_prop}")
+
+        appr_res = approve_paper_anomaly("ANOM-999-01", spawn_task_id="T999-02")
+        self.assertEqual(appr_res["spawned_task_id"], "T999-02")
+        self.assertTrue((TOPICS_DIR / "999-arch-smoke-test" / "tasks" / "T999-02.yaml").is_file())
+
+        ok_spoof, _ = verify_anomaly_records(changed_files=[anom_rel], expected_actor="carol-qcd")
+        self.assertFalse(ok_spoof, msg="Non-admin setting status=approved in PR MUST be rejected!")
+        ok_admin, errs_adm = verify_anomaly_records(changed_files=[anom_rel], expected_actor="Jorge-Alda")
+        self.assertTrue(ok_admin, msg=f"Admin approval in PR should pass: {errs_adm}")
+
+        # Verify scoreboard: alice-hep keeps 50, bob-pheno keeps 15, carol-qcd earns 20 (audit) + 25 (bounty) = 45!
+        with tempfile.TemporaryDirectory() as tmp:
+            sb = build_scoreboard(output_md=Path(tmp) / "SB.md", output_json=Path(tmp) / "sb.json")
+            by_u = {u["github"]: u for u in sb["users"]}
+            self.assertEqual(by_u["alice-hep"]["total_points"], 50)
+            self.assertEqual(by_u["bob-pheno"]["total_points"], 15)
+            self.assertEqual(by_u["carol-qcd"]["total_points"], 45)
+            self.assertEqual(by_u["carol-qcd"]["anomalies_approved"], 1)
 
 
 if __name__ == "__main__":

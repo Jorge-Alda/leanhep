@@ -259,8 +259,51 @@ def generate_topic_report(topic_query: str) -> Path:
             )
     lines.append("")
 
-    # Section 6: Signed Contributions Log
-    lines.append("## 6. Recent Signed Contributions")
+    # Section 5b: Discovered Paper Anomalies & Follow-Up Proposals
+    anom_dir = topic_dir / "anomalies"
+    topic_anoms: list[tuple[Path, dict[str, Any]]] = []
+    if anom_dir.is_dir():
+        for apath in sorted(anom_dir.glob("*.yaml"), reverse=True):
+            arec = load_yaml(apath, default={}) or {}
+            if arec:
+                topic_anoms.append((apath, arec))
+
+    lines.append("## 6. Discovered Paper Anomalies & Follow-Up Proposals")
+    lines.append("")
+    if not topic_anoms:
+        lines.append(
+            "_No paper-level anomalies proposed yet. Run `./leanhep-cli audit lint --topic "
+            + topic_dir.name
+            + "` or `./leanhep-cli audit fuzz` to probe precondition failure loci (even on already-certified tasks!)._"
+        )
+    else:
+        lines.append("| Anomaly ID | Kind | Source Task / Claims | Status | Discoverer (`Model`, `Effort`) | Title |")
+        lines.append("| :--- | :--- | :--- | :--- | :--- | :--- |")
+        for apath, arec in topic_anoms:
+            aid = arec.get("id", apath.stem)
+            alink = _rel_link(topic_dir, apath.relative_to(REPO_ROOT).as_posix())
+            st = arec.get("status", "proposed")
+            spawned = arec.get("spawned_task_id")
+            sbadge = (
+                f"🏆 Approved → `{spawned}`"
+                if st == "approved"
+                else ("💡 Proposed" if st == "proposed" else f"⚪ {st}")
+            )
+            src_parts = []
+            if arec.get("source_task_id"):
+                src_parts.append(f"`{arec['source_task_id']}`")
+            for cid in arec.get("claim_ids") or []:
+                src_parts.append(f"`{cid}`")
+            dsig = arec.get("discovered_by") or {}
+            dwho = f"@{dsig.get('github', '?')} (`{dsig.get('model', '?')}`, `{dsig.get('reasoning_effort', '?')}`)"
+            lines.append(
+                f"| [`{aid}`]({alink}) | `{arec.get('kind')}` | {', '.join(src_parts) or '—'} | "
+                f"{sbadge} | {dwho} | {str(arec.get('title', '')).replace('|', '/')} |"
+            )
+    lines.append("")
+
+    # Section 7: Signed Contributions Log
+    lines.append("## 7. Recent Signed Contributions")
     lines.append("")
     if not topic_contribs:
         lines.append("_No contributions merged for this topic yet._")

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T23:17:36Z",
+  "generated_at": "2026-12-13T23:38:54Z",
   "total_contributions": 12,
   "users": [
     {
@@ -11,12 +11,14 @@
         "checkpoint": 0,
         "proof": 200,
         "extension": 120,
-        "review": 15
+        "review": 15,
+        "audit": 0
       },
       "completed_tasks": 8,
       "checkpoints": 0,
       "reviews_done": 1,
       "faults_found": 0,
+      "anomalies_approved": 0,
       "models_used": [
         "GPT-6.3-Astra (max)",
         "claude-opus-5-5 (max)"
@@ -31,12 +33,14 @@
         "checkpoint": 0,
         "proof": 50,
         "extension": 60,
-        "review": 30
+        "review": 30,
+        "audit": 0
       },
       "completed_tasks": 4,
       "checkpoints": 0,
       "reviews_done": 2,
       "faults_found": 0,
+      "anomalies_approved": 0,
       "models_used": [
         "claude-sonnet-5-5 (medium)",
         "gemini-4-neon (medium)"
@@ -54,12 +58,14 @@
         "checkpoint": 0,
         "proof": 200,
         "extension": 120,
-        "review": 0
+        "review": 0,
+        "audit": 0
       },
       "completed_tasks": 7,
       "verified_proofs_and_extensions": 6,
       "reviews_done": 0,
       "faults_found": 0,
+      "anomalies_approved": 0,
       "checkpoints": 0,
       "contributors": [
         "philip-soerensen-physics"
@@ -75,12 +81,14 @@
         "checkpoint": 0,
         "proof": 0,
         "extension": 60,
-        "review": 30
+        "review": 30,
+        "audit": 0
       },
       "completed_tasks": 3,
       "verified_proofs_and_extensions": 1,
       "reviews_done": 2,
       "faults_found": 0,
+      "anomalies_approved": 0,
       "checkpoints": 0,
       "contributors": [
         "Jorge-Alda"
@@ -96,12 +104,14 @@
         "checkpoint": 0,
         "proof": 50,
         "extension": 0,
-        "review": 0
+        "review": 0,
+        "audit": 0
       },
       "completed_tasks": 1,
       "verified_proofs_and_extensions": 1,
       "reviews_done": 0,
       "faults_found": 0,
+      "anomalies_approved": 0,
       "checkpoints": 0,
       "contributors": [
         "Jorge-Alda"
@@ -117,12 +127,14 @@
         "checkpoint": 0,
         "proof": 0,
         "extension": 0,
-        "review": 15
+        "review": 15,
+        "audit": 0
       },
       "completed_tasks": 1,
       "verified_proofs_and_extensions": 0,
       "reviews_done": 1,
       "faults_found": 0,
+      "anomalies_approved": 0,
       "checkpoints": 0,
       "contributors": [
         "philip-soerensen-physics"
