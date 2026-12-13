@@ -48,7 +48,18 @@ evaluating to `(Δn : ℝ)² / β` and converging to `0` as `β → ∞`.
 theorem rotor_finite_beta_integral_eq_and_tendsto_zero (m : ℝ) (hm : m ≠ 0) (Δn : ℤ) :
     (∀ β : ℝ, β ≠ 0 → rotorFiniteBetaIntegral m β Δn = (Δn : ℝ) ^ 2 / β) ∧
       Filter.Tendsto (fun β : ℝ => rotorFiniteBetaIntegral m β Δn) Filter.atTop (nhds 0) := by
-  sorry
+  have key : ∀ β : ℝ, β ≠ 0 → rotorFiniteBetaIntegral m β Δn = (Δn : ℝ) ^ 2 / β := by
+    intro β hβ
+    have hπ : Real.pi ≠ 0 := Real.pi_ne_zero
+    unfold rotorFiniteBetaIntegral rotorContactSusceptibility rotorSmoothTerm
+    field_simp
+    ring
+  refine ⟨key, ?_⟩
+  have h : Filter.Tendsto (fun β : ℝ => (Δn : ℝ) ^ 2 / β) Filter.atTop (nhds 0) :=
+    tendsto_const_nhds.div_atTop Filter.tendsto_id
+  refine h.congr' ?_
+  filter_upwards [Filter.eventually_gt_atTop (0 : ℝ)] with β hβ
+  exact (key β hβ.ne').symm
 
 /--
 **Micro-Task Claim (`T001-11`):** Conversely, fixing any finite temporal integration window `L > 0`
