@@ -363,8 +363,8 @@ def harvest_topic_sorrys(
                     f"Independent blind adversarial audit of `{tid}` (`track: {track}`).\n"
                     f"Excluded original author(s): {', '.join('@' + h for h in excluded) or 'none'}.\n"
                     f"Excluded exact model(s): {', '.join(excluded_models) or 'none'} (other models in the same family are permitted).\n"
-                    f"1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare {rev_id}`.\n"
-                    f"2. Perform Stage-1 blind back-translation from stripped code/LaTeX BEFORE reading the public summary, checking what entered as assumptions/fields vs. what Lean derived.\n"
+                    f"1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare {rev_id} --stage 1 --anonymize`.\n"
+                    f"2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 {rev_id} --backtranslation \"...\" --subagent-used` BEFORE running `--stage 2`.\n"
                     f"{witness_instruction}"
                     f"4. Submit via `./leanhep-cli review submit {rev_id} --verdict <certified|fault_found> ...`."
                 ),

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import fnmatch
+import hashlib
 import re
 import subprocess
 from pathlib import Path
@@ -180,6 +181,25 @@ def verify_review_records(
                     errors.append(f"{rel}: invalid verdict '{verdict}'.")
                 if verdict == "fault_found" and rec.get("fault_category") not in FAULT_CATEGORIES:
                     errors.append(f"{rel}: verdict=fault_found requires a valid `fault_category`.")
+
+                # Verify Stage-1 epistemic lock hash whenever present, and require it on all newly added reviews!
+                bt_text = str(rec.get("blind_backtranslation", "")).strip()
+                s1_sha = rec.get("stage1_sha256")
+                if s1_sha:
+                    expected_sha = hashlib.sha256(bt_text.encode("utf-8")).hexdigest()
+                    if str(s1_sha) != expected_sha:
+                        errors.append(
+                            f"{rel}: stage1_sha256 mismatch — `blind_backtranslation` was altered after Stage-1 lock!"
+                        )
+                    s1_ts = str(rec.get("stage1_locked_at") or "")
+                    s2_ts = str(rec.get("stage2_unlocked_at") or "")
+                    if s1_ts and s2_ts and s1_ts > s2_ts:
+                        errors.append(f"{rel}: stage1_locked_at ({s1_ts}) occurred after stage2_unlocked_at ({s2_ts}).")
+                elif changed_set and rel in changed_set:
+                    errors.append(
+                        f"{rel}: missing `stage1_sha256` epistemic lock! Run `review prepare --stage 1` and "
+                        f"`review lock-stage1` before `review prepare --stage 2` and `review submit`."
+                    )
 
                 reviewer = rec.get("reviewer") or {}
                 rev_gh = normalize_github_handle(str(reviewer.get("github", "")))

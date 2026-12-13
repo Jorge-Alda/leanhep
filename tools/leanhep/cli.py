@@ -11,13 +11,19 @@ from .admin import add_admin_user, add_task_spec, scaffold_topic, sync_codeowner
 from .checkpoint import create_checkpoint, submit_completed_task
 from .constants import ARTIFACT_KINDS, BUDGET_TIERS, FAULT_CATEGORIES, REASONING_EFFORTS, REVIEW_VERDICTS, TRACKS
 from .harvest import harvest_all_topics, harvest_topic_sorrys
-from .review import format_blind_packet_markdown, prepare_blind_review_packet, submit_adversarial_review
+from .review import (
+    format_blind_packet_markdown,
+    lock_stage1_backtranslation,
+    prepare_blind_review_packet,
+    submit_adversarial_review,
+)
 from .inspire import search_inspire
 from .latex import (
     fetch_paper_into_topic,
     index_latex_paper,
     list_topic_dirs,
     record_literature_item,
+    slice_latex_paper,
     sync_topic_latex,
     verify_topic_literature,
 )
@@ -114,6 +120,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_lidx.add_argument("--filter", default="all", choices=("all", "sections", "equations", "cues"))
     p_lidx.add_argument("--json", action="store_true", dest="as_json")
 
+    p_lslice = lit_sub.add_parser(
+        "slice",
+        help="Extract an isolated LaTeX line range (or --math-only display equations) for a Blind Math Worker subagent.",
+    )
+    p_lslice.add_argument("paper", help="Inspire texkey or arXiv ID")
+    p_lslice.add_argument("--topic", required=True)
+    p_lslice.add_argument("--file", required=True, dest="tex_file", help="Relative .tex file inside paper bundle")
+    p_lslice.add_argument("--lines", required=True, help="1-based inclusive line range, e.g. 502-553")
+    p_lslice.add_argument("--math-only", action="store_true", help="Strip surrounding prose and emit only display-math blocks")
+    p_lslice.add_argument("--json", action="store_true", dest="as_json")
+
     p_lrec = lit_sub.add_parser("record", help="Record an equation, assumption, validity limit, or claim with exact LaTeX line hash.")
     p_lrec.add_argument("--topic", required=True)
     p_lrec.add_argument("--paper", required=True, help="Inspire texkey or arXiv ID")
@@ -147,19 +164,30 @@ def build_parser() -> argparse.ArgumentParser:
     p_sub.add_argument("--summary", required=True, help="Summary of completed proof, statement, or literature extraction")
     p_sub.add_argument("--open-pr", action="store_true", help="Commit signed trailers, push branch & open PR")
 
-    # 6b. review (blind adversarial review track)
-    p_rev = sub.add_parser("review", help="Prepare blind back-translation packets and submit adversarial reviews.")
+    # 6b. review (epistemically isolated two-stage blind adversarial review track)
+    p_rev = sub.add_parser("review", help="Two-stage epistemically isolated blind review packets, locks, and submissions.")
     rev_sub = p_rev.add_subparsers(dest="review_cmd", required=True)
 
-    p_rprep = rev_sub.add_parser("prepare", help="Generate docstring-stripped blind audit packet for a review task.")
+    p_rprep = rev_sub.add_parser("prepare", help="Stage 1 (blind code/math only) or Stage 2 (unlocked after lock-stage1).")
     p_rprep.add_argument("task_id", help="Review task ID (e.g. R001-10) or target task ID (e.g. T001-10)")
+    p_rprep.add_argument("--stage", type=int, default=1, choices=(1, 2), help="1 = blind types only (default); 2 = public claims (requires lock-stage1 first)")
+    p_rprep.add_argument("--anonymize", action="store_true", help="Replace domain/physics Lean identifiers in Stage 1 with neutral symbols (Struct_1, Fn_1, Thm_1)")
     p_rprep.add_argument("--json", action="store_true", dest="as_json")
     p_rprep.add_argument("--allow-author-preview", action="store_true", help="Inspect packet locally even if current session authored target")
 
-    p_rsub = rev_sub.add_parser("submit", help="Verify Lean witness + cross-user independence and submit adversarial review.")
+    p_rlock = rev_sub.add_parser(
+        "lock-stage1",
+        help="Cryptographically lock Stage-1 blind back-translation BEFORE unlocking Stage 2.",
+    )
+    p_rlock.add_argument("task_id", help="Review task ID (e.g. R001-10)")
+    p_rlock.add_argument("--backtranslation", required=True, help="Strongest mathematical claim justified by stripped Stage-1 types alone")
+    p_rlock.add_argument("--subagent-used", action="store_true", help="Record that Stage 1 was evaluated by an isolated Blind Math Worker subagent")
+    p_rlock.add_argument("--force-reset", action="store_true", help="Overwrite an unlocked Stage-1 draft (blocked once Stage 2 has been revealed)")
+
+    p_rsub = rev_sub.add_parser("submit", help="Verify pre-locked Stage-1 hash, Lean witness & dual independence, then submit review.")
     p_rsub.add_argument("review_task_id", help="Review task ID (e.g. R001-10)")
     p_rsub.add_argument("--verdict", required=True, choices=REVIEW_VERDICTS)
-    p_rsub.add_argument("--blind-backtranslation", required=True, help="Stage-1 claim derived solely from stripped Lean types/LaTeX")
+    p_rsub.add_argument("--blind-backtranslation", help="Optional (uses pre-locked Stage-1 text automatically; if passed, must match Stage-1 SHA-256)")
     p_rsub.add_argument("--edge-cases-tested", required=True, help="Roots of unity, zero denominators, offsets, or degenerate couplings tested")
     p_rsub.add_argument("--summary", required=True, help="Concise review verdict summary")
     p_rsub.add_argument("--witness-file", help="Path to compiling sorry-free Lean witness/counterexample file under LeanHEP/Topics/*/Audits/")
@@ -335,6 +363,22 @@ def main(argv: Sequence[str] | None = None) -> int:
                             print(f"[CUE:{e['keyword'].upper()}] {coord:<18} :: {e['preview']}")
                 return 0
 
+            if args.lit_cmd == "slice":
+                lstart, lend = _parse_line_range(args.lines)
+                sliced = slice_latex_paper(
+                    topic_query=args.topic,
+                    paper_query=args.paper,
+                    tex_file=args.tex_file,
+                    line_start=lstart,
+                    line_end=lend,
+                    math_only=args.math_only,
+                )
+                if args.as_json:
+                    print(json.dumps(sliced, indent=2))
+                else:
+                    print(sliced["content"])
+                return 0
+
             if args.lit_cmd == "record":
                 lstart, lend = _parse_line_range(args.lines)
                 assumps = [x.strip() for x in args.assumptions.split(",") if x.strip()]
@@ -395,12 +439,23 @@ def main(argv: Sequence[str] | None = None) -> int:
             if args.review_cmd == "prepare":
                 pkt = prepare_blind_review_packet(
                     args.task_id,
+                    stage=args.stage,
+                    anonymize=args.anonymize,
                     allow_author_preview=args.allow_author_preview,
                 )
                 if args.as_json:
                     print(json.dumps(pkt, indent=2))
                 else:
                     print(format_blind_packet_markdown(pkt))
+                return 0
+            if args.review_cmd == "lock-stage1":
+                rec = lock_stage1_backtranslation(
+                    args.task_id,
+                    backtranslation=args.backtranslation,
+                    subagent_used=args.subagent_used,
+                    force_reset=args.force_reset,
+                )
+                print(json.dumps(rec, indent=2))
                 return 0
             if args.review_cmd == "submit":
                 res = submit_adversarial_review(

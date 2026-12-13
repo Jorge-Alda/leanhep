@@ -1,8 +1,21 @@
-"""Blind adversarial review packet generator and verified review submission engine."""
+"""Epistemically isolated two-stage blind adversarial review engine.
+
+Prevents motivated reasoning and domain-prior leakage via two mechanisms:
+1. Stage 1 (`review prepare <ID> --stage 1 [--anonymize]`): outputs ONLY docstring- and
+   provenance-stripped Lean code (optionally anonymizing domain/physics identifiers into neutral
+   symbols `Struct_1`, `Fn_1`, `Thm_1`, `field_1` to suppress pre-training physics priors) plus
+   isolated math excerpts — completely hiding task titles, PR summaries, and `claims.yaml` badges.
+   Designed to be evaluated by a fresh, context-isolated Blind Math Worker subagent.
+2. Stage-1 Cryptographic Lock (`review lock-stage1 <ID> --backtranslation "..."`): hashes and
+   timestamps the Stage-1 back-translation locally BEFORE `--stage 2` unlocks the public prose
+   summaries and `claims.yaml` statuses. `review submit` and CI verify that the submitted
+   `blind_backtranslation` matches `stage1_sha256` locked prior to Stage-2 reveal.
+"""
 
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import re
 import uuid
 from pathlib import Path
@@ -11,12 +24,13 @@ from typing import Any
 from .checkpoint import _maybe_git_commit_and_pr
 from .constants import (
     ACTIVE_TASK_FILE,
+    BLIND_REVIEWS_DIR,
     CONTRIBUTIONS_DIR,
     FAULT_CATEGORIES,
     REPO_ROOT,
     REVIEW_VERDICTS,
 )
-from .datafmt import dump_json, dump_yaml, load_yaml
+from .datafmt import dump_json, dump_yaml, load_json, load_yaml
 from .harvest import parse_lean_declarations, strip_lean_comments_and_strings
 from .latex import verify_topic_literature
 from .session import (
@@ -52,6 +66,106 @@ def _strip_provenance_records(comment_stripped_lean: str) -> str:
     return "\n".join(out).strip()
 
 
+def anonymize_lean_code(stripped_lean: str) -> tuple[str, dict[str, str]]:
+    """Replace domain-specific module, structure, field, def, and theorem names with neutral symbols.
+
+    Suppresses pre-training physics priors (e.g. 'StrongCP', 'theta_independent', 'chiralCondensate')
+    when delegating Stage-1 back-translation to a Blind Math Worker subagent, while leaving all
+    Lean keywords and Mathlib identifiers (`Filter.Tendsto`, `Complex.exp`, `Real.cos`, etc.) intact.
+    """
+    symbol_map: dict[str, str] = {}
+    counts = {"Struct": 0, "Fn": 0, "Thm": 0, "field": 0}
+
+    def register(orig: str, category: str) -> str:
+        if orig in symbol_map:
+            return symbol_map[orig]
+        counts[category] += 1
+        alias = f"{category}_{counts[category]}"
+        symbol_map[orig] = alias
+        return alias
+
+    # 1. Neutralize LeanHEP imports and namespace/end headers so topic names do not leak
+    lines: list[str] = []
+    in_structure = False
+    decl_pat = re.compile(
+        r"^\s*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|unsafe\s+|partial\s+)*"
+        r"(?P<kind>structure|def|abbrev|theorem|lemma)\s+(?P<name>[A-Za-z0-9_']+)"
+    )
+    field_pat = re.compile(r"^(\s{2,})([A-Za-z_][A-Za-z0-9_']*)\s*:")
+
+    for ln in stripped_lean.splitlines():
+        s = ln.strip()
+        if s.startswith("import LeanHEP."):
+            lines.append("import BlindUpstreamDefs")
+            continue
+        if re.match(r"^\s*namespace\s+[A-Za-z0-9_.']+", ln):
+            in_structure = False
+            lines.append("namespace BlindContext")
+            continue
+        if re.match(r"^\s*end\s+[A-Za-z0-9_.']+", ln):
+            in_structure = False
+            lines.append("end BlindContext")
+            continue
+        if s.startswith("open "):
+            # Keep standard Mathlib opens (`Filter`, `Topology`, `BigOperators`), redact local ones
+            kept_opens = [tok for tok in s[5:].split() if tok in ("Filter", "Topology", "BigOperators", "Classical", "Complex", "Real", "Finset", "Set")]
+            if kept_opens:
+                lines.append("open " + " ".join(kept_opens))
+            continue
+
+        dm = decl_pat.match(ln)
+        if dm:
+            dkind = dm.group("kind")
+            dname = dm.group("name")
+            if dkind == "structure":
+                in_structure = True
+                register(dname, "Struct")
+            elif dkind in ("def", "abbrev"):
+                in_structure = False
+                register(dname, "Fn")
+            else:
+                in_structure = False
+                register(dname, "Thm")
+        elif in_structure:
+            if not ln.startswith(" ") and s:
+                in_structure = False
+            else:
+                fm = field_pat.match(ln)
+                if fm and fm.group(2) not in ("where", "deriving", "extends"):
+                    register(fm.group(2), "field")
+
+        lines.append(ln)
+
+    anonymized = "\n".join(lines)
+    # Replace registered identifiers (longest first, word-bounded)
+    for orig in sorted(symbol_map, key=len, reverse=True):
+        alias = symbol_map[orig]
+        anonymized = re.sub(rf"\b{re.escape(orig)}\b", alias, anonymized)
+
+    # Also scrub common physics variable names in binders (`θbar`, `θeff`, `f_pi`, `m_u`, `m_d`)
+    physics_vars = {
+        "θbar": "α_param",
+        "θeff": "α_eff",
+        "f_pi": "c_1",
+        "m_u": "μ_1",
+        "m_d": "μ_2",
+    }
+    for pvar, nvar in physics_vars.items():
+        if pvar in anonymized:
+            symbol_map[pvar] = nvar
+            anonymized = anonymized.replace(pvar, nvar)
+
+    return anonymized, symbol_map
+
+
+def compute_backtranslation_sha256(text: str) -> str:
+    return hashlib.sha256(text.strip().encode("utf-8")).hexdigest()
+
+
+def _lock_file_path(review_id: str) -> Path:
+    return BLIND_REVIEWS_DIR / f"{review_id.strip()}.json"
+
+
 def resolve_review_and_target(task_or_review_id: str) -> tuple[Path, dict[str, Any] | None, dict[str, Any]]:
     """Accept either a review task ID (`R001-10`) or a primary task ID (`T001-10`)."""
     tdir, _, spec = find_task(task_or_review_id)
@@ -62,7 +176,6 @@ def resolve_review_and_target(task_or_review_id: str) -> tuple[Path, dict[str, A
         _, _, target_spec = find_task(reviewed_tid)
         return tdir, spec, target_spec
 
-    # Search if an open/existing review task points to this primary task
     rev_spec: dict[str, Any] | None = None
     for p in sorted((tdir / "tasks").glob("R*.yaml")):
         cand = load_yaml(p, default={}) or {}
@@ -71,13 +184,12 @@ def resolve_review_and_target(task_or_review_id: str) -> tuple[Path, dict[str, A
     return tdir, rev_spec, spec
 
 
-def prepare_blind_review_packet(
-    task_or_review_id: str,
+def _enforce_dual_independence(
+    tdir: Path,
+    rev_spec: dict[str, Any] | None,
+    target_tid: str,
     allow_author_preview: bool = False,
-) -> dict[str, Any]:
-    """Build a blind back-translation & adversarial breakage packet without title/docstring bias."""
-    tdir, rev_spec, target_spec = resolve_review_and_target(task_or_review_id)
-    target_tid = str(target_spec["id"])
+) -> tuple[set[str], set[str]]:
     excluded = collect_task_authors(tdir, target_tid)
     excluded_models = collect_task_models(tdir, target_tid)
     if rev_spec:
@@ -100,33 +212,58 @@ def prepare_blind_review_packet(
                 f"Blind-review model-diversity violation: `{target_tid}` was authored with model `{sess['model']}` "
                 f"(`{cur_mdl}`); use a different model to review it (other models in the same family are permitted)."
             )
+    return excluded, excluded_models
+
+
+def prepare_blind_review_packet(
+    task_or_review_id: str,
+    stage: int = 1,
+    anonymize: bool = False,
+    allow_author_preview: bool = False,
+) -> dict[str, Any]:
+    """Generate Stage-1 (blind code/math only) or Stage-2 (unlocked ONLY after locking Stage 1!) packet."""
+    if stage not in (1, 2):
+        raise ValueError("`stage` must be 1 (blind back-translation) or 2 (unlocked after lock-stage1).")
+
+    tdir, rev_spec, target_spec = resolve_review_and_target(task_or_review_id)
+    target_tid = str(target_spec["id"])
+    rev_key = str(rev_spec["id"]) if rev_spec else target_tid
+    excluded, excluded_models = _enforce_dual_independence(
+        tdir, rev_spec, target_tid, allow_author_preview=allow_author_preview
+    )
 
     target_files = [str(f) for f in (target_spec.get("target_files") or [])]
     lean_files = [f for f in target_files if f.endswith(".lean") and (REPO_ROOT / f).is_file()]
 
     stripped_lean_modules: dict[str, str] = {}
+    symbol_maps: dict[str, dict[str, str]] = {}
     kernel_declarations: list[dict[str, Any]] = []
     for lf in lean_files:
         raw_src = (REPO_ROOT / lf).read_text(encoding="utf-8")
         no_comments = strip_lean_comments_and_strings(raw_src)
-        stripped_lean_modules[lf] = _strip_provenance_records(no_comments)
+        bare = _strip_provenance_records(no_comments)
+        if stage == 1 and anonymize:
+            anon_code, smap = anonymize_lean_code(bare)
+            stripped_lean_modules[f"BlindModule_{len(stripped_lean_modules) + 1}.lean"] = anon_code
+            symbol_maps[lf] = smap
+        else:
+            stripped_lean_modules[lf] = bare
+
         for d in parse_lean_declarations(lf):
             if d["kind"] in ("theorem", "lemma", "def", "abbrev"):
                 kernel_declarations.append(
                     {
                         "kind": d["kind"],
-                        "full_name": d["full_name"],
-                        "file": lf,
+                        "full_name": d["full_name"] if not (stage == 1 and anonymize) else "(anonymized in stage 1)",
+                        "file": lf if not (stage == 1 and anonymize) else "(anonymized)",
                         "line": d["line_start"],
                         "has_direct_sorry": d["has_direct_sorry"],
                     }
                 )
 
-    # Gather linked or newly extracted literature records
     pinned_latex_sources: list[dict[str, Any]] = []
     public_claim_records: list[dict[str, Any]] = []
     target_set = set(target_files)
-    author_set = excluded
 
     for claims_path in sorted((tdir / "literature").glob("*/claims.yaml")):
         rel_claims = claims_path.relative_to(REPO_ROOT).as_posix()
@@ -138,17 +275,15 @@ def prepare_blind_review_packet(
             matches_lit_task = (
                 target_spec.get("track") == "literature"
                 and rel_claims in target_set
-                and (not author_set or eb_gh in author_set)
+                and (not excluded or eb_gh in excluded)
             )
             if matches_lean or matches_lit_task:
                 sref = it.get("source_ref") or {}
                 pinned_latex_sources.append(
                     {
-                        "id": it.get("id"),
+                        "id": it.get("id") if not (stage == 1 and anonymize) else f"SOURCE_{len(pinned_latex_sources) + 1}",
                         "kind": it.get("kind"),
-                        "inspire_key": it.get("inspire_key"),
-                        "arxiv_eprint": it.get("arxiv_eprint"),
-                        "coord": f"{sref.get('file')}:L{sref.get('line_start')}-L{sref.get('line_end')}",
+                        "coord": f"{sref.get('file')}:L{sref.get('line_start')}-L{sref.get('line_end')}" if not (stage == 1 and anonymize) else f"L{sref.get('line_start')}-L{sref.get('line_end')}",
                         "latex_verbatim": it.get("latex_verbatim"),
                     }
                 )
@@ -164,76 +299,179 @@ def prepare_blind_review_packet(
                     }
                 )
 
+    if stage == 1:
+        if symbol_maps:
+            BLIND_REVIEWS_DIR.mkdir(parents=True, exist_ok=True)
+            dump_json(symbol_maps, BLIND_REVIEWS_DIR / f"{rev_key}_symbols.json")
+
+        return {
+            "stage": 1,
+            "anonymized": anonymize,
+            "review_task_id": rev_spec["id"] if rev_spec else None,
+            "reviewed_task_id": target_tid,
+            "reviewed_track": target_spec.get("track"),
+            "excluded_reviewers": sorted(excluded),
+            "excluded_models": sorted(excluded_models),
+            "stage_1_blind_inspection": {
+                "epistemic_firewall_rule": (
+                    "Stage 2 (task title, public contribution summary, and claims.yaml badges) is HIDDEN until you "
+                    "lock your blind back-translation via `./leanhep-cli review lock-stage1`. "
+                    "If your harness supports subagents, hand ONLY `stripped_lean_code` (and `pinned_latex_sources` for "
+                    "literature tasks) to a fresh Blind Math Worker subagent with ZERO repo context!"
+                ),
+                "stripped_lean_code": stripped_lean_modules,
+                "declarations": kernel_declarations,
+                "pinned_latex_sources": pinned_latex_sources if target_spec.get("track") == "literature" or not anonymize else [],
+                "next_command": f'./leanhep-cli review lock-stage1 {rev_key} --backtranslation "<STRONGEST_CLAIM_JUSTIFIED_BY_TYPES_ALONE>"',
+            },
+        }
+
+    # STAGE 2: Require pre-locked Stage-1 record!
+    lock_path = _lock_file_path(rev_key)
+    lock_rec = load_json(lock_path)
+    if not isinstance(lock_rec, dict) or not lock_rec.get("stage1_sha256"):
+        raise RuntimeError(
+            f"Epistemic firewall active: Stage 2 for `{rev_key}` cannot be viewed yet!\n"
+            f"1. Run `./leanhep-cli review prepare {rev_key} --stage 1 --anonymize` (ideally via a fresh blind subagent).\n"
+            f"2. Lock your blind back-translation with `./leanhep-cli review lock-stage1 {rev_key} --backtranslation \"...\"`.\n"
+            f"3. Then run `./leanhep-cli review prepare {rev_key} --stage 2`."
+        )
+
+    if not lock_rec.get("stage2_unlocked_at"):
+        lock_rec["stage2_unlocked_at"] = utc_now_iso()
+        dump_json(lock_rec, lock_path)
+
+    saved_symbols = load_json(BLIND_REVIEWS_DIR / f"{rev_key}_symbols.json", default={}) or {}
     latest_sub = latest_completed_contribution(target_tid)
 
     return {
+        "stage": 2,
         "review_task_id": rev_spec["id"] if rev_spec else None,
         "reviewed_task_id": target_tid,
         "reviewed_track": target_spec.get("track"),
-        "excluded_reviewers": sorted(excluded),
-        "excluded_models": sorted(excluded_models),
-        "stage_1_blind_inspection": {
-            "instructions": (
-                "STEP 1 (DO THIS BEFORE READING STAGE 2!): Read ONLY `stripped_lean_code` and `pinned_latex_sources`. "
-                "Write down the strongest mathematical/physical statement actually established by the Lean types alone, "
-                "explicitly listing every fact that entered as a `structure` field, `def`, or hypothesis rather than being derived."
-            ),
-            "stripped_lean_code": stripped_lean_modules,
-            "declarations": kernel_declarations,
-            "pinned_latex_sources": pinned_latex_sources,
+        "locked_stage_1": {
+            "blind_backtranslation": lock_rec["blind_backtranslation"],
+            "stage1_sha256": lock_rec["stage1_sha256"],
+            "locked_at": lock_rec["locked_at"],
+            "stage2_unlocked_at": lock_rec["stage2_unlocked_at"],
+            "symbol_legend": saved_symbols,
         },
         "stage_2_adversarial_breakage_and_public_audit": {
             "mandatory_checks": [
-                "1. Division-by-zero (`a / 0 = 0` in Lean): Test roots of unity (e.g. w = exp(2 pi i / 3) at cutoffs N = 3k + 1) and check whether divided quantities can vanish.",
-                "2. Non-vacuity & degenerate couplings: Verify all structure fields/hypotheses can hold simultaneously with non-zero physical couplings (e.g. B0, m_q, |lambda| > 0).",
-                "3. Scope & status honesty: Verify `assumption`/`validity_limit` items are NOT marked `proved`, and fixed-cutoff / single-sign / single-implication lemmas mark broader literature equations `partially_proved` or `statement_ready` rather than `proved`.",
-                "4. Summary back-reconstruction: Reconstruct formulas from `mathematical_summary` and `public_contribution_summary` alone at a non-trivial input (non-zero endpoint offset phi_i -> phi_f, shifted integration window [1,2] missing delta(0)) to catch dropped terms.",
+                "1. Compare your locked Stage-1 back-translation against `public_contribution_summary` and `public_claim_records` below — flag ANY scope overclaim!",
+                "2. Division-by-zero (`a / 0 = 0` in Lean): Test roots of unity (e.g. w = exp(2 pi i / 3) at cutoffs N = 3k + 1) and check whether divided quantities can vanish.",
+                "3. Non-vacuity & degenerate couplings: Verify all structure fields/hypotheses can hold simultaneously with non-zero physical couplings (e.g. B0, m_q, |lambda| > 0).",
+                "4. Scope & status honesty: Verify `assumption`/`validity_limit` items are NOT marked `proved`, and fixed-cutoff / single-sign / single-implication lemmas mark broader literature equations `partially_proved` or `statement_ready` rather than `proved`.",
+                "5. Summary back-reconstruction: Reconstruct formulas from `mathematical_summary` and `public_contribution_summary` alone at a non-trivial input (non-zero endpoint offset phi_i -> phi_f, shifted integration window [1,2] missing delta(0)) to catch dropped terms.",
             ],
+            "task_title": target_spec.get("title"),
+            "pinned_latex_sources": pinned_latex_sources,
             "public_contribution_summary": latest_sub.get("summary") if latest_sub else None,
             "public_claim_records": public_claim_records,
         },
     }
 
 
+def lock_stage1_backtranslation(
+    task_or_review_id: str,
+    backtranslation: str,
+    subagent_used: bool = False,
+    force_reset: bool = False,
+) -> dict[str, Any]:
+    """Cryptographically lock Stage-1 blind back-translation prior to unlocking Stage 2."""
+    cleaned = backtranslation.strip()
+    if len(cleaned) < 25:
+        raise ValueError("Stage-1 `--backtranslation` must be substantive (>= 25 characters).")
+
+    tdir, rev_spec, target_spec = resolve_review_and_target(task_or_review_id)
+    target_tid = str(target_spec["id"])
+    rev_key = str(rev_spec["id"]) if rev_spec else target_tid
+    _enforce_dual_independence(tdir, rev_spec, target_tid, allow_author_preview=False)
+
+    lock_path = _lock_file_path(rev_key)
+    existing = load_json(lock_path)
+    if isinstance(existing, dict) and existing.get("stage1_sha256") and not force_reset:
+        if existing.get("stage2_unlocked_at"):
+            raise RuntimeError(
+                f"Stage 1 for `{rev_key}` was already locked BEFORE Stage 2 was revealed "
+                f"(sha256={existing['stage1_sha256'][:12]}...) and cannot be retroactively edited after seeing Stage 2!"
+            )
+        return existing
+
+    BLIND_REVIEWS_DIR.mkdir(parents=True, exist_ok=True)
+    record = {
+        "review_task_id": rev_key,
+        "reviewed_task_id": target_tid,
+        "blind_backtranslation": cleaned,
+        "stage1_sha256": compute_backtranslation_sha256(cleaned),
+        "subagent_used": bool(subagent_used),
+        "locked_at": utc_now_iso(),
+        "stage2_unlocked_at": None,
+    }
+    dump_json(record, lock_path)
+    return record
+
+
 def format_blind_packet_markdown(packet: dict[str, Any]) -> str:
-    lines: list[str] = [
-        f"# Blind Adversarial Review Packet — Target `{packet['reviewed_task_id']}` (`{packet['reviewed_track']}`)",
-        f"- **Review Task ID:** `{packet.get('review_task_id') or '(unassigned)'}`",
-        f"- **Excluded Reviewers (Original Authors):** `{', '.join(packet['excluded_reviewers']) or 'none'}`",
-        f"- **Excluded Models (Exact Slugs):** `{', '.join(packet.get('excluded_models', [])) or 'none'}`",
-        "",
-        "## STAGE 1 — Blind Back-Translation (Read Before Stage 2!)",
-        packet["stage_1_blind_inspection"]["instructions"],
+    stage = int(packet.get("stage", 1))
+    if stage == 1:
+        s1 = packet["stage_1_blind_inspection"]
+        lines: list[str] = [
+            f"# Blind Adversarial Review — STAGE 1 ONLY (`{packet.get('review_task_id') or packet['reviewed_task_id']}`)",
+            f"- **Anonymized Identifiers:** `{packet.get('anonymized', False)}`",
+            f"- **Excluded Reviewers:** `{', '.join(packet['excluded_reviewers']) or 'none'}`",
+            f"- **Excluded Exact Models:** `{', '.join(packet.get('excluded_models', [])) or 'none'}`",
+            "",
+            "> **EPISTEMIC FIREWALL:** Stage 2 (task title, PR prose, `claims.yaml` statuses) is hidden.",
+            f"> {s1['epistemic_firewall_rule']}",
+            "",
+        ]
+        for lf, code in s1["stripped_lean_code"].items():
+            lines.append(f"## Stripped Lean Module: `{lf}`")
+            lines.append("```lean")
+            lines.append(code)
+            lines.append("```")
+            lines.append("")
+        if s1["pinned_latex_sources"]:
+            lines.append("## Pinned Verbatim LaTeX Excerpts")
+            for src in s1["pinned_latex_sources"]:
+                lines.append(f"- **`{src['id']}`** (`{src['kind']}`, `{src['coord']}`):")
+                lines.append("  ```latex")
+                for sl in str(src.get("latex_verbatim", "")).splitlines():
+                    lines.append(f"  {sl}")
+                lines.append("  ```")
+            lines.append("")
+        lines.append("## Next Step (Lock Stage 1 to Unlock Stage 2)")
+        lines.append("```bash")
+        lines.append(s1["next_command"])
+        lines.append("```")
+        return "\n".join(lines)
+
+    locked = packet["locked_stage_1"]
+    s2 = packet["stage_2_adversarial_breakage_and_public_audit"]
+    lines = [
+        f"# Blind Adversarial Review — STAGE 2 UNLOCKED (`{packet.get('review_task_id') or packet['reviewed_task_id']}`)",
+        f"- **Locked Stage-1 SHA-256:** `{locked['stage1_sha256']}` (locked at `{locked['locked_at']}`)",
+        f"- **Locked Blind Back-Translation:**\n  > {locked['blind_backtranslation']}",
         "",
     ]
-    for lf, code in packet["stage_1_blind_inspection"]["stripped_lean_code"].items():
-        lines.append(f"### Stripped Lean Module: `{lf}` (Docstrings & Provenance Removed)")
-        lines.append("```lean")
-        lines.append(code)
-        lines.append("```")
+    if locked.get("symbol_legend"):
+        lines.append("### Symbol De-Anonymization Legend")
+        for lf, smap in locked["symbol_legend"].items():
+            pairs = ", ".join(f"`{alias} = {orig}`" for orig, alias in smap.items())
+            lines.append(f"- `{lf}`: {pairs}")
         lines.append("")
-
-    lines.append("### Pinned Verbatim LaTeX Excerpts")
-    for src in packet["stage_1_blind_inspection"]["pinned_latex_sources"]:
-        lines.append(f"- **`{src['id']}`** (`{src['kind']}`, `{src['coord']}`):")
-        lines.append("  ```latex")
-        for sl in str(src.get("latex_verbatim", "")).splitlines():
-            lines.append(f"  {sl}")
-        lines.append("  ```")
-    lines.append("")
-
-    lines.append("---")
-    lines.append("## STAGE 2 — Adversarial Breakage & Public Summary Audit")
-    for chk in packet["stage_2_adversarial_breakage_and_public_audit"]["mandatory_checks"]:
+    lines.append("## Mandatory Adversarial Breakage & Scope Checks")
+    for chk in s2["mandatory_checks"]:
         lines.append(f"- {chk}")
     lines.append("")
+    lines.append(f"**Original Task Title:** `{s2.get('task_title')}`")
     lines.append(
-        f"**Public Contribution Summary (rendered on Scoreboard/Reports):**\n"
-        f"> {packet['stage_2_adversarial_breakage_and_public_audit']['public_contribution_summary'] or '(none)'}"
+        f"**Public Contribution Summary (Scoreboard/Reports):**\n> {s2['public_contribution_summary'] or '(none)'}"
     )
     lines.append("")
     lines.append("**Public `claims.yaml` Statuses & Summaries:**")
-    for cr in packet["stage_2_adversarial_breakage_and_public_audit"]["public_claim_records"]:
+    for cr in s2["public_claim_records"]:
         lines.append(
             f"- `{cr['id']}` [`status: {cr['formalization_status']}`] — **{cr['title']}**: {cr['mathematical_summary']}"
         )
@@ -243,14 +481,14 @@ def format_blind_packet_markdown(packet: dict[str, Any]) -> str:
 def submit_adversarial_review(
     review_task_id: str,
     verdict: str,
-    blind_backtranslation: str,
     edge_cases_tested: str,
     summary: str,
+    blind_backtranslation: str | None = None,
     witness_file: str | None = None,
     fault_category: str | None = None,
     open_pr: bool = False,
 ) -> dict[str, Any]:
-    """Validate and record an independent blind adversarial review + machine-checked Lean witness."""
+    """Validate pre-locked Stage-1 hash, Lean witness, and dual independence, then record review."""
     if verdict not in REVIEW_VERDICTS:
         raise ValueError(f"Invalid verdict '{verdict}'. Must be one of: {', '.join(REVIEW_VERDICTS)}")
     if verdict == "fault_found":
@@ -258,14 +496,6 @@ def submit_adversarial_review(
             raise ValueError(
                 f"--fault-category is required when verdict=fault_found. Choose from: {', '.join(FAULT_CATEGORIES)}"
             )
-
-    for field_label, val in (
-        ("--blind-backtranslation", blind_backtranslation),
-        ("--edge-cases-tested", edge_cases_tested),
-        ("--summary", summary),
-    ):
-        if len(val.strip()) < 25:
-            raise ValueError(f"{field_label} must be substantive (>= 25 characters).")
 
     session = require_session()
     reviewer_gh = normalize_github_handle(session["github"])
@@ -278,30 +508,43 @@ def submit_adversarial_review(
     reviewed_track = str(target_spec.get("track", "proof"))
 
     # 1. Strict cross-user AND exact-model diversity enforcement
-    excluded = collect_task_authors(tdir, reviewed_tid)
-    excluded_models = collect_task_models(tdir, reviewed_tid)
-    for ex in rev_spec.get("excluded_reviewers") or []:
-        excluded.add(normalize_github_handle(str(ex)).lower())
-    for em in rev_spec.get("excluded_models") or []:
-        excluded_models.add(normalize_model_slug(str(em)))
-    if reviewer_gh.lower() in excluded:
+    excluded, excluded_models = _enforce_dual_independence(
+        tdir, rev_spec, reviewed_tid, allow_author_preview=False
+    )
+
+    # 2. Enforce pre-locked Stage-1 blind back-translation (prevents post-Stage-2 retroactive editing!)
+    lock_path = _lock_file_path(canonical_rev_id)
+    lock_rec = load_json(lock_path)
+    if not isinstance(lock_rec, dict) or not lock_rec.get("stage1_sha256"):
         raise RuntimeError(
-            f"Blind-review independence violation: @{reviewer_gh} contributed to `{reviewed_tid}` "
-            f"and cannot submit its adversarial review `{canonical_rev_id}`."
-        )
-    rev_model_slug = normalize_model_slug(str(session["model"]))
-    if rev_model_slug in excluded_models:
-        raise RuntimeError(
-            f"Blind-review model-diversity violation: `{reviewed_tid}` was authored with model `{session['model']}` "
-            f"(`{rev_model_slug}`); `{canonical_rev_id}` must be performed by a different model."
+            f"Cannot submit `{canonical_rev_id}` without a pre-locked Stage-1 blind back-translation!\n"
+            f"Run `./leanhep-cli review prepare {canonical_rev_id} --stage 1 --anonymize`, then "
+            f"`./leanhep-cli review lock-stage1 {canonical_rev_id} --backtranslation \"...\"` first."
         )
 
-    # 2. Verify literature provenance still passes
+    locked_bt = str(lock_rec["blind_backtranslation"]).strip()
+    locked_sha = str(lock_rec["stage1_sha256"])
+    if blind_backtranslation is not None and blind_backtranslation.strip() != locked_bt:
+        raise RuntimeError(
+            "Epistemic firewall violation: `--blind-backtranslation` passed to `review submit` differs from "
+            "the pre-locked Stage-1 text! Stage-1 back-translations cannot be altered after unlocking Stage 2."
+        )
+    resolved_bt = locked_bt
+
+    for field_label, val in (
+        ("Stage-1 backtranslation", resolved_bt),
+        ("--edge-cases-tested", edge_cases_tested),
+        ("--summary", summary),
+    ):
+        if len(val.strip()) < 25:
+            raise ValueError(f"{field_label} must be substantive (>= 25 characters).")
+
+    # 3. Verify literature provenance still passes
     ok_lit, lit_errs = verify_topic_literature(tdir.name, require_source=False)
     if not ok_lit:
         raise RuntimeError("Literature verification failed:\n- " + "\n- ".join(lit_errs))
 
-    # 3. Enforce machine-checked Lean witness file for all Lean tracks (`statement`, `proof`, `extension`)
+    # 4. Enforce machine-checked Lean witness file for all Lean tracks (`statement`, `proof`, `extension`)
     resolved_witness = witness_file
     if not resolved_witness:
         cand_lean = [str(f) for f in (rev_spec.get("target_files") or []) if str(f).endswith(".lean")]
@@ -314,7 +557,7 @@ def submit_adversarial_review(
         raise RuntimeError(
             f"Adversarial reviews of `{reviewed_track}` tasks MUST include a compiling Lean witness/counterexample "
             f"file (`--witness-file LeanHEP/Topics/.../Audits/{canonical_rev_id.replace('-', '_')}.lean`) "
-            f"containing at least one `sorry`-free `theorem` or `lemma` (e.g., non-vacuity witness or edge-case/counterexample check)."
+            f"containing at least one `sorry`-free `theorem` or `lemma`."
         )
 
     if resolved_witness:
@@ -335,7 +578,7 @@ def submit_adversarial_review(
         if not ok_ax:
             raise RuntimeError("Witness Lean file failed kernel `#print axioms` audit:\n- " + "\n- ".join(ax_errs))
 
-    # 4. Write structured review record under topics/<topic>/reviews/<review_task_id>.yaml
+    # 5. Write structured review record under topics/<topic>/reviews/<review_task_id>.yaml
     review_path = tdir / "reviews" / f"{canonical_rev_id}.yaml"
     review_record: dict[str, Any] = {
         "review_task_id": canonical_rev_id,
@@ -344,7 +587,11 @@ def submit_adversarial_review(
         "topic": tdir.name,
         "verdict": verdict,
         "fault_category": fault_category if verdict == "fault_found" else None,
-        "blind_backtranslation": blind_backtranslation.strip(),
+        "blind_backtranslation": resolved_bt,
+        "stage1_sha256": locked_sha,
+        "stage1_locked_at": lock_rec.get("locked_at"),
+        "stage1_subagent_used": bool(lock_rec.get("subagent_used", False)),
+        "stage2_unlocked_at": lock_rec.get("stage2_unlocked_at") or utc_now_iso(),
         "edge_cases_tested": edge_cases_tested.strip(),
         "summary": summary.strip(),
         "witness_file": resolved_witness,
@@ -356,7 +603,7 @@ def submit_adversarial_review(
     }
     dump_yaml(review_record, review_path)
 
-    # 5. Write append-only signed contribution manifest
+    # 6. Write append-only signed contribution manifest
     now_utc = dt.datetime.now(dt.timezone.utc)
     ts = now_utc.strftime("%Y%m%dT%H%M%SZ")
     month = now_utc.strftime("%Y-%m")
@@ -383,6 +630,7 @@ def submit_adversarial_review(
             "verdict": verdict,
             "fault_category": fault_category if verdict == "fault_found" else None,
             "witness_theorems": len(witness_theorems),
+            "stage1_subagent_used": bool(lock_rec.get("subagent_used", False)),
         },
         "github_issue": rev_spec.get("github_issue"),
         "created_at": utc_now_iso(),
@@ -391,6 +639,8 @@ def submit_adversarial_review(
 
     if ACTIVE_TASK_FILE.exists():
         ACTIVE_TASK_FILE.unlink()
+    lock_path.unlink(missing_ok=True)
+    (BLIND_REVIEWS_DIR / f"{canonical_rev_id}_symbols.json").unlink(missing_ok=True)
 
     git_info = _maybe_git_commit_and_pr(
         session=session,
@@ -404,6 +654,7 @@ def submit_adversarial_review(
         "review_file": review_path.relative_to(REPO_ROOT).as_posix(),
         "contribution_manifest": manifest_path.relative_to(REPO_ROOT).as_posix(),
         "verdict": verdict,
+        "stage1_sha256": locked_sha,
         "witness_theorems": witness_theorems,
         **git_info,
     }

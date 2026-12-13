@@ -29,7 +29,10 @@ What this does automatically:
 2. Queries InspireHEP for each seed arXiv ID, downloads version-pinned LaTeX sources to gitignored `.leanhep/cache/latex/`, and commits SHA-256 file hashes + line counts in `sources.lock.json` and `metadata.json`.
 3. Seeds Wave-1 micro-tasks (`T001-01.yaml`, ...) in `topics/<id>/tasks/` and generates initial `REPORT.md`.
 
-## 3. Adding Custom Follow-Up Micro-Tasks (Statements, Proofs, Extensions)
+## 3. Adding Custom Follow-Up Micro-Tasks (Neutral Open-Outcome Framing!)
+> **Anti-Motivated-Reasoning Rule for Task Authors:**
+> Frame `statement` and `extension` task titles and instructions as **open-outcome mathematical questions** (*"Evaluate and formalize the fixed-cutoff large-volume limits of ... across residue classes of N mod 3 and determine whether the outer limit exists"*) rather than telegraphing the expected numerical answer or physical verdict (*"Prove that X equals 1 - 2i√3"* or *"Prove CP is conserved"*). This prevents contributor agents from reverse-engineering definitions to force a predetermined answer.
+
 ```bash
 ./leanhep-cli admin add-task \
   --topic 001 \

@@ -15,12 +15,20 @@ Use this skill for `track: literature` micro-tasks (or whenever checking the exa
    ./leanhep-cli lit sync --topic <TOPIC_ID_OR_PREFIX>
    ```
 
-2. **Index Before Reading (Never Dump Whole `.tex` Files Into Context!):**
+2. **Index & Slice Math Without Narrative Bias (Never Dump Whole `.tex` Files!):**
    Generate a compact 1-based line-number map of sections, equation environments, `\label{...}` anchors, and assumption/limit cue lines:
    ```bash
    ./leanhep-cli lit index <INSPIRE_KEY_OR_ARXIV> --topic <TOPIC> --filter all
    ```
-   Use the returned `file:Lstart-Lend` coordinates to inspect **only** the 30–80 lines around your assigned section in `.leanhep/cache/latex/<topic>/<safe_texkey>/<file>`.
+   Use the returned `file:Lstart-Lend` coordinates to inspect **only** the 30–80 lines around your assigned section via `./leanhep-cli lit slice`:
+   ```bash
+   # Raw slice with 1-based line numbers:
+   ./leanhep-cli lit slice <INSPIRE_KEY> --topic <TOPIC> --file <TEX_FILE> --lines 130-165
+
+   # Display-math-only slice (strips prose rhetoric for a Blind Math Worker subagent!):
+   ./leanhep-cli lit slice <INSPIRE_KEY> --topic <TOPIC> --file <TEX_FILE> --lines 130-165 --math-only
+   ```
+   > **Anti-Bias Tip:** Whenever checking which unstated assumptions are needed between two display equations, pass the `--math-only` slice (without paper title, author names, or physics claims) to a **fresh subagent** and ask: *"List every algebraic or analytic hypothesis required for Step A to imply Step B, including any division-by-zero, endpoint-offset, or limit-interchange conditions."*
 
 3. **What to Extract in Every Section:**
    A rigorous `hep-ph` digestion captures **both** the equations and the hidden scaffolding:

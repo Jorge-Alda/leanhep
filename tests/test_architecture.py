@@ -13,13 +13,13 @@ sys.path.insert(0, str(REPO_ROOT / "tools"))
 
 from leanhep.admin import add_task_spec, render_codeowners_content, scaffold_topic  # noqa: E402
 from leanhep.checkpoint import create_checkpoint, submit_completed_task  # noqa: E402
-from leanhep.constants import ACTIVE_TASK_FILE, CONTRIBUTIONS_DIR, LEAN_DIR, SESSION_FILE, TOPICS_DIR  # noqa: E402
+from leanhep.constants import ACTIVE_TASK_FILE, BLIND_REVIEWS_DIR, CONTRIBUTIONS_DIR, LEAN_DIR, SESSION_FILE, TOPICS_DIR  # noqa: E402
 from leanhep import datafmt  # noqa: E402
 from leanhep.datafmt import _fallback_yaml_dump, _fallback_yaml_load, load_yaml  # noqa: E402
 from leanhep.harvest import harvest_topic_sorrys, parse_lean_declarations  # noqa: E402
-from leanhep.latex import list_topic_dirs, verify_topic_literature  # noqa: E402
+from leanhep.latex import list_topic_dirs, slice_latex_paper, verify_topic_literature  # noqa: E402
 from leanhep.report import generate_topic_report  # noqa: E402
-from leanhep.review import prepare_blind_review_packet, submit_adversarial_review  # noqa: E402
+from leanhep.review import lock_stage1_backtranslation, prepare_blind_review_packet, submit_adversarial_review  # noqa: E402
 from leanhep.scoreboard import build_scoreboard  # noqa: E402
 from leanhep.session import is_admin, save_session  # noqa: E402
 from leanhep.tasks import claim_task, resume_task  # noqa: E402
@@ -38,6 +38,9 @@ class LeanHEPArchitectureTests(unittest.TestCase):
                 sub.rmdir()
         ACTIVE_TASK_FILE.unlink(missing_ok=True)
         SESSION_FILE.unlink(missing_ok=True)
+        if BLIND_REVIEWS_DIR.is_dir():
+            for bp in BLIND_REVIEWS_DIR.glob("*999*"):
+                bp.unlink(missing_ok=True)
 
     def test_stdlib_yaml_fallback_roundtrip(self) -> None:
         sample = {
@@ -291,8 +294,13 @@ class LeanHEPArchitectureTests(unittest.TestCase):
         self.assertEqual([r["review_task_id"] for r in h_pre["spawned_reviews"]], ["R999-01"])
         self.assertEqual(h_pre["spawned_from_statements"], [])
 
-        # Distinct reviewer certifies R999-01 with a compiling Lean witness -> next harvest spawns T999-02 and T999-03!
+        # Distinct reviewer certifies R999-01 with Stage-1 lock + compiling Lean witness -> next harvest spawns T999-02 and T999-03!
         save_session(github="dan-auditor", model="gpt-5", reasoning_effort="high")
+        lock_stage1_backtranslation(
+            "R999-01",
+            backtranslation="Two elementary Nat addition identities claim_one (n+0=n) and claim_two ((a+b)+0=b+a).",
+            subagent_used=True,
+        )
         w_r01 = "LeanHEP/Topics/ArchSmokeTest/Audits/R999_01.lean"
         (REPO_ROOT / w_r01).write_text(
             "import LeanHEP.Topics.ArchSmokeTest.Claims.Statements\n\n"
@@ -304,7 +312,6 @@ class LeanHEPArchitectureTests(unittest.TestCase):
         submit_adversarial_review(
             "R999-01",
             verdict="certified",
-            blind_backtranslation="Two elementary Nat addition identities claim_one (n+0=n) and claim_two ((a+b)+0=b+a).",
             edge_cases_tested="Checked n=0, a=0, b=0; no division or vacuous hypotheses present.",
             summary="Certified T999-01 formal statements as faithful and non-vacuous.",
             witness_file=w_r01,
@@ -392,9 +399,14 @@ class LeanHEPArchitectureTests(unittest.TestCase):
             ["R999-03a", "R999-03b"],
         )
 
-        # Distinct auditor certifies both sub-lemmas -> next harvest auto-completes parent T999-03!
-        save_session(github="dan-auditor", model="gpt-5", reasoning_effort="high")
+        # Distinct auditor (using sibling model `gpt-5-pro` != `gpt-5` / `gemini-4-carbon`) certifies both sub-lemmas!
+        save_session(github="dan-auditor", model="gpt-5-pro", reasoning_effort="high")
         for rid, wname in (("R999-03a", "R999_03a"), ("R999-03b", "R999_03b")):
+            lock_stage1_backtranslation(
+                rid,
+                backtranslation="Verified exact Nat helper lemma signature matches parent decomposition.",
+                subagent_used=True,
+            )
             wrel = f"LeanHEP/Topics/ArchSmokeTest/Audits/{wname}.lean"
             (REPO_ROOT / wrel).write_text(
                 "import LeanHEP.Topics.ArchSmokeTest.Claims.Statements\n\n"
@@ -405,7 +417,6 @@ class LeanHEPArchitectureTests(unittest.TestCase):
             submit_adversarial_review(
                 rid,
                 verdict="certified",
-                blind_backtranslation="Verified exact Nat helper lemma signature matches parent decomposition.",
                 edge_cases_tested="Checked zero and non-zero natural inputs (2, 3).",
                 summary=f"Certified sub-lemma for {rid} with concrete witness.",
                 witness_file=wrel,
@@ -474,17 +485,39 @@ class LeanHEPArchitectureTests(unittest.TestCase):
         save_session(github="bob-pheno", model="claude-opus-4-6", reasoning_effort="high")
         claim_bob = claim_task("R999-01", post_github_comment=False)
         self.assertEqual(claim_bob["task_id"], "R999-01")
-        pkt = prepare_blind_review_packet("R999-01")
-        stripped_code = pkt["stage_1_blind_inspection"]["stripped_lean_code"][proof_lean]
-        self.assertNotIn("SECRET DOCSTRING BIAS", stripped_code)
-        self.assertIn("theorem ratio_cancel", stripped_code)
+
+        # 2a. Epistemic Firewall Check: Stage 2 MUST be locked until Stage 1 back-translation is committed!
+        with self.assertRaises(RuntimeError):
+            prepare_blind_review_packet("R999-01", stage=2)
+
+        # 2b. Stage 1 with `anonymize=True` strips docstrings, public summaries, AND domain identifiers!
+        pkt_s1 = prepare_blind_review_packet("R999-01", stage=1, anonymize=True)
+        self.assertNotIn("stage_2_adversarial_breakage_and_public_audit", pkt_s1)
+        anon_code = next(iter(pkt_s1["stage_1_blind_inspection"]["stripped_lean_code"].values()))
+        self.assertNotIn("SECRET DOCSTRING BIAS", anon_code)
+        self.assertNotIn("ArchSmokeTest", anon_code)
+        self.assertNotIn("ratio_cancel", anon_code)
+        self.assertIn("theorem Thm_1", anon_code)
+
+        # 2c. Lock Stage 1 -> unlock Stage 2 -> verify post-Stage-2 retroactive Stage-1 tampering is blocked!
+        locked_rec = lock_stage1_backtranslation(
+            "R999-01",
+            backtranslation="Lean theorem Thm_1 explicitly requires hc : c != 0 for (c * a) / c = a.",
+            subagent_used=True,
+        )
+        pkt_s2 = prepare_blind_review_packet("R999-01", stage=2)
+        self.assertEqual(pkt_s2["locked_stage_1"]["stage1_sha256"], locked_rec["stage1_sha256"])
+        with self.assertRaises(RuntimeError):
+            lock_stage1_backtranslation(
+                "R999-01",
+                backtranslation="Attempted retroactive edit after peeking at Stage 2 summary!",
+            )
 
         # 3. Submitting a Lean review WITHOUT a compiling witness file must be rejected (anti-LGTM rule!)
         with self.assertRaises(RuntimeError):
             submit_adversarial_review(
                 "R999-01",
                 verdict="certified",
-                blind_backtranslation="For nonzero natural c, (c * a) / c = a.",
                 edge_cases_tested="Tested c = 0 where theorem hypothesis hc : c != 0 excludes it.",
                 summary="Attempted prose-only rubber stamp without Lean witness.",
             )
@@ -496,15 +529,27 @@ class LeanHEPArchitectureTests(unittest.TestCase):
             "theorem zero_denom_counterexample : (0 * 5) / 0 ≠ 5 := by decide\n",
             encoding="utf-8",
         )
-        submit_adversarial_review(
+        # Attempting to alter `blind_backtranslation` at submit time must ALSO be rejected!
+        with self.assertRaises(RuntimeError):
+            submit_adversarial_review(
+                "R999-01",
+                verdict="fault_found",
+                fault_category="summary_drift",
+                witness_file=w_fault,
+                blind_backtranslation="Tampered Stage-1 text different from locked SHA-256!",
+                edge_cases_tested="At c = 0, a = 5, Lean evaluates (0 * 5) / 0 = 0 != 5.",
+                summary="Contribution summary falsely claims c = 0 holds, whereas theorem requires hc : c != 0.",
+            )
+
+        rev_res = submit_adversarial_review(
             "R999-01",
             verdict="fault_found",
             fault_category="summary_drift",
             witness_file=w_fault,
-            blind_backtranslation="Lean theorem explicitly requires hc : c != 0 for (c * a) / c = a.",
             edge_cases_tested="At c = 0, a = 5, Lean evaluates (0 * 5) / 0 = 0 != 5.",
             summary="Contribution summary falsely claims c = 0 holds, whereas theorem requires hc : c != 0.",
         )
+        self.assertEqual(rev_res["stage1_sha256"], locked_rec["stage1_sha256"])
 
         # Harvest transitions T999-01 -> needs_fix and spawns fix task F999-01!
         h2 = harvest_topic_sorrys("999")
@@ -519,6 +564,11 @@ class LeanHEPArchitectureTests(unittest.TestCase):
         self.assertEqual([r["review_task_id"] for r in h3["spawned_reviews"]], ["R-F999-01"])
 
         save_session(github="carol-qcd", model="gpt-5", reasoning_effort="medium")
+        lock_stage1_backtranslation(
+            "R-F999-01",
+            backtranslation="For a, c : Nat with hc : c != 0, (c * a) / c = a.",
+            subagent_used=True,
+        )
         w_cert = "LeanHEP/Topics/ArchSmokeTest/Audits/R_F999_01.lean"
         (REPO_ROOT / w_cert).write_text(
             "import LeanHEP.Topics.ArchSmokeTest.Proofs.DivZeroCheck\n\n"
@@ -530,7 +580,6 @@ class LeanHEPArchitectureTests(unittest.TestCase):
             "R-F999-01",
             verdict="certified",
             witness_file=w_cert,
-            blind_backtranslation="For a, c : Nat with hc : c != 0, (c * a) / c = a.",
             edge_cases_tested="Verified witness c = 3, a = 7 and accurate summary scope.",
             summary="Certified fix F999-01: summary and theorem hypothesis c != 0 match.",
         )
@@ -548,6 +597,20 @@ class LeanHEPArchitectureTests(unittest.TestCase):
             self.assertEqual(by_user["carol-qcd"]["total_points"], 15)
             # alice-hep earned 50 proof pts + 20 fix_points = 70 pts!
             self.assertEqual(by_user["alice-hep"]["total_points"], 70)
+
+    def test_math_only_latex_slicing(self) -> None:
+        sliced = slice_latex_paper(
+            topic_query="001",
+            paper_query="Ai:2024cnp",
+            tex_file="cpconservation.tex",
+            line_start=538,
+            line_end=555,
+            math_only=True,
+        )
+        self.assertIn("\\label{Z:Bessel}", sliced["content"])
+        # Surrounding prose on line 538 and line 554 must be excluded in math_only mode!
+        self.assertNotIn("central value for the number of instantons", sliced["content"])
+        self.assertNotIn("dropping the divergent extensive contributions", sliced["content"])
 
 
 if __name__ == "__main__":

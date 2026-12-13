@@ -380,6 +380,68 @@ def index_latex_paper(
     return entries
 
 
+def slice_latex_paper(
+    topic_query: str,
+    paper_query: str,
+    tex_file: str,
+    line_start: int,
+    line_end: int,
+    math_only: bool = False,
+) -> dict[str, Any]:
+    """Return an isolated verbatim LaTeX line slice (optionally math environments only) for blind subagents."""
+    if line_start < 1 or line_end < line_start:
+        raise ValueError(f"Invalid 1-based line range: {line_start}-{line_end}")
+    topic_dir = resolve_topic_dir(topic_query)
+    inspire_key = _resolve_locked_inspire_key(topic_dir, paper_query)
+    cache_dir = paper_cache_dir(topic_dir.name, inspire_key)
+    if not cache_dir.is_dir():
+        sync_topic_latex(topic_query)
+
+    source_path = cache_dir / tex_file
+    if not source_path.is_file():
+        raise FileNotFoundError(f"LaTeX file '{tex_file}' not found in cached source for {inspire_key}.")
+
+    lines = _normalized_lines(source_path)
+    max_line = len(lines) - 1 if (lines and lines[-1] == "") else len(lines)
+    if line_end > max_line:
+        raise ValueError(f"line_end={line_end} exceeds total lines ({max_line}) in {tex_file}.")
+
+    raw_slice = lines[line_start - 1 : line_end]
+    if not math_only:
+        numbered = [f"L{ln}: {txt}" for ln, txt in enumerate(raw_slice, start=line_start)]
+        return {
+            "file": tex_file,
+            "line_start": line_start,
+            "line_end": line_end,
+            "math_only": False,
+            "content": "\n".join(numbered),
+        }
+
+    # Extract only display-math environments to strip narrative bias for blind subagents
+    env_begin_re = re.compile(r"\\begin\{(equation\*?|align\*?|multline\*?|gather\*?|eqnarray\*?|subequations)\}")
+    env_end_re = re.compile(r"\\end\{(equation\*?|align\*?|multline\*?|gather\*?|eqnarray\*?|subequations)\}")
+    kept: list[str] = []
+    depth = 0
+    for offset, txt in enumerate(raw_slice):
+        lineno = line_start + offset
+        stripped = txt.strip()
+        if stripped.startswith("%"):
+            continue
+        if env_begin_re.search(txt):
+            depth += 1
+        if depth > 0:
+            kept.append(f"L{lineno}: {txt}")
+        if depth > 0 and env_end_re.search(txt):
+            depth = max(0, depth - 1)
+    return {
+        "file": tex_file,
+        "line_start": line_start,
+        "line_end": line_end,
+        "math_only": True,
+        "content": "\n".join(kept),
+    }
+
+
 def record_literature_item(
     topic_query: str,
     paper_query: str,

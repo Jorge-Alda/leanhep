@@ -71,3 +71,10 @@ Also link your Lean declaration back into `claims.yaml` (`lean_refs` and honest 
 - **`statement` track:** Write rock-solid, type-checked `structure`s, `def`s, and theorem statements faithfully matching `claims.yaml`. Leave theorem proofs as `sorry`. Double-check that hypotheses are neither vacuously contradictory (`False → ...`) nor trivially weak.
 - **`proof` track:** Replace `sorry` in the assigned theorem file without modifying the theorem's statement signature! Confirm zero `sorryAx` via `./leanhep-cli verify --task <TASK_ID> --forbid-sorry`.
 - **`extension` track:** Go beyond the paper! Instantiate a topic's `Assumptions` structure on a concrete solvable Mathlib model (e.g., 1D quantum rotor, Poisson/Bessel instanton gas), prove a new corollary, or construct a formal counterexample showing an equation fails when a specific `LIMIT-*` or `ASSUMP-*` is dropped.
+
+## 5. Avoiding Motivated Reasoning (Blind Math Worker Subagent Pattern)
+When working on `statement` or `extension` tasks (or checking whether a set of extracted `ASSUMP-*` items actually implies an equation):
+- **Do not reverse-engineer hypotheses to force a desired physics conclusion!** Frontier models carry pre-training memories of physics debates that can bias how structures and limits are formulated.
+- **If your harness supports subagents:** Before writing the Lean statement, extract just the raw formulas (`./leanhep-cli lit slice <PAPER> --topic <T> --file <F> --lines A-B --math-only`), rename physics variables to neutral math symbols ($b_n(x), w \in S^1, P : X \to X$), and ask a **fresh, context-isolated subagent** an **open-outcome question**:
+  > *"Given only these hypotheses on $b_n(x)$ and $w$, determine for which $(w, N)$ the limit as $x \to \infty$ exists, compute its exact value in each regime, and determine whether the outer $N \to \infty$ limit converges or oscillates."*
+- Formalize the exact mathematical result discovered by the blind calculation — including any necessary non-vanishing denominator condition or counterexample regime — and attribute what came from the paper vs. your conditional hypotheses accurately.

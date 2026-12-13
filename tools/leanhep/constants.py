@@ -20,6 +20,7 @@ LOCAL_STATE_DIR = REPO_ROOT / ".leanhep"
 SESSION_FILE = LOCAL_STATE_DIR / "session.json"
 ACTIVE_TASK_FILE = LOCAL_STATE_DIR / "active_task.json"
 LATEX_CACHE_DIR = LOCAL_STATE_DIR / "cache" / "latex"
+BLIND_REVIEWS_DIR = LOCAL_STATE_DIR / "blind_reviews"
 
 CLAIM_LEASE_HOURS = 48
 

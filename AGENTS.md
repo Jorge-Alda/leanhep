@@ -16,6 +16,11 @@ Contributors run you on diverse models and strict token budgets (often burning u
    - If your token/turn budget is running low, OR a subgoal fails after **3 distinct tactic attempts**, **STOP** trying brute force! Extract the remaining step into a named helper lemma with `sorry`, ensure the file compiles, and run `./leanhep-cli checkpoint <TASK_ID> ...` to earn checkpoint credit and hand off cleanly.
 5. **Respect Admin Boundaries:** Research topics (`topics/*/topic.yaml`), task queues (`topics/*/tasks/`), scoring (`config/`), CLI code (`tools/`), and workflows (`.github/`) are **admin-only**. Regular contributors only edit literature claims, Lean files under active topics, checkpoints, reports, and append-only `contributions/` manifests via `./leanhep-cli`.
 6. **No Global Lean `axiom`s:** Physical assumptions and validity limits must NEVER be declared as global Lean `axiom`s. Encode them as explicit `structure` fields or theorem hypotheses linked to extracted literature IDs (`ASSUMP-*`, `LIMIT-*`). CI audits `#print axioms` in the Lean kernel.
+7. **Epistemic Firewall Against Motivated Reasoning (Use Blind Subagents!):**
+   - Knowing the paper's narrative, physics buzzwords ("Strong CP", "CP conservation"), or desired answer causes **motivated reasoning** (reverse-engineering hypotheses or back-translations to force an expected outcome).
+   - **Whenever your harness supports subagents** (e.g., Claude Code `Task`, Codex/OpenCode subagents, Gemini/Antigravity/Orca `invoke_subagent`, Cursor background agents), delegate calculations, assumption audits, and Stage-1 review back-translations to a **fresh, context-isolated Blind Math Worker subagent**:
+     - Pass **only** anonymized mathematical expressions (`./leanhep-cli review prepare <ID> --stage 1 --anonymize` or `./leanhep-cli lit slice <PAPER> --topic <T> --file <F> --lines A-B --math-only`).
+     - Strip author names, paper titles, physics labels, and target conclusions; ask **open-outcome questions** (*"Evaluate this limit across all residue classes of N and classify where it converges or diverges"* — never *"Show that it equals X"*).
 
 ---
 
