@@ -1,0 +1,17 @@
+id: T001-14
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Formalize subleading root-of-unity oscillation (1 vs 1 - 2i√3) for shifted sector ratio in Ai:2024cnp Eqs. (41)-(42)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: 33
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean
+instructions: |-
+  Create `LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean` formalizing the conditional calculation for the shifted left-projector sector ratio in `Ai:2024cnp` (`cpconservation.tex:L502-L523` `psipsibarDeltan` and `L539-L553` `Z:Bessel`, `correlation:function`):
+  1. Let `b : ℤ → ℝ → ℂ` (or `ℤ → ℝ → ℝ` cast to `ℂ`) satisfy the two fixed-index large-`x` hypotheses `∀ n : ℤ, Tendsto (fun x => b n x) atTop (nhds 1)` and `∀ n : ℤ, Tendsto (fun x => x * (b n x - 1)) atTop (nhds (-(n : ℝ)^2 / 2))` (abstracting `b_n(x) = I_n(x) / I_0(x)` with `x = 2 κ Ω`).
+  2. Define the shifted left-projector ratio `shiftedRatio b w N x := (∑ n ∈ Icc (-N : ℤ) N, w ^ n * b (n + 1) x) / (∑ n ∈ Icc (-N : ℤ) N, w ^ n * b n x)` at the third root of unity `w = Complex.exp (2 * Real.pi * Complex.I / 3)` (matching `w = -exp(i(α + θ))`).
+  3. Prove (`0 sorryAx`) that as `x → ∞`: (a) for every `k : ℕ`, `shiftedRatio b w (3 * k) x` converges to `1`, whereas (b) for every `k : ℕ`, the leading phase sum vanishes at `N = 3 * k + 1` and `shiftedRatio b w (3 * k + 1) x` converges via the subleading `x * (b_n(x) - 1)` term to `1 - 2 * Complex.I * Real.sqrt 3`, so the outer `N → ∞` limit of the fixed-`N` volume limits does not exist at `w = exp(2πi/3)`.
+  4. Include a `ProvenanceRecord` referencing `Ai:2024cnp` (`cpconservation.tex:L539-L553`) and clearly note that identifying `b_n(x)` with `I_n(x)/I_0(x)` enters as an explicit hypothesis structure.
