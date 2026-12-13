@@ -14,7 +14,7 @@ Theorems on the order of limits in the sector expansion:
    given a common normalized observable limit, `UniformSectorRatioAsymptotic`
    (`Ai:2022htq#EQ-03`, `L151-L159`) and
    the non-vanishing phase-window condition `phaseWindowSum θbar N ≠ 0`.
-3. Disagreement of iterated limits for topological winding density `Δn / Ω` (`Ai:2024cnp#CLAIM-01`).
+3. Vanishing volume-first iterated limit of `n / Ω` for natural winding `n` (`Ai:2024cnp#CLAIM-01`).
 -/
 
 namespace LeanHEP.Topics.StrongCP
@@ -96,10 +96,25 @@ theorem fixed_cutoff_infinite_volume_theta_independent
 sector index `n → ∞` yields vanishing topological charge density `lim_{n → ∞} lim_{Ω → ∞} (n / Ω) = 0`.
 - **Inspire Key:** `Ai:2024cnp` (`arXiv:2404.16026v2`)
 - **LaTeX Source:** `cpconservation.tex:L190-L201` (`Ai:2024cnp#CLAIM-01`)
+- **Proof by** `@philip-soerensen-physics` | `GPT-6.3-Astra` | `max`
 -/
 theorem winding_density_iterated_limit_zero :
     IteratedLimit (fun (n : ℕ) (Ω : ℝ) => (n : ℝ) / Ω) Filter.atTop Filter.atTop (0 : ℝ) := by
-  sorry
+  refine ⟨fun _ => 0, Filter.Eventually.of_forall fun n => ?_, tendsto_const_nhds⟩
+  exact Filter.tendsto_id.const_div_atTop (n : ℝ)
+
+def winding_density_iterated_limit_zero_provenance : ProvenanceRecord where
+  registryId := "Ai:2024cnp#CLAIM-01"
+  leanDecl := "LeanHEP.Topics.StrongCP.winding_density_iterated_limit_zero"
+  kind := .claim
+  source := {
+    inspireKey := "Ai:2024cnp"
+    arxivEprint := "2404.16026v2"
+    file := "cpconservation.tex"
+    lineStart := 190
+    lineEnd := 201
+  }
+  signedBy := ⟨"philip-soerensen-physics", "GPT-6.3-Astra", .max⟩
 
 def fixed_cutoff_theta_independent_provenance : ProvenanceRecord where
   registryId := "Ai:2022htq#EQ-03"

@@ -65,7 +65,7 @@ items:
     recorded_at: "2026-12-13T09:27:19Z"
   - id: "Ai:2024cnp#CLAIM-01"
     kind: claim
-    title: Non-commutativity of topological winding density limits
+    title: Volume-first limit of the winding density for either sign of Δn
     inspire_key: "Ai:2024cnp"
     arxiv_eprint: 2404.16026v2
     source_ref:
@@ -91,6 +91,7 @@ items:
     assumptions: []
     validity_limits: []
     formalization_status: statement_ready
+    notes: "The linked theorem takes Ω to positive infinity at fixed natural winding and then takes the winding to positive infinity. It leaves negative winding, the reversed order and the physical inference about CP outside its scope."
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
         declaration: LeanHEP.Topics.StrongCP.winding_density_iterated_limit_zero
