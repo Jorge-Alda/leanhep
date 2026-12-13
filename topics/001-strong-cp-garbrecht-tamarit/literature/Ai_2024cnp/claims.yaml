@@ -99,3 +99,366 @@ items:
       model: Gemini 4 Carbon
       reasoning_effort: medium
     recorded_at: "2026-12-13T09:27:19Z"
+  - id: "Ai:2024cnp#ASSUMP-07"
+    kind: assumption
+    title: Rotor phase space and Yang–Mills redundancy
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 77
+      line_end: 77
+      latex_label: null
+      snippet_sha256: c27babde911c32a1b59cba9725532f5555f9eeac47d7070673cbefe890ab7ae4
+    latex_verbatim: "\\textbf{Topology and boundary conditions on the path integral}---The phase space for the rotor is $S^1\\times\\mathbbm R$, where $S^1$ is the compact configuration space of the angular position and $\\mathbbm R$ the space in which the angular momentum takes its values. There is no gauge symmetry so that for a given time $t$, there is a one-to-one mapping to physical trajectories. Boundary conditions are given by two points in configuration space $S^1$ at the beginning and end of the time interval under consideration. \\emph{For fixed boundary conditions, homotopy classes on the rotor arise from the winding of different paths.} In Yang--Mills theory, the phase space is given by the noncompact configuration space of $A_\\mu$ and the corresponding canonical momenta. Boundary conditions are given in terms of $A_\\mu$ on the surface of a four-dimensional volume. Because of the gauge symmetry, the mapping between phase space and physical trajectories is not one-to-one without fixing the gauge. \\emph{For fixed boundary conditions in Yang--Mills theory, the possible paths do not fall into different homotopy classes. Topology only arises when accounting for a set of different boundary conditions, which are usually taken as the pure-gauge configurations.} Such classical ground states as boundary conditions for the Euclidean path integral are only justified after taking the limit of infinite time, for which they arise from the necessary requirement of finite action at the saddle points.  Thus, for Yang--Mills theory, the sum over homotopy classes must only be carried out after taking time to infinity. In contrast, the rotor does not require such a limit for the homotopy classes to emerge."
+    mathematical_summary: For the rotor the phase space is S¹ × ℝ and there is no gauge quotient. The authors contrast this with a redundant gauge-potential description of Yang–Mills trajectories.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:42Z"
+  - id: "Ai:2024cnp#ASSUMP-08"
+    kind: assumption
+    title: Physical inner product in temporal gauge
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 118
+      line_end: 118
+      latex_label: null
+      snippet_sha256: b82d8bc5938b990f14573969ba82f266615f678ae8f9935c203cbe498e28320a
+    latex_verbatim: "Fixing $A_0=0$ has the undesirable consequence that the Gau{\\ss} law is missing from the equations of motion. However, this matter is resolved when we require that the residual gauge freedom $U(\\mathbf x)$ in the inner product can be fixed so that we integrate over each physical field configuration one time and one time only and that the operators remain Hermitian. This condition leads to properly normalizable states that also must be gauge invariant."
+    mathematical_summary: The authors impose a scalar product with one configuration per gauge orbit and Hermitian operators. Gauss law is absent from the temporal-gauge equations of motion alone.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:42Z"
+  - id: "Ai:2024cnp#ASSUMP-09"
+    kind: assumption
+    title: Residual transformations kept in the projector
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 144
+      line_end: 144
+      latex_label: null
+      snippet_sha256: dae1ce62304f32411ada6b4f5988535da294f121717d370786c79e07e3393e8e
+    latex_verbatim: "Requiring Eq.~(\\ref{eq:gauge:invariance:state}) to hold for all $\\omega^a(\\mathbf x)$, i.e. also for those that do not go to zero at infinity, is crucial to obtain a manifestly gauge and Lorentz-invariant form of the path integral, in accordance with the objective that all manipulations must preserve the symmetries. To construct the path integral, consider the time-evolution operator $\\exp(-{\\rm i}H T)$, where $H=\\int{\\rm d}^3 x\\,{\\cal H}$ and $T$ is the length of the time interval. At each time step, we integrate over a complete set of states $|\\mathbf \\Pi(\\mathbf x)\\rangle$ and $|\\mathbf A(\\mathbf x)\\rangle$ and we introduce the projector~(\\ref{eq:gauge:invariance:projector}), renaming $\\omega^a\\to A_0^a$. The integration over $\\mathbf \\Pi(\\mathbf x,t)$ can be done by completing the square (see e.g. Ref.~\\cite{Fradkin:2021zbi}), leading to the standard expression that is manifestly gauge and Lorentz invariant:"
+    mathematical_summary: The path-integral construction imposes the gauge constraint for all spatial generators ω, including those with nonvanishing boundary values.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-08"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:42Z"
+  - id: "Ai:2024cnp#LIMIT-06"
+    kind: validity_limit
+    title: Pure gauge at infinity in the open-boundary argument
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 103
+      line_end: 103
+      latex_label: null
+      snippet_sha256: 642364f9ba52991d111921dc3de22017ea8318d772974d58992f36d969d2e44c
+    latex_verbatim: "The sum over integer homotopy classes in Yang--Mills theory only emerges after sending the length of the time interval and thereby the volume $\\Omega$ to infinity. For the action to be well defined in infinite $\\Omega$, the physical fields must go to zero or, differently stated, $A_\\mu$ to a pure gauge configuration on $\\partial \\Omega$. This way, the boundary conditions where $\\Delta n$ can only take integer values are selected. On the other hand, for finite $\\Omega$, the action integral remains well defined also for boundary conditions that are not a pure gauge, and hence the field configurations do not decompose into homotopy classes. "
+    mathematical_summary: The authors impose pure-gauge asymptotics for finite action in infinite spacetime. The finite open-region argument permits other boundary fields.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:42Z"
+    notes: This argument concerns an open spacetime region. A closed torus with transition functions has different boundary data.
+  - id: "Ai:2024cnp#LIMIT-07"
+    kind: validity_limit
+    title: Time boundary conditions
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 152
+      line_end: 152
+      latex_label: null
+      snippet_sha256: 3b582c6024bdf4de7e56f392d6f41c4af9d4415bdf7b4a0cd46327e264b9d8c2
+    latex_verbatim: "The temporal boundary conditions can be left unspecified in the limit $T\\to\\infty$, while, if we keep $T$ finite and one is interested in computing the canonical partition function of the system at finite temperature in equilibrium, they should remain periodic."
+    mathematical_summary: The vacuum prescription takes T → ∞. The finite-temperature partition function keeps periodic temporal boundary conditions.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:42Z"
+  - id: "Ai:2024cnp#LIMIT-08"
+    kind: validity_limit
+    title: Effect of restricting the boundary gauge group
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 164
+      line_end: 164
+      latex_label: null
+      snippet_sha256: 3e75f0317d5105f42e2331bd5d38905ad333fb6618eadf0e255bb80c33047d1b
+    latex_verbatim: "These two differences would not be present if one would in Eqs.~(\\ref{path:integral:standard}) and~(\\ref{eq:gauge:invariance:projector}) restrict the integration range to configurations satisfying $\\omega(\\mathbf x)\\xrightarrow{|\\mathbf x|\\to\\infty} 0$ or $A_0(\\mathbf x)\\xrightarrow{|\\mathbf x|\\to\\infty} 0$. Then, the topological flux through the timelike surfaces would vanish and the gauge copies sampled by the path integral would only include those satisfying $U(\\mathbf x)\\to\\mathbbm 1$ for $|\\mathbf x|\\to\\infty$. Since the points at infinity can then be identified, $\\mathbbm R^3$ becomes homeomorphic to the sphere $S^3$ so that the gauge transformations decompose into homotopy classes that are not continuously connected with the identity, save for the normal subgroup."
+    mathematical_summary: The reply argues that imposing vanishing ω or A₀ at spatial infinity would remove flux through the timelike surface and allow a winding classification on the compactification S³.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:42Z"
+  - id: "Ai:2024cnp#DEF-02"
+    kind: definition
+    title: Local susceptibility
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 85
+      line_end: 87
+      latex_label: null
+      snippet_sha256: 325440f1e71109d0b19df4a352b608a5410a0c99dd5af2573f3628fc6c22719a
+    latex_verbatim: |-
+      \begin{align}
+      \chi_{\rm loc}=\frac{1}{(16\pi^2)^2}\int\limits_\Omega{\rm d}^4x\, \langle F\tilde F(x)\,F\tilde F(0)\rangle
+      \end{align}
+    mathematical_summary: Integrate the density two-point function with one insertion fixed at zero. The prescription on L92 forms the vacuum correlator before integration.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:43Z"
+  - id: "Ai:2024cnp#DEF-03"
+    kind: definition
+    title: Global susceptibility
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 89
+      line_end: 91
+      latex_label: null
+      snippet_sha256: 2a7429973b4875d518f65af3f0f71c1c1d7714def2f0979618f0778117a685e6
+    latex_verbatim: |-
+      \begin{align}
+      \chi_{\rm glob}=\frac{1}{\Omega}\frac{1}{(16\pi^2)^2}\int\limits_\Omega{\rm d}^4x\,\int\limits_\Omega{\rm d}^4y\, \langle F\tilde F (x)\,F\tilde F(y)\rangle\,.
+      \end{align}
+    mathematical_summary: Integrate both insertions over the region and divide by its four-volume, retaining the same squared density normalization.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:43Z"
+  - id: "Ai:2024cnp#CLAIM-03"
+    kind: claim
+    title: Order sensitivity of global susceptibility
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 92
+      line_end: 92
+      latex_label: null
+      snippet_sha256: 543b16de6240f0899dbaf9656f739c7d14dd8c607e96e2b1ed7e9e2cab3d07f3
+    latex_verbatim: "For the  local definition, it is understood that the correlation function is first computed in an infinite spacetime volume (so that the vacuum correlator is correctly obtained) and then the integral is evaluated. It is explained in Refs.~\\cite{Ai:2020ptm,Ai:2025quf} that the global definition vanishes when taking $\\Omega\\to\\infty$ before summing over sectors, whereas it is nonzero when taking the limits the other way around. In contrast, the local susceptibility does not vanish in a fixed topological sector and consequently, when summing over sectors, the result is independent of the order of limits. For the case of the rotor, this is demonstrated in Ref.~\\cite{Ai:2025quf} and the calculation from that reference is reiterated in Ref.~\\cite{Aghaie:2026pkf}. It is suggested in Ref.~\\cite{Aghaie:2026pkf} that the vanishing global susceptibility when taking $\\Omega\\to\\infty$ before summing over sectors indicates a problem for that order of limits. However, it is not clearly explained why there would be a problem, other than that it is stated that the vanishing global susceptibility is incompatible with the $\\eta^\\prime$ mass. We note here that this assertion, also made in Ref.~\\cite{Benabou:2025viy} is at odds with Ref.~\\cite{Witten:1979vv}, where the susceptibility entering the mass is taken as the zero-momentum limit of the Fourier transform of the local correlation $\\langle F\\tilde F(x)\\,F\\tilde F(y)\\rangle$, thus corresponding to the local susceptibility. It is also in conflict with Ref.~\\cite{Brower:2003yx}, where it is found that in a fixed topological sector, implying a vanishing global susceptibility, the physical spectrum is recovered up to artifacts that vanish as $\\Omega\\to\\infty$. In Ref.~\\cite{Ai:2025quf}, it is furthermore pointed out that for the quantum rotor $\\chi_{\\rm glob}$  is not related to a correlator evaluated on the ground state, in contrast to $\\chi_{\\rm loc}$. Thus both quantities are not equivalent and there is no logical conflict with having $\\chi_{\\rm loc}\\neq0$, $\\chi_{\\rm glob}=0$ when taking the limit of infinite spacetime volume first. The discrepancy is not due to taking the wrong order of limits, but is rather a consequence of the fact that in such order of limits the two quantities correspond to correlators evaluated in different states. %For further details, see Ref.~\\cite{Ai:2025quf}."
+    mathematical_summary: The authors report a vanishing global susceptibility with volume taken first and a nonzero value in the reversed order. Their local prescription keeps the fixed-sector contribution.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:43Z"
+  - id: "Ai:2024cnp#CLAIM-04"
+    kind: claim
+    title: Full boundary data in an open Yang–Mills region
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 101
+      line_end: 101
+      latex_label: null
+      snippet_sha256: 9918ce69aebed5caa86219935ff223506e7e6822a4459d3735d88b4c0a4d6f8f
+    latex_verbatim: "In contrast, specifying the configuration space coordinates $A_\\mu$ on $\\partial \\Omega$ in Yang--Mills theory fixes the topological charge $\\Delta n=1/(16\\pi^2)\\int{\\rm d}^4 x\\,F\\tilde F$, which is not necessarily integer and such that there is no summation."
+    mathematical_summary: The reply takes A_μ on the entire boundary to fix the integrated topological density, whose value may be nonintegral at finite volume.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-07"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-06"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:43Z"
+  - id: "Ai:2024cnp#CLAIM-05"
+    kind: claim
+    title: Endpoint data versus flux through a timelike surface
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 159
+      line_end: 159
+      latex_label: null
+      snippet_sha256: 56346026b534a3260beeeeb37f737032ea6ac4d407d5ab9c209b8e5ec51de230
+    latex_verbatim: "given two configurations $\\mathbf A(t_i,\\mathbf x)$ and $\\mathbf A(t_f,\\mathbf x)$ at initial and final times, the winding number $(1/16\\pi^2)\\int_{t_i}^{t_f}{\\rm d}t\\int{\\rm d}^3 x F_{\\mu\\nu}\\tilde F^{\\mu\\nu}$ is not fixed modulo an integer since topological flux can go through the timelike surfaces, a situation different from the rotor where the winding number can only take values $\\varphi(t_f)-\\varphi(t_i)+2\\pi n$ ($n\\in\\mathbbm Z$)."
+    mathematical_summary: For the rotor, lifts of a pair of angular endpoints differ by 2πn. In Yang–Mills theory, initial and final spatial configurations alone leave a possible flux through the timelike boundary.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-07"
+      - "Ai:2024cnp#ASSUMP-09"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-08"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:43Z"
+    notes: The restricted comparison in LIMIT-08 would remove this flux. Full boundary data and endpoint data play distinct roles.
+  - id: "Ai:2024cnp#EQ-16"
+    kind: equation
+    title: Canonical translations with shifted momentum
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 120
+      line_end: 123
+      latex_label: null
+      snippet_sha256: 1d0e25a3427d9d706042a757e7c607306d894de68017fe0646cc71611792fd8c
+    latex_verbatim: |-
+      To see this, let $\omega^a(\mathbf x)$ be a generator of spatial gauge transformations~\cite{Ai:2024vfa}. Operators of the form $\mathbf \Pi^{\rm tr}=\mathbf{\Pi}-\theta^{\rm tr} \frac{g}{8\pi^2}\mathbf B$ satisfy the commutation relation
+      \begin{align}
+      [A^{a,i}(\mathbf x),\Pi^{{\rm tr}\,b,j}(\mathbf x^{\,\prime})]={\rm i} \delta^{ij}\delta^{ab}\delta^3(\mathbf x-\mathbf x^{\,\prime})
+      \end{align}
+    mathematical_summary: The magnetic shift Πᵗʳ = Π − θᵗʳ g B/(8π²) preserves the equal-time canonical commutator with A.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:43Z"
+  - id: "Ai:2024cnp#EQ-17"
+    kind: equation
+    title: Gauge constraint including its surface term
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 125
+      line_end: 129
+      latex_label: "eq:gauge:invariance:state"
+      snippet_sha256: ad55a694ee39b89202b68d87e500b2968db169864cee6eaef393873c65d79c71
+    latex_verbatim: |-
+      \begin{align}
+      \label{eq:gauge:invariance:state}
+      \int{\rm d}^3 x ({\mathbf D} \omega(\mathbf x))^a\cdot{\mathbf \Pi^{{\rm tr}\,a}(\mathbf x)} \,\Psi[\mathbf A]=\left[-\int{\rm d}^3x\,\omega^a (\mathbf D\cdot\mathbf \Pi^{\rm tr})^a+\int\limits_{\partial V}{\rm d}\mathbf a \cdot\mathbf \Pi^{{\rm tr}\,a} \omega^a\right]\Psi[\mathbf A]=0
+      \end{align}
+      for all $\omega^a(\mathbf x)$ are gauge invariant. Above, $\mathbf{D}$ is the spatial covariant derivative.
+    mathematical_summary: Integrating (Dω)·Πᵗʳ by parts yields a bulk divergence and the boundary flux of ωΠᵗʳ. The entire generator annihilates physical states.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-08"
+      - "Ai:2024cnp#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:43Z"
+  - id: "Ai:2024cnp#EQ-18"
+    kind: equation
+    title: Formal projector onto gauge-invariant states
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 131
+      line_end: 134
+      latex_label: "eq:gauge:invariance:projector"
+      snippet_sha256: 747a05edec6bf5a42f586b65647f4461ad17306852ad8e8d1d08f432de32fecf
+    latex_verbatim: |-
+      \begin{align}
+      \label{eq:gauge:invariance:projector}
+      \int{\cal D}\omega(\mathbf x) \, {\rm e}^{{{\rm  i}}\int{\rm d}^3 x ({\mathbf D} \omega(\mathbf x))^a\cdot{\mathbf \Pi^{{\rm tr}\,a}(\mathbf x)}}.
+      \end{align}
+    mathematical_summary: The projector integrates the exponential of i times the smeared translation generator over the allowed spatial gauge parameters.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-08"
+      - "Ai:2024cnp#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:43Z"
+  - id: "Ai:2024cnp#CLAIM-06"
+    kind: claim
+    title: Gauss law and common boundary rephasing
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 135
+      line_end: 135
+      latex_label: null
+      snippet_sha256: 707f5b85a0991b649bdc057e2576fee3fdb73a906cc87ed8b68ceae5ee02858c
+    latex_verbatim: "Choosing transformations that satisfy $\\omega^a(\\mathbf x)\\to 0$ for $|\\mathbf x|\\to\\infty$, we see that Gau{\\ss}' law is observed. Concerning gauge transformations for which $\\omega^a(\\mathbf x)$ does not go to zero at infinity, Hermiticity of the restricted inner product demands that they lead to a common rephasing of all states. While the latter could in principle be nontrivial, a rephasing proportional to ${\\bf B}$ can always be compensated by a change in $\\theta^{\\rm tr}$ in the definition of the translation operator, so that the full gauge invariance of Eq.~\\eqref{eq:gauge:invariance:state} still holds for an appropriate choice of $\\theta^{\\rm tr}$."
+    mathematical_summary: Generators vanishing at infinity give the Gauss constraint. For other generators the authors use Hermiticity and a choice of θᵗʳ to absorb a common magnetic rephasing.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-08"
+      - "Ai:2024cnp#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:44Z"

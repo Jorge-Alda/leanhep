@@ -81,3 +81,407 @@ items:
       model: Gemini 4 Carbon
       reasoning_effort: medium
     recorded_at: "2026-12-13T09:27:20Z"
+  - id: "Ai:2025quf#ASSUMP-01"
+    kind: assumption
+    title: Rotated two-flavour mass convention
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 177
+      line_end: 177
+      latex_label: null
+      snippet_sha256: 78b04a406d07275d4447495ac59e383640df3a26457920de026d719ed5f752ee
+    latex_verbatim: "For simplicity, let us consider the two-flavour case. Following Ref.~\\cite{Benabou:2025viy}, we work in the basis where the $\\theta$ angle has been rotated to the quark mass matrix and write $M={\\rm diag}(m_u \\e^{\\i\\bar\\theta/2},m_d \\e^{\\i\\bar\\theta/2})$\\footnote{For the more general case, see Ref.~\\cite{Ai:2024cnp}.} where $\\bar{\\theta}=\\theta+\\bar{\\alpha}$. To obtain $CP$ violation, the added assumption is that the expectation value of the determinant of the unitary matrix $U$ is equal to \\emph{one}. Given the identification of $U$ with fermion bilinears $\\bar\\psi P_{\\rm R} \\psi$,\\footnote{Our convention for the quark mass matrix $M$ is chosen as $\\L_{\\rm QCD}\\supset -\\bar\\psi M P_{\\rm R} \\psi$. When comparing with the notation used in Ref.~\\cite{Srednicki:2007qs}, our $M$ and $U$ differ by a Hermitian conjugation.} this amounts to imposing ad hoc restrictions on the phases of the quark condensate. However, $\\det U=1$ is not necessarily the case, and the phase of the quark condensate must be determined by some extra argument."
+    mathematical_summary: M = exp(iθ̄/2) diag(m_u,m_d), with θ̄ = θ + ᾱ. Fixing the condensate determinant to unity would add a restriction on its phases that the reply questions.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:44Z"
+  - id: "Ai:2025quf#ASSUMP-02"
+    kind: assumption
+    title: Diagonal condensate
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 193
+      line_end: 198
+      latex_label: null
+      snippet_sha256: 7b873636c900936e8cc69681ef1fd3258c5922d732345c632968b986d31a829a
+    latex_verbatim: |-
+      \begin{align}
+          \langle U\rangle= \begin{pmatrix}
+              \e^{\i \varphi_u} & 0\\
+              0 & \e^{\i \varphi_d}
+          \end{pmatrix}\,,
+      \end{align}
+    mathematical_summary: The ansatz assigns independent phases φ_u and φ_d to the two diagonal entries of ⟨U⟩. Its determinant has phase φ_u + φ_d.
+    assumptions:
+      - "Ai:2025quf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:44Z"
+  - id: "Ai:2025quf#LIMIT-01"
+    kind: validity_limit
+    title: Regime of the approximate stationarity equations
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 203
+      line_end: 203
+      latex_label: null
+      snippet_sha256: c326c59f6e7e8ced9e293c1179dc47cf97fa37ce8e12f4e939b15fa9d84ad972
+    latex_verbatim: "One can then use the conditions $\\partial V/\\partial\\varphi_u=\\partial V/\\partial \\varphi_d =0$ to obtain $\\varphi_u$, $\\varphi_d$. In the limit $|\\lambda|\\gg B_0 m_d/f_\\pi^2$ and assuming that $\\xi+\\bar\\theta$ is in the first quadrant, we obtain"
+    mathematical_summary: "The expansion uses |λ| much greater than B₀ m_d/f_π² with ξ + θ̄ in the first quadrant. The approximate relation for the phase sum selects a branch of the sine equation."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:44Z"
+  - id: "Ai:2025quf#LIMIT-02"
+    kind: validity_limit
+    title: Nonzero masses in the inverse-mass expression
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 207
+      line_end: 207
+      latex_label: null
+      snippet_sha256: 4895009b54b9a038605e11dc88296b7c7c11bfff0e04f73003216ed4c3b29001
+    latex_verbatim: "    &m_u\\,\\sin\\left(\\frac{\\bar{\\theta}}{2}+\\varphi_u\\right)=m_d\\,\\sin\\left(\\frac{\\bar{\\theta}}{2}+\\varphi_d\\right)\\,\\approx\\,\\frac{\\sin(\\xi+\\bar\\theta)}{\\sqrt{\\frac{1}{m_u^2}+\\frac{1}{m_d^2}+\\frac{2\\cos(\\xi+\\bar\\theta)}{m_um_d}}}\\,."
+    mathematical_summary: The displayed formula divides by m_u, m_d and their product, requiring nonzero masses and a nonvanishing square-root denominator.
+    assumptions: []
+    validity_limits:
+      - "Ai:2025quf#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:44Z"
+  - id: "Ai:2025quf#ASSUMP-03"
+    kind: assumption
+    title: Axial spurion convention
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 228
+      line_end: 230
+      latex_label: null
+      snippet_sha256: a5371fbe51fe6aedaee5d08128c5103a8a6828c6b7008bf007f456b50c0b9810
+    latex_verbatim: |-
+      \begin{align}
+          \psi_i\rightarrow \e^{\i\beta\gamma^5}\psi_i\,, \quad \theta\rightarrow \theta+ 2 N_f\beta\,,\quad M\rightarrow \e^{- 2\i \beta} M\,,
+      \end{align}
+    mathematical_summary: A common axial rotation by β accompanies the shifts θ ↦ θ + 2N_f β and M ↦ exp(−2iβ) M. The invariant combination is θ + arg det M for invertible M.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:44Z"
+  - id: "Ai:2025quf#LIMIT-03"
+    kind: validity_limit
+    title: Auxiliary charge fluctuations in a subvolume
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 255
+      line_end: 256
+      latex_label: null
+      snippet_sha256: 76339294cc588be849f484c330ad5bd9458ebe83150ad0a6b18d0e9caffcd5d7
+    latex_verbatim: |-
+      sector should be exactly invariant under continuous deformations of the fields and therefore should also remain invariant when summing over sectors. Without further ado, using $q(x)$ as an unconstrained auxiliary field would hence clash with these global constraints because $q(x)$ would admit fluctuations that do not occur in the fundamental theory. In the effective chiral action one should therefore replace $\int_\Omega \d^4 x\, q(x)$ with some localized version that is not subject to topological constraints. This could be achieved for example by deriving an
+      effective theory in a large but finite subvolume $\Omega_1$ of the infinite volume $\Omega$. Such a theory can be obtained by integrating out fluctuations in the volume complement $\Omega_2\equiv \Omega\setminus\Omega_1$. In the subvolume $\Omega_1$ there are no physical constraints on the boundary conditions, and $\int_{\Omega_1}\d^4 x\, q(x)$ can fluctuate freely. Such an effective theory is derived in Ref.~\cite{Ai:2020ptm}, and it leads to correlators of operators with support in  $\Omega_1$ of the following form (in the general basis for the chiral phases):
+    mathematical_summary: To distinguish a constrained total charge from a fluctuating local one, the authors integrate out the complement of a large finite region with free boundary data.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:44Z"
+  - id: "Ai:2025quf#EQ-04"
+    kind: equation
+    title: Anomalous determinant interactions
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 180
+      line_end: 182
+      latex_label: "eq:det_terms"
+      snippet_sha256: 78425e662f00ff81291901b2c3b3ce08a1741c35bc97885372774bc700712d43
+    latex_verbatim: "\\begin{align}\\label{eq:det_terms}\n    \\L_{\\rm det}^{\\rm EFT}= |\\lambda| \\e^{-\\i\\xi} f_\\pi^4\\det U +|\\lambda| \\e^{\\i\\xi} f_\\pi^4\\det U^\\dagger\\,.\n\\end{align} "
+    mathematical_summary: "The det U and det U† coefficients are |λ| f_π⁴ times exp(−iξ) and exp(iξ), respectively."
+    assumptions:
+      - "Ai:2025quf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:44Z"
+  - id: "Ai:2025quf#EQ-05"
+    kind: equation
+    title: Two determinant phases in the rotated basis
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 184
+      line_end: 189
+      latex_label: "eq:options"
+      snippet_sha256: f2ac4d995c3cd2d5fcba525919b154b7456138228142256d696de44e80111def
+    latex_verbatim: |-
+      \begin{align}
+      \label{eq:options}
+          \xi=\begin{cases}
+              0 \\ -\bar\theta
+          \end{cases} \quad (\text{in the basis where the topological angle $\theta$ is rotated to $M$})\,.
+      \end{align}
+    mathematical_summary: When θ is rotated into M the two assignments discussed are ξ = 0 and ξ = −θ̄. Spurion transformation properties alone do not select one.
+    assumptions:
+      - "Ai:2025quf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:44Z"
+  - id: "Ai:2025quf#EQ-06"
+    kind: equation
+    title: Approximate two-flavour stationarity conditions
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 204
+      line_end: 209
+      latex_label: "eq:xi-varphiu-varphid"
+      snippet_sha256: 33df96aa735fb1a8b7e015f6028bfadef02793ea2e9da7d4b107bdb3de538391
+    latex_verbatim: "\\begin{subequations}\n\\begin{align}\n    &\\sin(\\xi-\\varphi_u-\\varphi_d)\\,\\approx\\,0\\quad \\Rightarrow\\quad  \\xi\\,\\approx\\,\\varphi_u+\\varphi_d\\,, \\label{eq:xi-varphiu-varphid}\\\\\n    &m_u\\,\\sin\\left(\\frac{\\bar{\\theta}}{2}+\\varphi_u\\right)=m_d\\,\\sin\\left(\\frac{\\bar{\\theta}}{2}+\\varphi_d\\right)\\,\\approx\\,\\frac{\\sin(\\xi+\\bar\\theta)}{\\sqrt{\\frac{1}{m_u^2}+\\frac{1}{m_d^2}+\\frac{2\\cos(\\xi+\\bar\\theta)}{m_um_d}}}\\,.\n\\end{align}    \n\\end{subequations}"
+    mathematical_summary: On the chosen branch φ_u + φ_d ≈ ξ. The equal mass-weighted sines are approximately sin(ξ + θ̄) divided by the square root of m_u⁻² + m_d⁻² + 2 cos(ξ + θ̄)/(m_u m_d).
+    assumptions:
+      - "Ai:2025quf#ASSUMP-01"
+      - "Ai:2025quf#ASSUMP-02"
+    validity_limits:
+      - "Ai:2025quf#LIMIT-01"
+      - "Ai:2025quf#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:44Z"
+  - id: "Ai:2025quf#EQ-07"
+    kind: equation
+    title: Two independent nucleon mass spurion couplings
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 211
+      line_end: 213
+      latex_label: null
+      snippet_sha256: 8b4858915f3c12ffe9f92458d2cb9d18c2082b3b6b92a54d1fcd8f08c93a6291
+    latex_verbatim: |-
+      \begin{align}
+           -c_1 \bar N (M^\dagger P_{\rm L} + M P_{\rm R} )N - c_2 \bar N (U M U P_{\rm L} + U^\dagger M^\dagger U^\dagger P_{\rm R} )N\,.
+      \end{align}
+    mathematical_summary: The c₁ term uses M† P_L + M P_R. The c₂ term uses U M U P_L + U† M† U† P_R. Both occur with a minus sign between the nucleon fields.
+    assumptions:
+      - "Ai:2025quf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:45Z"
+  - id: "Ai:2025quf#CLAIM-01"
+    kind: claim
+    title: Charged pion coupling after redefining the nucleon doublet
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 214
+      line_end: 214
+      latex_label: null
+      snippet_sha256: c3e0a205253c7b910adb592b570de0b026d4f58f17a3b71dbec210b89f8f87d7
+    latex_verbatim: "Following through the analysis of Ref.~\\cite{Srednicki:2007qs}, after a field redefinition $N=(u^\\dagger P_L+u P_R){\\cal N}$ with $U=u^2$ and ${\\cal N}$ the doublet of physical neutron and proton eigenstates $n$ and $p$, one can see that this term leads to $\\L_{\\pi p n}\\sim (\\bar\\theta+\\xi) \\pi^+ \\bar{p} n$, which vanishes for the second option in Eq.~\\eqref{eq:options} and where $\\pi^+$ is the charged pion. Note that while it is claimed in Ref.~\\cite{Benabou:2025viy} that the effective Lagrangian term"
+    mathematical_summary: With U = u² and N = (u† P_L + u P_R) 𝒩, the authors find a π⁺ p̄ n term proportional to θ̄ + ξ. The coefficient from this combination vanishes for ξ = −θ̄.
+    assumptions:
+      - "Ai:2025quf#ASSUMP-01"
+      - "Ai:2025quf#ASSUMP-02"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:45Z"
+    notes: The source gives a proportionality and does not specify the full coefficient here.
+  - id: "Ai:2025quf#EQ-08"
+    kind: equation
+    title: Trace spurion in the c₃ interaction
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 215
+      line_end: 217
+      latex_label: null
+      snippet_sha256: 6cb13377610d9c8ad0bbb0638bd589eb55ca43cde75e98924cfedf84a0edee8f
+    latex_verbatim: |-
+      $
+          -c_3 {\rm Tr} [MU+M^\dagger U^\dagger]\bar{N} (U P_L+ U^\dagger P_R)N
+      $
+    mathematical_summary: The operator multiplies −c₃ Tr(MU + M† U†) by the nucleon bilinear containing U P_L + U† P_R.
+    assumptions:
+      - "Ai:2025quf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:45Z"
+  - id: "Ai:2025quf#CLAIM-02"
+    kind: claim
+    title: Scope of the c₃ field redefinition
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 218
+      line_end: 218
+      latex_label: null
+      snippet_sha256: 9bb8cdcbded54743a489b5c4c56f28e917d2b899a4f6a96b5655d4d234b14358
+    latex_verbatim: "contributes to the neutron dipole moment when $\\xi=0$, this is not the case because the same field redefinition as above removes the $CP$-odd interactions involving  charged pions and nucleons. As field redefinitions leave the physics invariant, the electric dipole moment of the neutron cannot receive any contribution from $c_3$ at one-loop order. Note that one can also derive the $\\eta^\\prime$-mass (in the two-flavour case) as\\footnote{There is a typo in Ref.~\\cite{Ai:2024cnp}.} $m_{\\eta^\\prime}\\approx 8|\\lambda|f_\\pi^2 \\cos(\\xi-\\varphi_u-\\varphi_d)$, whose value does not depend on the options for $\\xi$ due to Eq.~\\eqref{eq:xi-varphiu-varphid}. "
+    mathematical_summary: The authors argue that the same field redefinition removes the charged-pion CP-odd interaction from c₃, excluding that contribution to the neutron dipole moment at one loop.
+    assumptions:
+      - "Ai:2025quf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:45Z"
+  - id: "Ai:2025quf#EQ-09"
+    kind: equation
+    title: Phase multiplying the auxiliary topological field
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 232
+      line_end: 241
+      latex_label: "eq:options2"
+      snippet_sha256: 9cad0e11cb16cf783a4bd460d9e485bb354eb3e5cf2ea383e20ab791fc8e7a13
+    latex_verbatim: "\\begin{align}\n    -\\theta q(x)\\rightarrow -\\xi q(x)\\,,\n\\end{align}\nwith the two options \n\\begin{align}\n\\label{eq:options2}\n    \\xi=\\begin{cases}\n        \\theta \\\\ -\\bar{\\alpha}\n    \\end{cases} \\quad (\\text{in the general basis where } M={\\rm diag}(m_1 e^{\\i\\alpha_1},...,m_{N_f} \\e^{\\i\\alpha_{N_f}}))\\,.\n\\end{align}"
+    mathematical_summary: For general mass phases, the replacement −θ q(x) ↦ −ξ q(x) admits ξ = θ or ξ = −ᾱ in the two matching prescriptions considered.
+    assumptions:
+      - "Ai:2025quf#ASSUMP-03"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:45Z"
+  - id: "Ai:2025quf#EQ-10"
+    kind: equation
+    title: Matching prescriptions in the real-mass basis
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 243
+      line_end: 248
+      latex_label: "eq:options3"
+      snippet_sha256: bfbb539a48e2bd29d08778b6bc34426586952483ad812dc2646c8ee24649f10e
+    latex_verbatim: |-
+      \begin{align}
+      \label{eq:options3}
+          \xi=\begin{cases}
+              \bar{\theta} \\ 0
+          \end{cases} \quad (\text{in the basis where $M$ is real)}\,.
+      \end{align}
+    mathematical_summary: With M real the two assignments become ξ = θ̄ or ξ = 0, in the same order as in the general basis.
+    assumptions:
+      - "Ai:2025quf#ASSUMP-03"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:45Z"
+  - id: "Ai:2025quf#EQ-11"
+    kind: equation
+    title: Local phase after the complement is integrated out
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 257
+      line_end: 261
+      latex_label: "exp:val:local"
+      snippet_sha256: 98ad3046b82805345cd8c268af5c218b6cbaa47cb78a66a60416bf062e8e6cb0
+    latex_verbatim: |-
+      \begin{align}
+      \label{exp:val:local}
+      \langle {\cal O}_1\rangle=&\frac{\sum\limits_{\Delta n_1=-\infty}^\infty \int\limits_{\Delta n_1} {\cal D}\phi\,{{(-1)^{-N_f\Delta n_1}{\rm e}^{-{\rm i} \, \bar\alpha \Delta n_1}}}{\cal O}_1\,{\rm e}^{-S_{\Omega_1}[\phi]}}{\sum\limits_{\Delta n_1=-\infty}^\infty \int\limits_{\Delta n_1} {\cal D}\phi\,{{(-1)^{-N_f\Delta n_1}{\rm e}^{-{\rm i}\,\bar\alpha    \Delta n_1}}}{\rm e}^{-S_{\Omega_1}[\phi]}}
+      \,,
+      \end{align}
+    mathematical_summary: In the general basis the numerator and denominator retain (−1)^(−N_f k) exp(−i ᾱ k) for local charge k. The authors interpret this as the second phase assignment.
+    assumptions:
+      - "Ai:2025quf#ASSUMP-03"
+    validity_limits:
+      - "Ai:2025quf#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:53:45Z"
