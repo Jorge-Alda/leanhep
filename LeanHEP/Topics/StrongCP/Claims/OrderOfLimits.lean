@@ -12,7 +12,8 @@ Formal theorem statements (with `sorry` proofs ready for citizen-science micro-t
 capturing:
 1. Exact cancellation of `exp(i Δn θ̄)` within any fixed topological sector (`Ai:2022htq`, `L100-L101`).
 2. `θ̄`-independence of the `Ω → ∞` limit of `truncatedCorrelatorRatio` at fixed sector cutoff `N`
-   under `UniformSectorRatioAsymptotic` (`Ai:2022htq#EQ-03`, `L151-L159`), explicitly surfacing
+   given a common normalized observable limit, `UniformSectorRatioAsymptotic`
+   (`Ai:2022htq#EQ-03`, `L151-L159`) and
    the non-vanishing phase-window condition `phaseWindowSum θbar N ≠ 0`.
 3. Disagreement of iterated limits for topological winding density `Δn / Ω` (`Ai:2024cnp#CLAIM-01`).
 -/
@@ -39,6 +40,8 @@ theorem single_sector_phase_cancels
 `θ̄`-independent correlator limit `c : ℂ`, provided each sector's normalized observable weight
 `obsWeight n Ω / M.g 0 Ω` converges to `c`, `M` satisfies `UniformSectorRatioAsymptotic`,
 and the finite phase sum `phaseWindowSum θbar N` does not vanish.
+The comparison holds with the same model, observable weights and limit `c` at each
+admissible angle. This leaves the outer cutoff limit and the mass derivatives open.
 - **Inspire Key:** `Ai:2022htq` (`arXiv:2205.15093v1`)
 - **LaTeX Source:** `CP_proceedings_arxiv.tex:L151-L159` (`Ai:2022htq#EQ-03`)
 - **Assumptions:** `Ai:2022htq#ASSUMP-01`, `Ai:2022htq#ASSUMP-02`
