@@ -1,0 +1,21 @@
+id: ANOM-001-03
+topic: 001-strong-cp-garbrecht-tamarit
+status: proposed
+kind: derivation_gap
+title: "Dashen-point 0/0 discontinuity in large-|lambda| stationarity formula (EQ-06) and missing-square m_eta'^2 typo (CLAIM-02)"
+summary: "Two paper-level mathematical anomalies surround Ai:2025quf#EQ-03 (clearingcomment.tex:L200-L218): (1) In the large-|lambda| stationarity approximation Ai:2025quf#EQ-06 (LIMIT-02), m_u*sin(theta/2+phi_u) = m_d*sin(theta/2+phi_d) ~= sin(xi+theta)/sqrt(1/m_u^2 + 1/m_d^2 + 2*cos(xi+theta)/(m_u*m_d)), the denominator vanishes at the symmetric Dashen locus m_u = m_d > 0, xi + theta = pi (mod 2*pi), producing a non-removable 0/0 discontinuity (approaching along xi+theta=pi, m_u!=m_d gives 0, while along m_u=m_d, xi+theta->pi+- gives -+m_u; exact finite-|lambda| minimization yields two degenerate canted vacua +-arccos(B_0*m_u/(4*|lambda|*f_pi^2)) for |lambda| > B_0*m_u/(4*f_pi^2)). Also, dividing by m_u, m_d introduces removable singularities at m_u=0 or m_d=0. (2) In Ai:2025quf#CLAIM-02 (L218), the paper writes m_{eta'} ~= 8*|lambda|*f_pi^2*cos(xi - phi_u - phi_d), whereas the canonical Hessian eigenvalue d^2V/dPhi_+^2 (with Phi_+ = (f_pi/2)*(phi_u + phi_d)) is the mass-squared m_{eta'}^2 = 8*|lambda|*f_pi^2*cos(xi - phi_u - phi_d) + B_0*(m_u*cos(theta/2+phi_u) + m_d*cos(theta/2+phi_d)), missing the exponent 2 on m_{eta'}^2 and the subleading quark-mass term."
+proposed_extension: "Formalize the exact uniqueness classification at xi = -theta, the Dashen-point canted global minima at m_u = m_d, xi + theta = pi, and the canonical Hessian eigenvalue m_{eta'}^2 in RotorAndChiralEFT.lean."
+source_task_id: T001-12
+claim_ids:
+  - "Ai:2025quf#EQ-03"
+  - "Ai:2025quf#EQ-06"
+  - "Ai:2025quf#CLAIM-02"
+note_file: null
+witness_file: null
+discovered_by:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+created_at: "2026-12-13T23:56:28Z"
+github_issue: null
+spawned_task_id: null
