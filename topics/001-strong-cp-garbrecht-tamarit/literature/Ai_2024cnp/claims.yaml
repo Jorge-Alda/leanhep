@@ -341,7 +341,7 @@ items:
       latex_label: null
       snippet_sha256: 56346026b534a3260beeeeb37f737032ea6ac4d407d5ab9c209b8e5ec51de230
     latex_verbatim: "given two configurations $\\mathbf A(t_i,\\mathbf x)$ and $\\mathbf A(t_f,\\mathbf x)$ at initial and final times, the winding number $(1/16\\pi^2)\\int_{t_i}^{t_f}{\\rm d}t\\int{\\rm d}^3 x F_{\\mu\\nu}\\tilde F^{\\mu\\nu}$ is not fixed modulo an integer since topological flux can go through the timelike surfaces, a situation different from the rotor where the winding number can only take values $\\varphi(t_f)-\\varphi(t_i)+2\\pi n$ ($n\\in\\mathbbm Z$)."
-    mathematical_summary: For the rotor, lifts of a pair of angular endpoints differ by 2πn. In Yang–Mills theory, initial and final spatial configurations alone leave a possible flux through the timelike boundary.
+    mathematical_summary: For the rotor, the possible lifted displacements between fixed endpoints are φ(t_f) − φ(t_i) + 2πn for n ∈ ℤ. Two such displacements differ by an integer multiple of 2π. In Yang–Mills theory, initial and final spatial configurations alone leave a possible flux through the timelike boundary.
     assumptions:
       - "Ai:2024cnp#ASSUMP-07"
       - "Ai:2024cnp#ASSUMP-09"
