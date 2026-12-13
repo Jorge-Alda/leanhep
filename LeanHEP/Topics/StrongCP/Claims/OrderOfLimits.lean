@@ -2,6 +2,7 @@
 Copyright (c) 2026 LeanHEP Contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import LeanHEP.Common.Provenance
 import LeanHEP.Topics.StrongCP.Defs.SectorPartition
 
 /-!
@@ -42,6 +43,7 @@ and the finite phase sum `phaseWindowSum θbar N` does not vanish.
 - **LaTeX Source:** `CP_proceedings_arxiv.tex:L151-L159` (`Ai:2022htq#EQ-03`)
 - **Assumptions:** `Ai:2022htq#ASSUMP-01`, `Ai:2022htq#ASSUMP-02`
 - **Validity Limits:** `Ai:2022htq#LIMIT-01`
+- **Proof by** `@philip-soerensen-physics` | `GPT-6.3-Astra` | `max`
 -/
 theorem fixed_cutoff_infinite_volume_theta_independent
     (M : PhaseFactorizedSectorModel)
@@ -53,7 +55,28 @@ theorem fixed_cutoff_infinite_volume_theta_independent
       Filter.Tendsto (fun Ω => obsWeight n Ω / (M.g 0 Ω : ℂ)) Filter.atTop (nhds c)) :
     Filter.Tendsto (fun Ω => M.truncatedCorrelatorRatio obsWeight θbar N Ω)
       Filter.atTop (nhds c) := by
-  sorry
+  let phase (n : ℤ) := Complex.exp (Complex.I * (n : ℂ) * (θbar : ℂ))
+  -- At fixed cutoff, pointwise convergence suffices for either normalized sum.
+  have sum_limit (w : ℤ → ℝ → ℂ) (L : ℂ)
+      (hw : ∀ n ∈ PhaseFactorizedSectorModel.sectorWindow N,
+        Filter.Tendsto (fun Ω => w n Ω / (M.g 0 Ω : ℂ)) Filter.atTop (nhds L)) :
+      Filter.Tendsto (fun Ω =>
+        (∑ n ∈ PhaseFactorizedSectorModel.sectorWindow N, phase n * w n Ω) / (M.g 0 Ω : ℂ))
+        Filter.atTop (nhds (PhaseFactorizedSectorModel.phaseWindowSum θbar N * L)) := by
+    unfold PhaseFactorizedSectorModel.phaseWindowSum
+    simp only [div_eq_mul_inv, Finset.sum_mul]
+    refine tendsto_finsetSum _ fun n hn => ?_
+    simpa only [div_eq_mul_inv, ← mul_assoc] using (hw n hn).const_mul (phase n)
+  have hDen := sum_limit (fun n Ω => (M.g n Ω : ℂ)) 1 (by
+    intro n _
+    simpa only [Function.comp_def, Complex.ofReal_div, Complex.ofReal_one] using
+      (Complex.continuous_ofReal.tendsto 1).comp (hAsymp.ratio_tendsto_one n))
+  rw [mul_one] at hDen
+  have hRatio := (sum_limit obsWeight c hObs).div hDen hPhase
+  rw [mul_div_cancel_left₀ _ hPhase] at hRatio
+  refine hRatio.congr' ?_
+  filter_upwards [hAsymp.g0_eventually_ne_zero] with Ω hΩ
+  exact div_div_div_cancel_right₀ (Complex.ofReal_ne_zero.mpr hΩ) _ _
 
 /--
 **Micro-Task Claim (`T001-09`):** Taking Euclidean volume `Ω → ∞` before sending the topological

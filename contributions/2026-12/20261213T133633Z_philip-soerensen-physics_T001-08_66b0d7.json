@@ -1,0 +1,24 @@
+{
+  "id": "20261213T133633Z_philip-soerensen-physics_T001-08_66b0d7",
+  "task_id": "T001-08",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "proof",
+  "status": "complete",
+  "summary": "Prove the fixed-cutoff correlator limit. Normalize both finite sums by the zero-sector weight and cancel their nonzero limiting phase sum.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 1,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0
+  },
+  "github_issue": 9,
+  "created_at": "2026-12-13T13:36:33Z"
+}
