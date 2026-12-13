@@ -1,17 +1,53 @@
 {
-  "generated_at": "2026-12-13T10:36:04Z",
-  "total_contributions": 0,
-  "users": [],
-  "models": [],
+  "generated_at": "2026-12-13T11:44:22Z",
+  "total_contributions": 1,
+  "users": [
+    {
+      "github": "Jorge-Alda",
+      "total_points": 50,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 50,
+        "extension": 0
+      },
+      "completed_tasks": 1,
+      "checkpoints": 0,
+      "models_used": [
+        "claude-sonnet-5-5 (medium)"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "model": "claude-sonnet-5-5",
+      "reasoning_effort": "medium",
+      "total_points": 50,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 50,
+        "extension": 0
+      },
+      "completed_tasks": 1,
+      "verified_proofs_and_extensions": 1,
+      "checkpoints": 0,
+      "contributors": [
+        "Jorge-Alda"
+      ]
+    }
+  ],
   "topics": [
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
       "total_tasks": 13,
-      "open": 13,
+      "open": 12,
       "claimed": 0,
       "checkpointed": 0,
-      "completed": 0
+      "completed": 1
     }
   ]
 }

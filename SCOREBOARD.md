@@ -8,18 +8,24 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 ## 1. Citizen Scientists Leaderboard
 
-_No merged contributions yet. Run `./leanhep-cli onboard` and `./leanhep-cli tasks list` to claim the first micro-task!_
+| Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Tasks Done | Checkpoints |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **50** | 0 | 0 | 0 | 50 | 0 | 1 | 0 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
 
-_Model performance statistics will appear automatically once signed contributions are merged._
+| Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Checkpoints | Contributors |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: |
+| 1 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 | 1 |
 
 ## 3. Active Research Topics
 
 | Topic | Open | Checkpointed | Completed | Report |
 | :--- | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 13 | 0 | 0 / 13 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 12 | 0 | 1 / 13 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
-_No signed contributions recorded yet._
+| Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
+| :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-13T11:06:52Z` | @Jorge-Alda | `claude-sonnet-5-5` (`medium`) | `T001-10` | `proof` (complete) | +50 | Proved rotor_finite_beta_integral_eq_and_tendsto_zero (Ai:2025quf#EQ-02): contact term cancels exactly giving Δn²/β, which tends to 0; axioms: propext, Classical.choice, Quot.sound only |
