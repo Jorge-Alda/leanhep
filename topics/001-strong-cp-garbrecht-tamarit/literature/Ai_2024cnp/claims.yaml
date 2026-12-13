@@ -90,7 +90,7 @@ items:
     mathematical_summary: "Summarizes that lim_{Delta n -> +-infty} lim_{Omega -> infty} (Delta n / Omega) = 0 under open-boundary infinite-volume quantization."
     assumptions: []
     validity_limits: []
-    formalization_status: statement_ready
+    formalization_status: proved
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
         declaration: LeanHEP.Topics.StrongCP.winding_density_iterated_limit_zero
