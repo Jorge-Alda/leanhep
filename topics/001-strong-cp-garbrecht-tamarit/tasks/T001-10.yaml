@@ -1,0 +1,16 @@
+id: T001-10
+topic: 001-strong-cp-garbrecht-tamarit
+title: Prove 1D rotor finite-β integral contact cancellation & vanishing limit (`Ai:2025quf#EQ-02`)
+track: proof
+budget_tier: micro
+estimated_tokens: 8k-15k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+- LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
+instructions: Prove `rotor_finite_beta_integral_eq_and_tendsto_zero` in `LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean`
+  (`clearingcomment.tex:L161-L164`). Note `Real.pi_ne_zero` helps `field_simp` cancel `4 * Real.pi ^ 2
+  * β * m`.
+target_declarations:
+- LeanHEP.Topics.StrongCP.rotor_finite_beta_integral_eq_and_tendsto_zero

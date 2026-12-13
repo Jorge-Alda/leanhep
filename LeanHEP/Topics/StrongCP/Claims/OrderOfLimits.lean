@@ -1,0 +1,88 @@
+/-
+Copyright (c) 2026 LeanHEP Contributors. All rights reserved.
+Released under Apache 2.0 license.
+-/
+import LeanHEP.Topics.StrongCP.Defs.SectorPartition
+
+/-!
+# Order-of-Limits Claims in Topological Sector Summation (`Ai:2022htq`, `Ai:2024cnp`)
+
+Formal theorem statements (with `sorry` proofs ready for citizen-science micro-tasks)
+capturing:
+1. Exact cancellation of `exp(i Δn θ̄)` within any fixed topological sector (`Ai:2022htq`, `L100-L101`).
+2. `θ̄`-independence of the `Ω → ∞` limit of `truncatedCorrelatorRatio` at fixed sector cutoff `N`
+   under `UniformSectorRatioAsymptotic` (`Ai:2022htq#EQ-03`, `L151-L159`), explicitly surfacing
+   the non-vanishing phase-window condition `phaseWindowSum θbar N ≠ 0`.
+3. Disagreement of iterated limits for topological winding density `Δn / Ω` (`Ai:2024cnp#CLAIM-01`).
+-/
+
+namespace LeanHEP.Topics.StrongCP
+
+/--
+**Micro-Task Claim (`T001-07`):** Within any single fixed topological sector `n : ℤ`
+with non-zero partition weight `M.g n Ω ≠ 0`, the global `exp(i n θ̄)` phase cancels out of
+normalized expectation values, rendering fixed-sector observables strictly `θ̄`-independent.
+- **Inspire Key:** `Ai:2022htq` (`arXiv:2205.15093v1`)
+- **LaTeX Source:** `CP_proceedings_arxiv.tex:L100-L101` & `L135-L137` (`Ai:2022htq#EQ-01`)
+-/
+theorem single_sector_phase_cancels
+    (M : PhaseFactorizedSectorModel)
+    (obs : ℂ) (θbar : ℝ) (n : ℤ) (Ω : ℝ)
+    (hg : M.g n Ω ≠ 0) :
+    (Complex.exp (Complex.I * (n : ℂ) * (θbar : ℂ)) * obs) / M.sectorZ θbar n Ω =
+      obs / (M.g n Ω : ℂ) := by
+  sorry
+
+/--
+**Micro-Task Claim (`T001-08`):** Taking `Ω → ∞` at fixed topological cutoff `N` yields a
+`θ̄`-independent correlator limit `c : ℂ`, provided each sector's normalized observable weight
+`obsWeight n Ω / M.g 0 Ω` converges to `c`, `M` satisfies `UniformSectorRatioAsymptotic`,
+and the finite phase sum `phaseWindowSum θbar N` does not vanish.
+- **Inspire Key:** `Ai:2022htq` (`arXiv:2205.15093v1`)
+- **LaTeX Source:** `CP_proceedings_arxiv.tex:L151-L159` (`Ai:2022htq#EQ-03`)
+- **Assumptions:** `Ai:2022htq#ASSUMP-01`, `Ai:2022htq#ASSUMP-02`
+- **Validity Limits:** `Ai:2022htq#LIMIT-01`
+-/
+theorem fixed_cutoff_infinite_volume_theta_independent
+    (M : PhaseFactorizedSectorModel)
+    (hAsymp : UniformSectorRatioAsymptotic M)
+    (obsWeight : ℤ → ℝ → ℂ)
+    (c : ℂ) (θbar : ℝ) (N : ℕ)
+    (hPhase : PhaseFactorizedSectorModel.phaseWindowSum θbar N ≠ 0)
+    (hObs : ∀ n ∈ PhaseFactorizedSectorModel.sectorWindow N,
+      Filter.Tendsto (fun Ω => obsWeight n Ω / (M.g 0 Ω : ℂ)) Filter.atTop (nhds c)) :
+    Filter.Tendsto (fun Ω => M.truncatedCorrelatorRatio obsWeight θbar N Ω)
+      Filter.atTop (nhds c) := by
+  sorry
+
+/--
+**Micro-Task Claim (`T001-09`):** Taking Euclidean volume `Ω → ∞` before sending the topological
+sector index `n → ∞` yields vanishing topological charge density `lim_{n → ∞} lim_{Ω → ∞} (n / Ω) = 0`.
+- **Inspire Key:** `Ai:2024cnp` (`arXiv:2404.16026v2`)
+- **LaTeX Source:** `cpconservation.tex:L190-L201` (`Ai:2024cnp#CLAIM-01`)
+-/
+theorem winding_density_iterated_limit_zero :
+    IteratedLimit (fun (n : ℕ) (Ω : ℝ) => (n : ℝ) / Ω) Filter.atTop Filter.atTop (0 : ℝ) := by
+  sorry
+
+def fixed_cutoff_theta_independent_provenance : ProvenanceRecord where
+  registryId := "Ai:2022htq#EQ-03"
+  leanDecl := "LeanHEP.Topics.StrongCP.fixed_cutoff_infinite_volume_theta_independent"
+  kind := .equation
+  source := {
+    inspireKey := "Ai:2022htq"
+    arxivEprint := "2205.15093v1"
+    file := "CP_proceedings_arxiv.tex"
+    lineStart := 151
+    lineEnd := 157
+    latexLabel := some "eq:finalcorrelators"
+  }
+  assumptions := ["Ai:2022htq#ASSUMP-01", "Ai:2022htq#ASSUMP-02"]
+  validityLimits := ["Ai:2022htq#LIMIT-01"]
+  signedBy := {
+    github := "Jorge-Alda"
+    model := "Gemini 4 Carbon"
+    reasoningEffort := .medium
+  }
+
+end LeanHEP.Topics.StrongCP

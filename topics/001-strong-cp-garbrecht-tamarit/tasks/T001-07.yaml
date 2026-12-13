@@ -1,0 +1,16 @@
+id: T001-07
+topic: 001-strong-cp-garbrecht-tamarit
+title: Prove fixed-sector θ̄ phase cancellation (`single_sector_phase_cancels`)
+track: proof
+budget_tier: micro
+estimated_tokens: 5k-10k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+- LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
+instructions: 'Prove `single_sector_phase_cancels` in `LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean`
+  without altering its statement signature. Hint: unfold `PhaseFactorizedSectorModel.sectorZ` and use
+  `Complex.exp_ne_zero` with `mul_div_mul_left`.'
+target_declarations:
+- LeanHEP.Topics.StrongCP.single_sector_phase_cancels

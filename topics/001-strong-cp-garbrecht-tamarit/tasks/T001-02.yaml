@@ -1,0 +1,14 @@
+id: T001-02
+topic: 001-strong-cp-garbrecht-tamarit
+title: Digest four-torus transition functions & canonical Hilbert-space constraints in Ai:2024vfa
+track: literature
+budget_tier: micro
+estimated_tokens: 8k-18k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+- topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024vfa/claims.yaml
+instructions: Index torus.tex via ./leanhep-cli lit index Ai:2024vfa --topic 001. Extract the key definitions,
+  gauge-fixing assumptions, normalizability limits, and Gauss-law equations from Sections 2-6 (torus.tex:L164-L588).
+  Verify line SHA-256 hashes with ./leanhep-cli lit verify --topic 001 --require-source.

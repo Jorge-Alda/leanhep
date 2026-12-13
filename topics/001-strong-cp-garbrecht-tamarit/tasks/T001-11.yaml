@@ -1,0 +1,16 @@
+id: T001-11
+topic: 001-strong-cp-garbrecht-tamarit
+title: Prove 1D rotor infinite-β-first positive topological susceptibility (`Ai:2025quf#EQ-01`)
+track: proof
+budget_tier: micro
+estimated_tokens: 8k-15k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+- LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
+instructions: Prove `rotor_correlator_limit_first_susceptibility_pos` in `LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean`
+  showing `rotorSmoothTerm m β (2 * π * Δn) → 0` as `β → ∞` while `rotorContactSusceptibility m > 0` for
+  `m > 0`.
+target_declarations:
+- LeanHEP.Topics.StrongCP.rotor_correlator_limit_first_susceptibility_pos

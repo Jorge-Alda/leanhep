@@ -1,0 +1,18 @@
+id: T001-08
+topic: 001-strong-cp-garbrecht-tamarit
+title: Prove fixed-cutoff infinite-volume correlator θ̄-independence (`Ai:2022htq#EQ-03`)
+track: proof
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+- LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
+instructions: 'Prove `fixed_cutoff_infinite_volume_theta_independent` in `LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean`.
+  Divide numerator and denominator by `(M.g 0 Ω : ℂ)`, apply `tendsto_finset_sum` over `sectorWindow N`,
+  and cancel `phaseWindowSum θbar N ≠ 0`. Running low on tokens? Factor numerator and denominator limits
+  into 2 helper `sorry` lemmas and run `./leanhep-cli checkpoint T001-08` so CI splits them into parallel
+  micro-tasks!'
+target_declarations:
+- LeanHEP.Topics.StrongCP.fixed_cutoff_infinite_volume_theta_independent

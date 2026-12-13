@@ -1,0 +1,97 @@
+inspire_key: Ai:2025quf
+arxiv_eprint: 2511.04216v1
+title: Reply to "Clearing up the Strong $CP$ problem"
+items:
+- id: Ai:2025quf#EQ-01
+  kind: equation
+  title: 1D quantum rotor Euclidean topological density correlator F(tau, tau'; beta)
+  inspire_key: Ai:2025quf
+  arxiv_eprint: 2511.04216v1
+  source_ref:
+    file: clearingcomment.tex
+    line_start: 150
+    line_end: 153
+    latex_label: correlator:F
+    snippet_sha256: 54dcbdd24d011f143b6133e556e0e0187ce003be6b57ed6ab8510a7d50f8f6e4
+  latex_verbatim: "\\begin{align}\n\\label{correlator:F}\n F(\\tau,\\tau^\\prime;\\beta):=\\frac{1}{4\\\
+    pi^2}\\frac{\\rm d}{{\\rm d}\\tau}\\frac{\\rm d}{{\\rm d}\\tau^\\prime}G(\\tau,\\tau^\\prime;\\beta)=\\\
+    frac{1}{4\\pi^2 m}\\delta(\\tau-\\tau^\\prime)-\\frac{1}{4\\pi^2 \\beta m}+\\frac{1}{4\\pi^2}\\left(\\\
+    frac{\\phi_+-\\phi_-}{\\beta}\\right)^2\\,.\n\\end{align}"
+  mathematical_summary: F(tau, tau'; beta) = delta(tau - tau')/(4 pi^2 m) - 1/(4 pi^2 beta m) + ((phi_+
+    - phi_-)/beta)^2 / (4 pi^2).
+  assumptions: []
+  validity_limits: []
+  formalization_status: statement_ready
+  lean_refs:
+  - file: LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
+    declaration: LeanHEP.Topics.StrongCP.rotor_correlator_limit_first_susceptibility_pos
+  extracted_by:
+    github: Jorge-Alda
+    model: Gemini 4 Carbon
+    reasoning_effort: medium
+  recorded_at: '2026-12-13T09:27:20Z'
+- id: Ai:2025quf#EQ-02
+  kind: equation
+  title: Finite-beta integration of rotor correlator before taking beta -> infty
+  inspire_key: Ai:2025quf
+  arxiv_eprint: 2511.04216v1
+  source_ref:
+    file: clearingcomment.tex
+    line_start: 161
+    line_end: 164
+    latex_label: null
+    snippet_sha256: 8a42bf47f5f881fa49be823d42d10a7db60a4de28dafe5d75f1babb1ca106ad5
+  latex_verbatim: "\\begin{align}\n    \\int_{-\\beta/2}^{\\beta/2}\\d\\tau\\, F(\\tau,0;\\beta)= \\frac{(\\\
+    phi_+-\\phi_-)^2}{4\\pi^2\\beta}\\,.\n\\end{align}\nFor periodic boundary conditions $\\phi_+-\\phi_-=2\\\
+    pi\\Delta n$ one would  recover the result $\\Delta n^2/\\beta$ used in Refs.~\\cite{Benabou:2025viy,Albandea:2024fui}.\
+    \ However, with this procedure, the result does not correspond to the integral of a vacuum correlator\
+    \ as in the fundamental definition of Eq.~\\eqref{eq:chi_canonical_quantization} because $F(\\tau,0;\\\
+    beta)$ only matches the vacuum correlator for $\\beta\\rightarrow\\infty$. Therefore, the zero susceptibility\
+    \ quoted in Refs.~\\cite{Benabou:2025viy,Albandea:2024fui} is a consequence of not using its correct\
+    \ definition in the ground state with an infinite time interval.  Once the definition in terms of\
+    \ the ground state correlator in Eq.~\\eqref{eq:chi_canonical_quantization} is used, the result is\
+    \ nonzero. When extrapolating this result to QCD, the contradictions purported in Ref.~\\cite{Benabou:2025viy}\
+    \ with the current algebra results from Refs.~\\cite{Witten:1979vv,Veneziano:1979ec} and the mass\
+    \ of the $\\eta^\\prime$-meson disappear. We shall note that the former results are derived in terms\
+    \ of ground state correlators, and that is why one should use a definition of the topological susceptibility\
+    \ in terms of the same. "
+  mathematical_summary: Integrating F(tau, 0; beta) over [-beta/2, beta/2] at finite beta cancels the
+    1/(4 pi^2 m) contact term against -beta/(4 pi^2 beta m), leaving Delta n^2 / beta -> 0.
+  assumptions: []
+  validity_limits: []
+  formalization_status: statement_ready
+  lean_refs:
+  - file: LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
+    declaration: LeanHEP.Topics.StrongCP.rotor_finite_beta_integral_eq_and_tendsto_zero
+  extracted_by:
+    github: Jorge-Alda
+    model: Gemini 4 Carbon
+    reasoning_effort: medium
+  recorded_at: '2026-12-13T09:27:20Z'
+- id: Ai:2025quf#EQ-03
+  kind: equation
+  title: Two-flavour chiral EFT condensate phase potential V(varphi_u, varphi_d)
+  inspire_key: Ai:2025quf
+  arxiv_eprint: 2511.04216v1
+  source_ref:
+    file: clearingcomment.tex
+    line_start: 200
+    line_end: 202
+    latex_label: null
+    snippet_sha256: 2c5b457da65415bb1ff300cec74b1a0ade48ea9062fc70e106f4ee6025b748bc
+  latex_verbatim: "\\begin{align}\n    V(\\varphi_u,\\varphi_d)= -f_\\pi^2 B_0 \\left[m_u \\cos\\left(\\\
+    frac{\\bar\\theta}{2}+\\varphi_u\\right)+m_d\\cos\\left(\\frac{\\bar\\theta}{2}+\\varphi_d\\right)\\\
+    right]-2|\\lambda|f_\\pi^4 \\cos(\\xi-\\varphi_u-\\varphi_d)\\,.\n\\end{align}"
+  mathematical_summary: V(varphi_u, varphi_d) = -f_pi^2 B_0 [m_u cos(bar_theta/2 + varphi_u) + m_d cos(bar_theta/2
+    + varphi_d)] - 2 |lambda| f_pi^4 cos(xi - varphi_u - varphi_d).
+  assumptions: []
+  validity_limits: []
+  formalization_status: statement_ready
+  lean_refs:
+  - file: LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
+    declaration: LeanHEP.Topics.StrongCP.chiral_potential_global_min_at_aligned_xi
+  extracted_by:
+    github: Jorge-Alda
+    model: Gemini 4 Carbon
+    reasoning_effort: medium
+  recorded_at: '2026-12-13T09:27:20Z'

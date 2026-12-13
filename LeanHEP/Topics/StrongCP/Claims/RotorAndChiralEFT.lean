@@ -1,0 +1,115 @@
+/-
+Copyright (c) 2026 LeanHEP Contributors. All rights reserved.
+Released under Apache 2.0 license.
+-/
+import LeanHEP.Common.Provenance
+import LeanHEP.Common.Regime
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+/-!
+# Quantum Rotor Topological Susceptibility & Chiral EFT Alignment (`Ai:2025quf`)
+
+Formal statements and mathematical extension targets from:
+- `Ai:2025quf` (`arXiv:2511.04216v1`, `clearingcomment.tex:L150-L214`).
+
+Captures:
+1. Why integrating the 1D quantum rotor correlator `F(τ, 0; β)` over `[-β/2, β/2]` at finite `β`
+   cancels the contact term `1 / (4 π² m)` and vanishes as `β → ∞` (`Δn² / β → 0`), whereas taking
+   `β → ∞` on the correlator *first* yields `χ = 1 / (4 π² m) > 0`.
+2. **Extension (`T001-12`):** Exact global minimization of the 2-flavour chiral EFT potential
+   `V(φ_u, φ_d)` at `(φ_u, φ_d) = (-θ̄/2, -θ̄/2)` when the anomalous determinant phase matches
+   `ξ = -θ̄`, valid for *all* non-negative couplings without needing the large-`|λ|` approximation.
+-/
+
+namespace LeanHEP.Topics.StrongCP
+
+/-- Contact (Dirac-delta integral) contribution `1 / (4 π² m)` in `F(τ, τ'; β)` (`Ai:2025quf#EQ-01`). -/
+noncomputable def rotorContactSusceptibility (m : ℝ) : ℝ :=
+  1 / (4 * Real.pi ^ 2 * m)
+
+/-- Smooth constant background term `-1 / (4 π² β m) + ((Δφ / β)²) / (4 π²)` in `F(τ, τ'; β)` (`Ai:2025quf#EQ-01`). -/
+noncomputable def rotorSmoothTerm (m β Δφ : ℝ) : ℝ :=
+  -(1 / (4 * Real.pi ^ 2 * β * m)) + (Δφ / β) ^ 2 / (4 * Real.pi ^ 2)
+
+/--
+Finite-`β` integral `∫_{-β/2}^{β/2} F(τ, 0; β) dτ = contact + β * smooth` for periodic winding
+`Δφ = 2 π Δn` (`Ai:2025quf#EQ-02`, `clearingcomment.tex:L161-L164`).
+-/
+noncomputable def rotorFiniteBetaIntegral (m β : ℝ) (Δn : ℤ) : ℝ :=
+  rotorContactSusceptibility m + β * rotorSmoothTerm m β (2 * Real.pi * (Δn : ℝ))
+
+/--
+**Micro-Task Claim (`T001-10`):** For any `m ≠ 0`, `β > 0`, and integer topological sector `Δn`,
+integrating `F(τ, 0; β)` over `[-β/2, β/2]` at finite `β` cancels `1 / (4 π² m)` identically,
+evaluating to `(Δn : ℝ)² / β` and converging to `0` as `β → ∞`.
+- **Inspire Key:** `Ai:2025quf` (`arXiv:2511.04216v1`)
+- **LaTeX Source:** `clearingcomment.tex:L161-L164` (`Ai:2025quf#EQ-02`)
+-/
+theorem rotor_finite_beta_integral_eq_and_tendsto_zero (m : ℝ) (hm : m ≠ 0) (Δn : ℤ) :
+    (∀ β : ℝ, β ≠ 0 → rotorFiniteBetaIntegral m β Δn = (Δn : ℝ) ^ 2 / β) ∧
+      Filter.Tendsto (fun β : ℝ => rotorFiniteBetaIntegral m β Δn) Filter.atTop (nhds 0) := by
+  sorry
+
+/--
+**Micro-Task Claim (`T001-11`):** Conversely, fixing any finite temporal integration window `L > 0`
+after taking `β → ∞` on the correlator `F(τ, 0; β)` sends the smooth background `rotorSmoothTerm`
+to `0` and recovers the strictly positive susceptibility `1 / (4 π² m) > 0` for `m > 0`.
+- **Inspire Key:** `Ai:2025quf` (`arXiv:2511.04216v1`)
+- **LaTeX Source:** `clearingcomment.tex:L150-L157` (`Ai:2025quf#EQ-01`)
+-/
+theorem rotor_correlator_limit_first_susceptibility_pos (m L : ℝ) (hm : 0 < m) (Δn : ℤ) :
+    Filter.Tendsto
+        (fun β : ℝ => rotorContactSusceptibility m + L * rotorSmoothTerm m β (2 * Real.pi * (Δn : ℝ)))
+        Filter.atTop
+        (nhds (rotorContactSusceptibility m)) ∧
+      0 < rotorContactSusceptibility m := by
+  sorry
+
+/--
+Two-flavour chiral EFT condensate phase potential `V(φ_u, φ_d)` (`Ai:2025quf#EQ-03`,
+`clearingcomment.tex:L200-L202`), with `lam = |λ|`.
+-/
+noncomputable def chiralCondensatePotential
+    (f_pi B0 m_u m_d lam θbar ξ φ_u φ_d : ℝ) : ℝ :=
+  -(f_pi ^ 2 * B0) * (m_u * Real.cos (θbar / 2 + φ_u) + m_d * Real.cos (θbar / 2 + φ_d)) -
+    2 * lam * f_pi ^ 4 * Real.cos (ξ - φ_u - φ_d)
+
+/--
+**Extension Micro-Task (`T001-12`):** Strengthens the perturbative `|λ| ≫ B_0 m_d / f_π²` analysis
+of `clearingcomment.tex:L203-L214`: when the anomalous determinant phase takes the infinite-volume
+matching value `ξ = -θ̄`, `(φ_u, φ_d) = (-θ̄ / 2, -θ̄ / 2)` is an **exact global minimum** of
+`V(φ_u, φ_d)` for *all* non-negative couplings `B0, m_u, m_d, lam ≥ 0`, and the CP-odd phase sum
+`θ̄ + φ_u + φ_d` vanishes identically at this vacuum.
+- **Inspire Key:** `Ai:2025quf` (`arXiv:2511.04216v1`)
+- **LaTeX Source:** `clearingcomment.tex:L200-L214` (`Ai:2025quf#EQ-03`)
+-/
+theorem chiral_potential_global_min_at_aligned_xi
+    (f_pi B0 m_u m_d lam θbar : ℝ)
+    (hB0 : 0 ≤ B0) (hmu : 0 ≤ m_u) (hmd : 0 ≤ m_d) (hlam : 0 ≤ lam) :
+    (∀ φ_u φ_d : ℝ,
+      chiralCondensatePotential f_pi B0 m_u m_d lam θbar (-θbar) (-θbar / 2) (-θbar / 2) ≤
+        chiralCondensatePotential f_pi B0 m_u m_d lam θbar (-θbar) φ_u φ_d) ∧
+      (θbar + (-θbar / 2) + (-θbar / 2) = 0) := by
+  sorry
+
+def rotor_correlator_provenance : ProvenanceRecord where
+  registryId := "Ai:2025quf#EQ-01"
+  leanDecl := "LeanHEP.Topics.StrongCP.rotor_correlator_limit_first_susceptibility_pos"
+  kind := .equation
+  source := {
+    inspireKey := "Ai:2025quf"
+    arxivEprint := "2511.04216v1"
+    file := "clearingcomment.tex"
+    lineStart := 150
+    lineEnd := 153
+    latexLabel := some "correlator:F"
+  }
+  assumptions := []
+  validityLimits := []
+  signedBy := {
+    github := "Jorge-Alda"
+    model := "Gemini 4 Carbon"
+    reasoningEffort := .medium
+  }
+
+end LeanHEP.Topics.StrongCP

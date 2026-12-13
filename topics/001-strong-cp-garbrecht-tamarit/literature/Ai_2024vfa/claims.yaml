@@ -1,0 +1,113 @@
+inspire_key: Ai:2024vfa
+arxiv_eprint: 2403.00747v1
+title: The QCD theta-parameter in canonical quantization
+items:
+- id: Ai:2024vfa#ASSUMP-01
+  kind: assumption
+  title: Chern-Simons winding shift under U^(1) and sign reversal under spatial parity
+  inspire_key: Ai:2024vfa
+  arxiv_eprint: 2403.00747v1
+  source_ref:
+    file: torus.tex
+    line_start: 756
+    line_end: 762
+    latex_label: eq:W_AP
+    snippet_sha256: 42f1beaad1d6f0c76ab2421824c2cffc64f8aa3e7daa39e615e0305b2c395543
+  latex_verbatim: "\\begin{align}\n W[U^{(1)}{\\bf A}]=W[{\\bf A}]+1\\,.\n\\end{align}\nUnder the parity\
+    \ transformations \\eqref{eq:P}, one has\n\\begin{align}\\label{eq:W_AP}\nW[{\\bf A}^P]=-W[{\\bf A}]\\\
+    ,,\n\\end{align} as follows from Eq.~\\eqref{CS:functional}. Then one has"
+  mathematical_summary: Unit large gauge transformation shifts W[U^(1) A] = W[A] + 1 while spatial parity
+    flips sign W[A^P] = -W[A].
+  assumptions: []
+  validity_limits: []
+  formalization_status: proved
+  lean_refs:
+  - file: LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean
+    declaration: LeanHEP.Topics.StrongCP.CanonicalGaugeParityData
+  extracted_by:
+    github: Jorge-Alda
+    model: Gemini 4 Carbon
+    reasoning_effort: medium
+  recorded_at: '2026-12-13T09:27:18Z'
+- id: Ai:2024vfa#ASSUMP-02
+  kind: assumption
+  title: Involution-compatible representative large gauge transformation tilde_U^(1)
+  inspire_key: Ai:2024vfa
+  arxiv_eprint: 2403.00747v1
+  source_ref:
+    file: torus.tex
+    line_start: 770
+    line_end: 772
+    latex_label: eq:Utilde
+    snippet_sha256: 49006e9f8b8b055541b300e5de334f22a619b48d13f11363f4f4f5a1e4c5a618
+  latex_verbatim: "\\begin{align}\\label{eq:Utilde}\n   \\widetilde U^{(1)}(\\widetilde U^{(1)}{\\bf A}^P)^P={\\\
+    bf A}\\,.\n\\end{align}"
+  mathematical_summary: Within the U^(1) homotopy class there exists a representative tilde_U^(1) satisfying
+    tilde_U^(1) (tilde_U^(1) A^P)^P = A.
+  assumptions:
+  - Ai:2024vfa#ASSUMP-01
+  validity_limits: []
+  formalization_status: proved
+  lean_refs:
+  - file: LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean
+    declaration: LeanHEP.Topics.StrongCP.CanonicalGaugeParityData
+  extracted_by:
+    github: Jorge-Alda
+    model: Gemini 4 Carbon
+    reasoning_effort: medium
+  recorded_at: '2026-12-13T09:27:18Z'
+- id: Ai:2024vfa#DEF-01
+  kind: definition
+  title: Modified hidden-parity operator hat_P on canonical wave functionals
+  inspire_key: Ai:2024vfa
+  arxiv_eprint: 2403.00747v1
+  source_ref:
+    file: torus.tex
+    line_start: 774
+    line_end: 776
+    latex_label: eq:Pdef
+    snippet_sha256: 71fc5f6a50888ec7c67f8c8af5b6f6f1baac433613972894a7686407ebbb9265
+  latex_verbatim: "\\begin{align}\\label{eq:Pdef}\n \\hat P\\, \\Psi[{\\bf A}]= {\\rm e}^{2{\\rm i}(\\\
+    theta-\\theta_\\Pi)W[{\\bf A}]}\\Psi[\\widetilde U^{(1)}{\\bf A}^P]\\,.\n\\end{align}"
+  mathematical_summary: Defines (hat_P Psi)[A] = exp(2 i (theta - theta_Pi) W[A]) * Psi[tilde_U^(1) A^P].
+  assumptions:
+  - Ai:2024vfa#ASSUMP-01
+  - Ai:2024vfa#ASSUMP-02
+  validity_limits: []
+  formalization_status: proved
+  lean_refs:
+  - file: LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean
+    declaration: LeanHEP.Topics.StrongCP.hiddenParityOp
+  extracted_by:
+    github: Jorge-Alda
+    model: Gemini 4 Carbon
+    reasoning_effort: medium
+  recorded_at: '2026-12-13T09:27:18Z'
+- id: Ai:2024vfa#EQ-01
+  kind: equation
+  title: Square of hidden-parity operator hat_P^2 is a constant global phase
+  inspire_key: Ai:2024vfa
+  arxiv_eprint: 2403.00747v1
+  source_ref:
+    file: torus.tex
+    line_start: 798
+    line_end: 800
+    latex_label: eq:P2diag
+    snippet_sha256: 88c586a7611c4a8979c01ae573f3160824a1b0c3c2e8831549dfd8b37d54941d
+  latex_verbatim: "\\begin{align}\\label{eq:P2diag}\n \\hat P^2 \\Psi[{\\bf A}]={\\rm e}^{2\\ii (\\theta-\\\
+    theta_\\Pi)}\\Psi[{\\bf A}]\\,.\n\\end{align}"
+  mathematical_summary: Applying hat_P twice cancels the configuration-dependent W[A] phase and yields
+    hat_P^2 Psi[A] = exp(2 i (theta - theta_Pi)) Psi[A].
+  assumptions:
+  - Ai:2024vfa#ASSUMP-01
+  - Ai:2024vfa#ASSUMP-02
+  validity_limits: []
+  formalization_status: proved
+  lean_refs:
+  - file: LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean
+    declaration: LeanHEP.Topics.StrongCP.hiddenParityOp_sq
+  extracted_by:
+    github: Jorge-Alda
+    model: Gemini 4 Carbon
+    reasoning_effort: medium
+  recorded_at: '2026-12-13T09:27:19Z'

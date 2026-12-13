@@ -1,0 +1,16 @@
+id: T001-13
+topic: 001-strong-cp-garbrecht-tamarit
+title: Construct solvable toy sector model certifying `LimitsDisagree` between lim_N lim_Ω and lim_Ω lim_N
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+- LeanHEP/Topics/StrongCP/Extensions/LimitNoncommutativityModel.lean
+instructions: Create `LeanHEP/Topics/StrongCP/Extensions/LimitNoncommutativityModel.lean` importing `LeanHEP.Common.Regime`
+  and `LeanHEP.Topics.StrongCP.Defs.SectorPartition`. Construct an explicit real-analytic or Poisson-instanton
+  sector weight family `g_n(Ω)` (e.g. `(κ * Ω)^|n| / |n|!`) and prove a `sorry`-free theorem exhibiting
+  `θbar`-dependent free-energy/correlator behavior when summing sectors at finite `Ω` first versus `θbar`-independence
+  when taking `Ω → ∞` at fixed cutoff first.

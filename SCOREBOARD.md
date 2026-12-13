@@ -16,7 +16,9 @@ _Model performance statistics will appear automatically once signed contribution
 
 ## 3. Active Research Topics
 
-_No active research topics configured yet. Admins can create topics via `./leanhep-cli admin add-topic`._
+| Topic | Open | Checkpointed | Completed | Report |
+| :--- | :---: | :---: | :---: | :--- |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 13 | 0 | 0 / 13 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
