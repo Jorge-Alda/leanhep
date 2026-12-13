@@ -11,21 +11,24 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Tasks Done | Checkpoints |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **50** | 0 | 0 | 0 | 50 | 0 | 1 | 0 |
+| 2 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **25** | 25 | 0 | 0 | 0 | 0 | 1 | 0 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
 
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | 1 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 | 1 |
+| 2 | `GPT-6.3-Astra` | `max` | **25** | 0 | 0 | 1 |
 
 ## 3. Active Research Topics
 
 | Topic | Open | Checkpointed | Completed | Report |
 | :--- | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 12 | 0 | 1 / 13 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 11 | 0 | 2 / 13 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-13T13:54:00Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-04` | `literature` (complete) | +25 | Distinguish rotor endpoints from Yang–Mills boundary flux and gauge projection. Trace the chiral spurion phases, nucleon field redefinition and charged-pion interactions across three mass conventions. All 31 excerpts match the pinned sources. |
 | `2026-12-13T11:06:52Z` | @Jorge-Alda | `claude-sonnet-5-5` (`medium`) | `T001-10` | `proof` (complete) | +50 | Proved rotor_finite_beta_integral_eq_and_tendsto_zero (Ai:2025quf#EQ-02): contact term cancels exactly giving Δn²/β, which tends to 0; axioms: propext, Classical.choice, Quot.sound only |
