@@ -164,3 +164,35 @@ items:
       model: Gemini 4 Carbon
       reasoning_effort: medium
     recorded_at: "2026-12-13T09:27:18Z"
+  - id: "Ai:2022htq#EXT-01"
+    kind: extension
+    title: Noncommuting limits in a geometric sector model
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 151
+      line_end: 157
+      latex_label: "eq:finalcorrelators"
+      snippet_sha256: ba1a0a1431adb792ac53b8434d00f67b303001662779efa591b99596d7145b1e
+    latex_verbatim: |-
+      \begin{align}\label{eq:finalcorrelators}\begin{aligned}
+        \frac{1}{\Omega}\int d^4 x\,\langle \bar\psi_i P_{\rm R} \psi_i \rangle\equiv \lim_{N\rightarrow\infty}\lim_{\Omega\rightarrow\infty}\frac{\sum_{|\Delta n|<N}\int d^4x \langle \bar\psi_i P_{\rm R} \psi_i \rangle_{
+      \Delta n}}{\Omega \sum_{|\Delta m|<N} Z_{\Delta m}} = {-}2\mc^*_i\,\partial_{\mc_i \mc^*_i} \beta(\mc_k \mc^*_k),\\
+        %%%%
+        \frac{1}{\Omega}\int d^4 x\,\langle \bar\psi_i P_{L} \psi_i \rangle \equiv\lim_{N\rightarrow\infty}\lim_{\Omega\rightarrow\infty}\frac{\sum_{|\Delta n|<N}\int d^4x \langle \bar\psi_i P_{\rm L} \psi_i \rangle_{
+      \Delta n}}{\Omega \sum_{|\Delta m|<N} Z_{\Delta m}} ={-}2\mc_i\,\partial_{\mc_i \mc^*_i} \beta(\mc_k \mc^*_k).
+      \end{aligned}\end{align}
+    mathematical_summary: "For q = 1 - exp(-Ω), weights q^|n| and a zero-sector insertion of weight 1 - q, taking the volume limit first gives zero at θ = 0 and π. Summing sectors first gives zero at θ = 0 and two at θ = π."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extended
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/LimitNoncommutativityModel.lean
+        declaration: LeanHEP.Topics.StrongCP.GeometricSectors.geometric_sector_limits
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:43:00Z"
+    notes: "A new toy model for the limit ordering of Ai:2022htq#EQ-03. The source supplies the order of limits. The weights and observable are specific to this extension."
