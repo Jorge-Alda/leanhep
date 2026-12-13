@@ -2,20 +2,20 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-13T09:31:06Z`
+- **Last Generated:** `2026-12-13T09:43:11Z`
 
-Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
+Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos
 
 ## 1. Progress Snapshot
 
 | Metric | Count |
 | :--- | :---: |
 | Locked Source Papers (InspireHEP / arXiv) | 4 |
-| Extracted Equations (`EQ`) | 9 |
-| Explicit Physical Assumptions (`ASSUMP`) | 4 |
+| Extracted Equations (`EQ`) | 2 |
+| Explicit Physical Assumptions (`ASSUMP`) | 1 |
 | Validity Limits (`LIMIT`) | 1 |
-| Formal Claims, Definitions & Extensions | 2 |
-| Kernel-Verified / Extended Claims | 4 |
+| Formal Claims, Definitions & Extensions | 0 |
+| Kernel-Verified / Extended Claims | 0 |
 | Micro-Tasks (`Open / Checkpointed / Completed`) | `13 / 0 / 0` |
 
 ## 2. Locked Literature Sources
@@ -31,22 +31,10 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | ID | Kind | Paper & LaTeX Line | Assumptions & Limits | Lean Code | Status | Signed By |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `Ai:2022htq#LIMIT-01` | `validity_limit` | [Ai:2022htq (`CP_proceedings_arxiv.tex:L95-L99`)](literature/Ai_2022htq/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2022htq#ASSUMP-01` | `assumption` | [Ai:2022htq (`CP_proceedings_arxiv.tex:L130-L132`)](literature/Ai_2022htq/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2022htq#ASSUMP-02` | `assumption` | [Ai:2022htq (`CP_proceedings_arxiv.tex:L158-L158`)](literature/Ai_2022htq/claims.yaml) | — | [`UniformSectorRatioAsymptotic`](../../LeanHEP/Topics/StrongCP/Defs/SectorPartition.lean#L73) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2022htq#EQ-01` | `equation` | [Ai:2022htq (`CP_proceedings_arxiv.tex:L135-L137`)](literature/Ai_2022htq/claims.yaml) | `Ai:2022htq#LIMIT-01` | [`PhaseFactorizedSectorModel`](../../LeanHEP/Topics/StrongCP/Defs/SectorPartition.lean#L31)<br>[`single_sector_phase_cancels`](../../LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean#L28) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2022htq#EQ-02` | `equation` | [Ai:2022htq (`CP_proceedings_arxiv.tex:L147-L149`)](literature/Ai_2022htq/claims.yaml) | `Ai:2022htq#ASSUMP-01`, `Ai:2022htq#LIMIT-01` | — | 📄 Extracted | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2022htq#EQ-03` | `equation` | [Ai:2022htq (`CP_proceedings_arxiv.tex:L151-L157`)](literature/Ai_2022htq/claims.yaml) | `Ai:2022htq#ASSUMP-01`, `Ai:2022htq#ASSUMP-02`, `Ai:2022htq#LIMIT-01` | [`fixed_cutoff_infinite_volume_theta_independent`](../../LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean#L46) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2024cnp#EQ-01` | `equation` | [Ai:2024cnp (`cpconservation.tex:L154-L160`)](literature/Ai_2024cnp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2024cnp#EQ-02` | `equation` | [Ai:2024cnp (`cpconservation.tex:L173-L182`)](literature/Ai_2024cnp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2024cnp#CLAIM-01` | `claim` | [Ai:2024cnp (`cpconservation.tex:L190-L201`)](literature/Ai_2024cnp/claims.yaml) | — | [`winding_density_iterated_limit_zero`](../../LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean#L64) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2024vfa#ASSUMP-01` | `assumption` | [Ai:2024vfa (`torus.tex:L756-L762`)](literature/Ai_2024vfa/claims.yaml) | — | [`CanonicalGaugeParityData`](../../LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean#L26) | ✅ Verified Proof | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2024vfa#ASSUMP-02` | `assumption` | [Ai:2024vfa (`torus.tex:L770-L772`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#ASSUMP-01` | [`CanonicalGaugeParityData`](../../LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean#L26) | ✅ Verified Proof | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2024vfa#DEF-01` | `definition` | [Ai:2024vfa (`torus.tex:L774-L776`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#ASSUMP-01`, `Ai:2024vfa#ASSUMP-02` | [`hiddenParityOp`](../../LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean#L47) | ✅ Verified Proof | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2024vfa#EQ-01` | `equation` | [Ai:2024vfa (`torus.tex:L798-L800`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#ASSUMP-01`, `Ai:2024vfa#ASSUMP-02` | [`hiddenParityOp_sq`](../../LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean#L69) | ✅ Verified Proof | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2025quf#EQ-01` | `equation` | [Ai:2025quf (`clearingcomment.tex:L150-L153`)](literature/Ai_2025quf/claims.yaml) | — | [`rotor_correlator_limit_first_susceptibility_pos`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L60) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2025quf#EQ-02` | `equation` | [Ai:2025quf (`clearingcomment.tex:L161-L164`)](literature/Ai_2025quf/claims.yaml) | — | [`rotor_finite_beta_integral_eq_and_tendsto_zero`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L48) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2025quf#EQ-03` | `equation` | [Ai:2025quf (`clearingcomment.tex:L200-L202`)](literature/Ai_2025quf/claims.yaml) | — | [`chiral_potential_global_min_at_aligned_xi`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L86) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
+| `Ai:2022htq#LIMIT-01` | `validity_limit` | [Ai:2022htq (`CP_proceedings_arxiv.tex:L95-L99`)](literature/Ai_2022htq/claims.yaml) | — | — | 📄 Extracted | @? (`?`, `?`) |
+| `Ai:2024cnp#EQ-01` | `equation` | [Ai:2024cnp (`cpconservation.tex:L154-L160`)](literature/Ai_2024cnp/claims.yaml) | — | — | 📄 Extracted | @? (`?`, `?`) |
+| `Ai:2024vfa#ASSUMP-01` | `assumption` | [Ai:2024vfa (`torus.tex:L756-L762`)](literature/Ai_2024vfa/claims.yaml) | — | — | 📄 Extracted | @? (`?`, `?`) |
+| `Ai:2025quf#EQ-01` | `equation` | [Ai:2025quf (`clearingcomment.tex:L150-L153`)](literature/Ai_2025quf/claims.yaml) | — | — | 📄 Extracted | @? (`?`, `?`) |
 
 ## 4. Micro-Tasks & Partial Checkpoints
 
