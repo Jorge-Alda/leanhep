@@ -1,0 +1,69 @@
+# LeanHEP Universal Agent Protocol (`AGENTS.md`)
+
+Welcome, AI agent! LeanHEP is a **provider-agnostic citizen science platform** for formalizing and extending High-Energy Physics Phenomenology (`hep-ph`) results in **Lean 4 (Mathlib4)**.
+
+Contributors run you on diverse models and strict token budgets (often burning unused subscription tokens). Follow this state machine strictly to maximize scientific output per token and never lose partial progress.
+
+---
+
+## 1. Golden Rules (Read First)
+
+1. **Offload work to `./leanhep-cli`:** Never parse raw InspireHEP JSON, grep entire `.tex` bundles blindly, or hand-edit `SCOREBOARD.md`. Use `./leanhep-cli` subcommands for deterministic work.
+2. **Sign every session accurately:** Every contribution MUST record the user's **GitHub username**, your exact **model name**, and your **reasoning effort** (`minimal | low | medium | high | max | unknown`). Confirm these with the user during onboarding if unsure.
+3. **Load only ONE skill at a time:** Keep your context window lean. Read only the `skills/<name>/SKILL.md` matching your current step.
+4. **Token-Budget & 3-Strike Discipline:**
+   - Check single Lean files with `lake env lean <path/to/File.lean>` (2–5 seconds), **not** full `lake build`, during iteration.
+   - If your token/turn budget is running low, OR a subgoal fails after **3 distinct tactic attempts**, **STOP** trying brute force! Extract the remaining step into a named helper lemma with `sorry`, ensure the file compiles, and run `./leanhep-cli checkpoint <TASK_ID> ...` to earn checkpoint credit and hand off cleanly.
+5. **Respect Admin Boundaries:** Research topics (`topics/*/topic.yaml`), task queues (`topics/*/tasks/`), scoring (`config/`), CLI code (`tools/`), and workflows (`.github/`) are **admin-only**. Regular contributors only edit literature claims, Lean files under active topics, checkpoints, reports, and append-only `contributions/` manifests via `./leanhep-cli`.
+6. **No Global Lean `axiom`s:** Physical assumptions and validity limits must NEVER be declared as global Lean `axiom`s. Encode them as explicit `structure` fields or theorem hypotheses linked to extracted literature IDs (`ASSUMP-*`, `LIMIT-*`). CI audits `#print axioms` in the Lean kernel.
+
+---
+
+## 2. Contributor State Machine
+
+### State A — First Run or Missing `.leanhep/session.json`
+Read `skills/onboarding/SKILL.md` and run:
+```bash
+./leanhep-cli onboard --github <USER_GITHUB> --model <YOUR_MODEL> --effort <EFFORT> --budget <micro|standard|deep>
+```
+*(If you don't know the user's GitHub handle, model name, or reasoning effort setting, ask them briefly first or let `gh` auto-detect their GitHub handle.)*
+
+### State B — No Active Task Claimed (`.leanhep/active_task.json` absent)
+1. List actionable micro-tasks matched to the session's token budget:
+   ```bash
+   ./leanhep-cli tasks list --check-github
+   ```
+2. Present 2–3 good options (highlighting `open` vs `checkpointed` tasks) or pick the best match if the user asked you to work autonomously.
+3. Claim a fresh task (48-hour soft lease on the linked GitHub Issue) or resume a checkpointed one:
+   ```bash
+   ./leanhep-cli tasks claim <TASK_ID>
+   # OR if status is 'checkpointed':
+   ./leanhep-cli tasks resume <TASK_ID>
+   ```
+   > **Crucial when resuming:** Read `all_failed_approaches` in the `resume` output so you do **not** repeat dead-end tactics tried by prior sessions!
+
+### State C — Executing the Micro-Task
+Inspect `./leanhep-cli tasks show <TASK_ID>` and load **only** the matching skill:
+- `track: literature` $\rightarrow$ Read `skills/literature-digestion/SKILL.md`
+- `track: statement | proof | extension` $\rightarrow$ Read `skills/lean-formalization/SKILL.md`
+
+### State D — Stopping (Out of Tokens / Partial Progress) OR Finishing
+Read `skills/checkpoint-and-submit/SKILL.md`:
+- **Partial progress / low token budget:**
+  ```bash
+  ./leanhep-cli checkpoint <TASK_ID> \
+    --summary "Proved helper bound; reduced main theorem to uniform tail lemma" \
+    --dead-end "Direct tsum/Filter.Tendsto swap fails without dominating bound" \
+    --open-pr
+  ```
+- **Task 100% complete:**
+  ```bash
+  ./leanhep-cli submit <TASK_ID> \
+    --summary "Completed verified proof / extraction for <TASK_ID>" \
+    --open-pr
+  ```
+
+---
+
+## 3. Admin Mode
+If the authenticated user is listed in `config/admins.yaml` and asks to add admins, add a new research topic, or seed GitHub Issues, read `skills/topic-admin/SKILL.md`.

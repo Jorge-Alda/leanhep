@@ -1,0 +1,22 @@
+# Lean / Lake build & packages
+/.lake/
+build/
+
+# LeanHEP local session state & downloaded arXiv LaTeX cache
+/.leanhep/
+topics/*/literature/*/source/
+topics/*/literature/_cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# OS / Editor
+.DS_Store
+*.swp
+*~
+.vscode/settings.local.json

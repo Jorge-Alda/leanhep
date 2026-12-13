@@ -1,0 +1,68 @@
+---
+name: leanhep-lean-formalization
+description: Formalizes hep-ph definitions, explicit assumption bundles, theorem statements, proofs, and toy-model extensions in Lean 4 + Mathlib4 with machine-verifiable LaTeX provenance.
+---
+
+# Lean 4 + Mathlib4 Formalization Playbook
+
+Use this skill for `track: statement`, `track: proof`, and `track: extension` micro-tasks.
+
+## 1. Fast Iteration Rule (Save Time & Tokens!)
+- Always compile **only the single target Lean file** while iterating:
+  ```bash
+  lake env lean LeanHEP/Topics/<Topic>/<Subdir>/<File>.lean
+  ```
+  This finishes in **2–5 seconds** using precompiled Mathlib `.olean`s. Run `./leanhep-cli verify --task <TASK_ID>` once ready.
+
+## 2. Project Lean Conventions (`autoImplicit = false`)
+- `autoImplicit` and `relaxedAutoImplicit` are **`false`** in `lakefile.toml`. Every variable (`V`, `N`, `ν`, `θ`, type parameters) **must** be explicitly bound (`(V : ℝ)`, `{α : Type*}`) — this prevents silent typo-quantification bugs in theorem statements!
+- **Never declare global `axiom`s.** CI inspects `#print axioms` in the Lean kernel and rejects any declaration depending on custom axioms (only `propext`, `Classical.choice`, `Quot.sound` are permitted in completed proofs).
+- **Encode physics assumptions as `structure` hypothesis bundles:**
+  Map each `ASSUMP-*` and `LIMIT-*` from `claims.yaml` to an explicit field of a `structure` (or explicit theorem hypothesis), so Lean verifies *exactly* which hypotheses imply a claimed `hep-ph` identity — and exposes any missing analytic hypothesis (such as uniform convergence when swapping limits and sums!).
+
+## 3. Mandatory Provenance Header & `ProvenanceRecord`
+Every formalized claim, definition, or extension file must import `LeanHEP.Common.Provenance`, include a docstring referencing the Inspire key + LaTeX line range, and attach a `ProvenanceRecord`:
+
+```lean
+import LeanHEP.Common.Provenance
+
+namespace LeanHEP.Topics.Example
+
+/--
+**Summary:** Description of the physical equation or lemma.
+- **Inspire Key:** `Author:2024xyz` (`arXiv:2401.00001v2`)
+- **LaTeX Source:** `main.tex:L184-L192` (`Author:2024xyz#EQ-01`)
+- **Assumptions:** `Author:2024xyz#ASSUMP-01`
+- **Validity Limits:** `Author:2024xyz#LIMIT-01`
+- **Signed-By:** `@github_user` | `model: model-name` | `effort: medium`
+-/
+theorem example_claim (h : PhysicalAssumptions) : Conclusion h := by
+  sorry
+
+def example_claim_provenance : ProvenanceRecord where
+  registryId := "Author:2024xyz#EQ-01"
+  leanDecl := "LeanHEP.Topics.Example.example_claim"
+  kind := .equation
+  source := {
+    inspireKey := "Author:2024xyz"
+    arxivEprint := "2401.00001v2"
+    file := "main.tex"
+    lineStart := 184
+    lineEnd := 192
+  }
+  assumptions := ["Author:2024xyz#ASSUMP-01"]
+  validityLimits := ["Author:2024xyz#LIMIT-01"]
+  signedBy := {
+    github := "github_user"
+    model := "model-name"
+    reasoningEffort := .medium
+  }
+
+end LeanHEP.Topics.Example
+```
+Also link your Lean declaration back into `claims.yaml` (`lean_refs` and `formalization_status: statement_ready | checkpointed | proved | extended`).
+
+## 4. Track-Specific Deliverables
+- **`statement` track:** Write rock-solid, type-checked `structure`s, `def`s, and theorem statements faithfully matching `claims.yaml`. Leave theorem proofs as `sorry`. Double-check that hypotheses are neither vacuously contradictory (`False → ...`) nor trivially weak.
+- **`proof` track:** Replace `sorry` in the assigned theorem file without modifying the theorem's statement signature! Confirm zero `sorryAx` via `./leanhep-cli verify --task <TASK_ID> --forbid-sorry`.
+- **`extension` track:** Go beyond the paper! Instantiate a topic's `Assumptions` structure on a concrete solvable Mathlib model (e.g., 1D quantum rotor, Poisson/Bessel instanton gas), prove a new corollary, or construct a formal counterexample showing an equation fails when a specific `LIMIT-*` or `ASSUMP-*` is dropped.

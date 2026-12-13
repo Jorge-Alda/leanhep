@@ -1,0 +1,57 @@
+"""Project-wide constants, paths, and enumerations for LeanHEP."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+CONFIG_DIR = REPO_ROOT / "config"
+ADMINS_FILE = CONFIG_DIR / "admins.yaml"
+SCORING_FILE = CONFIG_DIR / "scoring.yaml"
+CODEOWNERS_FILE = REPO_ROOT / ".github" / "CODEOWNERS"
+
+TOPICS_DIR = REPO_ROOT / "topics"
+LEAN_DIR = REPO_ROOT / "LeanHEP"
+CONTRIBUTIONS_DIR = REPO_ROOT / "contributions"
+SCOREBOARD_MD = REPO_ROOT / "SCOREBOARD.md"
+SCOREBOARD_JSON = REPO_ROOT / "scoreboard" / "summary.json"
+
+LOCAL_STATE_DIR = REPO_ROOT / ".leanhep"
+SESSION_FILE = LOCAL_STATE_DIR / "session.json"
+ACTIVE_TASK_FILE = LOCAL_STATE_DIR / "active_task.json"
+LATEX_CACHE_DIR = LOCAL_STATE_DIR / "cache" / "latex"
+
+CLAIM_LEASE_HOURS = 48
+
+REASONING_EFFORTS = ("minimal", "low", "medium", "high", "max", "unknown")
+BUDGET_TIERS = ("micro", "standard", "deep")
+TRACKS = ("literature", "statement", "checkpoint", "proof", "extension")
+ARTIFACT_KINDS = ("equation", "assumption", "validity_limit", "definition", "claim", "extension")
+TASK_STATUSES = ("open", "claimed", "checkpointed", "completed")
+
+# Standard Lean 4 / Mathlib4 axioms permitted in verified proofs.
+ALLOWED_LEAN_AXIOMS = frozenset(
+    {
+        "propext",
+        "Classical.choice",
+        "Quot.sound",
+    }
+)
+
+PROTECTED_ADMIN_GLOBS = (
+    "leanhep-cli",
+    "config/admins.yaml",
+    "config/scoring.yaml",
+    ".github/*",
+    ".github/**",
+    "topics/*/topic.yaml",
+    "topics/*/tasks/*",
+    "topics/*/tasks/**",
+    "tools/leanhep/*",
+    "tools/leanhep/**",
+    "SCOREBOARD.md",
+    "scoreboard/*",
+    "scoreboard/**",
+)
+
+USER_AGENT = "LeanHEP-CitizenScience/0.1 (+https://github.com/Jorge-Alda/leanhep)"

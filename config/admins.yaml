@@ -1,0 +1,17 @@
+# LeanHEP Project Administrators
+#
+# Only GitHub handles listed here can:
+#   - Create or modify research topics (`topics/*/topic.yaml`)
+#   - Create or edit official scored micro-tasks (`topics/*/tasks/*.yaml`)
+#   - Modify scoring rules, CLI tooling, workflows, or this admin list
+#
+# HOW TO ADD MORE ADMINS IN THE FUTURE:
+#   Run:
+#     ./leanhep-cli admin add-admin <GITHUB_USERNAME> --note "Role or affiliation"
+#   (This updates `config/admins.yaml` AND regenerates `.github/CODEOWNERS` in lockstep.)
+
+admins:
+  - github: Jorge-Alda
+    role: founder
+    added_at: "2026-12-12T00:00:00Z"
+    note: "Project founder & primary hep-ph topic administrator"

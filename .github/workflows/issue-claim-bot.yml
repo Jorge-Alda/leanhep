@@ -1,0 +1,157 @@
+name: Hybrid Issue Task Claims & 48h Soft-Lease Bot
+
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+  schedule:
+    # Check every 6 hours to release abandoned >48h task claims automatically
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  manage-claims:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Process Issue Gatekeeping, /claim, /release, or 48h Lease Expiry
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          COMMENT_AUTHOR: ${{ github.event.comment.user.login }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path("tools").resolve()))
+          from leanhep.constants import CLAIM_LEASE_HOURS
+          from leanhep.session import is_admin
+
+          repo = os.environ["REPO"]
+          event = os.environ["EVENT_NAME"]
+
+          def gh_api(endpoint, method="GET", fields=None):
+              cmd = ["gh", "api", endpoint, "-X", method]
+              for k, v in (fields or {}).items():
+                  cmd.extend(["-f", f"{k}={v}"])
+              p = subprocess.run(cmd, capture_output=True, text=True, check=False)
+              return json.loads(p.stdout) if p.returncode == 0 and p.stdout.strip() else None
+
+          # 1. Gatekeep non-admin `[TASK]` issue creation
+          if event == "issues":
+              inum = os.environ["ISSUE_NUMBER"]
+              author = os.environ["ISSUE_AUTHOR"]
+              title = os.environ.get("ISSUE_TITLE", "")
+              if title.strip().upper().startswith("[TASK]") and not is_admin(author):
+                  subprocess.run(
+                      ["gh", "issue", "edit", inum, "--repo", repo,
+                       "--remove-label", "leanhep-task", "--add-label", "needs-admin-approval"],
+                      check=False,
+                  )
+                  gh_api(
+                      f"repos/{repo}/issues/{inum}/comments",
+                      method="POST",
+                      fields={
+                          "body": (
+                              f"Thanks @{author}! Research topics and official `[TASK]` queue entries are "
+                              f"curated by project admins (`config/admins.yaml`). An admin will review this "
+                              f"proposal before activating it for scoreboard points."
+                          )
+                      },
+                  )
+              sys.exit(0)
+
+          # 2. Handle `/claim` and `/release` comments
+          if event == "issue_comment":
+              inum = os.environ["ISSUE_NUMBER"]
+              body = os.environ.get("COMMENT_BODY", "")
+              cauthor = os.environ["COMMENT_AUTHOR"]
+
+              if re.search(r"^\s*/release\b", body, re.IGNORECASE | re.MULTILINE):
+                  subprocess.run(
+                      ["gh", "issue", "edit", inum, "--repo", repo,
+                       "--remove-label", "status:claimed", "--add-label", "status:open"],
+                      check=False,
+                  )
+                  gh_api(
+                      f"repos/{repo}/issues/{inum}/comments",
+                      method="POST",
+                      fields={"body": f" Lease released by @{cauthor}. This micro-task is now open for any contributor!"},
+                  )
+                  sys.exit(0)
+
+              m = re.search(
+                  r"^\s*/claim(?:\s+@?([A-Za-z0-9-]+))?(?:\s*\|\s*model:\s*([^|\n]+))?(?:\s*\|\s*effort:\s*([^|\n]+))?",
+                  body,
+                  re.IGNORECASE | re.MULTILINE,
+              )
+              if m:
+                  expires = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=CLAIM_LEASE_HOURS)).strftime("%Y-%m-%d %H:%M UTC")
+                  mdl = (m.group(2) or "unspecified").strip()
+                  eff = (m.group(3) or "unspecified").strip()
+                  subprocess.run(
+                      ["gh", "issue", "edit", inum, "--repo", repo,
+                       "--remove-label", "status:open", "--add-label", "status:claimed"],
+                      check=False,
+                  )
+                  gh_api(
+                      f"repos/{repo}/issues/{inum}/comments",
+                      method="POST",
+                      fields={
+                          "body": (
+                              f"Claimed by **@{cauthor}** (`model: {mdl}`, `effort: {eff}`).\n"
+                              f"- **48-hour soft lease expires:** `{expires}` (automatically extended whenever you open/push a `[Checkpoint]` PR).\n"
+                              f"- Running low on tokens? Run `./leanhep-cli checkpoint <TASK_ID> --open-pr` to save partial credit!"
+                          )
+                      },
+                  )
+              sys.exit(0)
+
+          # 3. Scheduled sweep: expire >48h stale claims with no recent activity
+          if event in ("schedule", "workflow_dispatch"):
+              proc = subprocess.run(
+                  ["gh", "issue", "list", "--repo", repo, "--label", "status:claimed",
+                   "--state", "open", "--json", "number,updatedAt"],
+                  capture_output=True, text=True, check=False,
+              )
+              issues = json.loads(proc.stdout) if proc.returncode == 0 and proc.stdout.strip() else []
+              now = dt.datetime.now(dt.timezone.utc)
+              for iss in issues:
+                  updated = dt.datetime.fromisoformat(iss["updatedAt"].replace("Z", "+00:00"))
+                  if (now - updated).total_seconds() > CLAIM_LEASE_HOURS * 3600:
+                      inum = str(iss["number"])
+                      subprocess.run(
+                          ["gh", "issue", "edit", inum, "--repo", repo,
+                           "--remove-label", "status:claimed", "--add-label", "status:open"],
+                          check=False,
+                      )
+                      gh_api(
+                          f"repos/{repo}/issues/{inum}/comments",
+                          method="POST",
+                          fields={
+                              "body": (
+                                  f"The {CLAIM_LEASE_HOURS}-hour soft claim lease on this micro-task has expired "
+                                  f"without recent activity. Status reset to `status:open` so another contributor "
+                                  f"can pick it up (or re-claim it anytime with `./leanhep-cli tasks claim`)."
+                              )
+                          },
+                      )
+          PY

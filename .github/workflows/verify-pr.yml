@@ -1,0 +1,51 @@
+name: Verify PR (Lean 4, LaTeX Provenance, Signatures & Admin Guardrails)
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install elan and pinned Lean 4 toolchain
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Restore / Fetch Mathlib4 precompiled cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mathlib
+          key: mathlib-olean-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
+          restore-keys: |
+            mathlib-olean-
+
+      - name: Unpack Mathlib4 cache (`lake exe cache get`)
+        run: lake exe cache get
+
+      - name: Run LeanHEP Full Verification Suite
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            ./leanhep-cli verify \
+              --pr-actor "${{ github.event.pull_request.user.login }}" \
+              --base-ref "origin/${{ github.base_ref }}" \
+              --require-latex-source
+          else
+            ./leanhep-cli verify --require-latex-source
+          fi

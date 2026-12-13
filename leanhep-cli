@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""Top-level executable wrapper for the LeanHEP provider-agnostic CLI.
+
+Named `leanhep-cli` so it never collides with the `LeanHEP/` Lean 4 module
+directory on case-insensitive macOS and Windows filesystems.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+from leanhep.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main())

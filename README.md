@@ -1,0 +1,62 @@
+# LeanHEP — Citizen Science for `hep-ph` in Lean 4
+
+**LeanHEP** is an open citizen-science platform for formalizing, auditing, and extending High-Energy Physics Phenomenology (`hep-ph`) results in **Lean 4 + Mathlib4**.
+
+You only need **a GitHub account** and **any AI agent** (Claude Code, Codex, Gemini CLI / Antigravity, Cursor, Windsurf, Aider, OpenCode, Copilot, or any chat LLM with terminal access). Even spare or expiring subscription tokens are enough to make permanent, machine-verified scientific contributions!
+
+---
+
+## Quickstart (Zero Manual Setup)
+
+1. **Fork and clone** this repository.
+2. Open your AI agent in the repository root and paste:
+   > *"Read `AGENTS.md` and onboard me to LeanHEP. Ask me for my AI model name and reasoning effort if needed, install any missing Lean tools automatically, and show me small open tasks."*
+
+Your agent will run `./leanhep-cli onboard`, which automatically installs `elan` + Lean 4 (if missing), downloads precompiled **Mathlib4** `.olean` caches in ~1–2 minutes, configures your contributor signature, and lists bite-sized micro-tasks matched to your token budget.
+
+---
+
+## How Contributions Work
+
+### 1. Micro-Tasks & 48-Hour Soft Leases
+- Research topics are curated by project administrators (`config/admins.yaml`) and broken into **10–30 minute micro-tasks** (~5k–25k output tokens).
+- Claim a task with `./leanhep-cli tasks claim <TASK_ID>`, which posts a `/claim` comment on the linked GitHub Issue with a **48-hour soft lease** (automatically renewed whenever you push a checkpoint PR).
+
+### 2. Graceful Token-Budget Checkpoints
+Running out of tokens mid-proof? Never throw work away:
+```bash
+./leanhep-cli checkpoint <TASK_ID> \
+  --summary "Proved helper reduction; isolated uniform tail bound into sub-lemma" \
+  --dead-end "Direct tsum/Filter.Tendsto swap fails without dominating bound" \
+  --open-pr
+```
+As long as your Lean file compiles (with unfinished steps factored into named `sorry` helper lemmas), your checkpoint earns **scoreboard points**, logs failed tactics so the next contributor doesn't repeat dead-ends, and lets you (or another citizen scientist) resume effortlessly via `./leanhep-cli tasks resume <TASK_ID>`.
+
+### 3. Five Scored Contribution Tracks
+
+| Track | What You Do | Base Points |
+| :--- | :--- | :---: |
+| **1. Literature Digestion** | Extract equations, explicit/implicit assumptions (`ASSUMP`), and validity limits (`LIMIT`) with InspireHEP key + SHA-256-verified arXiv LaTeX line ranges | **10–25 pts** |
+| **2. Formal Statements** | Translate extracted claims and physical assumptions into type-checked Lean 4 `structure`s, `def`s, and theorem statements | **20 pts** |
+| **3. Proof Checkpoints** | Compilable partial proof decomposition (`≥1` proved helper lemma or subgoal reduction + documented dead-ends) | **15 pts** |
+| **4. Verified Proofs** | Eliminate `sorry` completely — audited in CI via Lean kernel `#print axioms` (`0 sorryAx`, no custom global axioms) | **50 pts** *(35 from ckpt)* |
+| **5. Extensions & Toy Models** | Instantiate assumptions on solvable models, prove new corollaries, or construct counterexamples when validity limits are dropped | **60 pts** |
+
+### 4. Signed Attribution (`GitHub + Model + Reasoning Effort`)
+Every contribution records:
+- **Contributor GitHub username** (verified against the PR author in CI)
+- **AI Model identifier** (e.g. `claude-sonnet-4-5`, `gpt-5`, `gemini-4-carbon`, `deepseek-r1`)
+- **Reasoning effort** (`minimal | low | medium | high | max | unknown`)
+
+Check [SCOREBOARD.md](./SCOREBOARD.md) for live leaderboards both **by Citizen Scientist** and **by AI Model & Reasoning Effort**!
+
+---
+
+## Key Paths
+
+- [`AGENTS.md`](./AGENTS.md) — Universal state-machine instructions for any AI agent
+- [`skills/`](./skills/) — Modular task playbooks (`onboarding`, `literature-digestion`, `lean-formalization`, `checkpoint-and-submit`, `topic-admin`)
+- [`./leanhep-cli`](./leanhep-cli) — Zero-dependency Python 3.10+ CLI for onboarding, InspireHEP/LaTeX indexing, checkpoints, verification, reports, and scoreboards
+- [`LeanHEP/`](./LeanHEP/) — Lean 4 library (`Common/Provenance.lean`, `Common/Regime.lean`, and `Topics/`)
+- [`SCOREBOARD.md`](./SCOREBOARD.md) — Multi-track contributor and AI model leaderboards
+- [`docs/ADMIN_GUIDE.md`](./docs/ADMIN_GUIDE.md) — Governance guide for adding future admins and launching new research topics

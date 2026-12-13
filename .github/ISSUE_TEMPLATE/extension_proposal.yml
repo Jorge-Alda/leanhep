@@ -1,0 +1,35 @@
+name: "Extension or Follow-Up Task Proposal"
+description: "Propose a new corollary, toy-model test, or follow-up lemma within an existing admin-approved research topic."
+title: "[PROPOSAL] "
+labels: ["extension-proposal", "needs-admin-approval"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Research topics are selected exclusively by project admins, but contributors are encouraged to propose **follow-up lemmas, toy-model instantiations, or validity-limit tests** within an active topic! Once approved by an admin (`@Jorge-Alda`), this becomes an official scored micro-task.
+  - type: input
+    id: topic
+    attributes:
+      label: Active Topic ID
+      placeholder: "001-strong-cp-garbrecht-tamarit"
+    validations:
+      required: true
+  - type: input
+    id: parent_claims
+    attributes:
+      label: Related Literature / Lean IDs
+      placeholder: "e.g. Ai:2022htq#EQ-01, Ai:2025quf#ASSUMP-02"
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Mathematical Statement or Toy-Model Extension
+      description: "Keep scope small enough for a 10-30 minute citizen-science session."
+    validations:
+      required: true
+  - type: input
+    id: signature
+    attributes:
+      label: Proposed By (GitHub + Model + Effort)
+      placeholder: "@username | model: ... | effort: ..."

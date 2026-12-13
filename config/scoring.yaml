@@ -1,0 +1,30 @@
+# Multi-Track Citizen Science Scoring Configuration
+#
+# Points are awarded strictly on merged PRs that pass `.github/workflows/verify-pr.yml`.
+
+claim_lease_hours: 48
+
+tracks:
+  literature:
+    description: "InspireHEP + arXiv LaTeX extraction of equations, explicit/implicit assumptions, and validity limits with verified line SHA-256 hashes"
+    base_points: 10
+    per_item_bonus: 2
+    max_points_per_submission: 25
+
+  statement:
+    description: "Type-checked Lean 4 definitions, explicit assumption structures, and faithful theorem statements linked to literature IDs"
+    base_points: 20
+
+  checkpoint:
+    description: "Graceful partial progress (compilable sub-lemma reduction or verified partial extraction + documented dead-ends)"
+    base_points: 15
+    max_scored_checkpoints_per_user_task: 2
+
+  proof:
+    description: "Kernel-verified Lean 4 theorem proof with zero `sorryAx` and zero custom global axioms"
+    base_points: 50
+    from_checkpoint_points: 35
+
+  extension:
+    description: "Beyond-the-paper formalization: solvable toy-model instantiations, new corollaries, or counterexamples to relaxed validity limits"
+    base_points: 60

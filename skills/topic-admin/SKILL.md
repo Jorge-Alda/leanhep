@@ -1,0 +1,54 @@
+---
+name: leanhep-topic-admin
+description: Admin-only playbook for adding new repository admins, scaffolding new hep-ph research topics, locking seed InspireHEP/arXiv papers, creating scored micro-tasks, and syncing GitHub Issues.
+---
+
+# Admin Governance & Topic Management Playbook
+
+> **Restricted to Repository Admins:** Only GitHub users listed in `config/admins.yaml` may modify admin lists, create research topics (`topics/*/topic.yaml`), or edit official task queues (`topics/*/tasks/*.yaml`). Both `.github/CODEOWNERS` and `.github/workflows/verify-pr.yml` enforce this check on every PR.
+
+## 1. Adding a Future Admin
+To grant admin privileges to another physicist or maintainer:
+```bash
+./leanhep-cli admin add-admin <NEW_ADMIN_GITHUB_HANDLE> --note "Co-maintainer for hep-ph topics"
+```
+This updates `config/admins.yaml` **and** automatically regenerates `.github/CODEOWNERS` so both stay synchronized. Commit and merge to `main`.
+
+## 2. Adding a New Research Topic (1 Command)
+```bash
+./leanhep-cli admin add-topic \
+  --id 001-strong-cp-garbrecht-tamarit \
+  --title "Strong CP Order of Limits & Canonical Quantization (Garbrecht, Tamarit et al.)" \
+  --description "Formalizing and testing claims on topological sector summation, volume limits, and canonical quantization in QCD." \
+  --arxiv "2205.15093,2403.00747,2404.16026,2511.04216" \
+  --fetch-sources \
+  --seed-wave1
+```
+What this does automatically:
+1. Creates `topics/<id>/topic.yaml` and `LeanHEP/Topics/<CamelNamespace>/{Defs,Claims,Proofs,Extensions}/`.
+2. Queries InspireHEP for each seed arXiv ID, downloads version-pinned LaTeX sources to gitignored `.leanhep/cache/latex/`, and commits SHA-256 file hashes + line counts in `sources.lock.json` and `metadata.json`.
+3. Seeds Wave-1 micro-tasks (`T001-01.yaml`, ...) in `topics/<id>/tasks/` and generates initial `REPORT.md`.
+
+## 3. Adding Custom Follow-Up Micro-Tasks (Statements, Proofs, Extensions)
+```bash
+./leanhep-cli admin add-task \
+  --topic 001 \
+  --id T001-05 \
+  --title "Formalize order-of-limits correlator statement from Ai:2022htq#EQ-01" \
+  --track statement \
+  --budget micro \
+  --tokens "8k-15k" \
+  --depends-on "T001-01" \
+  --target-file "LeanHEP/Topics/StrongCPGarbrechtTamarit/Claims/OrderOfLimits.lean" \
+  --instructions "Translate extracted assumptions and EQ-01 into Lean 4 structures and theorem statements."
+```
+
+## 4. Syncing Tasks to GitHub Issues
+Once the repository is pushed to GitHub:
+```bash
+# Preview issues first:
+./leanhep-cli admin sync-issues --topic 001 --dry-run
+
+# Create live GitHub Issues and record issue numbers in tasks/*.yaml:
+./leanhep-cli admin sync-issues --topic 001
+```
