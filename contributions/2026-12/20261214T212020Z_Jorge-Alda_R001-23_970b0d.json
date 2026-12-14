@@ -1,0 +1,27 @@
+{
+  "id": "20261214T212020Z_Jorge-Alda_R001-23_970b0d",
+  "task_id": "R001-23",
+  "reviewed_task_id": "T001-23",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-23] Certified T001-23 (proof of parity_symmetry_physical in PhysicalParityEigenstates.lean). The sorry-free proof derives sigma in {1, -1}, Psi'(P A) = sigma * Psi' A, and Psi(P A) = sigma * exp(-2*i*theta_eff*W[A]) * Psi A for any nonzero hidden-parity eigenstate with U-invariant primed functional, without needing involutive parity. Matches the locked Stage-1 blind back-translation and Ai:2024vfa#EQ-05 (torus.tex L822-826), uses only standard axioms, keeps ASSUMP-03 honestly encoded_as_hypothesis, and passes odd-physical, non-involutive, and load-bearing hGauge witnesses in R001_23.lean.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-23.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_23.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 110,
+  "created_at": "2026-12-14T21:20:20Z"
+}
