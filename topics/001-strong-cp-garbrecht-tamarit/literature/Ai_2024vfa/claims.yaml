@@ -900,7 +900,7 @@ items:
     mathematical_summary: "Remove exp(i θ_eff W[A]) from Ψ[A] to obtain the diagonal-basis functional Ψ′[A]."
     assumptions: []
     validity_limits: []
-    formalization_status: statement_ready
+    formalization_status: defined
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
         declaration: LeanHEP.Topics.StrongCP.primedWaveFunctional
@@ -926,7 +926,7 @@ items:
       - "Ai:2024vfa#ASSUMP-01"
       - "Ai:2024vfa#ASSUMP-02"
     validity_limits: []
-    formalization_status: statement_ready
+    formalization_status: proved
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
         declaration: LeanHEP.Topics.StrongCP.hidden_parity_in_primed_basis
@@ -951,12 +951,12 @@ items:
       \begin{align}\label{eq:Psi'_P}
       \Psi'[\widetilde U^{(1)}{\mathbf A}^P]=\pm \Psi'[{\mathbf A}] \Leftrightarrow \Psi'[{\mathbf A}^P]=\pm \Psi'[(\widetilde U^{(1)P})^{-1}{\bf A}]\,,
       \end{align}
-    mathematical_summary: A nonzero eigenstate has eigenvalue σ exp(i θ_eff), where σ is +1 or −1. The primed relation under U P is equivalent to ordinary parity with an inverse parity-transformed gauge action.
+    mathematical_summary: "A nonzero hidden-parity eigenstate has eigenvalue σ exp(i θ_eff) with σ = ±1. With P² = 1, the primed relation under U P is equivalent to Ψ′[Aᴾ] = σ Ψ′[U A]."
     assumptions:
       - "Ai:2024vfa#ASSUMP-01"
       - "Ai:2024vfa#ASSUMP-02"
     validity_limits: []
-    formalization_status: statement_ready
+    formalization_status: proved
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
         declaration: LeanHEP.Topics.StrongCP.hidden_parity_eigenvalue
@@ -983,12 +983,12 @@ items:
       \begin{align}\label{eq:Parity_general}
        \Psi[{\bf A}^P]=\pm{\rm e}^{-{\rm i}(\theta-\theta_\Pi)(1+2W[{\bf A}])}\Psi[(\widetilde U^{(1)P})^{-1}{\bf A}]\quad\text{for general eigenstates of $H,\hat P$.}
       \end{align}
-    mathematical_summary: "The phase for Ψ[Aᴾ] relative to its gauge-shifted value is σ exp(−i θ_eff (1 + 2 W[A]))."
+    mathematical_summary: "For a nonzero hidden-parity eigenstate with eigenvalue σ exp(i θ_eff) and P² = 1, Ψ[Aᴾ] = σ exp(−i θ_eff (1 + 2 W[A])) Ψ[U A]. Here (UP)² = 1 and P² = 1 give (PUP)⁻¹ = U."
     assumptions:
       - "Ai:2024vfa#ASSUMP-01"
       - "Ai:2024vfa#ASSUMP-02"
     validity_limits: []
-    formalization_status: statement_ready
+    formalization_status: proved
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
         declaration: LeanHEP.Topics.StrongCP.parity_general
@@ -1012,7 +1012,7 @@ items:
     mathematical_summary: For the physical-state parity argument, invariance of Ψ′ under the representative U suffices. The paper imposes invariance under all gauge transformations.
     assumptions: []
     validity_limits: []
-    formalization_status: statement_ready
+    formalization_status: encoded_as_hypothesis
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
         declaration: LeanHEP.Topics.StrongCP.parity_symmetry_physical
@@ -1038,13 +1038,13 @@ items:
        %%%%
        &\Psi[{\mathbf A}^P]=\pm {\rm e}^{-2{\rm i}(\theta-\theta_\Pi)W[{\bf A}]}\Psi[{\bf A}] \quad\text{for physical states, general basis.}
       \end{aligned}\end{align}
-    mathematical_summary: "On physical states Ψ′[Aᴾ] = σ Ψ′[A], while in the general basis the same sign is accompanied by exp(−2i θ_eff W[A])."
+    mathematical_summary: "A nonzero hidden-parity eigenstate with U-invariant Ψ′ satisfies Ψ′[Aᴾ] = σ Ψ′[A] and Ψ[Aᴾ] = σ exp(−2i θ_eff W[A]) Ψ[A] with the same σ = ±1."
     assumptions:
       - "Ai:2024vfa#ASSUMP-01"
       - "Ai:2024vfa#ASSUMP-02"
       - "Ai:2024vfa#ASSUMP-03"
     validity_limits: []
-    formalization_status: statement_ready
+    formalization_status: proved
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
         declaration: LeanHEP.Topics.StrongCP.parity_symmetry_physical
