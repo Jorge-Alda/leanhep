@@ -79,6 +79,12 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
         declaration: LeanHEP.Topics.StrongCP.chiral_potential_global_min_at_aligned_xi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.chiral_aligned_xi_minimizer_unique_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.chiral_dashen_canted_vacua
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.chiral_dashen_aligned_vacuum
     extracted_by:
       github: Jorge-Alda
       model: Gemini 4 Carbon
@@ -300,8 +306,15 @@ items:
     validity_limits:
       - "Ai:2025quf#LIMIT-01"
       - "Ai:2025quf#LIMIT-02"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: extended
+    notes: "Extension (T001-17), not a derivation of the large-|lambda| approximation. For m_u, m_d > 0 the radicand equals (1/m_u - 1/m_d)^2 + 2(1 + cos s)/(m_u m_d) >= 0 and vanishes exactly at m_u = m_d, cos s = -1 (s = xi + theta-bar). On m_u = m_d = m the right-hand side tends to +m as s -> pi- and to -m as s -> pi+, so it has no limit at the Dashen point. That point lies outside the first-quadrant range stated in LIMIT-01. The exact finite-|lambda| minimizers there are two degenerate CP-violating canted vacua; m sin(theta-bar/2 + varphi_u) = +-m sqrt(1 - r^2) on them, with r = B_0 m/(4|lambda| f_pi^2), which tends to +-m as |lambda| -> infinity."
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.largeLambda_radicand_eq_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.largeLambdaSineFormula_no_limit_at_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.chiral_dashen_canted_sine_branches
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -401,7 +414,14 @@ items:
       - "Ai:2025quf#ASSUMP-01"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    notes: "Only the eta-prime remark is formalized (T001-17); the c_3 field-redefinition argument is not. The canonical second derivative of V along Phi_+ = (f_pi/2)(varphi_u + varphi_d) is a mass squared, m_eta'^2 = 8|lambda| f_pi^2 cos(xi - varphi_u - varphi_d) + B_0 (m_u cos(theta-bar/2 + varphi_u) + m_d cos(theta-bar/2 + varphi_d)). It scales like kappa^2 under a change of mass unit, so 8|lambda| f_pi^2 cos(...) cannot equal m_eta' itself. Phi_+ is an exact eigenvector of the canonical mass matrix iff B_0 (m_u cos u - m_d cos v) = 0; otherwise the heavy eigenvalue exceeds m_eta'^2 by between 0 and D^2/(2K)."
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.etaPrime_second_derivative
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.etaPrimeMassSq_scaling
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.heavyEigenvalue_sub_etaPrimeMassSq_bounds
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
