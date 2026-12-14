@@ -1,0 +1,27 @@
+{
+  "id": "20261214T111420Z_arossia94_R001-09_dc3ac7",
+  "task_id": "R001-09",
+  "reviewed_task_id": "T001-09",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-09] Certified the volume-first limit of n/Ω for natural winding. The paper includes both signs. The audit proves the negative-winding counterpart, divergence when winding is taken first at positive volume, and failure of joint convergence to zero.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-09.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_09.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 41,
+  "created_at": "2026-12-14T11:14:20Z"
+}
