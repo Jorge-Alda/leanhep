@@ -307,7 +307,17 @@ items:
       - "Ai:2025quf#LIMIT-01"
       - "Ai:2025quf#LIMIT-02"
     formalization_status: extended
-    notes: "Extension (T001-17), not a derivation of the large-|lambda| approximation. For m_u, m_d > 0 the radicand equals (1/m_u - 1/m_d)^2 + 2(1 + cos s)/(m_u m_d) >= 0 and vanishes exactly at m_u = m_d, cos s = -1 (s = xi + theta-bar). On m_u = m_d = m the right-hand side tends to +m as s -> pi- and to -m as s -> pi+, so it has no limit at the Dashen point. That point lies outside the first-quadrant range stated in LIMIT-01. The exact finite-|lambda| minimizers there are two degenerate CP-violating canted vacua; m sin(theta-bar/2 + varphi_u) = +-m sqrt(1 - r^2) on them, with r = B_0 m/(4|lambda| f_pi^2), which tends to +-m as |lambda| -> infinity."
+    notes: |-
+      T001-17 studies the limits of this approximation and minimizes the exact potential separately.
+      For m_u, m_d > 0 and s = xi + theta-bar the radicand is
+      (1/m_u - 1/m_d)^2 + 2(1 + cos s)/(m_u m_d). It vanishes exactly when m_u = m_d and cos s = -1.
+      At m_u = m_d = m > 0 the quotient tends to +m from the left of pi and -m from the right.
+      The Dashen point s = pi is outside the first quadrant specified in LIMIT-01.
+      At that point with f_pi nonzero and B_0 > 0 there are two distinct canted minima modulo 2pi
+      iff B_0 m < 4|lambda| f_pi^2. Then r = B_0 m/(4|lambda| f_pi^2) lies in (0,1).
+      The two values of m sin(theta-bar/2 + varphi_u) are +/- m sqrt(1 - r^2) and tend to +/- m
+      as |lambda| grows. For 4|lambda| f_pi^2 <= B_0 m, including equality and |lambda| = 0,
+      the unique minimum modulo 2pi is aligned at varphi_u = varphi_d = -theta-bar/2.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.largeLambda_radicand_eq_zero_iff
@@ -414,7 +424,16 @@ items:
       - "Ai:2025quf#ASSUMP-01"
     validity_limits: []
     formalization_status: extracted
-    notes: "Only the eta-prime remark is formalized (T001-17); the c_3 field-redefinition argument is not. The canonical second derivative of V along Phi_+ = (f_pi/2)(varphi_u + varphi_d) is a mass squared, m_eta'^2 = 8|lambda| f_pi^2 cos(xi - varphi_u - varphi_d) + B_0 (m_u cos(theta-bar/2 + varphi_u) + m_d cos(theta-bar/2 + varphi_d)). It scales like kappa^2 under a change of mass unit, so 8|lambda| f_pi^2 cos(...) cannot equal m_eta' itself. Phi_+ is an exact eigenvector of the canonical mass matrix iff B_0 (m_u cos u - m_d cos v) = 0; otherwise the heavy eigenvalue exceeds m_eta'^2 by between 0 and D^2/(2K)."
+    notes: |-
+      T001-17 treats the eta-prime remark only. The c_3 field-redefinition claim remains extracted.
+      Let u = theta-bar/2 + varphi_u, v = theta-bar/2 + varphi_d, S = B_0(m_u cos u + m_d cos v),
+      D = B_0(m_u cos u - m_d cos v) and K = 4|lambda| f_pi^2 cos(xi - varphi_u - varphi_d).
+      For nonzero f_pi the curvature C_+ along Phi_+ = f_pi(varphi_u + varphi_d)/2 is S + 2K.
+      It scales as a mass squared. The common direction is an eigenvector iff D = 0.
+      The exact gap between the heavy eigenvalue and C_+ is sqrt(D^2 + K^2) - K.
+      For K > 0 this gives 0 <= mu_+ - C_+ <= D^2/(2K). At K = 0 the gap is |D|.
+      For K < 0 and D = 0 the common direction corresponds to the lower eigenvalue.
+      See reports/T001-17.tex for replacement text for the mass estimate at line 218.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.etaPrime_second_derivative

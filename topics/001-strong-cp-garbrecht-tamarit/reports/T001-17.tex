@@ -1,0 +1,46 @@
+% LeanHEP replacement for arXiv:2511.04216v1, clearingcomment.tex, line 218.
+% Replace from "Note that one can also derive" through the end of that line.
+% Keep the preceding discussion of c_3 and the original source cache intact.
+% From the repository root after ./leanhep-cli lit sync --topic 001:
+% t=001-strong-cp-garbrecht-tamarit
+% sed -e '218s/ Note that one can also derive .*//' -e "218r topics/$t/reports/T001-17.tex" \
+%   ".leanhep/cache/latex/$t/Ai_2025quf/clearingcomment.tex" > .leanhep/clearingcomment-corrected.tex
+\par
+\textit{Two-flavour mass and vacuum conditions (LeanHEP correction).}
+Let $f_\pi\ne 0$, $u=\bar\theta/2+\varphi_u$, $v=\bar\theta/2+\varphi_d$
+and $s=\xi+\bar\theta$. Write
+\[
+  S=B_0(m_u\cos u+m_d\cos v),\qquad D=B_0(m_u\cos u-m_d\cos v),
+  \qquad K=4|\lambda| f_\pi^2\cos(s-u-v).
+\]
+Use canonical coordinates $\chi_j=f_\pi\varphi_j/\sqrt{2}$ for $j=u,d$.
+With the difference of the phases fixed, the curvature along
+$\Phi_+=f_\pi(\varphi_u+\varphi_d)/2$ is
+\[
+  C_+ = \frac{\partial^2 V}{\partial\Phi_+^2}=S+2K .
+\]
+This quantity has units of mass squared. The canonical Hessian has
+eigenvalues $\mu_\pm=S+K\pm\sqrt{D^2+K^2}$. The common direction is an
+eigenvector exactly when $D=0$. For $K>0$ the heavier eigenvalue satisfies
+\[
+  0\leq \mu_+-C_+=\sqrt{D^2+K^2}-K\leq \frac{D^2}{2K}.
+\]
+At a vacuum with $K>0$ and $|S|,|D|\ll K$, the heavy state therefore has
+$m_{\eta'}^2\simeq 8|\lambda| f_\pi^2\cos(\xi-\varphi_u-\varphi_d)$.
+On the branch $\varphi_u+\varphi_d\simeq\xi$ modulo $2\pi$, this leading
+term reduces to $8|\lambda| f_\pi^2$ for either choice of $\xi$.
+At $K=0$ the gap is $|D|$.
+For $K<0$ and $D=0$ the common direction has the lower eigenvalue.
+
+The first-quadrant approximation above does not cover $s=\pi$.
+For $m_u=m_d=m>0$ its sine quotient tends to $+m$ from the left
+and $-m$ from the right as $s$ approaches $\pi$.
+For these equal masses at $s=\pi$ and $B_0>0$, the exact potential has two
+distinct minima modulo $2\pi$ if and only if $B_0m<4|\lambda|f_\pi^2$.
+In that case
+\[
+  u\equiv v\equiv \pm\arccos\!\left(\frac{B_0m}{4|\lambda|f_\pi^2}\right)
+  \pmod{2\pi}
+\]
+with a common sign. For $4|\lambda|f_\pi^2\leq B_0m$, including equality
+and $|\lambda|=0$, the unique minimum is $u\equiv v\equiv0\pmod{2\pi}$.
