@@ -685,14 +685,20 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-06"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_30.lean
+        declaration: LeanHEP.Topics.StrongCP.PhaseConsistency.const_mul_set_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_30.lean
+        declaration: LeanHEP.Topics.StrongCP.PhaseConsistency.subvolumeConvolution_exp_mul_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_30.lean
+        declaration: LeanHEP.Topics.StrongCP.PhaseConsistency.printed_eq15_const_phase_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:10Z"
-    notes: Check the phase before formalization. L650 includes Δn in the exponent and L541 also has a sector sign, whereas L658 prints a sector-independent exponential.
+    notes: "Check the phase before formalization. L650 includes Δn in the exponent and L541 also has a sector sign, whereas L658 prints a sector-independent exponential. T001-30 finding (LeanHEP/Topics/StrongCP/Extensions/T001_30.lean): for any real g satisfying SubvolumeConvolution g and nonzero at some (n, Omega >= 0), constant scaling c*g is convolution-consistent iff c in {0,1}; hence the printed sector-independent factor e^{i(theta+alpha)} is consistent iff theta+alpha in 2*pi*Z, while the sector-dependent factor e^{i(theta+alpha)*Delta n} is consistent for all theta+alpha (parity-free twist theorem). Only this phase-consistency classification is proved; the Bessel convolution/identity in EQ-15 itself is not derived, hence partially_proved (not proved)."
   - id: "Ai:2024cnp#EQ-01"
     kind: equation
     title: "Infinite-volume-first topological sector sum Z[eta, bar_eta]"

@@ -1,0 +1,26 @@
+{
+  "id": "20261214T184412Z_Jorge-Alda_T001-30_73c1f3",
+  "task_id": "T001-30",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Proved exact constant-vs-sector-dependent phase classification for SubvolumeConvolution: constant scaling c*g admissible iff g vanishes on Omega>=0 or c in {0,1} (exact set {0,1} in nonzero case); sector-dependent exp(i n phi) twist always preserves/reflects the law (parity-free generalization of subvolume_convolution_iff); hence printed sector-independent e^{i(theta+alpha)} in Ai:2024cnp#EQ-15 is consistent iff theta+alpha in 2piZ. Recorded finding in EQ-15 notes, status partially_proved (phase classification only, Bessel identity not derived). Verify --forbid-sorry passed.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "Muse Ember 1.1",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_30.lean",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 8,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 117,
+  "created_at": "2026-12-14T18:44:12Z"
+}
