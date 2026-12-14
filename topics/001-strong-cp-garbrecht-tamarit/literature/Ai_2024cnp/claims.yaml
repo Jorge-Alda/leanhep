@@ -2,6 +2,696 @@ inspire_key: "Ai:2024cnp"
 arxiv_eprint: 2404.16026v2
 title: CP Conservation in the Strong Interactions
 items:
+  - id: "Ai:2024cnp#LIMIT-01"
+    kind: validity_limit
+    title: Negligible overlap of instantons
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 423
+      line_end: 423
+      latex_label: null
+      snippet_sha256: a71774d8799fcfb4ab80121c62970265a674f4a37f4fcace0103f7dd5648909a
+    latex_verbatim: "Here $x_{0,\\nu}$ and $x_{0,\\bar\\nu}$ are the locations of instantons and anti-instantons, respectively, $S_{0}$ is the Green's function of a Dirac fermion with mass $m \\exp({\\rm i}\\alpha\\gamma^5)$ in a translation-invariant (i.e., void of instantons) background. This approximation neglects contributions from overlapping instantons which are more suppressed as the instanton gas becomes more dilute. While the Green's function close to the individual instantons and anti-instantons is dominated and therefore approximated by the `t~Hooft zero modes, sufficiently far away from the points $x_{0,\\nu}$ and $x_{0,\\bar\\nu}$ the Green's function is given by the form in the background without instantons, i.e. "
+    mathematical_summary: The sum of isolated zero modes neglects overlapping profiles. The dilute regime requires typical separations large compared with the relevant instanton radii. Far from the centers the approximation uses S₀.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:07Z"
+    notes: This is a qualitative separation condition. No numerical threshold for the radius-to-distance ratio is supplied.
+  - id: "Ai:2024cnp#LIMIT-02"
+    kind: validity_limit
+    title: Nonzero mass in the zero-mode propagator
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 413
+      line_end: 414
+      latex_label: null
+      snippet_sha256: 0bfb8e463eac012ace9193b138645e7612958f0f482a024adf02000f69ed7884
+    latex_verbatim: |-
+      \approx\frac{\hat\psi_{0\rm L}(x)\hat\psi_{0{\rm L}}^{\dagger}(x^{\prime})}{m\, {\rm e}^{-{\rm i}\alpha}}+\SumInt\limits_{\lambda\not=0}
+      \frac{\hat\psi_\lambda(x)\hat\psi^{\dagger}_\lambda(x^{\prime})}{\lambda}\,.
+    mathematical_summary: The displayed inverse contains 1/(m exp(−iα)), so m must be nonzero when taking this inverse.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:07Z"
+    notes: An implicit domain restriction on this representation. A massless limit of the complete observable would require a separate calculation.
+  - id: "Ai:2024cnp#LIMIT-03"
+    kind: validity_limit
+    title: Convergence of the instanton size integral
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 496
+      line_end: 496
+      latex_label: null
+      snippet_sha256: 8696e78e7792b1183469b0e0a9b5a65e7af00f6eb1686746d797691b88b7c6cb
+    latex_verbatim: "Strictly speaking, the dilute instanton gas approximation is only applicable when the integral over the dilatational mode converges, i.e. when contributions from both, large and small instantons are cut off. This is naturally the case in the ultraviolet, where small instantons are suppressed for asymptotically free theories as $g\\to0$. In the infrared, one may attempt to keep $g$ perturbatively small by a bespoke particle content that controls the running coupling. As a matter of principle, an infrared cutoff can also be enforced when the gauge symmetry is spontaneously broken so that the size of the instantons is limited by the inverse gauge boson mass~\\cite{tHooft:1976rip,tHooft:1976snw}. While none of this applies to the strong interactions, such considerations show that the dilute instanton gas is a meaningful concept. Note that an infrared cutoff for the instanton size has no implications for the integration over the locations $x_{0,\\nu}, x_{0,\\bar\\nu}$ of the instanton centers. The preservation of Poincaré symmetry, and in particular Lorentz invariance, demands that the values of  $x_{0,\\nu}, x_{0,\\bar\\nu}$ should remain unconstrained. Hence, the dependence of the results on the spacetime volume is unchanged in the presence of a cutoff for the instanton size. As a consequence, the former has no consequence for the order of limits of infinite spacetime volume and infinite maximal absolute value of the topological charge.  Note that even with the aforementioned size cutoff it is clear that either expression~(\\ref{partition:function:sectors}) or~(\\ref{partition:function:wrong:limits}) can be technically evaluated. Further, the presence or absence of divergences from infrared instantons does not decide which order of limits must be taken because the presence of sectors of integer $\\Delta n$ is a topological argument that does not depend on the validity of the semiclassical expansion. We eventually note here that the validity of the dilute instanton gas and its generalization toward the inclusion of interactions between instantons has been addressed in Refs.~\\cite{Schafer:1996wv,Diakonov:2002fq}."
+    mathematical_summary: The dilatation integral must converge at both small and large radii. A restriction on the sizes leaves integration over the centers unrestricted. The paper cautions against quantitative use in strongly coupled QCD.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:07Z"
+  - id: "Ai:2024cnp#LIMIT-04"
+    kind: validity_limit
+    title: Open internal boundary
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 587
+      line_end: 587
+      latex_label: null
+      snippet_sha256: de1273b2d4fb714f23f80633432e2844e4894f2b83a94f450e157f72dd5186c3
+    latex_verbatim: "The present argument is also interesting for what concerns Eq.~(\\ref{partition:function}). The partition function is defined in the limit $\\Omega\\to\\infty$ in the first place. This appears as an obstacle to using $\\log Z$ as an extensive, volume-dependent quantity in line with what is familiar from thermodynamics. We shall see here that an expression with such a property can nonetheless be defined when restricting $Z$ to some subvolume of $\\Omega$. Note that as such a restriction is arbitrary, no boundary conditions on the subvolume can be placed."
+    mathematical_summary: The finite subvolume is an arbitrary part of the full spacetime. Its interface is integrated over without imposing a separate boundary condition.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:07Z"
+  - id: "Ai:2024cnp#LIMIT-05"
+    kind: validity_limit
+    title: Subvolume charge is only approximately integral
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 606
+      line_end: 606
+      latex_label: null
+      snippet_sha256: a00f694b07ee1fb3e6e716c9900a2021032459dd6ead2b85196a377866e8283c
+    latex_verbatim: "Since there may be instantons sitting right at the boundaries of the two subvolumes, $\\Delta n_{1,2}$ will not be strictly integer. However, if the instanton gas is sufficiently dilute, integer winding numbers may still correspond to an adequate approximation."
+    mathematical_summary: An instanton crossing the interface can contribute fractional charges on either side. The two integer subvolume sums are an approximation in the dilute regime.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-01"
+      - "Ai:2024cnp#LIMIT-04"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:07Z"
+  - id: "Ai:2024cnp#ASSUMP-01"
+    kind: assumption
+    title: One-loop fluctuations about the gas
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 418
+      line_end: 418
+      latex_label: null
+      snippet_sha256: 938b87b99410403cc5370501aaf39329853394c0002116283c1258ea2069af13
+    latex_verbatim: "In the semiclassical approximation, we carry out the path integral by taking the quasistationary configurations of the action, i.e. with $n$ instantons and $\\bar n$ anti-instantons and evaluate the leading fluctuations, i.e. the functional determinants corresponding to one-loop order. For such a quasistationary background, the Green's function for the quarks should be well approximated by~\\cite{Diakonov:1985eg}"
+    mathematical_summary: The semiclassical expansion uses quasistationary configurations and leading fluctuations represented by functional determinants.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:07Z"
+  - id: "Ai:2024cnp#ASSUMP-02"
+    kind: assumption
+    title: Large-argument asymptotics at fixed Bessel indices
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 538
+      line_end: 538
+      latex_label: null
+      snippet_sha256: a8de80bf69de113990ee9dea43a12f01814e21e6267d4042c7802f5ce70f0e7d
+    latex_verbatim: "This means that in the coefficients in front of the chiral projection operators within the middle expression in Eq.~(\\ref{psipsibarDeltan}), we can replace $n,\\bar n\\to\\kappa \\Omega$. This basic behaviour, i.e. that the central value for the number of instantons is given by $\\kappa\\Omega$, is also reflected by the fact that for large arguments, the modified Bessel functions become independent of their index, i.e. $\\lim_{x\\to\\infty}I_{\\Delta n}(x)/I_{\\Delta n^\\prime}(x)=1$. Since all the modified Bessel functions in Eq.~(\\ref{psipsibarDeltan}) tend to the same value, we see directly from this expression that there is no relative $CP$ phase between the terms from the quark masses and instanton-induced breaking of chiral symmetry in the infinite-volume limit. Correspondingly, the partition function for fixed $\\Delta n$ turns out as~\\cite{Leutwyler:1992yt}"
+    mathematical_summary: For fixed k,l the argument uses I_k(x)/I_l(x) → 1 as x → ∞. This is a fixed-index estimate. It gives no uniform bound as the cutoff grows. Even at fixed cutoff, a vanishing leading phase sum prevents cancellation by this estimate alone.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:07Z"
+  - id: "Ai:2024cnp#ASSUMP-03"
+    kind: assumption
+    title: Support and charge additivity
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 598
+      line_end: 598
+      latex_label: null
+      snippet_sha256: 7f9281624c937ed842494adda1d16b8ca096385c90154b7756fa7eb8f62de2b0
+    latex_verbatim: "Now, consider partitioning the spacetime volume as $\\Omega=\\Omega_1\\cup\\Omega_2$ so that $\\Delta n(\\Omega)=\\Delta n_1(\\Omega_1)+\\Delta n_2(\\Omega_2)$. We further assume that the spacetime arguments of the operator fall within $\\Omega_1$, and we write ${\\cal O}_1$ in favour of ${\\cal O}$ to indicate this. We can thus write"
+    mathematical_summary: All insertion points lie in Ω₁. The total charge decomposes as Δn₁ + Δn₂ for the split Ω = Ω₁ ∪ Ω₂.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:07Z"
+  - id: "Ai:2024cnp#ASSUMP-04"
+    kind: assumption
+    title: Cluster decomposition and cancellation
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 608
+      line_end: 608
+      latex_label: null
+      snippet_sha256: 646702a1b39b51086af60783a645fc55898d08e06297c3e0911c7adf4ca892c9
+    latex_verbatim: "Now, as required by the cluster decomposition principle, provided $\\Omega_1$ is chosen large enough, $\\langle {\\cal O}_1\\rangle$ must not depend on contributions from $\\Omega_2$ to the path integral. This is generally the case when the numerator and the denominator decompose into factors that only depend on $\\Delta n_1$, $\\Omega_1$ or  $\\Delta n_2$, $\\Omega_2$, respectively. Then the contributions from the volume $\\Omega_2$ can be reduced from the fractions. This generally happens when"
+    mathematical_summary: For sufficiently large Ω₁, remote vacuum contributions from Ω₂ are taken to factor out of the local expectation. Cancelling a common factor requires a nonzero normalization.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-03"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-04"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:08Z"
+  - id: "Ai:2024cnp#ASSUMP-05"
+    kind: assumption
+    title: Unit-modulus sector weight
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 609
+      line_end: 612
+      latex_label: "eq:ftheta"
+      snippet_sha256: 8ff0c945fe3309e257d6f7cbcecfea979e1b18d8e9c311a7bfdbbea30cf2a3a3
+    latex_verbatim: |-
+      \begin{align}
+      \label{eq:ftheta}
+       f(\Delta n_1+\Delta n_2)=f(\Delta n_1)f(\Delta n_2)\Rightarrow f(\Delta n)={\rm e}^{{\rm i} \Delta n \theta}\,.
+      \end{align}
+    mathematical_summary: "The inference from multiplicativity on the integers to exp(i Δn θ) with real θ presumes a normalized phase, f(0) = 1 and |f(1)| = 1."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:08Z"
+    notes: "Without the phase condition, nonzero multiplicative weights c^n with |c| different from one are possible."
+  - id: "Ai:2024cnp#ASSUMP-06"
+    kind: assumption
+    title: Analytic subvolume ansatz
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 652
+      line_end: 656
+      latex_label: null
+      snippet_sha256: ad3ea27fffc312906ba0f2f556933152e22a55f2acfdabdcadb5fb6470812628
+    latex_verbatim: |-
+      Parity considerations and appropriate limits of the cluster-decomposition relation \eqref{eq:Zidentities} can be used to motivate the simple ansatz~\cite{Ai:2020ptm}
+      \begin{align}
+          \tilde g_{\Delta n}(\Omega) = \Omega^{|\Delta n|}f_{\Delta n}(\Omega^2),\quad f_{\Delta n}(0)\neq 0\,.
+      \end{align}
+      Notably, the previous ansatz together with the assumption of analyticity in $\Omega$ give rise to a unique solution for the infinite tower of identities in Eq.~\eqref{eq:Zidentities}, which can be written as
+    mathematical_summary: "For the derivation beyond the dilute gas the authors take the real weight to be Ω^|Δn| f_Δn(Ω²) with f_Δn(0) ≠ 0 and require analyticity in volume."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:08Z"
+  - id: "Ai:2024cnp#DEF-01"
+    kind: definition
+    title: Instanton counts at fixed winding
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 385
+      line_end: 385
+      latex_label: null
+      snippet_sha256: 20199dc3c7b15dc5aed3b94f7dcc5d76c6588f578e661c8d63ac52e80763e598
+    latex_verbatim: "For $|\\Delta n|>1$, they should be obtained from the Atiyah--Drinfeld--Hitchin--Manin (ADHM) construction~\\cite{Atiyah:1978ri}. In the dilute gas picture, they correspond to $\\Delta n$ instantons, no anti-instantons for $\\Delta n>0$ and $-\\Delta n$ anti-instantons, no instantons for $\\Delta n<0$. The collective coordinates for the individual instantons describe their size, their gauge orientation as well as their position in Euclidean spacetime. As we follow the steepest-descent contours, the action $S$ evolves towards larger values, and we can encounter quasi-stationary points. These can be described in terms of the number $n$ of instantons and $\\bar n$ of anti-instantons, where both of these objects can coexist within such configurations. In the sector (i.e. on the thimble) characterized by $\\Delta n$, it must hold that $n-\\bar n =\\Delta n$. Each of these individual instantons and anti-instantons is again parametrized in terms of the aforementioned collective coordinates. In Figure~\\ref{fig:semiclassical}, we illustrate the typical structure of the thimbles in the semiclassical approximation."
+    mathematical_summary: A sector with winding Δn contains quasistationary configurations of n instantons and n̄ anti-instantons constrained by n − n̄ = Δn.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:08Z"
+  - id: "Ai:2024cnp#EQ-03"
+    kind: equation
+    title: Propagator in a single anti-instanton background
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 410
+      line_end: 415
+      latex_label: null
+      snippet_sha256: 3047f01e8458cfb22ab488bd5d5b4d834c910a0fa7624ddeebc5ad7d80fccfe1
+    latex_verbatim: |-
+      \begin{align}
+      S(x,x^\prime)
+      =\SumInt\frac{\hat\psi_{\bar\lambda}(x)\hat \psi^\dagger_{\bar\lambda}(x^\prime)}{\bar\lambda}
+      \approx\frac{\hat\psi_{0\rm L}(x)\hat\psi_{0{\rm L}}^{\dagger}(x^{\prime})}{m\, {\rm e}^{-{\rm i}\alpha}}+\SumInt\limits_{\lambda\not=0}
+      \frac{\hat\psi_\lambda(x)\hat\psi^{\dagger}_\lambda(x^{\prime})}{\lambda}\,.
+      \end{align}
+    mathematical_summary: The exact massive spectral inverse is approximated by a left-handed zero-mode projector times exp(iα)/m plus the nonzero massless spectrum.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:08Z"
+  - id: "Ai:2024cnp#EQ-04"
+    kind: equation
+    title: Green function in the dilute gas
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 419
+      line_end: 422
+      latex_label: "Greens:functions"
+      snippet_sha256: 581b53d5fb7df29bd3ab619fc4037a5738f1879e8c6af101ca269bef8af23c40
+    latex_verbatim: |-
+      \begin{align}
+      S_{n,\bar n}(x,x^{\prime})\approx S_{0}(x,x^{\prime}){+}&\sum_{\bar\nu=1}^{\bar n}\frac{\hat\psi_{0{\rm L}}(x-x_{0,\bar\nu}){\hat\psi^\dagger_{0{\rm L}}}(x^{\prime}-x_{0,\bar \nu})}{m\, {\rm e}^{-{\rm i}\alpha}}\notag\\{+}&\sum_{\nu=1}^n\frac{\hat\psi_{0{\rm R}}(x-x_{0,\nu}){\hat\psi^\dagger_{0{\rm R}}}(x^{\prime}-x_{0,\nu})}{m\, {\rm e}^{{\rm i}\alpha}}\,.
+      \label{Greens:functions}
+      \end{align}
+    mathematical_summary: Add to S₀ one left-handed projector per anti-instanton weighted by exp(iα)/m and one right-handed projector per instanton weighted by exp(−iα)/m.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-01"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-01"
+      - "Ai:2024cnp#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:08Z"
+  - id: "Ai:2024cnp#EQ-05"
+    kind: equation
+    title: Propagator away from the instanton centers
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 424
+      line_end: 427
+      latex_label: S0inst
+      snippet_sha256: b607173d6da1e17577903e73d084e1de0eb21b8fc8320ff18eddba1333bce4a1
+    latex_verbatim: |-
+      \begin{align}
+      \label{S0inst}
+      S_{0}(x,x^{\prime})=(-\gamma_{\mu}\partial_\mu+m\, {\rm e}^{-{\rm i}\alpha \gamma^5})\int\frac{{\rm d}^4p}{(2\pi)^4}\, {\rm e}^{-{\rm i}p(x-x^{\prime})}\frac{1}{p^2+m^2}\,.
+      \end{align}
+    mathematical_summary: The free kernel carries the chiral numerator m exp(−iαγ⁵) and scalar denominator p² + m².
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:08Z"
+  - id: "Ai:2024cnp#CLAIM-02"
+    kind: claim
+    title: Mass-phase alignment before the sector sum
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 428
+      line_end: 428
+      latex_label: null
+      snippet_sha256: 1637693a052e1fb2c9017af0de4f675799c89e34ccb767cce50d852ac88a49c7
+    latex_verbatim: "In Eq.~(\\ref{Greens:functions}), we note the alignment of the instanton-induced breaking of chiral symmetry with the quark masses so that there is no indication of $CP$ violation at this level but also note that $\\theta$ has not yet entered into the calculation."
+    mathematical_summary: The inverse phases multiplying the left and right projectors match the chiral mass phase of S₀. The authors stress that θ has yet to enter this calculation.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-01"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-01"
+      - "Ai:2024cnp#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:08Z"
+  - id: "Ai:2024cnp#EQ-06"
+    kind: equation
+    title: Fixed-sector Bessel weight in the gas
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 539
+      line_end: 542
+      latex_label: "Z:Bessel"
+      snippet_sha256: 83bc3e9bcdbd147acc3e191085f10cbd9e41d223e48502dc1c6e60793493ad28
+    latex_verbatim: |-
+      \begin{align}
+      \label{Z:Bessel}
+      Z_{\Delta n}=I_{\Delta n}(2 \kappa \Omega)\,(-1)^{\Delta n}{\rm e}^{{\rm i}\Delta n(\alpha+\theta)}\,.
+      \end{align}
+    mathematical_summary: The displayed one-flavour partition weight is I_Δn(2κΩ)(−1)^Δn exp(i Δn(α + θ)). The sign accompanies the determinant phase.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-01"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-01"
+      - "Ai:2024cnp#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:09Z"
+  - id: "Ai:2024cnp#EQ-07"
+    kind: equation
+    title: Normalized correlator with the volume limit first
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 545
+      line_end: 553
+      latex_label: "correlation:function"
+      snippet_sha256: 35ee099688c350a194faa3f51955755316980083ef50d04b4a216e857360cb23
+    latex_verbatim: |-
+      \begin{align}
+      \langle\psi(x)\bar\psi(x^\prime)\rangle
+      %\equiv\frac{1}{Z}\,{}_{\rm out}\langle{\rm vac}|\psi(x)\bar\psi(x^\prime)|{\rm vac}\rangle_{\rm in}\\:=&\!{\color{standardgold} \lim_{N\to\infty \atop N\in \mathbbm N} \lim_{VT\to\infty}}\!\!\!\frac{\sum\limits_{\Delta n=-N}^{N}\sum\limits_{n}{}_{\rm out}\langle n+\Delta n|\psi(x)\bar\psi(x^\prime)| n\rangle_{\rm in}}{\sum_{\Delta n=-N}^{N} Z_{\Delta n}}
+       %%%
+       =&\lim_{N\to\infty \atop N\in \mathbbm N} \lim_{\Omega\to\infty}\frac{\sum_{\Delta n=-N}^{N}\langle \psi(x) \bar\psi(x^\prime)\rangle_{\Delta n}}{\sum_{\Delta n=-N}^{N} Z_{\Delta n}}\notag
+      \\=&S_{0\text{inst}}(x,x^\prime)
+      +\kappa
+      \bar h(x,x^\prime) m^{-1} {\rm e}^{-{\rm i}\alpha \gamma^5}\label{correlation:function}\,.
+      \end{align}
+    mathematical_summary: The authors report the free contribution plus κ times the averaged overlap times exp(−iαγ⁵)/m after the volume limit followed by the cutoff limit.
+    notes: "Take x = 2κΩ → +∞, for example at fixed κ > 0. The fixed-index asymptotic in ASSUMP-02 then gives this cancellation at a fixed cutoff if the leading denominator is nonzero. For w = −exp(i(α + θ)) = exp(2πi/3), the sum of w^n over |n| ≤ N vanishes at N = 3k + 1. Such windows occur infinitely often. Taking the outer limit requires a separate analysis of those ratios."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-01"
+      - "Ai:2024cnp#ASSUMP-02"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-01"
+      - "Ai:2024cnp#LIMIT-02"
+      - "Ai:2024cnp#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:09Z"
+  - id: "Ai:2024cnp#EQ-08"
+    kind: equation
+    title: Regulated expectation over sectors
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 592
+      line_end: 595
+      latex_label: "eq:Ocluster"
+      snippet_sha256: 24e038f5c68bad14decda57c4bfcc3becc9c992e8daf21d284f12678a28890da
+    latex_verbatim: |-
+      \begin{align}\label{eq:Ocluster}
+       \langle {\cal O}\rangle= \lim_{N\to\infty \atop N\in \mathbbm N} \lim_{\Omega\to\infty} \frac{\sum\limits_{\Delta n=-N}^N f(\Delta n)\int\limits_{\Delta n} {\cal D}\phi\,{\cal O}\,{\rm e}^{-S_\Omega[\phi]}}{\sum\limits_{\Delta n=-N}^N f(\Delta n)\int\limits_{\Delta n} {\cal D}\phi\,{\rm e}^{-S_\Omega[\phi]}}
+      \,,
+      \end{align}
+    mathematical_summary: The numerator and denominator use the same f(Δn) with the topological term removed from the action. Take Ω to infinity at finite N before the outer cutoff limit.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:09Z"
+  - id: "Ai:2024cnp#EQ-09"
+    kind: equation
+    title: Local insertion and exterior vacuum integral
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 599
+      line_end: 605
+      latex_label: "eq:O1"
+      snippet_sha256: c01058446a03d911d21877e7f70671e84d3b5d6ee33d2fb041c6912b6c443362
+    latex_verbatim: |-
+      \begin{align}
+      \label{eq:O1}
+       \langle {\cal O}_1\rangle= \lim_{N_1, N_2\to\infty \atop N_1, N_2\in \mathbbm N}
+       %\lim_{N_1\to\infty \atop N_1\in \mathbbm N}
+       \lim_{\Omega\to\infty}\frac{\sum\limits_{\Delta n_1=-N_1}^{N_1}\sum\limits_{\Delta n_2=-N_2}^{N_2} \!\!\!\! f(\Delta n_1+\Delta n_2)\int\limits_{\Delta n_1} {\cal D}\phi\,{\cal O}_1\,{\rm e}^{-S_{\Omega_1}[\phi]}\int\limits_{\Delta n_2} {\cal D}\phi\,{\rm e}^{-S_{\Omega_2}[\phi]}}{\sum\limits_{\Delta n_1=-N_1}^{N_1}\sum\limits_{\Delta n_2=-N_2}^{N_2} \!\!\!\! f(\Delta n_1+\Delta n_2)\int\limits_{\Delta n_1} {\cal D}\phi\,{\rm e}^{-S_{\Omega_1}[\phi]}\int\limits_{\Delta n_2} {\cal D}\phi\,{\rm e}^{-S_{\Omega_2}[\phi]}}
+      \,.
+      \end{align}
+    mathematical_summary: For fixed Δn₁ and Δn₂ only the Ω₁ integral contains the operator. The two regions share the weight f(Δn₁ + Δn₂).
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-03"
+      - "Ai:2024cnp#ASSUMP-04"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-04"
+      - "Ai:2024cnp#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:09Z"
+  - id: "Ai:2024cnp#EQ-10"
+    kind: equation
+    title: Cluster-compatible phase
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 609
+      line_end: 612
+      latex_label: "eq:ftheta"
+      snippet_sha256: 8ff0c945fe3309e257d6f7cbcecfea979e1b18d8e9c311a7bfdbbea30cf2a3a3
+    latex_verbatim: |-
+      \begin{align}
+      \label{eq:ftheta}
+       f(\Delta n_1+\Delta n_2)=f(\Delta n_1)f(\Delta n_2)\Rightarrow f(\Delta n)={\rm e}^{{\rm i} \Delta n \theta}\,.
+      \end{align}
+    mathematical_summary: Multiplicativity f(k+l) = f(k)f(l) together with the phase condition gives f(k) = exp(i k θ). The argument by itself does not choose an order of limits.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-04"
+      - "Ai:2024cnp#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:09Z"
+  - id: "Ai:2024cnp#EQ-11"
+    kind: equation
+    title: Reindexing the two cutoff sums
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 616
+      line_end: 620
+      latex_label: "eq:O1Omega"
+      snippet_sha256: c9aa1dfedbc9b621e8a74c7fd2aa7cb9ea8798160dc2fe83ffc8c587cabffc6a
+    latex_verbatim: "\\begin{align}\\label{eq:O1Omega}\n \\langle {\\cal O}_1\\rangle=&\\lim_{N_1, N\\to\\infty \\atop N_1,N\\in \\mathbbm N}\n %\\lim_{N\\to\\infty \\atop N\\in \\mathbbm N} \n \\lim_{\\Omega\\to\\infty}\\ \\frac{\\sum\\limits_{\\Delta n=-N}^N \\sum\\limits_{\\Delta n_1=-N_1}^{N_1} \\!\\!\\! f(\\Delta n)\\int\\limits_{\\Delta n_1} {\\cal D}\\phi\\,{\\cal O}_1\\,{\\rm e}^{-S_{\\Omega_1}[\\phi]}\\int\\limits_{\\Delta n_2=\\Delta n-\\Delta n_1} {\\cal D}\\phi\\,{\\rm e}^{-S_{\\Omega_2}[\\phi]}}{\\sum\\limits_{\\Delta n=-N}^N \\sum\\limits_{\\Delta n_1=-N_1}^{N_1} \\!\\!\\! f(\\Delta n)\\int\\limits_{\\Delta n_1} {\\cal D}\\phi\\,{\\rm e}^{-S_{\\Omega_1}[\\phi]}\\int\\limits_{\\Delta n_2=\\Delta n -\\Delta n_1} {\\cal D}\\phi\\,{\\rm e}^{-S_{\\Omega_2}[\\phi]}}\\,.\n\\end{align}"
+    mathematical_summary: The exterior winding becomes Δn − Δn₁, with cutoffs on Δn and Δn₁. Replacing a rectangular cutoff in the two subvolume labels changes the finite summation domain.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-03"
+      - "Ai:2024cnp#ASSUMP-04"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-04"
+      - "Ai:2024cnp#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:09Z"
+    notes: Equivalence upon cutoff removal requires control of the changed boundary terms.
+  - id: "Ai:2024cnp#EQ-12"
+    kind: equation
+    title: Exterior Bessel factor
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 622
+      line_end: 627
+      latex_label: "eq:O1Omega:Bessel"
+      snippet_sha256: 224be6069c1cde564af1aabc0d7576198ee7da6d1923a650b326137efd7abf7a
+    latex_verbatim: "\\begin{align}\n\\langle {\\cal O}_1\\rangle=&\\lim_{N_1, N\\to\\infty \\atop N_1,N\\in \\mathbbm N}\n %\\lim_{N\\to\\infty \\atop N\\in \\mathbbm N} \n \\lim_{\\Omega_2\\to\\infty} \\notag\\\\&\\hskip-.4cm\\frac{\\sum\\limits_{\\Delta n=-N}^N\\sum\\limits_{\\Delta n_1=-N_1}^{N_1} \\!\\!\\! f(\\Delta n)\\,I_{\\Delta n-\\Delta n_1}(2\\kappa\\Omega_2){(-1)^{N_f(\\Delta n-\\Delta n_1)}{\\rm e}^{{\\rm i}\\, \\alpha(\\Delta n-\\Delta n_1)}}\\int\\limits_{\\Delta n_1} {\\cal D}\\phi\\,{\\cal O}_1\\,{\\rm e}^{-S_{\\Omega_1}[\\phi]}}{\\sum\\limits_{\\Delta n=-N}^N\\sum\\limits_{\\Delta n_1=-N_1}^{N_1} \\!\\!\\! f(\\Delta n)\\,I_{\\Delta n-\\Delta n_1}(2\\kappa\\Omega_2){(-1)^{N_f(\\Delta n-\\Delta n_1)}{\\rm e}^{{\\rm i}\\, \\alpha(\\Delta n-\\Delta n_1)}}\\int\\limits_{\\Delta n_1} {\\cal D}\\phi\\,{\\rm e}^{-S_{\\Omega_1}[\\phi]}}\\,.\n\\label{eq:O1Omega:Bessel}\n\\end{align}"
+    mathematical_summary: For k = Δn − Δn₁ the exterior contribution is I_k(2κΩ₂)(−1)^(N_f k) exp(iαk). The real density κ excludes these explicit phases.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-01"
+      - "Ai:2024cnp#ASSUMP-03"
+      - "Ai:2024cnp#ASSUMP-04"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-01"
+      - "Ai:2024cnp#LIMIT-03"
+      - "Ai:2024cnp#LIMIT-04"
+      - "Ai:2024cnp#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:09Z"
+  - id: "Ai:2024cnp#EQ-13"
+    kind: equation
+    title: Finite-subvolume expectation with the exterior removed
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 634
+      line_end: 638
+      latex_label: "exp:val:local"
+      snippet_sha256: 7fa3018a6b66f45215b311f6eff668a7be3c5d70170636dd5a127d73278dce71
+    latex_verbatim: |-
+      \begin{align}
+      \label{exp:val:local}
+      \langle {\cal O}_1\rangle=&\frac{\sum\limits_{\Delta n_1=-\infty}^\infty \int\limits_{\Delta n_1} {\cal D}\phi\,{{(-1)^{-N_f\Delta n_1}{\rm e}^{-{\rm i} \, \alpha \Delta n_1}}}{\cal O}_1\,{\rm e}^{-S_{\Omega_1}[\phi]}}{\sum\limits_{\Delta n_1=-\infty}^\infty \int\limits_{\Delta n_1} {\cal D}\phi\,{{(-1)^{-N_f\Delta n_1}{\rm e}^{-{\rm i}\,\alpha    \Delta n_1}}}{\rm e}^{-S_{\Omega_1}[\phi]}}
+      \,.
+      \end{align}
+    mathematical_summary: The authors cancel a common exterior factor after the Ω₂ limit. The resulting local sums weight sector k by (−1)^(−N_f k) exp(−iαk), with no explicit θ.
+    notes: "This step needs control of the leading exterior sector sum as well as a nonzero local normalization. If the leading sum cancels, fixed-index asymptotics alone do not justify division."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-02"
+      - "Ai:2024cnp#ASSUMP-03"
+      - "Ai:2024cnp#ASSUMP-04"
+      - "Ai:2024cnp#ASSUMP-05"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-04"
+      - "Ai:2024cnp#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:10Z"
+  - id: "Ai:2024cnp#EQ-14"
+    kind: equation
+    title: Subvolume convolution of the sector partition functions
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 644
+      line_end: 646
+      latex_label: "eq:Zidentities"
+      snippet_sha256: ade6601bf5550f1afa7d4e1883a222d58b2a1975c09b54148352c423bfea42ac
+    latex_verbatim: |-
+      \begin{align}\label{eq:Zidentities}
+          Z_{\Delta n}(\Omega) = \sum_{\Delta n_1} Z_{\Delta n_1}(\Omega_1)Z_{\Delta n-\Delta n_1}(\Omega_2)\,.
+      \end{align}
+    mathematical_summary: The denominator factorization produces Z_k(Ω) = ∑_j Z_j(Ω₁) Z_(k−j)(Ω₂). The authors also use it outside their explicit dilute-gas calculation.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-03"
+      - "Ai:2024cnp#ASSUMP-04"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-04"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:10Z"
+  - id: "Ai:2024cnp#EQ-15"
+    kind: equation
+    title: Printed Bessel solution of the clustering identities
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 657
+      line_end: 659
+      latex_label: "eq:Zclustering"
+      snippet_sha256: 66ab5b00886354683427b993f27fa14eec06493c1a3fe9a721b5af916fb8b38b
+    latex_verbatim: |-
+      \begin{align}\label{eq:Zclustering}
+          Z_{\Delta n}(\Omega) = {\rm e}^{\ii(\theta+\alpha)}I_{\Delta n}(2\beta\Omega)\,,\quad \beta\equiv f_{\Delta n=1}(0)\in\mathbb{R}\,.
+      \end{align}
+    mathematical_summary: The paper prints a factor exp(i(θ + α)) times I_Δn(2βΩ), with β = f₁(0) real.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-06"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-13T13:52:10Z"
+    notes: Check the phase before formalization. L650 includes Δn in the exponent and L541 also has a sector sign, whereas L658 prints a sector-independent exponential.
   - id: "Ai:2024cnp#EQ-01"
     kind: equation
     title: "Infinite-volume-first topological sector sum Z[eta, bar_eta]"
