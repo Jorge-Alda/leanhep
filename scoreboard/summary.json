@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14T07:37:17Z",
-  "total_contributions": 20,
+  "generated_at": "2026-12-14T08:04:36Z",
+  "total_contributions": 21,
   "users": [
     {
       "github": "philip-soerensen-physics",
@@ -45,6 +45,27 @@
         "GPT-6.2-Sol (medium)",
         "claude-sonnet-5-5 (medium)",
         "gemini-4-neon (medium)"
+      ]
+    },
+    {
+      "github": "arossia94",
+      "total_points": 60,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 60,
+        "review": 0,
+        "audit": 0
+      },
+      "completed_tasks": 1,
+      "checkpoints": 0,
+      "reviews_done": 0,
+      "faults_found": 0,
+      "anomalies_approved": 0,
+      "models_used": [
+        "claude-opus-5-5 (unknown)"
       ]
     }
   ],
@@ -119,6 +140,29 @@
       ]
     },
     {
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "unknown",
+      "total_points": 60,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 60,
+        "review": 0,
+        "audit": 0
+      },
+      "completed_tasks": 1,
+      "verified_proofs_and_extensions": 1,
+      "reviews_done": 0,
+      "faults_found": 0,
+      "anomalies_approved": 0,
+      "checkpoints": 0,
+      "contributors": [
+        "arossia94"
+      ]
+    },
+    {
       "model": "claude-sonnet-5-5",
       "reasoning_effort": "medium",
       "total_points": 50,
@@ -169,12 +213,12 @@
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
-      "total_tasks": 33,
+      "total_tasks": 34,
       "open": 14,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 13,
+      "pending_review": 14,
       "needs_fix": 0,
       "completed": 6
     }

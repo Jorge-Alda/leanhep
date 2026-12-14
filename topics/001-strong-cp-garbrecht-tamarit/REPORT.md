@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-14T07:37:17Z`
+- **Last Generated:** `2026-12-14T08:04:36Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -16,8 +16,8 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Validity Limits (`LIMIT`) | 19 |
 | Formal Claims, Definitions & Extensions | 22 |
 | Proved / Partially Proved Claims (Pending Audit) | 1 |
-| Adversarially Audited / Extended Claims | 2 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `14 / 13 / 0 / 6` |
+| Adversarially Audited / Extended Claims | 3 |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `14 / 14 / 0 / 6` |
 
 ## 2. Locked Literature Sources
 
@@ -136,7 +136,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `Ai:2024vfa#EQ-05` | `equation` | [Ai:2024vfa (`torus.tex:L822-L826`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#ASSUMP-01`, `Ai:2024vfa#ASSUMP-02`, `Ai:2024vfa#ASSUMP-03` | [`parity_symmetry_physical`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean#L72) | 🔵 Formal Statement | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-01` | `equation` | [Ai:2025quf (`clearingcomment.tex:L150-L153`)](literature/Ai_2025quf/claims.yaml) | — | [`rotor_correlator_limit_first_susceptibility_pos`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L73) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
 | `Ai:2025quf#EQ-02` | `equation` | [Ai:2025quf (`clearingcomment.tex:L161-L164`)](literature/Ai_2025quf/claims.yaml) | — | [`rotor_finite_beta_integral_eq_and_tendsto_zero`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L48)<br>[`poisson`](../../LeanHEP/Topics/StrongCP/Extensions/T001_16.lean#L35) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2025quf#EQ-03` | `equation` | [Ai:2025quf (`clearingcomment.tex:L200-L202`)](literature/Ai_2025quf/claims.yaml) | — | [`chiral_potential_global_min_at_aligned_xi`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L109) | 🧪 Extended | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
+| `Ai:2025quf#EQ-03` | `equation` | [Ai:2025quf (`clearingcomment.tex:L200-L202`)](literature/Ai_2025quf/claims.yaml) | — | [`chiral_potential_global_min_at_aligned_xi`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L109)<br>[`chiral_aligned_xi_minimizer_unique_iff`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L211)<br>[`chiral_dashen_canted_vacua`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L511)<br>[`chiral_dashen_aligned_vacuum`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L570) | 🧪 Extended | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
 | `Ai:2025quf#ASSUMP-01` | `assumption` | [Ai:2025quf (`clearingcomment.tex:L177-L177`)](literature/Ai_2025quf/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#ASSUMP-02` | `assumption` | [Ai:2025quf (`clearingcomment.tex:L193-L198`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#LIMIT-01` | `validity_limit` | [Ai:2025quf (`clearingcomment.tex:L203-L203`)](literature/Ai_2025quf/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
@@ -145,11 +145,11 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `Ai:2025quf#LIMIT-03` | `validity_limit` | [Ai:2025quf (`clearingcomment.tex:L255-L256`)](literature/Ai_2025quf/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-04` | `equation` | [Ai:2025quf (`clearingcomment.tex:L180-L182`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-05` | `equation` | [Ai:2025quf (`clearingcomment.tex:L184-L189`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
-| `Ai:2025quf#EQ-06` | `equation` | [Ai:2025quf (`clearingcomment.tex:L204-L209`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01`, `Ai:2025quf#ASSUMP-02`, `Ai:2025quf#LIMIT-01`, `Ai:2025quf#LIMIT-02` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
+| `Ai:2025quf#EQ-06` | `equation` | [Ai:2025quf (`clearingcomment.tex:L204-L209`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01`, `Ai:2025quf#ASSUMP-02`, `Ai:2025quf#LIMIT-01`, `Ai:2025quf#LIMIT-02` | [`largeLambda_radicand_eq_zero_iff`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L820)<br>[`largeLambdaSineFormula_no_limit_at_pi`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L907)<br>[`chiral_dashen_canted_sine_branches`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L921) | 🧪 Extended | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-07` | `equation` | [Ai:2025quf (`clearingcomment.tex:L211-L213`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#CLAIM-01` | `claim` | [Ai:2025quf (`clearingcomment.tex:L214-L214`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01`, `Ai:2025quf#ASSUMP-02` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-08` | `equation` | [Ai:2025quf (`clearingcomment.tex:L215-L217`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
-| `Ai:2025quf#CLAIM-02` | `claim` | [Ai:2025quf (`clearingcomment.tex:L218-L218`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
+| `Ai:2025quf#CLAIM-02` | `claim` | [Ai:2025quf (`clearingcomment.tex:L218-L218`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01` | [`etaPrime_second_derivative`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L673)<br>[`etaPrimeMassSq_scaling`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L700)<br>[`heavyEigenvalue_sub_etaPrimeMassSq_bounds`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L759) | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-09` | `equation` | [Ai:2025quf (`clearingcomment.tex:L232-L241`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-03` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-10` | `equation` | [Ai:2025quf (`clearingcomment.tex:L243-L248`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-03` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-11` | `equation` | [Ai:2025quf (`clearingcomment.tex:L257-L261`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-03`, `Ai:2025quf#LIMIT-03` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
@@ -174,6 +174,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`R001-14`](tasks/R001-14.yaml) | `review` | `micro` | ⚪ Open | [`R001-14.yaml`](reviews/R001-14.yaml), [`R001_14.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_14.lean) | — |
 | [`R001-15`](tasks/R001-15.yaml) | `review` | `micro` | ⚪ Open | [`R001-15.yaml`](reviews/R001-15.yaml), [`R001_15.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_15.lean) | — |
 | [`R001-16`](tasks/R001-16.yaml) | `review` | `micro` | ⚪ Open | [`R001-16.yaml`](reviews/R001-16.yaml), [`R001_16.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_16.lean) | — |
+| [`R001-17`](tasks/R001-17.yaml) | `review` | `micro` | ⚪ Open | [`R001-17.yaml`](reviews/R001-17.yaml), [`R001_17.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_17.lean) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
 | [`T001-02`](tasks/T001-02.yaml) | `literature` | `micro` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
 | [`T001-03`](tasks/T001-03.yaml) | `literature` | `standard` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
@@ -190,7 +191,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-14`](tasks/T001-14.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`SubleadingRootOfUnityRatio.lean`](../../LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean) | — |
 | [`T001-15`](tasks/T001-15.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_15.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_15.lean) | — |
 | [`T001-16`](tasks/T001-16.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_16.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_16.lean) | Proved shifted and twisted Gaussian Poisson summation, the fixed-cutoff zero limit with a nonzero limiting denominator, and the nearest-image gap. Reduced the off-half-integer connected limit to two named analytic lemmas. _(@Jorge-Alda, `GPT-6.2-Sol`)_ |
-| [`T001-17`](tasks/T001-17.yaml) | `extension` | `standard` | ⚪ Open | [`T001_17.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean) | — |
+| [`T001-17`](tasks/T001-17.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_17.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean) | — |
 
 ## 5. Independent Adversarial Reviews
 
@@ -212,6 +213,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-14T07:51:57Z` | `T001-17` | `extension` | `complete` | @arossia94 | `claude-opus-5-5` (`unknown`) | Formalized and proved with 0 sorryAx in T001_17.lean (no large-/lambda/ approximation): exact uniqueness classification of the global minimum of V at xi = -theta-bar (unique mod 2pi iff at least two of f^2 B0 m_u, f^2 B0 m_d, 2/lambda/ f^4 are positive); exact Dashen-point (m_u = m_d, xi + theta-bar = pi) vacuum structure via a sum-of-squares identity, with exactly two distinct CP-violating canted vacua phi_u = phi_d = -theta-bar/2 +- arccos(B0 m/(4/lambda/ f^2)) for B0 m < 4/lambda/ f^2 and a unique aligned vacuum otherwise; canonical Hessian = mass matrix M^2, d^2V/dPhi_+^2 = m_eta'^2 = 8/lambda/ f^2 cos(xi - phi_u - phi_d) + B0(m_u cos u + m_d cos v) (a mass squared, kappa^2 scaling), Phi_+ eigenvector iff B0(m_u cos u - m_d cos v) = 0, exact eigenvalues and 0 <= mu_+ - m_eta'^2 <= D^2/(2K); and the non-removable Dashen-point 0/0 of EQ-06 (radicand zero iff m_u = m_d, cos s = -1; one-sided limits +-m, matching the two canted vacua as /lambda/ -> infinity). |
 | `2026-12-14T07:23:02Z` | `T001-16` | `extension` | `complete` | @Jorge-Alda | `GPT-6.2-Sol` (`medium`) | Proved the rotor Poisson identity and connected susceptibility limit, including divergence or exact cancellation at odd pi and the fixed-cutoff zero limit with a nonzero limiting denominator. Kernel audit passed with zero sorryAx. |
 | `2026-12-14T07:00:07Z` | `T001-16` | `checkpoint` | `checkpoint` | @Jorge-Alda | `GPT-6.2-Sol` (`medium`) | Proved shifted and twisted Gaussian Poisson summation, the fixed-cutoff zero limit with a nonzero limiting denominator, and the nearest-image gap. Reduced the off-half-integer connected limit to two named analytic lemmas. |
 | `2026-12-14T00:54:13Z` | `T001-15` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | Formalized and proved with 0 sorryAx in T001_15.lean: exact odd-root-of-unity classification and density of phaseWindowSum = 0, strict non-vanishing of M_2 and M_1/M_2 = -i tan(theta/2) on the failure locus, universal iterated limit 1 of the derivative ratio A_N, dense non-convergence (1 - 2i tan(theta/2) vs 1) of the shifted ratio B_N for all odd q >= 3, and the theta + pi shift for the sign-flipped regime. |
