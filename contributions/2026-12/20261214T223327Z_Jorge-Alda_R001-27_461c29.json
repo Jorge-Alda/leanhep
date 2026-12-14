@@ -1,0 +1,27 @@
+{
+  "id": "20261214T223327Z_Jorge-Alda_R001-27_461c29",
+  "task_id": "R001-27",
+  "reviewed_task_id": "T001-27",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-27] Certified T001-27 (analytic Bessel recurrence, fixed-index expansion, and fixed-theta Wirtinger right-handed insertion limit classification in Extensions/T001_27.lean). All theorems are sorry-free with standard axioms only, accurately establishing the exact iff characterization rightInsertion_limit_iff and odd_denominator_no_limit with all singular regimes (z=0, beta<=0, N=0, x<=0, q=0) properly guarded. Matches the locked Stage-1 back-translation and passes regular, odd-denominator, and zero-cutoff witnesses in R001_27.lean.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-27.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_27.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 137,
+  "created_at": "2026-12-14T22:33:27Z"
+}
