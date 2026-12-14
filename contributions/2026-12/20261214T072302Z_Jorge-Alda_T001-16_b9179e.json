@@ -1,0 +1,25 @@
+{
+  "id": "20261214T072302Z_Jorge-Alda_T001-16_b9179e",
+  "task_id": "T001-16",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Proved the rotor Poisson identity and connected susceptibility limit, including divergence or exact cancellation at odd pi and the fixed-cutoff zero limit with a nonzero limiting denominator. Kernel audit passed with zero sorryAx.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "GPT-6.2-Sol",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_16.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 19,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": true,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 53,
+  "created_at": "2026-12-14T07:23:02Z"
+}
