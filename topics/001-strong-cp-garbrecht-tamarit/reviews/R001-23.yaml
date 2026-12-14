@@ -1,0 +1,28 @@
+review_task_id: R001-23
+reviewed_task_id: T001-23
+reviewed_track: proof
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Thm_7 proves that for any Config, d : CanonicalGaugeParityData Config, fixed real alpha_eff, Psi : Config -> C, and sigma : C, assuming h : Fn_2 d alpha_eff Psi (sigma * exp(i * alpha_eff)) (which includes Psi != 0) and hGauge : forall A, Fn_1 d alpha_eff Psi (d.largeGaugeRep A) = Fn_1 d alpha_eff Psi A (without needing Function.Involutive d.parity), all three hold: (1) sigma = 1 or sigma = -1; (2) forall A, Fn_1 d alpha_eff Psi (d.parity A) = sigma * Fn_1 d alpha_eff Psi A; (3) forall A, Psi (d.parity A) = sigma * exp(-2 * i * alpha_eff * d.winding A) * Psi A. Exact scope: one-way implication for fixed parameters; proves no existence of states and no converse. No division-by-zero hazards; empty Config, Psi = 0, and sigma not in {1, -1} make h false (vacuous). hGauge is not needed for (1) but is strictly load-bearing for (2) and (3)."
+stage1_sha256: ffaa2b9114006d8cf21952e994c5cf77ce84528fc1169ebb99ec0d67c6378ff9
+stage1_locked_at: "2026-12-14T21:14:40Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T21:14:47Z"
+edge_cases_tested: "Stage-1 blind subagent back-translation locked (sha256 ffaa2b91...). Verified zero sorryAx and standard axioms only via leanhep-cli verify --task T001-23 --forbid-sorry. Proved three sorry-free witnesses in R001_23.lean exercising parity_symmetry_physical: (1) non-vacuity on odd U-invariant physical state sinPsi (sigma = -1) on Config = R for every real theta_eff, with nonzero phase-twisted parity value at x = 1/4; (2) non-involutive parity accommodated on Z x Fin 3 (cycle3Data) with U-invariant plane wave cycle3ConstPsi; (3) load-bearing hGauge check on Config = Z (intData) via twoPointOdd (sigma = -1), which satisfies HiddenParityEigenstate yet fails ordinary parity at n = 1. Confirmed no division-by-zero hazards and honest claims.yaml statuses (Ai:2024vfa#EQ-05 = proved, ASSUMP-03 = encoded_as_hypothesis)."
+summary: "Certified T001-23 (proof of parity_symmetry_physical in PhysicalParityEigenstates.lean). The sorry-free proof derives sigma in {1, -1}, Psi'(P A) = sigma * Psi' A, and Psi(P A) = sigma * exp(-2*i*theta_eff*W[A]) * Psi A for any nonzero hidden-parity eigenstate with U-invariant primed functional, without needing involutive parity. Matches the locked Stage-1 blind back-translation and Ai:2024vfa#EQ-05 (torus.tex L822-826), uses only standard axioms, keeps ASSUMP-03 honestly encoded_as_hypothesis, and passes odd-physical, non-involutive, and load-bearing hGauge witnesses in R001_23.lean."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_23.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_23.primed_sinPsi
+  - LeanHEP.Topics.StrongCP.Audits.R001_23.r001_23_nonvacuous_odd_physical
+  - LeanHEP.Topics.StrongCP.Audits.R001_23.r001_23_no_involution_needed
+  - LeanHEP.Topics.StrongCP.Audits.R001_23.r001_23_hGauge_load_bearing
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T21:20:20Z"
