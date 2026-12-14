@@ -41,12 +41,13 @@ items:
       latex_label: null
       snippet_sha256: 4edbc8a1ffa1ae0b67e2d6e1bf81180824d33f56d19d315dd85f60a0f385ebe1
     latex_verbatim: "be the set pertaining to these three-faces on which $U_4$ is defined corresponding to Eq.~(\\ref{transition:cube}). We can conclude that $U_4(\\mathbf y)=\\mathbbm 1$ for $\\mathbf y\\in \\partial F_4$ because of the periodicity of the gauge potential in the spatial directions that is assumed here. Therefore, we can identify the points in $\\partial F_4$ so that in this sense, the three-face is homeomorphic with $S^3$. Now given the winding number"
-    mathematical_summary: In the chosen representative U₄ is constant on ∂F₄. Collapsing this boundary identifies the domain for the winding map with S³.
+    mathematical_summary: "The quotient F₄/∂F₄ is homeomorphic to S³. The transition U₄ descends to that quotient exactly when it is constant on ∂F₄. Spatial periodicity alone does not impose this condition."
     assumptions:
       - "Ai:2024vfa#ASSUMP-04"
     validity_limits: []
     formalization_status: extracted
     lean_refs: []
+    notes: "ANOM-001-09 gives a spatially periodic temporal-gauge interpolation with a varying boundary transition. Smooth periodic maps also have an integer degree on T³."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -191,6 +192,7 @@ items:
     validity_limits: []
     formalization_status: extracted
     lean_refs: []
+    notes: "At L373 the identity value of U₄ on the boundary is a separate restriction, made explicit at L378. Identity spatial transitions alone give periodicity. See ANOM-001-09."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -386,11 +388,12 @@ items:
       \label{CS:diff}
       W[\mathbf A^\prime]-W[\mathbf A]=\nu(U;S)-\frac{{\rm i}}{8\pi^2}\varepsilon_{ijk}\int_{S}{\rm d}^3x\,\partial_j{\rm tr}\left[A_k(\partial_i U) U^{-1}\right]\,.
       \end{align}
-    mathematical_summary: "The difference W[A′] − W[A] is the winding ν(U;S) minus a surface divergence. Dropping this term requires boundary information."
+    mathematical_summary: "Line 258 prints a winding term minus a divergence. The finite rule at L253 mixes conventions. Using the transition of L194–195 and L204 gives the winding plus i/(8π²) times the displayed integrated divergence in the same orientation."
     assumptions: []
     validity_limits: []
     formalization_status: extracted
     lean_refs: []
+    notes: "ANOM-001-09 exhibits a shift of −1/2 at winding zero under the printed rule and zero using A′ = U⁻¹ A U + i U⁻¹ dU. Apply the same convention at L389. See notes/ANOM-001-09.md and reports/ANOM-001-09.tex."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -408,13 +411,14 @@ items:
       latex_label: null
       snippet_sha256: 8fa3d1409eeebde6af27728c48fce65356d17d8eada8f3407d29053adda65be6
     latex_verbatim: "Substituting $U=U_4$ and $S=F_4$, this is the difference between the Chern--Simons numbers that flows through the three-faces at $x_4=0$ and $x_4=a_4$. As we have made use of the gauge freedom so that $U_4$ is constant on $\\partial F_4$ and that $\\mathbf A$ is periodic on $F_4$, ${\\rm tr} [A_k (\\partial_i U_4)U^{-1}_4]$ is periodic on $F_4$ and the integral vanishes by Gauß' theorem. Furthermore, the Chern--Simons flux through the remaining faces vanishes and $\\nu(U_4,F_4)\\in \\mathbbm Z$. Hence, using Eq.~(\\ref{total:divergence}), we recognize that $\\Delta n=W[\\mathbf A^\\prime]-W[\\mathbf A]\\in\\mathbbm Z$, i.e. Eq.~(\\ref{topo:quant:torus}) holds. Since Eq.~(\\ref{topo:quant:torus}) is manifestly gauge invariant, we can change the above construction to general gauges without changing this result."
-    mathematical_summary: Spatial periodicity cancels the side fluxes and the total divergence. In this representative the remaining difference in W equals the integer winding of U₄. The four-dimensional charge is gauge invariant.
+    mathematical_summary: "With the consistent transition convention and smooth spatially periodic fields and transition, opposite faces cancel the surface terms. The remaining shift equals the integer winding of the temporal transition."
     assumptions:
       - "Ai:2024vfa#ASSUMP-04"
       - "Ai:2024vfa#ASSUMP-05"
     validity_limits: []
     formalization_status: extracted
     lean_refs: []
+    notes: "The quantization argument uses the corrected finite transformation in ANOM-001-09. This leaves the abstract winding-shift hypothesis in the parity calculation unchanged."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -524,6 +528,7 @@ items:
       - "Ai:2024vfa#LIMIT-01"
     formalization_status: extracted
     lean_refs: []
+    notes: "For the unit winding action, use the same transformation at L389 as in L194–195. The printed shorthand has the mixed convention tested in ANOM-001-09."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
