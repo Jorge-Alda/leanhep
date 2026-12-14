@@ -836,6 +836,6 @@ def poisson_provenance : ProvenanceRecord where
     lineStart := 161
     lineEnd := 164
   }
-  signedBy := ⟨"Jorge-Alda", "GPT-6", .unknown⟩
+  signedBy := ⟨"Jorge-Alda", "GPT-6.2-Sol", .medium⟩
 
 end LeanHEP.Topics.StrongCP.RotorPoisson
