@@ -22,10 +22,14 @@ items:
     assumptions: []
     validity_limits: []
     formalization_status: statement_ready
-    notes: "The linked theorem assumes the displayed contact and smooth terms. For fixed winding and fixed window length, the scalar expression with one contact contribution tends to a strictly positive constant when m > 0. Deriving the distributional identity remains separate."
+    notes: "T001-11 assumes the displayed contact and smooth terms. For fixed winding and fixed window length, the scalar expression with one contact contribution tends to a strictly positive constant when m > 0. T001-32 integrates the given contact term as a Dirac measure. A closed window counts the atom once exactly when it contains the insertion time, including either endpoint. At insertion time zero the rightmost quarter contains only the smooth contribution. Deriving the distributional identity remains separate."
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
         declaration: LeanHEP.Topics.StrongCP.rotor_correlator_limit_first_susceptibility_pos
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_32.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorWindow.integral_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_32.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorWindow.right_quarter
     extracted_by:
       github: Jorge-Alda
       model: Gemini 4 Carbon
@@ -43,13 +47,15 @@ items:
       latex_label: null
       snippet_sha256: 8a42bf47f5f881fa49be823d42d10a7db60a4de28dafe5d75f1babb1ca106ad5
     latex_verbatim: "\\begin{align}\n    \\int_{-\\beta/2}^{\\beta/2}\\d\\tau\\, F(\\tau,0;\\beta)= \\frac{(\\phi_+-\\phi_-)^2}{4\\pi^2\\beta}\\,.\n\\end{align}\nFor periodic boundary conditions $\\phi_+-\\phi_-=2\\pi\\Delta n$ one would  recover the result $\\Delta n^2/\\beta$ used in Refs.~\\cite{Benabou:2025viy,Albandea:2024fui}. However, with this procedure, the result does not correspond to the integral of a vacuum correlator as in the fundamental definition of Eq.~\\eqref{eq:chi_canonical_quantization} because $F(\\tau,0;\\beta)$ only matches the vacuum correlator for $\\beta\\rightarrow\\infty$. Therefore, the zero susceptibility quoted in Refs.~\\cite{Benabou:2025viy,Albandea:2024fui} is a consequence of not using its correct definition in the ground state with an infinite time interval.  Once the definition in terms of the ground state correlator in Eq.~\\eqref{eq:chi_canonical_quantization} is used, the result is nonzero. When extrapolating this result to QCD, the contradictions purported in Ref.~\\cite{Benabou:2025viy} with the current algebra results from Refs.~\\cite{Witten:1979vv,Veneziano:1979ec} and the mass of the $\\eta^\\prime$-meson disappear. We shall note that the former results are derived in terms of ground state correlators, and that is why one should use a definition of the topological susceptibility in terms of the same. "
-    mathematical_summary: "Integrating F(tau, 0; beta) over [-beta/2, beta/2] at finite beta cancels the 1/(4 pi^2 m) contact term against -beta/(4 pi^2 beta m), leaving Delta n^2 / beta -> 0."
+    mathematical_summary: "For m > 0 and β > 0, integrating F(τ,0;β) over [−β/2,β/2] cancels the contact term against the constant background, leaving Δφ²/(4π²β). For periodic displacement Δφ = 2πΔn this is Δn²/β, which tends to zero at fixed winding as β grows."
     assumptions: []
     validity_limits: []
     formalization_status: statement_ready
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
         declaration: LeanHEP.Topics.StrongCP.rotor_finite_beta_integral_eq_and_tendsto_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_32.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorWindow.full_window
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_16.lean
         declaration: LeanHEP.Topics.StrongCP.RotorPoisson.poisson
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_24.lean

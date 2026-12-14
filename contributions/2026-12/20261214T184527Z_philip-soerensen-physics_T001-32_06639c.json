@@ -1,0 +1,25 @@
+{
+  "id": "20261214T184527Z_philip-soerensen-physics_T001-32_06639c",
+  "task_id": "T001-32",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Integrate the given Dirac and smooth terms on closed windows and recover the full finite-time formula for arbitrary endpoint displacement.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_32.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 3,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 119,
+  "created_at": "2026-12-14T18:45:27Z"
+}
