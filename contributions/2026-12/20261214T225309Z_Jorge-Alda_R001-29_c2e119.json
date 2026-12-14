@@ -1,0 +1,27 @@
+{
+  "id": "20261214T225309Z_Jorge-Alda_R001-29_c2e119",
+  "task_id": "R001-29",
+  "reviewed_task_id": "T001-29",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-29] Certified T001-29 (periodic SU(2) Pauli-matrix counterexample, exact-form transgression, and periodic face cancellation in Extensions/T001_29.lean). All theorems are sorry-free with standard axioms only, accurately establishing the -1/2 non-integer shift under the mixed convention vs 0 under the consistent transition convention, plus periodic_shift under explicit smoothness, invertibility, mixed-partial, integrability, and face-matching hypotheses. Matches the locked Stage-1 back-translation, keeps Ai:2024vfa#EQ-06/#CLAIM-01 honestly partially_proved, and passes convention-separation, positive-volume non-vacuity, and scaling witnesses in R001_29.lean.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-29.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_29.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 139,
+  "created_at": "2026-12-14T22:53:09Z"
+}
