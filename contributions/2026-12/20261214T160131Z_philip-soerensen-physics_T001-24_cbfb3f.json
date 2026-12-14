@@ -1,0 +1,25 @@
+{
+  "id": "20261214T160131Z_philip-soerensen-physics_T001-24_cbfb3f",
+  "task_id": "T001-24",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Classify the beta-first limit for every fixed symmetric cutoff and real twist and shift with nonzero real mass. Prove eventual denominator nonvanishing, the exact nonzero complex linear coefficient at phase zeros, divergence in norm and the reduced odd-denominator progression.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_24.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 17,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 91,
+  "created_at": "2026-12-14T16:01:31Z"
+}
