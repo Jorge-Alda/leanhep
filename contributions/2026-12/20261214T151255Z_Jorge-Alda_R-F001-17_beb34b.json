@@ -1,0 +1,27 @@
+{
+  "id": "20261214T151255Z_Jorge-Alda_R-F001-17_beb34b",
+  "task_id": "R-F001-17",
+  "reviewed_task_id": "F001-17",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-17] Certified F001-17 (fix for R001-17 summary_drift on T001-17). The blind subagent Stage-1 back-translation matches the F001-17 summary, T001_17.lean docstrings, reports/T001-17.tex, and claims.yaml notes: heavyEigenvalue_sub_etaPrimeMassSq_regimes proves the exact K-trichotomy for the gap sqrt(D^2+K^2)-K (0<=gap<=D^2/(2K) for K>0, gap=|D| for K=0, D^2/(2K)<=0<gap for K<0), and chiral_dashen_sin_ne_zero_iff proves the exact undivided B0*m < 4*|lambda|*f_pi^2 dichotomy (including equality and |lambda|=0). All theorems compile sorry-free with standard axioms only, and R_F001_17.lean provides concrete non-vacuity and boundary witnesses across all regimes.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-17.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R_F001_17.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 7,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 68,
+  "created_at": "2026-12-14T15:12:55Z"
+}

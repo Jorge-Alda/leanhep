@@ -1,0 +1,25 @@
+{
+  "id": "20261214T071535Z_Jorge-Alda_T001-16_2a0ded",
+  "task_id": "T001-16",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Proved shifted and twisted Gaussian Poisson summation, the positive connected susceptibility limit off odd pi, the divergence or exact cancellation at odd pi, and the zero fixed-cutoff limit where the limiting denominator is nonzero.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "GPT-6.2-Sol",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_16.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 19,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": true,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 53,
+  "created_at": "2026-12-14T07:15:35Z"
+}
