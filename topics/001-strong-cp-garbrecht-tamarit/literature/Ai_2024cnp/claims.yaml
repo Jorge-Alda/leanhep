@@ -698,7 +698,21 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:10Z"
-    notes: "Check the phase before formalization. L650 includes Δn in the exponent and L541 also has a sector sign, whereas L658 prints a sector-independent exponential. T001-30 finding (LeanHEP/Topics/StrongCP/Extensions/T001_30.lean): for any real g satisfying SubvolumeConvolution g and nonzero at some (n, Omega >= 0), constant scaling c*g is convolution-consistent iff c in {0,1}; hence the printed sector-independent factor e^{i(theta+alpha)} is consistent iff theta+alpha in 2*pi*Z, while the sector-dependent factor e^{i(theta+alpha)*Delta n} is consistent for all theta+alpha (parity-free twist theorem). Only this phase-consistency classification is proved; the Bessel convolution/identity in EQ-15 itself is not derived, hence partially_proved (not proved)."
+    notes: |-
+      In a working copy, restore the sector index from L650 in L658 using
+      topics/001-strong-cp-garbrecht-tamarit/reports/R001-30.tex (replaces L657–660).
+      Use exp(i(θ+α)Δn) I_Δn(2βΩ). At the same angles, matching the extra
+      (−1)^Δn in L541 requires β = −κ in this convention, by integer-order Bessel
+      parity. This sign comparison concerns L541 only.
+      T001-30 (LeanHEP/Topics/StrongCP/Extensions/T001_30.lean) assumes a real g
+      satisfying SubvolumeConvolution. For g nonzero somewhere at Ω ≥ 0, the
+      admissible complex constants multiplying g are exactly 0 and 1. Thus the
+      printed constant exp(i(θ+α)) works iff θ+α ∈ 2πℤ. If g vanishes throughout
+      that domain, every constant works. The sector twist exp(i(θ+α)Δn) preserves
+      and reflects the law at every real angle without requiring parity.
+      R001-30 checks this distinction on asymmetric weights. The partial status
+      covers phase consistency only. The Bessel solution and its uniqueness
+      remain outside this proof.
   - id: "Ai:2024cnp#EQ-01"
     kind: equation
     title: "Infinite-volume-first topological sector sum Z[eta, bar_eta]"
