@@ -1,0 +1,27 @@
+review_task_id: R001-22
+reviewed_task_id: T001-22
+reviewed_track: proof
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Thm_5 (private) rewrites Fn_1 d alpha_eff Psi (d.parity A) = sigma * Fn_1 d alpha_eff Psi B into Psi (d.parity A) = sigma * exp(-i * alpha_eff * (d.winding B + d.winding A)) * Psi B using only d.winding_parity and exp != 0. Thm_6 proves that for any Config, d : CanonicalGaugeParityData Config, fixed real alpha_eff, Psi : Config -> C, sigma : C, and A : Config, assuming hP : Function.Involutive d.parity and h : Fn_2 d alpha_eff Psi (sigma * exp(i * alpha_eff)) (which includes Psi != 0), we have Psi (d.parity A) = sigma * exp(-i * alpha_eff * (1 + 2 * d.winding A)) * Psi (d.largeGaugeRep A), via Thm_4, Thm_5 with B = d.largeGaugeRep A, and d.winding_shift. Exact scope: one-way implication for fixed parameters; no existence of eigenstates proved. No division-by-zero hazards. Empty Config, Psi = 0, and sigma not in {1, -1} (including sigma = 0) make h unsatisfiable (vacuous); hP is load-bearing to rewrite via Thm_4."
+stage1_sha256: ea066a402f3bd63eef8cc8588ed378abac30485703c96238f90a6493423d1ded
+stage1_locked_at: "2026-12-14T21:06:26Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T21:06:31Z"
+edge_cases_tested: "Stage-1 blind subagent back-translation locked (sha256 ea066a40...). Verified zero sorryAx and standard axioms only via leanhep-cli verify --task T001-22 --forbid-sorry. Proved three sorry-free witnesses in R001_22.lean exercising parity_general: (1) non-vacuity & unit-offset verification on Config = Z (intData) via non-U-invariant odd state twoPointOdd (sigma = -1) at n = 0; (2) non-integer winding x = 1/4 at root-of-unity angle theta_eff = 2*pi/3 on Config = R (realData); (3) load-bearing hP : Function.Involutive d.parity check on Z x Fin 3 (cycle3Data) where cycle3Psi is a HiddenParityEigenstate with eigenvalue exp(i*theta_eff) yet parity_general fails at (0, 2). Confirmed no division-by-zero hazards and honest claims.yaml statuses (Ai:2024vfa#EQ-04 = proved, explicitly noting (UP)^2=1 and P^2=1 give (PUP)^-1=U)."
+summary: "Certified T001-22 (proof of parity_general in PhysicalParityEigenstates.lean). The sorry-free proof derives Psi(P A) = sigma * exp(-i * theta_eff * (1 + 2 * W[A])) * Psi(U A) for any nonzero hidden-parity eigenstate with involutive spatial parity P, via primed_parity_relations, parity_phase, and d.winding_shift. Matches the locked Stage-1 blind back-translation and Ai:2024vfa#EQ-04 (torus.tex L818-820), uses only standard axioms, keeps claims.yaml statuses honest, and passes unit-offset, non-integer winding, and load-bearing hP witnesses in R001_22.lean."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_22.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_22.r001_22_nonvacuous_unit_offset
+  - LeanHEP.Topics.StrongCP.Audits.R001_22.r001_22_noninteger_winding_root_of_unity
+  - LeanHEP.Topics.StrongCP.Audits.R001_22.r001_22_hP_load_bearing
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T21:12:10Z"

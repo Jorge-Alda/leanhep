@@ -1,0 +1,27 @@
+{
+  "id": "20261214T211210Z_Jorge-Alda_R001-22_7e99c1",
+  "task_id": "R001-22",
+  "reviewed_task_id": "T001-22",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-22] Certified T001-22 (proof of parity_general in PhysicalParityEigenstates.lean). The sorry-free proof derives Psi(P A) = sigma * exp(-i * theta_eff * (1 + 2 * W[A])) * Psi(U A) for any nonzero hidden-parity eigenstate with involutive spatial parity P, via primed_parity_relations, parity_phase, and d.winding_shift. Matches the locked Stage-1 blind back-translation and Ai:2024vfa#EQ-04 (torus.tex L818-820), uses only standard axioms, keeps claims.yaml statuses honest, and passes unit-offset, non-integer winding, and load-bearing hP witnesses in R001_22.lean.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-22.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_22.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 109,
+  "created_at": "2026-12-14T21:12:10Z"
+}
