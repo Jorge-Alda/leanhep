@@ -1,0 +1,32 @@
+review_task_id: R001-24
+reviewed_task_id: T001-24
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For any fixed N : Nat and m, s, t : Real with m != 0 (setting theta = 2*pi*t), the normalized second cumulant-like quantity Fn_2 N m s t beta = (Fn_1(2)/Fn_1(0) - (Fn_1(1)/Fn_1(0))^2) * beta^(-1) exhibits a sharp dichotomy as beta -> +inf determined solely by whether phaseWindowSum (2*pi*t) N vanishes: it tends to 0 iff phaseWindowSum (2*pi*t) N != 0, and its norm tends to +inf iff phaseWindowSum (2*pi*t) N = 0 (with Fn_1 N 0 m s t beta eventually nonzero in both cases). Whenever phaseWindowSum (2*pi*t) N = 0, Fn_2 N m s t beta / beta -> Fn_4 N m s (2*pi*t) = -(moment1 (2*pi*t) N)^2 / (4*pi^4*m^2*(moment2 (2*pi*t) N + 2*s*moment1 (2*pi*t) N)^2), which is nonzero for all s : Real (with Fn_3 = moment2 + 2*s*moment1 != 0). For rational t = p/q with p : Int, odd q >= 3, and gcd(p, q) = 1, norm divergence occurs iff exists k : Nat, N = q*k + (q - 1)/2, in which case moment1, moment2, Fn_3, and Fn_4 are all nonzero and the exact linear slope Fn_4 holds. Degenerate cases: m = 0 collapses Fn_1 to constant and triggers Lean a/0 = 0 on the zero locus (properly excluded by m != 0 in Thm_10..Thm_17); all theorems hold N fixed as beta -> +inf and depend on upstream definitions/lemmas in BlindUpstreamDefs."
+stage1_sha256: 2d9ee1e016592e8712ca5bbe04dcfd3ab75b75d2ac043e8037d7c0dc4e31f927
+stage1_locked_at: "2026-12-14T17:44:17Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T17:44:23Z"
+edge_cases_tested: "Tested periodic twist theta=0 (N=1, m=1, s=0: phaseWindowSum=3 != 0, susceptibility -> 0), odd-denominator root of unity theta=2pi/3 at N=1 (phaseWindowSum=0, Z eventually nonzero, exact slope 3/(4pi^4), norm -> +inf), nonzero shift s=1/2 at theta=2pi/3 (complex slope with negative real part -3/(32pi^4) and nonzero imaginary part 3*sqrt(3)/(32pi^4)), zero-mass degeneracy m=0 (Z=0 and susceptibility=0 identically via Lean a/0=0, confirming hm: m != 0 is essential), numerical grid fuzzer across N=1..12, and claims.yaml status honesty (Ai:2025quf#EQ-02 remains statement_ready)."
+summary: "Certified T001-24 via two-stage blind adversarial review with a context-isolated Blind Math Worker subagent. All 17 declarations in T001_24.lean compile with zero sorryAx, faithfully match the task specification and public contribution summary, and preserve honest statement_ready status on Ai:2025quf#EQ-02. Formal witness R001_24.lean proves non-vacuity of both dichotomy branches, genuinely complex negative-real-part slope at s=1/2, and necessity of m != 0."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_24.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_24.sectorWindow_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_24.phaseWindowSum_zero_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_24.phaseExp_two_pi_div_three_add_inv
+  - LeanHEP.Topics.StrongCP.Audits.R001_24.moment1_two_pi_div_three_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_24.moment2_two_pi_div_three_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_24.r001_24_nonvacuity_dichotomy
+  - LeanHEP.Topics.StrongCP.Audits.R001_24.r001_24_nonzero_shift_complex_slope
+  - LeanHEP.Topics.StrongCP.Audits.R001_24.r001_24_zero_mass_degeneracy
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T17:52:30Z"
