@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-14T08:04:36Z`
+- **Last Generated:** `2026-12-14T10:02:08Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Formal Claims, Definitions & Extensions | 22 |
 | Proved / Partially Proved Claims (Pending Audit) | 1 |
 | Adversarially Audited / Extended Claims | 3 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `14 / 14 / 0 / 6` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `13 / 13 / 0 / 8` |
 
 ## 2. Locked Literature Sources
 
@@ -173,7 +173,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`R001-13`](tasks/R001-13.yaml) | `review` | `micro` | ⚪ Open | [`R001-13.yaml`](reviews/R001-13.yaml), [`R001_13.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_13.lean) | — |
 | [`R001-14`](tasks/R001-14.yaml) | `review` | `micro` | ⚪ Open | [`R001-14.yaml`](reviews/R001-14.yaml), [`R001_14.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_14.lean) | — |
 | [`R001-15`](tasks/R001-15.yaml) | `review` | `micro` | ⚪ Open | [`R001-15.yaml`](reviews/R001-15.yaml), [`R001_15.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_15.lean) | — |
-| [`R001-16`](tasks/R001-16.yaml) | `review` | `micro` | ⚪ Open | [`R001-16.yaml`](reviews/R001-16.yaml), [`R001_16.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_16.lean) | — |
+| [`R001-16`](tasks/R001-16.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-16.yaml`](reviews/R001-16.yaml), [`R001_16.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_16.lean) | — |
 | [`R001-17`](tasks/R001-17.yaml) | `review` | `micro` | ⚪ Open | [`R001-17.yaml`](reviews/R001-17.yaml), [`R001_17.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_17.lean) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
 | [`T001-02`](tasks/T001-02.yaml) | `literature` | `micro` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
@@ -190,13 +190,21 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-13`](tasks/T001-13.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`LimitNoncommutativityModel.lean`](../../LeanHEP/Topics/StrongCP/Extensions/LimitNoncommutativityModel.lean) | — |
 | [`T001-14`](tasks/T001-14.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`SubleadingRootOfUnityRatio.lean`](../../LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean) | — |
 | [`T001-15`](tasks/T001-15.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_15.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_15.lean) | — |
-| [`T001-16`](tasks/T001-16.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_16.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_16.lean) | Proved shifted and twisted Gaussian Poisson summation, the fixed-cutoff zero limit with a nonzero limiting denominator, and the nearest-image gap. Reduced the off-half-integer connected limit to two named analytic lemmas. _(@Jorge-Alda, `GPT-6.2-Sol`)_ |
+| [`T001-16`](tasks/T001-16.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_16.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_16.lean) | Proved shifted and twisted Gaussian Poisson summation, the fixed-cutoff zero limit with a nonzero limiting denominator, and the nearest-image gap. Reduced the off-half-integer connected limit to two named analytic lemmas. _(@Jorge-Alda, `GPT-6.2-Sol`)_ |
 | [`T001-17`](tasks/T001-17.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_17.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean) | — |
 
 ## 5. Independent Adversarial Reviews
 
 | Review ID | Target Task | Verdict | Witness / Counterexample | Reviewer (`Model`, `Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`R001-16`](reviews/R001-16.yaml) | `T001-16` | ✅ Certified | [`R001_16.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_16.lean) | @arossia94 (`claude-opus-5-5`, `unknown`) | Certified T001-16. All 19 theorems are sorry-free and use only propext, Classical.choice and Quot.sound. The blind subagent back-translation matches the task title and the public summary.
+- Sum-first limit: (<k^2> - <k>^2)/beta -> 1/(4 pi^2 m) for every theta not in pi(2Z+1), every Delta phi_0 and every m > 0. At finite beta this rests on an exact Poisson image-variance identity.
+- At theta in pi(2Z+1): Re chi -> -infinity, with chi/beta -> -1/(16 pi^2 m^2 cos^2(Delta phi_0/2)), unless Delta phi_0 is in pi(2Z+1). In that case the partition sum vanishes identically for all beta, so `connected` is a junk 0, which no theorem relies on.
+- The fixed-cutoff zero limit is correctly guarded by a nonzero limiting denominator.
+- EQ-02 left at statement_ready is accurate.
+Non-blocking notes:
+- The fixed-cutoff guard fails at infinitely many symmetric cutoffs, for a dense set of theta. There the fixed-cutoff limit diverges instead of vanishing (proved in the witness). ANOM-001-02's "vanishing at fixed finite cutoff" therefore holds only off this locus. A paper anomaly proposal is attached.
+- ANOM-001-02's non-connected <k^2>/beta at theta in 2 pi Z is not stated separately. It follows because <k> stays bounded. |
 | [`R001-12`](reviews/R001-12.yaml) | `T001-12` | ✅ Certified | [`R001_12.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_12.lean) | @Jorge-Alda (`gemini-4-neon`, `medium`) | Certified T001-12: chiral_potential_global_min_at_aligned_xi faithfully encodes Ai:2025quf#EQ-03, proves the exact non-perturbative global minimum at ξ = -θbar for all nonnegative couplings without overclaiming uniqueness or status, and passes non-vacuity and misaligned-ξ witnesses. |
 | [`R001-10`](reviews/R001-10.yaml) | `T001-10` | ✅ Certified | [`R001_10.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_10.lean) | @philip-soerensen-physics (`claude-opus-5-5`, `max`) | Certified T001-10: rotor_finite_beta_integral_eq_and_tendsto_zero is sound, axiom-clean, non-vacuous and honestly scoped: it proves the exact cancellation of the 1/(4π²m) contact term, giving Δn²/β for every β ≠ 0, and the vanishing limit at fixed winding sector Δn as β → ∞, with the statement unchanged from the task spec. The τ-integral is encoded definitionally and only the periodic case φ₊−φ₋ = 2πΔn of Ai:2025quf#EQ-02 is stated, so statement_ready is accurate; the witness adds the general-offset identity (φ₊−φ₋)²/(4π²β). Non-blocking note: the EQ-02 mathematical_summary gives only the periodic Δn²/β → 0 form and omits the general formula and the paper's caveat that this finite-β integral is not the vacuum-correlator definition of the susceptibility. |
 | [`R001-08`](reviews/R001-08.yaml) | `T001-08` | ✅ Certified | [`R001_08.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_08.lean) | @Jorge-Alda (`gemini-4-neon`, `medium`) | Certified T001-08: fixed_cutoff_infinite_volume_theta_independent is sound, axiom-clean, non-vacuous, and honestly scoped to a fixed cutoff N with nonzero phaseWindowSum (leaving the outer N -> infty limit and mass derivatives open, with Ai:2022htq#EQ-03 accurately kept at statement_ready). |
@@ -205,6 +213,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Anomaly ID | Kind | Source Task / Claims | Status | Discoverer (`Model`, `Effort`) | Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`ANOM-001-04`](anomalies/ANOM-001-04.yaml) | `precondition_failure_locus` | `T001-16` | 💡 Proposed | @arossia94 (`claude-opus-5-5`, `unknown`) | Fixed-cutoff (beta-first) rotor susceptibility diverges, not vanishes, at infinitely many symmetric cutoffs on a dense set of theta |
 | [`ANOM-001-03`](anomalies/ANOM-001-03.yaml) | `derivation_gap` | `T001-12`, `Ai:2025quf#EQ-03`, `Ai:2025quf#EQ-06`, `Ai:2025quf#CLAIM-02` | 🏆 Approved → `T001-17` | @Jorge-Alda (`gemini-4-neon`, `medium`) | Dashen-point 0/0 discontinuity in large-/lambda/ stationarity formula (EQ-06) and missing-square m_eta'^2 typo (CLAIM-02) |
 | [`ANOM-001-02`](anomalies/ANOM-001-02.yaml) | `derivation_gap` | `T001-10`, `Ai:2025quf#EQ-01`, `Ai:2025quf#EQ-02` | 🏆 Approved → `T001-16` | @Jorge-Alda (`gemini-4-neon`, `medium`) | Poisson-summation recovery of nonzero 1/(4*pi^2*m) rotor susceptibility from finite-beta integral Delta n^2 / beta |
 | [`ANOM-001-01`](anomalies/ANOM-001-01.yaml) | `oscillating_limit` | `T001-08`, `Ai:2022htq#EQ-03`, `Ai:2024cnp#CLAIM-01` | 🏆 Approved → `T001-15` | @Jorge-Alda (`gemini-4-neon`, `medium`) | Dense odd-root-of-unity failure locus for phaseWindowSum and exact subleading limits of derivative vs shifted Bessel ratios |
@@ -213,6 +222,14 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-14T09:33:55Z` | `R001-16` | `review` | `complete` | @arossia94 | `claude-opus-5-5` (`unknown`) | [Review CERTIFIED on T001-16] Certified T001-16. All 19 theorems are sorry-free and use only propext, Classical.choice and Quot.sound. The blind subagent back-translation matches the task title and the public summary.
+- Sum-first limit: (<k^2> - <k>^2)/beta -> 1/(4 pi^2 m) for every theta not in pi(2Z+1), every Delta phi_0 and every m > 0. At finite beta this rests on an exact Poisson image-variance identity.
+- At theta in pi(2Z+1): Re chi -> -infinity, with chi/beta -> -1/(16 pi^2 m^2 cos^2(Delta phi_0/2)), unless Delta phi_0 is in pi(2Z+1). In that case the partition sum vanishes identically for all beta, so `connected` is a junk 0, which no theorem relies on.
+- The fixed-cutoff zero limit is correctly guarded by a nonzero limiting denominator.
+- EQ-02 left at statement_ready is accurate.
+Non-blocking notes:
+- The fixed-cutoff guard fails at infinitely many symmetric cutoffs, for a dense set of theta. There the fixed-cutoff limit diverges instead of vanishing (proved in the witness). ANOM-001-02's "vanishing at fixed finite cutoff" therefore holds only off this locus. A paper anomaly proposal is attached.
+- ANOM-001-02's non-connected <k^2>/beta at theta in 2 pi Z is not stated separately. It follows because <k> stays bounded. |
 | `2026-12-14T07:51:57Z` | `T001-17` | `extension` | `complete` | @arossia94 | `claude-opus-5-5` (`unknown`) | Formalized and proved with 0 sorryAx in T001_17.lean (no large-/lambda/ approximation): exact uniqueness classification of the global minimum of V at xi = -theta-bar (unique mod 2pi iff at least two of f^2 B0 m_u, f^2 B0 m_d, 2/lambda/ f^4 are positive); exact Dashen-point (m_u = m_d, xi + theta-bar = pi) vacuum structure via a sum-of-squares identity, with exactly two distinct CP-violating canted vacua phi_u = phi_d = -theta-bar/2 +- arccos(B0 m/(4/lambda/ f^2)) for B0 m < 4/lambda/ f^2 and a unique aligned vacuum otherwise; canonical Hessian = mass matrix M^2, d^2V/dPhi_+^2 = m_eta'^2 = 8/lambda/ f^2 cos(xi - phi_u - phi_d) + B0(m_u cos u + m_d cos v) (a mass squared, kappa^2 scaling), Phi_+ eigenvector iff B0(m_u cos u - m_d cos v) = 0, exact eigenvalues and 0 <= mu_+ - m_eta'^2 <= D^2/(2K); and the non-removable Dashen-point 0/0 of EQ-06 (radicand zero iff m_u = m_d, cos s = -1; one-sided limits +-m, matching the two canted vacua as /lambda/ -> infinity). |
 | `2026-12-14T07:23:02Z` | `T001-16` | `extension` | `complete` | @Jorge-Alda | `GPT-6.2-Sol` (`medium`) | Proved the rotor Poisson identity and connected susceptibility limit, including divergence or exact cancellation at odd pi and the fixed-cutoff zero limit with a nonzero limiting denominator. Kernel audit passed with zero sorryAx. |
 | `2026-12-14T07:00:07Z` | `T001-16` | `checkpoint` | `checkpoint` | @Jorge-Alda | `GPT-6.2-Sol` (`medium`) | Proved shifted and twisted Gaussian Poisson summation, the fixed-cutoff zero limit with a nonzero limiting denominator, and the nearest-image gap. Reduced the off-half-integer connected limit to two named analytic lemmas. |

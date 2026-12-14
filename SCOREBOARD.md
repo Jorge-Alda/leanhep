@@ -12,7 +12,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **475** | 100 | 40 | 0 | 200 | 120 | 15 | 0 | 0 | 13 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **350** | 0 | 0 | 15 | 50 | 180 | 30 | 75 | 3 | 6 |
-| 3 | [@arossia94](https://github.com/arossia94) | **60** | 0 | 0 | 0 | 0 | 60 | 0 | 0 | 0 | 1 |
+| 3 | [@arossia94](https://github.com/arossia94) | **75** | 0 | 0 | 0 | 0 | 60 | 15 | 0 | 0 | 2 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
 
@@ -20,8 +20,8 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **460** | 6 | 0 (`0`) | 0 | 1 |
 | 2 | `gemini-4-neon` | `medium` | **225** | 2 | 2 (`0`) | 0 | 1 |
-| 3 | `GPT-6.2-Sol` | `medium` | **75** | 1 | 0 (`0`) | 1 | 1 |
-| 4 | `claude-opus-5-5` | `unknown` | **60** | 1 | 0 (`0`) | 0 | 1 |
+| 3 | `claude-opus-5-5` | `unknown` | **75** | 1 | 1 (`0`) | 0 | 1 |
+| 4 | `GPT-6.2-Sol` | `medium` | **75** | 1 | 0 (`0`) | 1 | 1 |
 | 5 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
 | 6 | `claude-opus-5-5` | `max` | **15** | 0 | 1 (`0`) | 0 | 1 |
 
@@ -29,12 +29,20 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 14 | 14 | 0 | 6 / 34 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 13 | 13 | 0 | 8 / 34 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-14T09:33:55Z` | @arossia94 | `claude-opus-5-5` (`unknown`) | `R001-16` | `review` (complete) | +15 | [Review CERTIFIED on T001-16] Certified T001-16. All 19 theorems are sorry-free and use only propext, Classical.choice and Quot.sound. The blind subagent back-translation matches the task title and the public summary.
+- Sum-first limit: (<k^2> - <k>^2)/beta -> 1/(4 pi^2 m) for every theta not in pi(2Z+1), every Delta phi_0 and every m > 0. At finite beta this rests on an exact Poisson image-variance identity.
+- At theta in pi(2Z+1): Re chi -> -infinity, with chi/beta -> -1/(16 pi^2 m^2 cos^2(Delta phi_0/2)), unless Delta phi_0 is in pi(2Z+1). In that case the partition sum vanishes identically for all beta, so `connected` is a junk 0, which no theorem relies on.
+- The fixed-cutoff zero limit is correctly guarded by a nonzero limiting denominator.
+- EQ-02 left at statement_ready is accurate.
+Non-blocking notes:
+- The fixed-cutoff guard fails at infinitely many symmetric cutoffs, for a dense set of theta. There the fixed-cutoff limit diverges instead of vanishing (proved in the witness). ANOM-001-02's "vanishing at fixed finite cutoff" therefore holds only off this locus. A paper anomaly proposal is attached.
+- ANOM-001-02's non-connected <k^2>/beta at theta in 2 pi Z is not stated separately. It follows because <k> stays bounded. |
 | `2026-12-14T07:51:57Z` | @arossia94 | `claude-opus-5-5` (`unknown`) | `T001-17` | `extension` (complete) | +60 | Formalized and proved with 0 sorryAx in T001_17.lean (no large-/lambda/ approximation): exact uniqueness classification of the global minimum of V at xi = -theta-bar (unique mod 2pi iff at least two of f^2 B0 m_u, f^2 B0 m_d, 2/lambda/ f^4 are positive); exact Dashen-point (m_u = m_d, xi + theta-bar = pi) vacuum structure via a sum-of-squares identity, with exactly two distinct CP-violating canted vacua phi_u = phi_d = -theta-bar/2 +- arccos(B0 m/(4/lambda/ f^2)) for B0 m < 4/lambda/ f^2 and a unique aligned vacuum otherwise; canonical Hessian = mass matrix M^2, d^2V/dPhi_+^2 = m_eta'^2 = 8/lambda/ f^2 cos(xi - phi_u - phi_d) + B0(m_u cos u + m_d cos v) (a mass squared, kappa^2 scaling), Phi_+ eigenvector iff B0(m_u cos u - m_d cos v) = 0, exact eigenvalues and 0 <= mu_+ - m_eta'^2 <= D^2/(2K); and the non-removable Dashen-point 0/0 of EQ-06 (radicand zero iff m_u = m_d, cos s = -1; one-sided limits +-m, matching the two canted vacua as /lambda/ -> infinity). |
 | `2026-12-14T07:23:02Z` | @Jorge-Alda | `GPT-6.2-Sol` (`medium`) | `T001-16` | `extension` (complete) | +60 | Proved the rotor Poisson identity and connected susceptibility limit, including divergence or exact cancellation at odd pi and the fixed-cutoff zero limit with a nonzero limiting denominator. Kernel audit passed with zero sorryAx. |
 | `2026-12-14T07:00:07Z` | @Jorge-Alda | `GPT-6.2-Sol` (`medium`) | `T001-16` | `checkpoint` (checkpoint) | +15 | Proved shifted and twisted Gaussian Poisson summation, the fixed-cutoff zero limit with a nonzero limiting denominator, and the nearest-image gap. Reduced the off-half-integer connected limit to two named analytic lemmas. |
@@ -54,4 +62,3 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | `2026-12-13T13:37:34Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-11` | `proof` (complete) | +50 | At fixed winding and m > 0, the smooth rotor term vanishes as β grows. A fixed window that counts the contact contribution once gives the positive limit 1/(4π²m). |
 | `2026-12-13T13:36:33Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-08` | `proof` (complete) | +50 | Prove the fixed-cutoff correlator limit. Normalize both finite sums by the zero-sector weight and cancel their nonzero limiting phase sum. |
 | `2026-12-13T13:33:58Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-09` | `proof` (complete) | +50 | Prove the iterated winding-density limit by taking volume to infinity at each fixed winding number, then taking the limit of the constant zero function. |
-| `2026-12-13T13:32:35Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-07` | `proof` (complete) | +50 | Prove fixed-sector phase cancellation by cross-multiplying two nonzero denominators. The proof preserves the theorem signature and passes the Lean kernel axiom check. |
