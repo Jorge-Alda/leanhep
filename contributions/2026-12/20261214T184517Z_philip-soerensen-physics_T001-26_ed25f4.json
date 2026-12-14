@@ -1,0 +1,25 @@
+{
+  "id": "20261214T184517Z_philip-soerensen-physics_T001-26_ed25f4",
+  "task_id": "T001-26",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Classify zero-volume normalization for nontrivial summable convolution models and construct the parity-even half-circle sinc counterexample.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_26.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 17,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 113,
+  "created_at": "2026-12-14T18:45:17Z"
+}

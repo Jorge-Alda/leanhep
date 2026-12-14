@@ -500,3 +500,43 @@ items:
       reasoning_effort: max
     recorded_at: "2026-12-13T13:43:00Z"
     notes: "The source Ai:2022htq#EQ-03 supplies the order of limits. The toy model uses its own weights and observables, with |n| ≤ N. Each comparison holds the observable fixed. The results make no claim about QCD."
+  - id: "Ai:2022htq#EXT-02"
+    kind: extension
+    title: Zero-volume normalization and a half-circle counterexample
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 138
+      line_end: 141
+      latex_label: "eq:clustertilde0"
+      snippet_sha256: 7729b4bf0c757a119b39f17ad4456f283868a049969c0c44b53cc25ea4c3f2fc
+    latex_verbatim: |-
+      \begin{align}\label{eq:clustertilde0}
+       \tilde g_{{\Delta n}}(\Omega_1+\Omega_2)=\!\!\sum_{{\Delta n}_1=-\infty}^\infty\tilde g_{{\Delta n}_1}(\Omega_1) \tilde g_{{\Delta n}-{\Delta n}_1}(\Omega_2).
+      \end{align}
+      Setting $\Omega_2=0$ gives  $\tilde g_{\Delta n}(0) = \delta_{\Delta n,0}$. Under parity, $\Delta n$ changes sign, and since the real $\tilde g_{\Delta n}(0)$ are insensitive to $CP$-odd phases, one must have $\tilde g_{-\Delta n}(\Omega)=\tilde g_{\Delta n}(\Omega)$. This motivates  {the  ansatz}
+    mathematical_summary: "For real weights satisfying the convolution law at all nonnegative subvolumes, a zero slice g(·,0) = 0 forces the whole family to vanish there. The identity g(n,0) = δₙ₀ for every n holds exactly when the family is nonzero somewhere on this domain and ∑ₙ |g(n,0)| is finite. Without this finiteness hypothesis the volume-independent coefficients c₀ = 1/2 and cₙ = sin(nπ/2)/(πn) for n ≠ 0 satisfy parity and every convolution identity with absolutely convergent convolution sums, although ∑ₙ |cₙ| diverges."
+    assumptions:
+      - "Ai:2022htq#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extended
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_26.lean
+        declaration: LeanHEP.Topics.StrongCP.ZeroVolume.zero_slice
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_26.lean
+        declaration: LeanHEP.Topics.StrongCP.ZeroVolume.normalization_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_26.lean
+        declaration: LeanHEP.Topics.StrongCP.ZeroVolume.sinc_counterexample
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-14T18:40:43Z"
+    notes: |-
+      ANOM-001-06 concerns the first sentence of CP_proceedings_arxiv.tex L141. The parity-even counterexample concerns the convolution law alone. Suggested replacement for that sentence in a working copy follows.
+      Setting $\Omega_1=\Omega_2=0$ in Eq.~\eqref{eq:clustertilde0} makes $\tilde g(0)$ a convolution idempotent.
+      Assume $\sum_{\Delta n}|\tilde g_{\Delta n}(0)|<\infty$ and that some $\tilde g_{\Delta n}(\Omega)\ne 0$ for $\Omega\ge 0$.
+      Its zero-volume Fourier series is then a continuous idempotent on the circle, hence constant zero or one.
+      The zero case would force all weights to vanish by Eq.~\eqref{eq:clustertilde0} with $\Omega_2=0$.
+      Thus $\tilde g_{\Delta n}(0)=\delta_{\Delta n,0}$.
