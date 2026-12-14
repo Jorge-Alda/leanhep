@@ -1,0 +1,28 @@
+{
+  "id": "20261214T093355Z_arossia94_R001-16_ed103b",
+  "task_id": "R001-16",
+  "reviewed_task_id": "T001-16",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-16] Certified T001-16. All 19 theorems are sorry-free and use only propext, Classical.choice and Quot.sound. The blind subagent back-translation matches the task title and the public summary.\n- Sum-first limit: (<k^2> - <k>^2)/beta -> 1/(4 pi^2 m) for every theta not in pi(2Z+1), every Delta phi_0 and every m > 0. At finite beta this rests on an exact Poisson image-variance identity.\n- At theta in pi(2Z+1): Re chi -> -infinity, with chi/beta -> -1/(16 pi^2 m^2 cos^2(Delta phi_0/2)), unless Delta phi_0 is in pi(2Z+1). In that case the partition sum vanishes identically for all beta, so `connected` is a junk 0, which no theorem relies on.\n- The fixed-cutoff zero limit is correctly guarded by a nonzero limiting denominator.\n- EQ-02 left at statement_ready is accurate.\nNon-blocking notes:\n- The fixed-cutoff guard fails at infinitely many symmetric cutoffs, for a dense set of theta. There the fixed-cutoff limit diverges instead of vanishing (proved in the witness). ANOM-001-02's \"vanishing at fixed finite cutoff\" therefore holds only off this locus. A paper anomaly proposal is attached.\n- ANOM-001-02's non-connected <k^2>/beta at theta in 2 pi Z is not stated separately. It follows because <k> stays bounded.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-16.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_16.lean",
+    "topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-04.yaml"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 19,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 58,
+  "created_at": "2026-12-14T09:33:55Z"
+}
