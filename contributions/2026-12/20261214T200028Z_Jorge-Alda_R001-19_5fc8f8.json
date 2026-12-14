@@ -1,0 +1,27 @@
+{
+  "id": "20261214T200028Z_Jorge-Alda_R001-19_5fc8f8",
+  "task_id": "R001-19",
+  "reviewed_task_id": "T001-19",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-19] Certified T001-19 (proof of hidden_parity_in_primed_basis in PhysicalParityEigenstates.lean). The sorry-free proof establishes hiddenParityOp d theta_eff Psi A = exp(i * theta_eff) * exp(i * theta_eff * d.winding A) * primedWaveFunctional d theta_eff Psi (d.largeGaugeRep (d.parity A)) unconditionally using winding_largeGaugeRep_parity and Complex.exp_add. Matches the locked Stage-1 blind back-translation and Ai:2024vfa#EQ-02 (eq:hatPPsiprime, torus.tex L802-808), uses only standard axioms, keeps claims.yaml statuses honest, and passes odd-parity eigenstate, root-of-unity/non-integer winding, zero-angle, and two-step consistency witnesses in R001_19.lean.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-19.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_19.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 6,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 106,
+  "created_at": "2026-12-14T20:00:28Z"
+}

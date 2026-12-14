@@ -1,0 +1,30 @@
+review_task_id: R001-19
+reviewed_task_id: T001-19
+reviewed_track: proof
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Given d : CanonicalGaugeParityData Config (with real-valued d.winding, d.parity P, d.largeGaugeRep L, d.winding_parity w(P A)=-w A, d.winding_shift w(L A)=w A+1, d.rep_parity_involutive L(P(L(P A)))=A, and hiddenParityOp T Psi A = exp(2*i*alpha_eff*w A)*Psi(L(P A)) satisfying T^2 Psi = exp(2*i*alpha_eff)*Psi), Fn_1 defines Psi' A = exp(-i*alpha_eff*w A)*Psi A and Fn_2 d alpha_eff Psi z asserts Psi != 0 and forall A, T Psi A = z * Psi A. Thm_1 rewrites T Psi A = exp(i*alpha_eff)*exp(i*alpha_eff*w A)*Psi'(L(P A)) unconditionally. Thm_2 proves that any eigenvalue z of a nonzero eigenfunction (Fn_2 d alpha_eff Psi z) satisfies z = sigma*exp(i*alpha_eff) with sigma in {1,-1}. Thm_3 (private) and Thm_4 prove, assuming Psi != 0 (and Function.Involutive P for the second iff in Thm_4), that Fn_2 d alpha_eff Psi (sigma*exp(i*alpha_eff)) <-> (forall A, Psi'(L(P A)) = sigma*Psi' A) <-> (forall A, Psi'(P A) = sigma*Psi'(L A)). Thm_5 (private) rewrites Psi'(P A) = sigma*Psi' B into Psi(P A) = sigma*exp(-i*alpha_eff*(w B + w A))*Psi B. Thm_6 derives Psi(P A) = sigma*exp(-i*alpha_eff*(1 + 2*w A))*Psi(L A) from Involutive P and Fn_2. Thm_7 derives sigma in {1,-1}, Psi'(P A) = sigma*Psi' A, and Psi(P A) = sigma*exp(-2*i*alpha_eff*w A)*Psi A from Fn_2 and the additional invariance hypothesis hGauge (forall A, Psi'(L A) = Psi' A) without needing Involutive P. No division-by-zero hazards; no existence of nonzero eigenstates is proved; Psi=0, empty Config, and sigma not in {1,-1} make Fn_2 false (vacuous premises); hne is load-bearing in Thm_3/Thm_4."
+stage1_sha256: 564b7900817ed3028361736c51b50d10dd931764f22e3c5ea3ff7db04a3c1877
+stage1_locked_at: "2026-12-14T19:53:56Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T19:54:02Z"
+edge_cases_tested: "Stage-1 blind subagent back-translation locked (sha256 564b7900...). Verified zero sorryAx and standard axioms only via leanhep-cli verify --task T001-19 --forbid-sorry. Proved four sorry-free witnesses in R001_19.lean exercising hidden_parity_in_primed_basis: (1) non-vacuity with an odd-parity (sigma = -1) U-invariant physical eigenstate oddPsi on Config = R (nonzero at x = 1/4) for all real theta_eff; (2) root-of-unity angle theta_eff = 2*pi/3 and non-integer winding x = 1/4 evaluation confirming nonzero image; (3) zero-angle theta_eff = 0 reduction to Psi(U A^P); (4) two-step composition via hidden_parity_in_primed_basis recovering exp(2*i*theta_eff)*Psi A. Confirmed no division-by-zero hazards and honest claims.yaml statuses (Ai:2024vfa#EQ-02 = proved, DEF-02 = defined, ASSUMP-03 = encoded_as_hypothesis)."
+summary: "Certified T001-19 (proof of hidden_parity_in_primed_basis in PhysicalParityEigenstates.lean). The sorry-free proof establishes hiddenParityOp d theta_eff Psi A = exp(i * theta_eff) * exp(i * theta_eff * d.winding A) * primedWaveFunctional d theta_eff Psi (d.largeGaugeRep (d.parity A)) unconditionally using winding_largeGaugeRep_parity and Complex.exp_add. Matches the locked Stage-1 blind back-translation and Ai:2024vfa#EQ-02 (eq:hatPPsiprime, torus.tex L802-808), uses only standard axioms, keeps claims.yaml statuses honest, and passes odd-parity eigenstate, root-of-unity/non-integer winding, zero-angle, and two-step consistency witnesses in R001_19.lean."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_19.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_19.primed_oddPsi
+  - LeanHEP.Topics.StrongCP.Audits.R001_19.oddPsi_quarter_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_19.r001_19_odd_eigenstate_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_19.r001_19_root_of_unity_noninteger_winding
+  - LeanHEP.Topics.StrongCP.Audits.R001_19.r001_19_zero_theta_reduces
+  - LeanHEP.Topics.StrongCP.Audits.R001_19.r001_19_primed_basis_recovers_sq
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T20:00:28Z"
