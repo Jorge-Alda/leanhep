@@ -1,0 +1,29 @@
+review_task_id: R001-14
+reviewed_task_id: T001-14
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: Fix w = exp(2πi/3). Assume for each integer n that b(n,x) → 1 and x(b(n,x)−1) → −n²/2 as real x → +∞. For a fixed natural N sum over −N ≤ n ≤ N, with numerator P = ∑ wⁿ b(n+1,x) and denominator D = ∑ wⁿ b(n,x). Both leading sums equal 1, 0, −1 on N = 3k, 3k+1, 3k+2 respectively. On 3k+1, xD → (2k+1)/2 and xP tends to that value times 1−2i√3. For each fixed N, D is eventually nonzero. P/D tends to 1 on 3k and 3k+2 and to 1−2i√3 on 3k+1. The inner limits therefore have no common limit as N → ∞, even on an eventual tail. The example b(n,x) = 1−n²/(2x) supplies both hypotheses. Neither uniform control in N nor a reversed limit is assumed or established.
+stage1_sha256: 9bcd06b73a96d6a12b449dbaecfa6ad3fe0912a2a276ba0496d45dec0dd7dd71
+stage1_locked_at: "2026-12-14T09:39:45Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T09:39:45Z"
+edge_cases_tested: "Write n = Δn and x = 2κΩ at fixed κ > 0. The left projector in cpconservation.tex L516 uses n+1, with the factor (−1)ⁿ absorbed into w = −exp(i(α+θ)) from L520–521 and L541. L549 fixes the symmetric cutoff before the volume limit. At N = 0 the quotient tends to 1. At N = 1 the leading sum vanishes but the toy denominator is 1/(2x) for positive x. The Lean audit proves nonvanishing and the exact exceptional quotient for every N = 3k+1 and x > 0. For the same toy weights, k > 0, N = 3k and x = (9k²+4k)/2 instead give a zero denominator, ruling out a uniform threshold. Grid checks found leading cancellations at 1,4,7,10 through cutoff 12. At N = 1 and x = 10000 the normalized Bessel sample gave 0.999850−3.463842i. Constant weights meet only the leading limit and give totalized 0/0 on the cancelling class. The proof assumes the subleading coefficient and makes no reverse-order or full-correlator claim."
+summary: "Certified the fixed-cutoff result under the two pointwise asymptotic hypotheses. At w = exp(2πi/3), the ratio with index shift +1 tends to 1−2i√3 on N = 3k+1 and 1 on the other two classes. The outer cutoff limit fails. For the quadratic toy weights the exceptional value is exact for every x > 0."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_14.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_14.toy_den
+  - LeanHEP.Topics.StrongCP.Audits.R001_14.toy_num
+  - LeanHEP.Topics.StrongCP.Audits.R001_14.cancelling_cutoff
+  - LeanHEP.Topics.StrongCP.Audits.R001_14.subDen_multiple_of_three
+  - LeanHEP.Topics.StrongCP.Audits.R001_14.no_uniform_threshold
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-14T09:46:21Z"
