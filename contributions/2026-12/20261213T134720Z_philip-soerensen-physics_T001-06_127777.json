@@ -1,0 +1,24 @@
+{
+  "id": "20261213T134720Z_philip-soerensen-physics_T001-06_127777",
+  "task_id": "T001-06",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "statement",
+  "status": "complete",
+  "summary": "Define the primed wave functional and state five parity results, from the hidden operator to the physical parity laws. The statements make gauge invariance explicit and reserve the proofs for follow-up tasks.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 8,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0
+  },
+  "github_issue": 7,
+  "created_at": "2026-12-13T13:47:20Z"
+}
