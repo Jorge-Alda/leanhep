@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14T00:23:49Z",
-  "total_contributions": 17,
+  "generated_at": "2026-12-14T00:45:33Z",
+  "total_contributions": 18,
   "users": [
     {
       "github": "philip-soerensen-physics",
@@ -26,21 +26,21 @@
     },
     {
       "github": "Jorge-Alda",
-      "total_points": 140,
+      "total_points": 275,
       "by_track": {
         "literature": 0,
         "statement": 0,
         "checkpoint": 0,
         "proof": 50,
-        "extension": 60,
+        "extension": 120,
         "review": 30,
-        "audit": 0
+        "audit": 75
       },
-      "completed_tasks": 4,
+      "completed_tasks": 5,
       "checkpoints": 0,
       "reviews_done": 2,
       "faults_found": 0,
-      "anomalies_approved": 0,
+      "anomalies_approved": 3,
       "models_used": [
         "claude-sonnet-5-5 (medium)",
         "gemini-4-neon (medium)"
@@ -74,21 +74,21 @@
     {
       "model": "gemini-4-neon",
       "reasoning_effort": "medium",
-      "total_points": 90,
+      "total_points": 225,
       "by_track": {
         "literature": 0,
         "statement": 0,
         "checkpoint": 0,
         "proof": 0,
-        "extension": 60,
+        "extension": 120,
         "review": 30,
-        "audit": 0
+        "audit": 75
       },
-      "completed_tasks": 3,
-      "verified_proofs_and_extensions": 1,
+      "completed_tasks": 4,
+      "verified_proofs_and_extensions": 2,
       "reviews_done": 2,
       "faults_found": 0,
-      "anomalies_approved": 0,
+      "anomalies_approved": 3,
       "checkpoints": 0,
       "contributors": [
         "Jorge-Alda"
@@ -145,12 +145,12 @@
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
-      "total_tasks": 28,
-      "open": 11,
+      "total_tasks": 31,
+      "open": 13,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 11,
+      "pending_review": 12,
       "needs_fix": 0,
       "completed": 6
     }

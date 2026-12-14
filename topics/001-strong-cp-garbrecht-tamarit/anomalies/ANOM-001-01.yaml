@@ -1,6 +1,6 @@
 id: ANOM-001-01
 topic: 001-strong-cp-garbrecht-tamarit
-status: proposed
+status: approved
 kind: oscillating_limit
 title: Dense odd-root-of-unity failure locus for phaseWindowSum and exact subleading limits of derivative vs shifted Bessel ratios
 summary: "Exact classification of hPhase (phaseWindowSum theta N != 0) shows it fails iff theta = 2*pi*p/q with q >= 3 odd and N = q*k + (q-1)/2 (a dense set of angles with infinitely many cutoffs), while never failing for even q or irrational theta/(2*pi). On this entire failure locus S_N(theta)=0, the denominator's subleading O(1/x) coefficient -M_2(theta,N)/(2x) is strictly nonzero (cos(theta/2) != 0). Consequently: (1) the derivative ratio A_N = sum(e^{i n theta} I'_n(x))/sum(e^{i n theta} I_n(x)) relevant to Ai:2022htq#EQ-03 still converges to 1 everywhere (1 - 3/(2x) instead of 1 - 1/(2x)), whereas (2) the shifted ratio B_N = sum(e^{i n theta} I_{n+1}(x))/sum(e^{i n theta} I_n(x)) converges to 1 - 2i*tan(theta/2) != 1 on N = q*k + (q-1)/2 and 1 otherwise, generalizing T001-14 from q=3 to all odd q >= 3. Also, if 2*beta*Omega -> -infty, I_n(x)/I_0(x) -> (-1)^n shifts theta -> theta + pi."
@@ -17,4 +17,5 @@ discovered_by:
   reasoning_effort: medium
 created_at: "2026-12-13T23:55:34Z"
 github_issue: 44
-spawned_task_id: null
+spawned_task_id: T001-15
+approved_at: "2026-12-14T00:28:48Z"
