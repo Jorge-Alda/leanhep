@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-14T17:14:48Z`
+- **Last Generated:** `2026-12-14T17:19:20Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -227,6 +227,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Anomaly ID | Kind | Source Task / Claims | Status | Discoverer (`Model`, `Effort`) | Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`ANOM-001-07`](anomalies/ANOM-001-07.yaml) | `oscillating_limit` | `T001-08`, `Ai:2022htq#EQ-03`, `Ai:2022htq#CLAIM-02` | 💡 Proposed | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Include the mass-phase derivative in the volume-first correlator |
 | [`ANOM-001-06`](anomalies/ANOM-001-06.yaml) | `derivation_gap` | `T001-05` | 💡 Proposed | @arossia94 (`claude-opus-5-5`, `unknown`) | Zero-volume normalization g-tilde_{Delta n}(0) = delta_{Delta n,0} does not follow from the subvolume convolution law alone |
 | [`ANOM-001-05`](anomalies/ANOM-001-05.yaml) | `paper_ambiguity` | `T001-04` | 💡 Proposed | @arossia94 (`claude-opus-5-5`, `unknown`) | Large-N_c effective Lagrangian printed with a relative sign between the log term and the -theta q term that is inconsistent with the paper's own U convention |
 | [`ANOM-001-04`](anomalies/ANOM-001-04.yaml) | `precondition_failure_locus` | `T001-16` | 🏆 Approved → `T001-24` | @arossia94 (`claude-opus-5-5`, `unknown`) | Fixed-cutoff (beta-first) rotor susceptibility diverges, not vanishes, at infinitely many symmetric cutoffs on a dense set of theta |
