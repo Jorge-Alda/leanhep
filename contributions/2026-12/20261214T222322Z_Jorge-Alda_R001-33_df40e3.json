@@ -1,0 +1,26 @@
+{
+  "id": "20261214T222322Z_Jorge-Alda_R001-33_df40e3",
+  "task_id": "R001-33",
+  "reviewed_task_id": "T001-33",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-33] Certified T001-33 (literature extraction of canonical boundary-condition claims from Ai:2024cnp reply_to_recents.tex). All three target entries (CLAIM-07, EQ-19, LIMIT-08) pass SHA-256 provenance verification, faithfully match the pinned verbatim LaTeX excerpts and Stage-1 blind back-translation without overclaiming proofs or hiding commented-out/unproved steps, and remain honestly marked extracted.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-33.yaml"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 136,
+  "created_at": "2026-12-14T22:23:22Z"
+}
