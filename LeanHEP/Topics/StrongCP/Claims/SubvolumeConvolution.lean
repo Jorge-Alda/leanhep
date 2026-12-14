@@ -33,7 +33,31 @@ Ai:2022htq#EQ-01. The theorem compares the two laws without assuming either.
 -/
 theorem subvolume_convolution_iff (M : PhaseFactorizedSectorModel) (θbar : ℝ) :
     SubvolumeConvolution (M.sectorZ θbar) ↔ SubvolumeConvolution M.g := by
-  sorry
+  -- Package both fields as a single convergence statement before cancelling a phase.
+  have law {K : Type} [NormedCommRing K] (w : ℤ → ℝ → K) :
+      SubvolumeConvolution w ↔ ∀ (n : ℤ) (u v : ℝ), 0 ≤ u → 0 ≤ v →
+        HasSum (fun k : ℤ => w k u * w (n - k) v) (w n (u + v)) := by
+    constructor
+    · intro h n u v hu hv
+      exact (h.summable n u v hu hv).hasSum_iff.mpr (h.convolution n u v hu hv).symm
+    · intro h
+      exact ⟨fun n u v hu hv => (h n u v hu hv).summable,
+        fun n u v hu hv => (h n u v hu hv).tsum_eq.symm⟩
+  rw [law, law]
+  refine forall_congr' fun n => forall_congr' fun u => forall_congr' fun v => ?_
+  refine imp_congr_right fun _ => imp_congr_right fun _ => ?_
+  have split :
+      (fun k : ℤ => M.sectorZ θbar k u * M.sectorZ θbar (n - k) v) =
+        fun k : ℤ => Complex.exp (Complex.I * (n : ℂ) * (θbar : ℂ)) *
+          ((M.g k u * M.g (n - k) v : ℝ) : ℂ) := by
+    funext k
+    rw [PhaseFactorizedSectorModel.sectorZ, PhaseFactorizedSectorModel.sectorZ,
+      mul_mul_mul_comm, ← Complex.exp_add, Complex.ofReal_mul]
+    congr 2
+    push_cast
+    ring
+  rw [split, PhaseFactorizedSectorModel.sectorZ, hasSum_mul_left_iff (Complex.exp_ne_zero _)]
+  exact Complex.hasSum_ofReal
 
 def subvolume_convolution_provenance : ProvenanceRecord where
   registryId := "Ai:2022htq#ASSUMP-01"
