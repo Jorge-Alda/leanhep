@@ -23,7 +23,9 @@ proposed_extension: |-
   - if SubvolumeConvolution g holds, g(.,0) is absolutely summable, and g is not identically zero on Omega >= 0, then g n 0 = if n = 0 then 1 else 0;
   - the non-absolutely-summable idempotent c_n = sin(n pi/2)/(pi n) gives a counterexample when that hypothesis is dropped.
 source_task_id: T001-05
-claim_ids: []
+claim_ids:
+  - "Ai:2022htq#ASSUMP-01"
+  - "Ai:2022htq#EXT-02"
 note_file: null
 witness_file: LeanHEP/Topics/StrongCP/Audits/R001_05.lean
 discovered_by:

@@ -22,7 +22,8 @@ proposed_extension: |-
   - prove it is 0 iff D_N(theta) != 0;
   - on the locus theta = 2 pi p/q (q odd >= 3), N = (q-1)/2 mod q, prove the fixed-cutoff connected susceptibility diverges linearly in beta with coefficient -S_1^2/(4 pi^4 m^2 (S_2 + 2 s S_1)^2), including S_1 != 0 and S_2 != 0 at these zeros.
 source_task_id: T001-16
-claim_ids: []
+claim_ids:
+  - "Ai:2025quf#EQ-02"
 note_file: null
 witness_file: LeanHEP/Topics/StrongCP/Audits/R001_16.lean
 discovered_by:

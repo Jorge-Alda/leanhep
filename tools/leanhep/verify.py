@@ -344,11 +344,34 @@ def compile_lean_files(lean_files: list[str] | None = None) -> tuple[bool, str]:
         return proc.returncode == 0, (proc.stdout + "\n" + proc.stderr).strip()
 
     outputs: list[str] = []
+    lake_mods: list[str] = []
+    standalone_files: list[str] = []
     for rel in lean_files:
         mod = module_name_from_path(rel)
-        cmd = ["lake", "build", mod] if mod.startswith("LeanHEP.") else ["lake", "env", "lean", rel]
+        if mod == "LeanHEP" or mod.startswith("LeanHEP."):
+            if mod not in lake_mods:
+                lake_mods.append(mod)
+        else:
+            standalone_files.append(rel)
+
+    if lake_mods:
         proc = subprocess.run(
-            cmd,
+            ["lake", "build", *lake_mods],
+            cwd=REPO_ROOT,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        combined = (proc.stdout + "\n" + proc.stderr).strip()
+        if combined:
+            outputs.append(combined)
+        if proc.returncode != 0:
+            return False, "\n\n".join(outputs)
+
+    for rel in standalone_files:
+        proc = subprocess.run(
+            ["lake", "env", "lean", rel],
             cwd=REPO_ROOT,
             env=env,
             capture_output=True,

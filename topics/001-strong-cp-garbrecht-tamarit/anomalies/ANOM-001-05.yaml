@@ -17,7 +17,10 @@ summary: |-
   The conclusions are unaffected once the convention is fixed. The slip matters for anyone reusing L225 with the paper's U and transformation rules.
 proposed_extension: "Extract the large-N_c Lagrangian (L222-L226) as an equation in Ai_2025quf/claims.yaml. Formalize in Lean the spurion check on the U(N_f) phase sector: under the paper's convention U -> e^{2 i beta} U, a term s q Tr Phi - xi q is invariant iff s = +1 when xi -> xi + 2 N_f beta. Also formalize that integrating out q (completing the square in q) maps (s, xi) to the det-term potential with phase s xi."
 source_task_id: T001-04
-claim_ids: []
+claim_ids:
+  - "Ai:2025quf#EQ-12"
+  - "Ai:2025quf#ASSUMP-03"
+  - "Ai:2025quf#EQ-09"
 note_file: null
 witness_file: null
 discovered_by:

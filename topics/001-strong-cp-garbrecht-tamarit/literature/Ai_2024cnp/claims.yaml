@@ -453,8 +453,18 @@ items:
       - "Ai:2024cnp#LIMIT-01"
       - "Ai:2024cnp#LIMIT-02"
       - "Ai:2024cnp#LIMIT-03"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean
+        declaration: LeanHEP.Topics.StrongCP.SubleadingRootOfUnity.shiftedRatio_tendsto_zero_mod_three
+      - file: LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean
+        declaration: LeanHEP.Topics.StrongCP.SubleadingRootOfUnity.shiftedRatio_tendsto_two_mod_three
+      - file: LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean
+        declaration: LeanHEP.Topics.StrongCP.SubleadingRootOfUnity.shiftedRatio_tendsto_one_mod_three
+      - file: LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean
+        declaration: LeanHEP.Topics.StrongCP.SubleadingRootOfUnity.shiftedRatio_no_iterated_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean
+        declaration: LeanHEP.Topics.StrongCP.SubleadingRootOfUnity.toyBesselModel_no_iterated_limit
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -567,7 +577,7 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-04"
       - "Ai:2024cnp#LIMIT-05"
-    formalization_status: extracted
+    formalization_status: partially_proved
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_28.lean
         declaration: LeanHEP.Topics.StrongCP.ChargeCutoff.reindex_independent
@@ -819,7 +829,7 @@ items:
     mathematical_summary: "Summarizes that lim_{Delta n -> +-infty} lim_{Omega -> infty} (Delta n / Omega) = 0 under open-boundary infinite-volume quantization."
     assumptions: []
     validity_limits: []
-    formalization_status: statement_ready
+    formalization_status: partially_proved
     notes: "The linked theorem takes Ω to positive infinity at fixed natural winding and then takes the winding to positive infinity. It leaves negative winding, the reversed order and the physical inference about CP outside its scope."
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
