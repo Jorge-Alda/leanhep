@@ -1,0 +1,20 @@
+id: ANOM-001-07
+topic: 001-strong-cp-garbrecht-tamarit
+status: proposed
+kind: oscillating_limit
+title: Include the mass-phase derivative in the volume-first correlator
+summary: "At fixed microscopic θ the derivative of exp(inφ), φ = θ + Σ arg mⱼ, contributes to Ai:2022htq L120–128 and L148–160. For a nonzero complex mass z with positive modulus, real differentiable β > 0 and c = −2 z̄ ∂β/∂|z|², the right-handed insertion tends to c on regular windows and c − (2iβ/z) tan(φ/2) on phase-sum zeros. For a nontrivial odd order q, precisely q dividing 2N−1 cancels in the strict window |n| < N. The subsequent limit fails. T001-15 evaluates the two constituent ratios and T001-08 assumes a nonzero leading sum. The witness verifies the new combination under explicit recurrence and asymptotic hypotheses."
+proposed_extension: Instantiate the normalized Bessel recurrence and fixed-index expansion for the analytic functions, then connect the finite insertion to the fixed-θ Wirtinger derivative and strict cutoff in EQ-03.
+source_task_id: T001-08
+claim_ids:
+  - "Ai:2022htq#EQ-03"
+  - "Ai:2022htq#CLAIM-02"
+note_file: topics/001-strong-cp-garbrecht-tamarit/notes/ANOM-001-07.md
+witness_file: LeanHEP/Topics/StrongCP/Audits/ANOM_001_07.lean
+discovered_by:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+created_at: "2026-12-14T15:12:13Z"
+github_issue: null
+spawned_task_id: null

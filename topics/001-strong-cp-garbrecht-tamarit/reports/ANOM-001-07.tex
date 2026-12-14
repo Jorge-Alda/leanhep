@@ -1,0 +1,61 @@
+% Ai:2022htq, 2205.15093v1, CP_proceedings_arxiv.tex
+% Replace from "From Eqs." on line 150 through the end of line 174.
+% Retain the definition of beta at the beginning of line 150.
+% Also qualify the extrapolations in the abstract, introduction and
+% fixed-sector discussion, and use the individual mass phase on line 133.
+% Apply to a copy of the pinned version from the repository root.
+% sed -e '36s/Here we report.*/We examine the proposed cancellation of the angle in fermion correlators. Differentiating the mass phase at fixed microscopic angle reveals exceptional sector cutoffs where the subsequent limit fails.}/' -e '77s/, and show.*For brevity/, and examine where the sector limit exists. For brevity/' -e '100s/ Hence.*/ This cancellation at nonzero sector weight does not establish a limit over sectors./' -e '101d' -e '133s/\\alpha_i\\theta/\\alpha_i/' -e '150s/  From Eqs\..*//' -e '151,174d' -e '150r topics/001-strong-cp-garbrecht-tamarit/reports/ANOM-001-07.tex' CP_proceedings_arxiv.tex > working.tex
+\par
+For the mass derivatives take the microscopic $\theta$ and the other
+masses fixed. Use positive moduli $m_j=|\mathfrak m_j|>0$ with
+$\alpha_j=\arg\mathfrak m_j$ locally. Assume $\beta>0$ is real
+and differentiable in $u=z\bar z$, where $z=\mathfrak m_i$. Write
+$\varphi=\theta+\sum_j\arg\mathfrak m_j$, $w=e^{i\varphi}$,
+$x=2\beta\Omega$ and $c=-2\bar z\,\partial_u\beta$. For $N\ge1$ all
+sums in the following formulas run over $|n|<N$. Put
+\[
+ D=\sum_n w^n I_n(x),\qquad A=\frac{\sum_n w^n I'_n(x)}{D},\qquad
+ B=\frac{\sum_n w^n I_{n+1}(x)}{D}.
+\]
+The right- and left-handed normalized insertions, wherever $D\ne0$, are
+\[
+ F_R=-\frac{\partial_z D}{\Omega D}
+     = cA-\frac{\sum_n n w^n I_n(x)}{2z\Omega D}
+     = cA-\frac{\beta}{z}(A-B),\qquad F_L=\overline{F_R}.
+\]
+Here $\partial_z\varphi=1/(2iz)$ and $I'_n-I_{n+1}=nI_n/x$.
+Let $S=\sum_n w^n$ and $S_j=\sum_n n^j w^n$. At fixed cutoff,
+$I_n/I_0=1-n^2/(2x)+O(x^{-2})$. If $S=0$, differentiation of the
+finite geometric sum gives $S_2\ne0$ and $S_1/S_2=-i\tan(\varphi/2)$.
+In this case $D/I_0$ is asymptotic to $-S_2/(2x)$, so the phase
+derivative contributes even in the volume limit. We obtain
+\begin{equation}\label{eq:finalcorrelators}
+  \lim_{\Omega\to\infty}F_R=
+  \begin{cases}
+     c,& S\ne0,\\[2pt]
+     c-\dfrac{2i\beta}{z}\tan(\varphi/2),& S=0.
+  \end{cases}
+\end{equation}
+The left-handed limit is the complex conjugate. Exactly the windows
+with $w\ne1$ and $w^{2N-1}=1$ have $S=0$. For every nontrivial
+odd-order root of unity both cases recur arbitrarily far along the
+cutoffs, so the subsequent limit over all $N$ fails. For all other
+fixed phases it equals $c$ for $F_R$. Holding $\varphi$ fixed instead
+would change the mass derivative. Further insertions and vertex
+matching require separate control of the limits.
+
+\section{Discussion}
+Where both limits exist and the chiral insertions give the aligned
+phases, one may test the proposed matching to a local vertex. Writing
+$\mathcal O_{L,R}=\prod_{j=1}^{N_f}(\bar\psi_j P_{L,R}\psi_j)$, the
+alignment proposal is
+\begin{equation}\label{eq:eff:operator}
+ \mathcal L_{\rm eff}\supset-\Gamma_{N_f}
+   \left(e^{i\xi}\mathcal O_L+e^{-i\xi}\mathcal O_R\right),
+ \qquad \xi=-\bar\alpha .
+\end{equation}
+The alternative ordering has been associated with $\xi=\theta$
+\cite{tHooft:1976snw,tHooft:1986ooh}. For nontrivial odd-order
+phases, the volume-first correlator above has no limit over all
+cutoffs. Thus the stated matching and its low-energy consequences
+cannot be inferred for all angles from this calculation alone.
