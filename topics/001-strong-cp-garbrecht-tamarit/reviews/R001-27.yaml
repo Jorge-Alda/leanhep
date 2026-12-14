@@ -1,0 +1,27 @@
+review_task_id: R001-27
+reviewed_task_id: T001-27
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Defines analytic modified Bessel integral Fn_3(n,x) = (1/pi) int_0^pi exp(x cos t) cos(n t) dt, ratio Fn_4(n,x) = Fn_3(n,x)/Fn_3(0,x) (denominator > 0 for all x), strict window Fn_6(N) = Ioo(-N, N), phase Fn_7(theta, z) = phaseExp(theta)*(z/||z||), Wirtinger derivative Fn_8, truncated partition Fn_9, insertion ratio Fn_10(beta,theta,z,N,Omega) = -Fn_8(Fn_9)/((Omega)*Fn_9), and strict phase sum Fn_16(phi, N). Thm_7 proves n*Fn_4(n,x)/x = besselDerivWeight(Fn_4,n,x) - Fn_4(n+1,x) for x > 0; Thm_8 proves d/dx Fn_3(n,x) = (Fn_3(n-1,x)+Fn_3(n+1,x))/2 unconditionally. Thm_41 characterizes Fn_16(2*pi*p/q, N) = 0 <-> (1 < q and q | (2*N - 1)) for q, N > 0, gcd(p,q)=1. Under z != 0, HasDerivAt beta b' |z|^2, and beta(|z|^2) > 0: Thm_42 proves for N > 0 with Fn_16(theta+arg z, N) != 0 that Fn_10 -> -2*conj(z)*b' as Omega -> +infty; Thm_43 proves when Fn_16(theta+arg z, N) = 0 that Fn_10 -> -2*conj(z)*b' - 2*I*(beta(|z|^2)/z)*tan((theta+arg z)/2); Thm_46 proves any single N > 0 with Fn_16 = 0 prevents any IteratedLimit; Thm_47 gives the exact iff IteratedLimit(Fn_10) L <-> (forall N > 0, Fn_16 != 0) and L = -2*conj(z)*b'; Thm_48 rules out IteratedLimit for all odd q > 1 with gcd(p,q)=1. All zero-denominator and junk-deriv regimes (z=0, beta<=0, N=0, x<=0, q=0) are explicitly guarded."
+stage1_sha256: c9f9f01ba87e72962aec324b54af8d81d4bcb9eee038801dbe8f3a15d52d7c35
+stage1_locked_at: "2026-12-14T22:26:55Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T22:27:02Z"
+edge_cases_tested: "Stage-1 blind subagent back-translation locked (sha256 c9f9f01b...). Verified zero sorryAx and standard axioms only via leanhep-cli verify --task T001-27 --forbid-sorry. Proved three sorry-free witnesses in R001_27.lean exercising AnalyticInsertion: (1) non-vacuous regular convergence for beta(u)=u+1, z=1, theta=pi (q=2 even) yielding IteratedLimit = -2 != 0 via rightInsertion_limit_iff; (2) odd-denominator oscillation at theta=2*pi/3 (q=3) proving no IteratedLimit exists via odd_denominator_no_limit and confirming N=1 is regular while N=2 is exceptional via strictSum_rat_eq_zero_iff; (3) zero-cutoff boundary N=0 showing strictWindow 0 = empty and rightInsertion = 0 identically. Confirmed all divisions and deriv calls are guarded by z != 0, HasDerivAt, beta > 0, N > 0, and Ai:2022htq#EQ-03 remains honestly statement_ready."
+summary: Certified T001-27 (analytic Bessel recurrence, fixed-index expansion, and fixed-theta Wirtinger right-handed insertion limit classification in Extensions/T001_27.lean). All theorems are sorry-free with standard axioms only, accurately establishing the exact iff characterization rightInsertion_limit_iff and odd_denominator_no_limit with all singular regimes (z=0, beta<=0, N=0, x<=0, q=0) properly guarded. Matches the locked Stage-1 back-translation and passes regular, odd-denominator, and zero-cutoff witnesses in R001_27.lean.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_27.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_27.r001_27_nonvacuous_regular_pi
+  - LeanHEP.Topics.StrongCP.Audits.R001_27.r001_27_cube_root_no_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_27.r001_27_zero_cutoff_vanishes
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T22:33:27Z"
