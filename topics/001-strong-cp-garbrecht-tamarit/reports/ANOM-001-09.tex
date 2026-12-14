@@ -1,0 +1,40 @@
+% Ai:2024vfa, 2403.00747v1, torus.tex
+% Replace lines 239--260 with this fragment and correct lines 373 and 389 as well.
+% The following command operates on the original line numbers, keeping the pinned source intact.
+% sed -e '238r topics/001-strong-cp-garbrecht-tamarit/reports/ANOM-001-09.tex' -e '239,260d' -e '373s/three torus and  \$U_4=/three torus. We additionally assume $U_4=/' -e '389s/U \\mathbf A U^{-1}/U^{-1}\\mathbf A U/' -e '389s/\\$//' torus.tex > working.tex
+be the spatial cube on which the temporal transition $U_4$ is defined.
+With identity spatial transitions we take $U_4$ spatially periodic.
+It then descends to a map on $T^3$. Periodicity identifies opposite
+faces but leaves their common values free. If a representative constant
+on the entire boundary is used, one can also collapse that boundary
+to a point and use $F_4/\partial F_4\simeq S^3$.
+With exterior products implicit, write
+\begin{equation}\label{eq:nu}
+ \nu(U;S)=\frac{1}{24\pi^2}\int_S
+       \operatorname{tr}\big[(U^{-1}dU)^3\big].
+\end{equation}
+For a smooth periodic $U_4$ this computes the integer degree of a map
+from the oriented three-torus to $SU(2)\simeq S^3$.
+
+Use Hermitian potentials and the Chern--Simons functional
+\begin{equation}\label{CS:functional}
+ W[\mathbf A]=\frac{1}{8\pi^2}\int_S\operatorname{tr}
+ \left(\mathbf A\,d\mathbf A-\frac{2i}{3}\mathbf A^3\right).
+\end{equation}
+In the transition convention used above,
+\begin{equation}\label{gaugetrafo:spatial}
+ \mathbf A^\prime=U^{-1}\mathbf A U+iU^{-1}dU .
+\end{equation}
+Using $d(U^{-1}dU)=-(U^{-1}dU)^2$ gives the winding contribution
+and the exact form $i\,d\operatorname{tr}(\mathbf A\,dU\,U^{-1})/(8\pi^2)$.
+In components, with $\varepsilon_{123}=+1$, this reads
+\begin{equation}\label{CS:diff}
+ W[\mathbf A^\prime]-W[\mathbf A]=\nu(U;S)
+ +\frac{i}{8\pi^2}\varepsilon_{ijk}\int_S d^3x\,
+ \partial_j\operatorname{tr}\!\left[A_k(\partial_i U)U^{-1}\right].
+\end{equation}
+For $U=U_4$ and $S=F_4$, smooth spatial periodicity of the potential
+and transition makes the divergence cancel on opposite faces.
+The other spatial fluxes cancel as well. In the stated orientation the
+remaining difference of Chern--Simons numbers is therefore the integer
+winding, giving topological quantization on the four-torus.
