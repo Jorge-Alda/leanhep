@@ -1,0 +1,53 @@
+review_task_id: R001-03
+reviewed_task_id: T001-03
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Range L320-689 of Ai:2024cnp (Secs 5-6). DIGA: BPST action 8pi^2/g^2, quasi-stationary sectors n-nbar=Dn; Green fn S=S0+sum of zero-mode terms psi0L psi0L^+/(m e^{-ia}) and psi0R psi0R^+/(m e^{ia}); neglects overlapping instantons; needs m!=0; chiral breaking aligned with mass phase a, not theta. Z_Dn=I_Dn(2k Om)(-1)^Dn e^{iDn(a+theta)}; fixed-sector correlator has I_{Dn+1}PL, I_{Dn-1}PR, I_Dn S0. With lim_N lim_Om (volume first): S0+k hbar m^-1 e^{-ia g5}, aligned, no CP violation. Reversed order: [S0-(e^{-i theta}PL+e^{i theta}PR)k hbar/m]e^{-2k Om cos(a+theta)}, misaligned; authors call it invalid. DIGA needs convergent size integral; cutoffs do not apply to QCD; DIGA not quantitative for QCD; CP claim said not to rely on it. Sec 6: subvolumes Om1,Om2, open boundaries, Dn1 integer only approx; f(Dn1+Dn2)=f(Dn1)f(Dn2) => e^{iDn theta}; exterior factors I_{Dn-Dn1}(2k Om2)(-1)^{Nf(Dn-Dn1)}e^{ia(Dn-Dn1)}; local value weights (-1)^{-Nf Dn1}e^{-ia Dn1}, theta absent; Z_Dn(Om)=sum Z_Dn1(Om1)Z_{Dn-Dn1}(Om2); ansatz Om^|Dn| f(Om^2); unique Bessel solution; <psibar PR psi>/Om=-2 m* dbeta, PL with m, aligned. Checks: Bessel and reversed-order sums verify; L658 phase e^{i(theta+a)} lacks Dn (and (-1)^Dn unless beta<0, which flips the sign in L680); reindexing L601->L617 changes domain from box |Dn1|<=N1,|Dn2|<=N2 to |Dn|<=N,|Dn1|<=N1; theta-independence follows from the latter for any f, while multiplicative f on the box leaves weight e^{iDn1 theta}; cancelling needs sum_{|Dn|<=N} e^{iDn(a+theta+pi)} nonzero, fails e.g. a+theta=-pi/3, N=1 mod 3; multiplicativity alone allows complex theta or f=0; I_k/I_l->1 only for fixed k,l; L349 F lacks square; Nf, theta-bar undefined in range."
+stage1_sha256: f0aef3dbcb8cacc93e53677c868eb05831a0aebc73b07316510963d0b5e94d87
+stage1_locked_at: "2026-12-14T17:03:10Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T17:03:10Z"
+edge_cases_tested: |-
+  - Blind Stage 1: a context-free subagent extracted cpconservation.tex L320-L689 (the task's assigned range) independently from a lit-slice copy. Its text was locked, sha256 f0aef3db...
+  - Disclosure: before the lock, the reviewer had seen T001-03's claims.yaml summaries. They appeared in the R001-04 Stage-2 output, and the EQ-14 and EQ-15 entries were read while drafting proposal #81. The blind subagent saw none of this.
+  - Stage 2: all 26 mathematical_summary fields were compared with the blind extraction, and ./leanhep-cli lit verify passes.
+  - Phases and signs:
+    - the sign (-1)^{n+nbar} = (-1)^{Delta n}, since n + nbar and n - nbar have the same parity; the modulus Theta varpi is absorbed into the real kappa;
+    - the zero-mode weights are e^{+i alpha}/m (left-handed, anti-instanton) and e^{-i alpha}/m (right-handed, instanton);
+    - the S_0 numerator is m e^{-i alpha gamma5};
+    - Z_Delta n = I_Delta n(2 kappa Omega)(-1)^{Delta n} e^{i Delta n(alpha+theta)}.
+    These are consistent with EQ-03 to EQ-06. The blind extraction re-summed the fixed-sector Bessel series by hand and checked it numerically.
+  - Summation domains: EQ-09 (L599-L605) uses |Delta n_1| <= N_1 and |Delta n_2| <= N_2, while EQ-11 (L616-L620) uses |Delta n| <= N and |Delta n_1| <= N_1.
+  - m != 0: LIMIT-02 records it for the zero-mode inverse; the kappa/m terms at L516-L523 also need it.
+  - Coverage: L327-L356, L461-L471, L501-L527, L559-L580 and L662-L685 have no entries, among other shorter uncovered spans.
+summary: |-
+  Certified T001-03. Its 26 claims.yaml entries in Ai_2024cnp are faithful to cpconservation.tex L385-L659, inside the assigned range L320-L689: LIMIT-01 to LIMIT-05, ASSUMP-01 to ASSUMP-06, DEF-01, CLAIM-02 and EQ-03 to EQ-15. All excerpts verify against sources.lock.json, and every status is honestly `extracted`.
+
+  An independent blind extraction agrees with every mathematical_summary, and the entries anticipate its main consistency findings:
+  - ASSUMP-05 and its notes: multiplicativity alone gives f(k) = c^k, so a real theta needs f(0) = 1 and |f(1)| = 1.
+  - ASSUMP-02 and EQ-07's notes: I_k/I_l -> 1 is a fixed-index estimate, and for w = exp(2 pi i/3) the leading phase sum over |n| <= N vanishes at N = 3k + 1. The cancellation therefore needs a nonzero normalization.
+  - EQ-11: replacing the rectangular cutoff on (Delta n_1, Delta n_2) by cutoffs on Delta n and Delta n_1 changes the summation domain. The blind check finds that with the rectangular cutoff of EQ-09, a multiplicative f factorizes exactly (provided the Omega_2 sum is nonzero) and leaves e^{i Delta n_1 theta} times the Omega_1 integrand. The total-charge cutoff of EQ-11 leaves no such weight. This discrepancy between independent and total cutoffs is the subject of Philip's ANOM-001-08 (open PR #82).
+  - EQ-15's notes: L658 prints a sector-independent phase, unlike L650 (proposal issue #81).
+
+  Non-blocking:
+  - These parts of the assigned range have no entries, among others:
+    - the BPST block, L327-L356;
+    - Z_Delta n as a sum over (n, nbar), L461-L471;
+    - the fixed-sector correlator, L501-L523;
+    - the kappa definition, L524-L527;
+    - the reversed-order formula and its rejection, L559-L580;
+    - the condensate derivation, L662-L685.
+  - Paper-level slip not recorded: L349 prints F = -4 eta rho^2/(x^2 + rho^2), but the denominator should be squared, as L353 implies.
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: arossia94
+  model: claude-opus-5-5
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T17:11:07Z"
