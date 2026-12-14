@@ -11,7 +11,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1465** | 125 | 40 | 0 | 500 | 625 | 100 | 75 | 4 | 33 |
-| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **530** | 0 | 0 | 15 | 50 | 300 | 90 | 75 | 3 | 12 |
+| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **545** | 0 | 0 | 15 | 50 | 300 | 105 | 75 | 3 | 13 |
 | 3 | [@arossia94](https://github.com/arossia94) | **300** | 0 | 0 | 0 | 0 | 60 | 165 | 75 | 3 | 12 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
@@ -19,7 +19,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **1450** | 21 | 4 (`1`) | 0 | 1 |
-| 2 | `gemini-4-neon` | `medium` | **285** | 2 | 6 (`0`) | 0 | 1 |
+| 2 | `gemini-4-neon` | `medium` | **300** | 2 | 7 (`0`) | 0 | 1 |
 | 3 | `claude-opus-5-5` | `unknown` | **270** | 1 | 9 (`0`) | 0 | 1 |
 | 4 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
 | 5 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
@@ -31,12 +31,13 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 12 | 12 | 0 | 44 / 68 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 11 | 11 | 0 | 46 / 68 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-14T20:11:53Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-20` | `review` (complete) | +15 | [Review CERTIFIED on T001-20] Certified T001-20 (proof of hidden_parity_eigenvalue in PhysicalParityEigenstates.lean). The sorry-free proof establishes that any eigenvalue z of a nonzero hidden-parity eigenstate (HiddenParityEigenstate d theta_eff Psi z) has the form z = sigma * exp(i * theta_eff) with sigma in {1, -1}, by evaluating hiddenParityOp_sq on a nonzero component Psi A != 0 and applying sq_eq_sq_iff_eq_or_eq_neg. Matches the locked Stage-1 blind back-translation and Ai:2024vfa#EQ-03 (torus.tex L798-809), uses only standard axioms, keeps claims.yaml statuses honest, and passes both-branch realization, non-degeneracy, load-bearing Psi != 0, and special-angle witnesses in R001_20.lean. |
 | `2026-12-14T20:00:28Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-19` | `review` (complete) | +15 | [Review CERTIFIED on T001-19] Certified T001-19 (proof of hidden_parity_in_primed_basis in PhysicalParityEigenstates.lean). The sorry-free proof establishes hiddenParityOp d theta_eff Psi A = exp(i * theta_eff) * exp(i * theta_eff * d.winding A) * primedWaveFunctional d theta_eff Psi (d.largeGaugeRep (d.parity A)) unconditionally using winding_largeGaugeRep_parity and Complex.exp_add. Matches the locked Stage-1 blind back-translation and Ai:2024vfa#EQ-02 (eq:hatPPsiprime, torus.tex L802-808), uses only standard axioms, keeps claims.yaml statuses honest, and passes odd-parity eigenstate, root-of-unity/non-integer winding, zero-angle, and two-step consistency witnesses in R001_19.lean. |
 | `2026-12-14T19:47:02Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-18` | `review` (complete) | +15 | [Review CERTIFIED on T001-18] Certified T001-18 (proof of subvolume_convolution_iff in SubvolumeConvolution.lean). The sorry-free proof establishes SubvolumeConvolution (M.sectorZ theta_bar) <-> SubvolumeConvolution M.g for arbitrary M : PhaseFactorizedSectorModel and real theta_bar by packaging summability and tsum equality into HasSum, factoring exp(i * n * theta_bar) != 0, and applying Complex.hasSum_ofReal. Matches the locked Stage-1 blind back-translation, uses only standard axioms, keeps Ai:2022htq#ASSUMP-01 honestly marked encoded_as_hypothesis, and passes non-vacuity, root-of-unity, divergent-series rejection, and Omega=0 boundary checks in R001_18.lean. |
 | `2026-12-14T18:58:32Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `R001-30` | `review` (complete) | +15 | [Review CERTIFIED on T001-30] Certify the abstract phase classification for real convolution weights. With a nonzero entry on the nonnegative domain the admissible constants are 0 and 1, so a common phase works only at angles in 2πℤ. The sector character preserves and reflects convolution for every angle. The Bessel solution remains unproved. Supply working-copy LaTeX restoring Δn in the printed exponent and clarify the comparison with L541. |
@@ -56,4 +57,3 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | `2026-12-14T16:01:01Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-23` | `proof` (complete) | +50 | Derive both physical parity laws and their common sign for a hidden-parity eigenstate with representative-invariant primed functional. |
 | `2026-12-14T16:00:58Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-22` | `proof` (complete) | +50 | Derive the general parity phase with its unit offset and gauge shift for an eigenstate with involutive spatial parity. |
 | `2026-12-14T16:00:54Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-21` | `proof` (complete) | +50 | Prove the two primed parity equivalences for a nonzero state with involutive spatial parity. |
-| `2026-12-14T16:00:51Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-20` | `proof` (complete) | +50 | Derive the two allowed eigenvalue forms by evaluating the squared operator on a nonzero component. |
