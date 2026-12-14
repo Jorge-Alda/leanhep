@@ -547,3 +547,44 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:45Z"
+  - id: "Ai:2025quf#EQ-12"
+    kind: equation
+    title: Large-N_c effective Lagrangian with auxiliary q
+    inspire_key: "Ai:2025quf"
+    arxiv_eprint: 2511.04216v1
+    source_ref:
+      file: clearingcomment.tex
+      line_start: 222
+      line_end: 226
+      latex_label: "eq:Vecchia-Veneziano"
+      snippet_sha256: 8281cb65909761aa94a3b4b45914d81d3d46f396b664c61f25a864dc2790200a
+    latex_verbatim: |-
+      Third, Ref.~\cite{Benabou:2025viy} uses the effective Lagrangian in the large-$N_c$ limit~\cite{DiVecchia:1980yfw} (in the general basis for the chiral phases)
+      \begin{align}
+      \label{eq:Vecchia-Veneziano}
+          \L^{\rm EFT} \supset &\frac{f_\pi^2}{4} {\rm Tr} (\partial_\mu U)\partial^\mu U^\dagger +\frac{f_\pi^2 B_0}{2} {\rm Tr} (MU+U^\dagger M^\dagger)+\frac{\i}{2} q(x){\rm Tr}\left[\log U-\log U^\dagger\right]+\frac{N_c}{a f_\pi^2} q^2(x)-\theta q(x)\,,
+      \end{align}
+    mathematical_summary: The kinetic and mass terms carry fπ²/4 and fπ² B₀/2. The printed auxiliary sector is (i/2) q Tr(log U − log U†) + N_c q²/(a fπ²) − θ q. In a local phase chart U = exp(iΦ) the log coupling is −q Tr Φ. With U ↦ exp(2iβ) U and θ ↦ θ + 2N_f β, the printed sector changes by −4N_f β q. The invariant sign in this convention gives +q Tr Φ.
+    assumptions:
+      - "Ai:2025quf#ASSUMP-03"
+    validity_limits: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_25.lean
+        declaration: LeanHEP.Topics.StrongCP.AuxiliaryPhase.printed_log
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_25.lean
+        declaration: LeanHEP.Topics.StrongCP.AuxiliaryPhase.invariant_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_25.lean
+        declaration: LeanHEP.Topics.StrongCP.AuxiliaryPhase.printed_change
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_25.lean
+        declaration: LeanHEP.Topics.StrongCP.AuxiliaryPhase.complete_square
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_25.lean
+        declaration: LeanHEP.Topics.StrongCP.AuxiliaryPhase.det_curvature
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_25.lean
+        declaration: LeanHEP.Topics.StrongCP.AuxiliaryPhase.stationary_matches
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-14T18:40:19Z"
+    notes: ANOM-001-05 and T001-25 concern the auxiliary phase sector only. For the transformation convention at L177 and L229 the working-copy replacement at L225 reverses the logarithmic coupling. With s = ±1 the stationary potential is a fπ² (Tr Φ − s ξ)²/(4N_c). The matching at L249 to the quadratic expansion with the same ξ requires s = +1 for general phases. See reports/ANOM-001-05.tex.
