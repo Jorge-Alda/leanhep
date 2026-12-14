@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-14T17:58:48Z`
+- **Last Generated:** `2026-12-14T18:09:25Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Formal Claims, Definitions & Extensions | 22 |
 | Proved / Partially Proved Claims (Pending Audit) | 5 |
 | Adversarially Audited / Extended Claims | 3 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `6 / 6 / 0 / 38` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `11 / 6 / 0 / 38` |
 
 ## 2. Locked Literature Sources
 
@@ -208,6 +208,11 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-22`](tasks/T001-22.yaml) | `proof` | `micro` | 🔍 Pending Adversarial Audit | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
 | [`T001-23`](tasks/T001-23.yaml) | `proof` | `micro` | 🔍 Pending Adversarial Audit | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
 | [`T001-24`](tasks/T001-24.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_24.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_24.lean) | — |
+| [`T001-25`](tasks/T001-25.yaml) | `extension` | `standard` | ⚪ Open | [`T001_25.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_25.lean) | — |
+| [`T001-26`](tasks/T001-26.yaml) | `extension` | `standard` | ⚪ Open | [`T001_26.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_26.lean) | — |
+| [`T001-27`](tasks/T001-27.yaml) | `extension` | `standard` | ⚪ Open | [`T001_27.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_27.lean) | — |
+| [`T001-28`](tasks/T001-28.yaml) | `extension` | `standard` | ⚪ Open | [`T001_28.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_28.lean) | — |
+| [`T001-29`](tasks/T001-29.yaml) | `extension` | `standard` | ⚪ Open | [`T001_29.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_29.lean) | — |
 
 ## 5. Independent Adversarial Reviews
 
@@ -237,11 +242,11 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Anomaly ID | Kind | Source Task / Claims | Status | Discoverer (`Model`, `Effort`) | Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [`ANOM-001-09`](anomalies/ANOM-001-09.yaml) | `derivation_gap` | `T001-02`, `Ai:2024vfa#ASSUMP-05`, `Ai:2024vfa#EQ-06`, `Ai:2024vfa#CLAIM-01`, `Ai:2024vfa#EQ-10`, `Ai:2024vfa#LIMIT-01` | 💡 Proposed | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Use a consistent finite gauge transformation in the Chern–Simons shift |
-| [`ANOM-001-08`](anomalies/ANOM-001-08.yaml) | `derivation_gap` | `T001-03`, `Ai:2024cnp#EQ-09`, `Ai:2024cnp#EQ-11`, `Ai:2024cnp#EQ-13`, `Ai:2025quf#EQ-11` | 💡 Proposed | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Independent and total charge cutoffs give different local expectations |
-| [`ANOM-001-07`](anomalies/ANOM-001-07.yaml) | `oscillating_limit` | `T001-08`, `Ai:2022htq#EQ-03`, `Ai:2022htq#CLAIM-02` | 💡 Proposed | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Include the mass-phase derivative in the volume-first correlator |
-| [`ANOM-001-06`](anomalies/ANOM-001-06.yaml) | `derivation_gap` | `T001-05` | 💡 Proposed | @arossia94 (`claude-opus-5-5`, `unknown`) | Zero-volume normalization g-tilde_{Delta n}(0) = delta_{Delta n,0} does not follow from the subvolume convolution law alone |
-| [`ANOM-001-05`](anomalies/ANOM-001-05.yaml) | `paper_ambiguity` | `T001-04` | 💡 Proposed | @arossia94 (`claude-opus-5-5`, `unknown`) | Large-N_c effective Lagrangian printed with a relative sign between the log term and the -theta q term that is inconsistent with the paper's own U convention |
+| [`ANOM-001-09`](anomalies/ANOM-001-09.yaml) | `derivation_gap` | `T001-02`, `Ai:2024vfa#ASSUMP-05`, `Ai:2024vfa#EQ-06`, `Ai:2024vfa#CLAIM-01`, `Ai:2024vfa#EQ-10`, `Ai:2024vfa#LIMIT-01` | 🏆 Approved → `T001-29` | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Use a consistent finite gauge transformation in the Chern–Simons shift |
+| [`ANOM-001-08`](anomalies/ANOM-001-08.yaml) | `derivation_gap` | `T001-03`, `Ai:2024cnp#EQ-09`, `Ai:2024cnp#EQ-11`, `Ai:2024cnp#EQ-13`, `Ai:2025quf#EQ-11` | 🏆 Approved → `T001-28` | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Independent and total charge cutoffs give different local expectations |
+| [`ANOM-001-07`](anomalies/ANOM-001-07.yaml) | `oscillating_limit` | `T001-08`, `Ai:2022htq#EQ-03`, `Ai:2022htq#CLAIM-02` | 🏆 Approved → `T001-27` | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Include the mass-phase derivative in the volume-first correlator |
+| [`ANOM-001-06`](anomalies/ANOM-001-06.yaml) | `derivation_gap` | `T001-05` | 🏆 Approved → `T001-26` | @arossia94 (`claude-opus-5-5`, `unknown`) | Zero-volume normalization g-tilde_{Delta n}(0) = delta_{Delta n,0} does not follow from the subvolume convolution law alone |
+| [`ANOM-001-05`](anomalies/ANOM-001-05.yaml) | `paper_ambiguity` | `T001-04` | 🏆 Approved → `T001-25` | @arossia94 (`claude-opus-5-5`, `unknown`) | Large-N_c effective Lagrangian printed with a relative sign between the log term and the -theta q term that is inconsistent with the paper's own U convention |
 | [`ANOM-001-04`](anomalies/ANOM-001-04.yaml) | `precondition_failure_locus` | `T001-16` | 🏆 Approved → `T001-24` | @arossia94 (`claude-opus-5-5`, `unknown`) | Fixed-cutoff (beta-first) rotor susceptibility diverges, not vanishes, at infinitely many symmetric cutoffs on a dense set of theta |
 | [`ANOM-001-03`](anomalies/ANOM-001-03.yaml) | `derivation_gap` | `T001-12`, `Ai:2025quf#EQ-03`, `Ai:2025quf#EQ-06`, `Ai:2025quf#CLAIM-02` | 🏆 Approved → `T001-17` | @Jorge-Alda (`gemini-4-neon`, `medium`) | Dashen-point 0/0 discontinuity in large-\|lambda\| stationarity formula (EQ-06) and missing-square m_eta'^2 typo (CLAIM-02) |
 | [`ANOM-001-02`](anomalies/ANOM-001-02.yaml) | `derivation_gap` | `T001-10`, `Ai:2025quf#EQ-01`, `Ai:2025quf#EQ-02` | 🏆 Approved → `T001-16` | @Jorge-Alda (`gemini-4-neon`, `medium`) | Poisson-summation recovery of nonzero 1/(4*pi^2*m) rotor susceptibility from finite-beta integral Delta n^2 / beta |

@@ -10,17 +10,17 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **930** | 100 | 40 | 0 | 500 | 205 | 85 | 0 | 1 | 24 |
+| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1005** | 100 | 40 | 0 | 500 | 205 | 85 | 75 | 4 | 24 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **440** | 0 | 0 | 15 | 50 | 240 | 60 | 75 | 3 | 9 |
-| 3 | [@arossia94](https://github.com/arossia94) | **250** | 0 | 0 | 0 | 0 | 60 | 165 | 25 | 1 | 12 |
+| 3 | [@arossia94](https://github.com/arossia94) | **300** | 0 | 0 | 0 | 0 | 60 | 165 | 75 | 3 | 12 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
 
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | `GPT-6.3-Astra` | `max` | **915** | 14 | 3 (`1`) | 0 | 1 |
-| 2 | `gemini-4-neon` | `medium` | **255** | 2 | 4 (`0`) | 0 | 1 |
-| 3 | `claude-opus-5-5` | `unknown` | **220** | 1 | 9 (`0`) | 0 | 1 |
+| 1 | `GPT-6.3-Astra` | `max` | **990** | 14 | 3 (`1`) | 0 | 1 |
+| 2 | `claude-opus-5-5` | `unknown` | **270** | 1 | 9 (`0`) | 0 | 1 |
+| 3 | `gemini-4-neon` | `medium` | **255** | 2 | 4 (`0`) | 0 | 1 |
 | 4 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
 | 5 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
 | 6 | `gpt-6.2-astra` | `max` | **30** | 0 | 2 (`0`) | 0 | 1 |
@@ -30,7 +30,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 6 | 6 | 0 | 38 / 50 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 11 | 6 | 0 | 38 / 55 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
