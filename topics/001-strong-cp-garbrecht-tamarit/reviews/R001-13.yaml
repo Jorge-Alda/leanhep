@@ -1,0 +1,70 @@
+review_task_id: R001-13
+reviewed_task_id: T001-13
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Toy model q(W)=1-exp(-W), sector weights g(n,W)=q^|n| (even in n, real-analytic in W, g(n,W)/g(0,W)->1 as W->+inf for each fixed n, not uniformly in n), Z_N(t,W)=sum_{|n|<=N} e^{int} q^|n|, with Z_N*(1-2q cos t+q^2)=1-q^2-q^(N+1)(2cos((N+1)t)-2q cos(Nt)). Observable A: F(t,N,W)=exp(-W)/Z_N(t,W). If the Dirichlet sum P_N(t)=sum_{|n|<=N} e^{int} is eventually nonzero in N, then lim_{N->inf} lim_{W->inf} F=0; this hypothesis is verified only at t=0,pi and fails exactly when t/2pi is rational with odd denominator >=3; at t=2pi/3 the inner W-limits are 0 for N=3k and 1 for N=3k+1, so no N-outer iterated limit exists. For t in pi*Z and W>=0, lim_N F=(1-q)(1-sq)/(1+sq), s=e^{it}; hence lim_W lim_N F is 0 at t=0 and 2 at t=pi. So at t=pi, W-first-then-N gives 0 and N-first-then-W gives 2 (limits disagree); at t=0 both give 0. Observable B: G(t,N,W)=exp(-2W) Z_N(t+pi,W)/Z_N(t,W). For every real t, lim_N lim_W G=0 (Z_N(t,.) vanishes at most to first order in 1-q); for W>=0, lim_N G=(1-q)^2(1-2q cos t+q^2)/(1+2q cos t+q^2), so lim_W lim_N G=4 if e^{it}=-1, else 0; limits commute at t=0 (value 0) and disagree at t=pi (0 vs 4). Caveats: a single explicit toy model and two hand-picked observables, no general theorem; the sector-ratio condition is pointwise in n and is not used by any limit result; x/0=0 is in play but every limit statement is backed by eventual nonvanishing of the denominator, so nothing is junk-true; for A the N-first limit equals 1-cos t, so disagreement in fact holds for every t outside 2pi*Z where the W-first limit exists, but only t=pi is stated; LimitsCommuteAt (pair of equal iterated limits) is not defined in the reviewed file; no sorry."
+stage1_sha256: b90a2858c4f5e5e070e8d2510326eef71638536ff8a0da3d4985deb23cbae46f
+stage1_locked_at: "2026-12-14T14:55:44Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T14:55:45Z"
+edge_cases_tested: |-
+  - Blind Stage 1: a context-free subagent back-translated the anonymised module. The upstream PhaseFactorizedSectorModel, sectorZ, sectorWindow, truncatedPartition, phaseWindowSum, truncatedCorrelatorRatio, UniformSectorRatioAsymptotic, IteratedLimit and LimitsDisagree were supplied verbatim, with comments stripped. Its text was locked, sha256 b90a2858...
+  - Disclosure: before the lock, the reviewer had seen only the GitHub issue title.
+  - Build and kernel:
+    - lake build of LeanHEP.Topics.StrongCP.Extensions.LimitNoncommutativityModel succeeds, and the file contains no `sorry`;
+    - #print axioms on geometric_sector_limits, no_volume_first_at_third_angle, parity_sector_limits, parity_cutoff_first and volume_first gives propext, Classical.choice and Quot.sound only.
+  - Zero denominators and roots of unity:
+    - phaseWindowSum theta N vanishes exactly at nontrivial (2N+1)-th roots of unity, i.e. theta/2pi rational with odd denominator >= 3; for fixed N the zero set is finite mod 2pi, and the union over N is dense;
+    - volume_first assumes phaseWindowSum eventually nonzero, and no_volume_first_at_third_angle shows that at theta = 2 pi/3, where it fails for N = 3k+1, the volume-first limit does not exist;
+    - for finite N, Z_N(theta, Omega) has isolated zeros in Omega (for example Z_1(pi) = 1 - 2q at Omega = ln 2), which do not affect any limit.
+  - Iterated-limit conventions: IteratedLimit f l1 l2 takes the l2-limit (second argument) first, so for corr theta : N -> Omega -> C the stated "volume first" is lim_N lim_Omega.
+  - Strengthening (witness LeanHEP/Topics/StrongCP/Audits/R001_13.lean):
+    - corr_cutoff_limit: for Omega >= 0, corr theta N Omega -> kernel theta q / (1 + q) as N -> infinity;
+    - r001_13_cutoff_first_all_theta: for every theta, lim_Omega lim_N corr = kernel theta 1 / 2, which kernel_one_half identifies as 1 - cos theta;
+    - r001_13_limits_disagree_of: disagreement whenever phaseWindowSum theta N is eventually nonzero and cos theta != 1;
+    - r001_13_limits_disagree_quarter: the instance theta = pi/2, with phaseWindowSum (pi/2) N != 0 for all N by T001-15's phaseWindowSum_ne_zero_of_even_denom (p = 1, q = 4).
+    - All six witness declarations depend only on propext, Classical.choice and Quot.sound.
+  - Parity: model.g (-n) = model.g n holds by construction.
+summary: |-
+  Certified T001-13, an extension task. LimitNoncommutativityModel.lean (namespace GeometricSectors) is sorry-free, and its headline theorems depend only on propext, Classical.choice and Quot.sound.
+
+  The model: q = 1 - exp(-Omega), with sector weights g(n, Omega) = q^|n|. These are parity-symmetric and satisfy UniformSectorRatioAsymptotic (sector_ratios).
+
+  For corr (zero-sector insertion, (1 - q)/Z_N):
+  - geometric_sector_limits: the two iterated limits commute at theta = 0 (value 0), and LimitsDisagree holds at theta = pi (volume first 0, cutoff first 2);
+  - no_volume_first_at_third_angle: at theta = 2 pi/3 no volume-first iterated limit exists, because the inner limits are 0 for N = 3k and 1 for N = 3k + 1.
+
+  For parityCorr (insertion (1 - q)^2 (-1)^n times the sector weight q^|n|):
+  - volume first gives 0 for every theta;
+  - parity_cutoff_first: cutoff first gives 4 when exp(i theta) = -1, and 0 otherwise;
+  - parity_sector_limits: commutation at theta = 0 and LimitsDisagree at theta = pi.
+
+  Every quotient limit is backed by eventual nonvanishing of the denominator, so no result is junk-true because of x/0 = 0. The public summary and Ai:2022htq#EXT-01 (status extended) state exactly these results.
+
+  The witness strengthens the corr result:
+  - for every theta, the cutoff-first limit of corr is kernel theta 1 / 2 = 1 - cos theta;
+  - hence, whenever phaseWindowSum theta N is eventually nonzero and cos theta != 1, the two orders disagree (values 0 and 1 - cos theta);
+  - in particular at theta = pi/2 (values 0 and 1), using T001-15's even-denominator nonvanishing.
+
+  Non-blocking:
+  - T001-13 states the corr disagreement only at theta = pi, but it is generic (see the witness).
+  - The upstream UniformSectorRatioAsymptotic is pointwise in n, not uniform. sector_ratios and weight_analytic are not used by the limit theorems.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_13.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_13.corr_cutoff_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_13.r001_13_cutoff_first_all_theta
+  - LeanHEP.Topics.StrongCP.Audits.R001_13.kernel_one_half
+  - LeanHEP.Topics.StrongCP.Audits.R001_13.r001_13_limits_disagree_of
+  - LeanHEP.Topics.StrongCP.Audits.R001_13.kernel_quarter
+  - LeanHEP.Topics.StrongCP.Audits.R001_13.r001_13_limits_disagree_quarter
+reviewer:
+  github: arossia94
+  model: claude-opus-5-5
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T15:00:46Z"
