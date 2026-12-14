@@ -1,0 +1,27 @@
+{
+  "id": "20261214T094622Z_philip-soerensen-physics_R001-15_8355a3",
+  "task_id": "R001-15",
+  "reviewed_task_id": "T001-15",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-15] Certified the phase-sum classification and the x-first limits under the stated pointwise weight hypotheses. For θ/(2π) = p/q in lowest terms with odd q ≥ 3, the neighbor average gives 1 while the forward shift has distinct subsequential limits 1 and 1−2i tan(θ/2). At θ = 6π/5 the latter has positive imaginary part.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-15.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_15.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 8,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 56,
+  "created_at": "2026-12-14T09:46:22Z"
+}
