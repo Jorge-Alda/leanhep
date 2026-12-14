@@ -1,0 +1,63 @@
+% Ai:2024cnp, 2404.16026v2, cpconservation.tex
+% Replace lines 598--641 of a working copy. Keep the labels for later references.
+% sed -e '597r topics/001-strong-cp-garbrecht-tamarit/reports/ANOM-001-08.tex' -e '598,641d' cpconservation.tex > working.tex
+Partition the volume into a finite region $\Omega_1$ containing the support
+of $\mathcal O_1$ and its exterior $\Omega_2$. In the dilute approximation,
+treat their charges $j,n$ as integers with total $k=j+n$. This neglects
+objects intersecting the common boundary. Denote the two inner integrals
+with and without the insertion by $H_j$ and $P_j$, and the exterior
+vacuum integral by $G_n$. A prescription with independent cutoffs gives
+\begin{equation}\label{eq:O1}
+ R_{M,N}=
+ \frac{\sum_{|j|\le M,\,|n|\le N} f(j+n) H_j G_n}
+      {\sum_{|j|\le M,\,|n|\le N} f(j+n) P_j G_n}.
+\end{equation}
+For a multiplicative weight of modulus one,
+\begin{equation}\label{eq:ftheta}
+ f(j+n)=f(j)f(n),\qquad f(k)=e^{ik\theta}.
+\end{equation}
+The exterior factor in $R_{M,N}$ then cancels wherever the ratio is
+defined. In the variables $j,k$ its domain has $j-N\le k\le j+N$.
+By contrast, retaining the original bound $|k|\le N$ on total charge
+and temporarily bounding $j$ gives
+\begin{equation}\label{eq:O1Omega}
+ T_{M,N}=
+ \frac{\sum_{|j|\le M,\,|k|\le N} f(k) H_j G_{k-j}}
+      {\sum_{|j|\le M,\,|k|\le N} f(k) P_j G_{k-j}} .
+\end{equation}
+Taking $M\to\infty$ at fixed $N$ and finite volume recovers the original
+splitting sum when it converges with nonzero normalization. Taking the
+exterior volume limit at fixed $M,N$ requires separate analysis.
+
+Write $X=2\kappa\Omega_2$ with $\kappa>0$, $d=(-1)^{N_f}e^{i\alpha}$
+and $w=d\,e^{i\theta}$. For $G_n=d^n I_n(X)$ define
+$\widehat H_j=d^{-j}H_j$ and $\widehat P_j=d^{-j}P_j$. Then
+\begin{equation}\label{eq:O1Omega:Bessel}
+ T_{M,N}=
+ \frac{\sum_{|j|\le M,\,|k|\le N} w^k\widehat H_j I_{k-j}(X)}
+      {\sum_{|j|\le M,\,|k|\le N} w^k\widehat P_j I_{k-j}(X)} .
+\end{equation}
+Let $S_\ell=\sum_{|k|\le N}k^\ell w^k$ and
+$\mathcal C_\ell=\sum_{|j|\le M}j^\ell\widehat C_j$ for $C=H,P$,
+with zeroth moments denoting the unweighted powers $k^0=j^0=1$.
+After division by $I_0(X)$, the sum for $C$ is
+$S_0 \mathcal C_0-(S_2 \mathcal C_0-2S_1 \mathcal C_1+S_0 \mathcal C_2)/(2X)+O_{M,N}(X^{-2})$.
+Thus at fixed cutoffs
+\begin{equation}\label{exp:val:local}
+ \lim_{X\to\infty}T_{M,N}=
+ \begin{cases}
+ \mathcal H_0/\mathcal P_0,& S_0 \mathcal P_0\ne0,\\[3pt]
+ \dfrac{S_2 \mathcal H_0-2S_1 \mathcal H_1}{S_2 \mathcal P_0-2S_1 \mathcal P_1},
+ & S_0=0,\ S_2\mathcal P_0-2S_1\mathcal P_1\ne0 .
+ \end{cases}
+\end{equation}
+Further cancellations require higher orders. The first case gives the usual local expression
+with weights $d^{-j}$ after removing the inner cutoff if those sums
+converge with nonzero normalization. Extending it to all windows,
+or identifying the two cutoff prescriptions, needs separate justification.
+For instance, take $\widehat P_j=I_j(a+b)$ and
+$\widehat H_j=I_0(a)I_j(b)$ for positive $a,b$. This inserts the
+indicator of zero charge in a fixed region surrounded by a buffer.
+For $w=e^{i\pi/3}$, taking the exterior limit first and then removing
+both cutoffs gives $I_0(a)e^{-a/2}$ for $R_{M,N}$ and $I_0(a)e^{-a}$
+for $T_{M,N}$ by the Bessel generating function.

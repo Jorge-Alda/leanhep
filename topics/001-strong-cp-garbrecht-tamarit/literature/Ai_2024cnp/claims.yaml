@@ -505,7 +505,7 @@ items:
        \lim_{\Omega\to\infty}\frac{\sum\limits_{\Delta n_1=-N_1}^{N_1}\sum\limits_{\Delta n_2=-N_2}^{N_2} \!\!\!\! f(\Delta n_1+\Delta n_2)\int\limits_{\Delta n_1} {\cal D}\phi\,{\cal O}_1\,{\rm e}^{-S_{\Omega_1}[\phi]}\int\limits_{\Delta n_2} {\cal D}\phi\,{\rm e}^{-S_{\Omega_2}[\phi]}}{\sum\limits_{\Delta n_1=-N_1}^{N_1}\sum\limits_{\Delta n_2=-N_2}^{N_2} \!\!\!\! f(\Delta n_1+\Delta n_2)\int\limits_{\Delta n_1} {\cal D}\phi\,{\rm e}^{-S_{\Omega_1}[\phi]}\int\limits_{\Delta n_2} {\cal D}\phi\,{\rm e}^{-S_{\Omega_2}[\phi]}}
       \,.
       \end{align}
-    mathematical_summary: For fixed Δn₁ and Δn₂ only the Ω₁ integral contains the operator. The two regions share the weight f(Δn₁ + Δn₂).
+    mathematical_summary: "The local and exterior integrals share f(Δn₁ + Δn₂). Their independent bounds define a different domain from the original total-charge cutoff in EQ-08."
     assumptions:
       - "Ai:2024cnp#ASSUMP-03"
       - "Ai:2024cnp#ASSUMP-04"
@@ -514,6 +514,7 @@ items:
       - "Ai:2024cnp#LIMIT-05"
     formalization_status: extracted
     lean_refs: []
+    notes: "The original bound on Δn₁ + Δn₂ couples the two subvolume labels. ANOM-001-08 tests both prescriptions after the exterior-volume limit."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -559,7 +560,7 @@ items:
       latex_label: "eq:O1Omega"
       snippet_sha256: c9aa1dfedbc9b621e8a74c7fd2aa7cb9ea8798160dc2fe83ffc8c587cabffc6a
     latex_verbatim: "\\begin{align}\\label{eq:O1Omega}\n \\langle {\\cal O}_1\\rangle=&\\lim_{N_1, N\\to\\infty \\atop N_1,N\\in \\mathbbm N}\n %\\lim_{N\\to\\infty \\atop N\\in \\mathbbm N} \n \\lim_{\\Omega\\to\\infty}\\ \\frac{\\sum\\limits_{\\Delta n=-N}^N \\sum\\limits_{\\Delta n_1=-N_1}^{N_1} \\!\\!\\! f(\\Delta n)\\int\\limits_{\\Delta n_1} {\\cal D}\\phi\\,{\\cal O}_1\\,{\\rm e}^{-S_{\\Omega_1}[\\phi]}\\int\\limits_{\\Delta n_2=\\Delta n-\\Delta n_1} {\\cal D}\\phi\\,{\\rm e}^{-S_{\\Omega_2}[\\phi]}}{\\sum\\limits_{\\Delta n=-N}^N \\sum\\limits_{\\Delta n_1=-N_1}^{N_1} \\!\\!\\! f(\\Delta n)\\int\\limits_{\\Delta n_1} {\\cal D}\\phi\\,{\\rm e}^{-S_{\\Omega_1}[\\phi]}\\int\\limits_{\\Delta n_2=\\Delta n -\\Delta n_1} {\\cal D}\\phi\\,{\\rm e}^{-S_{\\Omega_2}[\\phi]}}\\,.\n\\end{align}"
-    mathematical_summary: The exterior winding becomes Δn − Δn₁, with cutoffs on Δn and Δn₁. Replacing a rectangular cutoff in the two subvolume labels changes the finite summation domain.
+    mathematical_summary: "The paper bounds the total k and the inner charge j independently. Reindexing EQ-09 exactly would retain the exterior bound |k−j| ≤ N₂ instead of |k| ≤ N."
     assumptions:
       - "Ai:2024cnp#ASSUMP-03"
       - "Ai:2024cnp#ASSUMP-04"
@@ -573,7 +574,7 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:09Z"
-    notes: Equivalence upon cutoff removal requires control of the changed boundary terms.
+    notes: "Equivalence upon cutoff removal requires control of the changed boundary terms. ANOM-001-08 gives a bounded local indicator at phase exp(iπ/3) with limiting values I₀(1) exp(−1/2) for independent subvolume cutoffs and I₀(1) exp(−1) for the total cutoff. See notes/ANOM-001-08.md and reports/ANOM-001-08.tex."
   - id: "Ai:2024cnp#EQ-12"
     kind: equation
     title: Exterior Bessel factor
@@ -621,7 +622,7 @@ items:
       \,.
       \end{align}
     mathematical_summary: The authors cancel a common exterior factor after the Ω₂ limit. The resulting local sums weight sector k by (−1)^(−N_f k) exp(−iαk), with no explicit θ.
-    notes: "This step needs control of the leading exterior sector sum as well as a nonzero local normalization. If the leading sum cancels, fixed-index asymptotics alone do not justify division."
+    notes: "This step needs control of the leading exterior sector sum as well as a nonzero local normalization. If the leading sum cancels, fixed-index asymptotics alone do not justify division. With a vanishing leading phase sum the first moments of the inner weights enter the ratio. ANOM-001-08 computes this term and also exhibits a separate discrepancy at nonvanishing leading sum."
     assumptions:
       - "Ai:2024cnp#ASSUMP-02"
       - "Ai:2024cnp#ASSUMP-03"

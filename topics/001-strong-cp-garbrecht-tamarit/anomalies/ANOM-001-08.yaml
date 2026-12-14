@@ -1,0 +1,22 @@
+id: ANOM-001-08
+topic: 001-strong-cp-garbrecht-tamarit
+status: proposed
+kind: derivation_gap
+title: Independent and total charge cutoffs give different local expectations
+summary: "In Ai:2024cnp L592–641, changing variables k = j+n in an independent cutoff leaves |k−j| ≤ N. Replacing it by |k| ≤ N changes the volume-first limit even at phase exp(iπ/3), where no leading phase sum vanishes. For a bounded indicator of zero charge in a fixed region of Bessel argument 1 surrounded by any fixed positive buffer, the respective answers are I₀(1) exp(−1/2) and I₀(1) exp(−1). Exact convolution recovers the latter for the original total regulator with unrestricted splitting. At odd roots an insertion with nonzero first moment can also spoil the total-cutoff outer limit."
+proposed_extension: Formalize the two finite summation domains and prove the unequal limits for a bounded insertion under a summable convolution law and fixed-index Bessel asymptotics. Include the first-moment term on cancelling total windows.
+source_task_id: T001-03
+claim_ids:
+  - "Ai:2024cnp#EQ-09"
+  - "Ai:2024cnp#EQ-11"
+  - "Ai:2024cnp#EQ-13"
+  - "Ai:2025quf#EQ-11"
+note_file: topics/001-strong-cp-garbrecht-tamarit/notes/ANOM-001-08.md
+witness_file: null
+discovered_by:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+created_at: "2026-12-14T15:12:14Z"
+github_issue: null
+spawned_task_id: null
