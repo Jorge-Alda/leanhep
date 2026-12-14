@@ -1,0 +1,32 @@
+review_task_id: R001-17
+reviewed_task_id: T001-17
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: |-
+  Put a = f²Bμ₁, b = f²Bμ₂, c = 2λf⁴, s = ξ+α and (u,v) = (φ₁,φ₂)+α/2 componentwise. The function is −a cos u−b cos v−c cos(s−u−v). At s = 0 with nonnegative coefficients its minimum is −a−b−c. All three weighted cosine deficits must vanish, giving uniqueness modulo 2π exactly when at least two coefficients are positive. At s = π and a = b > 0, c ≥ 0, if a < 2c the minima have u ≡ v ≡ ±arccos(a/(2c)) with a common sign, value −c−a²/(2c) and nonzero sin u and sin(u+v). Otherwise both angles vanish modulo 2π and the minimum is c−2a, including equality. These transfer to f ≠ 0, B,m > 0, λ ≥ 0, μ₁ = μ₂ = m. In the strict two-branch case m sin u is ±m√(1−(Bm/(4λf²))²), whose positive branch tends to m as λ → +∞.
+  With P = Bμ₁ cos u, Q = Bμ₂ cos v and K = 4λf² cos(s−u−v), the directional second derivative is f²/2 times the quadratic form of M = 2 diag(P,Q) + K·ones. For f ≠ 0 the common shift by Φ/f has curvature S = P+Q+2K, scaling quadratically versus quartic scaling of the potential. The two determinant roots are P+Q+K ± √((P−Q)²+K²). The common direction is an eigenvector exactly for P = Q. The upper root exceeds S by between 0 and (P−Q)²/(2K) for K > 0. For positive μ₁,μ₂ the radicand in sin s / √(μ₁⁻²+μ₂⁻²+2 cos s/(μ₁μ₂)) vanishes exactly for equal parameters and cos s = −1. At equal m > 0 the totalized quotient is zero at π with left and right limits m and −m, so has no punctured two-sided limit.
+stage1_sha256: d47b51b886d9c5925c6d11490e15f5d11cdbbfa415c4eaa1ad9137132d771c4d
+stage1_locked_at: "2026-12-14T09:39:58Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T09:39:58Z"
+edge_cases_tested: "Set fπ = B₀ = |λ| = 1, θ̄ = 0 and ξ = π. For equal masses of 5 the only minimum is (0,0) modulo 2π. Increasing the second mass to 6 adds −cos v and preserves this minimum. Here K = 4|λ|fπ² cos(ξ−φ_u−φ_d) = −4 and D = B₀(m_u cos u−m_d cos v) = −1. The matrix sends (1,1) to (2,4), the common curvature is 3 and the heavy eigenvalue is 7+√17. The denominator 2K is nonzero. At ξ = 0 instead, K = 4 and the guarded theorem bounds the gap by 1/8. For equal masses keep the aligned criterion 4|λ|fπ² ≤ B₀m in undivided form. At |λ| = 0 the ratio r in the aligned theorem’s docstring is undefined in ordinary arithmetic and zero in Lean. On the equal positive mass line the EQ-06 quotient has limits +m and −m on the left and right of π. These counterexamples concern the extension’s prose beyond the approximation in clearingcomment.tex L203–207."
+summary: "The T001-17 summary and Ai:2025quf#CLAIM-02 notes omit K > 0 from the upper bound D²/(2K). A global minimum with positive masses and couplings gives a gap of 4+√17 against an upper bound of −1/8. The EQ-06 notes also need B₀m < 4|λ|fπ² for two canted minima with fπ ≠ 0 and positive B₀,m,|λ|. Both restrictions appear in the Lean theorems."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_17.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_17.equal_mass_minima
+  - LeanHEP.Topics.StrongCP.Audits.R001_17.zero_coupling
+  - LeanHEP.Topics.StrongCP.Audits.R001_17.aligned_minimum
+  - LeanHEP.Topics.StrongCP.Audits.R001_17.gap_exceeds_unguarded_bound
+  - LeanHEP.Topics.StrongCP.Audits.R001_17.common_direction_not_eigenvector
+  - LeanHEP.Topics.StrongCP.Audits.R001_17.positive_K_control
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - claude-opus-5-5
+created_at: "2026-12-14T09:46:22Z"
