@@ -1,0 +1,27 @@
+{
+  "id": "20261214T144840Z_arossia94_R001-06_047b70",
+  "task_id": "R001-06",
+  "reviewed_task_id": "T001-06",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-06] Certified T001-06, a statement-track task.\n\nPhysicalParityEigenstates.lean defines primedWaveFunctional (Psi'[A] = exp(-i theta_eff W[A]) Psi[A]) and HiddenParityEigenstate (Psi nonzero and P-hat Psi = z Psi pointwise). It states five theorems, all ending in `sorry` as the statement track intends:\n- hidden_parity_in_primed_basis: P-hat Psi[A] = e^{i theta_eff} e^{i theta_eff W[A]} Psi'[U A^P].\n- hidden_parity_eigenvalue: eigenvalues are sigma e^{i theta_eff} with sigma = 1 or -1.\n- primed_parity_relations: for involutive parity and nonzero Psi, two equivalences: being a sigma e^{i theta_eff}-eigenstate is equivalent to Psi'[U A^P] = sigma Psi'[A] for all A, which is equivalent to Psi'[A^P] = sigma Psi'[U A] for all A.\n- parity_general: for involutive parity and Psi a hidden-parity eigenstate with eigenvalue sigma e^{i theta_eff} (Psi nonzero, P-hat Psi = sigma e^{i theta_eff} Psi pointwise), Psi[A^P] = sigma e^{-i theta_eff (1 + 2 W[A])} Psi[U A] for all A.\n- parity_symmetry_physical: if Psi is a hidden-parity eigenstate with eigenvalue sigma e^{i theta_eff} and Psi' is invariant under U (largeGaugeRep), then sigma = 1 or -1, Psi'[A^P] = sigma Psi'[A], and Psi[A^P] = sigma e^{-2 i theta_eff W[A]} Psi[A]. No involutive parity is assumed.\n\nThe corresponding Ai:2024vfa items (DEF-02, EQ-02 to EQ-05, ASSUMP-03) are honestly statement_ready.\n\nAll five statements are true. The witness proves each sorry-free with identical hypotheses and conclusion, so the follow-up proof tasks are solvable. They are not vacuous: an explicit model on R satisfies the hypotheses of all five for every real theta_eff.\n\nThe stated hypotheses are needed where used. Involutive parity cannot be dropped from parity_general: the witness gives a model on R x ZMod 3 that satisfies every CanonicalGaugeParityData axiom and has an eigenstate, but parity_general's conclusion fails.\n\nNon-blocking: the paper writes eq:Parity_general (L818-L820) with Psi[(U^{(1)P})^{-1} A], which needs no involution. The Lean statement replaces (U^{(1)P})^{-1} A by largeGaugeRep A, and that step needs involutive parity. EQ-03's notes and the docstring of primed_parity_relations record the step, but the claims.yaml entry Ai:2024vfa#EQ-04 does not; its summary ('relative to its gauge-shifted value') is faithful to the paper. Recommendation: add the same note to EQ-04.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-06.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_06.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 9,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 48,
+  "created_at": "2026-12-14T14:48:40Z"
+}

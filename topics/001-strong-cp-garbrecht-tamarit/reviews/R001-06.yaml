@@ -1,0 +1,61 @@
+review_task_id: R001-06
+reviewed_task_id: T001-06
+reviewed_track: statement
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Data: maps P (parity), G (large gauge), W:Config->R with W(GA)=W(A)+1, W(PA)=-W(A), G(P(G(PA)))=A, so T:=G.P is an involution. U Psi(A)=exp(2iaW(A)) Psi(TA); Psi'(A):=exp(-iaW(A)) Psi(A); Fn_2(z): Psi nonzero and U Psi=z Psi pointwise. Thm_1: for all a,Psi,A: U Psi(A)=exp(ia) exp(iaW(A)) Psi'(TA). TRUE (uses W(TA)=1-W(A)). Thm_2: Fn_2(z) implies z=s exp(ia) with s=1 or s=-1. TRUE (U^2=exp(2ia) gives z^2 Psi=exp(2ia) Psi, Psi nonzero gives z^2=exp(2ia)). Thm_3: if P involutive and Psi nonzero then for every complex s: [Fn_2(s exp(ia)) iff for all A Psi'(TA)=s Psi'(A)] and [that iff for all A Psi'(PA)=s Psi'(GA)]. TRUE; first iff needs Psi nonzero but not hP; second iff needs hP (then GPG=P, G bijective with inverse PGP) and fails without it (counterexample Config=R x Z/3, P(x,n)=(-x,n+1), G(x,n)=(x+1,n-1)). Thm_4: if P involutive and Fn_2(s exp(ia)) then for all A Psi(PA)=s exp(-ia(1+2W(A))) Psi(GA). TRUE (eigen-equation at GA plus GPG=P); hP needed, same counterexample without it. Thm_5: if Fn_2(s exp(ia)) and Psi'(GA)=Psi'(A) for all A (no involution assumed), then s=1 or -1, Psi'(PA)=s Psi'(A) for all A, and Psi(PA)=s exp(-2iaW(A)) Psi(A) for all A. TRUE, all three. Hypotheses of every theorem are jointly satisfiable for every real a and both signs s (Config=R, W=id, P=neg, G=x+1, Psi=exp(iax) or exp(iax)sin(2 pi x)); nothing contradictory or vacuous, a=0 not degenerate. Verdict: all five statements true as stated."
+stage1_sha256: c0203cf8048aa312997f388f083d7f160ede40bf75473145d1f392d4910a1ad0
+stage1_locked_at: "2026-12-14T14:43:33Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T14:43:33Z"
+edge_cases_tested: |-
+  - Blind Stage 1: a context-free subagent back-translated the anonymised module. The upstream CanonicalGaugeParityData, hiddenParityOp and the two proved upstream lemmas were supplied with neutral names. Its text was locked, sha256 c0203cf8...
+  - Disclosure: before the lock, the reviewer had seen only the GitHub issue title and the linter section of the Stage-1 output, which names the theorems.
+  - Statement status: the five T001-06 theorems end in `sorry`, as a statement task should.
+  - Truth: the witness theorems r001_06_*_holds restate them with identical hypotheses and conclusions and prove them. All nine witness declarations depend only on propext, Classical.choice and Quot.sound.
+  - Hypotheses:
+    - primed_parity_relations' first equivalence uses Psi nonzero, through HiddenParityEigenstate, but not involutive parity;
+    - its second equivalence and parity_general use involutive parity, through U((U A)^P) = A^P;
+    - parity_symmetry_physical needs no involution;
+    - a counterexample with involutive parity dropped is in the witness (Config = R x ZMod 3, parity (x, n) = (-x, n + 1), largeGaugeRep (x, n) = (x + 1, n - 1); at A = (0, 2) the claimed identity reads 1 = 0).
+  - Non-vacuity (witness): Config = R, winding = id, parity = neg, largeGaugeRep = (. + 1), Psi x = exp(i theta_eff x) cos(2 pi x). This is an eigenstate with eigenvalue 1 * exp(i theta_eff), and its primed functional is invariant under largeGaugeRep, for every real theta_eff.
+  - Degenerate inputs: theta_eff = 0 is not degenerate.
+  - Status: DEF-02, EQ-02, EQ-03, EQ-04, ASSUMP-03 and EQ-05 are statement_ready, which is accurate for sorry statements. EQ-03's notes state the involutive-parity step; EQ-04's do not.
+summary: |-
+  Certified T001-06, a statement-track task.
+
+  PhysicalParityEigenstates.lean defines primedWaveFunctional (Psi'[A] = exp(-i theta_eff W[A]) Psi[A]) and HiddenParityEigenstate (Psi nonzero and P-hat Psi = z Psi pointwise). It states five theorems, all ending in `sorry` as the statement track intends:
+  - hidden_parity_in_primed_basis: P-hat Psi[A] = e^{i theta_eff} e^{i theta_eff W[A]} Psi'[U A^P].
+  - hidden_parity_eigenvalue: eigenvalues are sigma e^{i theta_eff} with sigma = 1 or -1.
+  - primed_parity_relations: for involutive parity and nonzero Psi, two equivalences: being a sigma e^{i theta_eff}-eigenstate is equivalent to Psi'[U A^P] = sigma Psi'[A] for all A, which is equivalent to Psi'[A^P] = sigma Psi'[U A] for all A.
+  - parity_general: for involutive parity and Psi a hidden-parity eigenstate with eigenvalue sigma e^{i theta_eff} (Psi nonzero, P-hat Psi = sigma e^{i theta_eff} Psi pointwise), Psi[A^P] = sigma e^{-i theta_eff (1 + 2 W[A])} Psi[U A] for all A.
+  - parity_symmetry_physical: if Psi is a hidden-parity eigenstate with eigenvalue sigma e^{i theta_eff} and Psi' is invariant under U (largeGaugeRep), then sigma = 1 or -1, Psi'[A^P] = sigma Psi'[A], and Psi[A^P] = sigma e^{-2 i theta_eff W[A]} Psi[A]. No involutive parity is assumed.
+
+  The corresponding Ai:2024vfa items (DEF-02, EQ-02 to EQ-05, ASSUMP-03) are honestly statement_ready.
+
+  All five statements are true. The witness proves each sorry-free with identical hypotheses and conclusion, so the follow-up proof tasks are solvable. They are not vacuous: an explicit model on R satisfies the hypotheses of all five for every real theta_eff.
+
+  The stated hypotheses are needed where used. Involutive parity cannot be dropped from parity_general: the witness gives a model on R x ZMod 3 that satisfies every CanonicalGaugeParityData axiom and has an eigenstate, but parity_general's conclusion fails.
+
+  Non-blocking: the paper writes eq:Parity_general (L818-L820) with Psi[(U^{(1)P})^{-1} A], which needs no involution. The Lean statement replaces (U^{(1)P})^{-1} A by largeGaugeRep A, and that step needs involutive parity. EQ-03's notes and the docstring of primed_parity_relations record the step, but the claims.yaml entry Ai:2024vfa#EQ-04 does not; its summary ('relative to its gauge-shifted value') is faithful to the paper. Recommendation: add the same note to EQ-04.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_06.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_06.psi_eq
+  - LeanHEP.Topics.StrongCP.Audits.R001_06.r001_06_hidden_parity_in_primed_basis_holds
+  - LeanHEP.Topics.StrongCP.Audits.R001_06.r001_06_hidden_parity_eigenvalue_holds
+  - LeanHEP.Topics.StrongCP.Audits.R001_06.eig_pt
+  - LeanHEP.Topics.StrongCP.Audits.R001_06.r001_06_primed_parity_relations_holds
+  - LeanHEP.Topics.StrongCP.Audits.R001_06.r001_06_parity_general_holds
+  - LeanHEP.Topics.StrongCP.Audits.R001_06.r001_06_parity_symmetry_physical_holds
+  - LeanHEP.Topics.StrongCP.Audits.R001_06.r001_06_real_model_nonvacuous
+  - LeanHEP.Topics.StrongCP.Audits.R001_06.r001_06_parity_general_needs_involution
+reviewer:
+  github: arossia94
+  model: claude-opus-5-5
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T14:48:40Z"
