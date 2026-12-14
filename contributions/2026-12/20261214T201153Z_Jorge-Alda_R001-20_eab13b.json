@@ -1,0 +1,27 @@
+{
+  "id": "20261214T201153Z_Jorge-Alda_R001-20_eab13b",
+  "task_id": "R001-20",
+  "reviewed_task_id": "T001-20",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-20] Certified T001-20 (proof of hidden_parity_eigenvalue in PhysicalParityEigenstates.lean). The sorry-free proof establishes that any eigenvalue z of a nonzero hidden-parity eigenstate (HiddenParityEigenstate d theta_eff Psi z) has the form z = sigma * exp(i * theta_eff) with sigma in {1, -1}, by evaluating hiddenParityOp_sq on a nonzero component Psi A != 0 and applying sq_eq_sq_iff_eq_or_eq_neg. Matches the locked Stage-1 blind back-translation and Ai:2024vfa#EQ-03 (torus.tex L798-809), uses only standard axioms, keeps claims.yaml statuses honest, and passes both-branch realization, non-degeneracy, load-bearing Psi != 0, and special-angle witnesses in R001_20.lean.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-20.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_20.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 107,
+  "created_at": "2026-12-14T20:11:53Z"
+}

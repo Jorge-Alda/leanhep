@@ -1,0 +1,28 @@
+review_task_id: R001-20
+reviewed_task_id: T001-20
+reviewed_track: proof
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Thm_2 proves that for any Config, d : CanonicalGaugeParityData Config, fixed real alpha_eff, Psi : Config -> C, and z : C, if Fn_2 d alpha_eff Psi z holds (i.e., Psi != 0 and forall A, hiddenParityOp d alpha_eff Psi A = z * Psi A), then there exists sigma in {1, -1} such that z = sigma * exp(i * alpha_eff). The proof relies only on hiddenParityOp_sq (L^2 = exp(2*i*alpha_eff) * id), pointwise linearity of hiddenParityOp in Psi, and cancelling Psi A != 0 from Psi != 0; it does not use Fn_1 or Thm_1. Exact scope: necessary condition (point-spectrum upper bound) only; it does not prove existence of nonzero eigenfunctions for either sign. No division-by-zero hazards; the two branches +exp(i*alpha_eff) and -exp(i*alpha_eff) never coincide; Psi = 0 and empty Config make Fn_2 false (vacuous), and Psi != 0 is load-bearing (dropping it falsifies Thm_2 for arbitrary z)."
+stage1_sha256: f02c97a148b0849ccb29726cb25334be7e622d76c6d6a47bf4fe7804b7000744
+stage1_locked_at: "2026-12-14T20:04:44Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T20:04:53Z"
+edge_cases_tested: "Stage-1 blind subagent back-translation locked (sha256 f02c97a1...). Verified zero sorryAx and standard axioms only via leanhep-cli verify --task T001-20 --forbid-sorry. Proved four sorry-free witnesses in R001_20.lean exercising hidden_parity_eigenvalue: (1) both branches +exp(i*theta_eff) and -exp(i*theta_eff) non-vacuously realized on Config = Z (intData) for every real theta_eff via evenZ and two-point oddZ; (2) branch distinctness (+exp != -exp) and exclusion of z = 0 as an eigenvalue; (3) load-bearing Psi != 0 check (Psi = 0 satisfies the pointwise equation for z = 0 but is rejected by HiddenParityEigenstate); (4) special-angle pi-periodicity at theta_eff = 0 and theta_eff = pi forcing z in {1, -1}. Confirmed no division-by-zero hazards and honest claims.yaml statuses (Ai:2024vfa#EQ-03 = proved, ASSUMP-03 = encoded_as_hypothesis)."
+summary: "Certified T001-20 (proof of hidden_parity_eigenvalue in PhysicalParityEigenstates.lean). The sorry-free proof establishes that any eigenvalue z of a nonzero hidden-parity eigenstate (HiddenParityEigenstate d theta_eff Psi z) has the form z = sigma * exp(i * theta_eff) with sigma in {1, -1}, by evaluating hiddenParityOp_sq on a nonzero component Psi A != 0 and applying sq_eq_sq_iff_eq_or_eq_neg. Matches the locked Stage-1 blind back-translation and Ai:2024vfa#EQ-03 (torus.tex L798-809), uses only standard axioms, keeps claims.yaml statuses honest, and passes both-branch realization, non-degeneracy, load-bearing Psi != 0, and special-angle witnesses in R001_20.lean."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_20.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_20.r001_20_both_branches_realized
+  - LeanHEP.Topics.StrongCP.Audits.R001_20.r001_20_branches_distinct_and_nonzero
+  - LeanHEP.Topics.StrongCP.Audits.R001_20.r001_20_nonzero_hypothesis_necessary
+  - LeanHEP.Topics.StrongCP.Audits.R001_20.r001_20_special_angles
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T20:11:53Z"
