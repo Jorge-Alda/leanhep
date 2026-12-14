@@ -1,0 +1,25 @@
+{
+  "id": "20261214T075157Z_arossia94_T001-17_1e2902",
+  "task_id": "T001-17",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized and proved with 0 sorryAx in T001_17.lean (no large-|lambda| approximation): exact uniqueness classification of the global minimum of V at xi = -theta-bar (unique mod 2pi iff at least two of f^2 B0 m_u, f^2 B0 m_d, 2|lambda| f^4 are positive); exact Dashen-point (m_u = m_d, xi + theta-bar = pi) vacuum structure via a sum-of-squares identity, with exactly two distinct CP-violating canted vacua phi_u = phi_d = -theta-bar/2 +- arccos(B0 m/(4|lambda| f^2)) for B0 m < 4|lambda| f^2 and a unique aligned vacuum otherwise; canonical Hessian = mass matrix M^2, d^2V/dPhi_+^2 = m_eta'^2 = 8|lambda| f^2 cos(xi - phi_u - phi_d) + B0(m_u cos u + m_d cos v) (a mass squared, kappa^2 scaling), Phi_+ eigenvector iff B0(m_u cos u - m_d cos v) = 0, exact eigenvalues and 0 <= mu_+ - m_eta'^2 <= D^2/(2K); and the non-removable Dashen-point 0/0 of EQ-06 (radicand zero iff m_u = m_d, cos s = -1; one-sided limits +-m, matching the two canted vacua as |lambda| -> infinity).",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_17.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 45,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 54,
+  "created_at": "2026-12-14T07:51:57Z"
+}
