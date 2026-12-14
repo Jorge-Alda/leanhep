@@ -1,0 +1,27 @@
+review_task_id: R001-29
+reviewed_task_id: T001-29
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Defines 2x2 complex matrix triples Fn_2, cross product Fn_3, inner trace Fn_4, cubic form Fn_5, Chern-Simons density Fn_6(X,D) = Fn_4(X,D) - (2*I/3)*Fn_5(X), iterated [0,2*pi]^3 integral Fn_23, and winding functional Fn_24(F) = Fn_23(Fn_6(F, Fn_20 F))/(8*pi^2). Thm_26 proves int_0^{2*pi}^3 (cos x sin y sin z)^2 = pi^3. Thm_27 proves Fn_24(Fn_21 l) = 0; Thm_28 proves the pure-gauge cubic integral vanishes (0). Thm_29 proves Fn_24(Fn_19 k l) - Fn_24(Fn_21 l) = -(k + 1)*pi*l for all k, l : R; Thm_30 specializes to l = 1/(4*pi) giving -1/2 at k=1 and 0 at k=-1; Thm_69 proves the k=1 value -1/2 is not an integer. Thm_64 proves that on any box Set.Icc a b (a <= b) under 17 explicit global differentiability, invertibility, mixed-partial symmetry (hmix), periodic-face flux matching (hp), and IntegrableOn hypotheses, the difference of Fn_6 integrals for X + I*Y and A equals (1/(24*pi^2)) * int Fn_5(Y) (all boundary terms cancel). Thm_67 and Thm_68 prove the boundary flux vector Fn_29(Fn_21 l, Fn_35) vanishes identically and its divergence integral is 0. Thm_70 gives an algebraic non-zero divergence-density witness (-2, 0, 2*I). All visible denominators (3, 4*pi, 8*pi^2, 24*pi^2) are nonzero; no unguarded a/0=0 hazards."
+stage1_sha256: 5c92bd1417da8aebc12f910e0a0b5dbc18955e97a0869fc725a9548bbee5458b
+stage1_locked_at: "2026-12-14T22:44:35Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T22:44:42Z"
+edge_cases_tested: "Stage-1 blind subagent back-translation locked (sha256 5c92bd14...). Verified zero sorryAx and standard axioms only via leanhep-cli verify --task T001-29 --forbid-sorry. Proved three sorry-free witnesses in R001_29.lean exercising PeriodicPauli: (1) convention separation combining counterexample (-1/2 at k=1 vs 0 at k=-1), noninteger_shift, and integral_fx_sq (pi^3); (2) non-vacuity of all 17 hypotheses of periodic_shift on the positive-volume cube [0, 2*pi]^3 with nonzero constant connection A0 = (P 1 0 0, 0, 0) and U 1 in SU(2); (3) shift scaling at (k=1, l=1/(2*pi)) giving -1 and l=0 giving 0, plus nonzero local exact term 2*I from open_density. Confirmed all denominators (3, 4*pi, 8*pi^2, 24*pi^2) are nonzero and Ai:2024vfa#EQ-06/#CLAIM-01 remain honestly partially_proved."
+summary: "Certified T001-29 (periodic SU(2) Pauli-matrix counterexample, exact-form transgression, and periodic face cancellation in Extensions/T001_29.lean). All theorems are sorry-free with standard axioms only, accurately establishing the -1/2 non-integer shift under the mixed convention vs 0 under the consistent transition convention, plus periodic_shift under explicit smoothness, invertibility, mixed-partial, integrability, and face-matching hypotheses. Matches the locked Stage-1 back-translation, keeps Ai:2024vfa#EQ-06/#CLAIM-01 honestly partially_proved, and passes convention-separation, positive-volume non-vacuity, and scaling witnesses in R001_29.lean."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_29.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_29.r001_29_convention_separation
+  - LeanHEP.Topics.StrongCP.Audits.R001_29.r001_29_periodic_shift_nonvacuous
+  - LeanHEP.Topics.StrongCP.Audits.R001_29.r001_29_scaling_and_open_density
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T22:53:09Z"
