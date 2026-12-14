@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-14T22:16:02Z`
+- **Last Generated:** `2026-12-14T22:21:15Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Formal Claims, Definitions & Extensions | 24 |
 | Proved / Partially Proved Claims (Pending Audit) | 9 |
 | Adversarially Audited / Extended Claims | 4 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `6 / 6 / 0 / 56` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `5 / 5 / 0 / 58` |
 
 ## 2. Locked Literature Sources
 
@@ -194,7 +194,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`R001-28`](tasks/R001-28.yaml) | `review` | `micro` | ⚪ Open | [`R001-28.yaml`](reviews/R001-28.yaml), [`R001_28.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_28.lean) | — |
 | [`R001-29`](tasks/R001-29.yaml) | `review` | `micro` | ⚪ Open | [`R001-29.yaml`](reviews/R001-29.yaml), [`R001_29.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_29.lean) | — |
 | [`R001-30`](tasks/R001-30.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-30.yaml`](reviews/R001-30.yaml), [`R001_30.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_30.lean) | — |
-| [`R001-31`](tasks/R001-31.yaml) | `review` | `micro` | ⚪ Open | [`R001-31.yaml`](reviews/R001-31.yaml), [`R001_31.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_31.lean) | — |
+| [`R001-31`](tasks/R001-31.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-31.yaml`](reviews/R001-31.yaml), [`R001_31.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_31.lean) | — |
 | [`R001-32`](tasks/R001-32.yaml) | `review` | `micro` | ⚪ Open | [`R001-32.yaml`](reviews/R001-32.yaml), [`R001_32.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_32.lean) | — |
 | [`R001-33`](tasks/R001-33.yaml) | `review` | `micro` | ⚪ Open | [`R001-33.yaml`](reviews/R001-33.yaml) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
@@ -227,7 +227,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-28`](tasks/T001-28.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_28.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_28.lean) | — |
 | [`T001-29`](tasks/T001-29.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_29.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_29.lean) | — |
 | [`T001-30`](tasks/T001-30.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T001_30.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_30.lean), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
-| [`T001-31`](tasks/T001-31.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T001_31.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_31.lean) | — |
+| [`T001-31`](tasks/T001-31.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T001_31.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_31.lean) | — |
 | [`T001-32`](tasks/T001-32.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T001_32.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_32.lean) | — |
 | [`T001-33`](tasks/T001-33.yaml) | `literature` | `micro` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
 
@@ -235,6 +235,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Review ID | Target Task | Verdict | Witness / Counterexample | Reviewer (`Model`, `Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`R001-31`](reviews/R001-31.yaml) | `T001-31` | ✅ Certified | [`R001_31.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_31.lean) | @Jorge-Alda (`gemini-4-neon`, `medium`) | Certified T001-31 (outer cutoff limit for general sector observables in Extensions/T001_31.lean). All five theorems are sorry-free with standard axioms only, accurately formalizing the volume-first IteratedLimit under UniformSectorRatioAsymptotic, sectorwise convergence to a common limit c, and eventual nonvanishing of phaseWindowSum (discharged for irrational twists and even reduced denominators, plus strict-to-inclusive cutoff translation). Matches the locked Stage-1 back-translation and passes even-denominator, zero-angle, and odd-denominator boundary witnesses in R001_31.lean. |
 | [`R001-30`](reviews/R001-30.yaml) | `T001-30` | ✅ Certified | [`R001_30.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_30.lean) | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Certify the abstract phase classification for real convolution weights. With a nonzero entry on the nonnegative domain the admissible constants are 0 and 1, so a common phase works only at angles in 2πℤ. The sector character preserves and reflects convolution for every angle. The Bessel solution remains unproved. Supply working-copy LaTeX restoring Δn in the printed exponent and clarify the comparison with L541. |
 | [`R001-26`](reviews/R001-26.yaml) | `T001-26` | ✅ Certified | [`R001_26.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_26.lean) | @Jorge-Alda (`gemini-4-neon`, `medium`) | Certified T001-26 (zero-volume normalization dichotomy and half-circle sinc counterexample in Extensions/T001_26.lean). All theorems are sorry-free with standard axioms only, accurately establishing (forall n, g n 0 = delta_{n,0}) <-> (Summable (fun n => \|\|g n 0\|\|) and exists n Omega, 0 <= Omega and g n Omega != 0) under SubvolumeConvolution g, and proving that the parity-even sincModel satisfies SubvolumeConvolution with absolutely summable convolution products while failing l^1-summability and delta-normalization. Matches Stage-1 back-translation and Ai:2022htq#EXT-02, and passes all witnesses in R001_26.lean. |
 | [`R001-25`](reviews/R001-25.yaml) | `T001-25` | ✅ Certified | [`R001_25.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_25.lean) | @Jorge-Alda (`gemini-4-neon`, `medium`) | Certified T001-25 (large-N_c auxiliary-field spurion sign check and stationary quadratic potential in Extensions/T001_25.lean, plus Ai:2025quf#EQ-12 extraction). All nine theorems are sorry-free with standard axioms only, all divisions are guarded by A != 0 or Nc, a, f > 0, Ai:2025quf#EQ-12 is honestly marked partially_proved, and R001_25.lean verifies physical non-vacuity, sign separation, and load-bearing hn/hs/hA hypotheses. |
@@ -282,6 +283,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-14T22:05:48Z` | `R001-31` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-31] Certified T001-31 (outer cutoff limit for general sector observables in Extensions/T001_31.lean). All five theorems are sorry-free with standard axioms only, accurately formalizing the volume-first IteratedLimit under UniformSectorRatioAsymptotic, sectorwise convergence to a common limit c, and eventual nonvanishing of phaseWindowSum (discharged for irrational twists and even reduced denominators, plus strict-to-inclusive cutoff translation). Matches the locked Stage-1 back-translation and passes even-denominator, zero-angle, and odd-denominator boundary witnesses in R001_31.lean. |
 | `2026-12-14T21:39:00Z` | `R001-26` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-26] Certified T001-26 (zero-volume normalization dichotomy and half-circle sinc counterexample in Extensions/T001_26.lean). All theorems are sorry-free with standard axioms only, accurately establishing (forall n, g n 0 = delta_{n,0}) <-> (Summable (fun n => \|\|g n 0\|\|) and exists n Omega, 0 <= Omega and g n Omega != 0) under SubvolumeConvolution g, and proving that the parity-even sincModel satisfies SubvolumeConvolution with absolutely summable convolution products while failing l^1-summability and delta-normalization. Matches Stage-1 back-translation and Ai:2022htq#EXT-02, and passes all witnesses in R001_26.lean. |
 | `2026-12-14T21:29:28Z` | `R001-25` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-25] Certified T001-25 (large-N_c auxiliary-field spurion sign check and stationary quadratic potential in Extensions/T001_25.lean, plus Ai:2025quf#EQ-12 extraction). All nine theorems are sorry-free with standard axioms only, all divisions are guarded by A != 0 or Nc, a, f > 0, Ai:2025quf#EQ-12 is honestly marked partially_proved, and R001_25.lean verifies physical non-vacuity, sign separation, and load-bearing hn/hs/hA hypotheses. |
 | `2026-12-14T21:20:20Z` | `R001-23` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-23] Certified T001-23 (proof of parity_symmetry_physical in PhysicalParityEigenstates.lean). The sorry-free proof derives sigma in {1, -1}, Psi'(P A) = sigma * Psi' A, and Psi(P A) = sigma * exp(-2*i*theta_eff*W[A]) * Psi A for any nonzero hidden-parity eigenstate with U-invariant primed functional, without needing involutive parity. Matches the locked Stage-1 blind back-translation and Ai:2024vfa#EQ-05 (torus.tex L822-826), uses only standard axioms, keeps ASSUMP-03 honestly encoded_as_hypothesis, and passes odd-physical, non-involutive, and load-bearing hGauge witnesses in R001_23.lean. |
@@ -306,4 +308,3 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `2026-12-14T16:01:31Z` | `T001-24` | `extension` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Classify the beta-first limit for every fixed symmetric cutoff and real twist and shift with nonzero real mass. Prove eventual denominator nonvanishing, the exact nonzero complex linear coefficient at phase zeros, divergence in norm and the reduced odd-denominator progression. |
 | `2026-12-14T16:01:01Z` | `T001-23` | `proof` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Derive both physical parity laws and their common sign for a hidden-parity eigenstate with representative-invariant primed functional. |
 | `2026-12-14T16:00:58Z` | `T001-22` | `proof` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Derive the general parity phase with its unit offset and gauge shift for an eigenstate with involutive spatial parity. |
-| `2026-12-14T16:00:54Z` | `T001-21` | `proof` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Prove the two primed parity equivalences for a nonzero state with involutive spatial parity. |
