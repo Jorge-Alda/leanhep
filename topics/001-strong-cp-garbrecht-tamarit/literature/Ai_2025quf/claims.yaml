@@ -50,6 +50,8 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
         declaration: LeanHEP.Topics.StrongCP.rotor_finite_beta_integral_eq_and_tendsto_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_16.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorPoisson.poisson
     extracted_by:
       github: Jorge-Alda
       model: Gemini 4 Carbon
