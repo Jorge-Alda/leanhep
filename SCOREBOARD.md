@@ -31,7 +31,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 0 | 0 | 0 | 68 / 68 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 7 | 0 | 0 | 68 / 75 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
