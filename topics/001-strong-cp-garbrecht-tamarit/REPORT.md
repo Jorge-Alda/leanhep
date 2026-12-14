@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-14T10:14:29Z`
+- **Last Generated:** `2026-12-14T10:18:06Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Formal Claims, Definitions & Extensions | 22 |
 | Proved / Partially Proved Claims (Pending Audit) | 1 |
 | Adversarially Audited / Extended Claims | 3 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `11 / 11 / 0 / 12` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `11 / 10 / 1 / 13` |
 
 ## 2. Locked Literature Sources
 
@@ -136,7 +136,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `Ai:2024vfa#EQ-05` | `equation` | [Ai:2024vfa (`torus.tex:L822-L826`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#ASSUMP-01`, `Ai:2024vfa#ASSUMP-02`, `Ai:2024vfa#ASSUMP-03` | [`parity_symmetry_physical`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean#L72) | 🔵 Formal Statement | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-01` | `equation` | [Ai:2025quf (`clearingcomment.tex:L150-L153`)](literature/Ai_2025quf/claims.yaml) | — | [`rotor_correlator_limit_first_susceptibility_pos`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L73) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
 | `Ai:2025quf#EQ-02` | `equation` | [Ai:2025quf (`clearingcomment.tex:L161-L164`)](literature/Ai_2025quf/claims.yaml) | — | [`rotor_finite_beta_integral_eq_and_tendsto_zero`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L48)<br>[`poisson`](../../LeanHEP/Topics/StrongCP/Extensions/T001_16.lean#L35) | 🔵 Formal Statement | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
-| `Ai:2025quf#EQ-03` | `equation` | [Ai:2025quf (`clearingcomment.tex:L200-L202`)](literature/Ai_2025quf/claims.yaml) | — | [`chiral_potential_global_min_at_aligned_xi`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L109)<br>[`chiral_aligned_xi_minimizer_unique_iff`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L211)<br>[`chiral_dashen_canted_vacua`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L511)<br>[`chiral_dashen_aligned_vacuum`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L570) | 🧪 Extended | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
+| `Ai:2025quf#EQ-03` | `equation` | [Ai:2025quf (`clearingcomment.tex:L200-L202`)](literature/Ai_2025quf/claims.yaml) | — | [`chiral_potential_global_min_at_aligned_xi`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean#L109)<br>[`chiral_aligned_xi_minimizer_unique_iff`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L209)<br>[`chiral_dashen_canted_vacua`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L509)<br>[`chiral_dashen_aligned_vacuum`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L568) | 🧪 Extended | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
 | `Ai:2025quf#ASSUMP-01` | `assumption` | [Ai:2025quf (`clearingcomment.tex:L177-L177`)](literature/Ai_2025quf/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#ASSUMP-02` | `assumption` | [Ai:2025quf (`clearingcomment.tex:L193-L198`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#LIMIT-01` | `validity_limit` | [Ai:2025quf (`clearingcomment.tex:L203-L203`)](literature/Ai_2025quf/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
@@ -145,11 +145,11 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `Ai:2025quf#LIMIT-03` | `validity_limit` | [Ai:2025quf (`clearingcomment.tex:L255-L256`)](literature/Ai_2025quf/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-04` | `equation` | [Ai:2025quf (`clearingcomment.tex:L180-L182`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-05` | `equation` | [Ai:2025quf (`clearingcomment.tex:L184-L189`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
-| `Ai:2025quf#EQ-06` | `equation` | [Ai:2025quf (`clearingcomment.tex:L204-L209`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01`, `Ai:2025quf#ASSUMP-02`, `Ai:2025quf#LIMIT-01`, `Ai:2025quf#LIMIT-02` | [`largeLambda_radicand_eq_zero_iff`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L820)<br>[`largeLambdaSineFormula_no_limit_at_pi`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L907)<br>[`chiral_dashen_canted_sine_branches`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L921) | 🧪 Extended | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
+| `Ai:2025quf#EQ-06` | `equation` | [Ai:2025quf (`clearingcomment.tex:L204-L209`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01`, `Ai:2025quf#ASSUMP-02`, `Ai:2025quf#LIMIT-01`, `Ai:2025quf#LIMIT-02` | [`largeLambda_radicand_eq_zero_iff`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L819)<br>[`largeLambdaSineFormula_no_limit_at_pi`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L906)<br>[`chiral_dashen_canted_sine_branches`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L919) | 🧪 Extended | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-07` | `equation` | [Ai:2025quf (`clearingcomment.tex:L211-L213`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#CLAIM-01` | `claim` | [Ai:2025quf (`clearingcomment.tex:L214-L214`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01`, `Ai:2025quf#ASSUMP-02` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-08` | `equation` | [Ai:2025quf (`clearingcomment.tex:L215-L217`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
-| `Ai:2025quf#CLAIM-02` | `claim` | [Ai:2025quf (`clearingcomment.tex:L218-L218`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01` | [`etaPrime_second_derivative`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L673)<br>[`etaPrimeMassSq_scaling`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L700)<br>[`heavyEigenvalue_sub_etaPrimeMassSq_bounds`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L759) | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
+| `Ai:2025quf#CLAIM-02` | `claim` | [Ai:2025quf (`clearingcomment.tex:L218-L218`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-01` | [`etaPrime_second_derivative`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L673)<br>[`etaPrimeMassSq_scaling`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L699)<br>[`heavyEigenvalue_sub_etaPrimeMassSq_bounds`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean#L758) | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-09` | `equation` | [Ai:2025quf (`clearingcomment.tex:L232-L241`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-03` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-10` | `equation` | [Ai:2025quf (`clearingcomment.tex:L243-L248`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-03` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-11` | `equation` | [Ai:2025quf (`clearingcomment.tex:L257-L261`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-03`, `Ai:2025quf#LIMIT-03` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
@@ -158,6 +158,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Task ID | Track | Budget | Status | Target Files | Latest Checkpoint Note |
 | :--- | :--- | :---: | :--- | :--- | :--- |
+| [`F001-17`](tasks/F001-17.yaml) | `extension` | `micro` | ⚪ Open | [`T001_17.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean) | — |
 | [`R001-01`](tasks/R001-01.yaml) | `review` | `micro` | ⚪ Open | [`R001-01.yaml`](reviews/R001-01.yaml) | — |
 | [`R001-02`](tasks/R001-02.yaml) | `review` | `micro` | ⚪ Open | [`R001-02.yaml`](reviews/R001-02.yaml) | — |
 | [`R001-03`](tasks/R001-03.yaml) | `review` | `micro` | ⚪ Open | [`R001-03.yaml`](reviews/R001-03.yaml) | — |
@@ -174,7 +175,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`R001-14`](tasks/R001-14.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-14.yaml`](reviews/R001-14.yaml), [`R001_14.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_14.lean) | — |
 | [`R001-15`](tasks/R001-15.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-15.yaml`](reviews/R001-15.yaml), [`R001_15.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_15.lean) | — |
 | [`R001-16`](tasks/R001-16.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-16.yaml`](reviews/R001-16.yaml), [`R001_16.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_16.lean) | — |
-| [`R001-17`](tasks/R001-17.yaml) | `review` | `micro` | ⚪ Open | [`R001-17.yaml`](reviews/R001-17.yaml), [`R001_17.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_17.lean) | — |
+| [`R001-17`](tasks/R001-17.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-17.yaml`](reviews/R001-17.yaml), [`R001_17.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_17.lean) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
 | [`T001-02`](tasks/T001-02.yaml) | `literature` | `micro` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
 | [`T001-03`](tasks/T001-03.yaml) | `literature` | `standard` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
@@ -191,12 +192,13 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-14`](tasks/T001-14.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`SubleadingRootOfUnityRatio.lean`](../../LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean) | — |
 | [`T001-15`](tasks/T001-15.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_15.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_15.lean) | — |
 | [`T001-16`](tasks/T001-16.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_16.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_16.lean) | Proved shifted and twisted Gaussian Poisson summation, the fixed-cutoff zero limit with a nonzero limiting denominator, and the nearest-image gap. Reduced the off-half-integer connected limit to two named analytic lemmas. _(@Jorge-Alda, `GPT-6.2-Sol`)_ |
-| [`T001-17`](tasks/T001-17.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_17.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean) | — |
+| [`T001-17`](tasks/T001-17.yaml) | `extension` | `standard` | 🚨 Fault Found (Needs Fix) | [`T001_17.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean) | — |
 
 ## 5. Independent Adversarial Reviews
 
 | Review ID | Target Task | Verdict | Witness / Counterexample | Reviewer (`Model`, `Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`R001-17`](reviews/R001-17.yaml) | `T001-17` | 🚨 Fault (`summary_drift`) | [`R001_17.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_17.lean) | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | The T001-17 summary and Ai:2025quf#CLAIM-02 notes omit K > 0 from the upper bound D²/(2K). A global minimum with positive masses and couplings gives a gap of 4+√17 against an upper bound of −1/8. The EQ-06 notes also need B₀m < 4/λ/fπ² for two canted minima with fπ ≠ 0 and positive B₀,m,/λ/. Both restrictions appear in the Lean theorems. |
 | [`R001-16`](reviews/R001-16.yaml) | `T001-16` | ✅ Certified | [`R001_16.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_16.lean) | @arossia94 (`claude-opus-5-5`, `unknown`) | Certified T001-16. All 19 theorems are sorry-free and use only propext, Classical.choice and Quot.sound. The blind subagent back-translation matches the task title and the public summary.
 - Sum-first limit: (<k^2> - <k>^2)/beta -> 1/(4 pi^2 m) for every theta not in pi(2Z+1), every Delta phi_0 and every m > 0. At finite beta this rests on an exact Poisson image-variance identity.
 - At theta in pi(2Z+1): Re chi -> -infinity, with chi/beta -> -1/(16 pi^2 m^2 cos^2(Delta phi_0/2)), unless Delta phi_0 is in pi(2Z+1). In that case the partition sum vanishes identically for all beta, so `connected` is a junk 0, which no theorem relies on.
@@ -224,6 +226,7 @@ Non-blocking notes:
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-14T09:46:22Z` | `R001-17` | `review` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | [Review FAULT_FOUND on T001-17] The T001-17 summary and Ai:2025quf#CLAIM-02 notes omit K > 0 from the upper bound D²/(2K). A global minimum with positive masses and couplings gives a gap of 4+√17 against an upper bound of −1/8. The EQ-06 notes also need B₀m < 4/λ/fπ² for two canted minima with fπ ≠ 0 and positive B₀,m,/λ/. Both restrictions appear in the Lean theorems. |
 | `2026-12-14T09:46:22Z` | `R001-15` | `review` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | [Review CERTIFIED on T001-15] Certified the phase-sum classification and the x-first limits under the stated pointwise weight hypotheses. For θ/(2π) = p/q in lowest terms with odd q ≥ 3, the neighbor average gives 1 while the forward shift has distinct subsequential limits 1 and 1−2i tan(θ/2). At θ = 6π/5 the latter has positive imaginary part. |
 | `2026-12-14T09:46:21Z` | `R001-14` | `review` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | [Review CERTIFIED on T001-14] Certified the fixed-cutoff result under the two pointwise asymptotic hypotheses. At w = exp(2πi/3), the ratio with index shift +1 tends to 1−2i√3 on N = 3k+1 and 1 on the other two classes. The outer cutoff limit fails. For the quadratic toy weights the exceptional value is exact for every x > 0. |
 | `2026-12-14T09:33:55Z` | `R001-16` | `review` | `complete` | @arossia94 | `claude-opus-5-5` (`unknown`) | [Review CERTIFIED on T001-16] Certified T001-16. All 19 theorems are sorry-free and use only propext, Classical.choice and Quot.sound. The blind subagent back-translation matches the task title and the public summary.

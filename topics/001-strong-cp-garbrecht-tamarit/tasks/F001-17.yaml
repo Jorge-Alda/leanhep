@@ -1,0 +1,19 @@
+id: F001-17
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-17
+triggered_by_review: R001-17
+title: "Fix `summary_drift` discovered in `T001-17` (review `R001-17`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 66
+depends_on:
+  - R001-17
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-17` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-17.yaml`).
+  Reviewer finding: The T001-17 summary and Ai:2025quf#CLAIM-02 notes omit K > 0 from the upper bound D²/(2K). A global minimum with positive masses and couplings gives a gap of 4+√17 against an upper bound of −1/8. The EQ-06 notes also need B₀m < 4|λ|fπ² for two canted minima with fπ ≠ 0 and positive B₀,m,|λ|. Both restrictions appear in the Lean theorems.
+  Verify locally with `./leanhep-cli verify --task F001-17` and submit with `./leanhep-cli submit F001-17`.
