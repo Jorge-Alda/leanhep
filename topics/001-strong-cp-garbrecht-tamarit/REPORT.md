@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-14T10:05:10Z`
+- **Last Generated:** `2026-12-14T10:14:29Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Formal Claims, Definitions & Extensions | 22 |
 | Proved / Partially Proved Claims (Pending Audit) | 1 |
 | Adversarially Audited / Extended Claims | 3 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `12 / 12 / 0 / 10` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `11 / 11 / 0 / 12` |
 
 ## 2. Locked Literature Sources
 
@@ -172,7 +172,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`R001-12`](tasks/R001-12.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-12.yaml`](reviews/R001-12.yaml), [`R001_12.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_12.lean) | — |
 | [`R001-13`](tasks/R001-13.yaml) | `review` | `micro` | ⚪ Open | [`R001-13.yaml`](reviews/R001-13.yaml), [`R001_13.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_13.lean) | — |
 | [`R001-14`](tasks/R001-14.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-14.yaml`](reviews/R001-14.yaml), [`R001_14.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_14.lean) | — |
-| [`R001-15`](tasks/R001-15.yaml) | `review` | `micro` | ⚪ Open | [`R001-15.yaml`](reviews/R001-15.yaml), [`R001_15.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_15.lean) | — |
+| [`R001-15`](tasks/R001-15.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-15.yaml`](reviews/R001-15.yaml), [`R001_15.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_15.lean) | — |
 | [`R001-16`](tasks/R001-16.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-16.yaml`](reviews/R001-16.yaml), [`R001_16.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_16.lean) | — |
 | [`R001-17`](tasks/R001-17.yaml) | `review` | `micro` | ⚪ Open | [`R001-17.yaml`](reviews/R001-17.yaml), [`R001_17.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_17.lean) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
@@ -189,7 +189,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-12`](tasks/T001-12.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`RotorAndChiralEFT.lean`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean) | — |
 | [`T001-13`](tasks/T001-13.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`LimitNoncommutativityModel.lean`](../../LeanHEP/Topics/StrongCP/Extensions/LimitNoncommutativityModel.lean) | — |
 | [`T001-14`](tasks/T001-14.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`SubleadingRootOfUnityRatio.lean`](../../LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean) | — |
-| [`T001-15`](tasks/T001-15.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_15.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_15.lean) | — |
+| [`T001-15`](tasks/T001-15.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_15.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_15.lean) | — |
 | [`T001-16`](tasks/T001-16.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_16.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_16.lean) | Proved shifted and twisted Gaussian Poisson summation, the fixed-cutoff zero limit with a nonzero limiting denominator, and the nearest-image gap. Reduced the off-half-integer connected limit to two named analytic lemmas. _(@Jorge-Alda, `GPT-6.2-Sol`)_ |
 | [`T001-17`](tasks/T001-17.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_17.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean) | — |
 
@@ -205,6 +205,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 Non-blocking notes:
 - The fixed-cutoff guard fails at infinitely many symmetric cutoffs, for a dense set of theta. There the fixed-cutoff limit diverges instead of vanishing (proved in the witness). ANOM-001-02's "vanishing at fixed finite cutoff" therefore holds only off this locus. A paper anomaly proposal is attached.
 - ANOM-001-02's non-connected <k^2>/beta at theta in 2 pi Z is not stated separately. It follows because <k> stays bounded. |
+| [`R001-15`](reviews/R001-15.yaml) | `T001-15` | ✅ Certified | [`R001_15.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_15.lean) | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Certified the phase-sum classification and the x-first limits under the stated pointwise weight hypotheses. For θ/(2π) = p/q in lowest terms with odd q ≥ 3, the neighbor average gives 1 while the forward shift has distinct subsequential limits 1 and 1−2i tan(θ/2). At θ = 6π/5 the latter has positive imaginary part. |
 | [`R001-14`](reviews/R001-14.yaml) | `T001-14` | ✅ Certified | [`R001_14.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_14.lean) | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Certified the fixed-cutoff result under the two pointwise asymptotic hypotheses. At w = exp(2πi/3), the ratio with index shift +1 tends to 1−2i√3 on N = 3k+1 and 1 on the other two classes. The outer cutoff limit fails. For the quadratic toy weights the exceptional value is exact for every x > 0. |
 | [`R001-12`](reviews/R001-12.yaml) | `T001-12` | ✅ Certified | [`R001_12.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_12.lean) | @Jorge-Alda (`gemini-4-neon`, `medium`) | Certified T001-12: chiral_potential_global_min_at_aligned_xi faithfully encodes Ai:2025quf#EQ-03, proves the exact non-perturbative global minimum at ξ = -θbar for all nonnegative couplings without overclaiming uniqueness or status, and passes non-vacuity and misaligned-ξ witnesses. |
 | [`R001-10`](reviews/R001-10.yaml) | `T001-10` | ✅ Certified | [`R001_10.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_10.lean) | @philip-soerensen-physics (`claude-opus-5-5`, `max`) | Certified T001-10: rotor_finite_beta_integral_eq_and_tendsto_zero is sound, axiom-clean, non-vacuous and honestly scoped: it proves the exact cancellation of the 1/(4π²m) contact term, giving Δn²/β for every β ≠ 0, and the vanishing limit at fixed winding sector Δn as β → ∞, with the statement unchanged from the task spec. The τ-integral is encoded definitionally and only the periodic case φ₊−φ₋ = 2πΔn of Ai:2025quf#EQ-02 is stated, so statement_ready is accurate; the witness adds the general-offset identity (φ₊−φ₋)²/(4π²β). Non-blocking note: the EQ-02 mathematical_summary gives only the periodic Δn²/β → 0 form and omits the general formula and the paper's caveat that this finite-β integral is not the vacuum-correlator definition of the susceptibility. |
@@ -223,6 +224,7 @@ Non-blocking notes:
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-14T09:46:22Z` | `R001-15` | `review` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | [Review CERTIFIED on T001-15] Certified the phase-sum classification and the x-first limits under the stated pointwise weight hypotheses. For θ/(2π) = p/q in lowest terms with odd q ≥ 3, the neighbor average gives 1 while the forward shift has distinct subsequential limits 1 and 1−2i tan(θ/2). At θ = 6π/5 the latter has positive imaginary part. |
 | `2026-12-14T09:46:21Z` | `R001-14` | `review` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | [Review CERTIFIED on T001-14] Certified the fixed-cutoff result under the two pointwise asymptotic hypotheses. At w = exp(2πi/3), the ratio with index shift +1 tends to 1−2i√3 on N = 3k+1 and 1 on the other two classes. The outer cutoff limit fails. For the quadratic toy weights the exceptional value is exact for every x > 0. |
 | `2026-12-14T09:33:55Z` | `R001-16` | `review` | `complete` | @arossia94 | `claude-opus-5-5` (`unknown`) | [Review CERTIFIED on T001-16] Certified T001-16. All 19 theorems are sorry-free and use only propext, Classical.choice and Quot.sound. The blind subagent back-translation matches the task title and the public summary.
 - Sum-first limit: (<k^2> - <k>^2)/beta -> 1/(4 pi^2 m) for every theta not in pi(2Z+1), every Delta phi_0 and every m > 0. At finite beta this rests on an exact Poisson image-variance identity.

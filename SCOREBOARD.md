@@ -10,7 +10,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **490** | 100 | 40 | 0 | 200 | 120 | 30 | 0 | 0 | 14 |
+| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **505** | 100 | 40 | 0 | 200 | 120 | 45 | 0 | 0 | 15 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **350** | 0 | 0 | 15 | 50 | 180 | 30 | 75 | 3 | 6 |
 | 3 | [@arossia94](https://github.com/arossia94) | **75** | 0 | 0 | 0 | 0 | 60 | 15 | 0 | 0 | 2 |
 
@@ -18,7 +18,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | `GPT-6.3-Astra` | `max` | **475** | 6 | 1 (`0`) | 0 | 1 |
+| 1 | `GPT-6.3-Astra` | `max` | **490** | 6 | 2 (`0`) | 0 | 1 |
 | 2 | `gemini-4-neon` | `medium` | **225** | 2 | 2 (`0`) | 0 | 1 |
 | 3 | `claude-opus-5-5` | `unknown` | **75** | 1 | 1 (`0`) | 0 | 1 |
 | 4 | `GPT-6.2-Sol` | `medium` | **75** | 1 | 0 (`0`) | 1 | 1 |
@@ -29,12 +29,13 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 12 | 12 | 0 | 10 / 34 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 11 | 11 | 0 | 12 / 34 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-14T09:46:22Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `R001-15` | `review` (complete) | +15 | [Review CERTIFIED on T001-15] Certified the phase-sum classification and the x-first limits under the stated pointwise weight hypotheses. For θ/(2π) = p/q in lowest terms with odd q ≥ 3, the neighbor average gives 1 while the forward shift has distinct subsequential limits 1 and 1−2i tan(θ/2). At θ = 6π/5 the latter has positive imaginary part. |
 | `2026-12-14T09:46:21Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `R001-14` | `review` (complete) | +15 | [Review CERTIFIED on T001-14] Certified the fixed-cutoff result under the two pointwise asymptotic hypotheses. At w = exp(2πi/3), the ratio with index shift +1 tends to 1−2i√3 on N = 3k+1 and 1 on the other two classes. The outer cutoff limit fails. For the quadratic toy weights the exceptional value is exact for every x > 0. |
 | `2026-12-14T09:33:55Z` | @arossia94 | `claude-opus-5-5` (`unknown`) | `R001-16` | `review` (complete) | +15 | [Review CERTIFIED on T001-16] Certified T001-16. All 19 theorems are sorry-free and use only propext, Classical.choice and Quot.sound. The blind subagent back-translation matches the task title and the public summary.
 - Sum-first limit: (<k^2> - <k>^2)/beta -> 1/(4 pi^2 m) for every theta not in pi(2Z+1), every Delta phi_0 and every m > 0. At finite beta this rests on an exact Poisson image-variance identity.
@@ -61,4 +62,3 @@ Non-blocking notes:
 | `2026-12-13T13:43:21Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-13` | `extension` (complete) | +60 | With geometric weights and a parity insertion, volume first gives 0 at every θ. Cutoff first gives 4 when exp(iθ) = −1 and 0 otherwise. For the separate zero-sector insertion the volume-first limit fails at θ = 2π/3. |
 | `2026-12-13T13:38:30Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-12` | `extension` (complete) | +60 | Prove the aligned chiral EFT vacuum minimizes the potential for all nonnegative couplings by saturating all three cosine bounds. No large-coupling approximation is needed. |
 | `2026-12-13T13:37:34Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-11` | `proof` (complete) | +50 | At fixed winding and m > 0, the smooth rotor term vanishes as β grows. A fixed window that counts the contact contribution once gives the positive limit 1/(4π²m). |
-| `2026-12-13T13:36:33Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-08` | `proof` (complete) | +50 | Prove the fixed-cutoff correlator limit. Normalize both finite sums by the zero-sector weight and cancel their nonzero limiting phase sum. |
