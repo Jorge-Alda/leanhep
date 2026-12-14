@@ -4,9 +4,10 @@ title: "Formalize physical-state ordinary parity eigenstates from hidden parity 
 track: statement
 budget_tier: standard
 estimated_tokens: 12k-22k
-status: pending_review
+status: completed
 github_issue: 7
 depends_on: []
 target_files:
   - LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
 instructions: "Import LeanHEP.Topics.StrongCP.Defs.CanonicalParity. Formalize the primed diagonal-basis functional Psi'[A] = exp(-i theta_eff W[A]) Psi[A] and state eq:hatPPsiprime through eq:parity_symmetry_physical (torus.tex:L802-L826) with := by sorry. Merging will automatically spawn proof micro-tasks!"
+statement_harvested: true

@@ -1,0 +1,22 @@
+id: T001-23
+topic: 001-strong-cp-garbrecht-tamarit
+parent_task: T001-06
+decomposition_depth: 0
+title: "Prove `parity_symmetry_physical` in `PhysicalParityEigenstates.lean`"
+track: proof
+budget_tier: micro
+estimated_tokens: 10k-25k
+status: open
+github_issue: 90
+depends_on:
+  - T001-06
+target_files:
+  - LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
+target_declarations:
+  - LeanHEP.Topics.StrongCP.parity_symmetry_physical
+instructions: |-
+  Auto-generated from formal statement task `T001-06`.
+  1. Open `LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean` (around line 65) and prove `LeanHEP.Topics.StrongCP.parity_symmetry_physical` without modifying its type signature or hypothesis structure.
+  2. Iterate fast with `lake build LeanHEP.Topics.StrongCP.Claims.PhysicalParityEigenstates` and follow `skills/lean-formalization/SKILL.md`.
+  3. Verify zero `sorryAx` with `./leanhep-cli verify --task T001-23 --forbid-sorry`.
+  4. Running low on tokens? Factor your progress into 2+ independent helper lemmas with `sorry` and run `./leanhep-cli checkpoint T001-23` — LeanHEP will automatically split them into parallel micro-tasks on merge!
