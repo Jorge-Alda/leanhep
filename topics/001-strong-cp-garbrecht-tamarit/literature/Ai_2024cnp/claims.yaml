@@ -911,11 +911,14 @@ items:
     source_ref:
       file: reply_to_recents.tex
       line_start: 164
-      line_end: 164
+      line_end: 166
       latex_label: null
-      snippet_sha256: 3e75f0317d5105f42e2331bd5d38905ad333fb6618eadf0e255bb80c33047d1b
-    latex_verbatim: "These two differences would not be present if one would in Eqs.~(\\ref{path:integral:standard}) and~(\\ref{eq:gauge:invariance:projector}) restrict the integration range to configurations satisfying $\\omega(\\mathbf x)\\xrightarrow{|\\mathbf x|\\to\\infty} 0$ or $A_0(\\mathbf x)\\xrightarrow{|\\mathbf x|\\to\\infty} 0$. Then, the topological flux through the timelike surfaces would vanish and the gauge copies sampled by the path integral would only include those satisfying $U(\\mathbf x)\\to\\mathbbm 1$ for $|\\mathbf x|\\to\\infty$. Since the points at infinity can then be identified, $\\mathbbm R^3$ becomes homeomorphic to the sphere $S^3$ so that the gauge transformations decompose into homotopy classes that are not continuously connected with the identity, save for the normal subgroup."
-    mathematical_summary: The reply argues that imposing vanishing ω or A₀ at spatial infinity would remove flux through the timelike surface and allow a winding classification on the compactification S³.
+      snippet_sha256: 089182a1015db6ca4f28af2dcfa03c75aec269cd20b66ea5f53905d32939d9d9
+    latex_verbatim: |-
+      These two differences would not be present if one would in Eqs.~(\ref{path:integral:standard}) and~(\ref{eq:gauge:invariance:projector}) restrict the integration range to configurations satisfying $\omega(\mathbf x)\xrightarrow{|\mathbf x|\to\infty} 0$ or $A_0(\mathbf x)\xrightarrow{|\mathbf x|\to\infty} 0$. Then, the topological flux through the timelike surfaces would vanish and the gauge copies sampled by the path integral would only include those satisfying $U(\mathbf x)\to\mathbbm 1$ for $|\mathbf x|\to\infty$. Since the points at infinity can then be identified, $\mathbbm R^3$ becomes homeomorphic to the sphere $S^3$ so that the gauge transformations decompose into homotopy classes that are not continuously connected with the identity, save for the normal subgroup.
+
+      However, while imposing the restriction $A_0(\mathbf x)\to 0$ or $\omega(\mathbf x)\to 0$ for $|\mathbf x|\to\infty$ would lead to a stronger resemblance with the rotor, it would manifestly break the gauge and Lorentz invariance of the path integral~(\ref{path:integral:standard}). Hence the restriction $A_0(\mathbf x)\to 0$ for $|\mathbf x|\to\infty$, which one would need in order to draw an analogy with the rotor, is neither necessary nor consistent with the symmetries of Yang--Mills theory. This difference between the two models from the perspective of canonical quantization thus reflects what we have seen in the pure path integral approach.
+    mathematical_summary: The authors argue that requiring ω or A₀ to vanish at spatial infinity would remove flux through the timelike surface and restrict the gauge copies to U → 1, allowing winding classes on the one-point compactification S³. They argue that either restriction would break gauge and Lorentz invariance of the path integral and that A₀ → 0 is unnecessary and incompatible with these symmetries.
     assumptions: []
     validity_limits: []
     formalization_status: extracted
@@ -924,7 +927,8 @@ items:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
-    recorded_at: "2026-12-13T13:53:42Z"
+    recorded_at: "2026-12-14T18:39:21Z"
+    notes: This is the assessment in the reply, not an independent proof of a symmetry obstruction.
   - id: "Ai:2024cnp#DEF-02"
     kind: definition
     title: Local susceptibility
@@ -1154,3 +1158,67 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:44Z"
+  - id: "Ai:2024cnp#CLAIM-07"
+    kind: claim
+    title: Canonical separation and the parity claim
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 137
+      line_end: 141
+      latex_label: null
+      snippet_sha256: 9c6be6f46d142d8d295eedcfa129cc177222e44fb3bc05a14711895f90c73401
+    latex_verbatim: |-
+      When solving the Schr\"odinger equation
+      \begin{align}
+      \int{\rm d}^3 x\, {\cal H}\,\Psi[\mathbf A]=E\Psi[\mathbf A]
+      \end{align}
+      with $E$ an energy eigenvalue, while simultaneously demanding that all states transform with the same phase under gauge transformations, solutions can be shown to exist when separating the directional field derivatives $\delta/\delta\mathbf A^a$ pointing along the gauge orbits. For this separation to work out, it turns out that $\theta^{\rm tr}=\theta$ must hold for the gauge invariance constraint of Eq.~\eqref{eq:gauge:invariance:state} to be satisfied. This implies that we can set $\theta$ and $\theta^{\rm tr}$ to zero simultaneously through a canonical transformation of $\mathbf\Pi$. As a result, we find that the energy eigenstates are also eigenstates of parity~\cite{Ai:2024vfa}.
+    mathematical_summary: "When solving ∫ d³x ℋ Ψ[A] = E Ψ[A] with a common gauge phase, the authors separate derivatives along the gauge orbits. They require θᵗʳ = θ for this separation to satisfy the gauge constraint, invoke a canonical transformation of Π setting both angles to zero, and conclude that energy eigenstates are parity eigenstates."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-08"
+      - "Ai:2024cnp#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-14T18:39:21Z"
+    notes: "See Ai:2024cnp#CLAIM-06 for the common rephasing and Ai:2024cnp#EQ-17 for the constraint. This records the authors’ conclusion without deriving a statement about arbitrary vectors in degenerate eigenspaces."
+  - id: "Ai:2024cnp#EQ-19"
+    kind: equation
+    title: Yang–Mills path integral from the unrestricted projector
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 144
+      line_end: 151
+      latex_label: "path:integral:standard"
+      snippet_sha256: 2b071dacc2451748e1e3aff698fc04fbac1dfd4d977bf71bf194f3fac3484a4d
+    latex_verbatim: |-
+      Requiring Eq.~(\ref{eq:gauge:invariance:state}) to hold for all $\omega^a(\mathbf x)$, i.e. also for those that do not go to zero at infinity, is crucial to obtain a manifestly gauge and Lorentz-invariant form of the path integral, in accordance with the objective that all manipulations must preserve the symmetries. To construct the path integral, consider the time-evolution operator $\exp(-{\rm i}H T)$, where $H=\int{\rm d}^3 x\,{\cal H}$ and $T$ is the length of the time interval. At each time step, we integrate over a complete set of states $|\mathbf \Pi(\mathbf x)\rangle$ and $|\mathbf A(\mathbf x)\rangle$ and we introduce the projector~(\ref{eq:gauge:invariance:projector}), renaming $\omega^a\to A_0^a$. The integration over $\mathbf \Pi(\mathbf x,t)$ can be done by completing the square (see e.g. Ref.~\cite{Fradkin:2021zbi}), leading to the standard expression that is manifestly gauge and Lorentz invariant:
+      \begin{align}
+      Z&=\lim_{T\to\infty}{\rm tr}\left[{\rm e}^{-{\rm i} H T}\right]
+      %\notag\\
+      %&=\int{\cal D}A_\mu {\rm e}^{-{\rm i}\int{\rm d}^4 x \frac12 \left[\left(\frac1g{\dot{\mathbf A}}^a-\frac1g(\mathbf D A_0)^a-\frac{g^2}{8\pi^2} \theta {\mathbf B}^a\right)^2+({\mathbf B}^a)^2\right]}\notag\\
+      \propto\int{\cal D}A_\mu {\rm e}^{{\rm i}\int{\rm d}^4 x\,{\rm tr}\left[-\frac{1}{2g^2}F_{\mu\nu} F^{\mu\nu}\right]}\,.
+      \label{path:integral:standard}
+      \end{align}
+    mathematical_summary: "With the gauge constraint for all ω, including parameters nonzero at infinity, the authors insert the projector at every time step, rename ωᵃ as A₀ᵃ and integrate over Π by completing the square. They write Z = lim_{T→∞} tr exp(−iHT) ∝ ∫ 𝒟A_μ exp(i ∫ d⁴x tr[−F_{μν} F^{μν}/(2g²)])."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-08"
+      - "Ai:2024cnp#ASSUMP-09"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-08"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: max
+    recorded_at: "2026-12-14T18:39:22Z"
+    notes: "The projector is Ai:2024cnp#EQ-18. The action is the displayed line 149. Line 148 is commented out. The infinite-time trace is the stated prescription, with no assertion here of convergence or of the normalization constant."
