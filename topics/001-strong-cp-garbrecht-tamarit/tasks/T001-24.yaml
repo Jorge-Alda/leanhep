@@ -1,0 +1,30 @@
+id: T001-24
+topic: 001-strong-cp-garbrecht-tamarit
+title: |-
+  Classify the beta-first limit at every fixed symmetric cutoff N and every theta:
+  - prove it is 0 iff D_N(theta) != 0;
+  - on the locus theta = 2 pi p/q (q odd >= 3), N = (q-1)/2 mod q, prove the fixed-cutoff connected susceptibility diverges linearly in beta with coefficient -S_1^2/(4 pi^4 m^2 (S_2 + 2 s S_1)^2), including S_1 != 0 and S_2 != 0 at these zeros.
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: 91
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_24.lean
+instructions: |-
+  Promoted from discovered paper anomaly `ANOM-001-04` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-04.yaml`).
+  1. Delegate an open-outcome mathematical analysis of the anomaly regime (ANOM-001-02 and T001-16 contrast two orders of limits:
+  - sum-first gives 1/(4 pi^2 m);
+  - beta -> infinity at a fixed finite cutoff gives 0.
+
+  The fixed-cutoff vanishing (cutoff_connected_tendsto_zero) needs the limiting denominator D_N(theta) = sum_{|k|<=N} e^{i k theta} to be nonzero. For theta = 2 pi p/q in lowest terms with q odd >= 3, D_N(theta) = 0 exactly for the infinitely many N = (q-1)/2 mod q, and such theta are dense.
+
+  At these (N, theta), with m != 0, let S_j = sum_{|k|<=N} k^j e^{i k theta}. Then:
+  - Z_N(beta) = -(2 pi^2 m/beta)(S_2 + 2 s S_1) + O(beta^-2), while Z_1 -> S_1 != 0;
+  - so (<k^2>_N - <k>_N^2)/beta ~ -S_1^2 beta/(4 pi^4 m^2 (S_2 + 2 s S_1)^2), which diverges linearly in beta instead of vanishing.
+
+  This is proved in Lean for N = 1, theta = 2 pi/3, s = 0: the real part tends to +infinity, with closed form (4x^2 - x)/((1-x)^2 beta) where x = exp(-2 pi^2 m/beta).
+
+  At theta in 2 pi Z, the paper's case, the guard always holds, so the paper's conclusion is unaffected. The general statement "vanishing at fixed finite cutoff" is false on this locus.) to a fresh Blind Math Worker subagent.
+  2. Formalize and prove (`0 sorryAx`) the exact mathematical behavior across the affected parameter regime in `LeanHEP/Topics/StrongCP/Extensions/T001_24.lean`.

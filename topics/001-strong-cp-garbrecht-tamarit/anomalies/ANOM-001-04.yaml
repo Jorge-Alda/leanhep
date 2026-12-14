@@ -1,6 +1,6 @@
 id: ANOM-001-04
 topic: 001-strong-cp-garbrecht-tamarit
-status: proposed
+status: approved
 kind: precondition_failure_locus
 title: Fixed-cutoff (beta-first) rotor susceptibility diverges, not vanishes, at infinitely many symmetric cutoffs on a dense set of theta
 summary: |-
@@ -31,4 +31,5 @@ discovered_by:
   reasoning_effort: unknown
 created_at: "2026-12-14T09:33:55Z"
 github_issue: 65
-spawned_task_id: null
+spawned_task_id: T001-24
+approved_at: "2026-12-14T15:33:16Z"

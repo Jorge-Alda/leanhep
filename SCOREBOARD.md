@@ -12,7 +12,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **570** | 100 | 40 | 0 | 200 | 145 | 85 | 0 | 1 | 17 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **425** | 0 | 0 | 15 | 50 | 240 | 45 | 75 | 3 | 8 |
-| 3 | [@arossia94](https://github.com/arossia94) | **180** | 0 | 0 | 0 | 0 | 60 | 120 | 0 | 0 | 9 |
+| 3 | [@arossia94](https://github.com/arossia94) | **205** | 0 | 0 | 0 | 0 | 60 | 120 | 25 | 1 | 9 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
 
@@ -20,7 +20,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **555** | 7 | 3 (`1`) | 0 | 1 |
 | 2 | `gemini-4-neon` | `medium` | **240** | 2 | 3 (`0`) | 0 | 1 |
-| 3 | `claude-opus-5-5` | `unknown` | **150** | 1 | 6 (`0`) | 0 | 1 |
+| 3 | `claude-opus-5-5` | `unknown` | **175** | 1 | 6 (`0`) | 0 | 1 |
 | 4 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
 | 5 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
 | 6 | `gpt-6.2-astra` | `max` | **30** | 0 | 2 (`0`) | 0 | 1 |
@@ -30,7 +30,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 9 | 3 | 0 | 30 / 42 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 10 | 3 | 0 | 30 / 43 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
