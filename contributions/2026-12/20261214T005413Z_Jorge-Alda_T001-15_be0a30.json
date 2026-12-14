@@ -1,0 +1,25 @@
+{
+  "id": "20261214T005413Z_Jorge-Alda_T001-15_be0a30",
+  "task_id": "T001-15",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized and proved with 0 sorryAx in T001_15.lean: exact odd-root-of-unity classification and density of phaseWindowSum = 0, strict non-vanishing of M_2 and M_1/M_2 = -i tan(theta/2) on the failure locus, universal iterated limit 1 of the derivative ratio A_N, dense non-convergence (1 - 2i tan(theta/2) vs 1) of the shifted ratio B_N for all odd q >= 3, and the theta + pi shift for the sign-flipped regime.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_15.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 49,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 52,
+  "created_at": "2026-12-14T00:54:13Z"
+}
