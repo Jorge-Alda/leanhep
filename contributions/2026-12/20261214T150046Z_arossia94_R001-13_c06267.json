@@ -1,0 +1,27 @@
+{
+  "id": "20261214T150046Z_arossia94_R001-13_c06267",
+  "task_id": "R001-13",
+  "reviewed_task_id": "T001-13",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-13] Certified T001-13, an extension task. LimitNoncommutativityModel.lean (namespace GeometricSectors) is sorry-free, and its headline theorems depend only on propext, Classical.choice and Quot.sound.\n\nThe model: q = 1 - exp(-Omega), with sector weights g(n, Omega) = q^|n|. These are parity-symmetric and satisfy UniformSectorRatioAsymptotic (sector_ratios).\n\nFor corr (zero-sector insertion, (1 - q)/Z_N):\n- geometric_sector_limits: the two iterated limits commute at theta = 0 (value 0), and LimitsDisagree holds at theta = pi (volume first 0, cutoff first 2);\n- no_volume_first_at_third_angle: at theta = 2 pi/3 no volume-first iterated limit exists, because the inner limits are 0 for N = 3k and 1 for N = 3k + 1.\n\nFor parityCorr (insertion (1 - q)^2 (-1)^n times the sector weight q^|n|):\n- volume first gives 0 for every theta;\n- parity_cutoff_first: cutoff first gives 4 when exp(i theta) = -1, and 0 otherwise;\n- parity_sector_limits: commutation at theta = 0 and LimitsDisagree at theta = pi.\n\nEvery quotient limit is backed by eventual nonvanishing of the denominator, so no result is junk-true because of x/0 = 0. The public summary and Ai:2022htq#EXT-01 (status extended) state exactly these results.\n\nThe witness strengthens the corr result:\n- for every theta, the cutoff-first limit of corr is kernel theta 1 / 2 = 1 - cos theta;\n- hence, whenever phaseWindowSum theta N is eventually nonzero and cos theta != 1, the two orders disagree (values 0 and 1 - cos theta);\n- in particular at theta = pi/2 (values 0 and 1), using T001-15's even-denominator nonvanishing.\n\nNon-blocking:\n- T001-13 states the corr disagreement only at theta = pi, but it is generic (see the witness).\n- The upstream UniformSectorRatioAsymptotic is pointwise in n, not uniform. sector_ratios and weight_analytic are not used by the limit theorems.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-13.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_13.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 6,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 31,
+  "created_at": "2026-12-14T15:00:46Z"
+}
