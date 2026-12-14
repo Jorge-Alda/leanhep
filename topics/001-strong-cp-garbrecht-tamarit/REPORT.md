@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-14T19:06:38Z`
+- **Last Generated:** `2026-12-14T19:09:27Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -11,13 +11,13 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Metric | Count |
 | :--- | :---: |
 | Locked Source Papers (InspireHEP / arXiv) | 4 |
-| Extracted Equations (`EQ`) | 53 |
+| Extracted Equations (`EQ`) | 54 |
 | Explicit Physical Assumptions (`ASSUMP`) | 28 |
 | Validity Limits (`LIMIT`) | 19 |
-| Formal Claims, Definitions & Extensions | 23 |
+| Formal Claims, Definitions & Extensions | 24 |
 | Proved / Partially Proved Claims (Pending Audit) | 7 |
 | Adversarially Audited / Extended Claims | 4 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `15 / 11 / 0 / 38` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `15 / 12 / 0 / 38` |
 
 ## 2. Locked Literature Sources
 
@@ -86,7 +86,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `Ai:2024cnp#ASSUMP-09` | `assumption` | [Ai:2024cnp (`reply_to_recents.tex:L144-L144`)](literature/Ai_2024cnp/claims.yaml) | `Ai:2024cnp#ASSUMP-08` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024cnp#LIMIT-06` | `validity_limit` | [Ai:2024cnp (`reply_to_recents.tex:L103-L103`)](literature/Ai_2024cnp/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024cnp#LIMIT-07` | `validity_limit` | [Ai:2024cnp (`reply_to_recents.tex:L152-L152`)](literature/Ai_2024cnp/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
-| `Ai:2024cnp#LIMIT-08` | `validity_limit` | [Ai:2024cnp (`reply_to_recents.tex:L164-L164`)](literature/Ai_2024cnp/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
+| `Ai:2024cnp#LIMIT-08` | `validity_limit` | [Ai:2024cnp (`reply_to_recents.tex:L164-L166`)](literature/Ai_2024cnp/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024cnp#DEF-02` | `definition` | [Ai:2024cnp (`reply_to_recents.tex:L85-L87`)](literature/Ai_2024cnp/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024cnp#DEF-03` | `definition` | [Ai:2024cnp (`reply_to_recents.tex:L89-L91`)](literature/Ai_2024cnp/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024cnp#CLAIM-03` | `claim` | [Ai:2024cnp (`reply_to_recents.tex:L92-L92`)](literature/Ai_2024cnp/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
@@ -96,6 +96,8 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `Ai:2024cnp#EQ-17` | `equation` | [Ai:2024cnp (`reply_to_recents.tex:L125-L129`)](literature/Ai_2024cnp/claims.yaml) | `Ai:2024cnp#ASSUMP-08`, `Ai:2024cnp#ASSUMP-09` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024cnp#EQ-18` | `equation` | [Ai:2024cnp (`reply_to_recents.tex:L131-L134`)](literature/Ai_2024cnp/claims.yaml) | `Ai:2024cnp#ASSUMP-08`, `Ai:2024cnp#ASSUMP-09` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024cnp#CLAIM-06` | `claim` | [Ai:2024cnp (`reply_to_recents.tex:L135-L135`)](literature/Ai_2024cnp/claims.yaml) | `Ai:2024cnp#ASSUMP-08`, `Ai:2024cnp#ASSUMP-09` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
+| `Ai:2024cnp#CLAIM-07` | `claim` | [Ai:2024cnp (`reply_to_recents.tex:L137-L141`)](literature/Ai_2024cnp/claims.yaml) | `Ai:2024cnp#ASSUMP-08`, `Ai:2024cnp#ASSUMP-09` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
+| `Ai:2024cnp#EQ-19` | `equation` | [Ai:2024cnp (`reply_to_recents.tex:L144-L151`)](literature/Ai_2024cnp/claims.yaml) | `Ai:2024cnp#ASSUMP-08`, `Ai:2024cnp#ASSUMP-09`, `Ai:2024cnp#LIMIT-08` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024vfa#ASSUMP-04` | `assumption` | [Ai:2024vfa (`torus.tex:L228-L232`)](literature/Ai_2024vfa/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024vfa#ASSUMP-05` | `assumption` | [Ai:2024vfa (`torus.tex:L239-L239`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#ASSUMP-04` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024vfa#ASSUMP-06` | `assumption` | [Ai:2024vfa (`torus.tex:L341-L341`)](literature/Ai_2024vfa/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
@@ -191,6 +193,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`R001-30`](tasks/R001-30.yaml) | `review` | `micro` | ⚪ Open | [`R001-30.yaml`](reviews/R001-30.yaml), [`R001_30.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_30.lean) | — |
 | [`R001-31`](tasks/R001-31.yaml) | `review` | `micro` | ⚪ Open | [`R001-31.yaml`](reviews/R001-31.yaml), [`R001_31.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_31.lean) | — |
 | [`R001-32`](tasks/R001-32.yaml) | `review` | `micro` | ⚪ Open | [`R001-32.yaml`](reviews/R001-32.yaml), [`R001_32.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_32.lean) | — |
+| [`R001-33`](tasks/R001-33.yaml) | `review` | `micro` | ⚪ Open | [`R001-33.yaml`](reviews/R001-33.yaml) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
 | [`T001-02`](tasks/T001-02.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
 | [`T001-03`](tasks/T001-03.yaml) | `literature` | `standard` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
@@ -223,7 +226,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-30`](tasks/T001-30.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T001_30.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_30.lean), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
 | [`T001-31`](tasks/T001-31.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T001_31.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_31.lean) | — |
 | [`T001-32`](tasks/T001-32.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T001_32.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_32.lean) | — |
-| [`T001-33`](tasks/T001-33.yaml) | `literature` | `micro` | ⚪ Open | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
+| [`T001-33`](tasks/T001-33.yaml) | `literature` | `micro` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
 
 ## 5. Independent Adversarial Reviews
 
@@ -267,6 +270,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-14T18:45:28Z` | `T001-33` | `literature` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Record the canonical separation condition, projector path integral and boundary restriction objection from the reply with pinned source lines. |
 | `2026-12-14T18:45:27Z` | `T001-32` | `extension` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Integrate the given Dirac and smooth terms on closed windows and recover the full finite-time formula for arbitrary endpoint displacement. |
 | `2026-12-14T18:45:22Z` | `T001-31` | `extension` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Prove the outer limit under sectorwise convergence and eventual phase nonvanishing, with irrational and even-denominator cases and the strict cutoff translation. |
 | `2026-12-14T18:45:17Z` | `T001-26` | `extension` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Classify zero-volume normalization for nontrivial summable convolution models and construct the parity-even half-circle sinc counterexample. |
@@ -291,4 +295,3 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `2026-12-14T11:14:20Z` | `R001-09` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`max`) | [Review CERTIFIED on T001-09] Certified the volume-first limit of n/Ω for natural winding. The paper includes both signs. The audit proves the negative-winding counterpart, divergence when winding is taken first at positive volume, and failure of joint convergence to zero. |
 | `2026-12-14T11:04:40Z` | `R001-07` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`max`) | [Review CERTIFIED on T001-07] Certified fixed-sector cancellation for a shared phase and nonzero real sector weight. The Lean witness evaluates a nonreal phase and checks the excluded zero-weight case. The factorization in Ai:2022htq#EQ-01 enters through the model definition, consistent with its statement_ready status. |
 | `2026-12-14T10:43:18Z` | `R001-04` | `review` | `complete` | @arossia94 | `claude-opus-5-5` (`unknown`) | [Review CERTIFIED on T001-04] Certified T001-04. Its 31 claims.yaml entries are faithful to the pinned sources, with one omission in LIMIT-08 noted below:<br>- 15 from Ai:2024cnp reply_to_recents.tex (L77-L164);<br>- 16 from Ai:2025quf clearingcomment.tex (L177-L261).<br>All verbatim excerpts verify against sources.lock.json. Line ranges are correct, kinds and cross-links are sound apart from the notes below, and every status is honestly `extracted`. EQ-06 became `extended` only later, through T001-17.<br>An independent blind extraction of both ranges agrees with every mathematical_summary, and the wording avoids the available overclaims:<br>- EQ-05 names "the two assignments discussed", although spurion rules alone allow xi = theta + f(thetabar);<br>- CLAIM-05 speaks of rotor "lifted displacements" phi_f - phi_i + 2 pi n, not winding numbers;<br>- the xi lists of EQ-05, EQ-09 and EQ-10 are mutually consistent with ASSUMP-03.<br>Non-blocking:<br>- Notable coverage gaps (not exhaustive; also e.g. reply_to_recents.tex L161 and L166, clearingcomment.tex L220, L249 and L251):<br>- the large-N_c (DV) Lagrangian, L222-L226;<br>- the theta^tr = theta / parity-eigenstate claim, L137-L141;<br>- the theta-free Yang-Mills path integral, L145-L151.<br>- L218: the eta' mass remark is covered only in the CLAIM-02 notes (from T001-17), and the c_3 field-redefinition claim stays `extracted`.<br>- LIMIT-08 (kind validity_limit, L164) records a counterfactual, a restricted boundary gauge group, rather than a limit on the authors' own claims. Its summary omits the authors' verdict at L166 that this restriction would manifestly break gauge and Lorentz invariance.<br>- EQ-05 could link ASSUMP-03, and CLAIM-01 could link LIMIT-01; by the reviewer's derivation, CLAIM-01's (thetabar + xi) form is the small-angle reading of a leading-order coupling proportional to sin(thetabar + xi)/R.<br>Paper anomaly proposed: the printed log-term sign at L225 is inconsistent with the paper's own U convention. |
-| `2026-12-14T10:28:49Z` | `F001-17` | `extension` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Correction to T001-17. Let fπ ≠ 0, L = abs(λ), u = θ̄/2 + φ_u, v = θ̄/2 + φ_d, D = B₀(m_u cos u − m_d cos v) and K = 4Lfπ² cos(ξ − φ_u − φ_d). For the canonical Hessian 2∇²_φV/fπ², the gap between the upper eigenvalue and the curvature along (1,1)/√2 is μ₊ − C₊ = √(D² + K²) − K. For K > 0 the gap lies in [0, D²/(2K)]. At K = 0 it equals abs(D). For K < 0 it is positive while D²/(2K) ≤ 0. At ξ + θ̄ = π with m_u = m_d = m > 0 and B₀ > 0, the exact potential has two canted global minima modulo independent 2π shifts iff B₀m < 4Lfπ². Then u ≡ v ≡ ±arccos(B₀m/(4Lfπ²)) with a common sign. For 4Lfπ² ≤ B₀m, including equality and L = 0, the unique global minimum modulo 2π is u ≡ v ≡ 0. |
