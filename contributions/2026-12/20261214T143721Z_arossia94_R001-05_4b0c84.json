@@ -1,0 +1,28 @@
+{
+  "id": "20261214T143721Z_arossia94_R001-05_4b0c84",
+  "task_id": "R001-05",
+  "reviewed_task_id": "T001-05",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-05] Certified T001-05, a statement-track task.\n\nWhat it states: subvolume_convolution_iff says that for every PhaseFactorizedSectorModel M and real theta-bar, SubvolumeConvolution (M.sectorZ theta-bar) <-> SubvolumeConvolution M.g. Here SubvolumeConvolution w means: for all n : Z and all real Omega_1, Omega_2 >= 0, the family k |-> w k Omega_1 * w (n - k) Omega_2 is summable, and w n (Omega_1 + Omega_2) equals its tsum.\n\nThe proof is `sorry`, as the statement track intends (#print axioms shows sorryAx). Ai:2022htq#ASSUMP-01 is honestly statement_ready.\n\nFaithful to the source. The statement is the paper's step, in both directions, from eq:Zcluster (complex Z, L130-L132), with Z = e^{i Delta n theta-bar} g-tilde (eq:Ztildeg, L135-L137), to eq:clustertilde0 (real g-tilde, L138-L140). The summability field excludes Lean's junk tsum value, and Omega = 0 is included as at L141.\n\nThe statement is true: the witness proves it sorry-free with identical hypotheses and conclusion, so the follow-up proof task is solvable. It is not vacuous: a parity-symmetric single-sector model satisfies both sides for every theta-bar.\n\nNon-blocking: the witness proof does not use the parity field g_neg, and the theorem asserts the convolution law for no particular model.\n\nPaper anomaly proposed: L141's g-tilde_{Delta n}(0) = delta_{Delta n,0} does not follow from eq:clustertilde0 alone.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-05.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_05.lean",
+    "topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-06.yaml"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 47,
+  "created_at": "2026-12-14T14:37:21Z"
+}
