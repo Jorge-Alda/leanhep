@@ -1,0 +1,25 @@
+{
+  "id": "20261214T160051Z_philip-soerensen-physics_T001-20_c388ce",
+  "task_id": "T001-20",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "proof",
+  "status": "complete",
+  "summary": "Derive the two allowed eigenvalue forms by evaluating the squared operator on a nonzero component.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 1,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 87,
+  "created_at": "2026-12-14T16:00:51Z"
+}
