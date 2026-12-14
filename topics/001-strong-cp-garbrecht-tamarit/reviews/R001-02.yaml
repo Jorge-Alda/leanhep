@@ -1,0 +1,60 @@
+review_task_id: R001-02
+reviewed_task_id: T001-02
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Lines 164-588 of Ai:2024vfa. Sec2: on T^4, Delta n=(1/16pi^2)int tr F Ftilde is integer; shown via total divergence of K_mu=(1/4pi^2)eps tr[A dA/2-(i/3)AAA], transition functions with strict cocycle, 2^4-set cover, spatially periodic plus temporal gauge, so Delta n is a Chern-Simons difference equal to the winding nu(U4)=(1/24pi^2)int tr(U^-1dU)^3 in Z. Sec3: temporal-gauge canonical quantization, Pi=delta/(i delta A)+theta_Pi gB/(8pi^2), H depends only on theta-theta_Pi, residual time-independent gauge freedom, first quantize then constrain. Sec4: gauge-fixed inner product on a slice cal A with weight f_A; infinite gauge volume gives infinite norms. Sec5: periodic A called an optional choice; Bloch states Psi=psi exp(i theta_i W) have norm 2pi delta(theta_i-theta_j); authors adopt the gauge-fixed product with one admissible theta_i and claim that on T^3 only theta-theta_Pi-theta_i=0 is consistent, so finite-volume QCD has zero theta; usual theta vacua called not vacua; on R^3 with 1/r falloff theta_i is not fixed by gauge covariance, citing theta independence when 4-volume goes to infinity before the sector sum. Sec6: Psi=Psi_gi exp(i phi) with universal phi; diagonal basis exp(-i(theta-theta_Pi)W)Psi removes the B cross term; gauge-direction eigenvalue mu=0, so Psi' is invariant under identity-connected gauge maps (Gauss law); fixing theta via large maps is outside range. Checks: K, nu, W of pure gauge, dW/dA=gB/8pi^2, E, H verified; L172 omits tr; L253/L389 gauge law mixes U and U^-1; L294 color-index typo; L393 invariant reason should be theta_Pi+theta_i; trace factor 2 between L325 and L489; U4=1 on boundary stronger than periodicity implies; integrality assumes no center twists; Gribov issue not addressed."
+stage1_sha256: b45535714a536e8cc5e641a59be392a633fe80a14df6ce2da61692ee911be40c
+stage1_locked_at: "2026-12-14T17:03:53Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T17:03:53Z"
+edge_cases_tested: |-
+  - Blind Stage 1: a context-free subagent extracted torus.tex L164-L588 (the task's assigned range) independently from a lit-slice copy. Its text was locked, sha256 b4553571...
+  - Disclosure: before the lock, the reviewer had seen only the GitHub issue title, T001-02's task instructions (the source range), and, while reviewing T001-06 (R001-06), the IDs Ai:2024vfa#ASSUMP-01/02. Those are Jorge's entries beyond this range.
+  - Stage 2: all 29 mathematical_summary fields were compared with the blind extraction, and ./leanhep-cli lit verify passes.
+  - Conventions checked in the blind extraction:
+    - K_mu is a total-divergence potential for (1/16 pi^2) tr F Ftilde;
+    - nu has the standard 1/(24 pi^2) normalization;
+    - W of a pure gauge equals nu;
+    - dW/dA = g B/(8 pi^2) (L481);
+    - E (L320) and H (L326) follow from Pi with theta_Pi;
+    - L172 writes F Ftilde without the trace.
+  - The four entries past the range match the source:
+    - EQ-15: D.E Psi = 0 at L598;
+    - EQ-16: Q(Omega) integration by parts at L604-L609;
+    - LIMIT-05: Omega = 0 on the boundary at L614;
+    - CLAIM-03: [H, Q(Omega)] = 0 at L618.
+  - Normalization: the sum over nu of e^{-i Delta theta nu} is a periodic delta, so the angles are defined modulo 2 pi, as EQ-11 says.
+  - Coverage: L393, L412-L416, L427, L430 and L435 have no entries.
+summary: |-
+  Certified T001-02. Its 29 claims.yaml entries in Ai_2024vfa are faithful to torus.tex:
+  - 25 inside the assigned range L164-L588: ASSUMP-04 to ASSUMP-10, LIMIT-01 to LIMIT-04, DEF-03 to DEF-05, EQ-06 to EQ-14, CLAIM-01 and CLAIM-02;
+  - 4 just past it at L596-L620: EQ-15, EQ-16, LIMIT-05 and CLAIM-03. The task asks for the Gauss-law equations but gives the range L164-L588. The explicit Gauss law sits just past it, at L596, and the contributor's summary says these entries were included for that reason.
+  All excerpts verify against sources.lock.json, and every status is honestly `extracted`.
+
+  An independent blind extraction agrees with every mathematical_summary. The entries treat the delicate steps as inputs rather than results:
+  - ASSUMP-05 records U_4 constant on the boundary of F_4 as a property of the chosen representative;
+  - ASSUMP-06 makes the existence of a complete gauge slice an explicit input;
+  - EQ-11 reads the normalization 2 pi delta as a periodic delta on one angular period;
+  - ASSUMP-10's notes and LIMIT-04 state that noncommutativity alone does not exclude nontrivial continuous one-dimensional characters, and that disconnected transformations need a separate argument.
+
+  Non-blocking:
+  - No entry covers the section's central claim at L393: consistent canonical quantization on T^3 admits only states with theta - theta_Pi - theta^(i) = 0. Also uncovered: L412-L416 (usual theta vacua called "not vacua"), L427 (only one theta^(i) modulo 2 pi admissible), L430 (choice of the gauge-fixed inner product) and L435 (R^3 with 1/r falloff).
+  - Paper-level slips that no entry records:
+    - L253 and L389 write A' = U A U^-1 + i U^-1 grad U, mixing the two group actions; L194 uses U^-1 A U + i U^-1 dU.
+    - L294 has f^{abc} A^a x A^b, with a repeated colour index.
+    - L325 has (1/2) sum_a (B^a)^2, while L489 has (1/2) int tr B^2, an apparent factor 2 for B = B^a tau^a/2.
+    - The L393 parenthetical justifies the invariant with "theta_Pi - theta^(i) is invariant". Under Psi -> e^{i beta W} Psi, with Pi conjugated by the same unitary, theta_Pi -> theta_Pi - beta and theta^(i) -> theta^(i) + beta, so it is theta_Pi + theta^(i) that is unchanged. The stated invariant theta - theta_Pi - theta^(i) is unaffected.
+  - The strict cocycle condition (L207) excludes 't Hooft centre twists, for which SU(2) charges can be half-integer. EQ-07 and ASSUMP-05 do not note that integrality is stated for untwisted configurations.
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: arossia94
+  model: claude-opus-5-5
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T17:08:42Z"
