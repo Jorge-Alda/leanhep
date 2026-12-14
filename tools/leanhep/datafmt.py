@@ -30,6 +30,34 @@ def dump_json(data: Any, path: Path) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+_MD_CODE_SPAN_RE = re.compile(r"(`[^`]*`)")
+_MD_HTML_TAG_START_RE = re.compile(r"<(?=[A-Za-z/!?])")
+_MD_UNESCAPED_PIPE_RE = re.compile(r"(?<!\\)((?:\\\\)*)\|")
+
+
+def sanitize_md_table_cell(value: Any) -> str:
+    """Format arbitrary text safely for a single GFM Markdown table cell.
+
+    - Escapes unescaped ``|`` as ``\\|`` (including inside inline code spans, per GFM).
+    - Escapes HTML-like tag openers (e.g. ``<k>``, ``<k^2>``) outside inline code spans
+      as ``&lt;`` so GitHub's HTML sanitizer does not strip bracket notation.
+    - Joins multiple lines with ``<br>`` so newlines never split a Markdown table row.
+    """
+    text = str(value if value is not None else "")
+    text = text.replace("\r\n", "\n").replace("\r", "\n").strip()
+    if not text:
+        return ""
+    text = _MD_UNESCAPED_PIPE_RE.sub(r"\1\\|", text)
+
+    parts = _MD_CODE_SPAN_RE.split(text)
+    for idx in range(0, len(parts), 2):
+        parts[idx] = _MD_HTML_TAG_START_RE.sub("&lt;", parts[idx])
+    text = "".join(parts)
+
+    lines = [ln.strip() for ln in text.split("\n")]
+    return "<br>".join(ln for ln in lines if ln)
+
+
 def _ends_with_unescaped_quote(s: str) -> bool:
     if len(s) < 2 or not s.endswith('"'):
         return False

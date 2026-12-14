@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from .constants import CONTRIBUTIONS_DIR, REPO_ROOT
-from .datafmt import load_json, load_yaml
+from .datafmt import load_json, load_yaml, sanitize_md_table_cell
 from .latex import list_topic_dirs, resolve_topic_dir
 from .session import utc_now_iso
 from .tasks import effective_task_status, iter_all_tasks, load_task_checkpoints
@@ -149,7 +149,7 @@ def generate_topic_report(topic_query: str) -> Path:
             iurl = pm.get("inspire_url") or f"https://inspirehep.net/literature?q=texkeys:{ikey}"
             eprint = pm.get("arxiv_eprint") or pm.get("arxiv_id") or "-"
             aurl = f"https://arxiv.org/abs/{eprint}" if eprint != "-" else "#"
-            title = str(pm.get("title", "")).replace("|", "\\|")
+            title = sanitize_md_table_cell(pm.get("title", ""))
             cites = pm.get("citation_count", 0)
             lines.append(f"| [`{ikey}`]({iurl}) | [`{eprint}`]({aurl}) | {title} | {cites} |")
     lines.append("")
@@ -213,8 +213,8 @@ def generate_topic_report(topic_query: str) -> Path:
             if latest_ck:
                 cksig = latest_ck.get("signature") or {}
                 ck_note = (
-                    f"{str(latest_ck.get('summary', '')).replace('|', '/')} "
-                    f"_(@{cksig.get('github', '?')}, `{cksig.get('model', '?')}`)_"
+                    f"{sanitize_md_table_cell(latest_ck.get('summary', ''))} "
+                    f"_(@{cksig.get('github', '?')}, `{sanitize_md_table_cell(cksig.get('model', '?'))}`)_"
                 )
             lines.append(
                 f"| [`{tid}`]({tlink}) | `{spec.get('track')}` | `{spec.get('budget_tier', 'micro')}` | "
@@ -255,7 +255,7 @@ def generate_topic_report(topic_query: str) -> Path:
             rwho = f"@{rsig.get('github', '?')} (`{rsig.get('model', '?')}`, `{rsig.get('reasoning_effort', '?')}`)"
             lines.append(
                 f"| [`{rid}`]({rlink}) | `{rrec.get('reviewed_task_id')}` | {vbadge} | {wcol} | "
-                f"{rwho} | {str(rrec.get('summary', '')).replace('|', '/')} |"
+                f"{rwho} | {sanitize_md_table_cell(rrec.get('summary', ''))} |"
             )
     lines.append("")
 
@@ -298,7 +298,7 @@ def generate_topic_report(topic_query: str) -> Path:
             dwho = f"@{dsig.get('github', '?')} (`{dsig.get('model', '?')}`, `{dsig.get('reasoning_effort', '?')}`)"
             lines.append(
                 f"| [`{aid}`]({alink}) | `{arec.get('kind')}` | {', '.join(src_parts) or '—'} | "
-                f"{sbadge} | {dwho} | {str(arec.get('title', '')).replace('|', '/')} |"
+                f"{sbadge} | {dwho} | {sanitize_md_table_cell(arec.get('title', ''))} |"
             )
     lines.append("")
 
@@ -315,8 +315,8 @@ def generate_topic_report(topic_query: str) -> Path:
             lines.append(
                 f"| `{rec.get('created_at', '')}` | `{rec.get('task_id')}` | `{rec.get('track')}` | "
                 f"`{rec.get('status')}` | @{sig.get('github', '?')} | "
-                f"`{sig.get('model', '?')}` (`{sig.get('reasoning_effort', '?')}`) | "
-                f"{str(rec.get('summary', '')).replace('|', '/')} |"
+                f"`{sanitize_md_table_cell(sig.get('model', '?'))}` (`{sanitize_md_table_cell(sig.get('reasoning_effort', '?'))}`) | "
+                f"{sanitize_md_table_cell(rec.get('summary', ''))} |"
             )
     lines.append("")
 

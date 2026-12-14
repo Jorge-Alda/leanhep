@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from .constants import CONTRIBUTIONS_DIR, SCOREBOARD_JSON, SCOREBOARD_MD, SCORING_FILE, TRACKS
-from .datafmt import dump_json, load_json, load_yaml
+from .datafmt import dump_json, load_json, load_yaml, sanitize_md_table_cell
 from .latex import list_topic_dirs
 from .session import normalize_github_handle, utc_now_iso
 from .tasks import effective_task_status, find_task, iter_all_tasks
@@ -351,7 +351,7 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
         md.append("| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |")
         for idx, m in enumerate(ranked_models, start=1):
             md.append(
-                f"| {idx} | `{m['model']}` | `{m['reasoning_effort']}` | **{m['total_points']}** | "
+                f"| {idx} | `{sanitize_md_table_cell(m['model'])}` | `{sanitize_md_table_cell(m['reasoning_effort'])}` | **{m['total_points']}** | "
                 f"{m['verified_proofs_and_extensions']} | {m['reviews_done']} (`{m['faults_found']}`) | "
                 f"{m['checkpoints']} | {len(m['contributors'])} |"
             )
@@ -366,7 +366,7 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
         md.append("| :--- | :---: | :---: | :---: | :---: | :--- |")
         for tr in topic_rows:
             md.append(
-                f"| **{tr['title']}** (`{tr['id']}`) | {tr['open']} | {tr['pending_review']} | "
+                f"| **{sanitize_md_table_cell(tr['title'])}** (`{tr['id']}`) | {tr['open']} | {tr['pending_review']} | "
                 f"{tr['needs_fix']} | {tr['completed']} / {tr['total_tasks']} | [REPORT.md](topics/{tr['id']}/REPORT.md) |"
             )
     md.append("")
@@ -382,9 +382,9 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
             sig = rec["signature"]
             gh = normalize_github_handle(str(sig.get("github", "?")))
             md.append(
-                f"| `{rec.get('created_at', '')}` | @{gh} | `{sig.get('model', '?')}` (`{sig.get('reasoning_effort', '?')}`) | "
+                f"| `{rec.get('created_at', '')}` | @{gh} | `{sanitize_md_table_cell(sig.get('model', '?'))}` (`{sanitize_md_table_cell(sig.get('reasoning_effort', '?'))}`) | "
                 f"`{rec.get('task_id')}` | `{rec.get('track')}` ({rec.get('status')}) | "
-                f"+{rec.get('_awarded_points', 0)} | {str(rec.get('summary', '')).replace('|', '/')} |"
+                f"+{rec.get('_awarded_points', 0)} | {sanitize_md_table_cell(rec.get('summary', ''))} |"
             )
     md.append("")
 

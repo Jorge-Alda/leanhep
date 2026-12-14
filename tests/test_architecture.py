@@ -22,7 +22,7 @@ from leanhep.audit import (  # noqa: E402
 from leanhep.checkpoint import create_checkpoint, submit_completed_task  # noqa: E402
 from leanhep.constants import ACTIVE_TASK_FILE, BLIND_REVIEWS_DIR, CONTRIBUTIONS_DIR, LEAN_DIR, SESSION_FILE, TOPICS_DIR  # noqa: E402
 from leanhep import datafmt  # noqa: E402
-from leanhep.datafmt import _fallback_yaml_dump, _fallback_yaml_load, load_yaml  # noqa: E402
+from leanhep.datafmt import _fallback_yaml_dump, _fallback_yaml_load, load_yaml, sanitize_md_table_cell  # noqa: E402
 from leanhep.harvest import harvest_topic_sorrys, parse_lean_declarations  # noqa: E402
 from leanhep.latex import list_topic_dirs, slice_latex_paper, verify_topic_literature  # noqa: E402
 from leanhep.report import generate_topic_report  # noqa: E402
@@ -758,6 +758,24 @@ class LeanHEPArchitectureTests(unittest.TestCase):
             self.assertEqual(by_u["bob-pheno"]["total_points"], 15)
             self.assertEqual(by_u["carol-qcd"]["total_points"], 45)
             self.assertEqual(by_u["carol-qcd"]["anomalies_approved"], 1)
+
+    def test_sanitize_md_table_cell(self) -> None:
+        raw = (
+            "Line 1 with |λ| and B_0 m < 4|λ|f^2.\n"
+            "- (<k^2> - <k>^2)/beta -> 1, while `<k>` and `a | b` stay code.\n"
+            "\n"
+            "Already escaped \\| stays escaped."
+        )
+        out = sanitize_md_table_cell(raw)
+        self.assertNotIn("\n", out)
+        self.assertNotIn("\r", out)
+        self.assertIn(r"\|λ\|", out)
+        self.assertIn(r"B_0 m < 4\|λ\|f^2", out)
+        self.assertIn("(&lt;k^2> - &lt;k>^2)/beta", out)
+        self.assertIn("`<k>`", out)
+        self.assertIn(r"`a \| b`", out)
+        self.assertIn(r"Already escaped \| stays escaped.", out)
+        self.assertIn("<br>- ", out)
 
 
 if __name__ == "__main__":
