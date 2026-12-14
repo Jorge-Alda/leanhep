@@ -1,0 +1,26 @@
+review_task_id: R001-07
+reviewed_task_id: T001-07
+reviewed_track: proof
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For every model, complex x, real a and t, and integer n, assume g(n,t) is nonzero. Unfolding the denominator gives exp(i n a) times g(n,t). The exponential never vanishes, so the common factor cancels and the quotient equals x/g(n,t). At g(n,t)=0 ordinary division is undefined, including when x=0. The Lean field division there is total. The second theorem fixes a and a finite window S(N). It assumes u(n,t)/g(0,t) tends to the same c for each n in the window, the supplied model property gives g(n,t)/g(0,t) tending to 1 for each fixed n and eventual nonvanishing of g(0,t), and P = sum over S(N) of exp(i n a) is nonzero. The normalized weighted sums tend respectively to Pc and P as real t tends to positive infinity. Their quotient tends to c with eventual nonzero denominator. If P=0 these two limits alone do not determine their quotient. There is no uniform-in-N or joint limit conclusion. The third theorem takes real t to positive infinity first: n/t tends to 0 for each fixed natural n, and these zeros then tend to 0 as n tends to infinity. For fixed t>0 the reverse inner sequence diverges, and the diagonal t=n>=1 has value 1."
+stage1_sha256: e05fcdbf3e9326e7ae851e92e31131aa8d0d24efaaf737349834e5488f58293c
+stage1_locked_at: "2026-12-14T11:02:31Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T11:02:35Z"
+edge_cases_tested: In the even model g(n,Ω)=(1+n²)(Ω−1)², n=1, Ω=2 and θ=π/2 give phase i, denominator 2i and normalized weight (1+i)/2. At Ω=1 the same sector has zero denominator for every angle, and Lean returns zero by total division. In any model the exponential is nonzero, so the sector denominator vanishes exactly where its real weight vanishes. The physical zero set would require separate information about that weight. A rational-angle grid for n=±1 through ±12 and g=2 found no zero denominators. At θ=2π/3 the grid did find zeros of the separate symmetric phase sum at cutoffs 1, 4, 7 and 10. That sum does not enter T001-07.
+summary: "Certified fixed-sector cancellation for a shared phase and nonzero real sector weight. The Lean witness evaluates a nonreal phase and checks the excluded zero-weight case. The factorization in Ai:2022htq#EQ-01 enters through the model definition, consistent with its statement_ready status."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_07.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_07.nonzero_weight_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_07.zero_weight_boundary
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T11:04:40Z"

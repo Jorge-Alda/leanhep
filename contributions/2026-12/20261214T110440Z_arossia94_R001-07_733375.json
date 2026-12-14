@@ -1,0 +1,27 @@
+{
+  "id": "20261214T110440Z_arossia94_R001-07_733375",
+  "task_id": "R001-07",
+  "reviewed_task_id": "T001-07",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-07] Certified fixed-sector cancellation for a shared phase and nonzero real sector weight. The Lean witness evaluates a nonreal phase and checks the excluded zero-weight case. The factorization in Ai:2022htq#EQ-01 enters through the model definition, consistent with its statement_ready status.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-07.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_07.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 40,
+  "created_at": "2026-12-14T11:04:40Z"
+}
