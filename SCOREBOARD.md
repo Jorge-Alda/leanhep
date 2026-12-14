@@ -12,7 +12,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **930** | 100 | 40 | 0 | 500 | 205 | 85 | 0 | 1 | 24 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **425** | 0 | 0 | 15 | 50 | 240 | 45 | 75 | 3 | 8 |
-| 3 | [@arossia94](https://github.com/arossia94) | **220** | 0 | 0 | 0 | 0 | 60 | 135 | 25 | 1 | 10 |
+| 3 | [@arossia94](https://github.com/arossia94) | **235** | 0 | 0 | 0 | 0 | 60 | 150 | 25 | 1 | 11 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
 
@@ -20,7 +20,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **915** | 14 | 3 (`1`) | 0 | 1 |
 | 2 | `gemini-4-neon` | `medium` | **240** | 2 | 3 (`0`) | 0 | 1 |
-| 3 | `claude-opus-5-5` | `unknown` | **190** | 1 | 7 (`0`) | 0 | 1 |
+| 3 | `claude-opus-5-5` | `unknown` | **205** | 1 | 8 (`0`) | 0 | 1 |
 | 4 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
 | 5 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
 | 6 | `gpt-6.2-astra` | `max` | **30** | 0 | 2 (`0`) | 0 | 1 |
@@ -30,12 +30,13 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 9 | 9 | 0 | 32 / 50 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 8 | 8 | 0 | 34 / 50 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-14T17:11:07Z` | @arossia94 | `claude-opus-5-5` (`unknown`) | `R001-03` | `review` (complete) | +15 | [Review CERTIFIED on T001-03] Certified T001-03. Its 26 claims.yaml entries in Ai_2024cnp are faithful to cpconservation.tex L385-L659, inside the assigned range L320-L689: LIMIT-01 to LIMIT-05, ASSUMP-01 to ASSUMP-06, DEF-01, CLAIM-02 and EQ-03 to EQ-15. All excerpts verify against sources.lock.json, and every status is honestly `extracted`.<br>An independent blind extraction agrees with every mathematical_summary, and the entries anticipate its main consistency findings:<br>- ASSUMP-05 and its notes: multiplicativity alone gives f(k) = c^k, so a real theta needs f(0) = 1 and \|f(1)\| = 1.<br>- ASSUMP-02 and EQ-07's notes: I_k/I_l -> 1 is a fixed-index estimate, and for w = exp(2 pi i/3) the leading phase sum over \|n\| <= N vanishes at N = 3k + 1. The cancellation therefore needs a nonzero normalization.<br>- EQ-11: replacing the rectangular cutoff on (Delta n_1, Delta n_2) by cutoffs on Delta n and Delta n_1 changes the summation domain. The blind check finds that with the rectangular cutoff of EQ-09, a multiplicative f factorizes exactly (provided the Omega_2 sum is nonzero) and leaves e^{i Delta n_1 theta} times the Omega_1 integrand. The total-charge cutoff of EQ-11 leaves no such weight. This discrepancy between independent and total cutoffs is the subject of Philip's ANOM-001-08 (open PR #82).<br>- EQ-15's notes: L658 prints a sector-independent phase, unlike L650 (proposal issue #81).<br>Non-blocking:<br>- These parts of the assigned range have no entries, among others:<br>- the BPST block, L327-L356;<br>- Z_Delta n as a sum over (n, nbar), L461-L471;<br>- the fixed-sector correlator, L501-L523;<br>- the kappa definition, L524-L527;<br>- the reversed-order formula and its rejection, L559-L580;<br>- the condensate derivation, L662-L685.<br>- Paper-level slip not recorded: L349 prints F = -4 eta rho^2/(x^2 + rho^2), but the denominator should be squared, as L353 implies. |
 | `2026-12-14T16:01:31Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-24` | `extension` (complete) | +60 | Classify the beta-first limit for every fixed symmetric cutoff and real twist and shift with nonzero real mass. Prove eventual denominator nonvanishing, the exact nonzero complex linear coefficient at phase zeros, divergence in norm and the reduced odd-denominator progression. |
 | `2026-12-14T16:01:01Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-23` | `proof` (complete) | +50 | Derive both physical parity laws and their common sign for a hidden-parity eigenstate with representative-invariant primed functional. |
 | `2026-12-14T16:00:58Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-22` | `proof` (complete) | +50 | Derive the general parity phase with its unit offset and gauge shift for an eigenstate with involutive spatial parity. |
@@ -55,4 +56,3 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | `2026-12-14T10:28:49Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `F001-17` | `extension` (complete) | +25 | Correction to T001-17. Let fπ ≠ 0, L = abs(λ), u = θ̄/2 + φ_u, v = θ̄/2 + φ_d, D = B₀(m_u cos u − m_d cos v) and K = 4Lfπ² cos(ξ − φ_u − φ_d). For the canonical Hessian 2∇²_φV/fπ², the gap between the upper eigenvalue and the curvature along (1,1)/√2 is μ₊ − C₊ = √(D² + K²) − K. For K > 0 the gap lies in [0, D²/(2K)]. At K = 0 it equals abs(D). For K < 0 it is positive while D²/(2K) ≤ 0. At ξ + θ̄ = π with m_u = m_d = m > 0 and B₀ > 0, the exact potential has two canted global minima modulo independent 2π shifts iff B₀m < 4Lfπ². Then u ≡ v ≡ ±arccos(B₀m/(4Lfπ²)) with a common sign. For 4Lfπ² ≤ B₀m, including equality and L = 0, the unique global minimum modulo 2π is u ≡ v ≡ 0. |
 | `2026-12-14T09:46:22Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `R001-17` | `review` (complete) | +40 | [Review FAULT_FOUND on T001-17] The T001-17 summary and Ai:2025quf#CLAIM-02 notes omit K > 0 from the upper bound D²/(2K). A global minimum with positive masses and couplings gives a gap of 4+√17 against an upper bound of −1/8. The EQ-06 notes also need B₀m < 4\|λ\|fπ² for two canted minima with fπ ≠ 0 and positive B₀,m,\|λ\|. Both restrictions appear in the Lean theorems. |
 | `2026-12-14T09:46:22Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `R001-15` | `review` (complete) | +15 | [Review CERTIFIED on T001-15] Certified the phase-sum classification and the x-first limits under the stated pointwise weight hypotheses. For θ/(2π) = p/q in lowest terms with odd q ≥ 3, the neighbor average gives 1 while the forward shift has distinct subsequential limits 1 and 1−2i tan(θ/2). At θ = 6π/5 the latter has positive imaginary part. |
-| `2026-12-14T09:46:21Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `R001-14` | `review` (complete) | +15 | [Review CERTIFIED on T001-14] Certified the fixed-cutoff result under the two pointwise asymptotic hypotheses. At w = exp(2πi/3), the ratio with index shift +1 tends to 1−2i√3 on N = 3k+1 and 1 on the other two classes. The outer cutoff limit fails. For the quadratic toy weights the exceptional value is exact for every x > 0. |
