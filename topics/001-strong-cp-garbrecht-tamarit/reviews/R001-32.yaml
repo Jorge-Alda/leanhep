@@ -1,0 +1,28 @@
+review_task_id: R001-32
+reviewed_task_id: T001-32
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Fn_1 m beta Delta_phi tau' a b is defined as the sum of two constant Bochner set integrals over the closed interval Set.Icc a b: rotorContactSusceptibility m against Measure.dirac tau' plus rotorSmoothTerm m beta Delta_phi against Lebesgue measure. Thm_1 proves for a <= b that Fn_1 m beta Delta_phi tau' a b = (if tau' in [a,b] then rotorContactSusceptibility m else 0) + (b - a) * rotorSmoothTerm m beta Delta_phi. Thm_2 proves for m > 0 and beta > 0 (so 4*pi^2*beta > 0) that Fn_1 m beta Delta_phi 0 (-beta/2) (beta/2) = Delta_phi^2 / (4*pi^2*beta) via the upstream lemma r001_10_general_endpoint_offset. Thm_3 proves for beta > 0 (m and Delta_phi unrestricted) that -beta/2 <= beta/4 < beta/2 and Fn_1 m beta Delta_phi 0 (beta/4) (beta/2) = (beta/4) * rotorSmoothTerm m beta Delta_phi (dropping the Dirac term because 0 not in [beta/4, beta/2]; does not evaluate rotorSmoothTerm or assert non-equality to Thm_2). Closed Set.Icc captures full Dirac mass at endpoints tau'=a or tau'=b (not additive across adjacent closed intervals meeting at tau'); hab is load-bearing (for a > b, Fn_1 = 0 while RHS has negative length); explicit denominators in Thm_2/Thm_3 are nonzero under h_beta."
+stage1_sha256: e9efc0278352161dd8b50b976486d57f77137e1cece9e544c906b394a930ce13
+stage1_locked_at: "2026-12-14T22:08:47Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T22:08:54Z"
+edge_cases_tested: "Stage-1 blind subagent back-translation locked (sha256 e9efc027...). Verified zero sorryAx and standard axioms only via leanhep-cli verify --task T001-32 --forbid-sorry. Proved four sorry-free witnesses in R001_32.lean exercising RotorWindow: (1) physical non-vacuity at m=1, beta=4, Delta_phi=2*pi showing full_window = 1/4 and right_quarter = rotorSmoothTerm 1 4 (2*pi); (2) closed-interval endpoint double-counting when splitting [-1, 1] at tau' = 0; (3) singleton window [0, 0] capturing full rotorContactSusceptibility m; (4) load-bearing hab : a <= b check at a=2 > b=1 where integral = 0 while RHS = 1/(16*pi^2) != 0. Confirmed explicit denominators are guarded by beta > 0 and Ai:2025quf#EQ-01/#EQ-02 remain honestly statement_ready."
+summary: "Certified T001-32 (finite Euclidean time-window integration of the rotor contact correlator in Extensions/T001_32.lean). All three theorems are sorry-free with standard axioms only, accurately evaluating closed-interval Dirac + Lebesgue integrals, recovering Delta_phi^2/(4*pi^2*beta) on [-beta/2, beta/2] for m, beta > 0, and exhibiting the contact-free right quarter [beta/4, beta/2]. Matches the locked Stage-1 back-translation and passes non-vacuity, endpoint, singleton, and load-bearing hab witnesses in R001_32.lean."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_32.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_32.r001_32_physical_nonvacuity
+  - LeanHEP.Topics.StrongCP.Audits.R001_32.r001_32_closed_endpoint_double_counting
+  - LeanHEP.Topics.StrongCP.Audits.R001_32.r001_32_singleton_captures_dirac
+  - LeanHEP.Topics.StrongCP.Audits.R001_32.r001_32_hab_load_bearing
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T22:17:07Z"
