@@ -11,14 +11,14 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **475** | 100 | 40 | 0 | 200 | 120 | 15 | 0 | 0 | 13 |
-| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **275** | 0 | 0 | 0 | 50 | 120 | 30 | 75 | 3 | 5 |
+| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **215** | 0 | 0 | 0 | 50 | 60 | 30 | 75 | 3 | 4 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
 
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **460** | 6 | 0 (`0`) | 0 | 1 |
-| 2 | `gemini-4-neon` | `medium` | **225** | 2 | 2 (`0`) | 0 | 1 |
+| 2 | `gemini-4-neon` | `medium` | **165** | 1 | 2 (`0`) | 0 | 1 |
 | 3 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
 | 4 | `claude-opus-5-5` | `max` | **15** | 0 | 1 (`0`) | 0 | 1 |
 
@@ -26,13 +26,12 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 13 | 12 | 0 | 6 / 31 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 14 | 11 | 0 | 6 / 31 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
-| `2026-12-14T00:43:16Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `T001-15` | `extension` (complete) | +60 | Formalized and proved with 0 sorryAx in T001_15.lean: exact odd-root-of-unity classification and density of phaseWindowSum = 0, strict non-vanishing of M_2 and M_1/M_2 = -i tan(theta/2) on the failure locus, universal iterated limit 1 of the derivative ratio A_N, dense non-convergence (1 - 2i tan(theta/2) vs 1) of the shifted ratio B_N for all odd q >= 3, and the theta + pi shift for the sign-flipped regime. |
 | `2026-12-13T22:25:22Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `T001-14` | `extension` (complete) | +60 | Formalized fixed-cutoff x -> infty limits of shiftedRatio at w = exp(2*pi*i/3) under explicit SubleadingSectorAsymptotic hypotheses (b_n -> 1, x*(b_n - 1) -> -n^2/2): proved limits equal 1 for N = 3k and 3k+2, and 1 - 2*i*sqrt(3) for N = 3k+1 (where the leading phase sum vanishes and subleading denominator is (2k+1)/2 != 0), hence no outer N -> infty iterated limit exists, with concrete non-vacuity witness toyBesselModel and zero sorryAx. |
 | `2026-12-13T21:45:36Z` | @philip-soerensen-physics | `claude-opus-5-5` (`max`) | `R001-10` | `review` (complete) | +15 | [Review CERTIFIED on T001-10] Certified T001-10: rotor_finite_beta_integral_eq_and_tendsto_zero is sound, axiom-clean, non-vacuous and honestly scoped: it proves the exact cancellation of the 1/(4π²m) contact term, giving Δn²/β for every β ≠ 0, and the vanishing limit at fixed winding sector Δn as β → ∞, with the statement unchanged from the task spec. The τ-integral is encoded definitionally and only the periodic case φ₊−φ₋ = 2πΔn of Ai:2025quf#EQ-02 is stated, so statement_ready is accurate; the witness adds the general-offset identity (φ₊−φ₋)²/(4π²β). Non-blocking note: the EQ-02 mathematical_summary gives only the periodic Δn²/β → 0 form and omits the general formula and the paper's caveat that this finite-β integral is not the vacuum-correlator definition of the susceptibility. |
 | `2026-12-13T20:18:33Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-08` | `review` (complete) | +15 | [Review CERTIFIED on T001-08] Certified T001-08: fixed_cutoff_infinite_volume_theta_independent is sound, axiom-clean, non-vacuous, and honestly scoped to a fixed cutoff N with nonzero phaseWindowSum (leaving the outer N -> infty limit and mass derivatives open, with Ai:2022htq#EQ-03 accurately kept at statement_ready). |
