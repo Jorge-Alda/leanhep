@@ -1,0 +1,27 @@
+{
+  "id": "20261214T213900Z_Jorge-Alda_R001-26_196306",
+  "task_id": "R001-26",
+  "reviewed_task_id": "T001-26",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-26] Certified T001-26 (zero-volume normalization dichotomy and half-circle sinc counterexample in Extensions/T001_26.lean). All theorems are sorry-free with standard axioms only, accurately establishing (forall n, g n 0 = delta_{n,0}) <-> (Summable (fun n => ||g n 0||) and exists n Omega, 0 <= Omega and g n Omega != 0) under SubvolumeConvolution g, and proving that the parity-even sincModel satisfies SubvolumeConvolution with absolutely summable convolution products while failing l^1-summability and delta-normalization. Matches Stage-1 back-translation and Ai:2022htq#EXT-02, and passes all witnesses in R001_26.lean.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-26.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_26.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 133,
+  "created_at": "2026-12-14T21:39:00Z"
+}

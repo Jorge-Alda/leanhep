@@ -1,0 +1,27 @@
+review_task_id: R001-26
+reviewed_task_id: T001-26
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Thm_4 proves that any unconditionally summable convolution-idempotent sequence c : Z -> C is either identically 0 or delta_0. Thm_5 proves that under SubvolumeConvolution g, if g(., 0) = 0 then g n Omega = 0 for all Omega >= 0 (Omega < 0 unconstrained). Thm_6 proves that under SubvolumeConvolution g, Summable (fun n => ||g n 0||), and non-vanishing on Omega >= 0, we have g n 0 = delta_0 n for all n : Z (only constrains the Omega = 0 slice). Thm_7 packages this as an iff: (forall n, g n 0 = delta_0 n) <-> (Summable (fun n => ||g n 0||) and exists n Omega, 0 <= Omega and g n Omega != 0). Fn_1(n) = if n=0 then 1/2 else sin(n*pi/2)/(pi*n) (guarded at n=0, no a/0=0 hazard) defines an Omega-independent even model Fn_3, and Thm_15-Thm_17 prove it satisfies SubvolumeConvolution with absolutely summable convolution products, is nonzero and even, has Fn_3.g 0 0 = 1/2 != 1, and fails Summable (fun n => ||Fn_3.g n 0||) — showing l^1-summability at Omega=0 is load-bearing. No division-by-zero or tsum=0 junk-value hazards."
+stage1_sha256: e35695688179ffd02cd73dfb5c8ae06a2b6be7012f471319be3f8f45c910376e
+stage1_locked_at: "2026-12-14T21:32:23Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T21:32:29Z"
+edge_cases_tested: "Stage-1 blind subagent back-translation locked (sha256 e3569568...). Verified zero sorryAx and standard axioms only via leanhep-cli verify --task T001-26 --forbid-sorry. Proved three sorry-free witnesses in R001_26.lean exercising ZeroVolume: (1) non-vacuous positive-branch witness expDelta (g n Omega = if n=0 then exp(-Omega) else 0) recovering g n 0 = delta_{n,0} via normalization_iff; (2) concrete sincCoeff evaluations at n = 0 (1/2), 1 (1/pi), -1 (1/pi), 2 (0) alongside sinc_counterexample; (3) domain boundary check negOnlyModel (nonzero at Omega=-1, zero on Omega>=0) confirming zero_slice and the 0 <= Omega scope of normalization_iff. Confirmed sincCoeff guards n=0 cleanly (no a/0=0 hazard), no tsum=0 junk values, and Ai:2022htq#EXT-02 is honestly marked extended."
+summary: "Certified T001-26 (zero-volume normalization dichotomy and half-circle sinc counterexample in Extensions/T001_26.lean). All theorems are sorry-free with standard axioms only, accurately establishing (forall n, g n 0 = delta_{n,0}) <-> (Summable (fun n => ||g n 0||) and exists n Omega, 0 <= Omega and g n Omega != 0) under SubvolumeConvolution g, and proving that the parity-even sincModel satisfies SubvolumeConvolution with absolutely summable convolution products while failing l^1-summability and delta-normalization. Matches Stage-1 back-translation and Ai:2022htq#EXT-02, and passes all witnesses in R001_26.lean."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_26.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_26.r001_26_delta_model_normalized
+  - LeanHEP.Topics.StrongCP.Audits.R001_26.r001_26_sinc_values_and_counterexample
+  - LeanHEP.Topics.StrongCP.Audits.R001_26.r001_26_negative_omega_unconstrained
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T21:39:00Z"
