@@ -568,13 +568,31 @@ items:
       - "Ai:2024cnp#LIMIT-04"
       - "Ai:2024cnp#LIMIT-05"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_28.lean
+        declaration: LeanHEP.Topics.StrongCP.ChargeCutoff.reindex_independent
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_28.lean
+        declaration: LeanHEP.Topics.StrongCP.ChargeCutoff.different_limits
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_28.lean
+        declaration: LeanHEP.Topics.StrongCP.ChargeCutoff.bounded_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_28.lean
+        declaration: LeanHEP.Topics.StrongCP.ChargeCutoff.bounded_first_moment
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_28.lean
+        declaration: LeanHEP.Topics.StrongCP.ChargeCutoff.total_at_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_28.lean
+        declaration: LeanHEP.Topics.StrongCP.ChargeCutoff.total_denominator
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_28.lean
+        declaration: LeanHEP.Topics.StrongCP.ChargeCutoff.total_regular
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_28.lean
+        declaration: LeanHEP.Topics.StrongCP.ChargeCutoff.independent_denominator
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_28.lean
+        declaration: LeanHEP.Topics.StrongCP.ChargeCutoff.no_outer
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:09Z"
-    notes: "Equivalence upon cutoff removal requires control of the changed boundary terms. ANOM-001-08 gives a bounded local indicator at phase exp(iπ/3) with limiting values I₀(1) exp(−1/2) for independent subvolume cutoffs and I₀(1) exp(−1) for the total cutoff. See notes/ANOM-001-08.md and reports/ANOM-001-08.tex."
+    notes: "Equivalence upon cutoff removal requires control of the changed boundary terms. T001-28 proves the discrepancy along equal cutoffs after the exterior volume limit, under explicit summable convolution, generating-function, nonzero zero-mode, fixed-offset I₀ ratio and fixed-index Bessel expansion assumptions. It computes the first-moment term at phase zeros. For a nonzero selected charge with nonzero weight the unrestricted total regulator has no outer limit at nontrivial odd order. ANOM-001-08 gives a bounded local indicator at phase exp(iπ/3) with limiting values I₀(1) exp(−1/2) for independent subvolume cutoffs and I₀(1) exp(−1) for the total cutoff. See notes/ANOM-001-08.md and reports/ANOM-001-08.tex."
   - id: "Ai:2024cnp#EQ-12"
     kind: equation
     title: Exterior Bessel factor
