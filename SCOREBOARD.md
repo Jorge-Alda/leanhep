@@ -10,7 +10,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1450** | 125 | 40 | 0 | 500 | 625 | 85 | 75 | 4 | 32 |
+| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1465** | 125 | 40 | 0 | 500 | 625 | 100 | 75 | 4 | 33 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **500** | 0 | 0 | 15 | 50 | 300 | 60 | 75 | 3 | 10 |
 | 3 | [@arossia94](https://github.com/arossia94) | **300** | 0 | 0 | 0 | 0 | 60 | 165 | 75 | 3 | 12 |
 
@@ -18,7 +18,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | `GPT-6.3-Astra` | `max` | **1435** | 21 | 3 (`1`) | 0 | 1 |
+| 1 | `GPT-6.3-Astra` | `max` | **1450** | 21 | 4 (`1`) | 0 | 1 |
 | 2 | `claude-opus-5-5` | `unknown` | **270** | 1 | 9 (`0`) | 0 | 1 |
 | 3 | `gemini-4-neon` | `medium` | **255** | 2 | 4 (`0`) | 0 | 1 |
 | 4 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
@@ -31,12 +31,13 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 15 | 15 | 0 | 38 / 68 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 14 | 14 | 0 | 40 / 68 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-14T18:58:32Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `R001-30` | `review` (complete) | +15 | [Review CERTIFIED on T001-30] Certify the abstract phase classification for real convolution weights. With a nonzero entry on the nonnegative domain the admissible constants are 0 and 1, so a common phase works only at angles in 2πℤ. The sector character preserves and reflects convolution for every angle. The Bessel solution remains unproved. Supply working-copy LaTeX restoring Δn in the printed exponent and clarify the comparison with L541. |
 | `2026-12-14T18:51:59Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-29` | `extension` (complete) | +60 | Verify the periodic Pauli example and the corrected gauge shift with explicit smoothness and matching-face hypotheses, including cancellation of the exact term. |
 | `2026-12-14T18:51:48Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-28` | `extension` (complete) | +60 | Prove the two different volume-first cutoff limits at π/3 for a bounded indicator under explicit Bessel inputs. Derive the first-moment term and odd-root failure for the unrestricted total regulator with nonzero selected charge and weight. |
 | `2026-12-14T18:49:41Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-27` | `extension` (complete) | +60 | Derive the normalized Bessel recurrence and first fixed-index correction from the cosine integral. Prove the finite right-handed Wirtinger insertion at fixed microscopic angle and classify its strict volume-first limit. |
@@ -56,4 +57,3 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | `2026-12-14T16:00:51Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-20` | `proof` (complete) | +50 | Derive the two allowed eigenvalue forms by evaluating the squared operator on a nonzero component. |
 | `2026-12-14T16:00:47Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-19` | `proof` (complete) | +50 | Factor the hidden parity action in the primed basis using the unit winding shift. |
 | `2026-12-14T15:57:25Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-18` | `proof` (complete) | +50 | Prove equivalence of the real and phase-weighted convolution laws, including summability and zero subvolumes, without assuming either law. |
-| `2026-12-14T15:12:55Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R-F001-17` | `review` (complete) | +15 | [Review CERTIFIED on F001-17] Certified F001-17 (fix for R001-17 summary_drift on T001-17). The blind subagent Stage-1 back-translation matches the F001-17 summary, T001_17.lean docstrings, reports/T001-17.tex, and claims.yaml notes: heavyEigenvalue_sub_etaPrimeMassSq_regimes proves the exact K-trichotomy for the gap sqrt(D^2+K^2)-K (0<=gap<=D^2/(2K) for K>0, gap=\|D\| for K=0, D^2/(2K)<=0&lt;gap for K<0), and chiral_dashen_sin_ne_zero_iff proves the exact undivided B0*m < 4*\|lambda\|*f_pi^2 dichotomy (including equality and \|lambda\|=0). All theorems compile sorry-free with standard axioms only, and R_F001_17.lean provides concrete non-vacuity and boundary witnesses across all regimes. |
