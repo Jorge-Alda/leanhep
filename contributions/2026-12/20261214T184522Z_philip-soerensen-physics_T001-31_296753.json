@@ -1,0 +1,25 @@
+{
+  "id": "20261214T184522Z_philip-soerensen-physics_T001-31_296753",
+  "task_id": "T001-31",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Prove the outer limit under sectorwise convergence and eventual phase nonvanishing, with irrational and even-denominator cases and the strict cutoff translation.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_31.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 5,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 118,
+  "created_at": "2026-12-14T18:45:22Z"
+}
