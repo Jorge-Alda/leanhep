@@ -1,6 +1,6 @@
 id: ANOM-001-09
 topic: 001-strong-cp-garbrecht-tamarit
-status: proposed
+status: approved
 kind: derivation_gap
 title: Use a consistent finite gauge transformation in the Chern–Simons shift
 summary: "In Ai:2024vfa the finite rule at torus.tex L253 and L389 reverses only the conjugation in L194–195 and L204. A periodic SU(2) example with U equal to the identity on the boundary has ν = 0 and zero integrated divergence but gives W[B] − W[A] = −1/2 under the printed rule. The earlier transition convention gives zero and requires a plus sign for the displayed surface term at L258. The surface term vanishes for smooth periodic data. Spatial periodicity alone also does not force the boundary value at L239 and L373. The corrected convention retains integer winding."
@@ -20,4 +20,5 @@ discovered_by:
   reasoning_effort: max
 created_at: "2026-12-14T15:12:15Z"
 github_issue: 104
-spawned_task_id: null
+spawned_task_id: T001-29
+approved_at: "2026-12-14T18:03:21Z"

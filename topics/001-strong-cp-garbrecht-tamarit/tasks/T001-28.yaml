@@ -1,0 +1,15 @@
+id: T001-28
+topic: 001-strong-cp-garbrecht-tamarit
+title: Formalize the two finite summation domains and prove the unequal limits for a bounded insertion under a summable convolution law and fixed-index Bessel asymptotics. Include the first-moment term on cancelling total windows.
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: 116
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_28.lean
+instructions: |-
+  Promoted from discovered paper anomaly `ANOM-001-08` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-08.yaml`).
+  1. Delegate an open-outcome mathematical analysis of the anomaly regime (In Ai:2024cnp L592–641, changing variables k = j+n in an independent cutoff leaves |k−j| ≤ N. Replacing it by |k| ≤ N changes the volume-first limit even at phase exp(iπ/3), where no leading phase sum vanishes. For a bounded indicator of zero charge in a fixed region of Bessel argument 1 surrounded by any fixed positive buffer, the respective answers are I₀(1) exp(−1/2) and I₀(1) exp(−1). Exact convolution recovers the latter for the original total regulator with unrestricted splitting. At odd roots an insertion with nonzero first moment can also spoil the total-cutoff outer limit.) to a fresh Blind Math Worker subagent.
+  2. Formalize and prove (`0 sorryAx`) the exact mathematical behavior across the affected parameter regime in `LeanHEP/Topics/StrongCP/Extensions/T001_28.lean`.

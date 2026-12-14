@@ -1,0 +1,15 @@
+id: T001-27
+topic: 001-strong-cp-garbrecht-tamarit
+title: Instantiate the normalized Bessel recurrence and fixed-index expansion for the analytic functions, then connect the finite insertion to the fixed-θ Wirtinger derivative and strict cutoff in EQ-03.
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: 114
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_27.lean
+instructions: |-
+  Promoted from discovered paper anomaly `ANOM-001-07` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-07.yaml`).
+  1. Delegate an open-outcome mathematical analysis of the anomaly regime (At fixed microscopic θ the derivative of exp(inφ), φ = θ + Σ arg mⱼ, contributes to Ai:2022htq L120–128 and L148–160. For a nonzero complex mass z with positive modulus, real differentiable β > 0 and c = −2 z̄ ∂β/∂|z|², the right-handed insertion tends to c on regular windows and c − (2iβ/z) tan(φ/2) on phase-sum zeros. For a nontrivial odd order q, precisely q dividing 2N−1 cancels in the strict window |n| < N. The subsequent limit fails. T001-15 evaluates the two constituent ratios and T001-08 assumes a nonzero leading sum. The witness verifies the new combination under explicit recurrence and asymptotic hypotheses.) to a fresh Blind Math Worker subagent.
+  2. Formalize and prove (`0 sorryAx`) the exact mathematical behavior across the affected parameter regime in `LeanHEP/Topics/StrongCP/Extensions/T001_27.lean`.

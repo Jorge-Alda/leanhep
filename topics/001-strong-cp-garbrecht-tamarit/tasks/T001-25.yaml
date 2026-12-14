@@ -1,0 +1,25 @@
+id: T001-25
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Extract the large-N_c Lagrangian (L222-L226) as an equation in Ai_2025quf/claims.yaml. Formalize in Lean the spurion check on the U(N_f) phase sector: under the paper's convention U -> e^{2 i beta} U, a term s q Tr Phi - xi q is invariant iff s = +1 when xi -> xi + 2 N_f beta. Also formalize that integrating out q (completing the square in q) maps (s, xi) to the det-term potential with phase s xi."
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: 112
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_25.lean
+instructions: |-
+  Promoted from discovered paper anomaly `ANOM-001-05` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-05.yaml`).
+  1. Delegate an open-outcome mathematical analysis of the anomaly regime (In Ai:2025quf, clearingcomment.tex L225 prints the large-N_c effective Lagrangian (cited to DiVecchia:1980yfw) as (f_pi^2/4)Tr (d_mu U) d^mu U^dagger + (f_pi^2 B_0/2)Tr(MU + U^dagger M^dagger) + (i/2) q Tr[log U - log U^dagger] + (N_c/(a f_pi^2)) q^2 - theta q. It requires invariance under psi -> e^{i beta gamma5} psi, theta -> theta + 2 N_f beta, M -> e^{-2 i beta} M (L229).
+
+  The paper's own conventions (L177 text and footnote) are: L_QCD contains -psibar M P_R psi (footnote); U is identified with psibar P_R psi (text); and M and U differ from Srednicki's by a Hermitian conjugation (footnote). So U -> e^{2 i beta} U, and Tr(MU) is invariant.
+
+  With U = e^{i Phi}, the log term equals -q Tr Phi and shifts by -2 N_f beta q. The term -theta q also shifts by -2 N_f beta q. The total change is -4 N_f beta q, not 0: the printed Lagrangian is not invariant under the paper's stated rules.
+
+  As printed, invariance would need xi -> xi - 2 N_f beta, i.e. options (-theta, +alphabar), opposite to L236-L241. Integrating out q would give a potential V = (a f_pi^2/(4 N_c))(Tr Phi + xi)^2, which matches the det term of EQ-04 with xi -> -xi.
+
+  With the sign flipped (the form appropriate to the paper's U), integrating out q gives V = (a f_pi^2/(4 N_c))(Tr Phi - xi)^2. This matches the potential from expanding the det term, V = |lambda| f_pi^4 (Tr Phi - xi)^2 + const, with |lambda| = a/(4 N_c f_pi^2). So the paper's L249 statement, that integrating out q with xi = -alphabar reproduces the det term with xi = -alphabar, holds only after this sign correction.
+
+  The conclusions are unaffected once the convention is fixed. The slip matters for anyone reusing L225 with the paper's U and transformation rules.) to a fresh Blind Math Worker subagent.
+  2. Formalize and prove (`0 sorryAx`) the exact mathematical behavior across the affected parameter regime in `LeanHEP/Topics/StrongCP/Extensions/T001_25.lean`.

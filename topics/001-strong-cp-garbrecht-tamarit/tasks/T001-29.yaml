@@ -1,0 +1,15 @@
+id: T001-29
+topic: 001-strong-cp-garbrecht-tamarit
+title: Verify the periodic Pauli-matrix example in Lean, including the two density coefficients and integral of (cos x sin y sin z)². Derive the exact-form term in the transition convention and its cancellation across periodic faces.
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: 115
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
+instructions: |-
+  Promoted from discovered paper anomaly `ANOM-001-09` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-09.yaml`).
+  1. Delegate an open-outcome mathematical analysis of the anomaly regime (In Ai:2024vfa the finite rule at torus.tex L253 and L389 reverses only the conjugation in L194–195 and L204. A periodic SU(2) example with U equal to the identity on the boundary has ν = 0 and zero integrated divergence but gives W[B] − W[A] = −1/2 under the printed rule. The earlier transition convention gives zero and requires a plus sign for the displayed surface term at L258. The surface term vanishes for smooth periodic data. Spatial periodicity alone also does not force the boundary value at L239 and L373. The corrected convention retains integer winding.) to a fresh Blind Math Worker subagent.
+  2. Formalize and prove (`0 sorryAx`) the exact mathematical behavior across the affected parameter regime in `LeanHEP/Topics/StrongCP/Extensions/T001_29.lean`.
