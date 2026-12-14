@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-14T18:51:33Z`
+- **Last Generated:** `2026-12-14T18:56:33Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -11,13 +11,13 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Metric | Count |
 | :--- | :---: |
 | Locked Source Papers (InspireHEP / arXiv) | 4 |
-| Extracted Equations (`EQ`) | 52 |
+| Extracted Equations (`EQ`) | 53 |
 | Explicit Physical Assumptions (`ASSUMP`) | 28 |
 | Validity Limits (`LIMIT`) | 19 |
 | Formal Claims, Definitions & Extensions | 22 |
-| Proved / Partially Proved Claims (Pending Audit) | 6 |
+| Proved / Partially Proved Claims (Pending Audit) | 7 |
 | Adversarially Audited / Extended Claims | 3 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `15 / 7 / 0 / 38` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `15 / 8 / 0 / 38` |
 
 ## 2. Locked Literature Sources
 
@@ -153,6 +153,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `Ai:2025quf#EQ-09` | `equation` | [Ai:2025quf (`clearingcomment.tex:L232-L241`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-03` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-10` | `equation` | [Ai:2025quf (`clearingcomment.tex:L243-L248`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-03` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2025quf#EQ-11` | `equation` | [Ai:2025quf (`clearingcomment.tex:L257-L261`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-03`, `Ai:2025quf#LIMIT-03` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
+| `Ai:2025quf#EQ-12` | `equation` | [Ai:2025quf (`clearingcomment.tex:L222-L226`)](literature/Ai_2025quf/claims.yaml) | `Ai:2025quf#ASSUMP-03` | [`printed_log`](../../LeanHEP/Topics/StrongCP/Extensions/T001_25.lean#L25)<br>[`invariant_iff`](../../LeanHEP/Topics/StrongCP/Extensions/T001_25.lean#L46)<br>[`printed_change`](../../LeanHEP/Topics/StrongCP/Extensions/T001_25.lean#L58)<br>[`complete_square`](../../LeanHEP/Topics/StrongCP/Extensions/T001_25.lean#L66)<br>[`det_curvature`](../../LeanHEP/Topics/StrongCP/Extensions/T001_25.lean#L86)<br>[`stationary_matches`](../../LeanHEP/Topics/StrongCP/Extensions/T001_25.lean#L92) | 🌗 Partially Proved | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 
 ## 4. Micro-Tasks & Partial Checkpoints
 
@@ -184,6 +185,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`R001-22`](tasks/R001-22.yaml) | `review` | `micro` | ⚪ Open | [`R001-22.yaml`](reviews/R001-22.yaml), [`R001_22.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_22.lean) | — |
 | [`R001-23`](tasks/R001-23.yaml) | `review` | `micro` | ⚪ Open | [`R001-23.yaml`](reviews/R001-23.yaml), [`R001_23.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_23.lean) | — |
 | [`R001-24`](tasks/R001-24.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-24.yaml`](reviews/R001-24.yaml), [`R001_24.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_24.lean) | — |
+| [`R001-25`](tasks/R001-25.yaml) | `review` | `micro` | ⚪ Open | [`R001-25.yaml`](reviews/R001-25.yaml), [`R001_25.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_25.lean) | — |
 | [`R001-30`](tasks/R001-30.yaml) | `review` | `micro` | ⚪ Open | [`R001-30.yaml`](reviews/R001-30.yaml), [`R001_30.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_30.lean) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
 | [`T001-02`](tasks/T001-02.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
@@ -209,7 +211,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-22`](tasks/T001-22.yaml) | `proof` | `micro` | 🔍 Pending Adversarial Audit | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
 | [`T001-23`](tasks/T001-23.yaml) | `proof` | `micro` | 🔍 Pending Adversarial Audit | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
 | [`T001-24`](tasks/T001-24.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_24.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_24.lean) | — |
-| [`T001-25`](tasks/T001-25.yaml) | `extension` | `standard` | ⚪ Open | [`T001_25.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_25.lean) | — |
+| [`T001-25`](tasks/T001-25.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_25.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_25.lean) | — |
 | [`T001-26`](tasks/T001-26.yaml) | `extension` | `standard` | ⚪ Open | [`T001_26.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_26.lean) | — |
 | [`T001-27`](tasks/T001-27.yaml) | `extension` | `standard` | ⚪ Open | [`T001_27.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_27.lean) | — |
 | [`T001-28`](tasks/T001-28.yaml) | `extension` | `standard` | ⚪ Open | [`T001_28.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_28.lean) | — |
@@ -261,6 +263,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-14T18:45:11Z` | `T001-25` | `extension` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Extract the printed large-N_c equation and prove the local phase shift, invariant sign and stationary quadratic potential, with corrected working-copy LaTeX. |
 | `2026-12-14T18:44:12Z` | `T001-30` | `extension` | `complete` | @Jorge-Alda | `Muse Ember 1.1` (`high`) | Proved exact constant-vs-sector-dependent phase classification for SubvolumeConvolution: constant scaling c*g admissible iff g vanishes on Omega>=0 or c in {0,1} (exact set {0,1} in nonzero case); sector-dependent exp(i n phi) twist always preserves/reflects the law (parity-free generalization of subvolume_convolution_iff); hence printed sector-independent e^{i(theta+alpha)} in Ai:2024cnp#EQ-15 is consistent iff theta+alpha in 2piZ. Recorded finding in EQ-15 notes, status partially_proved (phase classification only, Bessel identity not derived). Verify --forbid-sorry passed. |
 | `2026-12-14T17:52:30Z` | `R001-24` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-24] Certified T001-24 via two-stage blind adversarial review with a context-isolated Blind Math Worker subagent. All 17 declarations in T001_24.lean compile with zero sorryAx, faithfully match the task specification and public contribution summary, and preserve honest statement_ready status on Ai:2025quf#EQ-02. Formal witness R001_24.lean proves non-vacuity of both dichotomy branches, genuinely complex negative-real-part slope at s=1/2, and necessity of m != 0. |
 | `2026-12-14T17:11:07Z` | `R001-03` | `review` | `complete` | @arossia94 | `claude-opus-5-5` (`unknown`) | [Review CERTIFIED on T001-03] Certified T001-03. Its 26 claims.yaml entries in Ai_2024cnp are faithful to cpconservation.tex L385-L659, inside the assigned range L320-L689: LIMIT-01 to LIMIT-05, ASSUMP-01 to ASSUMP-06, DEF-01, CLAIM-02 and EQ-03 to EQ-15. All excerpts verify against sources.lock.json, and every status is honestly `extracted`.<br>An independent blind extraction agrees with every mathematical_summary, and the entries anticipate its main consistency findings:<br>- ASSUMP-05 and its notes: multiplicativity alone gives f(k) = c^k, so a real theta needs f(0) = 1 and \|f(1)\| = 1.<br>- ASSUMP-02 and EQ-07's notes: I_k/I_l -> 1 is a fixed-index estimate, and for w = exp(2 pi i/3) the leading phase sum over \|n\| <= N vanishes at N = 3k + 1. The cancellation therefore needs a nonzero normalization.<br>- EQ-11: replacing the rectangular cutoff on (Delta n_1, Delta n_2) by cutoffs on Delta n and Delta n_1 changes the summation domain. The blind check finds that with the rectangular cutoff of EQ-09, a multiplicative f factorizes exactly (provided the Omega_2 sum is nonzero) and leaves e^{i Delta n_1 theta} times the Omega_1 integrand. The total-charge cutoff of EQ-11 leaves no such weight. This discrepancy between independent and total cutoffs is the subject of Philip's ANOM-001-08 (open PR #82).<br>- EQ-15's notes: L658 prints a sector-independent phase, unlike L650 (proposal issue #81).<br>Non-blocking:<br>- These parts of the assigned range have no entries, among others:<br>- the BPST block, L327-L356;<br>- Z_Delta n as a sum over (n, nbar), L461-L471;<br>- the fixed-sector correlator, L501-L523;<br>- the kappa definition, L524-L527;<br>- the reversed-order formula and its rejection, L559-L580;<br>- the condensate derivation, L662-L685.<br>- Paper-level slip not recorded: L349 prints F = -4 eta rho^2/(x^2 + rho^2), but the denominator should be squared, as L353 implies. |
@@ -285,4 +288,3 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `2026-12-14T09:46:22Z` | `R001-17` | `review` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | [Review FAULT_FOUND on T001-17] The T001-17 summary and Ai:2025quf#CLAIM-02 notes omit K > 0 from the upper bound D²/(2K). A global minimum with positive masses and couplings gives a gap of 4+√17 against an upper bound of −1/8. The EQ-06 notes also need B₀m < 4\|λ\|fπ² for two canted minima with fπ ≠ 0 and positive B₀,m,\|λ\|. Both restrictions appear in the Lean theorems. |
 | `2026-12-14T09:46:22Z` | `R001-15` | `review` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | [Review CERTIFIED on T001-15] Certified the phase-sum classification and the x-first limits under the stated pointwise weight hypotheses. For θ/(2π) = p/q in lowest terms with odd q ≥ 3, the neighbor average gives 1 while the forward shift has distinct subsequential limits 1 and 1−2i tan(θ/2). At θ = 6π/5 the latter has positive imaginary part. |
 | `2026-12-14T09:46:21Z` | `R001-14` | `review` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | [Review CERTIFIED on T001-14] Certified the fixed-cutoff result under the two pointwise asymptotic hypotheses. At w = exp(2πi/3), the ratio with index shift +1 tends to 1−2i√3 on N = 3k+1 and 1 on the other two classes. The outer cutoff limit fails. For the quadratic toy weights the exceptional value is exact for every x > 0. |
-| `2026-12-14T09:33:55Z` | `R001-16` | `review` | `complete` | @arossia94 | `claude-opus-5-5` (`unknown`) | [Review CERTIFIED on T001-16] Certified T001-16. All 19 theorems are sorry-free and use only propext, Classical.choice and Quot.sound. The blind subagent back-translation matches the task title and the public summary.<br>- Sum-first limit: (&lt;k^2> - &lt;k>^2)/beta -> 1/(4 pi^2 m) for every theta not in pi(2Z+1), every Delta phi_0 and every m > 0. At finite beta this rests on an exact Poisson image-variance identity.<br>- At theta in pi(2Z+1): Re chi -> -infinity, with chi/beta -> -1/(16 pi^2 m^2 cos^2(Delta phi_0/2)), unless Delta phi_0 is in pi(2Z+1). In that case the partition sum vanishes identically for all beta, so `connected` is a junk 0, which no theorem relies on.<br>- The fixed-cutoff zero limit is correctly guarded by a nonzero limiting denominator.<br>- EQ-02 left at statement_ready is accurate.<br>Non-blocking notes:<br>- The fixed-cutoff guard fails at infinitely many symmetric cutoffs, for a dense set of theta. There the fixed-cutoff limit diverges instead of vanishing (proved in the witness). ANOM-001-02's "vanishing at fixed finite cutoff" therefore holds only off this locus. A paper anomaly proposal is attached.<br>- ANOM-001-02's non-connected &lt;k^2>/beta at theta in 2 pi Z is not stated separately. It follows because &lt;k> stays bounded. |
