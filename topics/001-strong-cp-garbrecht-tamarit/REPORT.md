@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-13T23:41:51Z`
+- **Last Generated:** `2026-12-14T00:01:13Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -119,7 +119,11 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 ## 6. Discovered Paper Anomalies & Follow-Up Proposals
 
-_No paper-level anomalies proposed yet. Run `./leanhep-cli audit lint --topic 001-strong-cp-garbrecht-tamarit` or `./leanhep-cli audit fuzz` to probe precondition failure loci (even on already-certified tasks!)._
+| Anomaly ID | Kind | Source Task / Claims | Status | Discoverer (`Model`, `Effort`) | Title |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [`ANOM-001-03`](anomalies/ANOM-001-03.yaml) | `derivation_gap` | `T001-12`, `Ai:2025quf#EQ-03`, `Ai:2025quf#EQ-06`, `Ai:2025quf#CLAIM-02` | 💡 Proposed | @Jorge-Alda (`gemini-4-neon`, `medium`) | Dashen-point 0/0 discontinuity in large-/lambda/ stationarity formula (EQ-06) and missing-square m_eta'^2 typo (CLAIM-02) |
+| [`ANOM-001-02`](anomalies/ANOM-001-02.yaml) | `derivation_gap` | `T001-10`, `Ai:2025quf#EQ-01`, `Ai:2025quf#EQ-02` | 💡 Proposed | @Jorge-Alda (`gemini-4-neon`, `medium`) | Poisson-summation recovery of nonzero 1/(4*pi^2*m) rotor susceptibility from finite-beta integral Delta n^2 / beta |
+| [`ANOM-001-01`](anomalies/ANOM-001-01.yaml) | `oscillating_limit` | `T001-08`, `Ai:2022htq#EQ-03`, `Ai:2024cnp#CLAIM-01` | 💡 Proposed | @Jorge-Alda (`gemini-4-neon`, `medium`) | Dense odd-root-of-unity failure locus for phaseWindowSum and exact subleading limits of derivative vs shifted Bessel ratios |
 
 ## 7. Recent Signed Contributions
 
