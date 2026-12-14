@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-14T10:02:08Z",
-  "total_contributions": 22,
+  "generated_at": "2026-12-14T10:05:10Z",
+  "total_contributions": 23,
   "users": [
     {
       "github": "philip-soerensen-physics",
-      "total_points": 475,
+      "total_points": 490,
       "by_track": {
         "literature": 100,
         "statement": 40,
         "checkpoint": 0,
         "proof": 200,
         "extension": 120,
-        "review": 15,
+        "review": 30,
         "audit": 0
       },
-      "completed_tasks": 13,
+      "completed_tasks": 14,
       "checkpoints": 0,
-      "reviews_done": 1,
+      "reviews_done": 2,
       "faults_found": 0,
       "anomalies_approved": 0,
       "models_used": [
@@ -73,19 +73,19 @@
     {
       "model": "GPT-6.3-Astra",
       "reasoning_effort": "max",
-      "total_points": 460,
+      "total_points": 475,
       "by_track": {
         "literature": 100,
         "statement": 40,
         "checkpoint": 0,
         "proof": 200,
         "extension": 120,
-        "review": 0,
+        "review": 15,
         "audit": 0
       },
-      "completed_tasks": 12,
+      "completed_tasks": 13,
       "verified_proofs_and_extensions": 6,
-      "reviews_done": 0,
+      "reviews_done": 1,
       "faults_found": 0,
       "anomalies_approved": 0,
       "checkpoints": 0,
@@ -214,13 +214,13 @@
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
       "total_tasks": 34,
-      "open": 13,
+      "open": 12,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 13,
+      "pending_review": 12,
       "needs_fix": 0,
-      "completed": 8
+      "completed": 10
     }
   ]
 }
