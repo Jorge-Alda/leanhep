@@ -1,0 +1,28 @@
+review_task_id: R001-18
+reviewed_task_id: T001-18
+reviewed_track: proof
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Struct_1 {K} [NormedCommRing K] (w : Z -> R -> K) requires that for all n : Z and all Omega_1, Omega_2 >= 0 (including 0), the series k |-> w k Omega_1 * w (n - k) Omega_2 is unconditionally Summable and its tsum equals w n (Omega_1 + Omega_2) (jointly equivalent to HasSum, ruling out tsum=0 junk values). Thm_1 proves that for every M : PhaseFactorizedSectorModel and every fixed alpha_param : R (unrestricted), Struct_1 (M.sectorZ alpha_param) <-> Struct_1 M.g, using only M.sectorZ alpha_param k u = exp(i * k * alpha_param) * (M.g k u : C), exp(i * n * alpha_param) != 0, and Complex.hasSum_ofReal. It proves only the equivalence (neither side is proved outright), leaves Omega < 0 unconstrained, enforces the Omega = 0 boundary (requiring w (.) 0 to be convolution-idempotent), has no division-by-zero hazard, and holds trivially (True <-> True) when M.g vanishes on Omega >= 0."
+stage1_sha256: a045f0372a5cdb89daa0ac5cc3455365d4220c05392b43c6323f26d5d72aebd3
+stage1_locked_at: "2026-12-14T19:38:07Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T19:38:19Z"
+edge_cases_tested: "Stage-1 blind subagent back-translation locked (sha256 a045f037...). Verified zero sorryAx and standard axioms only via leanhep-cli verify --task T001-18 --forbid-sorry. Proved four sorry-free witnesses in R001_18.lean: (1) non-vacuity and root-of-unity phase transfer at theta_bar = 2*pi/3 with expSectorModel 1 (g 0 0 = 1, g 0 1 != 0); (2) phase-independence corollary between arbitrary theta_1, theta_2; (3) divergent constant-1 model rejected on both g and sectorZ (confirming False <-> False and ruling out tsum=0 junk values); (4) zero-volume boundary enforcement via zeroAtOriginModel (holds for all Omega_1, Omega_2 > 0, fails at Omega_2 = 0). Confirmed no division-by-zero hazards and honest claims.yaml status (Ai:2022htq#ASSUMP-01 = encoded_as_hypothesis). Paper L141 zero-volume anomaly is already logged as ANOM-001-06."
+summary: "Certified T001-18 (proof of subvolume_convolution_iff in SubvolumeConvolution.lean). The sorry-free proof establishes SubvolumeConvolution (M.sectorZ theta_bar) <-> SubvolumeConvolution M.g for arbitrary M : PhaseFactorizedSectorModel and real theta_bar by packaging summability and tsum equality into HasSum, factoring exp(i * n * theta_bar) != 0, and applying Complex.hasSum_ofReal. Matches the locked Stage-1 blind back-translation, uses only standard axioms, keeps Ai:2022htq#ASSUMP-01 honestly marked encoded_as_hypothesis, and passes non-vacuity, root-of-unity, divergent-series rejection, and Omega=0 boundary checks in R001_18.lean."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_18.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_18.r001_18_nontrivial_witness_root_of_unity
+  - LeanHEP.Topics.StrongCP.Audits.R001_18.r001_18_phase_independence
+  - LeanHEP.Topics.StrongCP.Audits.R001_18.r001_18_const_one_rejected
+  - LeanHEP.Topics.StrongCP.Audits.R001_18.r001_18_zero_boundary_enforced
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T19:47:02Z"

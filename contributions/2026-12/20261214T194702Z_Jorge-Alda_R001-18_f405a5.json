@@ -1,0 +1,27 @@
+{
+  "id": "20261214T194702Z_Jorge-Alda_R001-18_f405a5",
+  "task_id": "R001-18",
+  "reviewed_task_id": "T001-18",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-18] Certified T001-18 (proof of subvolume_convolution_iff in SubvolumeConvolution.lean). The sorry-free proof establishes SubvolumeConvolution (M.sectorZ theta_bar) <-> SubvolumeConvolution M.g for arbitrary M : PhaseFactorizedSectorModel and real theta_bar by packaging summability and tsum equality into HasSum, factoring exp(i * n * theta_bar) != 0, and applying Complex.hasSum_ofReal. Matches the locked Stage-1 blind back-translation, uses only standard axioms, keeps Ai:2022htq#ASSUMP-01 honestly marked encoded_as_hypothesis, and passes non-vacuity, root-of-unity, divergent-series rejection, and Omega=0 boundary checks in R001_18.lean.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-18.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_18.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 105,
+  "created_at": "2026-12-14T19:47:02Z"
+}
