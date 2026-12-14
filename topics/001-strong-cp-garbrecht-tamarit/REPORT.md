@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-14T18:09:25Z`
+- **Last Generated:** `2026-12-14T18:19:50Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Formal Claims, Definitions & Extensions | 22 |
 | Proved / Partially Proved Claims (Pending Audit) | 5 |
 | Adversarially Audited / Extended Claims | 3 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `11 / 6 / 0 / 38` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `15 / 6 / 0 / 38` |
 
 ## 2. Locked Literature Sources
 
@@ -213,6 +213,10 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-27`](tasks/T001-27.yaml) | `extension` | `standard` | ⚪ Open | [`T001_27.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_27.lean) | — |
 | [`T001-28`](tasks/T001-28.yaml) | `extension` | `standard` | ⚪ Open | [`T001_28.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_28.lean) | — |
 | [`T001-29`](tasks/T001-29.yaml) | `extension` | `standard` | ⚪ Open | [`T001_29.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_29.lean) | — |
+| [`T001-30`](tasks/T001-30.yaml) | `extension` | `micro` | ⚪ Open | [`T001_30.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_30.lean), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
+| [`T001-31`](tasks/T001-31.yaml) | `extension` | `micro` | ⚪ Open | [`T001_31.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_31.lean) | — |
+| [`T001-32`](tasks/T001-32.yaml) | `extension` | `micro` | ⚪ Open | [`T001_32.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_32.lean) | — |
+| [`T001-33`](tasks/T001-33.yaml) | `literature` | `micro` | ⚪ Open | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
 
 ## 5. Independent Adversarial Reviews
 
