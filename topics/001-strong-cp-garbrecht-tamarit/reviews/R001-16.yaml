@@ -1,0 +1,61 @@
+review_task_id: R001-16
+reviewed_task_id: T001-16
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Let a=2*pi*m/beta, w_k=exp(-pi*a*(k+s)^2+2*pi*i*t*k) (k in Z; s,t real), Z_j=sum_k k^j w_k, F=(Z_2/Z_0-(Z_1/Z_0)^2)/beta, with Mathlib junk x/0=0 and divergent tsum=0. Proved, no sorry, sole opaque input U=UpDef_1: (i) for a>0, sum_k w_k = a^(-1/2) sum_n exp(-pi(n-t)^2/a+2*pi*i*s(n-t)); theta(z,ia)=a^(-1/2)exp(-pi(z-r)^2/a)theta(-i(z-r)/a,i/a) for r in Z; d/dz sum_n n^j theta-term = 2*pi*i sum_n n^(j+1) theta-term when Im tau>0. (ii) Exact, for m>0, beta>0, any r in Z with D_0!=0, where D_j=sum_n (n-r)^j exp(-(beta/2m)[(n-t)^2-(r-t)^2]+2*pi*i*s(n-r)): Z_0!=0 and F=U(m)-beta(D_2/D_0-(D_1/D_0)^2)/(4pi^2m^2); the proofs force U(m)=1/(4pi^2m) for m>0 (U on m<=0 unknown). (iii) beta->inf, m>0 fixed: if t notin Z+1/2 then Z_0!=0 eventually and F->U(m), i.e. a*Var->1/(2pi) as a->0+; if t in Z+1/2, s notin Z+1/2 then Z_0!=0 eventually, F/beta->-(u/(1+u)^2)/(4pi^2m^2)=-1/(16pi^2m^2cos^2(pi*s)), u=e^(2*pi*i*s), and Re F->-inf; if s,t in Z+1/2 then Z_0=0 for all m,beta, so F=0 is junk. 1+e^(2*pi*i*s)=0 iff s in Z+1/2. Dual sums: if |t-r|<1/2 then D_0->1 and beta^p*D_j->0 for j>=1, all p; if t=r+1/2 then D_j->0^j+u. (iv) Finite K subset Z: truncated Z_j^K are continuous in a, and (Z_2^K/Z_0^K-(Z_1^K/Z_0^K)^2)/beta->0 provided sum_{k in K}e^(2*pi*i*t*k)!=0 (=|K| at t=0); for K={-N..N} this fails iff (2N+1)t in Z, t notin Z, and then (m!=0) the unguarded expression diverges linearly in beta (K={-1,0,1}, t=1/3, s=0, m=1: ~3beta/(4pi^4)). Not stated: rates (corrections are super-polynomially small), Z_0!=0 for all beta, the converse zero-set direction."
+stage1_sha256: 74f3dae62e9b35a00376644af6a23de4f87b92fd65fc9d86bcc5a4c08de80beb
+stage1_locked_at: "2026-12-14T09:29:16Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T09:29:19Z"
+edge_cases_tested: |-
+  A context-free blind subagent back-translated the anonymised module and checked it numerically. The reviewer then repeated the checks with the real identifiers.
+  - Roots of unity: the guard sum_{|k|<=N} e^{2 pi i t k} != 0 of cutoff_connected_tendsto_zero fails iff (2N+1)t is in Z and t is not. For t = p/q with q odd >= 3, this is exactly N = (q-1)/2 mod q. Proved via T001-15's phaseWindowSum classification.
+  - At K = {-1,0,1}, t = 1/3, s = 0, the unguarded expression's real part diverges to +infinity (proved). Numerically it is 0.58, 7.5 and 76.8 at beta = 1e2, 1e3 and 1e4, against 3 beta/(4 pi^4).
+  - Zero denominators: Z_0 = 0 on s, t in Z+1/2 for every m and beta (partition_zero_at_half_integer_pair). `connected` is a junk 0 there, but every limit theorem excludes this lattice through its ht or hs guard. The hZ guard of connected_eq_image_variance is necessary on that lattice.
+  - Mathlib junk regimes: a = 2 pi m/beta <= 0 gives non-summable tsums equal to 0. With m > 0 the atTop limits never reach this regime.
+  - Non-vacuity: t = 0, m = 1 satisfies the sum-first theorem, with limit 1/(4 pi^2) > 0, while the K_1 cutoff gives 0. At t = 1/2, s = 0 the coefficient is -1/(16 pi^2). Both are proved in the witness.
+  - Physical identification: the weight exp(-pi a (k+s)^2 + 2 pi i t k), with a = 2 pi m/beta, s = Delta phi_0/(2 pi) and t = theta/(2 pi), equals exp(-(m/2beta)(2 pi k + Delta phi_0)^2 + i k theta). rotorContactSusceptibility m = 1/(4 pi^2 m) is the rotor's E_0''(theta).
+  - Kernel: all 19 T001-16 theorems and the 5 witness theorems depend only on propext, Classical.choice and Quot.sound.
+  - Status: EQ-02 stays statement_ready, with an added lean_ref to poisson. This is not overclaimed.
+summary: |-
+  Certified T001-16. All 19 theorems are sorry-free and use only propext, Classical.choice and Quot.sound. The blind subagent back-translation matches the task title and the public summary.
+  - Sum-first limit: (<k^2> - <k>^2)/beta -> 1/(4 pi^2 m) for every theta not in pi(2Z+1), every Delta phi_0 and every m > 0. At finite beta this rests on an exact Poisson image-variance identity.
+  - At theta in pi(2Z+1): Re chi -> -infinity, with chi/beta -> -1/(16 pi^2 m^2 cos^2(Delta phi_0/2)), unless Delta phi_0 is in pi(2Z+1). In that case the partition sum vanishes identically for all beta, so `connected` is a junk 0, which no theorem relies on.
+  - The fixed-cutoff zero limit is correctly guarded by a nonzero limiting denominator.
+  - EQ-02 left at statement_ready is accurate.
+  Non-blocking notes:
+  - The fixed-cutoff guard fails at infinitely many symmetric cutoffs, for a dense set of theta. There the fixed-cutoff limit diverges instead of vanishing (proved in the witness). ANOM-001-02's "vanishing at fixed finite cutoff" therefore holds only off this locus. A paper anomaly proposal is attached.
+  - ANOM-001-02's non-connected <k^2>/beta at theta in 2 pi Z is not stated separately. It follows because <k> stays bounded.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_16.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.r001_16_nonvacuity_contrast
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.r001_16_cutoff_denominator_eq_phaseWindowSum
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.r001_16_cutoff_guard_fails_iff
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.r001_16_cutoff_guard_fails_third
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.cubeRoot_isPrimitiveRoot
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.cubeRoot_pow_three
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.one_add_cubeRoot_add_sq
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.cubeRoot_sub_sq_sq
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.sectorWindow_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.weight_third_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.weight_third_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.weight_third_neg_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.cutoffMoment_third
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.cutoffMoment_third_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.cutoffMoment_third_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.cutoffMoment_third_two
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.connected_cutoff_third
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.connected_cutoff_third_lower_bound
+  - LeanHEP.Topics.StrongCP.Audits.R001_16.r001_16_unguarded_cutoff_diverges
+reviewer:
+  github: arossia94
+  model: claude-opus-5-5
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gpt-6-2-sol
+created_at: "2026-12-14T09:33:55Z"
+paper_anomaly_id: ANOM-001-04
