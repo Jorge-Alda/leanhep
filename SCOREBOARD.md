@@ -11,7 +11,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **475** | 100 | 40 | 0 | 200 | 120 | 15 | 0 | 0 | 13 |
-| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **275** | 0 | 0 | 0 | 50 | 120 | 30 | 75 | 3 | 5 |
+| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **350** | 0 | 0 | 15 | 50 | 180 | 30 | 75 | 3 | 6 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
 
@@ -19,19 +19,22 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **460** | 6 | 0 (`0`) | 0 | 1 |
 | 2 | `gemini-4-neon` | `medium` | **225** | 2 | 2 (`0`) | 0 | 1 |
-| 3 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
-| 4 | `claude-opus-5-5` | `max` | **15** | 0 | 1 (`0`) | 0 | 1 |
+| 3 | `GPT-6.2-Sol` | `medium` | **75** | 1 | 0 (`0`) | 1 | 1 |
+| 4 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
+| 5 | `claude-opus-5-5` | `max` | **15** | 0 | 1 (`0`) | 0 | 1 |
 
 ## 3. Active Research Topics
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 14 | 12 | 0 | 6 / 32 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 14 | 13 | 0 | 6 / 33 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-14T07:23:02Z` | @Jorge-Alda | `GPT-6.2-Sol` (`medium`) | `T001-16` | `extension` (complete) | +60 | Proved the rotor Poisson identity and connected susceptibility limit, including divergence or exact cancellation at odd pi and the fixed-cutoff zero limit with a nonzero limiting denominator. Kernel audit passed with zero sorryAx. |
+| `2026-12-14T07:00:07Z` | @Jorge-Alda | `GPT-6.2-Sol` (`medium`) | `T001-16` | `checkpoint` (checkpoint) | +15 | Proved shifted and twisted Gaussian Poisson summation, the fixed-cutoff zero limit with a nonzero limiting denominator, and the nearest-image gap. Reduced the off-half-integer connected limit to two named analytic lemmas. |
 | `2026-12-14T00:54:13Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `T001-15` | `extension` (complete) | +60 | Formalized and proved with 0 sorryAx in T001_15.lean: exact odd-root-of-unity classification and density of phaseWindowSum = 0, strict non-vanishing of M_2 and M_1/M_2 = -i tan(theta/2) on the failure locus, universal iterated limit 1 of the derivative ratio A_N, dense non-convergence (1 - 2i tan(theta/2) vs 1) of the shifted ratio B_N for all odd q >= 3, and the theta + pi shift for the sign-flipped regime. |
 | `2026-12-13T22:25:22Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `T001-14` | `extension` (complete) | +60 | Formalized fixed-cutoff x -> infty limits of shiftedRatio at w = exp(2*pi*i/3) under explicit SubleadingSectorAsymptotic hypotheses (b_n -> 1, x*(b_n - 1) -> -n^2/2): proved limits equal 1 for N = 3k and 3k+2, and 1 - 2*i*sqrt(3) for N = 3k+1 (where the leading phase sum vanishes and subleading denominator is (2k+1)/2 != 0), hence no outer N -> infty iterated limit exists, with concrete non-vacuity witness toyBesselModel and zero sorryAx. |
 | `2026-12-13T21:45:36Z` | @philip-soerensen-physics | `claude-opus-5-5` (`max`) | `R001-10` | `review` (complete) | +15 | [Review CERTIFIED on T001-10] Certified T001-10: rotor_finite_beta_integral_eq_and_tendsto_zero is sound, axiom-clean, non-vacuous and honestly scoped: it proves the exact cancellation of the 1/(4π²m) contact term, giving Δn²/β for every β ≠ 0, and the vanishing limit at fixed winding sector Δn as β → ∞, with the statement unchanged from the task spec. The τ-integral is encoded definitionally and only the periodic case φ₊−φ₋ = 2πΔn of Ai:2025quf#EQ-02 is stated, so statement_ready is accurate; the witness adds the general-offset identity (φ₊−φ₋)²/(4π²β). Non-blocking note: the EQ-02 mathematical_summary gives only the periodic Δn²/β → 0 form and omits the general formula and the paper's caveat that this finite-β integral is not the vacuum-correlator definition of the susceptibility. |
