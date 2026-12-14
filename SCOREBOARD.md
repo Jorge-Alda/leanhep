@@ -11,7 +11,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1465** | 125 | 40 | 0 | 500 | 625 | 100 | 75 | 4 | 33 |
-| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **650** | 0 | 0 | 15 | 50 | 300 | 210 | 75 | 3 | 20 |
+| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **665** | 0 | 0 | 15 | 50 | 300 | 225 | 75 | 3 | 21 |
 | 3 | [@arossia94](https://github.com/arossia94) | **300** | 0 | 0 | 0 | 0 | 60 | 165 | 75 | 3 | 12 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
@@ -19,7 +19,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **1450** | 21 | 4 (`1`) | 0 | 1 |
-| 2 | `gemini-4-neon` | `medium` | **405** | 2 | 14 (`0`) | 0 | 1 |
+| 2 | `gemini-4-neon` | `medium` | **420** | 2 | 15 (`0`) | 0 | 1 |
 | 3 | `claude-opus-5-5` | `unknown` | **270** | 1 | 9 (`0`) | 0 | 1 |
 | 4 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
 | 5 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
@@ -31,12 +31,13 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 4 | 4 | 0 | 60 / 68 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 3 | 3 | 0 | 62 / 68 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-14T22:23:22Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-33` | `review` (complete) | +15 | [Review CERTIFIED on T001-33] Certified T001-33 (literature extraction of canonical boundary-condition claims from Ai:2024cnp reply_to_recents.tex). All three target entries (CLAIM-07, EQ-19, LIMIT-08) pass SHA-256 provenance verification, faithfully match the pinned verbatim LaTeX excerpts and Stage-1 blind back-translation without overclaiming proofs or hiding commented-out/unproved steps, and remain honestly marked extracted. |
 | `2026-12-14T22:17:07Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-32` | `review` (complete) | +15 | [Review CERTIFIED on T001-32] Certified T001-32 (finite Euclidean time-window integration of the rotor contact correlator in Extensions/T001_32.lean). All three theorems are sorry-free with standard axioms only, accurately evaluating closed-interval Dirac + Lebesgue integrals, recovering Delta_phi^2/(4*pi^2*beta) on [-beta/2, beta/2] for m, beta > 0, and exhibiting the contact-free right quarter [beta/4, beta/2]. Matches the locked Stage-1 back-translation and passes non-vacuity, endpoint, singleton, and load-bearing hab witnesses in R001_32.lean. |
 | `2026-12-14T22:05:48Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-31` | `review` (complete) | +15 | [Review CERTIFIED on T001-31] Certified T001-31 (outer cutoff limit for general sector observables in Extensions/T001_31.lean). All five theorems are sorry-free with standard axioms only, accurately formalizing the volume-first IteratedLimit under UniformSectorRatioAsymptotic, sectorwise convergence to a common limit c, and eventual nonvanishing of phaseWindowSum (discharged for irrational twists and even reduced denominators, plus strict-to-inclusive cutoff translation). Matches the locked Stage-1 back-translation and passes even-denominator, zero-angle, and odd-denominator boundary witnesses in R001_31.lean. |
 | `2026-12-14T21:39:00Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-26` | `review` (complete) | +15 | [Review CERTIFIED on T001-26] Certified T001-26 (zero-volume normalization dichotomy and half-circle sinc counterexample in Extensions/T001_26.lean). All theorems are sorry-free with standard axioms only, accurately establishing (forall n, g n 0 = delta_{n,0}) <-> (Summable (fun n => \|\|g n 0\|\|) and exists n Omega, 0 <= Omega and g n Omega != 0) under SubvolumeConvolution g, and proving that the parity-even sincModel satisfies SubvolumeConvolution with absolutely summable convolution products while failing l^1-summability and delta-normalization. Matches Stage-1 back-translation and Ai:2022htq#EXT-02, and passes all witnesses in R001_26.lean. |
@@ -56,4 +57,3 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | `2026-12-14T18:45:22Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-31` | `extension` (complete) | +60 | Prove the outer limit under sectorwise convergence and eventual phase nonvanishing, with irrational and even-denominator cases and the strict cutoff translation. |
 | `2026-12-14T18:45:17Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-26` | `extension` (complete) | +60 | Classify zero-volume normalization for nontrivial summable convolution models and construct the parity-even half-circle sinc counterexample. |
 | `2026-12-14T18:45:11Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-25` | `extension` (complete) | +60 | Extract the printed large-N_c equation and prove the local phase shift, invariant sign and stationary quadratic potential, with corrected working-copy LaTeX. |
-| `2026-12-14T18:44:12Z` | @Jorge-Alda | `Muse Ember 1.1` (`high`) | `T001-30` | `extension` (complete) | +60 | Proved exact constant-vs-sector-dependent phase classification for SubvolumeConvolution: constant scaling c*g admissible iff g vanishes on Omega>=0 or c in {0,1} (exact set {0,1} in nonzero case); sector-dependent exp(i n phi) twist always preserves/reflects the law (parity-free generalization of subvolume_convolution_iff); hence printed sector-independent e^{i(theta+alpha)} in Ai:2024cnp#EQ-15 is consistent iff theta+alpha in 2piZ. Recorded finding in EQ-15 notes, status partially_proved (phase classification only, Bessel identity not derived). Verify --forbid-sorry passed. |
