@@ -4,9 +4,10 @@ title: "Formalize subvolume discrete convolution identity for sector weights (Ai
 track: statement
 budget_tier: micro
 estimated_tokens: 8k-15k
-status: pending_review
+status: completed
 github_issue: 6
 depends_on: []
 target_files:
   - LeanHEP/Topics/StrongCP/Claims/SubvolumeConvolution.lean
 instructions: "Import LeanHEP.Topics.StrongCP.Defs.SectorPartition. Define a SubvolumeConvolution hypothesis structure using tsum over Z (encoding CP_proceedings_arxiv.tex:L130-L140, eq:Zcluster and eq:clustertilde0) and state (with := by sorry) equivalence between complex Z_{Delta n} convolution and real g_{Delta n} convolution for arbitrary bar_theta. Include ProvenanceRecord."
+statement_harvested: true

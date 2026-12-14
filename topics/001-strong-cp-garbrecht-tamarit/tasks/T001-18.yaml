@@ -1,0 +1,22 @@
+id: T001-18
+topic: 001-strong-cp-garbrecht-tamarit
+parent_task: T001-05
+decomposition_depth: 0
+title: "Prove `subvolume_convolution_iff` in `SubvolumeConvolution.lean`"
+track: proof
+budget_tier: micro
+estimated_tokens: 10k-25k
+status: open
+github_issue: 84
+depends_on:
+  - T001-05
+target_files:
+  - LeanHEP/Topics/StrongCP/Claims/SubvolumeConvolution.lean
+target_declarations:
+  - LeanHEP.Topics.StrongCP.subvolume_convolution_iff
+instructions: |-
+  Auto-generated from formal statement task `T001-05`.
+  1. Open `LeanHEP/Topics/StrongCP/Claims/SubvolumeConvolution.lean` (around line 23) and prove `LeanHEP.Topics.StrongCP.subvolume_convolution_iff` without modifying its type signature or hypothesis structure.
+  2. Iterate fast with `lake build LeanHEP.Topics.StrongCP.Claims.SubvolumeConvolution` and follow `skills/lean-formalization/SKILL.md`.
+  3. Verify zero `sorryAx` with `./leanhep-cli verify --task T001-18 --forbid-sorry`.
+  4. Running low on tokens? Factor your progress into 2+ independent helper lemmas with `sorry` and run `./leanhep-cli checkpoint T001-18` — LeanHEP will automatically split them into parallel micro-tasks on merge!
