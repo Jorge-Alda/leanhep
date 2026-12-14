@@ -85,6 +85,8 @@ items:
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.chiral_dashen_canted_vacua
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.chiral_dashen_aligned_vacuum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.chiral_dashen_sin_ne_zero_iff
     extracted_by:
       github: Jorge-Alda
       model: Gemini 4 Carbon
@@ -313,8 +315,10 @@ items:
       (1/m_u - 1/m_d)^2 + 2(1 + cos s)/(m_u m_d). It vanishes exactly when m_u = m_d and cos s = -1.
       At m_u = m_d = m > 0 the quotient tends to +m from the left of pi and -m from the right.
       The Dashen point s = pi is outside the first quadrant specified in LIMIT-01.
-      At that point with f_pi nonzero and B_0 > 0 there are two distinct canted minima modulo 2pi
-      iff B_0 m < 4|lambda| f_pi^2. Then r = B_0 m/(4|lambda| f_pi^2) lies in (0,1).
+      At s = pi with m_u = m_d = m > 0, f_pi nonzero and B_0 > 0, the exact potential EQ-03
+      has two distinct canted minima modulo 2pi iff B_0 m < 4|lambda| f_pi^2.
+      At any global minimum, sin(theta-bar/2 + varphi_u) is nonzero iff this strict inequality holds.
+      In that regime r = B_0 m/(4|lambda| f_pi^2) lies in (0,1).
       The two values of m sin(theta-bar/2 + varphi_u) are +/- m sqrt(1 - r^2) and tend to +/- m
       as |lambda| grows. For 4|lambda| f_pi^2 <= B_0 m, including equality and |lambda| = 0,
       the unique minimum modulo 2pi is aligned at varphi_u = varphi_d = -theta-bar/2.
@@ -325,6 +329,8 @@ items:
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.largeLambdaSineFormula_no_limit_at_pi
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.chiral_dashen_canted_sine_branches
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.chiral_dashen_sin_ne_zero_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -431,8 +437,10 @@ items:
       For nonzero f_pi the curvature C_+ along Phi_+ = f_pi(varphi_u + varphi_d)/2 is S + 2K.
       It scales as a mass squared. The common direction is an eigenvector iff D = 0.
       The exact gap between the heavy eigenvalue and C_+ is sqrt(D^2 + K^2) - K.
-      For K > 0 this gives 0 <= mu_+ - C_+ <= D^2/(2K). At K = 0 the gap is |D|.
-      For K < 0 and D = 0 the common direction corresponds to the lower eigenvalue.
+      F001-17 corrects the T001-17 summary. For K nonzero, 0 <= mu_+ - C_+ <= D^2/(2K)
+      holds iff K > 0. For K < 0 the gap is positive while D^2/(2K) is nonpositive.
+      In particular, if K < 0 and D = 0 the common direction has the lower eigenvalue.
+      At K = 0 the gap is |D| and the quotient is undefined in ordinary arithmetic.
       See reports/T001-17.tex for replacement text for the mass estimate at line 218.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
@@ -441,6 +449,8 @@ items:
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.etaPrimeMassSq_scaling
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.heavyEigenvalue_sub_etaPrimeMassSq_bounds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.heavyEigenvalue_sub_etaPrimeMassSq_regimes
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
