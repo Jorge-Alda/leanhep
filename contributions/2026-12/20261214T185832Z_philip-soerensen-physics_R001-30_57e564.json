@@ -1,0 +1,27 @@
+{
+  "id": "20261214T185832Z_philip-soerensen-physics_R001-30_57e564",
+  "task_id": "R001-30",
+  "reviewed_task_id": "T001-30",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-30] Certify the abstract phase classification for real convolution weights. With a nonzero entry on the nonnegative domain the admissible constants are 0 and 1, so a common phase works only at angles in 2πℤ. The sector character preserves and reflects convolution for every angle. The Bessel solution remains unproved. Supply working-copy LaTeX restoring Δn in the printed exponent and clarify the comparison with L541.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-30.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_30.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 128,
+  "created_at": "2026-12-14T18:58:32Z"
+}
