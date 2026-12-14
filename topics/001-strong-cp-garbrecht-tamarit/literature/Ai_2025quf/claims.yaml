@@ -52,6 +52,15 @@ items:
         declaration: LeanHEP.Topics.StrongCP.rotor_finite_beta_integral_eq_and_tendsto_zero
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_16.lean
         declaration: LeanHEP.Topics.StrongCP.RotorPoisson.poisson
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_24.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorPoisson.FixedCutoff.tendsto_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_24.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorPoisson.FixedCutoff.linear_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_24.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorPoisson.FixedCutoff.odd_rational_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_24.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorPoisson.FixedCutoff.odd_rational_linear
+    notes: "T001-24 extends the T001-16 model to fixed symmetric cutoffs, nonzero real m and arbitrary real shifts and twists. The exceptional phase zeros and complex linear growth concern this extension. At the periodic twist the phase sum is nonzero."
     extracted_by:
       github: Jorge-Alda
       model: Gemini 4 Carbon
