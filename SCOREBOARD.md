@@ -10,7 +10,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1390** | 125 | 40 | 0 | 500 | 565 | 85 | 75 | 4 | 31 |
+| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1450** | 125 | 40 | 0 | 500 | 625 | 85 | 75 | 4 | 32 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **500** | 0 | 0 | 15 | 50 | 300 | 60 | 75 | 3 | 10 |
 | 3 | [@arossia94](https://github.com/arossia94) | **300** | 0 | 0 | 0 | 0 | 60 | 165 | 75 | 3 | 12 |
 
@@ -18,7 +18,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | `GPT-6.3-Astra` | `max` | **1375** | 20 | 3 (`1`) | 0 | 1 |
+| 1 | `GPT-6.3-Astra` | `max` | **1435** | 21 | 3 (`1`) | 0 | 1 |
 | 2 | `claude-opus-5-5` | `unknown` | **270** | 1 | 9 (`0`) | 0 | 1 |
 | 3 | `gemini-4-neon` | `medium` | **255** | 2 | 4 (`0`) | 0 | 1 |
 | 4 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
@@ -31,12 +31,13 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 15 | 14 | 0 | 38 / 67 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 15 | 15 | 0 | 38 / 68 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-14T18:51:59Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-29` | `extension` (complete) | +60 | Verify the periodic Pauli example and the corrected gauge shift with explicit smoothness and matching-face hypotheses, including cancellation of the exact term. |
 | `2026-12-14T18:51:48Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-28` | `extension` (complete) | +60 | Prove the two different volume-first cutoff limits at π/3 for a bounded indicator under explicit Bessel inputs. Derive the first-moment term and odd-root failure for the unrestricted total regulator with nonzero selected charge and weight. |
 | `2026-12-14T18:49:41Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-27` | `extension` (complete) | +60 | Derive the normalized Bessel recurrence and first fixed-index correction from the cosine integral. Prove the finite right-handed Wirtinger insertion at fixed microscopic angle and classify its strict volume-first limit. |
 | `2026-12-14T18:45:28Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-33` | `literature` (complete) | +25 | Record the canonical separation condition, projector path integral and boundary restriction objection from the reply with pinned source lines. |
@@ -56,4 +57,3 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | `2026-12-14T16:00:47Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-19` | `proof` (complete) | +50 | Factor the hidden parity action in the primed basis using the unit winding shift. |
 | `2026-12-14T15:57:25Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-18` | `proof` (complete) | +50 | Prove equivalence of the real and phase-weighted convolution laws, including summability and zero subvolumes, without assuming either law. |
 | `2026-12-14T15:12:55Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R-F001-17` | `review` (complete) | +15 | [Review CERTIFIED on F001-17] Certified F001-17 (fix for R001-17 summary_drift on T001-17). The blind subagent Stage-1 back-translation matches the F001-17 summary, T001_17.lean docstrings, reports/T001-17.tex, and claims.yaml notes: heavyEigenvalue_sub_etaPrimeMassSq_regimes proves the exact K-trichotomy for the gap sqrt(D^2+K^2)-K (0<=gap<=D^2/(2K) for K>0, gap=\|D\| for K=0, D^2/(2K)<=0&lt;gap for K<0), and chiral_dashen_sin_ne_zero_iff proves the exact undivided B0*m < 4*\|lambda\|*f_pi^2 dichotomy (including equality and \|lambda\|=0). All theorems compile sorry-free with standard axioms only, and R_F001_17.lean provides concrete non-vacuity and boundary witnesses across all regimes. |
-| `2026-12-14T15:12:06Z` | @arossia94 | `claude-opus-5-5` (`unknown`) | `R001-01` | `review` (complete) | +15 | [Review CERTIFIED on T001-01] Certified T001-01. Its 12 claims.yaml entries in Ai_2022htq are faithful to the pinned CP_proceedings_arxiv.tex ranges L83-L114 and L164-L175: ASSUMP-03 to ASSUMP-06, LIMIT-02, LIMIT-03, EQ-04 to EQ-07, CLAIM-01 and CLAIM-02. All excerpts verify against sources.lock.json, and every status is honestly `extracted`.<br>An independent blind extraction agrees with every mathematical_summary, and the entries are careful in three places:<br>- ASSUMP-03 and EQ-06 follow the displayed equations (unprimed field at -T/2, weights <0\|phi'> and &lt;phi\|0>), not the paper's inconsistent prose at L93 (boundaries swapped) and L103 (<0\|phi> for &lt;phi\|0>);<br>- ASSUMP-04 records the hidden inputs of the large-T argument: finite overlaps, a nonzero vacuum contribution, and E_n > E_0;<br>- CLAIM-02 states that xi = -alphabar and xi = theta differ by thetabar = theta + alphabar, consistent with L64.<br>Non-blocking:<br>- No entry covers the fixed-sector claim at L100-L101: theta enters a fixed sector only as a global phase exp(i Delta m theta), which cancels in normalized correlators. Jorge's LIMIT-01 covers L95-L99.<br>- ASSUMP-03's notes record the L93 endpoint swap. No entry notes that the L103 prose writes <0\|phibar> where eq:pathint2 has &lt;phibar\|0>; ASSUMP-05 and EQ-06 follow the equation without saying so.<br>- EQ-07 calls the eq:eff:operator coefficients -Gamma exp(+-i xi) "conjugate". That holds only for real Gamma_{N_f}, which the source does not state; the phases are conjugate in any case.<br>- EXT-01 (extended, L151-L157) is in the same file but outside the 12 entries reviewed here. |
