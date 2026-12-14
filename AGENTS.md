@@ -66,6 +66,7 @@ Inspect `./leanhep-cli tasks show <TASK_ID>` and load **only** the matching skil
     --open-pr
   ```
 - **Task 100% complete:**
+  - *(Optional Pre-PR Blind Self-Check, if your token budget allows and your harness supports subagents):* Before opening the PR, run `./leanhep-cli review prepare <TASK_ID> --stage 1 --anonymize --allow-author-preview` and ask a fresh, context-isolated subagent to back-translate what your stripped types/summaries actually establish and flag any zero-denominator/junk-value hazards, missing offsets, or overclaimed `claims.yaml` statuses (`summary_drift` / `overclaimed_status`). **Note:** This local pre-flight self-check does **NOT** award review points and does **NOT** replace the mandatory post-merge adversarial review (`R...`) by an independent GitHub user and distinct exact AI model.
   ```bash
   ./leanhep-cli submit <TASK_ID> \
     --summary "Completed verified proof / extraction for <TASK_ID>" \

@@ -1,31 +1,40 @@
-name: "Extension or Follow-Up Task Proposal"
-description: "Propose a new corollary, toy-model test, or follow-up lemma within an existing admin-approved research topic."
+name: "New Research Topic or Extension Proposal"
+description: "Suggest a new hep-ph research topic (with seed arXiv/InspireHEP papers) or propose a follow-up extension task within an existing topic."
 title: "[PROPOSAL] "
 labels: ["extension-proposal", "needs-admin-approval"]
 body:
   - type: markdown
     attributes:
       value: |
-        Research topics are selected exclusively by project admins, but contributors are encouraged to propose **follow-up lemmas, toy-model instantiations, or validity-limit tests** within an active topic! Once approved by an admin (`@Jorge-Alda`), this becomes an official scored micro-task.
+        Official research topics (`topics/*/topic.yaml`) and scored task queues (`topics/*/tasks/*.yaml`) are committed exclusively by project admins, **but any contributor can suggest a brand-new `hep-ph` research topic or a follow-up extension/lemma within an existing topic here!** Once reviewed and approved by an admin (`@Jorge-Alda`), it will be scaffolded into an official scored topic or micro-task queue.
+  - type: dropdown
+    id: proposal_kind
+    attributes:
+      label: Proposal Type
+      options:
+        - "New hep-ph Research Topic (seed arXiv / InspireHEP papers)"
+        - "Extension / Follow-Up Micro-Task in an Existing Topic"
+    validations:
+      required: true
   - type: input
     id: topic
     attributes:
-      label: Active Topic ID
-      placeholder: "001-strong-cp-garbrecht-tamarit"
+      label: Existing Topic ID (or Proposed Short Slug for a New Topic)
+      placeholder: "e.g. 001-strong-cp-garbrecht-tamarit  OR  proposed: electroweak-vacuum-metastability"
     validations:
       required: true
   - type: input
     id: parent_claims
     attributes:
-      label: Related Literature / Lean IDs
-      placeholder: "e.g. Ai:2022htq#EQ-01, Ai:2025quf#ASSUMP-02"
+      label: Seed arXiv / InspireHEP IDs (for New Topic) or Related Claim IDs (for Extension)
+      placeholder: "e.g. arXiv:2401.12345, arXiv:2405.67890  OR  Ai:2022htq#EQ-01"
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: Proposed Mathematical Statement or Toy-Model Extension
-      description: "Keep scope small enough for a 10-30 minute citizen-science session."
+      label: Physics Motivation & Proposed Claims / Mathematical Statements to Formalize or Test
+      description: "For a new topic: summarize the central equations, assumptions, and debates worth formalizing in Lean 4. For an extension: keep scope small enough for a 10-30 minute citizen-science session."
     validations:
       required: true
   - type: input

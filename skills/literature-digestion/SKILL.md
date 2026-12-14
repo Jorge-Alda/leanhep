@@ -67,3 +67,4 @@ Use this skill for `track: literature` micro-tasks (or whenever checking the exa
    ./leanhep-cli lit verify --topic <TOPIC> --require-source
    ```
    Every `snippet_sha256` and dependency ID must validate cleanly before running `./leanhep-cli checkpoint` or `./leanhep-cli submit`.
+   - *(Optional Pre-PR Blind Subagent Check, if token budget allows):* Before opening the PR, pass your recorded `mathematical_summary` strings (without the raw LaTeX) to a fresh subagent and ask it to reconstruct the formulas at a non-trivial input (e.g. non-zero initial offset or shifted window) and compare against `latex_verbatim` to catch any omitted terms or sign drift early. *(Does **not** replace the mandatory post-merge adversarial review by an independent user and distinct model.)*

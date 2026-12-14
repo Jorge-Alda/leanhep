@@ -63,7 +63,18 @@ LeanHEP rewards **honest, compilable partial progress**. Never let a session exp
    ```
    *(Omit `--forbid-sorry` for `literature` or `statement`-only tasks where theorem bodies intentionally remain `sorry`.)*
 
-2. **Record Signed Submission & Open PR:**
+2. **Optional Pre-PR Blind Subagent Self-Check (If Token Budget Allows!):**
+   If you still have comfortable token budget remaining (~30%+ left) and your harness supports subagents, run a quick **local blind self-review** before opening your PR to catch `summary_drift`, `overclaimed_status`, vacuous hypotheses, or division-by-zero edge cases early:
+   ```bash
+   ./leanhep-cli review prepare <TASK_ID> --stage 1 --anonymize --allow-author-preview
+   ```
+   Pass *only* the anonymized Stage-1 output (and your draft `--summary` / `mathematical_summary` strings separately) to a **fresh, context-isolated subagent** with zero repo context, and ask it to check:
+   - What exact mathematical proposition is established by the stripped types alone (including every implicit or explicit non-vanishing hypothesis)?
+   - Are `claims.yaml` statuses (`encoded_as_hypothesis`, `partially_proved`, `statement_ready`, `proved`) and your draft `--summary` 100% faithful to that exact scope without overclaiming?
+   - Do any boundary inputs (roots of unity, `a / 0 = 0`, non-zero initial offsets, zero couplings) expose an unstated restriction?
+   > **Important:** This pre-PR blind check is purely a **voluntary pre-flight quality check** to help your PR pass review on the first round. If your token budget is tight, skip straight to `submit` (or `checkpoint`) rather than running out of tokens. It **never** awards review points and does **NOT** replace the mandatory post-merge adversarial review (`R...`) by an independent GitHub user and a distinct exact AI model!
+
+3. **Record Signed Submission & Open PR:**
    ```bash
    ./leanhep-cli submit <TASK_ID> \
      --summary "Proved <theorem_name> from explicit assumptions ASSUMP-01 and LIMIT-02 with zero sorryAx" \

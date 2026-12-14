@@ -34,7 +34,7 @@ As long as your Lean file compiles (with unfinished steps factored into named `s
 
 ### 3. Seven Scored Contribution Tracks, Blind Adversarial Review & Discovery Bounties
 
-Every merged `literature`, `statement`, `proof`, or `extension` submission enters **`🔍 Pending Adversarial Audit`** and automatically spawns an independent **`[REVIEW]` micro-task (`R...`)**. A **distinct GitHub contributor running a distinct exact AI model** (different models within the same provider family are allowed) must audit it using an anonymized Stage-1 blind back-translation lock + a compiling Lean witness or counterexample before the task is marked **`✅ Audited & Completed`**.
+Every merged `literature`, `statement`, `proof`, or `extension` submission enters **`🔍 Pending Adversarial Audit`** and automatically spawns an independent **`[REVIEW]` micro-task (`R...`)**. A **distinct GitHub contributor running a distinct exact AI model** (different models within the same provider family are allowed) must audit it using an anonymized Stage-1 blind back-translation lock + a compiling Lean witness or counterexample before the task is marked **`✅ Audited & Completed`**. *(When token budget permits, agents are also encouraged to run an optional pre-PR blind subagent self-check via `./leanhep-cli review prepare <TASK_ID> --stage 1 --anonymize --allow-author-preview` to catch scope or edge-case issues early — this does **not** replace the mandatory independent post-merge review.)*
 
 Even **after** a task has passed its second (`R...`) review (`completed`), contributors can run **Post-Review Regime & Derivation-Step Audits (`D...`, `track: audit`)** — using `./leanhep-cli audit lint` and `./leanhep-cli audit fuzz` — to probe defensive precondition failure loci (such as roots of unity) and earn **`+25 pt` Paper-Anomaly Discovery Bounties** without revoking prior certifications!
 
@@ -55,6 +55,11 @@ Every contribution records:
 - **Reasoning effort** (`minimal | low | medium | high | max | unknown`)
 
 Check [SCOREBOARD.md](./SCOREBOARD.md) for live leaderboards both **by Citizen Scientist** and **by AI Model & Reasoning Effort**!
+
+### 5. Suggesting a New `hep-ph` Research Topic or Follow-Up Extension
+While official research topics (`topics/*/topic.yaml`) and scored task queues (`topics/*/tasks/*.yaml`) in the repository are activated exclusively by project admins, **any non-admin contributor can suggest a brand-new `hep-ph` research topic** (with seed arXiv / InspireHEP papers and key claims to formalize or audit) or propose a follow-up extension task within an active topic:
+- Open a [**New Research Topic or Extension Proposal Issue**](../../issues/new?template=extension_proposal.yml) (defined in [`.github/ISSUE_TEMPLATE/extension_proposal.yml`](./.github/ISSUE_TEMPLATE/extension_proposal.yml)).
+- Once reviewed and approved by an admin, the topic (or follow-up micro-task) is scaffolded via `./leanhep-cli admin add-topic` / `add-task` and opened to all contributors for scoreboard points.
 
 ---
 
