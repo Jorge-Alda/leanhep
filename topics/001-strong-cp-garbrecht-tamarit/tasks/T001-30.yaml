@@ -1,0 +1,13 @@
+id: T001-30
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Classify constant vs sector-dependent phase consistency with SubvolumeConvolution (Ai:2024cnp#EQ-14, #EQ-15)"
+track: extension
+budget_tier: micro
+estimated_tokens: 8k-16k
+status: open
+github_issue: 117
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_30.lean
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
+instructions: "Promoted from proposal #81 (@arossia94). Using SubvolumeConvolution in LeanHEP/Topics/StrongCP/Claims/SubvolumeConvolution.lean: (1) For any real g satisfying SubvolumeConvolution g with g n Omega != 0 at some (n, Omega >= 0) and any constant c : Complex, determine the exact set of constants c for which (fun n Omega => c * (g n Omega : Complex)) satisfies SubvolumeConvolution, and deduce the condition on theta + alpha for the sector-independent phase printed in Ai:2024cnp#EQ-15 (cpconservation.tex L658); (2) Compare with the sector-dependent phase n |-> exp(i n phi) * g n Omega (citing subvolume_convolution_iff or proving the parity-free generalization); (3) Record the exact phase-consistency finding in the Ai:2024cnp#EQ-15 notes in claims.yaml while keeping status honest."

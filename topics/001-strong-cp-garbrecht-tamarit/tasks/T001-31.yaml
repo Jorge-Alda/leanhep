@@ -1,0 +1,12 @@
+id: T001-31
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Formalize the outer cutoff limit for a general sector observable (Ai:2022htq#EQ-03, #ASSUMP-02)"
+track: extension
+budget_tier: micro
+estimated_tokens: 8k-16k
+status: open
+github_issue: 118
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_31.lean
+instructions: "Promoted from proposal #96 (@arossia94). Building on OrderOfLimits.lean (T001-08) and T001_15.lean: (1) Fix a PhaseFactorizedSectorModel M, observable obsWeight, angle theta, and value c. Under UniformSectorRatioAsymptotic M, sectorwise convergence obsWeight n Omega / M.g 0 Omega -> c for every n : Int, and eventual nonvanishing of phaseWindowSum theta N as N -> infinity, determine and formalize the volume-first IteratedLimit of M.truncatedCorrelatorRatio obsWeight theta N Omega; (2) Apply the result to angles where theta/(2*pi) is irrational or rational with even reduced denominator using T001_15 classification lemmas, and formalize the translation between strict cutoff |n| < C and symmetric window [-N, N] with C = N + 1."

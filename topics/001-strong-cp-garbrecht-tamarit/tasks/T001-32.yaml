@@ -1,0 +1,12 @@
+id: T001-32
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Formalize finite Euclidean time-window integration of the rotor contact correlator (Ai:2025quf#EQ-01, #EQ-02)"
+track: extension
+budget_tier: micro
+estimated_tokens: 8k-16k
+status: open
+github_issue: 119
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_32.lean
+instructions: "Promoted from proposal #97 (@arossia94). Building on RotorAndChiralEFT.lean and R001_10.lean: (1) For m > 0, beta > 0, real endpoint displacement Delta_phi, and insertion time tau' inside the time interval, use Mathlib set integrals to integrate the EQ-01 contact term against Measure.dirac tau' and the smooth term against Lebesgue measure over a closed subinterval [a, b], proving a unified window formula showing when the contact contribution enters; (2) Specialize to tau' = 0 and [-beta/2, beta/2] to recover the EQ-02 finite-beta integral, and exhibit a positive-length subinterval missing tau' that picks up only the smooth term."

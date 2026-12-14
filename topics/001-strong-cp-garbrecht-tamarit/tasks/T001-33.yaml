@@ -1,0 +1,12 @@
+id: T001-33
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Complete the canonical boundary-condition extraction from Ai:2024cnp (reply_to_recents.tex)"
+track: literature
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 120
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
+instructions: "Promoted from proposal #98 (@arossia94), addressing gaps flagged in review R001-04 for Ai:2024cnp (reply_to_recents.tex): (1) Lines 137-141: extract the authors' stated condition theta^tr = theta for the separated Schrodinger and gauge constraints, the invoked canonical transformation, and their conclusion on parity of energy eigenstates (linking CLAIM-06); (2) Lines 144-151: extract the path integral obtained using the stated projector, preserving the T -> infinity prescription, proportionality, and displayed Yang-Mills action at line 149; (3) Lines 164-166: extend Ai:2024cnp#LIMIT-08 with the authors' assessment of vanishing boundary gauge parameters / vanishing A_0 at spatial infinity and their gauge/Lorentz invariance objection. Keep status extracted and verify with ./leanhep-cli lit verify --topic 001 --require-source."
