@@ -336,7 +336,7 @@ items:
     mathematical_summary: "Splitting spacetime volume Omega = Omega_1 + Omega_2 yields discrete convolution Z_{Delta n}(Omega) = sum_{Delta n_1} Z_{Delta n_1}(Omega_1) Z_{Delta n - Delta n_1}(Omega_2)."
     assumptions: []
     validity_limits: []
-    formalization_status: statement_ready
+    formalization_status: encoded_as_hypothesis
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/SubvolumeConvolution.lean
         declaration: LeanHEP.Topics.StrongCP.SubvolumeConvolution
