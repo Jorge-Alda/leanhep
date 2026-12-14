@@ -1,0 +1,28 @@
+id: R001-24
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-24
+excluded_reviewers:
+  - philip-soerensen-physics
+excluded_models:
+  - gpt-6-3-astra
+title: |-
+  Blind adversarial review of `T001-24` (Classify the beta-first limit at every fixed symmetric cutoff N and every theta:
+  - prove it is 0 iff D_N(theta) != 0;
+  - on the locus theta = 2 pi p/q (q odd >= 3), N = (q-1)/2 mod q, prove the fixed-cutoff connected susceptibility diverges linearly in beta with coefficient -S_1^2/(4 pi^4 m^2 (S_2 + 2 s S_1)^2), including S_1 != 0 and S_2 != 0 at these zeros.)
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 99
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-24.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R001_24.lean
+instructions: |-
+  Independent blind adversarial audit of `T001-24` (`track: extension`).
+  Excluded original author(s): @philip-soerensen-physics.
+  Excluded exact model(s): gpt-6-3-astra (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-24 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R001-24 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R001_24.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R001-24 --verdict <certified|fault_found> ...`.
