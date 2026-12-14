@@ -1,0 +1,27 @@
+review_task_id: R001-28
+reviewed_task_id: T001-28
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Struct_1 bundles complex sector weights field_1(a, j) with nonvanishing at j=0 for a>0 (field_2), generating function HasSum_j phaseExp(theta)^j * field_1(a,j) = exp(a cos theta) (field_3), convolution HasSum (field_4), SubleadingSectorAsymptotic (field_5), and ratio limit field_1(x+b,0)/field_1(x+a+b,0) -> exp(-a) (field_6); no inhabitant is constructed in this file. Fn_3 (independent double window), Fn_4 (outer finite + shifted inner window), and Fn_5 (total-charge window of infinite convolution tsum) define three finite-cutoff summation schemes. Thm_2 proves N in sectorWindow N and 2N not in sectorWindow N for N>0; Thm_3 factors Fn_3 = Fn_2 * Fn_2. For a,b>0 and h=0: Thm_8 proves IteratedLimit of the Fn_3 ratio is field_1(a,0)*exp(-a cos theta) (no phaseWindowSum guard needed); Thm_16 and Thm_19 prove IteratedLimit of the Fn_5 and Fn_4 ratios is field_1(a,0)*exp(-a) under eventually nonzero phaseWindowSum; Thm_17 witnesses strict inequality at a=1, theta=pi/3 (exp(-1/2) != exp(-1)). For cancelling windows (phaseWindowSum theta N = 0), Thm_21 proves the x -> +infty limit of the Fn_5 ratio for arbitrary h is field_1(a,h)*exp(-a)*(1 + 2*I*h*tan(theta/2)); Thm_23 proves eventual nonvanishing of Fn_5 denominators; Thm_24 proves no IteratedLimit exists for Fn_5 when h != 0, field_1(a,h) != 0, and theta = 2*pi*p/q with odd q >= 3, gcd(p,q)=1. All theorems guard a,b > 0; non-vacuity of Struct_1 requires an external inhabitant."
+stage1_sha256: 10336eaeb37cb54d392562a9454048874ac2ec0d2e711904d716d9bf365f9a79
+stage1_locked_at: "2026-12-14T22:36:11Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T22:36:18Z"
+edge_cases_tested: "Stage-1 blind subagent back-translation locked (sha256 10336eae...). Verified zero sorryAx and standard axioms only via leanhep-cli verify --task T001-28 --forbid-sorry. Proved three sorry-free witnesses in R001_28.lean exercising ChargeCutoff: (1) load-bearing h != 0 check in no_outer showing that at h = 0 and theta = 2*pi/3 (q = 3 odd), total_regular and total_at_zero agree on K.w a 0 * exp(-a) so IteratedLimit exists; (2) direct separation witness at theta = pi/3, a = b = 1 and N = 1 (distinct domains and unequal limits K.w 1 0 * exp(-1/2) != K.w 1 0 * exp(-1)); (3) zero-angle coincidence at theta = 0 where independent_limit and total_limit both converge to K.w a 0 * exp(-a). Confirmed all theorems guard a, b > 0, total_denominator guards eventual nonvanishing, and Ai:2024cnp#EQ-11 remains honestly extracted."
+summary: "Certified T001-28 (finite summation domains, unequal volume-first limits at pi/3, first-moment shift on cancelling windows, and odd-denominator failure in Extensions/T001_28.lean). All theorems are sorry-free with standard axioms only, accurately formalizing independent, boundedTotal, and total regulators under explicit Kernel hypotheses, matching the locked Stage-1 back-translation and passing load-bearing h != 0, pi/3 separation, and theta = 0 coincidence witnesses in R001_28.lean."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_28.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_28.r001_28_h_zero_converges_at_odd_root
+  - LeanHEP.Topics.StrongCP.Audits.R001_28.r001_28_pi_div_3_separation
+  - LeanHEP.Topics.StrongCP.Audits.R001_28.r001_28_zero_angle_coincide
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T22:41:25Z"

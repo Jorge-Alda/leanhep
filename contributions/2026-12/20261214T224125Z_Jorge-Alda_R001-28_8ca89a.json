@@ -1,0 +1,27 @@
+{
+  "id": "20261214T224125Z_Jorge-Alda_R001-28_8ca89a",
+  "task_id": "R001-28",
+  "reviewed_task_id": "T001-28",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-28] Certified T001-28 (finite summation domains, unequal volume-first limits at pi/3, first-moment shift on cancelling windows, and odd-denominator failure in Extensions/T001_28.lean). All theorems are sorry-free with standard axioms only, accurately formalizing independent, boundedTotal, and total regulators under explicit Kernel hypotheses, matching the locked Stage-1 back-translation and passing load-bearing h != 0, pi/3 separation, and theta = 0 coincidence witnesses in R001_28.lean.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-28.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_28.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 138,
+  "created_at": "2026-12-14T22:41:25Z"
+}
