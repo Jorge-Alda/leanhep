@@ -1,0 +1,33 @@
+review_task_id: R-F001-17
+reviewed_task_id: F001-17
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Zero sorry/axiom/structure fields; sole upstream symbol chiralCondensatePotential(c_1,B0,mu_1,mu_2,lam,alpha,xi,phi_u,phi_d) = -c_1^2*B0*(mu_1*cos(alpha/2+phi_u)+mu_2*cos(alpha/2+phi_d)) - 2*lam*c_1^4*cos(xi-phi_u-phi_d) = Fn_1(a,b,c,xi+alpha,alpha/2+phi_u,alpha/2+phi_d) with a=c_1^2*B0*mu_1, b=c_1^2*B0*mu_2, c=2*lam*c_1^4. Proved: (1) At s=0 (xi=-alpha) for B0,mu_1,mu_2,lam>=0, every global minimizer has cos(alpha/2+phi_u)=cos(alpha/2+phi_d)=1 iff at least two of a,b,c are >0 (Thm_7,Thm_8; Thm_9 specializes to c_1!=0,B0>0). (2) At s=pi (xi=pi-alpha) and mu_1=mu_2=m>0, B0>0, c_1!=0: if lam>0 and B0*m < 4*lam*c_1^2, global minimum is -2*lam*c_1^4 - B0^2*m^2/(4*lam), attained iff (phi_u,phi_d)=(-alpha/2 +- arccos(B0*m/(4*lam*c_1^2))+2*pi*k, same-sign+2*pi*l) with 0<arccos<pi/2 and sin(alpha/2+phi_u)!=0, sin(alpha+phi_u+phi_d)!=0 (Thm_23); if lam>=0 and 4*lam*c_1^2 <= B0*m (including equality and lam=0), global minimum is 2*lam*c_1^4 - 2*c_1^2*B0*m, attained iff phi_u=-alpha/2+2*pi*k and phi_d=-alpha/2+2*pi*l (Thm_24); sharp dichotomy sin(alpha/2+phi_u)!=0 iff B0*m < 4*lam*c_1^2 at global minimizers (Thm_25). (3) Canonical 2x2 matrix Fn_6 has diagonal 2*B0*mu_i*cos(alpha/2+phi_i)+K and off-diagonal K=4*lam*c_1^2*cos(xi-phi_u-phi_d); second directional derivative is (c_1^2/2)*(v^T Fn_6 v) (Thm_28), and for c_1!=0, d^2/dPhi^2 along (1/c_1,1/c_1) equals Fn_7=2K+S with kappa^2 scaling (Thm_29,Thm_31). [1,1] is an eigenvector iff D=B0*(mu_1*cos u - mu_2*cos v)=0 (Thm_32). Eigenvalues are Fn_8,Fn_9 = S+K +- sqrt(D^2+K^2) (Thm_33); exact gap Fn_8 - Fn_7 = sqrt(D^2+K^2) - K (Thm_34), with K-trichotomy (Thm_36): K>0 => 0 <= gap <= D^2/(2K); K=0 => gap = |D|; K<0 => D^2/(2K) <= 0 < gap. (4) For Fn_10(mu_1,mu_2,s) = sin s / sqrt(1/mu_1^2 + 1/mu_2^2 + 2*cos s/(mu_1*mu_2)): for mu_1,mu_2>0 radicand>=0 and equals 0 iff mu_1=mu_2 and cos s=-1 (Thm_39,Thm_40); for m>0, one-sided limits at pi are +m (left) and -m (right), no two-sided punctured limit exists (Thm_44-Thm_46); on strict canted minima m*sin(alpha/2+phi_u) = +- m*sqrt(1-(B0*m/(4*lam*c_1^2))^2) (Thm_47), and the + branch tends to m as lam->+infty for c_1!=0 (Thm_48). Junk-value note: Thm_41 (Fn_10(mu_1,mu_2,pi)=0 for all mu_1,mu_2) uses Mathlib 0/0=0 at mu_1=mu_2 (and mu_i=0)."
+stage1_sha256: f303bb84dc74f05ddf0127553bfde41b7bb2bfccca04c99b33b07b3bbf36e800
+stage1_locked_at: "2026-12-14T15:07:13Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T15:07:23Z"
+edge_cases_tested: "Tested all three K-sign regimes of heavyEigenvalue_sub_etaPrimeMassSq_regimes in R_F001_17.lean: K=4>0 (gap in [0,1/8]), K=0 at xi=pi/2 (gap=|D|=1), and K=-4<0 at xi=pi (D^2/(2K)=-1/8 <= 0 < gap). Tested chiral_dashen_sin_ne_zero_iff across strict canted (m=2, lam=1, arccos(1/2)=pi/3, sin!=0), exact critical boundary (m=4, lam=1, aligned (0,0), sin=0), and zero coupling (lam=0, m=1, aligned (0,0), sin=0). Verified negative canted-branch limit -m as lam->+infty (r_f001_17_canted_neg_branch_tendsto) alongside canted_branch_tendsto. Verified largeLambdaSineFormula_at_pi's 0/0=0 totalization is not relied upon by the punctured-neighborhood limit theorems. Verified claims.yaml statuses (EQ-03 extended, EQ-06 extended, CLAIM-02 extracted) and kernel axioms."
+summary: "Certified F001-17 (fix for R001-17 summary_drift on T001-17). The blind subagent Stage-1 back-translation matches the F001-17 summary, T001_17.lean docstrings, reports/T001-17.tex, and claims.yaml notes: heavyEigenvalue_sub_etaPrimeMassSq_regimes proves the exact K-trichotomy for the gap sqrt(D^2+K^2)-K (0<=gap<=D^2/(2K) for K>0, gap=|D| for K=0, D^2/(2K)<=0<gap for K<0), and chiral_dashen_sin_ne_zero_iff proves the exact undivided B0*m < 4*|lambda|*f_pi^2 dichotomy (including equality and |lambda|=0). All theorems compile sorry-free with standard axioms only, and R_F001_17.lean provides concrete non-vacuity and boundary witnesses across all regimes."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_17.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_17.r_f001_17_gap_pos_K_witness
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_17.r_f001_17_gap_zero_K_witness
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_17.r_f001_17_gap_neg_K_witness
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_17.r_f001_17_dashen_strict_canted_witness
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_17.r_f001_17_dashen_critical_boundary_witness
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_17.r_f001_17_dashen_zero_coupling_witness
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_17.r_f001_17_canted_neg_branch_tendsto
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+  - philip-soerensen-physics
+excluded_models_checked:
+  - claude-opus-5-5
+  - gpt-6-3-astra
+created_at: "2026-12-14T15:12:55Z"
