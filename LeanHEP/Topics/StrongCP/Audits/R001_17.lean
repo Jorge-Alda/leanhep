@@ -7,11 +7,10 @@ import LeanHEP.Topics.StrongCP.Extensions.T001_17
 /-!
 # R001-17 — Two conditions on the exact results at ξ + θ = π
 
-The Lean theorem `heavyEigenvalue_sub_etaPrimeMassSq_bounds` includes the
-sign hypothesis. The contribution summary and the notes on CLAIM-02 omit it.
-The unqualified bound fails at a global minimum with positive masses and
-couplings. The EQ-06 notes also need the strict condition for two canted
-minima. Both tests concern the extension beyond the paper's approximation.
+The original T001-17 summary and CLAIM-02 notes omitted the sign hypothesis
+of `heavyEigenvalue_sub_etaPrimeMassSq_bounds`. The original EQ-06 notes
+omitted the strict threshold for two canted minima. These examples test
+both qualifications in the exact extension beyond the paper's approximation.
 -/
 
 namespace LeanHEP.Topics.StrongCP.Audits.R001_17
@@ -39,8 +38,8 @@ theorem equal_mass_minima (u v : ℝ) :
   · intro heq u' v'
     exact heq.le.trans (bound u' v').1
 
-/-- At λ = 0 the aligned theorem uses 4λf² ≤ Bm. Its parenthetical
-rephrasing as r ≥ 1 would divide by zero. -/
+/-- At λ = 0 the aligned theorem uses 4λf² ≤ Bm. Rewriting it as
+r ≥ 1 would divide by zero. -/
 theorem zero_coupling :
     4 * (0 : ℝ) * 1 ^ 2 ≤ 1 * 5 ∧ ¬ 1 ≤ dashenCantingRatio 1 1 5 0 := by
   norm_num [dashenCantingRatio]

@@ -22,36 +22,34 @@ couplings `a = f_π² B₀ m_u`, `b = f_π² B₀ m_d`, `c = 2 |λ| f_π⁴`, in
 `V = -(a cos u + b cos v) - c cos(s - u - v)` (`chiralCondensatePotential_eq_reduced`).
 
 **Main Results (`0 sorryAx`, no large-`|λ|` approximation anywhere):**
-1. **Exact uniqueness classification at `ξ = -θ̄` (`s = 0`):** the global minimum value is
-   `-(a + b + c)`; `(φ_u, φ_d)` is a global minimizer iff `a (1 - cos u) = b (1 - cos v) =
-   c (1 - cos (u + v)) = 0`; and the minimizer is unique modulo `2π` (i.e. `cos u = cos v = 1`
-   is forced) **iff at least two of `a, b, c` are strictly positive**. With one massless quark the
-   vacuum stays unique as long as `|λ| > 0`; in the chiral limit `B₀ m_u = B₀ m_d = 0` with `|λ| > 0`
-   the exact minimizer set is the one-parameter family `cos(θ̄ + φ_u + φ_d) = 1`.
-   (Edge cases not treated below: at the Dashen point with `B₀ m = 0` the potential reduces to
-   `c cos(u + v)`, and for `f_π = 0` it vanishes identically.)
-2. **Dashen point `m_u = m_d = m`, `ξ + θ̄ = π`:** with the canting ratio
-   `r = B₀ m / (4 |λ| f_π²)`,
-   - the exact sum-of-squares identity
-     `2cV + 2c² + a² = (c (cos u + cos v) - a)² + c² (sin u - sin v)²` holds;
-   - **canted regime `r < 1`:** the global minimum value is `-2|λ| f_π⁴ - B₀² m² / (4|λ|)`, attained
+1. **Exact uniqueness at `ξ = -θ̄` (`s = 0`).** For `a, b, c ≥ 0` the minimum is
+   `-(a + b + c)`. It occurs exactly when `a (1 - cos u) = b (1 - cos v) =
+   c (1 - cos (u + v)) = 0`. The minimizer is unique modulo `2π` **iff at least two
+   coefficients are positive**. With `c > 0`, a single positive mass term suffices for
+   uniqueness. If only `c` is positive the condition is `cos(u + v) = 1`.
+   If `f_π = 0` the potential vanishes identically.
+2. **Dashen point `m_u = m_d = m`, `ξ + θ̄ = π`.** Assume `f_π ≠ 0`, `B₀, m > 0` and `|λ| ≥ 0`.
+   - The identity `2cV + 2c² + a² = (c (cos u + cos v) - a)² + c² (sin u - sin v)²`
+     expresses the shifted potential as a sum of squares.
+   - If `B₀ m < 4|λ| f_π²`, set `r = B₀ m / (4|λ| f_π²)`. The minimum is
+     `-2|λ| f_π⁴ - B₀² m² / (4|λ|)`, attained
      **exactly** at the two points `φ_u = φ_d = -θ̄/2 ± arccos r (mod 2π)`. These are distinct
-     modulo `2π`, and both are CP-violating (`sin(θ̄/2 + φ_u) ≠ 0`, `sin(θ̄ + φ_u + φ_d) ≠ 0`);
-   - **aligned regime `r ≥ 1`:** the unique global minimum is `cos u = cos v = 1`, value
-     `2|λ| f_π⁴ - 2 f_π² B₀ m`.
+     modulo `2π`, and both are CP-violating (`sin(θ̄/2 + φ_u) ≠ 0`, `sin(θ̄ + φ_u + φ_d) ≠ 0`).
+   - If `4|λ| f_π² ≤ B₀ m`, including equality and `|λ| = 0`, the unique minimum modulo
+     `2π` is aligned (`cos u = cos v = 1`) with value `2|λ| f_π⁴ - 2 f_π² B₀ m`.
 3. **Canonical Hessian & `m_{η'}²` (`Ai:2025quf#CLAIM-02`):**
-   - the second derivative of `V` along any line `τ ↦ (φ_u + τ x, φ_d + τ y)` is the quadratic
+   - The second derivative of `V` at `τ = 0` along `τ ↦ (φ_u + τ x, φ_d + τ y)` is the quadratic
      form `(f_π² / 2) ⟨(x, y), M² (x, y)⟩` of the canonical mass matrix
-     `M² = [[2B₀m_u cos u + K, K], [K, 2B₀m_d cos v + K]]`, `K = 4|λ| f_π² cos(ξ - φ_u - φ_d)`;
-   - along the canonical `Φ₊ = (f_π/2)(φ_u + φ_d)` direction,
-     `d²V/dΦ₊² = m_{η'}² := 8|λ| f_π² cos(ξ - φ_u - φ_d) + B₀ (m_u cos u + m_d cos v)`.
-     This is a **mass squared**: under a change of mass unit `κ` it scales like `κ²`, whereas `V`
-     scales like `κ⁴` (`etaPrimeMassSq_scaling`), so the leading term `8|λ| f_π² cos(...)` cannot
-     equal `m_{η'}` itself as written in `clearingcomment.tex:L218`;
-   - `Φ₊` is an exact eigenvector of `M²` (with eigenvalue `m_{η'}²`) **iff**
-     `B₀ (m_u cos u - m_d cos v) = 0`; in general the exact eigenvalues are
-     `μ_± = S + K ± √(D² + K²)`, `S = B₀(m_u cos u + m_d cos v)`, `D = B₀(m_u cos u - m_d cos v)`,
-     and for `K > 0` the heavy eigenvalue obeys `0 ≤ μ_+ - m_{η'}² ≤ D² / (2K)`.
+     `M² = [[2B₀m_u cos u + K, K], [K, 2B₀m_d cos v + K]]`, `K = 4|λ| f_π² cos(ξ - φ_u - φ_d)`.
+   - For `f_π ≠ 0`, the curvature along the canonical `Φ₊ = (f_π/2)(φ_u + φ_d)` direction is
+     `C₊ = d²V/dΦ₊² = 8|λ| f_π² cos(ξ - φ_u - φ_d) + B₀ (m_u cos u + m_d cos v)` (`etaPrimeMassSq`).
+     It scales as a **mass squared** (`etaPrimeMassSq_scaling`). The leading term on
+     `clearingcomment.tex:L218` therefore has the dimensions of `m_{η'}²`.
+   - Write `S = B₀(m_u cos u + m_d cos v)` and `D = B₀(m_u cos u - m_d cos v)`.
+     The eigenvalues are `μ_± = S + K ± √(D² + K²)`. The common direction is an
+     eigenvector iff `D = 0`. Its curvature `S + 2K` then equals `μ_+` for `K ≥ 0`
+     and `μ_-` for `K < 0`. For **`K > 0`** the gap obeys
+     `0 ≤ μ_+ - C₊ ≤ D² / (2K)`.
 4. **Dashen-point discontinuity of the large-`|λ|` formula (`Ai:2025quf#EQ-06`):** for
    `m_u, m_d > 0` the radicand of `sin s / √(1/m_u² + 1/m_d² + 2 cos s/(m_u m_d))` is
    `(1/m_u - 1/m_d)² + 2 (1 + cos s)/(m_u m_d) ≥ 0` and vanishes iff `m_u = m_d ∧ cos s = -1`. On
@@ -325,7 +323,7 @@ theorem reducedPotential_dashen_eq_bound_iff {a c : ℝ} (ha : 0 < a) (hc : 0 < 
       linarith
     exact mul_left_cancel₀ (by positivity) h2
 
-/-- Ratio `r = a/(2c)` lies in `(0, 1]` in the canted regime `0 < a ≤ 2c`. -/
+/-- For `0 < a ≤ 2c`, the ratio lies in `(0, 1]`. At equality the two branches coincide. -/
 lemma canting_ratio_mem {a c : ℝ} (ha : 0 < a) (hc : 0 < c) (hac : a ≤ 2 * c) :
     0 < a / (2 * c) ∧ a / (2 * c) ≤ 1 :=
   ⟨by positivity, (div_le_one (by positivity)).mpr hac⟩
@@ -485,7 +483,7 @@ theorem reducedPotential_dashen_aligned {a c : ℝ} (ha : 0 < a) (hc : 0 ≤ c) 
 
 /-! #### Physical form of the Dashen-point results -/
 
-/-- Dashen-point canting ratio `r = B₀ m / (4 |λ| f_π²)`. -/
+/-- Use the canting ratio for `|λ| > 0` and `f_π ≠ 0`. At zero coupling use the undivided inequality. -/
 def dashenCantingRatio (f_pi B0 m lam : ℝ) : ℝ :=
   B0 * m / (4 * lam * f_pi ^ 2)
 
@@ -565,7 +563,7 @@ theorem chiral_dashen_canted_vacua (f_pi B0 m lam θbar : ℝ) (hf : f_pi ≠ 0)
     exact h2
 
 /-- **Dashen-point aligned regime (physical form).** For `f_π ≠ 0`, `B₀, m > 0`, `|λ| ≥ 0`,
-`m_u = m_d = m`, `ξ + θ̄ = π` and `4 |λ| f_π² ≤ B₀ m` (i.e. `r ≥ 1`): `V ≥ 2|λ| f_π⁴ - 2 f_π² B₀ m`
+`m_u = m_d = m`, `ξ + θ̄ = π` and `4 |λ| f_π² ≤ B₀ m`, including `|λ| = 0`, we have `V ≥ 2|λ| f_π⁴ - 2 f_π² B₀ m`
 with equality iff `φ_u ≡ φ_d ≡ -θ̄/2 (mod 2π)`. -/
 theorem chiral_dashen_aligned_vacuum (f_pi B0 m lam θbar : ℝ) (hf : f_pi ≠ 0) (hB0 : 0 < B0)
     (hm : 0 < m) (hlam : 0 ≤ lam) (hal : 4 * lam * f_pi ^ 2 ≤ B0 * m) (φ_u φ_d : ℝ) :
@@ -646,7 +644,8 @@ theorem hasDerivAt_lineSlope (f_pi B0 m_u m_d lam θbar ξ φ_u φ_d x y τ : �
   convert H using 1
   ring
 
-/-- Canonical (`χ_i = (f_π/√2) φ_i`) mass matrix `M² = (2/f_π²) ∂²V/∂φ_i∂φ_j`. -/
+/-- For `f_π ≠ 0`, the canonical coordinates `χ_i = (f_π/√2) φ_i` give
+the mass matrix `M² = (2/f_π²) ∂²V/∂φ_i∂φ_j`. -/
 def canonicalMassMatrix (f_pi B0 m_u m_d lam θbar ξ φ_u φ_d : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
   !![2 * B0 * m_u * cos (θbar / 2 + φ_u) + 4 * lam * f_pi ^ 2 * cos (ξ - φ_u - φ_d),
       4 * lam * f_pi ^ 2 * cos (ξ - φ_u - φ_d);
@@ -662,12 +661,13 @@ theorem lineCurvature_eq_massMatrix_form (f_pi B0 m_u m_d lam θbar ξ φ_u φ_d
   simp [lineCurvature, canonicalMassMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
   ring
 
-/-- Canonical `η'` mass squared `d²V/dΦ₊²`, `Φ₊ = (f_π/2)(φ_u + φ_d)`. -/
+/-- For `f_π ≠ 0`, the curvature `d²V/dΦ₊²` along `Φ₊ = (f_π/2)(φ_u + φ_d)`.
+See `etaPrime_eigenvector_iff` for the condition under which this direction is a mass eigenstate. -/
 def etaPrimeMassSq (f_pi B0 m_u m_d lam θbar ξ φ_u φ_d : ℝ) : ℝ :=
   8 * lam * f_pi ^ 2 * cos (ξ - φ_u - φ_d) +
     B0 * (m_u * cos (θbar / 2 + φ_u) + m_d * cos (θbar / 2 + φ_d))
 
-/-- **`m_{η'}²` is the second derivative of `V` along the canonical `Φ₊` direction**:
+/-- For `f_π ≠ 0`, the second derivative of `V` along the canonical `Φ₊` direction satisfies
 `d²/dΦ² V(φ_u + Φ/f_π, φ_d + Φ/f_π) |_{Φ=0} = 8|λ| f_π² cos(ξ - φ_u - φ_d) + B₀(m_u cos u + m_d cos v)`.
 -/
 theorem etaPrime_second_derivative (f_pi B0 m_u m_d lam θbar ξ φ_u φ_d : ℝ) (hf : f_pi ≠ 0) :
@@ -693,10 +693,9 @@ theorem etaPrimeMassSq_eq_rayleigh (f_pi B0 m_u m_d lam θbar ξ φ_u φ_d : ℝ
   simp [etaPrimeMassSq, canonicalMassMatrix, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
   ring
 
-/-- **Dimensional analysis (missing square in `CLAIM-02`):** under a change of mass unit
-`(f_π, B₀, m_u, m_d) ↦ κ (f_π, B₀, m_u, m_d)` (dimensionless `|λ|` and phases), `V` scales like
-`κ⁴` while `m_{η'}²` (and its leading term `8|λ| f_π² cos(…)`) scales like `κ²`: it is a mass
-**squared**, not a mass. -/
+/-- Under `(f_π, B₀, m_u, m_d) ↦ κ (f_π, B₀, m_u, m_d)` at fixed `|λ|` and phases,
+`V` scales as `κ⁴`. The curvature `C₊` and the term `8|λ| f_π² cos(…)` in `CLAIM-02`
+both scale as `κ²`, the scaling of mass squared. -/
 theorem etaPrimeMassSq_scaling (κ f_pi B0 m_u m_d lam θbar ξ φ_u φ_d : ℝ) :
     chiralCondensatePotential (κ * f_pi) (κ * B0) (κ * m_u) (κ * m_d) lam θbar ξ φ_u φ_d =
         κ ^ 4 * chiralCondensatePotential f_pi B0 m_u m_d lam θbar ξ φ_u φ_d ∧
@@ -706,8 +705,8 @@ theorem etaPrimeMassSq_scaling (κ f_pi B0 m_u m_d lam θbar ξ φ_u φ_d : ℝ)
         κ ^ 2 * (8 * lam * f_pi ^ 2 * cos (ξ - φ_u - φ_d)) := by
   refine ⟨by unfold chiralCondensatePotential; ring, by unfold etaPrimeMassSq; ring, by ring⟩
 
-/-- **Exact eigenvector criterion:** `Φ₊ ∝ (1, 1)` is an eigenvector of `M²` with eigenvalue
-`m_{η'}²` iff `B₀ (m_u cos u - m_d cos v) = 0` (no `η'`–`π⁰` mixing). -/
+/-- The common direction `(1, 1)` is an eigenvector of `M²` with eigenvalue
+`C₊` iff `B₀ (m_u cos u - m_d cos v) = 0`. -/
 theorem etaPrime_eigenvector_iff (f_pi B0 m_u m_d lam θbar ξ φ_u φ_d : ℝ) :
     (canonicalMassMatrix f_pi B0 m_u m_d lam θbar ξ φ_u φ_d).mulVec ![1, 1] =
         etaPrimeMassSq f_pi B0 m_u m_d lam θbar ξ φ_u φ_d • ![1, 1] ↔
@@ -724,14 +723,14 @@ theorem etaPrime_eigenvector_iff (f_pi B0 m_u m_d lam θbar ξ φ_u φ_d : ℝ) 
       simp [canonicalMassMatrix, etaPrimeMassSq, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;>
       linarith
 
-/-- Heavy (`η'`-like) eigenvalue `μ₊ = S + K + √(D² + K²)` of `M²`. -/
+/-- Upper eigenvalue `μ₊ = S + K + √(D² + K²)` of `M²`. -/
 def heavyEigenvalue (f_pi B0 m_u m_d lam θbar ξ φ_u φ_d : ℝ) : ℝ :=
   B0 * (m_u * cos (θbar / 2 + φ_u) + m_d * cos (θbar / 2 + φ_d)) +
       4 * lam * f_pi ^ 2 * cos (ξ - φ_u - φ_d) +
     √((B0 * (m_u * cos (θbar / 2 + φ_u) - m_d * cos (θbar / 2 + φ_d))) ^ 2 +
       (4 * lam * f_pi ^ 2 * cos (ξ - φ_u - φ_d)) ^ 2)
 
-/-- Light (`π⁰`-like) eigenvalue `μ₋ = S + K - √(D² + K²)` of `M²`. -/
+/-- Lower eigenvalue `μ₋ = S + K - √(D² + K²)` of `M²`. -/
 def lightEigenvalue (f_pi B0 m_u m_d lam θbar ξ φ_u φ_d : ℝ) : ℝ :=
   B0 * (m_u * cos (θbar / 2 + φ_u) + m_d * cos (θbar / 2 + φ_d)) +
       4 * lam * f_pi ^ 2 * cos (ξ - φ_u - φ_d) -
@@ -753,9 +752,9 @@ theorem canonicalMassMatrix_eigenvalues (f_pi B0 m_u m_d lam θbar ξ φ_u φ_d 
     simp [Matrix.det_fin_two, canonicalMassMatrix, heavyEigenvalue, lightEigenvalue] <;>
     linear_combination hsq
 
-/-- **Large-`|λ|` control of the heavy eigenvalue:** if `K = 4|λ| f_π² cos(ξ - φ_u - φ_d) > 0`
-then `0 ≤ μ₊ - m_{η'}² ≤ D² / (2K)` with `D = B₀ (m_u cos u - m_d cos v)`. Hence `m_{η'}²` is the
-exact heavy eigenvalue iff `D = 0`, and otherwise agrees with it up to `O(B₀² m² / (|λ| f_π²))`. -/
+/-- For `K = 4|λ| f_π² cos(ξ - φ_u - φ_d) > 0`, the gap `√(D² + K²) - K` lies between
+zero and `D² / (2K)`, where `D = B₀ (m_u cos u - m_d cos v)`. At `K = 0` the gap is `|D|`.
+For `K < 0` the gap is strictly positive even when `D = 0`. -/
 theorem heavyEigenvalue_sub_etaPrimeMassSq_bounds (f_pi B0 m_u m_d lam θbar ξ φ_u φ_d : ℝ)
     (hK : 0 < 4 * lam * f_pi ^ 2 * cos (ξ - φ_u - φ_d)) :
     0 ≤ heavyEigenvalue f_pi B0 m_u m_d lam θbar ξ φ_u φ_d -
@@ -784,9 +783,9 @@ theorem heavyEigenvalue_sub_etaPrimeMassSq_bounds (f_pi B0 m_u m_d lam θbar ξ 
       nlinarith [sq_nonneg (D ^ 2 / (2 * K))]
     linarith
 
-/-- At the `ξ = -θ̄` aligned vacuum `φ_u = φ_d = -θ̄/2`, `Φ₊` is an exact eigenvector iff
-`B₀ (m_u - m_d) = 0`: for `B₀ > 0` and `m_u ≠ m_d` the `η'` mixes with `π⁰`, and
-`m_{η'}² = 8|λ| f_π² + B₀ (m_u + m_d)` is then only the large-`|λ|` value of the heavy eigenvalue. -/
+/-- At `ξ = -θ̄`, `φ_u = φ_d = -θ̄/2`, the common direction is an eigenvector iff
+`B₀ (m_u - m_d) = 0`. For `f_π ≠ 0` its curvature is `C₊ = 8|λ| f_π² + B₀ (m_u + m_d)`.
+For unequal masses and `B₀ > 0` the upper eigenvalue exceeds this curvature. -/
 theorem etaPrime_eigenvector_at_aligned_vacuum_iff (f_pi B0 m_u m_d lam θbar : ℝ) :
     (canonicalMassMatrix f_pi B0 m_u m_d lam θbar (-θbar) (-θbar / 2) (-θbar / 2)).mulVec
           ![1, 1] =
@@ -816,7 +815,7 @@ theorem largeLambda_radicand_nonneg {m_u m_d : ℝ} (hmu : 0 < m_u) (hmd : 0 < m
   have : 0 ≤ 1 + cos s := by linarith [neg_one_le_cos s]
   positivity
 
-/-- **The radicand of `EQ-06` vanishes exactly on the Dashen locus** `m_u = m_d`, `cos s = -1`. -/
+/-- For positive masses the radicand of `EQ-06` vanishes iff `m_u = m_d` and `cos s = -1`. -/
 theorem largeLambda_radicand_eq_zero_iff {m_u m_d : ℝ} (hmu : 0 < m_u) (hmd : 0 < m_d) (s : ℝ) :
     1 / m_u ^ 2 + 1 / m_d ^ 2 + 2 * cos s / (m_u * m_d) = 0 ↔ m_u = m_d ∧ cos s = -1 := by
   rw [largeLambda_radicand_eq hmu.ne' hmd.ne']
@@ -840,10 +839,10 @@ theorem largeLambda_radicand_eq_zero_iff {m_u m_d : ℝ} (hmu : 0 < m_u) (hmd : 
     rw [hc]
     ring
 
-/-- On the line `s = π` the formula evaluates to `0` for every `m_u, m_d`. For `m_u ≠ m_d` this is
-the genuine value (`sin π = 0` over a positive radicand); at `m_u = m_d` it is only Mathlib's
-`0 / 0 = 0` convention, the point where the formula is undefined
-(`largeLambda_radicand_eq_zero_iff`, `largeLambdaSineFormula_no_limit_at_pi`). -/
+/-- Lean returns zero at `s = π` for every mass pair. For unequal positive masses
+the denominator is positive. For equal positive masses Lean uses `0 / 0 = 0` and
+the real quotient has no two-sided limit (`largeLambdaSineFormula_no_limit_at_pi`).
+A zero mass already makes an inverse mass undefined in `EQ-06` (`LIMIT-02`). -/
 theorem largeLambdaSineFormula_at_pi (m_u m_d : ℝ) : largeLambdaSineFormula m_u m_d π = 0 := by
   simp [largeLambdaSineFormula]
 
@@ -915,9 +914,8 @@ theorem largeLambdaSineFormula_no_limit_at_pi {m : ℝ} (hm : 0 < m) :
   have h2 := tendsto_nhds_unique hr (largeLambdaSineFormula_tendsto_right hm)
   linarith
 
-/-- **The two one-sided values `±m` are the two canted vacua.** At every exact Dashen-point global
-minimizer (canted regime) `m sin(θ̄/2 + φ_u) = ± m √(1 - r²)`, and `m √(1 - r²) → m` as
-`|λ| → ∞` (with `r = B₀ m / (4|λ| f_π²)`). -/
+/-- When `B₀ m < 4|λ| f_π²`, the two canted minima give `m sin(θ̄/2 + φ_u) = ± m √(1 - r²)`
+with `r = B₀ m / (4|λ| f_π²)`. The magnitudes tend to `m` as `|λ| → ∞`. -/
 theorem chiral_dashen_canted_sine_branches (f_pi B0 m lam θbar : ℝ) (hf : f_pi ≠ 0)
     (hB0 : 0 < B0) (hm : 0 < m) (hlam : 0 < lam) (hcant : B0 * m < 4 * lam * f_pi ^ 2)
     (φ_u φ_d : ℝ)
