@@ -1,0 +1,29 @@
+review_task_id: R001-31
+reviewed_task_id: T001-31
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Thm_1 and Thm_2 prove Finset.Ioo (-(N+1)) (N+1) = sectorWindow N and |n| < N + 1 <-> n in sectorWindow N. Under M : PhaseFactorizedSectorModel, hM : UniformSectorRatioAsymptotic M, obs : Z -> R -> C, c : C, and hc : forall n : Z, Tendsto (fun V => obs n V / (M.g 0 V : C)) atTop (nhds c) (n-independent limit c): Thm_3 proves that for any theta : R with eventually nonzero phaseWindowSum theta N (h_theta), IteratedLimit (M.truncatedCorrelatorRatio obs theta) atTop atTop c holds (strictly V -> +infty first at fixed N, then N -> +infty, with constant inner limit L(N) = c for eventually all N). Thm_4 discharges h_theta for all N when Irrational (theta / (2*pi)), and Thm_5 discharges h_theta for all N when theta = 2*pi*p/q with q > 0, gcd(p,q)=1, Even q. Exact scope: does NOT cover odd reduced denominators q > 1 (e.g., theta = 2*pi/3 where phaseWindowSum vanishes infinitely often at q | (2N+1)), nor reversed/joint/coupled limit orders, nor n-dependent limits; theta in 2*pi*Z (q=1) is covered by Thm_3 but not Thm_4/Thm_5."
+stage1_sha256: d595e6cdab4df07b8bf125dde9db02362a68728ff60183a05f13a9f293413484
+stage1_locked_at: "2026-12-14T21:57:32Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T21:57:40Z"
+edge_cases_tested: "Stage-1 blind subagent back-translation locked (sha256 d595e6cd...). Verified zero sorryAx and standard axioms only via leanhep-cli verify --task T001-31 --forbid-sorry. Proved three sorry-free witnesses in R001_31.lean exercising OuterCutoff: (1) non-vacuity for even_denominator with constOneModel and obs=2 (c=2 != 0) at theta = 2*pi*1/2 (q=2); (2) zero-angle theta=0 (q=1) coverage via volume_first since phaseWindowSum 0 N = 2N+1 != 0; (3) odd-denominator boundary at theta = 2*pi/3 proving phaseWindowSum (2*pi/3) (3k+1) = 0 for all k and hence not (eventually phaseWindowSum (2*pi/3) N != 0). Confirmed Ai:2022htq#EQ-03 is honestly statement_ready and odd-denominator failure is already tracked under ANOM-001-07."
+summary: Certified T001-31 (outer cutoff limit for general sector observables in Extensions/T001_31.lean). All five theorems are sorry-free with standard axioms only, accurately formalizing the volume-first IteratedLimit under UniformSectorRatioAsymptotic, sectorwise convergence to a common limit c, and eventual nonvanishing of phaseWindowSum (discharged for irrational twists and even reduced denominators, plus strict-to-inclusive cutoff translation). Matches the locked Stage-1 back-translation and passes even-denominator, zero-angle, and odd-denominator boundary witnesses in R001_31.lean.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_31.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_31.constOneModel_asymp
+  - LeanHEP.Topics.StrongCP.Audits.R001_31.r001_31_nonvacuous_even_denom
+  - LeanHEP.Topics.StrongCP.Audits.R001_31.r001_31_zero_angle_volume_first
+  - LeanHEP.Topics.StrongCP.Audits.R001_31.cube_root_sum_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_31.r001_31_odd_denom_vanishes_infinitely_often
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T22:05:48Z"
