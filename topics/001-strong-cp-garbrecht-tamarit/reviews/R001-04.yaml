@@ -1,0 +1,61 @@
+review_task_id: R001-04
+reviewed_task_id: T001-04
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "A (Ai:2024cnp L71-167): rotor phase space S^1 x R, no gauge symmetry; for each fixed pair of endpoint angles the paths fall into winding classes, at finite or infinite time. In YM, fixing A_mu on the boundary of a finite volume fixes a generally non-integer Delta n=(1/16pi^2)int F Fdual, with no sector sum. Integer sectors come only from pure-gauge boundary data, which finite action requires as T and Omega go to infinity, so that limit must precede the sector sum. In A_0=0 the residual U(x) gives homotopy classes only if U->const at infinity, which the authors call arbitrary and say breaks gauge and Lorentz invariance. Gauss law holds for omega->0; for omega not vanishing at infinity, a common B-proportional rephasing is absorbed into theta^tr, solvability needs theta^tr=theta, both can be removed, and energy eigenstates are parity eigenstates. chi_glob vanishes if Omega->infinity precedes the sector sum; chi_loc does not and is order independent; the authors say this is no conflict (different states) and that the rotor cannot decide parity in YM. B (Ai:2025quf L169-265): det<U>=1 is equivalent to xi=0 in L_det; xi options (0,-thetabar), (theta,-alphabar), (thetabar,0) with alphabar=sum alpha_i; the pi+ pbar n coupling scales as sin(thetabar+xi) and vanishes for xi=-thetabar; c3 gives no CP-odd charged-pion coupling; the subvolume EFT supports xi=-alphabar. Checks: the three xi lists agree with each other and with the det term; the printed DV log-term sign is not invariant under the stated rules (U vs U^dagger); the eta' formula gives m^2, not m; the S formula holds at the minimum for all angles except m_u=m_d, Theta=pi, and the first quadrant only fixes arcsin branches; q normalization and integer Delta n_1 are convention or assumption dependent."
+stage1_sha256: d84b3addebd69b9e321e4ae8b0bde0e66c5f58ae3bbf937021cfae8b47680465
+stage1_locked_at: "2026-12-14T10:32:37Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T10:32:44Z"
+edge_cases_tested: |-
+  - Blind extraction: Stage 1 was done by a context-free subagent that saw only lit-slice copies of reply_to_recents.tex L71-L167 and clearingcomment.tex L169-L265, the task's full assigned ranges. Its back-translation was locked verbatim, sha256 d84b3add...
+  - Disclosure: before the lock, the reviewer accidentally saw the one-line T001-04 commit message in a git log listing. The subagent never saw it.
+  - Stage 2: each of the 31 mathematical_summary fields was compared with the blind extraction. ./leanhep-cli lit verify passes.
+  - Sign conventions:
+    - With L_QCD contains -psibar M P_R psi and U ~ psibar P_R psi, U -> e^{2 i beta} U.
+    - The det term then needs xi -> xi + 2 N_f beta, like theta, so the option lists (0, -thetabar), (theta, -alphabar) and (thetabar, 0) are mutually consistent across the three bases (EQ-05/09/10, ASSUMP-03).
+    - The invariant theta + arg det M of ASSUMP-03 was checked at N_f = 2, beta = pi/8.
+  - Summary back-reconstruction at non-trivial inputs:
+    - CLAIM-05 at phi_i = 0, phi_f = pi/2 gives displacements pi/2 + 2 pi n, matching L159.
+    - EQ-10 follows from EQ-09 by the rotation beta = alphabar/(2 N_f).
+    - EQ-16 matches Pi^tr = Pi - theta^tr g B/(8 pi^2) at L120.
+    - EQ-11 matches (-1)^(-N_f k) e^{-i alphabar k} at L259.
+    - EQ-06's formula matches L207. The equality m_u sin(thetabar/2 + phi_u) = m_d sin(thetabar/2 + phi_d) is exact at any stationary point, and only the right-hand side is approximate.
+  - Degenerate inputs: for positive m_u, m_d, LIMIT-02's nonvanishing radicand fails exactly at m_u = m_d with cos(xi + thetabar) = -1, the Dashen point treated in T001-17.
+  - Large-N_c Lagrangian (L225): with U = e^{i Phi}, (i/2) q Tr[log U - log U^dagger] = -q Tr Phi. It shifts by -2 N_f beta q, and -theta q also shifts by -2 N_f beta q, so the printed sum is not invariant under the stated rules (L229).
+summary: |-
+  Certified T001-04. Its 31 claims.yaml entries are faithful to the pinned sources, with one omission in LIMIT-08 noted below:
+  - 15 from Ai:2024cnp reply_to_recents.tex (L77-L164);
+  - 16 from Ai:2025quf clearingcomment.tex (L177-L261).
+
+  All verbatim excerpts verify against sources.lock.json. Line ranges are correct, kinds and cross-links are sound apart from the notes below, and every status is honestly `extracted`. EQ-06 became `extended` only later, through T001-17.
+
+  An independent blind extraction of both ranges agrees with every mathematical_summary, and the wording avoids the available overclaims:
+  - EQ-05 names "the two assignments discussed", although spurion rules alone allow xi = theta + f(thetabar);
+  - CLAIM-05 speaks of rotor "lifted displacements" phi_f - phi_i + 2 pi n, not winding numbers;
+  - the xi lists of EQ-05, EQ-09 and EQ-10 are mutually consistent with ASSUMP-03.
+
+  Non-blocking:
+  - Notable coverage gaps (not exhaustive; also e.g. reply_to_recents.tex L161 and L166, clearingcomment.tex L220, L249 and L251):
+    - the large-N_c (DV) Lagrangian, L222-L226;
+    - the theta^tr = theta / parity-eigenstate claim, L137-L141;
+    - the theta-free Yang-Mills path integral, L145-L151.
+  - L218: the eta' mass remark is covered only in the CLAIM-02 notes (from T001-17), and the c_3 field-redefinition claim stays `extracted`.
+  - LIMIT-08 (kind validity_limit, L164) records a counterfactual, a restricted boundary gauge group, rather than a limit on the authors' own claims. Its summary omits the authors' verdict at L166 that this restriction would manifestly break gauge and Lorentz invariance.
+  - EQ-05 could link ASSUMP-03, and CLAIM-01 could link LIMIT-01; by the reviewer's derivation, CLAIM-01's (thetabar + xi) form is the small-angle reading of a leading-order coupling proportional to sin(thetabar + xi)/R.
+
+  Paper anomaly proposed: the printed log-term sign at L225 is inconsistent with the paper's own U convention.
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: arossia94
+  model: claude-opus-5-5
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T10:43:17Z"
+paper_anomaly_id: ANOM-001-05
