@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-14T00:50:28Z`
+- **Last Generated:** `2026-12-14T00:59:08Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Formal Claims, Definitions & Extensions | 22 |
 | Proved / Partially Proved Claims (Pending Audit) | 1 |
 | Adversarially Audited / Extended Claims | 2 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `14 / 11 / 0 / 6` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `14 / 12 / 0 / 6` |
 
 ## 2. Locked Literature Sources
 
@@ -172,6 +172,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`R001-12`](tasks/R001-12.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-12.yaml`](reviews/R001-12.yaml), [`R001_12.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_12.lean) | — |
 | [`R001-13`](tasks/R001-13.yaml) | `review` | `micro` | ⚪ Open | [`R001-13.yaml`](reviews/R001-13.yaml), [`R001_13.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_13.lean) | — |
 | [`R001-14`](tasks/R001-14.yaml) | `review` | `micro` | ⚪ Open | [`R001-14.yaml`](reviews/R001-14.yaml), [`R001_14.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_14.lean) | — |
+| [`R001-15`](tasks/R001-15.yaml) | `review` | `micro` | ⚪ Open | [`R001-15.yaml`](reviews/R001-15.yaml), [`R001_15.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_15.lean) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
 | [`T001-02`](tasks/T001-02.yaml) | `literature` | `micro` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
 | [`T001-03`](tasks/T001-03.yaml) | `literature` | `standard` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
@@ -186,7 +187,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-12`](tasks/T001-12.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`RotorAndChiralEFT.lean`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean) | — |
 | [`T001-13`](tasks/T001-13.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`LimitNoncommutativityModel.lean`](../../LeanHEP/Topics/StrongCP/Extensions/LimitNoncommutativityModel.lean) | — |
 | [`T001-14`](tasks/T001-14.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`SubleadingRootOfUnityRatio.lean`](../../LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean) | — |
-| [`T001-15`](tasks/T001-15.yaml) | `extension` | `standard` | ⚪ Open | [`T001_15.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_15.lean) | — |
+| [`T001-15`](tasks/T001-15.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_15.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_15.lean) | — |
 | [`T001-16`](tasks/T001-16.yaml) | `extension` | `standard` | ⚪ Open | [`T001_16.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_16.lean) | — |
 | [`T001-17`](tasks/T001-17.yaml) | `extension` | `standard` | ⚪ Open | [`T001_17.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean) | — |
 
@@ -210,6 +211,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-14T00:54:13Z` | `T001-15` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | Formalized and proved with 0 sorryAx in T001_15.lean: exact odd-root-of-unity classification and density of phaseWindowSum = 0, strict non-vanishing of M_2 and M_1/M_2 = -i tan(theta/2) on the failure locus, universal iterated limit 1 of the derivative ratio A_N, dense non-convergence (1 - 2i tan(theta/2) vs 1) of the shifted ratio B_N for all odd q >= 3, and the theta + pi shift for the sign-flipped regime. |
 | `2026-12-13T22:25:22Z` | `T001-14` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | Formalized fixed-cutoff x -> infty limits of shiftedRatio at w = exp(2*pi*i/3) under explicit SubleadingSectorAsymptotic hypotheses (b_n -> 1, x*(b_n - 1) -> -n^2/2): proved limits equal 1 for N = 3k and 3k+2, and 1 - 2*i*sqrt(3) for N = 3k+1 (where the leading phase sum vanishes and subleading denominator is (2k+1)/2 != 0), hence no outer N -> infty iterated limit exists, with concrete non-vacuity witness toyBesselModel and zero sorryAx. |
 | `2026-12-13T21:45:36Z` | `R001-10` | `review` | `complete` | @philip-soerensen-physics | `claude-opus-5-5` (`max`) | [Review CERTIFIED on T001-10] Certified T001-10: rotor_finite_beta_integral_eq_and_tendsto_zero is sound, axiom-clean, non-vacuous and honestly scoped: it proves the exact cancellation of the 1/(4π²m) contact term, giving Δn²/β for every β ≠ 0, and the vanishing limit at fixed winding sector Δn as β → ∞, with the statement unchanged from the task spec. The τ-integral is encoded definitionally and only the periodic case φ₊−φ₋ = 2πΔn of Ai:2025quf#EQ-02 is stated, so statement_ready is accurate; the witness adds the general-offset identity (φ₊−φ₋)²/(4π²β). Non-blocking note: the EQ-02 mathematical_summary gives only the periodic Δn²/β → 0 form and omits the general formula and the paper's caveat that this finite-β integral is not the vacuum-correlator definition of the susceptibility. |
 | `2026-12-13T20:18:33Z` | `R001-08` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-08] Certified T001-08: fixed_cutoff_infinite_volume_theta_independent is sound, axiom-clean, non-vacuous, and honestly scoped to a fixed cutoff N with nonzero phaseWindowSum (leaving the outer N -> infty limit and mass derivatives open, with Ai:2022htq#EQ-03 accurately kept at statement_ready). |
