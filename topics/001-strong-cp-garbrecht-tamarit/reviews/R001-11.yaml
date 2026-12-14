@@ -1,0 +1,58 @@
+review_task_id: R001-11
+reviewed_task_id: T001-11
+reviewed_track: proof
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Defs (x/0=0): F1(m)=1/(4pi^2 m); F2(m,b,x)=-1/(4pi^2 b m)+(x/b)^2/(4pi^2); F3(m,b,n)=F1(m)+b*F2(m,b,2pi n); F4=-c^2 B(mu1 cos(a/2+pu)+mu2 cos(a/2+pd))-2 lam c^4 cos(xi-pu-pd). Thm1: for real m!=0, integer n: F3(m,b,n)=n^2/b for all real b!=0, hence F3->0 as b->+inf. F1(m) cancels exactly; m!=0 is unnecessary (identity holds for every m); integrality of n unused; at b=0 the identity fails for m!=0 because F3(m,0,n)=F1(m) by x/0=0. Thm2: for real m>0, FIXED real L, integer n: F1(m)+L*F2(m,b,2pi n)->F1(m) as b->+inf, and F1(m)>0. Trivial: F2(m,b,2pi n)=-1/(4pi^2 m b)+n^2/b^2->0 times a fixed L; the limit holds for every real m; m>0 is used only for the positivity conjunct, which is independent of b, L, n. Exactly, the expression equals F1(m)(1-L/b)+L n^2/b^2: with L=cb it tends to (1-c)F1(m) (c=1 is Thm1, limit 0); with L=b^p to F1(m) if p<1, 0 if p=1, -inf if p>1. Convergence is not uniform in L, iterated limits differ and the joint (b,L) limit does not exist; Thm2 says nothing when L grows with b. Thm3: if B,mu1,mu2,lam>=0 (c,a arbitrary), then at xi=-a the point pu=pd=-a/2 is a global minimizer of F4 over all real (pu,pd), min value -c^2 B(mu1+mu2)-2 lam c^4; the second conjunct a-a/2-a/2=0 is a ring tautology. Only the slice xi=-a, where all cosines can be 1 at once, is covered; no uniqueness (minimizer is unique mod 2pi iff c!=0 and at least two of B mu1, B mu2, lam are >0; c=0 gives F4=0); nothing for xi!=-a; sign hypotheses are sufficient, not necessary (only B mu1, B mu2, lam c^4>=0 is used); with lam<0 the point can be a maximizer. No sorry, axioms or structure fields."
+stage1_sha256: 6de6ca0a5ac0039af3b81d3f9811f00699e3dc6a73088dcaaff9a9048df60b05
+stage1_locked_at: "2026-12-14T14:20:30Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T14:20:30Z"
+edge_cases_tested: |-
+  - Blind Stage 1: a context-free subagent back-translated the anonymised module (RotorAndChiralEFT.lean, three theorems). Its text was locked verbatim, sha256 6de6ca0a...
+  - Disclosure: before the lock, the reviewer had seen the one-line T001-11 commit message in a git log listing earlier in the session, and had read RotorAndChiralEFT.lean while working on T001-17. The subagent saw neither.
+  - Statement integrity: in git diff 5582e98..82a7b25 the signature of rotor_correlator_limit_first_susceptibility_pos is unchanged; only `sorry` became a proof, and docstrings changed.
+  - Junk values: rotorContactSusceptibility 0 = 1/0 = 0, so positivity needs m > 0. rotorSmoothTerm m 0 x = 0, but the atTop limit never uses beta = 0. For m <= 0 the limit still holds (witness r001_11_limit_any_m) and only positivity fails.
+  - Degenerate inputs: L = 0 gives a constant sequence, and Delta n = 0 still converges.
+  - Non-vacuity (witness): at m = L = Delta n = 1 the theorem applies, the limit is 1/(4 pi^2) > 0, and E(beta = 1) = 1 differs from the limit.
+  - Scope (witness):
+    - for m != 0 and beta != 0, exact ray formula E(beta, c beta) = (1 - c)/(4 pi^2 m) + c Delta n^2/beta, with ray limit (1 - c)/(4 pi^2 m);
+    - for m > 0, no joint (beta, L) limit;
+    - for m > 0, with L first at fixed beta > max 0 (4 pi^2 m Delta n^2), rotorSmoothTerm < 0 and E -> -infinity.
+  - Kernel: the theorem and all seven witness theorems depend only on propext, Classical.choice and Quot.sound.
+  - Status: EQ-01 statement_ready, with notes "Deriving the distributional identity remains separate". This is accurate.
+summary: |-
+  Certified T001-11. rotor_correlator_limit_first_susceptibility_pos is sorry-free and depends only on propext, Classical.choice and Quot.sound. Its statement is unchanged from topic creation (5582e98); T001-11 supplied the proof and rewrote the docstrings.
+
+  What it proves: for m > 0, a fixed real multiplier L and integer Delta n,
+    rotorContactSusceptibility m + L * rotorSmoothTerm m beta (2 pi Delta n) -> 1/(4 pi^2 m) as beta -> +infinity,
+  and 1/(4 pi^2 m) > 0.
+
+  The docstrings, the public summary and the EQ-01 notes all state the fixed-window, fixed-winding scope. EQ-01 stays statement_ready, which is accurate: the distributional correlator enters only through the given contact and smooth terms.
+
+  Non-blocking:
+  - The limit conjunct holds for every real m (witness r001_11_limit_any_m; at m = 0 because 1/0 = 0). m > 0 is needed only for positivity.
+  - The limit is elementary (a fixed L times a vanishing term) and is not uniform in L. The witness proves:
+    - for m != 0, along L = c beta the expression tends to (1 - c)/(4 pi^2 m), and c = 1 is exactly T001-10's finite-beta integral;
+    - for m > 0, the joint limit in (beta, L) does not exist;
+    - for m > 0, sending L -> infinity first, at fixed beta > max 0 (4 pi^2 m Delta n^2), gives -infinity.
+    So the beta-first order is essential, as the paper argues.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_11.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_11.r001_11_nonvacuity
+  - LeanHEP.Topics.StrongCP.Audits.R001_11.r001_11_limit_any_m
+  - LeanHEP.Topics.StrongCP.Audits.R001_11.r001_11_ray_eq
+  - LeanHEP.Topics.StrongCP.Audits.R001_11.r001_11_ray_tendsto
+  - LeanHEP.Topics.StrongCP.Audits.R001_11.r001_11_ray_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_11.r001_11_no_joint_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_11.r001_11_window_first_tendsto_atBot
+reviewer:
+  github: arossia94
+  model: claude-opus-5-5
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T14:25:10Z"
