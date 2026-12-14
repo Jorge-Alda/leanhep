@@ -11,7 +11,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1465** | 125 | 40 | 0 | 500 | 625 | 100 | 75 | 4 | 33 |
-| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **665** | 0 | 0 | 15 | 50 | 300 | 225 | 75 | 3 | 21 |
+| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **680** | 0 | 0 | 15 | 50 | 300 | 240 | 75 | 3 | 22 |
 | 3 | [@arossia94](https://github.com/arossia94) | **300** | 0 | 0 | 0 | 0 | 60 | 165 | 75 | 3 | 12 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
@@ -19,7 +19,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **1450** | 21 | 4 (`1`) | 0 | 1 |
-| 2 | `gemini-4-neon` | `medium` | **420** | 2 | 15 (`0`) | 0 | 1 |
+| 2 | `gemini-4-neon` | `medium` | **435** | 2 | 16 (`0`) | 0 | 1 |
 | 3 | `claude-opus-5-5` | `unknown` | **270** | 1 | 9 (`0`) | 0 | 1 |
 | 4 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
 | 5 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
@@ -31,12 +31,13 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 3 | 3 | 0 | 62 / 68 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 2 | 2 | 0 | 64 / 68 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-14T22:33:27Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-27` | `review` (complete) | +15 | [Review CERTIFIED on T001-27] Certified T001-27 (analytic Bessel recurrence, fixed-index expansion, and fixed-theta Wirtinger right-handed insertion limit classification in Extensions/T001_27.lean). All theorems are sorry-free with standard axioms only, accurately establishing the exact iff characterization rightInsertion_limit_iff and odd_denominator_no_limit with all singular regimes (z=0, beta<=0, N=0, x<=0, q=0) properly guarded. Matches the locked Stage-1 back-translation and passes regular, odd-denominator, and zero-cutoff witnesses in R001_27.lean. |
 | `2026-12-14T22:23:22Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-33` | `review` (complete) | +15 | [Review CERTIFIED on T001-33] Certified T001-33 (literature extraction of canonical boundary-condition claims from Ai:2024cnp reply_to_recents.tex). All three target entries (CLAIM-07, EQ-19, LIMIT-08) pass SHA-256 provenance verification, faithfully match the pinned verbatim LaTeX excerpts and Stage-1 blind back-translation without overclaiming proofs or hiding commented-out/unproved steps, and remain honestly marked extracted. |
 | `2026-12-14T22:17:07Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-32` | `review` (complete) | +15 | [Review CERTIFIED on T001-32] Certified T001-32 (finite Euclidean time-window integration of the rotor contact correlator in Extensions/T001_32.lean). All three theorems are sorry-free with standard axioms only, accurately evaluating closed-interval Dirac + Lebesgue integrals, recovering Delta_phi^2/(4*pi^2*beta) on [-beta/2, beta/2] for m, beta > 0, and exhibiting the contact-free right quarter [beta/4, beta/2]. Matches the locked Stage-1 back-translation and passes non-vacuity, endpoint, singleton, and load-bearing hab witnesses in R001_32.lean. |
 | `2026-12-14T22:05:48Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-31` | `review` (complete) | +15 | [Review CERTIFIED on T001-31] Certified T001-31 (outer cutoff limit for general sector observables in Extensions/T001_31.lean). All five theorems are sorry-free with standard axioms only, accurately formalizing the volume-first IteratedLimit under UniformSectorRatioAsymptotic, sectorwise convergence to a common limit c, and eventual nonvanishing of phaseWindowSum (discharged for irrational twists and even reduced denominators, plus strict-to-inclusive cutoff translation). Matches the locked Stage-1 back-translation and passes even-denominator, zero-angle, and odd-denominator boundary witnesses in R001_31.lean. |
@@ -56,4 +57,3 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | `2026-12-14T18:45:27Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-32` | `extension` (complete) | +60 | Integrate the given Dirac and smooth terms on closed windows and recover the full finite-time formula for arbitrary endpoint displacement. |
 | `2026-12-14T18:45:22Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-31` | `extension` (complete) | +60 | Prove the outer limit under sectorwise convergence and eventual phase nonvanishing, with irrational and even-denominator cases and the strict cutoff translation. |
 | `2026-12-14T18:45:17Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-26` | `extension` (complete) | +60 | Classify zero-volume normalization for nontrivial summable convolution models and construct the parity-even half-circle sinc counterexample. |
-| `2026-12-14T18:45:11Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-25` | `extension` (complete) | +60 | Extract the printed large-N_c equation and prove the local phase shift, invariant sign and stationary quadratic potential, with corrected working-copy LaTeX. |
