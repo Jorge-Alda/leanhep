@@ -391,9 +391,31 @@ items:
     mathematical_summary: "Line 258 prints a winding term minus a divergence. The finite rule at L253 mixes conventions. Using the transition of L194–195 and L204 gives the winding plus i/(8π²) times the displayed integrated divergence in the same orientation."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
-    notes: "ANOM-001-09 exhibits a shift of −1/2 at winding zero under the printed rule and zero using A′ = U⁻¹ A U + i U⁻¹ dU. Apply the same convention at L389. See notes/ANOM-001-09.md and reports/ANOM-001-09.tex."
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.counterexample
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.shift
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.derivative_coeff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.cubic_coeff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.integral_fx_sq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.example_divergence_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.transgression
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.div_flux
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.curl_adjoint
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.maurer_cartan
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.transition_flux
+    notes: "ANOM-001-09 exhibits a shift of −1/2 at winding zero under the printed rule and zero using A′ = U⁻¹ A U + i U⁻¹ dU. Apply the same convention at L389. See notes/ANOM-001-09.md and reports/ANOM-001-09.tex. T001-29 proves the two density coefficients, the integral, and both shifts for a periodic SU(2) family. For 2×2 matrices the corrected local shift uses the plus sign on the exact form."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -416,9 +438,13 @@ items:
       - "Ai:2024vfa#ASSUMP-04"
       - "Ai:2024vfa#ASSUMP-05"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
-    notes: "The quantization argument uses the corrected finite transformation in ANOM-001-09. This leaves the abstract winding-shift hypothesis in the parity calculation unchanged."
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.periodic_shift
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.periodic_divergence
+    notes: "The quantization argument uses the corrected finite transformation in ANOM-001-09. This leaves the abstract winding-shift hypothesis in the parity calculation unchanged. T001-29 proves the normalized shift equals the winding integral for 2×2 matrix fields under differentiability, equal mixed partials of U, integrability and matching normal flux. Integrality of the degree and the four-dimensional charge argument remain outside this result."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
