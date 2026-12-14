@@ -1,0 +1,27 @@
+{
+  "id": "20261214T203105Z_Jorge-Alda_R001-21_4d069c",
+  "task_id": "R001-21",
+  "reviewed_task_id": "T001-21",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-21] Certified T001-21 (proof of primed_parity_relations in PhysicalParityEigenstates.lean). The sorry-free proof establishes both equivalences — HiddenParityEigenstate d theta_eff Psi (sigma * exp(i * theta_eff)) <-> (forall A, Psi'(U(P A)) = sigma * Psi' A) <-> (forall A, Psi'(P A) = sigma * Psi'(U A)) — for nonzero Psi and involutive spatial parity P, via shifted_iff and U^-1 = P o U o P. Matches the locked Stage-1 blind back-translation and Ai:2024vfa#EQ-03 (torus.tex L810-816), uses only standard axioms, keeps claims.yaml statuses honest, and passes non-vacuity, sigma not in {1,-1} rejection, and load-bearing hne/hP counterexample witnesses in R001_21.lean.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-21.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_21.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 6,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 108,
+  "created_at": "2026-12-14T20:31:05Z"
+}
