@@ -1,0 +1,13 @@
+id: T001-35
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Analyze two-flavour nucleon-pion mass-spurion couplings under chiral field redefinition (Ai:2025quf#EQ-07, #EQ-08, #CLAIM-01, #CLAIM-02)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: 155
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2025quf/claims.yaml
+instructions: "Formalize the 2x2 matrix algebra for the nucleon mass-spurion operators c_1, c_2 (EQ-07), and c_3 (EQ-08) under the chiral field redefinition U = u^2, N = (u^dagger P_L + u P_R) N' around the diagonal condensate vacuum U_0 = diag(exp(i varphi_u), exp(i varphi_d)) (CLAIM-01, CLAIM-02): (1) Compute the exact charged-pion (pi^+ p_bar n) CP-odd coupling from c_1, c_2, and c_3 after the field redefinition, distinguishing the exact trigonometric dependence on theta_bar + xi (and the mass-ratio factor) from the small-angle approximation; (2) Determine the exact conditions on (xi, theta_bar, m_u, m_d) under which the CP-odd charged-pion coupling vanishes for c_1, c_2, and c_3 individually and jointly, and determine whether the same field redefinition removes the c_3 interaction."

@@ -1,0 +1,13 @@
+id: T001-39
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Formalize kernel invariance under commuting time-evolution and symmetry operators (Ai:2024vfa#CLAIM-03)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-12k
+status: open
+github_issue: 159
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_39.lean
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024vfa/claims.yaml
+instructions: "Formalize the abstract operator/subspace content of Ai:2024vfa#CLAIM-03: (1) For linear operators H and a family {Q_i} on a vector space (and commuting evolution operators U(t)), prove that [H, Q_i] = 0 preserves the joint kernel Inter_i ker Q_i under H, polynomials in H, and commuting U(t); (2) Analyze the case where Q = G - S includes a nonzero boundary/surface term S, and exhibit an explicit finite-dimensional counterexample where [H, Q] = 0 does not preserve ker G when S != 0."

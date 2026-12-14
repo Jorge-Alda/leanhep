@@ -1,0 +1,13 @@
+id: T001-40
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Formalize rotor lifted-displacement winding classes for fixed endpoints (Ai:2024cnp#CLAIM-05)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-12k
+status: open
+github_issue: 160
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_40.lean
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
+instructions: "Formalize the topological winding-class structure of 1D rotor paths between fixed circle endpoints (Ai:2024cnp#CLAIM-05): (1) For continuous lifts gamma : [t_i, t_f] -> Real of S^1-valued trajectories with fixed endpoint angles phi_i, phi_f modulo 2*pi, prove that the set of possible lifted displacements gamma(t_f) - gamma(t_i) is exactly {phi_f - phi_i + 2*pi*n | n : Int}, so any two lifts differ by an integer multiple of 2*pi; (2) Contrast this with continuous real-valued paths having unconstrained boundary values (modeling open finite-volume boundary flux), where the integrated density can take arbitrary real values rather than a discrete 2*pi*Z coset."

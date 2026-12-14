@@ -1,0 +1,13 @@
+id: T001-34
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Classify U(1)_A spurion-invariant determinant phases across mass bases (Ai:2025quf#EQ-04, #EQ-05, #EQ-09, #EQ-10)"
+track: extension
+budget_tier: micro
+estimated_tokens: 8k-16k
+status: open
+github_issue: 154
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2025quf/claims.yaml
+instructions: "Formalize the U(1)_A chiral rotation action on (theta, alpha_bar, xi) with theta_bar = theta + alpha_bar (Ai:2025quf#ASSUMP-03, #EQ-04, #EQ-05, #EQ-09, #EQ-10): (1) Classify all functions xi(theta, alpha_bar) that transform as xi -> xi + 2*N_f*beta under theta -> theta + 2*N_f*beta, alpha_bar -> alpha_bar - 2*N_f*beta, and test whether spurion invariance uniquely fixes xi or leaves an arbitrary function of theta_bar undetermined; (2) Verify how the two candidate assignments {theta, -alpha_bar} map under basis rotations to the real-mass basis (alpha_bar = 0) and the rotated-mass basis (theta = 0), and verify consistency with the det U / det U^dagger coefficients in EQ-04."

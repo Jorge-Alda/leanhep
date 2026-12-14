@@ -1,0 +1,13 @@
+id: T001-36
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Classify multiplicative sector weights on Z with and without unit-modulus constraints (Ai:2024cnp#EQ-10)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-12k
+status: open
+github_issue: 156
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_36.lean
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
+instructions: "Formalize the functional equation f(k + l) = f(k) * f(l) for f : Int -> Complex (Ai:2024cnp#EQ-10, #ASSUMP-05): (1) Classify all solutions f : Int -> Complex (including the identically-zero solution and exponential solutions c^k for c != 0); (2) Determine the exact subset of solutions satisfying ||f k|| = 1 for all k (or ||f 1|| = 1 with f 0 != 0), proving equivalence to exists theta : Real, forall k : Int, f k = exp(I * k * theta) and characterizing uniqueness of theta mod 2*pi; (3) Exhibit explicit non-unit-modulus multiplicative solutions when #ASSUMP-05 is dropped."

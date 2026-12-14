@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-14T23:38:21Z`
+- **Last Generated:** `2026-12-14T23:40:05Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Formal Claims, Definitions & Extensions | 24 |
 | Proved / Partially Proved Claims (Pending Audit) | 15 |
 | Adversarially Audited / Extended Claims | 6 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `0 / 0 / 0 / 68` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `7 / 0 / 0 / 68` |
 
 ## 2. Locked Literature Sources
 
@@ -230,6 +230,13 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-31`](tasks/T001-31.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T001_31.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_31.lean) | — |
 | [`T001-32`](tasks/T001-32.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T001_32.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_32.lean) | — |
 | [`T001-33`](tasks/T001-33.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
+| [`T001-34`](tasks/T001-34.yaml) | `extension` | `micro` | ⚪ Open | [`T001_34.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_34.lean), [`claims.yaml`](literature/Ai_2025quf/claims.yaml) | — |
+| [`T001-35`](tasks/T001-35.yaml) | `extension` | `standard` | ⚪ Open | [`T001_35.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_35.lean), [`claims.yaml`](literature/Ai_2025quf/claims.yaml) | — |
+| [`T001-36`](tasks/T001-36.yaml) | `extension` | `micro` | ⚪ Open | [`T001_36.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_36.lean), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
+| [`T001-37`](tasks/T001-37.yaml) | `extension` | `standard` | ⚪ Open | [`T001_37.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_37.lean), [`claims.yaml`](literature/Ai_2022htq/claims.yaml), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
+| [`T001-38`](tasks/T001-38.yaml) | `extension` | `micro` | ⚪ Open | [`T001_38.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_38.lean), [`claims.yaml`](literature/Ai_2024vfa/claims.yaml), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
+| [`T001-39`](tasks/T001-39.yaml) | `extension` | `micro` | ⚪ Open | [`T001_39.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_39.lean), [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
+| [`T001-40`](tasks/T001-40.yaml) | `extension` | `micro` | ⚪ Open | [`T001_40.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_40.lean), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
 
 ## 5. Independent Adversarial Reviews
 

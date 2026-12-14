@@ -1,0 +1,14 @@
+id: T001-38
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Formalize momentum-shift unitary conjugation and Bloch winding transformation (Ai:2024vfa#EQ-08, #EQ-10, #EQ-12..#EQ-14, Ai:2024cnp#EQ-16)"
+track: extension
+budget_tier: micro
+estimated_tokens: 8k-16k
+status: open
+github_issue: 158
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024vfa/claims.yaml
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
+instructions: "Formalize an abstract algebraic/operator model of the canonical momentum shift and basis change (Ai:2024vfa#EQ-08, #EQ-10, #EQ-12, #EQ-13, #EQ-14, Ai:2024cnp#EQ-16): (1) Given a derivation/gradient operator D on wave functionals and a real functional W, prove that conjugation by exp(-i*c*W) shifts D by -i*c*D(W), preserving canonical commutation relations with multiplication operators and removing a magnetic shift (theta - theta_Pi)*D(W) iff c = theta - theta_Pi; (2) Prove the equivalence between the covariant gauge-direction constraint in the original basis (EQ-14) and vanishing gauge derivative in the diagonal basis (EQ-13); (3) For a winding shift U with W(U A) = W A + 1, prove that Psi(U^n A) = exp(i*n*theta)*Psi A for all n : Int iff A |-> exp(-i*theta*W A)*Psi A is U-invariant (EQ-10)."
