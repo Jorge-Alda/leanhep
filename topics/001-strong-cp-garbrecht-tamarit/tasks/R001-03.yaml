@@ -1,0 +1,24 @@
+id: R001-03
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-03
+excluded_reviewers:
+  - philip-soerensen-physics
+excluded_models:
+  - gpt-6-3-astra
+title: "Blind adversarial review of `T001-03` (Digest dilute instanton gas zero-mode propagator & cluster decomposition in Ai:2024cnp)"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 51
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-03.yaml
+instructions: |-
+  Independent blind adversarial audit of `T001-03` (`track: literature`).
+  Excluded original author(s): @philip-soerensen-physics.
+  Excluded exact model(s): gpt-6-3-astra (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-03 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R001-03 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Reconstruct formulas from `mathematical_summary` alone at a non-trivial input (non-zero endpoint offset, shifted window, sign convention) and compare against the pinned LaTeX excerpt.
+  4. Submit via `./leanhep-cli review submit R001-03 --verdict <certified|fault_found> ...`.

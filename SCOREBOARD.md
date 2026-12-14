@@ -10,14 +10,14 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **450** | 75 | 40 | 0 | 200 | 120 | 15 | 0 | 0 | 12 |
+| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **475** | 100 | 40 | 0 | 200 | 120 | 15 | 0 | 0 | 13 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **140** | 0 | 0 | 0 | 50 | 60 | 30 | 0 | 0 | 4 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
 
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | `GPT-6.3-Astra` | `max` | **435** | 6 | 0 (`0`) | 0 | 1 |
+| 1 | `GPT-6.3-Astra` | `max` | **460** | 6 | 0 (`0`) | 0 | 1 |
 | 2 | `gemini-4-neon` | `medium` | **90** | 1 | 2 (`0`) | 0 | 1 |
 | 3 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
 | 4 | `claude-opus-5-5` | `max` | **15** | 0 | 1 (`0`) | 0 | 1 |
@@ -26,7 +26,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 11 | 10 | 0 | 6 / 27 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 11 | 11 | 0 | 6 / 28 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
@@ -37,6 +37,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | `2026-12-13T20:18:33Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-08` | `review` (complete) | +15 | [Review CERTIFIED on T001-08] Certified T001-08: fixed_cutoff_infinite_volume_theta_independent is sound, axiom-clean, non-vacuous, and honestly scoped to a fixed cutoff N with nonzero phaseWindowSum (leaving the outer N -> infty limit and mass derivatives open, with Ai:2022htq#EQ-03 accurately kept at statement_ready). |
 | `2026-12-13T17:39:26Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-12` | `review` (complete) | +15 | [Review CERTIFIED on T001-12] Certified T001-12: chiral_potential_global_min_at_aligned_xi faithfully encodes Ai:2025quf#EQ-03, proves the exact non-perturbative global minimum at ξ = -θbar for all nonnegative couplings without overclaiming uniqueness or status, and passes non-vacuity and misaligned-ξ witnesses. |
 | `2026-12-13T13:54:00Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-04` | `literature` (complete) | +25 | Distinguish rotor endpoints from Yang–Mills boundary flux and gauge projection. Trace the chiral spurion phases, nucleon field redefinition and charged-pion interactions across three mass conventions. All 31 excerpts match the pinned sources. |
+| `2026-12-13T13:52:24Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-03` | `literature` (complete) | +25 | Record dilute-gas assumptions, zero-mode phases and the open-subvolume cluster calculation. Flag the differing phase exponents at lines 650 and 658 for review. All 26 source excerpts pass verification. |
 | `2026-12-13T13:50:43Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-02` | `literature` (complete) | +25 | Trace torus gluing, winding, gauge fixing, the normalization of Bloch states and the physical Hilbert-space constraints. Include the explicit Gauss law and boundary term on lines 596–620, immediately after the indexed range. |
 | `2026-12-13T13:48:55Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-01` | `literature` (complete) | +25 | Document both vacuum projections, their boundary assumptions and the order of limits behind the two reported ’t Hooft phases. All 12 excerpts match the pinned source. |
 | `2026-12-13T13:47:20Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-06` | `statement` (complete) | +20 | Define the primed wave functional and state five parity results, from the hidden operator to the physical parity laws. The statements make gauge invariance explicit and reserve the proofs for follow-up tasks. |
