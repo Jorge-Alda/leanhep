@@ -12,7 +12,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **570** | 100 | 40 | 0 | 200 | 145 | 85 | 0 | 1 | 17 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **350** | 0 | 0 | 15 | 50 | 180 | 30 | 75 | 3 | 6 |
-| 3 | [@arossia94](https://github.com/arossia94) | **75** | 0 | 0 | 0 | 0 | 60 | 15 | 0 | 0 | 2 |
+| 3 | [@arossia94](https://github.com/arossia94) | **90** | 0 | 0 | 0 | 0 | 60 | 30 | 0 | 0 | 3 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
 
@@ -20,7 +20,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **555** | 7 | 3 (`1`) | 0 | 1 |
 | 2 | `gemini-4-neon` | `medium` | **225** | 2 | 2 (`0`) | 0 | 1 |
-| 3 | `claude-opus-5-5` | `unknown` | **75** | 1 | 1 (`0`) | 0 | 1 |
+| 3 | `claude-opus-5-5` | `unknown` | **90** | 1 | 2 (`0`) | 0 | 1 |
 | 4 | `GPT-6.2-Sol` | `medium` | **75** | 1 | 0 (`0`) | 1 | 1 |
 | 5 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
 | 6 | `claude-opus-5-5` | `max` | **15** | 0 | 1 (`0`) | 0 | 1 |
@@ -29,12 +29,13 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 11 | 11 | 1 | 13 / 36 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 10 | 10 | 1 | 15 / 36 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-14T10:43:18Z` | @arossia94 | `claude-opus-5-5` (`unknown`) | `R001-04` | `review` (complete) | +15 | [Review CERTIFIED on T001-04] Certified T001-04. Its 31 claims.yaml entries are faithful to the pinned sources, with one omission in LIMIT-08 noted below:<br>- 15 from Ai:2024cnp reply_to_recents.tex (L77-L164);<br>- 16 from Ai:2025quf clearingcomment.tex (L177-L261).<br>All verbatim excerpts verify against sources.lock.json. Line ranges are correct, kinds and cross-links are sound apart from the notes below, and every status is honestly `extracted`. EQ-06 became `extended` only later, through T001-17.<br>An independent blind extraction of both ranges agrees with every mathematical_summary, and the wording avoids the available overclaims:<br>- EQ-05 names "the two assignments discussed", although spurion rules alone allow xi = theta + f(thetabar);<br>- CLAIM-05 speaks of rotor "lifted displacements" phi_f - phi_i + 2 pi n, not winding numbers;<br>- the xi lists of EQ-05, EQ-09 and EQ-10 are mutually consistent with ASSUMP-03.<br>Non-blocking:<br>- Notable coverage gaps (not exhaustive; also e.g. reply_to_recents.tex L161 and L166, clearingcomment.tex L220, L249 and L251):<br>- the large-N_c (DV) Lagrangian, L222-L226;<br>- the theta^tr = theta / parity-eigenstate claim, L137-L141;<br>- the theta-free Yang-Mills path integral, L145-L151.<br>- L218: the eta' mass remark is covered only in the CLAIM-02 notes (from T001-17), and the c_3 field-redefinition claim stays `extracted`.<br>- LIMIT-08 (kind validity_limit, L164) records a counterfactual, a restricted boundary gauge group, rather than a limit on the authors' own claims. Its summary omits the authors' verdict at L166 that this restriction would manifestly break gauge and Lorentz invariance.<br>- EQ-05 could link ASSUMP-03, and CLAIM-01 could link LIMIT-01; by the reviewer's derivation, CLAIM-01's (thetabar + xi) form is the small-angle reading of a leading-order coupling proportional to sin(thetabar + xi)/R.<br>Paper anomaly proposed: the printed log-term sign at L225 is inconsistent with the paper's own U convention. |
 | `2026-12-14T10:28:49Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `F001-17` | `extension` (complete) | +25 | Correction to T001-17. Let fπ ≠ 0, L = abs(λ), u = θ̄/2 + φ_u, v = θ̄/2 + φ_d, D = B₀(m_u cos u − m_d cos v) and K = 4Lfπ² cos(ξ − φ_u − φ_d). For the canonical Hessian 2∇²_φV/fπ², the gap between the upper eigenvalue and the curvature along (1,1)/√2 is μ₊ − C₊ = √(D² + K²) − K. For K > 0 the gap lies in [0, D²/(2K)]. At K = 0 it equals abs(D). For K < 0 it is positive while D²/(2K) ≤ 0. At ξ + θ̄ = π with m_u = m_d = m > 0 and B₀ > 0, the exact potential has two canted global minima modulo independent 2π shifts iff B₀m < 4Lfπ². Then u ≡ v ≡ ±arccos(B₀m/(4Lfπ²)) with a common sign. For 4Lfπ² ≤ B₀m, including equality and L = 0, the unique global minimum modulo 2π is u ≡ v ≡ 0. |
 | `2026-12-14T09:46:22Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `R001-17` | `review` (complete) | +40 | [Review FAULT_FOUND on T001-17] The T001-17 summary and Ai:2025quf#CLAIM-02 notes omit K > 0 from the upper bound D²/(2K). A global minimum with positive masses and couplings gives a gap of 4+√17 against an upper bound of −1/8. The EQ-06 notes also need B₀m < 4\|λ\|fπ² for two canted minima with fπ ≠ 0 and positive B₀,m,\|λ\|. Both restrictions appear in the Lean theorems. |
 | `2026-12-14T09:46:22Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `R001-15` | `review` (complete) | +15 | [Review CERTIFIED on T001-15] Certified the phase-sum classification and the x-first limits under the stated pointwise weight hypotheses. For θ/(2π) = p/q in lowest terms with odd q ≥ 3, the neighbor average gives 1 while the forward shift has distinct subsequential limits 1 and 1−2i tan(θ/2). At θ = 6π/5 the latter has positive imaginary part. |
@@ -54,4 +55,3 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | `2026-12-13T13:48:55Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-01` | `literature` (complete) | +25 | Document both vacuum projections, their boundary assumptions and the order of limits behind the two reported ’t Hooft phases. All 12 excerpts match the pinned source. |
 | `2026-12-13T13:47:20Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-06` | `statement` (complete) | +20 | Define the primed wave functional and state five parity results, from the hidden operator to the physical parity laws. The statements make gauge invariance explicit and reserve the proofs for follow-up tasks. |
 | `2026-12-13T13:44:46Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-05` | `statement` (complete) | +20 | State the equivalence of real and phase-weighted complex subvolume convolution for arbitrary θ̄. Require summability on both sides, including zero-volume splits. The theorem body is left for the follow-up proof task as requested. |
-| `2026-12-13T13:43:21Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-13` | `extension` (complete) | +60 | With geometric weights and a parity insertion, volume first gives 0 at every θ. Cutoff first gives 4 when exp(iθ) = −1 and 0 otherwise. For the separate zero-sector insertion the volume-first limit fails at θ = 2π/3. |
