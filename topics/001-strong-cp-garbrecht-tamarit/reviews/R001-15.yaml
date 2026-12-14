@@ -1,0 +1,32 @@
+review_task_id: R001-15
+reviewed_task_id: T001-15
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Let z = exp(iθ), S = ∑ zⁿ and Mⱼ = ∑ nʲ zⁿ on −N ≤ n ≤ N. S vanishes exactly for z ≠ 1 with z^(2N+1) = 1. For θ/(2π) = p/q in lowest terms, q > 0, this requires and suffices that q > 1 divide 2N+1, giving N = qk+(q−1)/2 for odd q ≥ 3. No irrational, integer or reduced even denominator qualifies. The angles admitting some zero are dense. There z ≠ ±1, M₂ ≠ 0 and M₁/M₂ = −i tan(θ/2). Assume pointwise in n that bₙ,dₙ → 1 and x(bₙ−1), x(dₙ−1) tend respectively to −n²/2 and −(n²+c)/2 for constant complex c. Take x → +∞ first at fixed θ,N. B = ∑ zⁿ bₙ is eventually nonzero, even for S = 0 where xB → −M₂/2. Then (∑ zⁿ dₙ)/B tends to 1, also after N → ∞. This includes the neighbor average dₙ = (bₙ₋₁+bₙ₊₁)/2 with c = 1. The forward shift (∑ zⁿ bₙ₊₁)/B tends to 1 if S ≠ 0 and to 1−2i tan(θ/2) otherwise. Its outer limit is 1 if S never vanishes and fails for every reduced odd q ≥ 3 by two cofinal subsequences. Multiplying the phase by (−1)ⁿ translates θ by π. The imported example realizes both iterated results. No uniform or reversed limit is supplied."
+stage1_sha256: c9d6684d009678bc5c0a82a5990a1ec2bba7ecfee5645836b18f87dfc1054228
+stage1_locked_at: "2026-12-14T09:40:27Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T09:40:27Z"
+edge_cases_tested: "At θ = 6π/5, the inclusive window cancels at N = 5k+2. The strict |n| < C convention in CP_proceedings_arxiv.tex L151–159 gives C = 5k+3 for positive integer C. The Lean audit uses the same toy weights for both ratios, checks eventual denominator nonvanishing, and compares with N = 5k. For these toy weights the averaged numerator differs from the denominator by −S/(2x), so at S = 0 the ratio is exactly 1 provided the denominator is nonzero. At x = 0 and S = 0 both sums vanish. At θ = π/5 the ordinary sum never vanishes. The alternating sign shifts θ by π. At θ = π the sum is (−1)ᴺ, so the tangent pole never enters the zero branch. Integer and irrational θ/(2π) give no zeros either. At a zero the second moment is nonzero and the constant c in the derivative asymptotics drops out. With 55-digit Bessel evaluation at x = 10000, N = 2 and θ = 6π/5 the two ratios were about 0.999850 and 0.999850+6.154905i. The sign-flip theorem concerns the phase sum. The weight asymptotics are inputs. The certification covers the abstract ratios only."
+summary: Certified the phase-sum classification and the x-first limits under the stated pointwise weight hypotheses. For θ/(2π) = p/q in lowest terms with odd q ≥ 3, the neighbor average gives 1 while the forward shift has distinct subsequential limits 1 and 1−2i tan(θ/2). At θ = 6π/5 the latter has positive imaginary part.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_15.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_15.strict_window
+  - LeanHEP.Topics.StrongCP.Audits.R001_15.fifth_root_zeros
+  - LeanHEP.Topics.StrongCP.Audits.R001_15.strict_cutoff_zeros
+  - LeanHEP.Topics.StrongCP.Audits.R001_15.alternating_control
+  - LeanHEP.Topics.StrongCP.Audits.R001_15.positive_imaginary_part
+  - LeanHEP.Topics.StrongCP.Audits.R001_15.average_correction
+  - LeanHEP.Topics.StrongCP.Audits.R001_15.average_on_fifth_root
+  - LeanHEP.Topics.StrongCP.Audits.R001_15.paired_limits
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-14T09:46:22Z"
