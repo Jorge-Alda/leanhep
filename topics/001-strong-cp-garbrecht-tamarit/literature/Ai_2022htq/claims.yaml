@@ -295,7 +295,7 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:48:35Z"
-    notes: The comparison is the account in this paper. It does not independently establish a resolution of strong CP.
+    notes: "The comparison is the account in this paper. It does not independently establish a resolution of strong CP. ANOM-001-07 shows why matching from the stated full cutoff limit needs an additional restriction on the phase, even when the fixed-sector calculation is well defined."
   - id: "Ai:2022htq#LIMIT-01"
     kind: validity_limit
     title: Infinite Euclidean spacetime limit required for integer topological sectors
@@ -448,14 +448,14 @@ items:
         \frac{1}{\Omega}\int d^4 x\,\langle \bar\psi_i P_{L} \psi_i \rangle \equiv\lim_{N\rightarrow\infty}\lim_{\Omega\rightarrow\infty}\frac{\sum_{|\Delta n|<N}\int d^4x \langle \bar\psi_i P_{\rm L} \psi_i \rangle_{
       \Delta n}}{\Omega \sum_{|\Delta m|<N} Z_{\Delta m}} ={-}2\mc_i\,\partial_{\mc_i \mc^*_i} \beta(\mc_k \mc^*_k).
       \end{aligned}\end{align}
-    mathematical_summary: "The authors report theta-independent chiral correlators after the volume limit followed by the cutoff limit, with values -2 m_i^* d(beta)/d(|m_i|^2) and -2 m_i d(beta)/d(|m_i|^2)."
+    mathematical_summary: "The paper reports the right-handed limit −2 z̄ ∂β/∂|z|² and its conjugate for all phases. At fixed microscopic θ and positive differentiable β this inference fails at nontrivial odd-order phases because the mass derivative acts on the sector phase as well."
     assumptions:
       - "Ai:2022htq#ASSUMP-01"
       - "Ai:2022htq#ASSUMP-02"
     validity_limits:
       - "Ai:2022htq#LIMIT-01"
     formalization_status: statement_ready
-    notes: "The linked theorem treats one fixed inclusive cutoff. It assumes a common normalized observable limit, sector ratios tending to one at each fixed index, eventual nonvanishing of the zero-sector weight and a nonzero limiting phase sum. It does not derive the mass derivatives or take the outer cutoff limit. Applying large-positive-argument Bessel asymptotics here requires 2βΩ → +∞, for example at fixed β > 0. At θ̄ = 2π/3 the leading sum vanishes for inclusive cutoffs 3k + 1, corresponding to the strict cutoff 3k + 2 here."
+    notes: "The linked theorem treats one fixed inclusive cutoff. It assumes a common normalized observable limit, sector ratios tending to one at each fixed index, eventual nonvanishing of the zero-sector weight and a nonzero limiting phase sum. It does not derive the mass derivatives or take the outer cutoff limit. Applying large-positive-argument Bessel asymptotics here requires 2βΩ → +∞, for example at fixed β > 0. At θ̄ = 2π/3 the leading sum vanishes for inclusive cutoffs 3k + 1, corresponding to the strict cutoff 3k + 2 here. ANOM-001-07 gives the two subsequential limits. For positive mass moduli, φ = θ + Σ arg mⱼ and z = mᵢ ≠ 0 the right-handed shift is −(2iβ/z) tan(φ/2) when exp(iφ) has order q > 1 dividing 2N−1, and zero otherwise. The derivative at fixed φ computes a different variation. See notes/ANOM-001-07.md and reports/ANOM-001-07.tex."
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
         declaration: LeanHEP.Topics.StrongCP.fixed_cutoff_infinite_volume_theta_independent
