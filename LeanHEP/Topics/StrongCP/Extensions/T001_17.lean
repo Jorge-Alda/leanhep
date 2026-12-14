@@ -48,8 +48,9 @@ couplings `a = f_π² B₀ m_u`, `b = f_π² B₀ m_d`, `c = 2 |λ| f_π⁴`, in
    - Write `S = B₀(m_u cos u + m_d cos v)` and `D = B₀(m_u cos u - m_d cos v)`.
      The eigenvalues are `μ_± = S + K ± √(D² + K²)`. The common direction is an
      eigenvector iff `D = 0`. Its curvature `S + 2K` then equals `μ_+` for `K ≥ 0`
-     and `μ_-` for `K < 0`. For **`K > 0`** the gap obeys
-     `0 ≤ μ_+ - C₊ ≤ D² / (2K)`.
+     and `μ_-` for `K < 0`. **Correction to the T001-17 summary (F001-17).** The gap is
+     `√(D² + K²) - K`. For nonzero `K`, the bound `0 ≤ μ_+ - C₊ ≤ D² / (2K)` holds
+     iff `K > 0`. At `K = 0` the gap is `|D|` and the quotient is undefined.
 4. **Dashen-point discontinuity of the large-`|λ|` formula (`Ai:2025quf#EQ-06`):** for
    `m_u, m_d > 0` the radicand of `sin s / √(1/m_u² + 1/m_d² + 2 cos s/(m_u m_d))` is
    `(1/m_u - 1/m_d)² + 2 (1 + cos s)/(m_u m_d) ≥ 0` and vanishes iff `m_u = m_d ∧ cos s = -1`. On
@@ -588,6 +589,29 @@ theorem chiral_dashen_aligned_vacuum (f_pi B0 m lam θbar : ℝ) (hf : f_pi ≠ 
     exact ⟨k, l, by linarith, by linarith⟩
   · refine ⟨(cos_eq_one_iff _).mpr ⟨k, by linarith⟩, (cos_eq_one_iff _).mpr ⟨l, by linarith⟩⟩
 
+/-- At an equal-mass Dashen minimum of the exact potential (`Ai:2025quf#EQ-03`,
+`clearingcomment.tex:L200-L202`), a nonzero shifted sine characterizes the two canted
+branches. The undivided test includes the transition and zero coupling. -/
+theorem chiral_dashen_sin_ne_zero_iff (f_pi B0 m lam θbar φ_u φ_d : ℝ)
+    (hf : f_pi ≠ 0) (hB0 : 0 < B0) (hm : 0 < m) (hlam : 0 ≤ lam)
+    (hmin : IsGlobalMinimizer (chiralCondensatePotential f_pi B0 m m lam θbar (π - θbar))
+      φ_u φ_d) :
+    sin (θbar / 2 + φ_u) ≠ 0 ↔ B0 * m < 4 * lam * f_pi ^ 2 := by
+  rcases lt_or_ge (B0 * m) (4 * lam * f_pi ^ 2) with hc | ha
+  · have hl : 0 < lam := lt_of_le_of_ne hlam (by
+      rintro rfl
+      simp at hc
+      exact (mul_pos hB0 hm).asymm hc)
+    have h := chiral_dashen_canted_vacua f_pi B0 m lam θbar hf hB0 hm hl hc
+    exact iff_of_true (h.2.2.1 φ_u φ_d hmin).1 hc
+  · have bound := chiral_dashen_aligned_vacuum f_pi B0 m lam θbar hf hB0 hm hlam ha
+    have hat := (bound (-θbar / 2) (-θbar / 2)).2.mpr ⟨0, 0, by simp, by simp⟩
+    have heq := le_antisymm ((hmin _ _).trans hat.le) (bound φ_u φ_d).1
+    obtain ⟨k, _, hu, _⟩ := (bound φ_u φ_d).2.mp heq
+    have hs : sin (θbar / 2 + φ_u) = 0 := by
+      rw [hu, ← add_assoc, sin_add_int_mul_two_pi, show θbar / 2 + -θbar / 2 = 0 by ring, sin_zero]
+    exact iff_of_false (not_not.mpr hs) (not_lt.mpr ha)
+
 /-! ### Part 3: Canonical Hessian and `m_{η'}²` (`Ai:2025quf#CLAIM-02`) -/
 
 /-- First derivative of `τ ↦ V(φ_u + τ x, φ_d + τ y)`. -/
@@ -752,6 +776,15 @@ theorem canonicalMassMatrix_eigenvalues (f_pi B0 m_u m_d lam θbar ξ φ_u φ_d 
     simp [Matrix.det_fin_two, canonicalMassMatrix, heavyEigenvalue, lightEigenvalue] <;>
     linear_combination hsq
 
+/-- The gap has a division-free expression for every sign of `K`. -/
+lemma heavyEigenvalue_sub_etaPrimeMassSq (f_pi B0 m_u m_d lam θbar ξ φ_u φ_d : ℝ) :
+    let D := B0 * (m_u * cos (θbar / 2 + φ_u) - m_d * cos (θbar / 2 + φ_d))
+    let K := 4 * lam * f_pi ^ 2 * cos (ξ - φ_u - φ_d)
+    heavyEigenvalue f_pi B0 m_u m_d lam θbar ξ φ_u φ_d -
+      etaPrimeMassSq f_pi B0 m_u m_d lam θbar ξ φ_u φ_d = √(D ^ 2 + K ^ 2) - K := by
+  dsimp only [heavyEigenvalue, etaPrimeMassSq]
+  ring
+
 /-- For `K = 4|λ| f_π² cos(ξ - φ_u - φ_d) > 0`, the gap `√(D² + K²) - K` lies between
 zero and `D² / (2K)`, where `D = B₀ (m_u cos u - m_d cos v)`. At `K = 0` the gap is `|D|`.
 For `K < 0` the gap is strictly positive even when `D = 0`. -/
@@ -763,13 +796,9 @@ theorem heavyEigenvalue_sub_etaPrimeMassSq_bounds (f_pi B0 m_u m_d lam θbar ξ 
           etaPrimeMassSq f_pi B0 m_u m_d lam θbar ξ φ_u φ_d ≤
         (B0 * (m_u * cos (θbar / 2 + φ_u) - m_d * cos (θbar / 2 + φ_d))) ^ 2 /
           (2 * (4 * lam * f_pi ^ 2 * cos (ξ - φ_u - φ_d))) := by
-  set D := B0 * (m_u * cos (θbar / 2 + φ_u) - m_d * cos (θbar / 2 + φ_d)) with hD
-  set K := 4 * lam * f_pi ^ 2 * cos (ξ - φ_u - φ_d) with hKdef
-  have hdiff : heavyEigenvalue f_pi B0 m_u m_d lam θbar ξ φ_u φ_d -
-      etaPrimeMassSq f_pi B0 m_u m_d lam θbar ξ φ_u φ_d = √(D ^ 2 + K ^ 2) - K := by
-    simp only [heavyEigenvalue, etaPrimeMassSq, hD, hKdef]
-    ring
-  rw [hdiff]
+  rw [heavyEigenvalue_sub_etaPrimeMassSq]
+  set D := B0 * (m_u * cos (θbar / 2 + φ_u) - m_d * cos (θbar / 2 + φ_d))
+  set K := 4 * lam * f_pi ^ 2 * cos (ξ - φ_u - φ_d)
   constructor
   · have : K ≤ √(D ^ 2 + K ^ 2) := (le_sqrt hK.le (by positivity)).mpr (by nlinarith)
     linarith
@@ -782,6 +811,28 @@ theorem heavyEigenvalue_sub_etaPrimeMassSq_bounds (f_pi B0 m_u m_d lam θbar ξ 
       rw [this]
       nlinarith [sq_nonneg (D ^ 2 / (2 * K))]
     linarith
+
+/-- F001-17 correction to the mass estimate (`Ai:2025quf#CLAIM-02`, `clearingcomment.tex:L218`).
+For negative `K` the proposed upper bound is nonpositive while the gap is positive.
+At zero use the exact gap, independently of Lean's convention for division by zero. -/
+theorem heavyEigenvalue_sub_etaPrimeMassSq_regimes (f_pi B0 m_u m_d lam θbar ξ φ_u φ_d : ℝ) :
+    let D := B0 * (m_u * cos (θbar / 2 + φ_u) - m_d * cos (θbar / 2 + φ_d))
+    let K := 4 * lam * f_pi ^ 2 * cos (ξ - φ_u - φ_d)
+    let gap := heavyEigenvalue f_pi B0 m_u m_d lam θbar ξ φ_u φ_d -
+      etaPrimeMassSq f_pi B0 m_u m_d lam θbar ξ φ_u φ_d
+    (0 < K → 0 ≤ gap ∧ gap ≤ D ^ 2 / (2 * K)) ∧
+      (K = 0 → gap = |D|) ∧
+      (K < 0 → D ^ 2 / (2 * K) ≤ 0 ∧ 0 < gap) := by
+  intro D K gap
+  have hgap : gap = √(D ^ 2 + K ^ 2) - K :=
+    heavyEigenvalue_sub_etaPrimeMassSq f_pi B0 m_u m_d lam θbar ξ φ_u φ_d
+  refine ⟨heavyEigenvalue_sub_etaPrimeMassSq_bounds f_pi B0 m_u m_d lam θbar ξ φ_u φ_d, ?_, ?_⟩
+  · intro hK
+    simp [hgap, hK, sqrt_sq_eq_abs]
+  · intro hK
+    rw [hgap]
+    exact ⟨div_nonpos_of_nonneg_of_nonpos (sq_nonneg _) (by linarith),
+      sub_pos.mpr (hK.trans_le (sqrt_nonneg _))⟩
 
 /-- At `ξ = -θ̄`, `φ_u = φ_d = -θ̄/2`, the common direction is an eigenvector iff
 `B₀ (m_u - m_d) = 0`. For `f_π ≠ 0` its curvature is `C₊ = 8|λ| f_π² + B₀ (m_u + m_d)`.
@@ -971,6 +1022,24 @@ def t001_17_provenance : ProvenanceRecord where
     model := "claude-opus-5-5"
     reasoningEffort := .unknown
   }
+
+def f001_17_gap_provenance : ProvenanceRecord where
+  registryId := "Ai:2025quf#CLAIM-02"
+  leanDecl := "LeanHEP.Topics.StrongCP.ChiralVacuumClassification.heavyEigenvalue_sub_etaPrimeMassSq_regimes"
+  kind := .extension
+  source := ⟨"Ai:2025quf", "2511.04216v1", "clearingcomment.tex", 218, 218, none⟩
+  assumptions := ["Ai:2025quf#ASSUMP-01"]
+  validityLimits := []
+  signedBy := ⟨"philip-soerensen-physics", "GPT-6.3-Astra", .max⟩
+
+def f001_17_dashen_provenance : ProvenanceRecord where
+  registryId := "Ai:2025quf#EQ-03"
+  leanDecl := "LeanHEP.Topics.StrongCP.ChiralVacuumClassification.chiral_dashen_sin_ne_zero_iff"
+  kind := .extension
+  source := ⟨"Ai:2025quf", "2511.04216v1", "clearingcomment.tex", 200, 202, none⟩
+  assumptions := []
+  validityLimits := []
+  signedBy := ⟨"philip-soerensen-physics", "GPT-6.3-Astra", .max⟩
 
 end
 

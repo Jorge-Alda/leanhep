@@ -1,0 +1,25 @@
+{
+  "id": "20261214T102849Z_philip-soerensen-physics_F001-17_8a89fb",
+  "task_id": "F001-17",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Correction to T001-17. Let fπ ≠ 0, L = abs(λ), u = θ̄/2 + φ_u, v = θ̄/2 + φ_d, D = B₀(m_u cos u − m_d cos v) and K = 4Lfπ² cos(ξ − φ_u − φ_d). For the canonical Hessian 2∇²_φV/fπ², the gap between the upper eigenvalue and the curvature along (1,1)/√2 is μ₊ − C₊ = √(D² + K²) − K. For K > 0 the gap lies in [0, D²/(2K)]. At K = 0 it equals abs(D). For K < 0 it is positive while D²/(2K) ≤ 0. At ξ + θ̄ = π with m_u = m_d = m > 0 and B₀ > 0, the exact potential has two canted global minima modulo independent 2π shifts iff B₀m < 4Lfπ². Then u ≡ v ≡ ±arccos(B₀m/(4Lfπ²)) with a common sign. For 4Lfπ² ≤ B₀m, including equality and L = 0, the unique global minimum modulo 2π is u ≡ v ≡ 0.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_17.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 48,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 66,
+  "created_at": "2026-12-14T10:28:49Z"
+}
