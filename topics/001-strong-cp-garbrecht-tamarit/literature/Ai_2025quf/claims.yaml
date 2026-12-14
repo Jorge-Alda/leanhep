@@ -532,6 +532,7 @@ items:
       - "Ai:2025quf#LIMIT-03"
     formalization_status: extracted
     lean_refs: []
+    notes: "ANOM-001-08 tests the corresponding exterior cancellation in Ai:2024cnp#EQ-11 through EQ-13. The regulator and normalization matter. A total cutoff with a zero leading phase sum can retain a first-moment term. See reports/ANOM-001-08-reply.tex."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
