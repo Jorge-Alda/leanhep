@@ -1,0 +1,24 @@
+review_task_id: R001-33
+reviewed_task_id: T001-33
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "SOURCE_38 defines Pi^tr = Pi - theta^tr * (g/(8*pi^2)) * B with [A^{a,i}(x), Pi^{tr b,j}(x')] = i*delta^{ij}*delta^{ab}*delta^3(x-x') (assuming [A,B]=0). SOURCE_39 states the gauge-invariance condition int d^3x (D omega)^a . Pi^{tr a} Psi[A] = [-int d^3x omega^a (D . Pi^tr)^a + int_{dV} da . Pi^{tr a} omega^a] Psi[A] = 0 for all omega^a(x) (requiring both bulk Gauss' law and vanishing boundary term on dV, assuming unimodular structure constants and smooth fields). SOURCE_40 writes the formal projector int D omega exp(+i int d^3x (D omega)^a . Pi^{tr a}) (unnormalized; linear/infinitesimal in omega). SOURCE_41 claims omega -> 0 gives Gauss' law while non-vanishing omega gives a common rephasing by Hermiticity of an undefined restricted inner product, and claims a B-proportional rephasing can be absorbed by shifting theta^tr (assuming D . B = 0 and state-independent boundary flux). SOURCE_42 asserts that solving int d^3x H Psi = E Psi with common gauge phase via separating gauge-orbit derivatives requires theta^tr = theta, allowing a canonical shift of Pi to set both to zero and yielding parity eigenstates (assuming non-degeneracy and H depending only on Pi - theta*(g/(8*pi^2))*B). SOURCE_43 writes Z = lim_{T->infty} tr[exp(-i H T)] propto int D A_mu exp(i int d^4x tr[-1/(2 g^2) F_{mu nu} F^{mu nu}]) by inserting the projector with omega^a -> A_0^a and integrating out Pi (omitting any theta term on the active RHS; commented-out intermediate line has a sign/theta^2*B^2 mismatch; real-time limit requires unstated i*epsilon/Wick prescription)."
+stage1_sha256: 801ad9eb06636f01f0966c0c43eaefa4ca2bf34ca41e3383357476ca35c19a7d
+stage1_locked_at: "2026-12-14T22:22:47Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-14T22:22:48Z"
+edge_cases_tested: "Stage-1 blind subagent back-translation of SOURCE_38-SOURCE_43 locked (sha256 801ad9eb...). Verified all pinned source hashes via ./leanhep-cli lit verify --topic 001 --require-source (OK). Back-reconstructed formulas from mathematical_summary alone for Ai:2024cnp#CLAIM-07 (L137-141), Ai:2024cnp#EQ-19 (L144-151), and Ai:2024cnp#LIMIT-08 (L164-166) against verbatim LaTeX: Schrodinger equation, theta^tr = theta condition, Z = lim_{T->infty} tr exp(-iHT) propto int D A_mu exp(i int d^4x tr[-F_{mu nu} F^{mu nu}/(2g^2)]), and boundary restriction U -> 1 on S^3 all match without dropped factors or sign flips. Confirmed all items remain honestly marked extracted and notes accurately flag that L148 is commented out, that L149 omits convergence/normalization claims, and that LIMIT-08 records the authors' assessment."
+summary: "Certified T001-33 (literature extraction of canonical boundary-condition claims from Ai:2024cnp reply_to_recents.tex). All three target entries (CLAIM-07, EQ-19, LIMIT-08) pass SHA-256 provenance verification, faithfully match the pinned verbatim LaTeX excerpts and Stage-1 blind back-translation without overclaiming proofs or hiding commented-out/unproved steps, and remain honestly marked extracted."
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-14T22:23:22Z"
