@@ -1,0 +1,25 @@
+{
+  "id": "20261214T184941Z_philip-soerensen-physics_T001-27_ddbf66",
+  "task_id": "T001-27",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Derive the normalized Bessel recurrence and first fixed-index correction from the cosine integral. Prove the finite right-handed Wirtinger insertion at fixed microscopic angle and classify its strict volume-first limit.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_27.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 48,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 114,
+  "created_at": "2026-12-14T18:49:41Z"
+}
