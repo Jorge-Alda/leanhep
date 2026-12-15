@@ -27,10 +27,14 @@ of a real sector-weight family `g : ℤ → ℝ → ℝ`, the object whose close
 
 1. **Semigroup law** (`genFun_add`). Absolute summability of each slice plus the
    subvolume convolution law give
-   `G(φ, Ω₁ + Ω₂) = G(φ, Ω₁) · G(φ, Ω₂)`, and `G(φ, 0) = 1` (`genFun_zero`) under
-   the zero-volume normalization. The proof isolates the antidiagonal regrouping of
-   the double sum as the reusable lemma `tsum_diagonal`, so the analytic input is
-   exactly "the slices are absolutely summable" — no regularity in `Ω` is used.
+   `G(φ, Ω₁ + Ω₂) = G(φ, Ω₁) · G(φ, Ω₂)`. The proof isolates the antidiagonal
+   regrouping of the double sum as the reusable lemma `tsum_diagonal`, so the
+   analytic input is exactly "the slices are absolutely summable" — no regularity
+   in `Ω` is used. **Multiplicativity alone does not give `G(φ, 0) = 1`**: the zero
+   family satisfies convolution *and* absolute summability but has `G(φ, 0) = 0`
+   (`genFun_zero_needs_normalization`). The initial condition
+   `g(n, 0) = δ_{n0}` is a genuinely independent hypothesis, and it is what
+   `genFun_zero` assumes in order to conclude `G(φ, 0) = 1`.
 2. **Hermitian symmetry** (`genFun_neg`), `G(-φ, Ω) = conj (G(φ, Ω))`. Note that
    *no parity hypothesis is needed*: this holds for any real sector weights.
 3. **Exponential form** (`genFun_exp_form`). If `Ω ↦ G(φ, Ω)` is differentiable on
@@ -57,10 +61,16 @@ of a real sector-weight family `g : ℤ → ℝ → ℝ`, the object whose close
 6. **Explicit non-Bessel counterexample** (`diagModel`). The diagonal family
    `n Ω ↦ if n = 0 then e^{cΩ} else 0` satisfies subvolume convolution, sector
    parity, the zero-volume normalization, and absolute summability, with
-   `G(φ, Ω) = e^{cΩ}` — i.e. `h ≡ c`. By `const_not_single_harmonic`, a nonzero
-   constant is *not* of the printed single-harmonic form `h(φ) = 2β cos φ`.
-   Hence the classification hypotheses alone do **not** select the modified-Bessel
-   generating function.
+   `G(φ, Ω) = e^{cΩ}` (`diagModel_genFun`) — i.e. `h ≡ c`. By
+   `const_not_single_harmonic`, a nonzero constant is *not* of the printed
+   single-harmonic form `h(φ) = 2β cos φ`. Hence the classification hypotheses
+   alone do **not** select the modified-Bessel generating function.
+   Note the division of labour: the support bound gives only *diagonality*
+   (`eq_zero_of_finite_support`); the exponential `e^{cΩ}` comes from *choosing*
+   the neutral weight. It is not forced — the pulse family
+   `support_bound_not_exponential` meets convolution, parity, normalization, the
+   same support bound and absolute summability, yet has `G(φ, 1) = 0`, so it equals
+   `exp c` for no `c : ℂ`.
 7. **First-harmonic classification** (`first_harmonic_eq_two_beta_cos`). A function
    of the shape `h(φ) = A e^{iφ} + B e^{-iφ}` that is real and even is necessarily
    of the printed single-harmonic form `h(φ) = 2β cos φ` with `β = Re A`. This is
@@ -254,7 +264,10 @@ theorem eq_exp_of_mul {F : ℝ → ℂ}
     _ = 1 * Complex.exp ((Ω : ℂ) * c) := by rw [hPΩ]
     _ = Complex.exp ((Ω : ℂ) * c) := one_mul _
 
-/-- **Zero-volume normalization of the generating function:** `G(φ, 0) = 1`. -/
+/-- **Zero-volume normalization of the generating function.** Assuming the initial
+condition `g(n, 0) = δ_{n0}` — which is *not* implied by subvolume convolution plus
+absolute summability, see `genFun_zero_needs_normalization` — the generating function
+takes the value `G(φ, 0) = 1`. -/
 theorem genFun_zero (g : ℤ → ℝ → ℝ)
     (hnorm : ∀ n : ℤ, g n 0 = if n = 0 then 1 else 0) (φ : ℝ) :
     genFun g φ 0 = 1 := by
@@ -532,6 +545,73 @@ theorem const_not_single_harmonic {c : ℝ} (hc : c ≠ 0) :
   have h := hβ (Real.pi / 2)
   rw [Real.cos_pi_div_two, mul_zero] at h
   exact hc h
+
+/-- The identically-zero sector family. It satisfies the subvolume convolution law and has
+absolutely summable slices, but it violates the zero-volume normalization and therefore has
+`G(φ, 0) = 0`. This is the witness that the normalization is an **independent** hypothesis of
+`genFun_zero`, not a consequence of convolution plus absolute summability. -/
+def zeroModel : ℤ → ℝ → ℝ := fun _ _ => 0
+
+/-- The zero family satisfies subvolume convolution. -/
+theorem zeroModel_convolution : SubvolumeConvolution zeroModel where
+  summable _ _ _ _ _ := by simp [zeroModel]
+  convolution _ _ _ _ _ := by simp [zeroModel]
+
+/-- **The volume-zero value is an extra hypothesis.** Convolution plus absolute slice
+summability do *not* give `G(φ, 0) = 1`: `zeroModel` satisfies both yet has `G(0, 0) = 0`.
+What `genFun_zero` assumes is the initial condition `g(n, 0) = δ_{n0}`. -/
+theorem genFun_zero_needs_normalization :
+    SubvolumeConvolution zeroModel ∧
+      (∀ Ω : ℝ, Summable fun n : ℤ => ‖zeroModel n Ω‖) ∧
+      genFun zeroModel 0 0 ≠ 1 := by
+  refine ⟨zeroModel_convolution, fun Ω => ?_, ?_⟩
+  · simp [zeroModel]
+  · simp [genFun, zeroModel]
+
+/-- A "pulse" sector family: all of the weight is concentrated at zero volume. -/
+def pulse (n : ℤ) (Ω : ℝ) : ℝ := if Ω = 0 then (if n = 0 then 1 else 0) else 0
+
+/-- The pulse family satisfies subvolume convolution. -/
+theorem pulse_convolution : SubvolumeConvolution pulse where
+  summable n s t _ _ := by
+    apply summable_of_ne_finset_zero (s := {0})
+    intro k hk
+    have hk' : k ≠ 0 := by simpa using hk
+    simp [pulse, hk']
+  convolution n s t hs ht := by
+    rw [tsum_eq_single (0 : ℤ)]
+    · by_cases hs' : s = 0 <;> by_cases ht' : t = 0 <;>
+        simp [pulse, add_eq_zero_iff_of_nonneg hs ht, hs', ht']
+    · intro k hk
+      simp [pulse, hk]
+
+/-- **The support bound gives diagonality, not an exponential neutral weight.** The pulse
+family satisfies subvolume convolution, sector parity, the zero-volume normalization, the
+support bound `1 < |n| → g n Ω = 0`, and absolute slice summability — yet at volume `1` its
+generating function vanishes, so it is `exp c` for no `c : ℂ`. Hence the constant-exponent
+form of `diagModel_genFun` comes from *choosing* the neutral weight `g 0 Ω = e^{cΩ}`, not
+from the rigidity theorem `eq_zero_of_finite_support`. -/
+theorem support_bound_not_exponential :
+    SubvolumeConvolution pulse ∧
+      (∀ n : ℤ, pulse n 0 = if n = 0 then 1 else 0) ∧
+      (∀ (n : ℤ) (Ω : ℝ), pulse (-n) Ω = pulse n Ω) ∧
+      (∀ (n : ℤ) (Ω : ℝ), 1 < |n| → pulse n Ω = 0) ∧
+      (∀ Ω : ℝ, Summable fun n : ℤ => ‖pulse n Ω‖) ∧
+      (∀ c : ℂ, genFun pulse 0 1 ≠ Complex.exp c) := by
+  refine ⟨pulse_convolution, ?_, ?_, ?_, ?_, ?_⟩
+  · intro n; simp [pulse]
+  · intro n Ω; simp [pulse]
+  · intro n Ω hn
+    have hn' : n ≠ 0 := by
+      intro h; rw [h] at hn; simp at hn
+    simp [pulse, hn']
+  · intro Ω
+    apply summable_of_ne_finset_zero (s := {0})
+    intro n hn
+    have hn' : n ≠ 0 := by simpa using hn
+    simp [pulse, hn']
+  · intro c
+    simpa [genFun, pulse] using (Complex.exp_ne_zero c).symm
 
 /-- `exp (i π/2) = i`. -/
 lemma exp_I_mul_pi_div_two : Complex.exp (Complex.I * ((Real.pi / 2 : ℝ) : ℂ)) = Complex.I := by
