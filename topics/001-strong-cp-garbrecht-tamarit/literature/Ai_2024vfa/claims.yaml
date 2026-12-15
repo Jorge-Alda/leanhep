@@ -677,6 +677,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_removes_shift_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.isPhase_powerSeries
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_49.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.momentumSquare_expand
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_49.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_square_add_potential
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_49.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_matching_square
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_49.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_square_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -690,6 +698,10 @@ items:
       iff c = kappa = theta - theta_Pi. Status partially_proved: the explicit Hamiltonian H' of L484-L492 and
       delta W/delta A = g B/(8 pi^2) are not derived. IsPhase is satisfiable non-trivially: exp(i c X) in C[[X]] with
       the formal derivative (isPhase_powerSeries).
+      T001-49 squares the shifted momentum in one derivation direction. Conjugation replaces κ by κ − c
+      and leaves a multiplication potential unchanged. For c = κ the square acts as −D². The direct
+      expansion includes iκ D²W and the mixed term 2iκ (D W) D. The functional operator domains,
+      coincident derivatives and integration over directions remain outside this algebraic model.
   - id: "Ai:2024vfa#EQ-13"
     kind: equation
     title: Vanishing gauge derivative in the diagonal basis
