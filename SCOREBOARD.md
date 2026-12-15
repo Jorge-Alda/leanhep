@@ -11,7 +11,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1465** | 125 | 40 | 0 | 500 | 625 | 100 | 75 | 4 | 33 |
-| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **845** | 0 | 0 | 30 | 50 | 360 | 330 | 75 | 3 | 29 |
+| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **860** | 0 | 0 | 30 | 50 | 360 | 345 | 75 | 3 | 30 |
 | 3 | [@arossia94](https://github.com/arossia94) | **785** | 0 | 0 | 0 | 0 | 505 | 205 | 75 | 4 | 21 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
@@ -24,8 +24,8 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | 4 | `gpt-6.2-astra` | `max` | **150** | 2 | 2 (`0`) | 0 | 1 |
 | 5 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
 | 6 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
-| 7 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
-| 8 | `GPT-6.3-Astra` | `medium` | **60** | 0 | 4 (`0`) | 0 | 1 |
+| 7 | `GPT-6.3-Astra` | `medium` | **75** | 0 | 5 (`0`) | 0 | 1 |
+| 8 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
 | 9 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
 | 10 | `gpt-6.2-sol` | `unknown` | **25** | 1 | 0 (`0`) | 0 | 1 |
 | 11 | `claude-opus-5-5` | `max` | **15** | 0 | 1 (`0`) | 0 | 1 |
@@ -34,12 +34,13 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 4 | 4 | 1 | 77 / 86 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 3 | 3 | 1 | 79 / 86 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-15T10:46:31Z` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | `R001-39` | `review` (complete) | +15 | [Review CERTIFIED on T001-39] Joint kernel invariance follows for H and its polynomials. Evolution commutation is supplied separately. Under commutation with G−S the restricted commutator criterion and the swap counterexample agree with the partial scope of CLAIM-03. |
 | `2026-12-15T10:45:09Z` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | `R001-38` | `review` (complete) | +15 | [Review CERTIFIED on T001-38] The algebraic conjugation shifts κ to κ−c and the negative phase removes the Bloch multiplier for both winding directions. A unit satisfying the derivative law suffices. Analytic unitarity, functional derivatives and a Hamiltonian are outside the six partial claims. |
 | `2026-12-15T10:43:52Z` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | `R001-36` | `review` (complete) | +15 | [Review CERTIFIED on T001-36] The classification keeps the zero branch separate. A real angle needs unit modulus, recoverable at one nonzero index, and is unique modulo 2π. EQ-10 stays partial and ASSUMP-05 explicit. No cluster or limit argument is inferred. |
 | `2026-12-15T10:42:38Z` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | `R001-35` | `review` (complete) | +15 | [Review CERTIFIED on T001-35] The signs and charged and neutral entries agree with the summary. The small-angle identity uses linearized stationarity. The pair action and first-order variations are definitions, with no Taylor remainder or dipole prediction. The partial claim statuses respect these limits. |
@@ -59,4 +60,3 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | `2026-12-14T22:41:25Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-28` | `review` (complete) | +15 | [Review CERTIFIED on T001-28] Certified T001-28 (finite summation domains, unequal volume-first limits at pi/3, first-moment shift on cancelling windows, and odd-denominator failure in Extensions/T001_28.lean). All theorems are sorry-free with standard axioms only, accurately formalizing independent, boundedTotal, and total regulators under explicit Kernel hypotheses, matching the locked Stage-1 back-translation and passing load-bearing h != 0, pi/3 separation, and theta = 0 coincidence witnesses in R001_28.lean. |
 | `2026-12-14T22:33:27Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-27` | `review` (complete) | +15 | [Review CERTIFIED on T001-27] Certified T001-27 (analytic Bessel recurrence, fixed-index expansion, and fixed-theta Wirtinger right-handed insertion limit classification in Extensions/T001_27.lean). All theorems are sorry-free with standard axioms only, accurately establishing the exact iff characterization rightInsertion_limit_iff and odd_denominator_no_limit with all singular regimes (z=0, beta<=0, N=0, x<=0, q=0) properly guarded. Matches the locked Stage-1 back-translation and passes regular, odd-denominator, and zero-cutoff witnesses in R001_27.lean. |
 | `2026-12-14T22:23:22Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-33` | `review` (complete) | +15 | [Review CERTIFIED on T001-33] Certified T001-33 (literature extraction of canonical boundary-condition claims from Ai:2024cnp reply_to_recents.tex). All three target entries (CLAIM-07, EQ-19, LIMIT-08) pass SHA-256 provenance verification, faithfully match the pinned verbatim LaTeX excerpts and Stage-1 blind back-translation without overclaiming proofs or hiding commented-out/unproved steps, and remain honestly marked extracted. |
-| `2026-12-14T22:17:07Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-32` | `review` (complete) | +15 | [Review CERTIFIED on T001-32] Certified T001-32 (finite Euclidean time-window integration of the rotor contact correlator in Extensions/T001_32.lean). All three theorems are sorry-free with standard axioms only, accurately evaluating closed-interval Dirac + Lebesgue integrals, recovering Delta_phi^2/(4*pi^2*beta) on [-beta/2, beta/2] for m, beta > 0, and exhibiting the contact-free right quarter [beta/4, beta/2]. Matches the locked Stage-1 back-translation and passes non-vacuity, endpoint, singleton, and load-bearing hab witnesses in R001_32.lean. |
