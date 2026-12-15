@@ -41,7 +41,9 @@ pair `b₁, b₂ : ℤ →₀ ℂ` with `clusterDen f a b₁ ≠ 0` and `cluster
    (`exists_coeff_avoiding_root`, `exists_coeff_avoiding_two_roots`).
    If a slope vanishes, the denominator is constant. In
    `ne_zero_of_ne_zero` the shift makes that constant nonzero. If both
-   terms vanish, no coefficient works for that probe.
+   terms vanish, no coefficient works for that probe. Hence one nonzero `c`
+   serves two exterior points `m₁, m₂` iff neither has
+   `f(mᵢ) = f(n+mᵢ) = 0` (`exists_two_point_dens_ne_zero_iff`).
 2. **Complete classification (both directions).** `FiniteClusterCancellable f`
    holds iff `f = 0` or `∃ c₀ r : ℂ, c₀ ≠ 0 ∧ r ≠ 0 ∧ ∀ k : ℤ, f k = c₀ * r ^ k`
    (`finiteClusterCancellable_iff`), equivalently `f = 0` or
@@ -249,6 +251,38 @@ theorem exists_coeff_avoiding_two_roots {u₁ u₂ : ℂ} (hu₁ : u₁ ≠ 0) (
         have : u₂ = 0 := by linear_combination h22 - h12
         exact hu₂ this
     · exact ⟨1, one_ne_zero, h11, h12⟩
+
+/-- **Exact scope of denominator avoidance (`F001-48`).** For `a = c • δ₀ + δ_n`
+and two exterior points `m₁, m₂`, one nonzero `c` makes both denominators nonzero
+iff at each point `f mᵢ` and `f (n + mᵢ)` do not both vanish. If both vanish at
+`mᵢ`, that denominator is zero for every `c`. Setting `m₁ = m₂` gives the
+criterion for a single exterior point.
+- **Signed-By:** `@philip-soerensen-physics` | `model: claude-opus-5-5` | `effort: max` -/
+theorem exists_two_point_dens_ne_zero_iff (f : ℤ → ℂ) (n m₁ m₂ : ℤ) :
+    (∃ c : ℂ, c ≠ 0 ∧
+      clusterDen f (Finsupp.single 0 c + Finsupp.single n 1) (Finsupp.single m₁ 1) ≠ 0 ∧
+      clusterDen f (Finsupp.single 0 c + Finsupp.single n 1) (Finsupp.single m₂ 1) ≠ 0) ↔
+      (f m₁ ≠ 0 ∨ f (n + m₁) ≠ 0) ∧ (f m₂ ≠ 0 ∨ f (n + m₂) ≠ 0) := by
+  simp only [clusterDen_two_point]
+  constructor
+  · rintro ⟨c, -, h₁, h₂⟩
+    have key {u v : ℂ} (h : c * u + v ≠ 0) : u ≠ 0 ∨ v ≠ 0 := by
+      by_contra! hz
+      exact h (by rw [hz.1, hz.2, mul_zero, add_zero])
+    exact ⟨key h₁, key h₂⟩
+  · rintro ⟨h₁, h₂⟩
+    have flat {u v : ℂ} (hu : u = 0) (h : u ≠ 0 ∨ v ≠ 0) (c : ℂ) : c * u + v ≠ 0 := by
+      rw [hu, mul_zero, zero_add]
+      exact h.resolve_left (not_not.mpr hu)
+    by_cases hu₁ : f m₁ = 0
+    · by_cases hu₂ : f m₂ = 0
+      · exact ⟨1, one_ne_zero, flat hu₁ h₁ 1, flat hu₂ h₂ 1⟩
+      · obtain ⟨c, hc, h⟩ := exists_coeff_avoiding_root hu₂ (f (n + m₂))
+        exact ⟨c, hc, flat hu₁ h₁ c, h⟩
+    · by_cases hu₂ : f m₂ = 0
+      · obtain ⟨c, hc, h⟩ := exists_coeff_avoiding_root hu₁ (f (n + m₁))
+        exact ⟨c, hc, h, flat hu₂ h₂ c⟩
+      · exact exists_coeff_avoiding_two_roots hu₁ hu₂ _ _
 
 /-! ### 2. Factorization sufficiency and necessity -/
 
