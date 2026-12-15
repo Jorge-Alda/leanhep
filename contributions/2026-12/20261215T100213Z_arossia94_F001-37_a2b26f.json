@@ -1,0 +1,27 @@
+{
+  "id": "20261215T100213Z_arossia94_F001-37_a2b26f",
+  "task_id": "F001-37",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Correct the T001-37 summary. Under the stated convolution, summability, normalization, parity and differentiability hypotheses, the pure first-harmonic condition on h is sufficient for the cosine generating function. The condition excludes the constant mode and higher harmonics. Deriving it from eq:Ansatz0 and identifying the Bessel coefficients remain outside the formalization.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_37.lean",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2022htq/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 33,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 182,
+  "created_at": "2026-12-15T10:02:13Z"
+}
