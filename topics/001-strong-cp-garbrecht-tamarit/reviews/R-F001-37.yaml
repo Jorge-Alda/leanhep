@@ -1,0 +1,34 @@
+review_task_id: R-F001-37
+reviewed_task_id: F001-37
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For real g_n(t) define Fφ(t)=Σ_n g_n(t)exp(inφ) over ℤ and D(φ) as its derivative at zero within [0,∞). Totalized sums and derivatives do not guarantee convergence or regularity. The imported convolution condition supplies summable products and g_n(s+t)=Σ_k g_k(s)g_{n−k}(t) for s,t≥0.
+  Thms 1–9 use unit phase norm, absolute summability, diagonal reindexing of summable arrays and convolution to obtain multiplicativity of Fφ on nonnegative arguments. Normalization g_n(0)=δ_n0 gives Fφ(0)=1. With absolute summability at each t≥0 and real differentiability of Fφ within the half-line everywhere there, the normalized semigroup theorem gives Fφ(t)=exp(tD(φ)) for t≥0. In 10–15 opposite angles conjugate. Parity in n for all real t makes F even and real and D even, with right differentiability at zero giving real D.
+  In 16–17 convolution and support in |n|≤1 throughout t≥0 force g₁=0 there and with parity eliminate all nonzero modes there. In 18–28 δ_n0 exp(ct) is even, normalized, summable and obeys convolution, with Fφ(t)=exp(tc) for any real c. Nonzero c cannot equal 2β cos φ for all φ. The zero family lacks normalization. The normalized impulse δ_n0 1_{t=0} satisfies convolution, parity, summability and the support bound but F₀(1)=0 excludes any exponential.
+  In 29–33 the values at ±π/2 and the sum of conjugate phases reduce an even real-valued Ae^{iφ}+Be^{−iφ} to 2β cos φ. Assuming this two-term form for D with fixed complex A,B in addition to convolution, summability, normalization, parity and half-line differentiability for every angle, one real β of unrestricted sign gives Fφ(t)=exp(2tβ cos φ) for all angles and t≥0. The extra form is a hypothesis on D.
+stage1_sha256: ec54a40e375cc74e3186cf2d8dd680dee4599d34fbe11350337c204b7f081d2c
+stage1_locked_at: "2026-12-15T19:21:03Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T19:21:05Z"
+edge_cases_tested: Differentiated the assumed identity on the nonnegative ray with a single real β for all angles. A nonzero offset survives at π/2 even with nonzero first modes. The normalized diagonal family with exponent −1 gives a strict value between 0 and 1 at unit volume. Checked zero normalization failure, the discontinuous pulse, the β = 0 case, and the absolute summability used for reindexing. All divisions by 2 are safe. The relative change for offset 1 agreed with exp(1) − 1 to 1e−14 on the rational grid, despite signed-zero formatting in the CLI. No termwise differentiation of the Fourier series is assumed in the new proof.
+summary: The revised summary correctly treats a pure first harmonic as sufficient for the cosine generating function. It excludes the constant mode as well as higher modes. The new audit proves the converse at the level of generating functions by taking the derivative from the right at zero. Deriving the harmonic hypothesis from the sector ansatz remains open. Review effort was Ultra.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_37.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_37.ray_generator
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_37.pure_modes_of_cosine
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_37.offset_detected
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_37.negative_offset
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - deepseek-v4-1-flash-free
+  - gpt-6-2-sol
+created_at: "2026-12-15T19:28:10Z"
