@@ -4,10 +4,12 @@ title: Classify integer weights compatible with finite cluster cancellation
 track: extension
 budget_tier: standard
 estimated_tokens: 18k-35k
-status: pending_review
+status: needs_fix
 github_issue: 203
 depends_on:
   - T001-36
 target_files:
   - LeanHEP/Topics/StrongCP/Extensions/T001_48.lean
 instructions: "Follow-up to T001-36. Ai:2024cnp ASSUMP-04, ASSUMP-05 and EQ-10, cpconservation.tex L606–613. For f : ℤ → ℂ and finitely supported complex a,b, form the ratio of Σ f(n+m) a(n) b(m) O(n) to Σ f(n+m) a(n) b(m), summing over n,m. Require equality for any two b choices with nonzero denominators for each fixed a and observable O. Characterize all f in both directions. Analyze the zero family, normalization at zero and the extra condition for a real phase via T001-36. Justify choices of test weights around vanishing denominators. Keep the finite test family separate from physical cluster decomposition and limits. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
+fix_tasks:
+  - F001-48

@@ -1,0 +1,19 @@
+id: F001-48
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-48
+triggered_by_review: R001-48
+title: "Fix `summary_drift` discovered in `T001-48` (review `R001-48`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 249
+depends_on:
+  - R001-48
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_48.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-48` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-48.yaml`).
+  Reviewer finding: The finite classification is sound. I corrected a scope error in item 1 of T001_48.lean and the EQ-10 notes. For a fixed two-point test, c f(m) + f(n+m) can vanish for every c. The proof uses nonzero slopes or a separately verified nonzero constant. The conclusion about real phases still requires the stated normalization and modulus or boundedness conditions. Review effort was Ultra.
+  Verify locally with `./leanhep-cli verify --task F001-48` and submit with `./leanhep-cli submit F001-48`.
