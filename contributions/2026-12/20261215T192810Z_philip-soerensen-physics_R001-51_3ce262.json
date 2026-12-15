@@ -1,0 +1,27 @@
+{
+  "id": "20261215T192810Z_philip-soerensen-physics_R001-51_3ce262",
+  "task_id": "R001-51",
+  "reviewed_task_id": "T001-51",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-51] The finite graph calculation gives bulk charge minus boundary flux. Point tests recover the local kernel, and zero interior magnetic divergence permits the electric reduction. The new witnesses separate this hypothesis from boundary vanishing. Evolution invariance still assumes commutation with every admissible charge. Review effort was Ultra.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-51.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_51.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 233,
+  "created_at": "2026-12-15T19:28:10Z"
+}
