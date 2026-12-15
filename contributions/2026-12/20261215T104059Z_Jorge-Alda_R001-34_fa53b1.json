@@ -1,0 +1,27 @@
+{
+  "id": "20261215T104059Z_Jorge-Alda_R001-34_fa53b1",
+  "task_id": "R001-34",
+  "reviewed_task_id": "T001-34",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-34] The real covariance classification and both basis signs agree with the summary. Only the nonsingular determinant converse fixes a phase modulo 2π. The convention remains assumed and the matching claims remain partial.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-34.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_34.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 173,
+  "created_at": "2026-12-15T10:40:59Z"
+}
