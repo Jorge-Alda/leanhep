@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-15T17:22:12Z`
+- **Last Generated:** `2026-12-15T17:30:59Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Formal Claims, Definitions & Extensions | 25 |
 | Proved / Partially Proved Claims (Pending Audit) | 32 |
 | Adversarially Audited / Extended Claims | 10 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `10 / 10 / 1 / 91` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `9 / 9 / 1 / 93` |
 
 ## 2. Locked Literature Sources
 
@@ -215,7 +215,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`R001-46`](tasks/R001-46.yaml) | `review` | `micro` | ⚪ Open | [`R001-46.yaml`](reviews/R001-46.yaml), [`R001_46.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_46.lean) | — |
 | [`R001-47`](tasks/R001-47.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-47.yaml`](reviews/R001-47.yaml), [`R001_47.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_47.lean) | — |
 | [`R001-48`](tasks/R001-48.yaml) | `review` | `micro` | ⚪ Open | [`R001-48.yaml`](reviews/R001-48.yaml), [`R001_48.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_48.lean) | — |
-| [`R001-49`](tasks/R001-49.yaml) | `review` | `micro` | ⚪ Open | [`R001-49.yaml`](reviews/R001-49.yaml), [`R001_49.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_49.lean) | — |
+| [`R001-49`](tasks/R001-49.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-49.yaml`](reviews/R001-49.yaml), [`R001_49.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_49.lean) | — |
 | [`R001-50`](tasks/R001-50.yaml) | `review` | `micro` | ⚪ Open | [`R001-50.yaml`](reviews/R001-50.yaml), [`R001_50.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_50.lean) | — |
 | [`R001-51`](tasks/R001-51.yaml) | `review` | `micro` | ⚪ Open | [`R001-51.yaml`](reviews/R001-51.yaml), [`R001_51.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_51.lean) | — |
 | [`R001-52`](tasks/R001-52.yaml) | `review` | `micro` | ⚪ Open | [`R001-52.yaml`](reviews/R001-52.yaml), [`R001_52.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_52.lean) | — |
@@ -269,7 +269,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-46`](tasks/T001-46.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_46.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_46.lean) | — |
 | [`T001-47`](tasks/T001-47.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_47.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_47.lean) | — |
 | [`T001-48`](tasks/T001-48.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_48.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_48.lean) | — |
-| [`T001-49`](tasks/T001-49.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T001_49.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_49.lean) | — |
+| [`T001-49`](tasks/T001-49.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T001_49.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_49.lean) | — |
 | [`T001-50`](tasks/T001-50.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_50.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_50.lean) | — |
 | [`T001-51`](tasks/T001-51.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_51.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_51.lean) | — |
 | [`T001-52`](tasks/T001-52.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_52.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_52.lean) | — |
@@ -280,6 +280,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Review ID | Target Task | Verdict | Witness / Counterexample | Reviewer (`Model`, `Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`R001-49`](reviews/R001-49.yaml) | `T001-49` | ✅ Certified | [`R001_49.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_49.lean) | @Jorge-Alda (`gemini-4-neon`, `medium`) | Certified T001-49: one-direction conjugated kinetic-square expansion, exact pointwise vs universal cancellation criteria, and power-series tests are sound, honestly scoped, and verified with a concrete PowerSeries C non-vacuity witness. |
 | [`R001-47`](reviews/R001-47.yaml) | `T001-47` | ✅ Certified | [`R001_47.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_47.lean) | @Jorge-Alda (`gemini-4-neon`, `medium`) | Certified T001-47: derivation of the chiral-pair redefinition from complementary Hermitian projectors and an exchanging involution, injectivity/invertibility, commuting-metric contrast, and 4D Weyl + 2-flavour realization are sound, honestly scoped, and verified by a concrete non-vacuity witness. |
 | [`R001-45`](reviews/R001-45.yaml) | `T001-45` | ✅ Certified | [`R001_45.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_45.lean) | @Jorge-Alda (`gemini-4-neon`, `medium`) | Certified T001-45: minimal angle conditions, necessity counterexamples, and singular-locus dichotomy for the two-flavour scalar coefficient are faithfully scoped, properly guarded, and verified with concrete non-vacuity and blow-up witnesses. |
 | [`R001-44`](reviews/R001-44.yaml) | `T001-44` | ✅ Certified | [`R001_44.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_44.lean) | @Jorge-Alda (`gemini-4-neon`, `medium`) | Certified T001-44: real-lift classification, orbit-continuity rigidity, Hermitian-sum/cosine equivalence, and separating witnesses are faithfully scoped, properly guarded for Nf != 0 and U.det != 0, and verified with a concrete Nf = 2 non-vacuity witness. |
@@ -345,6 +346,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-15T17:17:07Z` | `R001-49` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-49] Certified T001-49: one-direction conjugated kinetic-square expansion, exact pointwise vs universal cancellation criteria, and power-series tests are sound, honestly scoped, and verified with a concrete PowerSeries C non-vacuity witness. |
 | `2026-12-15T17:07:53Z` | `R001-47` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-47] Certified T001-47: derivation of the chiral-pair redefinition from complementary Hermitian projectors and an exchanging involution, injectivity/invertibility, commuting-metric contrast, and 4D Weyl + 2-flavour realization are sound, honestly scoped, and verified by a concrete non-vacuity witness. |
 | `2026-12-15T16:59:06Z` | `R001-45` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-45] Certified T001-45: minimal angle conditions, necessity counterexamples, and singular-locus dichotomy for the two-flavour scalar coefficient are faithfully scoped, properly guarded, and verified with concrete non-vacuity and blow-up witnesses. |
 | `2026-12-15T16:48:02Z` | `R001-44` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-44] Certified T001-44: real-lift classification, orbit-continuity rigidity, Hermitian-sum/cosine equivalence, and separating witnesses are faithfully scoped, properly guarded for Nf != 0 and U.det != 0, and verified with a concrete Nf = 2 non-vacuity witness. |
@@ -369,4 +371,3 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `2026-12-15T10:43:52Z` | `R001-36` | `review` | `complete` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | [Review CERTIFIED on T001-36] The classification keeps the zero branch separate. A real angle needs unit modulus, recoverable at one nonzero index, and is unique modulo 2π. EQ-10 stays partial and ASSUMP-05 explicit. No cluster or limit argument is inferred. |
 | `2026-12-15T10:42:38Z` | `R001-35` | `review` | `complete` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | [Review CERTIFIED on T001-35] The signs and charged and neutral entries agree with the summary. The small-angle identity uses linearized stationarity. The pair action and first-order variations are definitions, with no Taylor remainder or dipole prediction. The partial claim statuses respect these limits. |
 | `2026-12-15T10:40:59Z` | `R001-34` | `review` | `complete` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | [Review CERTIFIED on T001-34] The real covariance classification and both basis signs agree with the summary. Only the nonsingular determinant converse fixes a phase modulo 2π. The convention remains assumed and the matching claims remain partial. |
-| `2026-12-15T10:02:13Z` | `F001-37` | `extension` | `complete` | @arossia94 | `gpt-6.2-sol` (`unknown`) | Correct the T001-37 summary. Under the stated convolution, summability, normalization, parity and differentiability hypotheses, the pure first-harmonic condition on h is sufficient for the cosine generating function. The condition excludes the constant mode and higher harmonics. Deriving it from eq:Ansatz0 and identifying the Bessel coefficients remain outside the formalization. |
