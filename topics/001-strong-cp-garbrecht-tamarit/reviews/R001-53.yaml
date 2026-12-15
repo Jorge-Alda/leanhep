@@ -1,0 +1,25 @@
+review_task_id: R001-53
+reviewed_task_id: T001-53
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "On the complex Hilbert space Fn_2 = L^2([-1,1], C) (isometrically isomorphic to l^2(Z, C), Thm_28): Fn_5 is bounded multiplication by x and Fn_6 is bounded multiplication by the indicator of (0, infinity). Both are bounded self-adjoint operators and commute (Thm_1-9). The kernel Fn_7 = ker Fn_6 (functions a.e. zero on (0, 1]) is closed, nontrivial, proper, Fn_5-invariant, and mapped onto itself by boundedEvolution Fn_5 t for every t : R (Thm_10-18). Neither Fn_5 nor its self-adjoint restriction Fn_9 to Fn_7 has any nonzero eigenvector (Thm_19-21); the eigenspaces of Fn_9 and their closed linear span equal bot, and no HilbertBasis of Fn_7 consists of Fn_5-eigenvectors (Thm_22-24). For any bounded self-adjoint operator T without eigenvalues on a complete complex inner product space, spectrum C T equals the continuous spectrum Fn_10 T (zI - T injective, dense range, non-surjective) (Thm_25); both Fn_5 and Fn_9 have nonempty purely continuous spectrum (without identifying the intervals [-1,1] or [-1,0]) (Thm_26-27). Thm_29 bundles the existence of commuting bounded self-adjoint H, Q on Fn_2 with nontrivial proper H- and boundedEvolution-invariant ker Q having no H-eigenvectors. Zero divisions or junk-value hazards; bounded operators only."
+stage1_sha256: 06028c931f4636bc36b685ba63f935a70ec377b828b6ff7b36d39b612cc8ee55
+stage1_locked_at: "2026-12-15T17:33:13Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T17:33:20Z"
+edge_cases_tested: "Verified zero divisions or junk-value coercions; checked bounded-operator scope is explicitly stated (unbounded field Hamiltonian spectrum remains open); verified that spectrum = continuousSpectrum is proved without overclaiming explicit interval values; proved concrete L^2([-1,1], C) witness with window (-1) 0 != 0 in sector, invariance under boundedEvolution at t = 1, non-eigenvector property for all z : C, and nonempty continuous spectrum in R001_53.lean; confirmed CLAIM-03 stays partially_proved and CLAIM-04 is extended with zero summary drift."
+summary: "Certified T001-53: bounded self-adjoint L^2([-1,1], C) counterexample refuting the commutation-implies-eigenbasis inference while preserving evolution invariance of ker Q is sound, honestly scoped, and verified with a concrete witness."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_53.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_53.witness_sector_invariant_no_eigenvector
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-15T17:35:10Z"
