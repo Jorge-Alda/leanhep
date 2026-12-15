@@ -1,0 +1,34 @@
+review_task_id: R001-35
+reviewed_task_id: T001-35
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  T1–6,10–11. For arbitrary finite complex square matrices define R(X,Y)=(u†Xu†,uYu), S=(X+Y)/2, A=(Y−X)/2 entrywise, W=uMu, U=u². Always R(M†,M)=(W†,W). With both u†u=uu†=1, R(UMU,U†M†U†)=(W,W†), so the S projections coincide and the A projections are negatives. R(U,U†)=(1,1), hence both projections vanish off diagonal. No commutation or Hermiticity of M is needed.
+
+  T7–9,12–14. For d=(a,b), H=diag(d), K=diag(μ₁,μ₂) over ℂ, set X(D)ᵢⱼ=Dᵢⱼ/(dᵢ+dⱼ). If a,b,a+b are nonzero then HX+XH=D. Set D=iHPH, L=XKH+HKX and c=iab(aμ₁+bμ₂)/(a+b). Both L₀₁=cP₀₁ and L₁₀=cP₁₀ hold unconditionally. For Hermitian P, S(L†,L)₀₁=S(L,L†)₀₁=Re(c)P₀₁ and A(L†,L)₀₁=i Im(c)P₀₁. Division by zero returns zero in Lean. At a+b=0 these off-diagonal formulas thus give zero even when D₀₁≠0 and the matrix equation is unsolvable. Any zero denominator requires its corresponding D entry to vanish for solvability and leaves that X entry free. No analytic derivative or square-root branch is established.
+
+  T15–19. For real mⱼ,β,φⱼ put dⱼ=exp(iφⱼ/2), μⱼ=mⱼexp(iβ/2), θ=(β+φ₁+φ₂)/2, δ=(φ₁−φ₂)/4. If cos δ≠0, c=i[m₁exp(i(θ+δ))+m₂exp(i(θ−δ))]/(2cos δ), hence Re c=−[m₁sin(θ+δ)+m₂sin(θ−δ)]/(2cos δ). Write sⱼ=mⱼsin(β/2+φⱼ). With positive mⱼ, |φ₁−φ₂|<2π, φ₁+φ₂=ξ and s₁=s₂, β+ξ=0 implies φ₁=φ₂ and Re c=0. Under the same four conditions, equal mⱼ=m and cos θ≠0 imply Re c=−m sin θ without requiring β+ξ=0. At cos θ=0 the equal-m sine constraint does not force equal angles. The strict interval excludes ±2π where a+b=0. T19 takes φ₁=φ₂=ξ=0 and equal positive m with sin(β/2)≠0, satisfying both constraints but giving Re c=−m sin(β/2)≠0. For example m=2, β=π gives −2 even though cos θ=0.
+
+  T20–22. For general complex data t=tr(KD)=i(μ₁a²P₀₀+μ₂b²P₁₁). With the above phases and diagonal entries p,−p for real p, t+conj(t)=−2p(s₁−s₂), zero under s₁=s₂. This does not imply t=0. If p=0 the cancellation holds regardless of sⱼ.
+
+  T23. For real inputs with φ₁+φ₂=ξ and m₁(β/2+φ₁)=m₂(β/2+φ₂), define B=−[m₁(θ+δ)+m₂(θ−δ)]/2. Then 8(m₁+m₂)B=−(β+ξ)(m₁²+6m₁m₂+m₂²). This polynomial identity allows m₁+m₂=0, where it cannot determine B by division. No approximation error bound or limit is proved.
+stage1_sha256: c2a62c11679356a17dff54bc366521cc94949078480ad72bcadf7e7c823f7c14
+stage1_locked_at: "2026-12-15T10:42:00Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T10:42:01Z"
+edge_cases_tested: At equal masses 2, zero phases and beta=π both stationarity constraints hold. The scalar is -2 despite the cosine exclusion in the more general lemma. The 1/(1+w) grid finds the antipodal singularity at π, where the Sylvester off-diagonal equation can be inconsistent despite total division giving zero. Unit phases exclude zero roots, and the strict difference bound excludes antipodes. Unitarity and Hermiticity are hypotheses, e.g. identity u and a symmetric real exchange matrix P. Zero masses lie outside the positive branch.
+summary: The signs and charged and neutral entries agree with the summary. The small-angle identity uses linearized stationarity. The pair action and first-order variations are definitions, with no Taylor remainder or dipole prediction. The partial claim statuses respect these limits.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_35.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_35.nonzero_at_cosine_zero
+reviewer:
+  github: Jorge-Alda
+  model: GPT-6.3-Astra
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - claude-opus-5-5
+created_at: "2026-12-15T10:42:38Z"

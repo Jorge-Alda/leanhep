@@ -1,0 +1,27 @@
+{
+  "id": "20261215T104238Z_Jorge-Alda_R001-35_f9565d",
+  "task_id": "R001-35",
+  "reviewed_task_id": "T001-35",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-35] The signs and charged and neutral entries agree with the summary. The small-angle identity uses linearized stationarity. The pair action and first-order variations are definitions, with no Taylor remainder or dipole prediction. The partial claim statuses respect these limits.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-35.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_35.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 1,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 174,
+  "created_at": "2026-12-15T10:42:38Z"
+}
