@@ -1,0 +1,25 @@
+{
+  "id": "20261215T134254Z_arossia94_T001-44_dccb99",
+  "task_id": "T001-44",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Classify real lifts of the determinant phase ξ(θ, ᾱ) under the axial orbits (θ, ᾱ) ↦ (θ + 2N_fβ, ᾱ − 2N_fβ), for N_f ≠ 0 and one fixed matrix U (Ai:2025quf#EQ-04, #EQ-05, #ASSUMP-03). For det U ≠ 0, invariance of e^{−iξ} det U under every rotation at every point is equivalent to the exponential law ξ(θ+2N_fβ, ᾱ−2N_fβ) = ξ(θ,ᾱ) + 2N_fβ + 2πm, with an integer m depending on (θ, ᾱ, β). The lifts obeying it are exactly ξ = −ᾱ + h(θ+ᾱ) + 2πn(θ,ᾱ), with any function h and any integer field n. If t ↦ ξ(θ+t, ᾱ−t) is continuous on a preconnected set containing 0, the law is exact on that set (via T001-40's const_of_two_pi_int_valued). Hence, for det U ≠ 0, SpurionCovariant ⇔ complex-term invariance plus continuity along every orbit. The lift −ᾱ + 2π⌊ᾱ⌋ leaves the term invariant for every U but is not covariant, so it is discontinuous along some orbit. Its rotated-mass value differs from ξ − θ by 2π at (1, 0). For det U = 0 nothing is imposed, e.g. ξ ≡ 0 with U = 0. The real sum e^{−iξ} det U + e^{iξ} det U† equals 2 Re(e^{−iξ} det U). For a single rotation, equality of real sums does not force ξ' ≡ ξ + 2N_fβ (N_f = 1, U = 1, β = 0, ξ = π/2, ξ' = −π/2). Yet invariance of the real sum under every rotation at every point is equivalent to the exponential law for det U ≠ 0. Two covariant lifts with the same e^{−iξ} at every point differ by 2πn(θ+ᾱ) with n : ℝ → ℤ. Two lifts continuous on ℝ² with the same e^{−iξ} at every point differ by one global 2πk. Orbit continuity alone does not make n constant: −ᾱ and −ᾱ + 2π⌊θ+ᾱ⌋ are both covariant. The covariant option ξ = θ has a 2π-periodic e^{−iξ} but is not itself periodic in θ. Statuses unchanged (EQ-04 extended, EQ-05 partially_proved, ASSUMP-03 encoded_as_hypothesis); T001-44 lean_refs and notes added.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_44.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 30,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 199,
+  "created_at": "2026-12-15T13:42:54Z"
+}
