@@ -1,0 +1,21 @@
+id: F001-37
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-37
+triggered_by_review: R001-37
+title: "Fix `summary_drift` discovered in `T001-37` (review `R001-37`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 182
+depends_on:
+  - R001-37
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_37.lean
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2022htq/claims.yaml
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-37` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-37.yaml`).
+  Reviewer finding: Fault found (summary_drift, prose only, low severity); the Lean of T001-37 is sound and the partially_proved statuses of Ai:2022htq#EQ-02 and Ai:2024cnp#EQ-14 are honest. (1) Item 7 of the T001_37.lean module docstring says the first-harmonic lemma "shows that the only extra input needed beyond (3) and (4) is that h has no harmonics of order >= 2". This is false: diagModel c with c != 0 satisfies convolution, slice summability, normalization, parity and right-differentiability, has h = c (no harmonic of order >= 2), yet no real beta gives G = exp(2 beta Omega cos phi) (witness no_higher_harmonics_insufficient in Audits/R001_37.lean). The slip is local: the genFun_exp_form_cos docstring and item 8 state the correct pure-first-harmonic hypothesis. The needed input also excludes the order-0 (constant) term: h must be a pure first harmonic A e^{i phi} + B e^{-i phi}, which is what genFun_exp_form_cos assumes and what the docstring's own out-of-scope paragraph says (the order-0 and order->=2 sectors contribute nothing to the Omega-derivative of G at 0). (2) The public contribution summary says the results "pin down exactly which extra hypothesis selects the modified-Bessel form: h must be a real first harmonic". The Lean proves only sufficiency at the generating-function level (first-harmonic h implies G = exp(2 beta Omega cos phi)); necessity, Fourier inversion back to g, and the Bessel identity are not proved (the latter two are disclosed as out of scope). Non-vacuity is shown only for beta = 0 (exp_form_cos_hypotheses_satisfiable: diagModel 0, A = B = 0); no beta != 0 instance is exhibited. Suggested fixes: replace "no harmonics of order >= 2" by "no harmonic of order 0 or >= 2 (a pure first harmonic)", and "pins down exactly which extra hypothesis selects the modified-Bessel form" by "shows that a pure first-harmonic h is sufficient for the modified-Bessel generating function exp(2 beta Omega cos phi)".
+  Verify locally with `./leanhep-cli verify --task F001-37` and submit with `./leanhep-cli submit F001-37`.

@@ -4,7 +4,7 @@ title: "Classify analytic parity-even solutions of the subvolume convolution law
 track: extension
 budget_tier: standard
 estimated_tokens: 15k-30k
-status: pending_review
+status: needs_fix
 github_issue: 157
 depends_on: []
 target_files:
@@ -12,3 +12,5 @@ target_files:
   - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2022htq/claims.yaml
   - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
 instructions: "Building on SubvolumeConvolution.lean (T001-18), T001_26.lean, and T001_30.lean: (1) For g : Int -> Real -> Real satisfying SubvolumeConvolution g on Omega >= 0, absolute summability, parity g (-n) Omega = g n Omega, and zero-volume normalization g n 0 = if n = 0 then 1 else 0, formalize the Fourier generating function G(phi, Omega) = tsum n, g n Omega * exp(I * n * phi) and prove the multiplicative semigroup law G(phi, Omega_1 + Omega_2) = G(phi, Omega_1) * G(phi, Omega_2) with G(phi, 0) = 1; (2) Under continuity/differentiability in Omega, classify G(phi, Omega) = exp(Omega * h(phi)) for an even function h(phi) and determine what additional hypothesis selects the single-harmonic modified-Bessel generating function h(phi) = 2*beta*cos(phi), exhibiting an explicit non-Bessel counterexample satisfying convolution, parity, and normalization when higher harmonics or a constant offset are permitted."
+fix_tasks:
+  - F001-37
