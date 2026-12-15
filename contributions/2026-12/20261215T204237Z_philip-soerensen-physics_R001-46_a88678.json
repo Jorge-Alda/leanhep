@@ -1,0 +1,27 @@
+{
+  "id": "20261215T204237Z_philip-soerensen-physics_R001-46_a88678",
+  "task_id": "R001-46",
+  "reviewed_task_id": "T001-46",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-46] The statements agree with the locked blind reading and the public summary. T001-46 openly assumes that a differentiable root exists, so I tested that on the actual curve U(s) = u₀ exp(isP) u₀ of T001-35, with u₀ = diag(a, b). Its tangent is dU for all a, b and P. For a + b ≠ 0 it has such a root near s = 0, and dX is then the derivative of u M u for diagonal M. The hypotheses a ≠ 0 and b ≠ 0 of hasDerivAt_dX are not needed. At a = 1, b = −1 the derivative is ambiguous even among unitary roots, the class the paper uses. The docstrings of variation_free_entry and variation_exists_iff say slightly more than their types, and the witness proves both descriptions. T001-46 was not linked in claims.yaml and CLAIM-01 still called this expansion unproved, so I updated its notes and the references of CLAIM-01 and EQ-07. No claim status changed.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-46.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_46.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 13,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 223,
+  "created_at": "2026-12-15T20:42:37Z"
+}
