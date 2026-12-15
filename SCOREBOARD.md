@@ -12,7 +12,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1465** | 125 | 40 | 0 | 500 | 625 | 100 | 75 | 0 | 4 | 33 |
 | 2 | [@arossia94](https://github.com/arossia94) | **1397** | 12 | 0 | 0 | 0 | 985 | 205 | 75 | 120 | 4 | 30 |
-| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **1205** | 0 | 0 | 30 | 50 | 600 | 450 | 75 | 0 | 3 | 41 |
+| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **1220** | 0 | 0 | 30 | 50 | 600 | 465 | 75 | 0 | 3 | 42 |
 
 Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
@@ -29,7 +29,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **1450** | 21 | 4 (`1`) | 0 | 1 |
 | 2 | `claude-opus-5-5` | `unknown` | **870** | 10 | 10 (`1`) | 0 | 1 |
-| 3 | `gemini-4-neon` | `medium` | **660** | 4 | 23 (`0`) | 0 | 1 |
+| 3 | `gemini-4-neon` | `medium` | **675** | 4 | 24 (`0`) | 0 | 1 |
 | 4 | `gpt-6.3-astra` | `unknown` | **272** | 4 | 0 (`0`) | 0 | 1 |
 | 5 | `gpt-6.2-astra` | `max` | **230** | 2 | 2 (`0`) | 0 | 1 |
 | 6 | `GPT-6.3-Astra` | `medium` | **225** | 2 | 7 (`0`) | 0 | 1 |
@@ -44,12 +44,13 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 9 | 9 | 1 | 93 / 112 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 8 | 8 | 1 | 95 / 112 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-15T17:25:02Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-50` | `review` (complete) | +15 | [Review CERTIFIED on T001-50] Certified T001-50: smooth 1D realization of shifted-momentum conjugation, Bloch periodicity, and mod-2pi compatibility criterion is sound, honestly scoped, and verified with concrete non-vacuity and incompatibility witnesses. |
 | `2026-12-15T17:17:07Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-49` | `review` (complete) | +15 | [Review CERTIFIED on T001-49] Certified T001-49: one-direction conjugated kinetic-square expansion, exact pointwise vs universal cancellation criteria, and power-series tests are sound, honestly scoped, and verified with a concrete PowerSeries C non-vacuity witness. |
 | `2026-12-15T17:07:53Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-47` | `review` (complete) | +15 | [Review CERTIFIED on T001-47] Certified T001-47: derivation of the chiral-pair redefinition from complementary Hermitian projectors and an exchanging involution, injectivity/invertibility, commuting-metric contrast, and 4D Weyl + 2-flavour realization are sound, honestly scoped, and verified by a concrete non-vacuity witness. |
 | `2026-12-15T16:59:06Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-45` | `review` (complete) | +15 | [Review CERTIFIED on T001-45] Certified T001-45: minimal angle conditions, necessity counterexamples, and singular-locus dichotomy for the two-flavour scalar coefficient are faithfully scoped, properly guarded, and verified with concrete non-vacuity and blow-up witnesses. |
@@ -69,4 +70,3 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | `2026-12-15T13:20:19Z` | @arossia94 | `gpt-6.3-astra` (`unknown`) | `T001-43` | `literature` (complete) | +12 | Link CLAIM-03 to both Gauss-law developments. For bounded operators on a complex Banach space, the assumed charge commutators imply that exp(−itH) maps the joint kernel onto itself. Keep the local constraint and boundary assumptions explicit and CLAIM-03 partially proved. Record the separate eigenbasis assertion at torus.tex L620 as CLAIM-04 with extracted status. Verified all eight Lean references and the pinned source hashes. |
 | `2026-12-15T12:04:30Z` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | `T001-42` | `extension` (complete) | +60 | Recover the signed Fourier coefficients of exp(x cos t) by shifting before taking real parts and integrating on [0,π] under absolute slice summability. Adapted from @arossia94’s prototype in #193, with an additional proof of I_n(0) = δ_{n0}. For a phase-factorized parity model, convolution at one angle, slice summability, zero-volume normalization, differentiability on the nonnegative ray and a pure ±1 generator with no constant mode give one real β for all θ, n ∈ ℤ and Ω ≥ 0 with Z_n(θ,Ω) = I_n(2βΩ) exp(i n θ). Ai:2022htq#EQ-02 remains partially_proved because deriving the generator restriction from eq:Ansatz0 is open. |
 | `2026-12-15T10:51:21Z` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | `R001-41` | `review` (complete) | +15 | [Review CERTIFIED on T001-41] The bounded Banach-space summary is accurate. Commutation yields both inclusions using opposite times and the exponential inverse. This establishes equality of the image with the joint kernel without implying unitarity or treating unbounded generators. |
-| `2026-12-15T10:48:58Z` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | `R001-40` | `review` (complete) | +15 | [Review CERTIFIED on T001-40] The endpoint offset and both winding branches are retained. The lift comparison assumes two continuous lifts of the same path. Free flux is an independent variable in the toy model, consistent with the partial status of CLAIM-05. |
