@@ -868,8 +868,13 @@ items:
       not preserve the bulk kernel. T001-41 derives commutation of U(t) = exp(−itH) with each charge
       for bounded operators on a complex Banach space. Since U(t)U(−t) = 1, U(t) maps the joint kernel
       onto itself. T001-53 exhibits this equality for a nonzero proper kernel with no Hamiltonian
-      eigenvectors (Ai:2024vfa#CLAIM-04). The identification with the local constraint space and
-      the domains and evolution of the field operators remain open.
+      eigenvectors (Ai:2024vfa#CLAIM-04).
+      T001-54 takes H on a subspace D and assumes a bounded two-sided inverse R of H − zI.
+      A bounded charge commutes with R exactly when it preserves D and commutes with H there.
+      For a family of such charges with joint kernel K, H maps D ∩ K into K and R maps K onto
+      D ∩ K. The latter can be strictly smaller than K even for dense D, as shown by taking R
+      to be multiplication by x in T001-53. The identification with the local constraint space,
+      the domains of the field operators and their evolution remain open.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_39.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.jointKernel_invariant
@@ -891,6 +896,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.SpectralExample.sector_invariant
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_53.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.SpectralExample.evolution_maps_sector_onto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_54.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.DomainResolvent.IsResolvent.commutesOn_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_54.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.DomainResolvent.jointKernel_on_domain
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_54.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.DomainResolvent.IsResolvent.map_jointKernel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_54.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.DomainResolvent.bounded_evolution_of_resolvent
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_54.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.DomainResolvent.Reciprocal.resolvent_image_strict
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
