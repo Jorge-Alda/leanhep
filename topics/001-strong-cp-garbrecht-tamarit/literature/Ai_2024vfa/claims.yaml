@@ -501,13 +501,25 @@ items:
     mathematical_summary: A real θ_Π can shift the functional representation of Π by a magnetic term. The electric field then depends on the difference θ − θ_Π.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.shiftedMomentum_commutator
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_shiftedMomentum
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:50:30Z"
+    notes: >-
+      T001-38 (LeanHEP/Topics/StrongCP/Extensions/T001_38.lean) works in an algebraic model: wave functionals in a
+      commutative C-algebra A, a derivation D, W : A, and a unit E with D E = (i c)(D W) E modelling exp(i c W)
+      (hypothesis IsPhase; exp is not constructed).
+      With P_kappa Psi = -i D Psi - kappa (D W) Psi modelling -E/g for kappa = theta - theta_Pi, conjugation gives
+      E^-1 P_kappa (E Psi) = P_{kappa - c} Psi, and P_kappa(a Psi) - a P_kappa Psi = -i (D a) Psi for every kappa and
+      multiplication operator a. Status partially_proved: shifted-momentum conjugation and the commutator are proved in
+      the abstract model; the derivation of E from Pi, the reality of theta_Pi and Hermiticity are not formalized.
   - id: "Ai:2024vfa#EQ-09"
     kind: equation
     title: Scalar product restricted to the gauge slice
@@ -552,9 +564,18 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2024vfa#LIMIT-01"
-    formalization_status: extracted
-    lean_refs: []
-    notes: "For the unit winding action, use the same transformation at L389 as in L194–195. The printed shorthand has the mixed convention tested in ANOM-001-09."
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.winding_zpow
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.bloch_iff
+    notes: >-
+      For the unit winding action, use the same transformation at L389 as in L194–195. The printed shorthand has the mixed convention tested in ANOM-001-09.
+      T001-38 (LeanHEP/Topics/StrongCP/Extensions/T001_38.lean) proves, for a bijection U of configurations and real
+      W with W(U a) = W a + 1, that W(U^n a) = W a + n for all n : Z, and that Psi(U^n a) = e^{i n theta} Psi(a) for all
+      n : Z iff a |-> e^{-i theta W a} Psi(a) is U-invariant. Status partially_proved: U, W and the wave functionals are
+      abstract, and the mixed convention of ANOM-001-09 is not addressed (a single consistent U is assumed).
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -646,13 +667,29 @@ items:
     mathematical_summary: Conjugation by exp(−i(θ − θ_Π)W) removes the magnetic shift from the functional kinetic term, using δW/δA = g B/(8π²) on L479–482.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_deriv
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_shiftedMomentum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_removes_shift_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.isPhase_powerSeries
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:50:30Z"
+    notes: >-
+      T001-38 (LeanHEP/Topics/StrongCP/Extensions/T001_38.lean) works in an algebraic model: wave functionals in a
+      commutative C-algebra A, a derivation D, W : A, and a unit E with D E = (i c)(D W) E modelling exp(i c W)
+      (hypothesis IsPhase; exp is not constructed).
+      E^-1 D(E Psi) = D Psi + i c (D W) Psi, and for D W != 0 the conjugated shifted momentum equals -i D for every Psi
+      iff c = kappa = theta - theta_Pi. Status partially_proved: the explicit Hamiltonian H' of L484-L492 and
+      delta W/delta A = g B/(8 pi^2) are not derived. IsPhase is satisfiable non-trivially: exp(i c X) in C[[X]] with
+      the formal derivative (isPhase_powerSeries).
   - id: "Ai:2024vfa#EQ-13"
     kind: equation
     title: Vanishing gauge derivative in the diagonal basis
@@ -675,13 +712,22 @@ items:
       - "Ai:2024vfa#ASSUMP-10"
     validity_limits:
       - "Ai:2024vfa#LIMIT-04"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.deriv_phase_eq_zero_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:50:30Z"
+    notes: >-
+      T001-38 (LeanHEP/Topics/StrongCP/Extensions/T001_38.lean) works in an algebraic model: wave functionals in a
+      commutative C-algebra A, a derivation D, W : A, and a unit E with D E = (i c)(D W) E modelling exp(i c W)
+      (hypothesis IsPhase; exp is not constructed).
+      D(E Psi) = 0 iff D Psi + i c (D W) Psi = 0, which with c = -(theta - theta_Pi) is the equivalence of EQ-13 and the
+      covariant form of EQ-14 along one gauge direction. Status partially_proved: the vanishing itself is not proved, and the
+      G^a_i projections are modelled by one derivation per direction.
   - id: "Ai:2024vfa#EQ-14"
     kind: equation
     title: Gauge-direction constraint in the original basis
@@ -704,13 +750,23 @@ items:
       - "Ai:2024vfa#ASSUMP-10"
     validity_limits:
       - "Ai:2024vfa#LIMIT-04"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_deriv
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.deriv_phase_eq_zero_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:50:30Z"
+    notes: >-
+      T001-38 (LeanHEP/Topics/StrongCP/Extensions/T001_38.lean) works in an algebraic model: wave functionals in a
+      commutative C-algebra A, a derivation D, W : A, and a unit E with D E = (i c)(D W) E modelling exp(i c W)
+      (hypothesis IsPhase; exp is not constructed).
+      D(E Psi) = E (D Psi + i c (D W) Psi) in the form E^-1 D(E Psi) = D Psi + i c (D W) Psi, and D(E Psi) = 0 iff the
+      covariant derivative vanishes; with c = -(theta - theta_Pi) this is the paper's D_A. Status partially_proved: abstract model only; the vanishing is not proved.
   - id: "Ai:2024vfa#EQ-15"
     kind: equation
     title: Gauss law for physical states
