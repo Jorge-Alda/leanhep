@@ -1,0 +1,14 @@
+id: T001-55
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Derive the generating-function generator from the small-volume sector ansatz (Ai:2022htq#EQ-02, Ai:2024cnp#EQ-14, #ASSUMP-06)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: 257
+depends_on:
+  - T001-37
+  - T001-42
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_55.lean
+instructions: "Encode the small-volume sector ansatz eq:Ansatz0 (g n Omega = Omega ^ n.natAbs * f n.natAbs (Omega ^ 2) for Omega >= 0, with f 0 0 = 1) together with explicit differentiability and termwise-differentiation / dominating-bound hypotheses (Ai:2024cnp#ASSUMP-06). Compute the right-derivative of g n at Omega = 0 for n = 0, |n| = 1, and |n| >= 2, determine the resulting generator genFunH g phi, and connect with T001-37 and T001-42 to classify g n Omega for Omega >= 0. Test what happens when the even-in-Omega (Omega^2) dependence at n = 0 is dropped (comparing with diagModel). Keep the physical derivation of eq:Ansatz0 separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

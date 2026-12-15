@@ -1,0 +1,15 @@
+id: T001-57
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Compare local and global topological susceptibilities under both limit orders in a finite-cutoff model (Ai:2024cnp#DEF-02, #DEF-03, #CLAIM-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: 259
+depends_on:
+  - T001-16
+  - T001-24
+  - T001-32
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_57.lean
+instructions: "Building on T001-16, T001-24, and T001-32, formulate a solvable toy model comparing a local susceptibility chi_loc (vacuum correlator formed in a subvolume / before integrating) against a global susceptibility chi_glob (double volume integral / <dn^2> / Omega) under both N -> infinity first and Omega -> infinity first limit orders. Evaluate both quantities in each regime, classify when chi_loc = chi_glob versus chi_loc != chi_glob (or diverges/oscillates), and state all convergence and cutoff hypotheses explicitly. Keep continuum QCD correlator renormalization separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

@@ -1,0 +1,14 @@
+id: T001-59
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Analyze whether Hermiticity and a commuting unitary shift force a common Bloch angle in a discrete Hilbert space (Ai:2024vfa#EQ-11, #CLAIM-02, Ai:2024cnp#CLAIM-06, #CLAIM-07)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: 261
+depends_on:
+  - T001-38
+  - T001-50
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_59.lean
+instructions: "In a finite-dimensional or discrete-lattice complex inner-product space with a self-adjoint Hamiltonian H and a unitary winding shift U commuting with H (Ai:2024vfa#EQ-11, #CLAIM-02, Ai:2024cnp#CLAIM-06, #CLAIM-07), analyze the orthogonality and matrix elements of H between U-eigenstates with distinct phases exp(i*theta_1) != exp(i*theta_2). Determine what additional hypotheses (such as irreducibility, connectedness of the Hamiltonian graph, or restriction to a single superselection sector) are required to force a single common phase theta_1 = theta_2, and exhibit explicit block-diagonal / reducible counterexamples where H is self-adjoint and commutes with U yet supports states with distinct Bloch angles. Keep continuum functional-integral inner products separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
