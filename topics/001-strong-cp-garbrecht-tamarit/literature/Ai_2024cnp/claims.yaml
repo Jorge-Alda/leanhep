@@ -1169,6 +1169,22 @@ items:
         declaration: LeanHEP.Topics.StrongCP.RotorWinding.fluxWindings_eq_univ
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_40.lean
         declaration: LeanHEP.Topics.StrongCP.RotorWinding.freeDisplacements_eq_univ
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_52.lean
+        declaration: LeanHEP.Topics.StrongCP.CubeWinding.endpointValues_eq_univ
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_52.lean
+        declaration: LeanHEP.Topics.StrongCP.CubeWinding.family_value
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_52.lean
+        declaration: LeanHEP.Topics.StrongCP.CubeWinding.family_faces
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_52.lean
+        declaration: LeanHEP.Topics.StrongCP.CubeWinding.ansatz_cube_eq_faces
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_52.lean
+        declaration: LeanHEP.Topics.StrongCP.CubeWinding.familyValues_eq_fluxWindings
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_52.lean
+        declaration: LeanHEP.Topics.StrongCP.CubeWinding.ansatz_value_of_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_52.lean
+        declaration: LeanHEP.Topics.StrongCP.CubeWinding.ansatz_value_eq_of_lateral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_52.lean
+        declaration: LeanHEP.Topics.StrongCP.CubeWinding.epsContract_eq_pfaff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1181,9 +1197,19 @@ items:
       endpoints reduce to phi_i, phi_f mod 2 pi are exactly phi_f - phi_i + 2 pi Z; this inclusion uses only the
       endpoint conditions. Two lifts of the same circle path, continuous on [ti, tf], differ by one constant in
       2 pi Z. For a C^1 lift the integral of gamma' lies in the same coset. As a 1D toy contrast, free boundary
-      values, or fixed circle endpoints plus an arbitrary real boundary flux, give every real value. Status
-      partially_proved: the Yang-Mills side is only this toy model, and ASSUMP-07, ASSUMP-09 and LIMIT-08 are
-      not formalized.
+      values, or fixed circle endpoints plus an arbitrary real boundary flux, give every real value. T001-52
+      (LeanHEP/Topics/StrongCP/Extensions/T001_52.lean) computes the flux for an explicit Abelian field on the
+      unit cube [0,1]^4, A = f(t) dx + g(t) y dz. With sum of eps F F = 8 Pf(F), dA^dA = 2 f' g dt dx dy dz
+      and F Ftilde = 4 f' g. For f = t(1-t), g = c t f the cube integral of dA^dA is -c/30 and (1/16 pi^2)
+      times the integral of F Ftilde is -c/(240 pi^2). All of it is the outward flux of K^mu = eps^{mu nu rho
+      sigma} A_nu d_rho A_sigma through the timelike face y = 1, while A vanishes on both endpoint slices. For
+      C^1 ansatz fields with any fixed endpoint values f(0), f(1), g(0), g(1) the integral takes every real
+      value. For C^1 f, g, if K^y takes equal values at y = 0 and y = 1 for all t in [0,1] (all x, z), the
+      integral reduces to the endpoint term f(1)g(1) - f(0)g(0). Agreement for t in [0,1] of the pullbacks
+      (components t, x, z) to the face y = 1 fixes the integral for C^1 f. This is Abelian and restricted
+      to the ansatz, and the face decomposition is proved only for the ansatz. Status partially_proved: the
+      Yang-Mills side is only this toy model and the Abelian ansatz of T001-52, and ASSUMP-07, ASSUMP-09 and
+      LIMIT-08 are not formalized.
   - id: "Ai:2024cnp#EQ-16"
     kind: equation
     title: Canonical translations with shifted momentum
