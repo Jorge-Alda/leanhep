@@ -789,8 +789,19 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2024vfa#LIMIT-05"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    notes: "T001-39 proves joint-kernel invariance for everywhere-defined commuting linear maps, polynomials in the Hamiltonian, and a supplied evolution commuting with each charge. The paper supplies the identification with the Gauss-law constraints under its surface condition. Constructing the field operators and their evolution remains open. The finite-dimensional boundary example is an extension."
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_39.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.jointKernel_invariant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_39.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.jointKernel_polynomial_invariant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_39.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.jointKernel_evolution_invariant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_39.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.bulk_kernel_invariant_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_39.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.boundary_term_counterexample
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
