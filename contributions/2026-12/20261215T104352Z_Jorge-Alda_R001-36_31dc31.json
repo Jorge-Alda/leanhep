@@ -1,0 +1,27 @@
+{
+  "id": "20261215T104352Z_Jorge-Alda_R001-36_31dc31",
+  "task_id": "R001-36",
+  "reviewed_task_id": "T001-36",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-36] The classification keeps the zero branch separate. A real angle needs unit modulus, recoverable at one nonzero index, and is unique modulo 2π. EQ-10 stays partial and ASSUMP-05 explicit. No cluster or limit argument is inferred.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-36.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_36.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 1,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 166,
+  "created_at": "2026-12-15T10:43:52Z"
+}
