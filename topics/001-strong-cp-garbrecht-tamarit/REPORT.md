@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-15T11:19:13Z`
+- **Last Generated:** `2026-12-15T11:23:50Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Formal Claims, Definitions & Extensions | 24 |
 | Proved / Partially Proved Claims (Pending Audit) | 30 |
 | Adversarially Audited / Extended Claims | 9 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `2 / 2 / 1 / 81` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `1 / 1 / 1 / 83` |
 
 ## 2. Locked Literature Sources
 
@@ -206,7 +206,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`R001-38`](tasks/R001-38.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-38.yaml`](reviews/R001-38.yaml), [`R001_38.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_38.lean) | — |
 | [`R001-39`](tasks/R001-39.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-39.yaml`](reviews/R001-39.yaml), [`R001_39.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_39.lean) | — |
 | [`R001-40`](tasks/R001-40.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-40.yaml`](reviews/R001-40.yaml), [`R001_40.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_40.lean) | — |
-| [`R001-41`](tasks/R001-41.yaml) | `review` | `micro` | ⚪ Open | [`R001-41.yaml`](reviews/R001-41.yaml), [`R001_41.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_41.lean) | — |
+| [`R001-41`](tasks/R001-41.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-41.yaml`](reviews/R001-41.yaml), [`R001_41.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_41.lean) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
 | [`T001-02`](tasks/T001-02.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
 | [`T001-03`](tasks/T001-03.yaml) | `literature` | `standard` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
@@ -247,12 +247,13 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-38`](tasks/T001-38.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T001_38.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_38.lean), [`claims.yaml`](literature/Ai_2024vfa/claims.yaml), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
 | [`T001-39`](tasks/T001-39.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T001_39.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_39.lean), [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
 | [`T001-40`](tasks/T001-40.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T001_40.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_40.lean), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
-| [`T001-41`](tasks/T001-41.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T001_41.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_41.lean) | — |
+| [`T001-41`](tasks/T001-41.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T001_41.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_41.lean) | — |
 
 ## 5. Independent Adversarial Reviews
 
 | Review ID | Target Task | Verdict | Witness / Counterexample | Reviewer (`Model`, `Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`R001-41`](reviews/R001-41.yaml) | `T001-41` | ✅ Certified | [`R001_41.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_41.lean) | @Jorge-Alda (`GPT-6.3-Astra`, `medium`) | The bounded Banach-space summary is accurate. Commutation yields both inclusions using opposite times and the exponential inverse. This establishes equality of the image with the joint kernel without implying unitarity or treating unbounded generators. |
 | [`R001-40`](reviews/R001-40.yaml) | `T001-40` | ✅ Certified | [`R001_40.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_40.lean) | @Jorge-Alda (`GPT-6.3-Astra`, `medium`) | The endpoint offset and both winding branches are retained. The lift comparison assumes two continuous lifts of the same path. Free flux is an independent variable in the toy model, consistent with the partial status of CLAIM-05. |
 | [`R001-39`](reviews/R001-39.yaml) | `T001-39` | ✅ Certified | [`R001_39.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_39.lean) | @Jorge-Alda (`GPT-6.3-Astra`, `medium`) | Joint kernel invariance follows for H and its polynomials. Evolution commutation is supplied separately. Under commutation with G−S the restricted commutator criterion and the swap counterexample agree with the partial scope of CLAIM-03. |
 | [`R001-38`](reviews/R001-38.yaml) | `T001-38` | ✅ Certified | [`R001_38.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_38.lean) | @Jorge-Alda (`GPT-6.3-Astra`, `medium`) | The algebraic conjugation shifts κ to κ−c and the negative phase removes the Bloch multiplier for both winding directions. A unit satisfying the derivative law suffices. Analytic unitarity, functional derivatives and a Hamiltonian are outside the six partial claims. |
@@ -313,6 +314,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-15T10:51:21Z` | `R001-41` | `review` | `complete` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | [Review CERTIFIED on T001-41] The bounded Banach-space summary is accurate. Commutation yields both inclusions using opposite times and the exponential inverse. This establishes equality of the image with the joint kernel without implying unitarity or treating unbounded generators. |
 | `2026-12-15T10:48:58Z` | `R001-40` | `review` | `complete` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | [Review CERTIFIED on T001-40] The endpoint offset and both winding branches are retained. The lift comparison assumes two continuous lifts of the same path. Free flux is an independent variable in the toy model, consistent with the partial status of CLAIM-05. |
 | `2026-12-15T10:46:31Z` | `R001-39` | `review` | `complete` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | [Review CERTIFIED on T001-39] Joint kernel invariance follows for H and its polynomials. Evolution commutation is supplied separately. Under commutation with G−S the restricted commutator criterion and the swap counterexample agree with the partial scope of CLAIM-03. |
 | `2026-12-15T10:45:09Z` | `R001-38` | `review` | `complete` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | [Review CERTIFIED on T001-38] The algebraic conjugation shifts κ to κ−c and the negative phase removes the Bloch multiplier for both winding directions. A unit satisfying the derivative law suffices. Analytic unitarity, functional derivatives and a Hamiltonian are outside the six partial claims. |
@@ -337,4 +339,3 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `2026-12-14T22:17:07Z` | `R001-32` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-32] Certified T001-32 (finite Euclidean time-window integration of the rotor contact correlator in Extensions/T001_32.lean). All three theorems are sorry-free with standard axioms only, accurately evaluating closed-interval Dirac + Lebesgue integrals, recovering Delta_phi^2/(4*pi^2*beta) on [-beta/2, beta/2] for m, beta > 0, and exhibiting the contact-free right quarter [beta/4, beta/2]. Matches the locked Stage-1 back-translation and passes non-vacuity, endpoint, singleton, and load-bearing hab witnesses in R001_32.lean. |
 | `2026-12-14T22:05:48Z` | `R001-31` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-31] Certified T001-31 (outer cutoff limit for general sector observables in Extensions/T001_31.lean). All five theorems are sorry-free with standard axioms only, accurately formalizing the volume-first IteratedLimit under UniformSectorRatioAsymptotic, sectorwise convergence to a common limit c, and eventual nonvanishing of phaseWindowSum (discharged for irrational twists and even reduced denominators, plus strict-to-inclusive cutoff translation). Matches the locked Stage-1 back-translation and passes even-denominator, zero-angle, and odd-denominator boundary witnesses in R001_31.lean. |
 | `2026-12-14T21:39:00Z` | `R001-26` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-26] Certified T001-26 (zero-volume normalization dichotomy and half-circle sinc counterexample in Extensions/T001_26.lean). All theorems are sorry-free with standard axioms only, accurately establishing (forall n, g n 0 = delta_{n,0}) <-> (Summable (fun n => \|\|g n 0\|\|) and exists n Omega, 0 <= Omega and g n Omega != 0) under SubvolumeConvolution g, and proving that the parity-even sincModel satisfies SubvolumeConvolution with absolutely summable convolution products while failing l^1-summability and delta-normalization. Matches Stage-1 back-translation and Ai:2022htq#EXT-02, and passes all witnesses in R001_26.lean. |
-| `2026-12-14T21:29:28Z` | `R001-25` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-25] Certified T001-25 (large-N_c auxiliary-field spurion sign check and stationary quadratic potential in Extensions/T001_25.lean, plus Ai:2025quf#EQ-12 extraction). All nine theorems are sorry-free with standard axioms only, all divisions are guarded by A != 0 or Nc, a, f > 0, Ai:2025quf#EQ-12 is honestly marked partially_proved, and R001_25.lean verifies physical non-vacuity, sign separation, and load-bearing hn/hs/hA hypotheses. |
