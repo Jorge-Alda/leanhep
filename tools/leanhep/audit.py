@@ -225,16 +225,23 @@ def _safe_eval_math(expr: str, env_vars: dict[str, Any]) -> complex:
     return complex(val)
 
 
+def _fmt_complex(v: complex, digits: int = 5) -> str:
+    re_v = round(v.real, digits) + 0.0
+    im_v = round(v.imag, digits) + 0.0
+    return f"{re_v:.{digits}f}{im_v:+.{digits}f}j"
+
+
 def run_numerical_grid_fuzz(
     num_expr: str,
     den_expr: str = "1.0",
     denominators_q: tuple[int, ...] = (1, 2, 3, 4, 6),
     max_cutoff_N: int = 10,
     x_grid: tuple[float, ...] = (25.0, 100.0, 400.0),
+    angle_tol: float = 1e-6,
 ) -> dict[str, Any]:
     """Deterministically probe `num_expr / den_expr` across rational angles `2*pi*p/q`, cutoffs `N`, and large `x`."""
     tested_angles: list[tuple[str, float, int]] = []
-    seen_angles: set[round] = set()
+    seen_angles: set[float] = set()
     for q in denominators_q:
         for p in range(q):
             if math.gcd(p, q) != 1 and not (p == 0 and q == 1):
@@ -249,6 +256,7 @@ def run_numerical_grid_fuzz(
 
     anomalies: list[str] = []
     angle_summaries: list[dict[str, Any]] = []
+    converged_vals: list[complex] = []
     largest_x = x_grid[-1]
 
     for label, theta, period_q in tested_angles:
@@ -281,10 +289,12 @@ def run_numerical_grid_fuzz(
                 f"RECURRING ZERO DENOMINATOR at theta={label}: |den| < 1e-10 at cutoffs N={zero_den_N} (period candidate q={period_q})."
             )
         if oscillating:
-            preview = {n_cut: f"{large_x_by_N[n_cut].real:.4f}{large_x_by_N[n_cut].imag:+.4f}j" for n_cut in sorted(large_x_by_N)[-4:]}
+            preview = {n_cut: _fmt_complex(large_x_by_N[n_cut], digits=4) for n_cut in sorted(large_x_by_N)[-4:]}
             anomalies.append(
                 f"SUBSEQUENCE OSCILLATION / NON-CONVERGENCE in N at theta={label}, x={largest_x}: tail spread={max_spread:.4g}, tail={preview}."
             )
+        elif large_x_by_N:
+            converged_vals.append(large_x_by_N[max(large_x_by_N)])
 
         angle_summaries.append(
             {
@@ -294,19 +304,18 @@ def run_numerical_grid_fuzz(
                 "oscillating_in_N": oscillating,
                 "tail_spread": round(max_spread, 6),
                 "sample_values_at_largest_x": {
-                    str(k): f"{v.real:.5f}{v.imag:+.5f}j"
+                    str(k): _fmt_complex(v, digits=5)
                     for k, v in list(large_x_by_N.items())[-4:]
                 },
             }
         )
 
-    # Check whether well-behaved angles give distinct limits (theta-dependence)
-    converged_reps = [
-        next(iter(s["sample_values_at_largest_x"].values()))
-        for s in angle_summaries
-        if not s["oscillating_in_N"] and s["sample_values_at_largest_x"]
-    ]
-    theta_dependent = len(set(converged_reps)) > 1
+    # Check whether well-behaved angles give distinct limits (theta-dependence) within tolerance
+    theta_dependent = any(
+        abs(converged_vals[i] - converged_vals[j]) > angle_tol
+        for i in range(len(converged_vals))
+        for j in range(i + 1, len(converged_vals))
+    )
 
     return {
         "num_expr": num_expr,
