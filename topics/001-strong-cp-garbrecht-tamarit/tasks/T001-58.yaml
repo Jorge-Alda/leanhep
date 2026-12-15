@@ -1,0 +1,14 @@
+id: T001-58
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Determine spectral-gap and summability conditions for large-Euclidean-time vacuum projection (Ai:2022htq#EQ-04, #EQ-05, #EQ-06)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: 260
+depends_on:
+  - T001-39
+  - T001-41
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+instructions: "For a countable energy spectrum (E_n)_{n : Nat} with ground-state energy E_0 and endpoint overlaps a_n, b_n : Complex, analyze the large-Euclidean-time limit of exp(E_0 * T) * tsum n, a_n * b_n * exp(-E_n * T) as T -> +infinity (Ai:2022htq#EQ-04, #EQ-05, #EQ-06). Determine exact hypotheses (strict gap E_n > E_0 for n != 0, a_0 * b_0 != 0, and summability/dominated-convergence bounds) under which the rescaled sum converges to a_0 * b_0, and construct explicit counterexamples when the spectral gap is degenerate (E_1 = E_0), vanishes asymptotically (E_n -> E_0), or summability fails. Compare fixed-boundary vs summed-boundary projections. Keep continuum path-integral derivations separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
