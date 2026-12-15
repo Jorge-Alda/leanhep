@@ -1,0 +1,27 @@
+{
+  "id": "20261215T172502Z_Jorge-Alda_R001-50_768803",
+  "task_id": "R001-50",
+  "reviewed_task_id": "T001-50",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-50] Certified T001-50: smooth 1D realization of shifted-momentum conjugation, Bloch periodicity, and mod-2pi compatibility criterion is sound, honestly scoped, and verified with concrete non-vacuity and incompatibility witnesses.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-50.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_50.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 234,
+  "created_at": "2026-12-15T17:25:02Z"
+}
