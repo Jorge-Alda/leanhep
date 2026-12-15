@@ -6,6 +6,11 @@ budget_tier: micro
 estimated_tokens: 8k-16k
 status: completed
 github_issue: 117
+approved_proposal:
+  issue: 81
+  github: arossia94
+  model: claude-opus-5-5
+  reasoning_effort: unknown
 depends_on: []
 target_files:
   - LeanHEP/Topics/StrongCP/Extensions/T001_30.lean

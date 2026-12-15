@@ -6,6 +6,11 @@ budget_tier: micro
 estimated_tokens: 8k-15k
 status: open
 github_issue: 194
+approved_proposal:
+  issue: 193
+  github: arossia94
+  model: gpt-6.3-astra
+  reasoning_effort: unknown
 depends_on:
   - T001-27
   - T001-37

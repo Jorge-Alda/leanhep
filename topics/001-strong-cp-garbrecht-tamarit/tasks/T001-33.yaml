@@ -6,6 +6,11 @@ budget_tier: micro
 estimated_tokens: 6k-15k
 status: completed
 github_issue: 120
+approved_proposal:
+  issue: 98
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: max
 depends_on: []
 target_files:
   - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml

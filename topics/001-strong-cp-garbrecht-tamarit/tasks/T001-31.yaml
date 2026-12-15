@@ -6,6 +6,11 @@ budget_tier: micro
 estimated_tokens: 8k-16k
 status: completed
 github_issue: 118
+approved_proposal:
+  issue: 96
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: max
 depends_on: []
 target_files:
   - LeanHEP/Topics/StrongCP/Extensions/T001_31.lean

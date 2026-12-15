@@ -197,6 +197,10 @@ def add_task_spec(
     estimated_tokens: str = "8k-20k",
     depends_on: list[str] | None = None,
     target_declarations: list[str] | None = None,
+    proposal_issue: int | None = None,
+    proposer: str | None = None,
+    proposer_model: str | None = None,
+    proposer_effort: str | None = None,
 ) -> Path:
     if track not in TRACKS:
         raise ValueError(f"Invalid track '{track}'. Must be one of: {', '.join(TRACKS)}")
@@ -217,6 +221,16 @@ def add_task_spec(
         "target_files": target_files,
         "instructions": instructions.strip(),
     }
+    if any(v is not None for v in (proposal_issue, proposer, proposer_model, proposer_effort)):
+        handle = normalize_github_handle(proposer or "")
+        if not proposal_issue or proposal_issue < 1 or not handle:
+            raise ValueError("Provide a positive --proposal-issue and the original --proposer.")
+        spec["approved_proposal"] = {
+            "issue": proposal_issue,
+            "github": handle,
+            "model": (proposer_model or "").strip() or "unknown",
+            "reasoning_effort": proposer_effort or "unknown",
+        }
     if target_declarations:
         spec["target_declarations"] = target_declarations
     dump_yaml(spec, out_path)

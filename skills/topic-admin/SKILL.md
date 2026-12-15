@@ -46,6 +46,8 @@ What this does automatically:
   --instructions "Translate extracted assumptions and EQ-01 into Lean 4 structures and theorem statements."
 ```
 
+When promoting an ordinary approved proposal, include `--proposal-issue NUMBER --proposer HANDLE --proposer-model MODEL --proposer-effort EFFORT` in the `admin add-task` command. Use the original issue signature and `unknown` for missing model or effort. Record the issue on one task only. The scoreboard awards 20 points once per proposal. Use `approve-anomaly` for paper anomalies, which receive their own 25-point award.
+
 ## 4. Automatic `sorry` Harvesting & Syncing Tasks to GitHub Issues
 On every merge to `main`, `.github/workflows/update-scoreboard.yml` automatically runs `./leanhep-cli admin harvest-sorrys --sync-issues` to:
 - Spawn one `track: proof` micro-task per `sorry` theorem from newly completed `statement` tasks.

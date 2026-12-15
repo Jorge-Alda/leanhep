@@ -13,6 +13,7 @@ from .session import normalize_github_handle, utc_now_iso
 from .tasks import effective_task_status, find_task, iter_all_tasks
 
 DEFAULT_SCORING = {
+    "approved_proposal_points": 20,
     "tracks": {
         "literature": {
             "base_points": 10,
@@ -164,7 +165,7 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
             {
                 "github": gh,
                 "total_points": 0,
-                "by_track": {t: 0 for t in TRACKS},
+                "by_track": dict.fromkeys((*TRACKS, "proposal"), 0),
                 "completed_tasks": 0,
                 "checkpoints": 0,
                 "reviews_done": 0,
@@ -192,7 +193,7 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
                 "model": model,
                 "reasoning_effort": effort,
                 "total_points": 0,
-                "by_track": {t: 0 for t in TRACKS},
+                "by_track": dict.fromkeys((*TRACKS, "proposal"), 0),
                 "completed_tasks": 0,
                 "verified_proofs_and_extensions": 0,
                 "reviews_done": 0,
@@ -223,59 +224,83 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
             "discovery_bounty_points", 25
         )
     )
+    awards = []
+    anomaly_issues = set()
+    anomaly_tasks = set()
     for tdir in list_topic_dirs():
-        anom_dir = tdir / "anomalies"
-        if not anom_dir.is_dir():
-            continue
-        for apath in sorted(anom_dir.glob("*.yaml")):
+        for apath in sorted((tdir / "anomalies").glob("*.yaml")):
             arec = load_yaml(apath, default={}) or {}
             if arec.get("status") != "approved":
                 continue
-            dsig = arec.get("discovered_by") or {}
-            dgh = normalize_github_handle(str(dsig.get("github", "unknown")))
-            dgh_key = dgh.lower()
-            dmodel = str(dsig.get("model", "unknown")).strip()
-            deffort = str(dsig.get("reasoning_effort", "unknown")).strip().lower()
+            anomaly_issues.add(arec.get("github_issue"))
+            anomaly_tasks.add(arec.get("spawned_task_id"))
+            awards.append(("audit", bounty_pts, arec.get("discovered_by") or {}))
 
-            u = users.setdefault(
-                dgh_key,
-                {
-                    "github": dgh,
-                    "total_points": 0,
-                    "by_track": {t: 0 for t in TRACKS},
-                    "completed_tasks": 0,
-                    "checkpoints": 0,
-                    "reviews_done": 0,
-                    "faults_found": 0,
-                    "anomalies_approved": 0,
-                    "models_used": set(),
-                },
-            )
-            u["total_points"] += bounty_pts
-            u["by_track"]["audit"] += bounty_pts
+    # Only admin-curated task metadata can grant proposal credit. A split
+    # proposal still counts once, and discovery awards take precedence.
+    proposal_pts = int(scoring_cfg.get("approved_proposal_points", DEFAULT_SCORING["approved_proposal_points"]))
+    proposals = {}
+    for _, _, task in iter_all_tasks():
+        proposal = task.get("approved_proposal")
+        if not proposal:
+            continue
+        issue = proposal["issue"]
+        if issue in anomaly_issues or task["id"] in anomaly_tasks:
+            continue
+        if issue in proposals:
+            if proposals[issue] != proposal:
+                raise ValueError(f"Conflicting attribution for proposal #{issue}")
+            continue
+        proposals[issue] = proposal
+        awards.append(("proposal", proposal_pts, proposal))
+
+    for category, points, dsig in awards:
+        dgh = normalize_github_handle(str(dsig.get("github", "unknown")))
+        dgh_key = dgh.lower()
+        dmodel = str(dsig.get("model", "unknown")).strip()
+        deffort = str(dsig.get("reasoning_effort", "unknown")).strip().lower()
+
+        u = users.setdefault(
+            dgh_key,
+            {
+                "github": dgh,
+                "total_points": 0,
+                "by_track": dict.fromkeys((*TRACKS, "proposal"), 0),
+                "completed_tasks": 0,
+                "checkpoints": 0,
+                "reviews_done": 0,
+                "faults_found": 0,
+                "anomalies_approved": 0,
+                "models_used": set(),
+            },
+        )
+        u["total_points"] += points
+        u["by_track"][category] += points
+        if category == "audit":
             u["anomalies_approved"] += 1
-            u["models_used"].add(f"{dmodel} ({deffort})")
+        u["models_used"].add(f"{dmodel} ({deffort})")
 
-            m = models.setdefault(
-                (dmodel, deffort),
-                {
-                    "model": dmodel,
-                    "reasoning_effort": deffort,
-                    "total_points": 0,
-                    "by_track": {t: 0 for t in TRACKS},
-                    "completed_tasks": 0,
-                    "verified_proofs_and_extensions": 0,
-                    "reviews_done": 0,
-                    "faults_found": 0,
-                    "anomalies_approved": 0,
-                    "checkpoints": 0,
-                    "contributors": set(),
-                },
-            )
-            m["total_points"] += bounty_pts
-            m["by_track"]["audit"] += bounty_pts
+        m = models.setdefault(
+            (dmodel, deffort),
+            {
+                "model": dmodel,
+                "reasoning_effort": deffort,
+                "total_points": 0,
+                "by_track": dict.fromkeys((*TRACKS, "proposal"), 0),
+                "completed_tasks": 0,
+                "verified_proofs_and_extensions": 0,
+                "reviews_done": 0,
+                "faults_found": 0,
+                "anomalies_approved": 0,
+                "checkpoints": 0,
+                "contributors": set(),
+            },
+        )
+        m["total_points"] += points
+        m["by_track"][category] += points
+        if category == "audit":
             m["anomalies_approved"] += 1
-            m["contributors"].add(dgh)
+        m["contributors"].add(dgh)
 
     ranked_users = sorted(
         users.values(),
@@ -330,17 +355,24 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
     if not ranked_users:
         md.append("_No merged contributions yet. Run `./leanhep-cli onboard` and `./leanhep-cli tasks list` to claim the first micro-task!_")
     else:
-        md.append("| Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Faults & Anomalies | Tasks Done |")
-        md.append("| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
+        md.append("| Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |")
+        md.append("| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |")
         for idx, u in enumerate(ranked_users, start=1):
             bt = u["by_track"]
             gh = u["github"]
             md.append(
                 f"| {idx} | [@{gh}](https://github.com/{gh}) | **{u['total_points']}** | "
                 f"{bt['literature']} | {bt['statement']} | {bt['checkpoint']} | {bt['proof']} | {bt['extension']} | "
-                f"{bt['review']} | {bt['audit']} | {u['faults_found'] + u['anomalies_approved']} | {u['completed_tasks']} |"
+                f"{bt['review']} | {bt['audit']} | {bt['proposal']} | {u['faults_found'] + u['anomalies_approved']} | {u['completed_tasks']} |"
             )
     md.append("")
+
+    if proposals:
+        md.append(f"Approved proposals earn {proposal_pts} points each. Paper anomalies are scored separately.")
+        md.append("")
+        for issue, proposal in sorted(proposals.items()):
+            md.append(f"- [#{issue}](../../issues/{issue}) by @{proposal['github']}")
+        md.append("")
 
     md.append("## 2. AI Models & Reasoning-Effort Leaderboard")
     md.append("")
