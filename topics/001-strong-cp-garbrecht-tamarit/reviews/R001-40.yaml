@@ -1,0 +1,33 @@
+review_task_id: R001-40
+reviewed_task_id: T001-40
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Write I=[ti,tf], Δ=φf−φi and [x] for x modulo 2π. All scalar inputs are real. Fn_1 is L=Δ+2πℤ. Fn_2 is the set D of γ(tf)−γ(ti) for real functions continuous on I with [γ(ti)]=[φi] and [γ(tf)]=[φf].
+  1–4. d∈L iff [d]=[Δ]. Always D⊆L by endpoint subtraction alone. For ti<tf, D=L by affine interpolation from φi to φf+2πn for each integer n. Any two members of D differ by 2πm for some integer m.
+  5–6. On a preconnected real set, a continuous function valued in 2πℤ takes equal values at any two points. Thus two continuous real lifts of the same angle function at every point of I differ there by one constant 2πn. Both lifts are assumed. No general lift existence is proved. Endpoint agreement alone does not force equal displacements.
+  7–8. Distinct elements of L are separated by at least 2π in absolute value. L is proper since Δ+π is excluded.
+  9–10. Dropping both endpoint constraints (Fn_3) allows every real displacement for ti≠tf. For ti<tf, retaining the endpoints but adding an independently selectable real Φ to d∈D (Fn_4) allows every w=d+Φ. A fixed Φ would merely translate L.
+  11–12. For globally C¹ real γ with the given angular endpoints, the oriented integral of γ′ from ti to tf equals γ(tf)−γ(ti) and belongs to L, with no time ordering required. For distinct times every real w is the oriented integral of some globally continuous real ρ, e.g. ρ=w/(tf−ti).
+  Degeneracies from the definitions. At equal times Fn_3 and the unrestricted integral set are {0}. D={0} for congruent endpoints and is empty otherwise, so Fn_4 is respectively all reals or empty. For ti>tf, I is empty, hence continuity on I and the lift comparison there are vacuous. Fn_2 still imposes both endpoints separately. Affine interpolation still works for distinct times, though 3 and 10 only assert the increasing case. All divisions in the witnesses use nonzero denominators.
+  Test. Take ti=0, tf=2, φi=3π/4, φf=−3π/4. The slopes −3π/4 and π/4 from the same initial value give displacements −3π/2 and π/2, both allowed and exactly 2π apart. Their angles differ at t=1. The midpoint −π/2 is excluded but obtained with d=π/2 and Φ=−π, or unrestricted ρ=−π/4.
+stage1_sha256: 9c9b9897fbe841b5991038a24ceedaf69a228529d2702ba2a002dd48a9364889
+stage1_locked_at: "2026-12-15T10:47:43Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T10:47:44Z"
+edge_cases_tested: Endpoints 3π/4 to -3π/4 admit displacements -3π/2 and π/2. Their midpoint is excluded by separation but reached by adding flux -π to π/2. Equal times force zero displacement and incompatible endpoints then give the empty set. Reversed times make Icc empty. Interpolation and constant density use nonzero durations. A fixed flux merely translates the coset.
+summary: The endpoint offset and both winding branches are retained. The lift comparison assumes two continuous lifts of the same path. Free flux is an independent variable in the toy model, consistent with the partial status of CLAIM-05.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_40.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_40.crossing_the_cut
+reviewer:
+  github: Jorge-Alda
+  model: GPT-6.3-Astra
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - claude-opus-5-5
+created_at: "2026-12-15T10:48:58Z"
