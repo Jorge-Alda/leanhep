@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T10:22:29Z",
-  "total_contributions": 81,
+  "generated_at": "2026-12-15T10:49:46Z",
+  "total_contributions": 82,
   "users": [
     {
       "github": "philip-soerensen-physics",
@@ -26,23 +26,24 @@
     },
     {
       "github": "Jorge-Alda",
-      "total_points": 785,
+      "total_points": 800,
       "by_track": {
         "literature": 0,
         "statement": 0,
         "checkpoint": 30,
         "proof": 50,
         "extension": 360,
-        "review": 270,
+        "review": 285,
         "audit": 75
       },
-      "completed_tasks": 25,
+      "completed_tasks": 26,
       "checkpoints": 2,
-      "reviews_done": 18,
+      "reviews_done": 19,
       "faults_found": 0,
       "anomalies_approved": 3,
       "models_used": [
         "GPT-6.2-Sol (medium)",
+        "GPT-6.3-Astra (medium)",
         "Muse Ember 1.1 (high)",
         "claude-sonnet-5-5 (medium)",
         "deepseek-v4.1-flash-free (max)",
@@ -303,6 +304,29 @@
       "contributors": [
         "philip-soerensen-physics"
       ]
+    },
+    {
+      "model": "GPT-6.3-Astra",
+      "reasoning_effort": "medium",
+      "total_points": 15,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 0,
+        "review": 15,
+        "audit": 0
+      },
+      "completed_tasks": 1,
+      "verified_proofs_and_extensions": 0,
+      "reviews_done": 1,
+      "faults_found": 0,
+      "anomalies_approved": 0,
+      "checkpoints": 0,
+      "contributors": [
+        "Jorge-Alda"
+      ]
     }
   ],
   "topics": [
@@ -310,13 +334,13 @@
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
       "total_tasks": 86,
-      "open": 8,
+      "open": 7,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 8,
+      "pending_review": 7,
       "needs_fix": 1,
-      "completed": 69
+      "completed": 71
     }
   ]
 }
