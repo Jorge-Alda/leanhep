@@ -411,13 +411,28 @@ items:
     assumptions:
       - "Ai:2025quf#ASSUMP-01"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: extended
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.redef_c1
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.redef_c2
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.scalarPart_c1_eq_c2
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.pseudoPart_c1_eq_neg_c2
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:45Z"
+    notes: >-
+      T001-35 (LeanHEP/Topics/StrongCP/Extensions/T001_35.lean) records a bilinear N-bar (L P_L + R P_R) N by the
+      flavour pair (L, R) and takes the redefinition N = (u^dagger P_L + u P_R) N' to act as
+      (L, R) -> (u^dagger L u^dagger, u R u). For unitary u and U = u^2 (any flavour number, all orders in the pion
+      fields), c_1 becomes (X^dagger, X) and c_2 becomes (X, X^dagger) with X = u M u. So c_1 and c_2 have the same
+      scalar part (X + X^dagger)/2 and opposite pseudoscalar parts. Status extended: these are properties of the
+      printed spurion-consistent terms; the chiral-pair rule is a definition, not derived from Dirac matrices.
   - id: "Ai:2025quf#CLAIM-01"
     kind: claim
     title: Charged pion coupling after redefining the nucleon doublet
@@ -435,14 +450,44 @@ items:
       - "Ai:2025quf#ASSUMP-01"
       - "Ai:2025quf#ASSUMP-02"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.scalar_offDiag
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.scalar_offDiag_c2
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.Kang_re
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.Kang_re_eq_zero_of_sum_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.Kang_re_equal_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.Kang_re_xi_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.smallAngle_coefficient
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:45Z"
-    notes: The source gives a proportionality and does not specify the full coefficient here.
+    notes: >-
+      The source gives a proportionality and does not specify the full coefficient here.
+      T001-35 computes the p-bar n scalar (CP-odd) coefficient at first order in the parametrization
+      U = u0 e^{iP} u0 around U0 = diag(e^{i phi_1}, e^{i phi_2}), with M = diag(m_1, m_2) e^{i theta-bar/2}. The
+      first-order objects delta U = i u0 P u0, delta u (Sylvester solution) and delta X = delta u M u0 + u0 M delta u
+      are defined by these formulas; that they are the expansions of e^{iP} and of the square root is not proved.
+      For Hermitian P, the (0,1) scalar entry of the first-order c_1 pair (delta X^dagger, delta X) and of the c_2
+      pair (delta X, delta X^dagger) is Re K * P_01. Exactly, Re K = -(m_1 sin(S/2 + d) + m_2 sin(S/2 - d))/(2 cos d), with
+      S = theta-bar + phi_1 + phi_2, d = (phi_1 - phi_2)/4 and cos d != 0. Assume (C1) phi_1 + phi_2 = xi, the
+      approximate relation at L206 taken exactly, and (C2) m_1 sin(theta-bar/2 + phi_1) = m_2 sin(theta-bar/2 + phi_2),
+      with m_1, m_2 > 0 and |phi_1 - phi_2| < 2 pi. Then theta-bar + xi = 0 forces phi_1 = phi_2 and Re K = 0
+      exactly. For equal masses with cos((theta-bar + xi)/2) != 0, Re K = -m sin((theta-bar + xi)/2) exactly. For
+      xi = 0 and equal masses, the vacuum phi_1 = phi_2 = 0 gives Re K = -m sin(theta-bar/2), nonzero when
+      sin(theta-bar/2) != 0. In the linearized (small-angle) expressions, with
+      kappa_lin = -(m_1(S/2 + d) + m_2(S/2 - d))/2, 8(m_1 + m_2) kappa_lin = -(theta-bar + xi)(m_1^2 + 6 m_1 m_2 + m_2^2). Status partially_proved: (C1) is used
+      as an exact hypothesis, the coefficients refer to one pion parametrization, and the chiral-pair
+      redefinition rule is a definition.
   - id: "Ai:2025quf#EQ-08"
     kind: equation
     title: Trace spurion in the c₃ interaction
@@ -462,13 +507,27 @@ items:
     assumptions:
       - "Ai:2025quf#ASSUMP-01"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: extended
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.redef_c3
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.c3_offDiag_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.trace_M_dU
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.c3_neutral_tadpole
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:45Z"
+    notes: >-
+      T001-35 proves that, for unitary u and U = u^2, the c_3 nucleon structure (U, U^dagger) becomes (1, 1) after
+      the redefinition, at all orders in the pion fields. Every off-diagonal (p-bar n) entry of its scalar and
+      pseudoscalar parts therefore vanishes. At first order around diag(e^{i phi_1}, e^{i phi_2}),
+      Tr(M delta U) involves only the diagonal (neutral) pion entries. Status extended: these are properties of
+      the printed term.
   - id: "Ai:2025quf#CLAIM-02"
     kind: claim
     title: Scope of the c₃ field redefinition
@@ -487,7 +546,7 @@ items:
     validity_limits: []
     formalization_status: partially_proved
     notes: |-
-      T001-17 treats the eta-prime remark only. The c_3 field-redefinition claim remains extracted.
+      T001-17 treats the eta-prime remark. T001-35 treats the c_3 field redefinition (last lines of this note).
       Let u = theta-bar/2 + varphi_u, v = theta-bar/2 + varphi_d, S = B_0(m_u cos u + m_d cos v),
       D = B_0(m_u cos u - m_d cos v) and K = 4|lambda| f_pi^2 cos(xi - varphi_u - varphi_d).
       For nonzero f_pi the curvature C_+ along Phi_+ = f_pi(varphi_u + varphi_d)/2 is S + 2K.
@@ -498,6 +557,13 @@ items:
       In particular, if K < 0 and D = 0 the common direction has the lower eigenvalue.
       At K = 0 the gap is |D| and the quotient is undefined in ordinary arithmetic.
       See reports/T001-17.tex for replacement text for the mass estimate at line 218.
+      T001-35 (LeanHEP/Topics/StrongCP/Extensions/T001_35.lean): with the chiral-pair rule
+      (L, R) -> (u^dagger L u^dagger, u R u), unitary u and U = u^2, the c_3 nucleon structure becomes (1, 1) at
+      all orders in the pion fields, so it has no p-bar n (charged-pion) coupling at all. The first-order
+      neutral-pion term of Tr(MU + M^dagger U^dagger), defined as t + conj t with t = Tr(M delta U) and
+      delta U = i u0 P u0 (not derived as an expansion in Lean), is -2p(m_1 sin(theta-bar/2 + phi_1) - m_2 sin(theta-bar/2 + phi_2)),
+      which vanishes under the stationarity relation m_1 sin(theta-bar/2 + phi_1) = m_2 sin(theta-bar/2 + phi_2).
+      The neutron-EDM conclusion and loop effects are not formalized.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.etaPrime_second_derivative
@@ -507,6 +573,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.heavyEigenvalue_sub_etaPrimeMassSq_bounds
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.heavyEigenvalue_sub_etaPrimeMassSq_regimes
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.redef_c3
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.c3_offDiag_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.c3_neutral_tadpole
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.c3_neutral_tadpole_zero
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra

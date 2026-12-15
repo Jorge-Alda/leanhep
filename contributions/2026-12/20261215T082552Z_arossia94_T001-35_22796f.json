@@ -1,0 +1,26 @@
+{
+  "id": "20261215T082552Z_arossia94_T001-35_22796f",
+  "task_id": "T001-35",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized the nucleon mass-spurion couplings under the chiral field redefinition (Ai:2025quf#EQ-07, #EQ-08, #CLAIM-01, #CLAIM-02) in Extensions/T001_35.lean. A bilinear N-bar (L P_L + R P_R) N is recorded by its flavour pair (L, R), and N = (u^dagger P_L + u P_R) N' acts as (L, R) -> (u^dagger L u^dagger, u R u) (a definition). Exactly, for unitary u and U = u^2 at all orders in the pions: c_1 -> (X^dagger, X), c_2 -> (X, X^dagger) with X = u M u (same scalar part, opposite pseudoscalar parts), and the c_3 structure becomes (1, 1), so it has no p-bar n coupling. At first order around U0 = diag(e^{i phi_1}, e^{i phi_2}) with U = u0 e^{iP} u0 and M = diag(m_1, m_2) e^{i theta-bar/2}, using first-order objects defined by the printed formulas (delta U = i u0 P u0, Sylvester delta u, delta X = delta u M u0 + u0 M delta u; not derived as expansions), for Hermitian P the p-bar n scalar (CP-odd) entry of the first-order c_1 and c_2 pairs is Re K * P_01 with Re K = -(m_1 sin(S/2 + d) + m_2 sin(S/2 - d))/(2 cos d) (requires cos d != 0), S = theta-bar + phi_1 + phi_2, d = (phi_1 - phi_2)/4. Under (C1) phi_1 + phi_2 = xi (the L206 approximation taken exactly) and stationarity (C2) m_1 sin(theta-bar/2 + phi_1) = m_2 sin(theta-bar/2 + phi_2), with m_1, m_2 > 0 and |phi_1 - phi_2| < 2 pi: theta-bar + xi = 0 gives Re K = 0 exactly; equal masses give Re K = -m sin((theta-bar + xi)/2) when cos((theta-bar + xi)/2) != 0; xi = 0 with equal masses m > 0 and phi_1 = phi_2 = 0 gives Re K = -m sin(theta-bar/2), nonzero when sin(theta-bar/2) != 0; the linearized coefficient kappa_lin = -(m_1(S/2 + d) + m_2(S/2 - d))/2 satisfies 8(m_1 + m_2) kappa_lin = -(theta-bar + xi)(m_1^2 + 6 m_1 m_2 + m_2^2). The first-order c_3 neutral-pion term (defined as t + conj t, t = Tr(M delta U)) -2p(m_1 sin(theta-bar/2 + phi_1) - m_2 sin(theta-bar/2 + phi_2)) vanishes under (C2). Sorry-free, standard axioms only. EQ-07 and EQ-08 extended; CLAIM-01 and CLAIM-02 partially_proved (chiral-pair rule is a definition, one pion parametrization, (C1) assumed exactly, EDM conclusion not formalized).",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_35.lean",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2025quf/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 23,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 155,
+  "created_at": "2026-12-15T08:25:52Z"
+}
