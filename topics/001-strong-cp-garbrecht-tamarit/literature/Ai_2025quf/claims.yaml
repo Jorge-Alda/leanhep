@@ -473,6 +473,26 @@ items:
         declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.scalarPart_c1_eq_c2
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
         declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.pseudoPart_c1_eq_neg_c2
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.bar_mulVec
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.barT_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.kernel_eq_redef
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.transformed_bilinear
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.chiralOp_injective
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.projectors_ne_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.not_identified_without_exchange
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.commuting_differs
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.weyl_transformed_bilinear
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.u35_c1_entries
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -485,6 +505,20 @@ items:
       fields), c_1 becomes (X^dagger, X) and c_2 becomes (X, X^dagger) with X = u M u. So c_1 and c_2 have the same
       scalar part (X + X^dagger)/2 and opposite pseudoscalar parts. Status extended: these are properties of the
       printed spurion-consistent terms; the chiral-pair rule is a definition, not derived from Dirac matrices.
+      T001-47 (LeanHEP/Topics/StrongCP/Extensions/T001_47.lean) derives that rule on spin x flavour, with Kronecker
+      products. The hypotheses are: P_L + P_R = 1; P_L P_R = P_R P_L = 0; P_L, P_R Hermitian; a metric G with
+      G^2 = 1 and G P_L G = P_R; Gamma = G x 1; and Dirac adjoint v-bar = v^dagger Gamma. With
+      T = P_L x u^dagger + P_R x u, G^2 = 1 alone gives bar(T v) = bar(v) Gamma T^dagger Gamma.
+      The Hermitian projectors and the exchange give Gamma T^dagger Gamma = T.
+      Orthogonal idempotent projectors give T (P_L x L + P_R x R) T = P_L x (u^dagger L u^dagger) + P_R x (u R u), the
+      kernel of redef, without unitarity of u. Hence the bilinear of (L, R) at T v equals that of
+      redef u (L, R) at v. For unitary u, T is invertible with inverse P_L x u + P_R x u^dagger.
+      The kernel determines (L, R) when P_L != 0 and P_R != 0; on a nonempty spin space these follow from
+      P_L + P_R = 1, G^2 = 1 and the exchange. P_L = 1, P_R = 0, G = 1 on a one-dimensional spin space satisfy the
+      other hypotheses, and there R is not determined. A metric commuting with the projectors gives the different
+      rule (u L u^dagger, u^dagger R u). A Weyl-basis realization on a four-dimensional spin space satisfies all
+      hypotheses. For the unitary u = [[3/5, 4i/5], [4i/5, 3/5]] and M = diag(m_1, m_2) real, (u M u)_01 =
+      (12/25) i (m_1 + m_2). Fields are vectors (no Grassmann signs or Lorentz structure beyond these hypotheses).
   - id: "Ai:2025quf#CLAIM-01"
     kind: claim
     title: Charged pion coupling after redefining the nucleon doublet
@@ -602,6 +636,8 @@ items:
         declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.trace_M_dU
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
         declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.c3_neutral_tadpole
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.transformed_bilinear
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -613,6 +649,8 @@ items:
       pseudoscalar parts therefore vanishes. At first order around diag(e^{i phi_1}, e^{i phi_2}),
       Tr(M delta U) involves only the diagonal (neutral) pion entries. Status extended: these are properties of
       the printed term.
+      T001-47 derives the chiral-pair rule used for this from complementary projectors and a metric that exchanges
+      them (see the EQ-07 note), so (U P_L + U^dagger P_R) at N = T v is the bilinear of redef u (U, U^dagger) at v.
   - id: "Ai:2025quf#CLAIM-02"
     kind: claim
     title: Scope of the c₃ field redefinition
@@ -649,6 +687,8 @@ items:
       delta U = i u0 P u0 (not derived as an expansion in Lean), is -2p(m_1 sin(theta-bar/2 + phi_1) - m_2 sin(theta-bar/2 + phi_2)),
       which vanishes under the stationarity relation m_1 sin(theta-bar/2 + phi_1) = m_2 sin(theta-bar/2 + phi_2).
       The neutron-EDM conclusion and loop effects are not formalized.
+      T001-47 derives the chiral-pair rule from complementary Hermitian projectors and a metric G with G^2 = 1
+      and G P_L G = P_R (see the EQ-07 note). This is algebra only; no loop observable is inferred from it.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.etaPrime_second_derivative
@@ -666,6 +706,8 @@ items:
         declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.c3_neutral_tadpole
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
         declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.c3_neutral_tadpole_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.transformed_bilinear
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
