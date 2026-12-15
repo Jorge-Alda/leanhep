@@ -27,4 +27,5 @@ import LeanHEP.Topics.StrongCP.Extensions.T001_30
 import LeanHEP.Topics.StrongCP.Extensions.T001_31
 import LeanHEP.Topics.StrongCP.Extensions.T001_32
 import LeanHEP.Topics.StrongCP.Extensions.T001_38
+import LeanHEP.Topics.StrongCP.Extensions.T001_40
 import LeanHEP.Topics.StrongCP.Extensions.T001_36
