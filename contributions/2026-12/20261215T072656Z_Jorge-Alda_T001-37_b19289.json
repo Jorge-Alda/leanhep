@@ -1,0 +1,26 @@
+{
+  "id": "20261215T072656Z_Jorge-Alda_T001-37_b19289",
+  "task_id": "T001-37",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "checkpoint",
+  "status": "checkpoint",
+  "summary": "Formalized the Fourier generating function G(phi,Omega) = sum'_n g n Omega e^{i n phi} of a real sector-weight family: semigroup law in the volume, zero-volume normalization, Hermitian symmetry in phi, plus rigidity of finite charge support and an explicit non-Bessel counterexample. All declarations sorry-free; verify --forbid-sorry passes.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "deepseek-v4.1-flash-free",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/checkpoints/T001-37/20261215T072656Z_Jorge-Alda.yaml",
+    "LeanHEP/Topics/StrongCP/Extensions/T001_37.lean",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2022htq/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml"
+  ],
+  "metrics": {
+    "helper_declarations_proved": 7,
+    "remaining_subgoals_count": 3,
+    "documented_dead_ends": 3
+  },
+  "github_issue": 157,
+  "created_at": "2026-12-15T07:26:56Z"
+}
