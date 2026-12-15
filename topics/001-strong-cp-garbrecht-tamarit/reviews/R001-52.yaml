@@ -1,0 +1,25 @@
+review_task_id: R001-52
+reviewed_task_id: T001-52
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Over abelian 4-potentials A : Fin 4 -> (Fin 4 -> R) -> R on the unit 4-cube [0,1]^4: Fn_1 is the 4D Levi-Civita symbol, Fn_8 A p is the antisymmetric curvature d_mu A_nu - d_nu A_mu, Fn_4 = Fn_2/4 = 2*Pfaffian, Fn_5 = Fn_2/2 = 4*Pfaffian, Fn_12 is the 4-current sum Fn_1*A_nu*d_rho A_sigma, Fn_14-17 are net opposite-face fluxes in t,x,y,z, and Fn_20 A = Fn_11(Fn_5 o Fn_8 A)/(16*pi^2) (Thm_1-10). On the ansatz Fn_9 f g = ![0, f(t), 0, g(t)*y], Fn_10 = 2*f'*g, and for C^1 f,g the 4-cube integral equals the total boundary flux Fn_14 + Fn_15 + Fn_16 + Fn_17, with Fn_14 = f(1)g(1) - f(0)g(0), Fn_15 = Fn_17 = 0, and lateral y-flux Fn_16 = int_0^1 (g*f' - f*g') (Thm_11-21). The polynomial family Fn_9 Fn_18 (Fn_19 c) with Fn_18(t)=t(1-t) and Fn_19(c,t)=c*t^2(1-t) vanishes at t=0,1, has Fn_14=Fn_15=Fn_17=0, and yields Fn_11(Fn_10 ...) = Fn_16 = -c/30 and Fn_20 = -c/(240*pi^2), sweeping all of R (Fn_22 = Set.univ, Fn_21 = Set.univ, Fn_22 = FluxWindings 0 1 phi_i phi_f, not contained in WindingCoset phi_i phi_f) (Thm_22-38). On Fn_9 Fn_18 (Fn_19 c), y-periodicity holds iff c = 0; generally, y-periodicity of Fn_12 _ 2 forces Fn_16 = 0 and Fn_11(Fn_10 ...) = f(1)g(1) - f(0)g(0); matching tangential components (i != 2) on y=1 determines f,g on [0,1], fixes Fn_11 for C^1 f, and uniquely determines c (Thm_39-48). All divisions are by nonzero constants (2,3,4,5,12,30,8*pi^2,16*pi^2,240*pi^2)."
+stage1_sha256: 21b5bc7b2193611456be489267f7f5ca23b254dcf6cac664e9b80d4d01ce1314
+stage1_locked_at: "2026-12-15T17:28:56Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T17:29:12Z"
+edge_cases_tested: "Verified all divisions use literal nonzero constants (2,3,4,5,12,30,8*pi^2,16*pi^2,240*pi^2) with pi^2 != 0 proved; checked C^1 regularity hypotheses on integration by parts and lateral pullback uniqueness; proved concrete c = -30 witness with unit cube integral carried by yFlux = 1, tFlux = 0, normalizedWinding = 1/(8*pi^2), and non-periodicity in R001_52.lean; confirmed CLAIM-05 stays partially_proved and Abelian ansatz scope is honestly stated without overclaiming."
+summary: "Certified T001-52: Abelian 4-cube Pfaffian/flux decomposition, fixed-endpoint surjectivity onto all of R via lateral y-flux, periodicity/tangential-data rigidity, and comparison with T001-40 FluxWindings are sound, honestly scoped, and verified with a concrete c = -30 witness."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_52.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_52.witness_c_neg30_unit_flux
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - claude-opus-5-5
+created_at: "2026-12-15T17:31:09Z"
