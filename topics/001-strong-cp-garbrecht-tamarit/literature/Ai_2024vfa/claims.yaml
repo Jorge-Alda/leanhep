@@ -862,13 +862,14 @@ items:
       The paper uses the local Gauss law (Ai:2024vfa#EQ-15) and D·B = 0 to kill the bulk term in
       Ai:2024vfa#EQ-16. Under Ai:2024vfa#LIMIT-05 the surface term also vanishes, for example when
       Ω vanishes on ∂V. This puts physical states in the joint kernel of the admissible Q(Ω).
-      Both Lean developments assume [H,Q(Ω)] = 0 for each charge. T001-39 proves invariance under H
+      T001-39 and T001-41 assume [H,Q(Ω)] = 0 for each charge. T001-39 proves invariance under H
       and its polynomials for everywhere-defined linear maps. For a supplied evolution it assumes
       commutation at each time. Its boundary example shows that conserving the full charge need
       not preserve the bulk kernel. T001-41 derives commutation of U(t) = exp(−itH) with each charge
       for bounded operators on a complex Banach space. Since U(t)U(−t) = 1, U(t) maps the joint kernel
-      onto itself. These results leave open the identification with the local constraint space,
-      the domains and evolution of the field operators, and the eigenbasis assertion in Ai:2024vfa#CLAIM-04.
+      onto itself. T001-53 exhibits this equality for a nonzero proper kernel with no Hamiltonian
+      eigenvectors (Ai:2024vfa#CLAIM-04). The identification with the local constraint space and
+      the domains and evolution of the field operators remain open.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_39.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.jointKernel_invariant
@@ -886,6 +887,10 @@ items:
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.boundedEvolution_mul_neg
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_41.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.boundedEvolution_map_jointKernel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_53.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.SpectralExample.sector_invariant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_53.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.SpectralExample.evolution_maps_sector_onto
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1195,11 +1200,26 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2024vfa#LIMIT-05"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: extended
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_53.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.SpectralExample.commuting_kernel_counterexample
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_53.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.SpectralExample.closed_eigenspan_eq_bot
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_53.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.SpectralExample.no_eigenbasis
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_53.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.SpectralExample.restricted_spectrum
     extracted_by:
       github: arossia94
       model: gpt-6.3-astra
       reasoning_effort: unknown
     recorded_at: "2026-12-15T13:16:03Z"
-    notes: "The subspaces are introduced at torus.tex L615 and the commutator is given at L616–619. Ai:2024vfa#CLAIM-03 treats preservation of the common zero eigenspace. Invariance alone does not furnish a basis of eigenvectors. For a self-adjoint restriction on a Hilbert space, an orthonormal eigenbasis requires pure point spectral type. The field Hamiltonian and its spectral type remain to be established."
+    notes: >-
+      The subspaces are introduced at torus.tex L615 and the commutator is given at L616–619.
+      T001-53 refutes the inference from commutation alone. On complex L²([−1,1]), H multiplies
+      by x and Q by the indicator of x > 0. Both are bounded and self-adjoint. The kernel of Q
+      is nonzero and proper, and exp(−itH) maps it onto itself for every real t (Ai:2024vfa#CLAIM-03).
+      On this kernel the closed span of the H-eigenspaces is zero. At each spectral point z,
+      the restricted zI − H is injective with dense, proper range. An orthonormal eigenbasis
+      would require pure point spectral type. The spectrum of the field Hamiltonian remains open.
