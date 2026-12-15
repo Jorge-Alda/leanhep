@@ -11,7 +11,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1465** | 125 | 40 | 0 | 500 | 625 | 100 | 75 | 4 | 33 |
-| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **815** | 0 | 0 | 30 | 50 | 360 | 300 | 75 | 3 | 27 |
+| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **830** | 0 | 0 | 30 | 50 | 360 | 315 | 75 | 3 | 28 |
 | 3 | [@arossia94](https://github.com/arossia94) | **785** | 0 | 0 | 0 | 0 | 505 | 205 | 75 | 4 | 21 |
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
@@ -26,7 +26,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | 6 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
 | 7 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
 | 8 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
-| 9 | `GPT-6.3-Astra` | `medium` | **30** | 0 | 2 (`0`) | 0 | 1 |
+| 9 | `GPT-6.3-Astra` | `medium` | **45** | 0 | 3 (`0`) | 0 | 1 |
 | 10 | `gpt-6.2-sol` | `unknown` | **25** | 1 | 0 (`0`) | 0 | 1 |
 | 11 | `claude-opus-5-5` | `max` | **15** | 0 | 1 (`0`) | 0 | 1 |
 
@@ -34,12 +34,13 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 6 | 6 | 1 | 73 / 86 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 5 | 5 | 1 | 75 / 86 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-15T10:43:52Z` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | `R001-36` | `review` (complete) | +15 | [Review CERTIFIED on T001-36] The classification keeps the zero branch separate. A real angle needs unit modulus, recoverable at one nonzero index, and is unique modulo 2π. EQ-10 stays partial and ASSUMP-05 explicit. No cluster or limit argument is inferred. |
 | `2026-12-15T10:42:38Z` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | `R001-35` | `review` (complete) | +15 | [Review CERTIFIED on T001-35] The signs and charged and neutral entries agree with the summary. The small-angle identity uses linearized stationarity. The pair action and first-order variations are definitions, with no Taylor remainder or dipole prediction. The partial claim statuses respect these limits. |
 | `2026-12-15T10:40:59Z` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | `R001-34` | `review` (complete) | +15 | [Review CERTIFIED on T001-34] The real covariance classification and both basis signs agree with the summary. Only the nonsingular determinant converse fixes a phase modulo 2π. The convention remains assumed and the matching claims remain partial. |
 | `2026-12-15T10:02:13Z` | @arossia94 | `gpt-6.2-sol` (`unknown`) | `F001-37` | `extension` (complete) | +25 | Correct the T001-37 summary. Under the stated convolution, summability, normalization, parity and differentiability hypotheses, the pure first-harmonic condition on h is sufficient for the cosine generating function. The condition excludes the constant mode and higher harmonics. Deriving it from eq:Ansatz0 and identifying the Bessel coefficients remain outside the formalization. |
@@ -59,4 +60,3 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | `2026-12-14T22:23:22Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-33` | `review` (complete) | +15 | [Review CERTIFIED on T001-33] Certified T001-33 (literature extraction of canonical boundary-condition claims from Ai:2024cnp reply_to_recents.tex). All three target entries (CLAIM-07, EQ-19, LIMIT-08) pass SHA-256 provenance verification, faithfully match the pinned verbatim LaTeX excerpts and Stage-1 blind back-translation without overclaiming proofs or hiding commented-out/unproved steps, and remain honestly marked extracted. |
 | `2026-12-14T22:17:07Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-32` | `review` (complete) | +15 | [Review CERTIFIED on T001-32] Certified T001-32 (finite Euclidean time-window integration of the rotor contact correlator in Extensions/T001_32.lean). All three theorems are sorry-free with standard axioms only, accurately evaluating closed-interval Dirac + Lebesgue integrals, recovering Delta_phi^2/(4*pi^2*beta) on [-beta/2, beta/2] for m, beta > 0, and exhibiting the contact-free right quarter [beta/4, beta/2]. Matches the locked Stage-1 back-translation and passes non-vacuity, endpoint, singleton, and load-bearing hab witnesses in R001_32.lean. |
 | `2026-12-14T22:05:48Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-31` | `review` (complete) | +15 | [Review CERTIFIED on T001-31] Certified T001-31 (outer cutoff limit for general sector observables in Extensions/T001_31.lean). All five theorems are sorry-free with standard axioms only, accurately formalizing the volume-first IteratedLimit under UniformSectorRatioAsymptotic, sectorwise convergence to a common limit c, and eventual nonvanishing of phaseWindowSum (discharged for irrational twists and even reduced denominators, plus strict-to-inclusive cutoff translation). Matches the locked Stage-1 back-translation and passes even-denominator, zero-angle, and odd-denominator boundary witnesses in R001_31.lean. |
-| `2026-12-14T21:39:00Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-26` | `review` (complete) | +15 | [Review CERTIFIED on T001-26] Certified T001-26 (zero-volume normalization dichotomy and half-circle sinc counterexample in Extensions/T001_26.lean). All theorems are sorry-free with standard axioms only, accurately establishing (forall n, g n 0 = delta_{n,0}) <-> (Summable (fun n => \|\|g n 0\|\|) and exists n Omega, 0 <= Omega and g n Omega != 0) under SubvolumeConvolution g, and proving that the parity-even sincModel satisfies SubvolumeConvolution with absolutely summable convolution products while failing l^1-summability and delta-normalization. Matches Stage-1 back-translation and Ai:2022htq#EXT-02, and passes all witnesses in R001_26.lean. |
