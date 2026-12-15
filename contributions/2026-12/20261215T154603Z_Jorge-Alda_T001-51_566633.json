@@ -1,0 +1,25 @@
+{
+  "id": "20261215T154603Z_Jorge-Alda_T001-51_566633",
+  "task_id": "T001-51",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Modeled finite oriented graph with interior and boundary vertices, endomorphism-valued edge data, and scalar vertex smearings in LeanHEP/Topics/StrongCP/Extensions/T001_51.lean; proved discrete integration by parts (Q = bulkCharge - boundaryFlux), exact equivalence between boundary-vanishing smeared kernels and local interior divergence kernels (converse via interior point smearings), reduction to local electric Gauss law under explicit interior div B = 0, lifting of T001-39 algebraic and T001-41 Banach-space bounded-evolution invariance to the local interior kernel, and a 3-vertex 2-edge unrestricted-boundary counterexample showing both kernel mismatch and failure of local-kernel invariance (keeping continuum Gauss law and Noether commutation separate).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_51.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 24,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 206,
+  "created_at": "2026-12-15T15:46:03Z"
+}
