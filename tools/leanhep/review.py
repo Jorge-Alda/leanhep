@@ -93,7 +93,7 @@ def _apply_symbol_substitutions(
         out = re.sub(rf"\b{re.escape(orig)}\b", alias, out)
     for pvar, nvar in _PHYSICS_VAR_ALIASES.items():
         if pvar in out:
-            out = out.replace(pvar, nvar)
+            out = re.sub(rf"\b{re.escape(pvar)}\b", nvar, out)
     return out
 
 
@@ -172,7 +172,7 @@ def anonymize_lean_code(stripped_lean: str) -> tuple[str, dict[str, str]]:
     in_structure = False
     decl_pat = re.compile(
         r"^\s*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|unsafe\s+|partial\s+)*"
-        r"(?P<kind>structure|def|abbrev|theorem|lemma)\s+(?P<name>[A-Za-z0-9_']+)"
+        r"(?P<kind>structure|inductive|def|abbrev|theorem|lemma)\s+(?P<name>[A-Za-z0-9_']+(?:\.[A-Za-z0-9_']+)*)"
     )
     field_pat = re.compile(r"^(\s{2,})([A-Za-z_][A-Za-z0-9_']*)\s*:")
 
@@ -202,8 +202,8 @@ def anonymize_lean_code(stripped_lean: str) -> tuple[str, dict[str, str]]:
         if dm:
             dkind = dm.group("kind")
             dname = dm.group("name")
-            if dkind == "structure":
-                in_structure = True
+            if dkind in ("structure", "inductive"):
+                in_structure = dkind == "structure"
                 register(dname, "Struct")
             elif dkind in ("def", "abbrev"):
                 in_structure = False
@@ -223,11 +223,231 @@ def anonymize_lean_code(stripped_lean: str) -> tuple[str, dict[str, str]]:
 
     joined = "\n".join(lines)
     for pvar, nvar in _PHYSICS_VAR_ALIASES.items():
-        if pvar in joined:
+        if re.search(rf"\b{re.escape(pvar)}\b", joined):
             symbol_map[pvar] = nvar
     anonymized = _apply_symbol_substitutions(joined, symbol_map, namespaces)
 
     return anonymized, symbol_map
+
+
+_GENERIC_NAMESPACE_SEGMENTS: set[str] = {
+    "LeanHEP",
+    "Topics",
+    "Claims",
+    "Defs",
+    "Extensions",
+    "Proofs",
+    "Audits",
+    "Common",
+    "Provenance",
+    "Real",
+    "Complex",
+    "Set",
+    "Filter",
+    "Topology",
+    "BigOperators",
+    "Classical",
+    "Finset",
+    "Matrix",
+    "Fin",
+    "Nat",
+    "Int",
+    "List",
+    "Function",
+    "Submodule",
+    "LinearMap",
+    "ContinuousLinearMap",
+    "MeasureTheory",
+    "Polynomial",
+    "PowerSeries",
+    "Algebra",
+    "Module",
+    "Derivation",
+}
+
+
+def _collect_upstream_lean_files(bare_sources: list[str]) -> list[str]:
+    """Transitively collect imported `LeanHEP.*` files (excluding `Provenance`) in dependency-first order."""
+    visited: set[str] = set()
+    ordered: list[str] = []
+    import_pat = re.compile(r"^\s*import\s+(LeanHEP\.[A-Za-z0-9_.']+)", re.MULTILINE)
+
+    def visit_source(src: str) -> None:
+        for mod in import_pat.findall(src):
+            if mod == "LeanHEP.Common.Provenance":
+                continue
+            rel = mod.replace(".", "/") + ".lean"
+            if rel in visited:
+                continue
+            fpath = REPO_ROOT / rel
+            if not fpath.is_file():
+                continue
+            visited.add(rel)
+            raw = fpath.read_text(encoding="utf-8")
+            bare = _strip_provenance_records(strip_lean_comments_and_strings(raw))
+            visit_source(bare)
+            ordered.append(rel)
+
+    for src in bare_sources:
+        visit_source(src)
+    return ordered
+
+
+def _extract_upstream_decls(bare_lean: str) -> tuple[list[dict[str, Any]], list[str]]:
+    """Extract top-level declaration blocks and namespace identifiers from a stripped upstream Lean file."""
+    decl_pat = re.compile(
+        r"^\s*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|unsafe\s+|partial\s+)*"
+        r"(?P<kind>structure|inductive|def|abbrev|theorem|lemma)\s+(?P<name>[A-Za-z0-9_']+(?:\.[A-Za-z0-9_']+)*)"
+    )
+    boundary_pat = re.compile(
+        r"^\s*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|unsafe\s+|partial\s+)*"
+        r"(?:structure|inductive|def|abbrev|theorem|lemma|instance|class|namespace|section|end|variable|open|attribute|set_option)\b"
+    )
+    field_pat = re.compile(r"^(\s{2,})([A-Za-z_][A-Za-z0-9_']*)\s*:")
+
+    lines = bare_lean.splitlines()
+    namespaces: list[str] = []
+    decls: list[dict[str, Any]] = []
+    i = 0
+    while i < len(lines):
+        ln = lines[i]
+        ns_m = re.match(r"^\s*namespace\s+([A-Za-z0-9_.']+)", ln)
+        if ns_m:
+            ns_full = ns_m.group(1)
+            namespaces.append(ns_full)
+            for seg in ns_full.split("."):
+                if seg and seg not in _GENERIC_NAMESPACE_SEGMENTS:
+                    namespaces.append(seg)
+            i += 1
+            continue
+        dm = decl_pat.match(ln)
+        if dm:
+            dkind = dm.group("kind")
+            dname = dm.group("name")
+            block_lines = [ln]
+            fields: list[str] = []
+            j = i + 1
+            while j < len(lines):
+                nxt = lines[j]
+                if nxt and not nxt.startswith(" ") and boundary_pat.match(nxt):
+                    break
+                block_lines.append(nxt)
+                if dkind == "structure":
+                    fm = field_pat.match(nxt)
+                    if fm and fm.group(2) not in ("where", "deriving", "extends"):
+                        fields.append(fm.group(2))
+                j += 1
+            while block_lines and not block_lines[-1].strip():
+                block_lines.pop()
+            block_text = "\n".join(block_lines)
+            decls.append(
+                {
+                    "kind": dkind,
+                    "name": dname,
+                    "short_name": dname.rsplit(".", 1)[-1],
+                    "fields": fields,
+                    "block_text": block_text,
+                    "tokens": set(re.findall(r"[A-Za-z_][A-Za-z0-9_']*", block_text)),
+                }
+            )
+            i = j
+            continue
+        i += 1
+    return decls, namespaces
+
+
+def _build_upstream_anonymization(
+    target_bare_sources: list[str],
+    existing_symbol_maps: dict[str, dict[str, str]],
+) -> tuple[dict[str, str], list[str], str]:
+    """Anonymize imported `LeanHEP.*` symbols and include referenced upstream definitions for Stage 1."""
+    upstream_files = _collect_upstream_lean_files(target_bare_sources)
+    upstream_namespaces: list[str] = []
+    # Also harvest namespace segments from `import LeanHEP.*` lines even if a file is absent
+    for src in target_bare_sources:
+        for mod in re.findall(r"^\s*import\s+(LeanHEP\.[A-Za-z0-9_.']+)", src, flags=re.MULTILINE):
+            for seg in mod.split("."):
+                if seg and seg not in _GENERIC_NAMESPACE_SEGMENTS:
+                    upstream_namespaces.append(seg)
+
+    if not upstream_files:
+        return {}, sorted(set(upstream_namespaces), key=len, reverse=True), ""
+
+    all_upstream_decls: list[dict[str, Any]] = []
+    for urel in upstream_files:
+        raw = (REPO_ROOT / urel).read_text(encoding="utf-8")
+        bare = _strip_provenance_records(strip_lean_comments_and_strings(raw))
+        udecls, uns = _extract_upstream_decls(bare)
+        all_upstream_decls.extend(udecls)
+        upstream_namespaces.extend(uns)
+
+    needed_tokens: set[str] = set()
+    for src in target_bare_sources:
+        needed_tokens.update(re.findall(r"[A-Za-z_][A-Za-z0-9_']*", src))
+
+    # Fixed-point expansion: include upstream `structure`/`inductive`/`def`/`abbrev` transitively referenced
+    included_indices: set[int] = set()
+    changed = True
+    while changed:
+        changed = False
+        for idx, d in enumerate(all_upstream_decls):
+            if idx in included_indices:
+                continue
+            if d["kind"] in ("structure", "inductive", "def", "abbrev"):
+                if d["name"] in needed_tokens or d["short_name"] in needed_tokens:
+                    included_indices.add(idx)
+                    needed_tokens.update(d["tokens"])
+                    changed = True
+
+    reserved: set[str] = set()
+    for smap in existing_symbol_maps.values():
+        reserved.update(smap.keys())
+
+    upstream_map: dict[str, str] = {}
+    ucounts = {"UpstreamStruct": 0, "UpstreamFn": 0, "UpstreamThm": 0, "ufield": 0}
+
+    def reg_up(orig: str, cat: str) -> None:
+        if orig in reserved or orig in upstream_map or orig in _PHYSICS_VAR_ALIASES:
+            return
+        ucounts[cat] += 1
+        upstream_map[orig] = f"{cat}_{ucounts[cat]}"
+
+    for idx, d in enumerate(all_upstream_decls):
+        referenced = idx in included_indices or d["name"] in needed_tokens or d["short_name"] in needed_tokens
+        if not referenced:
+            continue
+        if d["kind"] in ("structure", "inductive"):
+            reg_up(d["name"], "UpstreamStruct")
+            if d["short_name"] != d["name"]:
+                reg_up(d["short_name"], "UpstreamStruct")
+            for fld in d["fields"]:
+                reg_up(fld, "ufield")
+        elif d["kind"] in ("def", "abbrev"):
+            reg_up(d["name"], "UpstreamFn")
+            if d["short_name"] != d["name"]:
+                reg_up(d["short_name"], "UpstreamFn")
+        else:
+            reg_up(d["name"], "UpstreamThm")
+            if d["short_name"] != d["name"]:
+                reg_up(d["short_name"], "UpstreamThm")
+
+    dedup_ns = sorted(set(upstream_namespaces), key=len, reverse=True)
+    combined_map: dict[str, str] = {}
+    for smap in existing_symbol_maps.values():
+        combined_map.update(smap)
+    combined_map.update(upstream_map)
+
+    included_blocks = [
+        all_upstream_decls[idx]["block_text"]
+        for idx in sorted(included_indices)
+    ]
+    if included_blocks:
+        raw_defs = "\n\n".join(included_blocks)
+        anon_defs = _apply_symbol_substitutions(raw_defs, combined_map, dedup_ns)
+    else:
+        anon_defs = ""
+
+    return upstream_map, dedup_ns, anon_defs
 
 
 def compute_backtranslation_sha256(text: str) -> str:
@@ -308,6 +528,7 @@ def prepare_blind_review_packet(
     lean_files = [f for f in target_files if f.endswith(".lean") and (REPO_ROOT / f).is_file()]
 
     stripped_lean_modules: dict[str, str] = {}
+    bare_sources: list[str] = []
     symbol_maps: dict[str, dict[str, str]] = {}
     file_aliases: dict[str, str] = {}
     file_namespaces: dict[str, list[str]] = {}
@@ -316,6 +537,7 @@ def prepare_blind_review_packet(
         raw_src = (REPO_ROOT / lf).read_text(encoding="utf-8")
         no_comments = strip_lean_comments_and_strings(raw_src)
         bare = _strip_provenance_records(no_comments)
+        bare_sources.append(bare)
         file_namespaces[lf] = re.findall(r"^\s*namespace\s+([A-Za-z0-9_.']+)", bare, flags=re.MULTILINE)
         if stage == 1 and anonymize:
             anon_code, smap = anonymize_lean_code(bare)
@@ -343,6 +565,21 @@ def prepare_blind_review_packet(
                         "has_direct_sorry": d["has_direct_sorry"],
                     }
                 )
+
+    upstream_map: dict[str, str] = {}
+    upstream_namespaces: list[str] = []
+    anonymized_upstream_definitions = ""
+    if stage == 1 and anonymize and bare_sources:
+        upstream_map, upstream_namespaces, anonymized_upstream_definitions = _build_upstream_anonymization(
+            bare_sources, symbol_maps
+        )
+        if upstream_map or upstream_namespaces:
+            for file_alias in list(stripped_lean_modules.keys()):
+                stripped_lean_modules[file_alias] = _apply_symbol_substitutions(
+                    stripped_lean_modules[file_alias], upstream_map, upstream_namespaces
+                )
+        if upstream_map:
+            symbol_maps["BlindUpstreamDefs"] = upstream_map
 
     pinned_latex_sources: list[dict[str, Any]] = []
     public_claim_records: list[dict[str, Any]] = []
@@ -389,11 +626,14 @@ def prepare_blind_review_packet(
         for lf in lean_files:
             rep = lint_lean_file_for_junk_and_preconditions(lf)
             if anonymize:
+                combined_smap = dict(upstream_map)
+                combined_smap.update(symbol_maps[lf])
+                combined_ns = list(file_namespaces.get(lf) or []) + upstream_namespaces
                 rep = _anonymize_lint_report(
                     rep,
                     file_alias=file_aliases[lf],
-                    symbol_map=symbol_maps[lf],
-                    namespaces=file_namespaces.get(lf),
+                    symbol_map=combined_smap,
+                    namespaces=combined_ns,
                 )
             junk_lint.append(rep)
         if symbol_maps:
@@ -415,6 +655,7 @@ def prepare_blind_review_packet(
                     "If your harness supports subagents, hand ONLY `stripped_lean_code` (and `pinned_latex_sources` for "
                     "literature tasks) to a fresh Blind Math Worker subagent with ZERO repo context!"
                 ),
+                "anonymized_upstream_definitions": anonymized_upstream_definitions,
                 "stripped_lean_code": stripped_lean_modules,
                 "declarations": kernel_declarations,
                 "junk_value_and_precondition_lint": junk_lint,
@@ -523,6 +764,12 @@ def format_blind_packet_markdown(packet: dict[str, Any]) -> str:
             f"> {s1['epistemic_firewall_rule']}",
             "",
         ]
+        if s1.get("anonymized_upstream_definitions"):
+            lines.append("## Anonymized Upstream Definitions (`BlindUpstreamDefs`)")
+            lines.append("```lean")
+            lines.append(s1["anonymized_upstream_definitions"])
+            lines.append("```")
+            lines.append("")
         for lf, code in s1["stripped_lean_code"].items():
             lines.append(f"## Stripped Lean Module: `{lf}`")
             lines.append("```lean")
