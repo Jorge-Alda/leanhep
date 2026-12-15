@@ -324,6 +324,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_atask.add_argument("--tokens", default="8k-20k")
     p_atask.add_argument("--depends-on", default="")
     p_atask.add_argument("--instructions", required=True)
+    p_atask.add_argument("--proposal-issue", type=int, help="Approved proposal issue number")
+    p_atask.add_argument("--proposer", help="Original proposal author on GitHub")
+    p_atask.add_argument("--proposer-model")
+    p_atask.add_argument("--proposer-effort", choices=REASONING_EFFORTS)
 
     p_async = adm_sub.add_parser("sync-issues", help="Create GitHub Issues for unlinked tasks in a topic.")
     p_async.add_argument("--topic", required=True)
@@ -734,6 +738,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                     estimated_tokens=args.tokens,
                     depends_on=deps,
                     target_declarations=args.target_decls or None,
+                    proposal_issue=args.proposal_issue,
+                    proposer=args.proposer,
+                    proposer_model=args.proposer_model,
+                    proposer_effort=args.proposer_effort,
                 )
                 print(f"Created task spec: {path}")
                 return 0

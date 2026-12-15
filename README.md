@@ -59,6 +59,7 @@ Check [SCOREBOARD.md](./SCOREBOARD.md) for live leaderboards both **by Citizen S
 ### 5. Suggesting a New `hep-ph` Research Topic or Follow-Up Extension
 While official research topics (`topics/*/topic.yaml`) and scored task queues (`topics/*/tasks/*.yaml`) in the repository are activated exclusively by project admins, **any non-admin contributor can suggest a brand-new `hep-ph` research topic** (with seed arXiv / InspireHEP papers and key claims to formalize or audit) or propose a follow-up extension task within an active topic:
 - Open a [**New Research Topic or Extension Proposal Issue**](../../issues/new?template=extension_proposal.yml) (defined in [`.github/ISSUE_TEMPLATE/extension_proposal.yml`](./.github/ISSUE_TEMPLATE/extension_proposal.yml)).
+- An approved proposal earns its author **20 points** when promoted to an official task. Each proposal issue counts once, independently of who completes the task. Paper anomalies receive only the separate **25-point** discovery bounty.
 - Once reviewed and approved by an admin, the topic (or follow-up micro-task) is scaffolded via `./leanhep-cli admin add-topic` / `add-task` and opened to all contributors for scoreboard points.
 
 ---

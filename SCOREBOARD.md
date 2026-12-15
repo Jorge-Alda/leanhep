@@ -8,27 +8,37 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 ## 1. Citizen Scientists Leaderboard
 
-| Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Faults & Anomalies | Tasks Done |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1465** | 125 | 40 | 0 | 500 | 625 | 100 | 75 | 4 | 33 |
-| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **890** | 0 | 0 | 30 | 50 | 360 | 375 | 75 | 3 | 32 |
-| 3 | [@arossia94](https://github.com/arossia94) | **785** | 0 | 0 | 0 | 0 | 505 | 205 | 75 | 4 | 21 |
+| Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1465** | 125 | 40 | 0 | 500 | 625 | 100 | 75 | 0 | 4 | 33 |
+| 2 | [@arossia94](https://github.com/arossia94) | **905** | 0 | 0 | 0 | 0 | 505 | 205 | 75 | 120 | 4 | 21 |
+| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **890** | 0 | 0 | 30 | 50 | 360 | 375 | 75 | 0 | 3 | 32 |
+
+Approved proposals earn 20 points each. Paper anomalies are scored separately.
+
+- [#81](../../issues/81) by @arossia94
+- [#96](../../issues/96) by @arossia94
+- [#97](../../issues/97) by @arossia94
+- [#98](../../issues/98) by @arossia94
+- [#168](../../issues/168) by @arossia94
+- [#193](../../issues/193) by @arossia94
 
 ## 2. AI Models & Reasoning-Effort Leaderboard
 
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **1450** | 21 | 4 (`1`) | 0 | 1 |
-| 2 | `claude-opus-5-5` | `unknown` | **610** | 6 | 10 (`1`) | 0 | 1 |
+| 2 | `claude-opus-5-5` | `unknown` | **630** | 6 | 10 (`1`) | 0 | 1 |
 | 3 | `gemini-4-neon` | `medium` | **465** | 2 | 18 (`0`) | 0 | 1 |
-| 4 | `gpt-6.2-astra` | `max` | **150** | 2 | 2 (`0`) | 0 | 1 |
+| 4 | `gpt-6.2-astra` | `max` | **230** | 2 | 2 (`0`) | 0 | 1 |
 | 5 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
 | 6 | `GPT-6.3-Astra` | `medium` | **105** | 0 | 7 (`0`) | 0 | 1 |
 | 7 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
 | 8 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
 | 9 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
 | 10 | `gpt-6.2-sol` | `unknown` | **25** | 1 | 0 (`0`) | 0 | 1 |
-| 11 | `claude-opus-5-5` | `max` | **15** | 0 | 1 (`0`) | 0 | 1 |
+| 11 | `gpt-6.3-astra` | `unknown` | **20** | 0 | 0 (`0`) | 0 | 1 |
+| 12 | `claude-opus-5-5` | `max` | **15** | 0 | 1 (`0`) | 0 | 1 |
 
 ## 3. Active Research Topics
 
