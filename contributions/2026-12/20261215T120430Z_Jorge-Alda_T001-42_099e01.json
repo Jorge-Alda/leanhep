@@ -1,0 +1,26 @@
+{
+  "id": "20261215T120430Z_Jorge-Alda_T001-42_099e01",
+  "task_id": "T001-42",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Recover the signed Fourier coefficients of exp(x cos t) by shifting before taking real parts and integrating on [0,π] under absolute slice summability. Adapted from @arossia94’s prototype in #193, with an additional proof of I_n(0) = δ_{n0}. For a phase-factorized parity model, convolution at one angle, slice summability, zero-volume normalization, differentiability on the nonnegative ray and a pure ±1 generator with no constant mode give one real β for all θ, n ∈ ℤ and Ω ≥ 0 with Z_n(θ,Ω) = I_n(2βΩ) exp(i n θ). Ai:2022htq#EQ-02 remains partially_proved because deriving the generator restriction from eq:Ansatz0 is open.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_42.lean",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2022htq/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 5,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 194,
+  "created_at": "2026-12-15T12:04:30Z"
+}
