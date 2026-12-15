@@ -1,0 +1,25 @@
+{
+  "id": "20261215T134759Z_arossia94_T001-53_bdddb3",
+  "task_id": "T001-53",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Give a counterexample to the eigenbasis inference at torus.tex L620. On complex L²([−1,1]), H multiplies by x and Q by the indicator of x > 0. Both are bounded and self-adjoint and they commute. The nonzero proper kernel of Q is H-invariant, and T001-41 gives exp(−itH)K = K for every real t. The closed span of the restricted eigenspaces is zero. Both H and its restriction have nonempty spectrum with injective, dense, nonsurjective shifts at every spectral point. The ambient space is linearly isometric to ℓ²(ℤ). This refutes the implication from commutation alone and leaves the spectrum of the field Hamiltonian open.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_53.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 29,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 208,
+  "created_at": "2026-12-15T13:47:59Z"
+}
