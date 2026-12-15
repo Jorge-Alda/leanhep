@@ -1,0 +1,26 @@
+review_task_id: R001-50
+reviewed_task_id: T001-50
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "On the C-subalgebra Fn_2 = C^infty(R, C) with derivation Fn_3(f) = f', coordinate Fn_4(x) = x, exponential unit Fn_5(c)(x) = exp(i*c*x) (unit Fn_6 c), multiplication action Fn_7 c f = exp(i*c*x)*f, shifted operator Fn_8 kappa f = (-i)*f' - kappa*f, translation Fn_9 a f(x) = f(x+a), unit shift Fn_10(x) = x+1, and quasiperiodicity Fn_11 t f : forall n : Z, Fn_9 n f = exp(i*n*t)*f: (1) Fn_6 c satisfies IsPhase Fn_3 Fn_4 c (Thm_1-9), so Fn_7(-c) conjugates Fn_8 kappa to Fn_8(kappa - c) and Fn_7(-kappa) conjugates a*(Fn_8 kappa)^2 + V to a*(-f'') + V*f, with (Fn_7(-kappa) f)' = 0 iff f' - i*kappa*f = 0 (Thm_10-14). (2) Translations commute with Fn_3; Fn_11 t f holds iff Fn_7(-t) f is 1-periodic; Fn_7 c shifts quasiperiodicity t -> t + c; and Fn_8 kappa preserves Fn_11 t (Thm_15-19). (3) ker(Fn_3) = C*1 and f' - i*kappa*f = 0 iff f in C*Fn_5 kappa; a nonzero f satisfying both Fn_11 t f and (Fn_7(-kappa) f)' = 0 exists iff kappa = t + 2*pi*n for some n : Z (Thm_20-25). (4) Witnesses Fn_5 kappa and Fn_5(kappa + 2*pi) show Fn_11 kappa holds for both while (Fn_7(-kappa) f)' vanishes for the first and is nonzero for the second (Thm_26-27). Zero divisions or junk-value hazards; scoped to 1D smooth functions on R with unit period 1."
+stage1_sha256: 0b83e126e56fa551c80c99f616e8a6147ba695314f6efd9e75296450384f9de5
+stage1_locked_at: "2026-12-15T17:22:13Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T17:22:52Z"
+edge_cases_tested: "Verified zero division-by-zero hazards; checked that smooth 1D realization keeps model scope explicit (same coordinate for derivative and integer translation, no field-theory Hilbert space claimed); proved concrete non-vacuity witness at t = kappa = pi/3 with twist shift c = 1 and concrete incompatibility witness at t = 0, kappa = pi (kappa - t not in 2*pi*Z) in R001_50.lean; confirmed EQ-10, EQ-12, EQ-13, EQ-14 all stay partially_proved with zero summary drift."
+summary: "Certified T001-50: smooth 1D realization of shifted-momentum conjugation, Bloch periodicity, and mod-2pi compatibility criterion is sound, honestly scoped, and verified with concrete non-vacuity and incompatibility witnesses."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_50.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_50.witness_bloch_phase_nontrivial
+  - LeanHEP.Topics.StrongCP.Audits.R001_50.witness_incompatible_angle_no_solution
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-15T17:25:02Z"
