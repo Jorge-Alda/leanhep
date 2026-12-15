@@ -1,0 +1,47 @@
+review_task_id: R001-42
+reviewed_task_id: T001-42
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For n ∈ ℤ, x ∈ ℝ let Iₙ(x) := (1/π)∫₀^π e^(x cos t) cos(nt) dt (classically the modified Bessel function).
+
+  Assumed: real numbers gₙ(r) = g₋ₙ(r) for n ∈ ℤ, r ∈ ℝ; for all r, r₁, r₂ ≥ 0, Σₙ|gₙ(r)| < ∞, gₙ(r₁+r₂) = Σ_(k∈ℤ) gₖ(r₁)gₙ₋ₖ(r₂) and gₙ(0) = δₙ₀ (Kronecker delta); for every real s, G(s,r) := Σₙ gₙ(r)e^(ins) is differentiable in r on [0,∞). The decisive input is also assumed, not derived: for some constants A, B ∈ ℂ, the right derivative of G(s,·) at r = 0 is Ae^(is) + Be^(−is) for every real s, without a constant term or other harmonics.
+
+  Proved: there is β ∈ ℝ, independent of n and r, with gₙ(r) = Iₙ(2βr) for all n ∈ ℤ, r ≥ 0. The same β gives e^(inc)gₙ(r) = Iₙ(2βr)e^(inc) for all real c, even if the convolution law is assumed only for e^(inc₀)gₙ(r) at one c₀; the phase is definitional, not derived. Separately, if real aₙ satisfy Σₙ|aₙ| < ∞ and Σₙ aₙe^(int) = e^(x cos t) for all real t, then every aₙ = Iₙ(x); and Iₙ(0) = δₙ₀.
+
+  Not stated: anything for r < 0; that β equals A and B, or is unique, positive or non-zero; that such families exist. Families with Σₙ gₙ(r) = 1 are covered only when β = 0.
+stage1_sha256: 3074460728fc67b46f70198bee08d8ce8f782202ae00bc9ca4402241c615e44b
+stage1_locked_at: "2026-12-15T20:26:03Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T20:26:12Z"
+edge_cases_tested: "β = 0, negative β and Ω = 0. Negative n and parity. A divergent sum, which Lean sets to 0 and which therefore cannot equal an exponential. A constant mode c in the generator, which multiplies the weights by exp(cΩ) and is excluded by hform. The phase exp(+inθ), the sign of n and the hypotheses were compared with lines 136–149 of the pinned source. The addition theorem and the expansion of exp(x cos t) were also checked numerically to 2e-12 for β in {−0.8, 0, 1.3, 2.1}. The five reviewed theorems depend only on propext, Classical.choice and Quot.sound."
+summary: "The statements agree with the locked blind reading and the public summary, and EQ-02 correctly stays partially_proved. The hypotheses force g_n(Ω) = I_n(2βΩ) with one real β for all θ, n and Ω ≥ 0. The generator with modes ±1 only is openly assumed, not derived. The only explicit family in the file has β = 0, so the witness proves that the Bessel family satisfies every hypothesis of sectorZ_eq_besselI for each real β, including the addition theorem, and that β is unique. Two notes, neither blocking. The summability hypothesis of sector_eq_besselI_of_genFun already follows from its exponential identity. The open step looks provable: g_n′(0) is the n-th Fourier coefficient of the generator, and eq:Ansatz0 makes it vanish unless |n| = 1. I argued this by hand and did not check it in Lean."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_42.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_42.summable_of_genFun_exp
+  - LeanHEP.Topics.StrongCP.Audits.R001_42.eq_besselI
+  - LeanHEP.Topics.StrongCP.Audits.R001_42.series_conv
+  - LeanHEP.Topics.StrongCP.Audits.R001_42.ray_natCast
+  - LeanHEP.Topics.StrongCP.Audits.R001_42.ray_eq_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_42.ray_summable
+  - LeanHEP.Topics.StrongCP.Audits.R001_42.ray_series
+  - LeanHEP.Topics.StrongCP.Audits.R001_42.reflected_series
+  - LeanHEP.Topics.StrongCP.Audits.R001_42.besselI_series
+  - LeanHEP.Topics.StrongCP.Audits.R001_42.besselI_summable
+  - LeanHEP.Topics.StrongCP.Audits.R001_42.besselI_add
+  - LeanHEP.Topics.StrongCP.Audits.R001_42.besselModel_genFun
+  - LeanHEP.Topics.StrongCP.Audits.R001_42.besselModel_hasDerivAt
+  - LeanHEP.Topics.StrongCP.Audits.R001_42.hypotheses_hold
+  - LeanHEP.Topics.StrongCP.Audits.R001_42.parameter_unique
+  - LeanHEP.Topics.StrongCP.Audits.R001_42.t001_42_applies
+reviewer:
+  github: philip-soerensen-physics
+  model: claude-opus-5-5
+  reasoning_effort: max
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-15T20:36:34Z"

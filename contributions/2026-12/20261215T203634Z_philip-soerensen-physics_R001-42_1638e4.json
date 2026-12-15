@@ -1,0 +1,27 @@
+{
+  "id": "20261215T203634Z_philip-soerensen-physics_R001-42_1638e4",
+  "task_id": "R001-42",
+  "reviewed_task_id": "T001-42",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-42] The statements agree with the locked blind reading and the public summary, and EQ-02 correctly stays partially_proved. The hypotheses force g_n(Ω) = I_n(2βΩ) with one real β for all θ, n and Ω ≥ 0. The generator with modes ±1 only is openly assumed, not derived. The only explicit family in the file has β = 0, so the witness proves that the Bessel family satisfies every hypothesis of sectorZ_eq_besselI for each real β, including the addition theorem, and that β is unique. Two notes, neither blocking. The summability hypothesis of sector_eq_besselI_of_genFun already follows from its exponential identity. The open step looks provable: g_n′(0) is the n-th Fourier coefficient of the generator, and eq:Ansatz0 makes it vanish unless |n| = 1. I argued this by hand and did not check it in Lean.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-42.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_42.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 16,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 197,
+  "created_at": "2026-12-15T20:36:34Z"
+}
