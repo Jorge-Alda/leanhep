@@ -1,0 +1,25 @@
+review_task_id: R001-54
+reviewed_task_id: T001-54
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "On a complex normed space X with a linear operator H : D -> X on a submodule D <= X and bounded R, Q : X ->L[C] X: Struct_1 H z R encodes that R is a two-sided bounded inverse (H - zI)^-1 mapping X into D; Struct_2 H Q encodes that Q preserves D and commutes with H on D. Under Struct_1 H z R, R is injective with range D, Struct_2 H Q holds iff Commute Q R (independent of the resolvent point z), and H has closed graph (Thm_1-4,8). For K = jointKernel B of bounded operators B_i, Struct_2 H (B_i) implies H maps D cap K into K, while Commute (B_i) R implies K.map R = D inf K, which equals K iff K <= D (Thm_5-7). When H = Fn_1 A is bounded on top, Struct_2 reduces to Commute A Q and in complete X boundedEvolution A t maps K onto K (Thm_9-10). Concretely on L^2([-1,1], C), hamiltonian (multiplication by x) is injective with dense proper range Fn_2, since window (-1) 0 lies in sector \\ Fn_2 (using non-integrability of x^-1 on [-1,0]); its inverse shifted by a : C defines discontinuous Fn_4 a = x^-1 + a on Fn_2 with resolvent hamiltonian at a and Struct_2 (Fn_4 a) charge, yielding sector.map hamiltonian < sector and a nonzero f in Fn_2 cap sector with Fn_4 a f in sector \\ Fn_2 (Thm_11-23). Divisions by x in Thm_15 and Thm_19 occur a.e. away from the null set {0}, with no junk-value flaw."
+stage1_sha256: 04ec23c59c555f9c62f56c233c1a678ff4bd1a185f4970141da8005f853f65c4
+stage1_locked_at: "2026-12-15T17:37:10Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T17:37:17Z"
+edge_cases_tested: "Verified divisions by x in left_window_not_mem_domain and generator_apply_ae occur a.e. away from the measure-zero set {0} with no junk-value flaw; checked that bounded-evolution recovery is gated on full-domain boundedness and completeness without claiming unbounded evolution or spectral projection commutation; proved concrete L^2([-1,1], C) witness at a = I showing IsResolvent, CommutesOn charge, discontinuity of generator I, strict resolvent image sector.map hamiltonian < sector, and a nonzero domain cap sector vector leaving domain in R001_54.lean; confirmed CLAIM-03 stays partially_proved with zero summary drift."
+summary: "Certified T001-54: resolvent-commutation equivalence for proper-domain generators, exact resolvent image D cap K, bounded full-domain recovery of T001-41, and dense proper-domain L^2([-1,1], C) counterexample are sound, honestly scoped, and verified with a concrete witness at a = I."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_54.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_54.witness_unbounded_resolvent_at_I
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-15T17:40:28Z"
