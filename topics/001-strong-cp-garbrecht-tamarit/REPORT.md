@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-14T23:42:30Z`
+- **Last Generated:** `2026-12-15T07:59:53Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -15,9 +15,9 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Explicit Physical Assumptions (`ASSUMP`) | 28 |
 | Validity Limits (`LIMIT`) | 19 |
 | Formal Claims, Definitions & Extensions | 24 |
-| Proved / Partially Proved Claims (Pending Audit) | 15 |
+| Proved / Partially Proved Claims (Pending Audit) | 16 |
 | Adversarially Audited / Extended Claims | 6 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `7 / 0 / 0 / 68` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `7 / 1 / 0 / 68` |
 
 ## 2. Locked Literature Sources
 
@@ -126,7 +126,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `Ai:2024vfa#EQ-14` | `equation` | [Ai:2024vfa (`torus.tex:L571-L574`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#ASSUMP-09`, `Ai:2024vfa#ASSUMP-10`, `Ai:2024vfa#LIMIT-04` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024vfa#EQ-15` | `equation` | [Ai:2024vfa (`torus.tex:L596-L599`)](literature/Ai_2024vfa/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024vfa#EQ-16` | `equation` | [Ai:2024vfa (`torus.tex:L603-L610`)](literature/Ai_2024vfa/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
-| `Ai:2024vfa#CLAIM-03` | `claim` | [Ai:2024vfa (`torus.tex:L615-L620`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#LIMIT-05` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
+| `Ai:2024vfa#CLAIM-03` | `claim` | [Ai:2024vfa (`torus.tex:L615-L620`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#LIMIT-05` | [`jointKernel_invariant`](../../LeanHEP/Topics/StrongCP/Extensions/T001_39.lean#L32)<br>[`jointKernel_polynomial_invariant`](../../LeanHEP/Topics/StrongCP/Extensions/T001_39.lean#L44)<br>[`jointKernel_evolution_invariant`](../../LeanHEP/Topics/StrongCP/Extensions/T001_39.lean#L51)<br>[`bulk_kernel_invariant_iff`](../../LeanHEP/Topics/StrongCP/Extensions/T001_39.lean#L58)<br>[`boundary_term_counterexample`](../../LeanHEP/Topics/StrongCP/Extensions/T001_39.lean#L70) | 🌗 Partially Proved | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024vfa#ASSUMP-01` | `assumption` | [Ai:2024vfa (`torus.tex:L756-L762`)](literature/Ai_2024vfa/claims.yaml) | — | [`CanonicalGaugeParityData`](../../LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean#L26) | ⚙️ Hypothesis Field | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
 | `Ai:2024vfa#ASSUMP-02` | `assumption` | [Ai:2024vfa (`torus.tex:L770-L772`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#ASSUMP-01` | [`CanonicalGaugeParityData`](../../LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean#L26) | ⚙️ Hypothesis Field | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
 | `Ai:2024vfa#DEF-01` | `definition` | [Ai:2024vfa (`torus.tex:L774-L776`)](literature/Ai_2024vfa/claims.yaml) | `Ai:2024vfa#ASSUMP-01`, `Ai:2024vfa#ASSUMP-02` | [`hiddenParityOp`](../../LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean#L47) | 📐 Defined | @Jorge-Alda (`Gemini 4 Carbon`, `medium`) |
@@ -197,6 +197,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`R001-31`](tasks/R001-31.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-31.yaml`](reviews/R001-31.yaml), [`R001_31.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_31.lean) | — |
 | [`R001-32`](tasks/R001-32.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-32.yaml`](reviews/R001-32.yaml), [`R001_32.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_32.lean) | — |
 | [`R001-33`](tasks/R001-33.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-33.yaml`](reviews/R001-33.yaml) | — |
+| [`R001-39`](tasks/R001-39.yaml) | `review` | `micro` | ⚪ Open | [`R001-39.yaml`](reviews/R001-39.yaml), [`R001_39.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_39.lean) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
 | [`T001-02`](tasks/T001-02.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
 | [`T001-03`](tasks/T001-03.yaml) | `literature` | `standard` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
@@ -235,7 +236,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-36`](tasks/T001-36.yaml) | `extension` | `micro` | ⚪ Open | [`T001_36.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_36.lean), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
 | [`T001-37`](tasks/T001-37.yaml) | `extension` | `standard` | ⚪ Open | [`T001_37.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_37.lean), [`claims.yaml`](literature/Ai_2022htq/claims.yaml), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
 | [`T001-38`](tasks/T001-38.yaml) | `extension` | `micro` | ⚪ Open | [`T001_38.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_38.lean), [`claims.yaml`](literature/Ai_2024vfa/claims.yaml), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
-| [`T001-39`](tasks/T001-39.yaml) | `extension` | `micro` | ⚪ Open | [`T001_39.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_39.lean), [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
+| [`T001-39`](tasks/T001-39.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T001_39.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_39.lean), [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
 | [`T001-40`](tasks/T001-40.yaml) | `extension` | `micro` | ⚪ Open | [`T001_40.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_40.lean), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
 
 ## 5. Independent Adversarial Reviews
@@ -295,6 +296,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-15T07:37:48Z` | `T001-39` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`max`) | Prove invariance of the Gauss-law joint kernel under a commuting Hamiltonian, its polynomials and a supplied commuting evolution. For Q = G − S, characterize preservation of ker G by commutation with S on that kernel and exhibit a counterexample on ℂ² when the surface term is present. |
 | `2026-12-14T22:53:09Z` | `R001-29` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-29] Certified T001-29 (periodic SU(2) Pauli-matrix counterexample, exact-form transgression, and periodic face cancellation in Extensions/T001_29.lean). All theorems are sorry-free with standard axioms only, accurately establishing the -1/2 non-integer shift under the mixed convention vs 0 under the consistent transition convention, plus periodic_shift under explicit smoothness, invertibility, mixed-partial, integrability, and face-matching hypotheses. Matches the locked Stage-1 back-translation, keeps Ai:2024vfa#EQ-06/#CLAIM-01 honestly partially_proved, and passes convention-separation, positive-volume non-vacuity, and scaling witnesses in R001_29.lean. |
 | `2026-12-14T22:41:25Z` | `R001-28` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-28] Certified T001-28 (finite summation domains, unequal volume-first limits at pi/3, first-moment shift on cancelling windows, and odd-denominator failure in Extensions/T001_28.lean). All theorems are sorry-free with standard axioms only, accurately formalizing independent, boundedTotal, and total regulators under explicit Kernel hypotheses, matching the locked Stage-1 back-translation and passing load-bearing h != 0, pi/3 separation, and theta = 0 coincidence witnesses in R001_28.lean. |
 | `2026-12-14T22:33:27Z` | `R001-27` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-27] Certified T001-27 (analytic Bessel recurrence, fixed-index expansion, and fixed-theta Wirtinger right-handed insertion limit classification in Extensions/T001_27.lean). All theorems are sorry-free with standard axioms only, accurately establishing the exact iff characterization rightInsertion_limit_iff and odd_denominator_no_limit with all singular regimes (z=0, beta<=0, N=0, x<=0, q=0) properly guarded. Matches the locked Stage-1 back-translation and passes regular, odd-denominator, and zero-cutoff witnesses in R001_27.lean. |
@@ -319,4 +321,3 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `2026-12-14T18:45:17Z` | `T001-26` | `extension` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Classify zero-volume normalization for nontrivial summable convolution models and construct the parity-even half-circle sinc counterexample. |
 | `2026-12-14T18:45:11Z` | `T001-25` | `extension` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Extract the printed large-N_c equation and prove the local phase shift, invariant sign and stationary quadratic potential, with corrected working-copy LaTeX. |
 | `2026-12-14T18:44:12Z` | `T001-30` | `extension` | `complete` | @Jorge-Alda | `Muse Ember 1.1` (`high`) | Proved exact constant-vs-sector-dependent phase classification for SubvolumeConvolution: constant scaling c*g admissible iff g vanishes on Omega>=0 or c in {0,1} (exact set {0,1} in nonzero case); sector-dependent exp(i n phi) twist always preserves/reflects the law (parity-free generalization of subvolume_convolution_iff); hence printed sector-independent e^{i(theta+alpha)} in Ai:2024cnp#EQ-15 is consistent iff theta+alpha in 2piZ. Recorded finding in EQ-15 notes, status partially_proved (phase classification only, Bessel identity not derived). Verify --forbid-sorry passed. |
-| `2026-12-14T17:52:30Z` | `R001-24` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-24] Certified T001-24 via two-stage blind adversarial review with a context-isolated Blind Math Worker subagent. All 17 declarations in T001_24.lean compile with zero sorryAx, faithfully match the task specification and public contribution summary, and preserve honest statement_ready status on Ai:2025quf#EQ-02. Formal witness R001_24.lean proves non-vacuity of both dichotomy branches, genuinely complex negative-real-part slope at s=1/2, and necessity of m != 0. |
