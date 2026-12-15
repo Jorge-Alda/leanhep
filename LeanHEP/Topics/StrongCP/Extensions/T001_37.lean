@@ -37,11 +37,13 @@ of a real sector-weight family `g : ℤ → ℝ → ℝ`, the object whose close
    `genFun_zero` assumes in order to conclude `G(φ, 0) = 1`.
 2. **Hermitian symmetry** (`genFun_neg`), `G(-φ, Ω) = conj (G(φ, Ω))`. Note that
    *no parity hypothesis is needed*: this holds for any real sector weights.
-3. **Exponential form** (`genFun_exp_form`). If `Ω ↦ G(φ, Ω)` is differentiable on
-   the ray `Ω ≥ 0`, then `G(φ, Ω) = exp(Ω · h(φ))`, where
-   `h(φ) := ∂_Ω G(φ, Ω)|_{Ω=0}` is the one-sided volume derivative (`genFunH`).
+3. **Exponential form** (`genFun_exp_form`). Assume convolution, absolute slice
+   summability, the zero-volume normalization and differentiability of
+   `Ω ↦ G(φ, Ω)` within the ray `Ω ≥ 0`. Then `G(φ, Ω) = exp(Ω · h(φ))` on
+   that ray, with `h(φ) := ∂_Ω G(φ, Ω)|_{Ω=0}` the one-sided volume derivative
+   (`genFunH`).
    The proof is the one-sided ODE-uniqueness argument isolated as the general
-   lemma `eq_exp_of_mul`: for continuous multiplicative `F` on the ray with
+   lemma `eq_exp_of_mul`: for differentiable multiplicative `F` on the ray with
    `F 0 = 1`, the function `Ω ↦ F(Ω) exp(-Ω F'(0))` has vanishing derivative on
    `[0, ∞)`, hence is constant by the mean value theorem.
 4. **Evenness and reality of `h`.** Sector parity allows the Fourier series to be
@@ -53,11 +55,12 @@ of a real sector-weight family `g : ℤ → ℝ → ℝ`, the object whose close
    **real**, `conj (h φ) = h φ` (`genFunH_im_eq_zero_of_parity`,
    `genFunH_conj_eq_self`): composing the derivative with `Complex.imCLM` and using
    the pointwise reality of `G` gives a function with vanishing derivative on the ray.
-5. **Rigidity of finite charge support** (`eq_zero_of_finite_support`). If `g`
-   vanishes outside `{0, ±1}`, then every charged sector vanishes: the model is
-   purely diagonal. The mechanism is the `Δn = 2` convolution channel `1 + 1 = 2`,
+5. **Rigidity of finite charge support** (`eq_zero_of_finite_support`). Under
+   convolution and sector parity, if `g` vanishes outside `{0, ±1}` for all
+   `Ω ≥ 0`, then every charged sector vanishes on that ray. The mechanism is the
+   `Δn = 2` convolution channel `1 + 1 = 2`,
    whose only surviving contribution is `g 1 Ω₁ · g 1 Ω₂`; hence `(g 1 Ω)² = 0`.
-   Consequently `G(φ, Ω) = g 0 Ω` is `φ`-independent, so `h` is constant.
+   Consequently `G(φ, Ω) = g 0 Ω` is `φ`-independent for `Ω ≥ 0`.
 6. **Explicit non-Bessel counterexample** (`diagModel`). The diagonal family
    `n Ω ↦ if n = 0 then e^{cΩ} else 0` satisfies subvolume convolution, sector
    parity, the zero-volume normalization, and absolute summability, with
@@ -73,14 +76,15 @@ of a real sector-weight family `g : ℤ → ℝ → ℝ`, the object whose close
    `exp c` for no `c : ℂ`.
 7. **First-harmonic classification** (`first_harmonic_eq_two_beta_cos`). A function
    of the shape `h(φ) = A e^{iφ} + B e^{-iφ}` that is real and even is necessarily
-   of the printed single-harmonic form `h(φ) = 2β cos φ` with `β = Re A`. This is
-   the algebraic half of the classification: it shows that the *only* extra input
-   needed beyond (3) and (4) is that `h` has no harmonics of order `≥ 2`.
-8. **End-to-end classification** (`genFun_exp_form_cos`). Composing (3), (4) and
-   (7): under subvolume convolution, absolute slice summability, the zero-volume
-   normalization, sector parity, right-differentiability in `Ω`, and the
-   **first-harmonic hypothesis** `h(φ) = A e^{iφ} + B e^{-iφ}`, there is a real `β`
-   with `G(φ, Ω) = exp(2 β Ω cos φ)` for all `Ω ≥ 0`. That is precisely the
+   of the printed single-harmonic form `h(φ) = 2β cos φ` with `β = Re A`.
+   The assumed representation has only the modes `±1`. It excludes the
+   constant term as well as all modes of order `≥ 2`.
+8. **Sufficient condition for the cosine generating function** (`genFun_exp_form_cos`).
+   Combining (3), (4) and (7) uses subvolume convolution, absolute slice
+   summability, zero-volume normalization, sector parity, differentiability within
+   the nonnegative volume ray, and the **pure first-harmonic hypothesis**
+   `h(φ) = A e^{iφ} + B e^{-iφ}`. Under these hypotheses there is a real `β`
+   with `G(φ, Ω) = exp(2 β Ω cos φ)` for every `φ` and every `Ω ≥ 0`. This is the
    generating function whose Bessel coefficients reproduce `Ai:2022htq#EQ-02`.
 
 ## What is *not* proved here (explicitly out of scope)
@@ -90,10 +94,9 @@ of a real sector-weight family `g : ℤ → ℝ → ℝ`, the object whose close
   `ĝ_Δn(Ω) = Ω^{|Δn|} f_{|Δn|}(Ω²)` with `f_{|Δn|}(0) ≠ 0`). This requires
   term-wise differentiation of the series in `Ω` at `Ω = 0`: the ansatz makes the
   `Ω`-order-`0` and order-`≥2` sectors contribute nothing to `∂_Ω G|_{Ω=0}`,
-  leaving `h(φ) = f_1(0) e^{iφ} + f_{-1}(0) e^{-iφ}`. The hypothesis that licenses
-  the swap `∂_Ω ∑' = ∑' ∂_Ω` (uniform convergence of the differentiated series) is
-  a genuinely extra analytic assumption, which the present file therefore does not
-  smuggle in: it is carried as an explicit hypothesis of `genFun_exp_form_cos`.
+  leaving `h(φ) = f_1(0) e^{iφ} + f_1(0) e^{-iφ}`. The interchange of
+  differentiation and summation requires separate justification. The theorem
+  `genFun_exp_form_cos` assumes the resulting two-term representation of `h`.
   Combined with (7), that step completes the derivation of `h(φ) = 2β cos φ` with
   `β = f_1(0)`.
 - **The Bessel identity itself**, `Z_Δn(Ω) = I_Δn(2 β Ω) e^{i θ̄ Δn}`: the module
@@ -685,18 +688,19 @@ theorem first_harmonic_eq_two_beta_cos (h : ℝ → ℂ) (A B : ℂ)
   simp only [Complex.ofReal_re]
   linear_combination (↑A.re) * exp_add_exp_neg φ
 
-/-- **Classification of the generating function.** This is the end-to-end form of
-the classification: assume (i) subvolume convolution, absolute slice summability,
+/-- **Sufficient condition for the cosine generating function.** Assume
+(i) subvolume convolution, absolute slice summability,
 the zero-volume normalization and sector parity, (ii) right-differentiability of
 `Ω ↦ G(φ, Ω)` on the ray for every phase `φ`, and (iii) that the volume derivative
-`h(φ) = ∂_Ω G(φ, Ω)|_{Ω=0}` is a **first harmonic**,
+`h(φ) = ∂_Ω G(φ, Ω)|_{Ω=0}` is a **pure first harmonic**,
 `h(φ) = A e^{iφ} + B e^{-iφ}`. Then there is a real `β` with
 `G(φ, Ω) = exp(2 β Ω cos φ)` for all `Ω ≥ 0` — i.e. the generating function is the
 one whose Bessel expansion reproduces `Ai:2022htq#EQ-02`.
 
-Hypothesis (iii) is exactly the extra analytic input: the paper's `eq:Ansatz0`
+The theorem takes hypothesis (iii) as input. The paper's `eq:Ansatz0`
 (`ĝ_Δn(Ω) = Ω^{|Δn|} f_{|Δn|}(Ω²)`, `f_{|Δn|}(0) ≠ 0`) combined with term-wise
-differentiation in `Ω` at `Ω = 0` produces it, with `A = f 1 0`, `B = f (-1) 0`.
+differentiation in `Ω` at `Ω = 0` produces it, with both coefficients equal to
+`f_1(0)` in the paper's notation.
 The algebraic content — that a real, even first harmonic is necessarily
 `2 β cos φ`, and hence that *no* higher harmonic nor a constant offset survives —
 is `first_harmonic_eq_two_beta_cos`. -/
