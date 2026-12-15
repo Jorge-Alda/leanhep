@@ -1,0 +1,13 @@
+id: T001-49
+topic: 001-strong-cp-garbrecht-tamarit
+title: Compute the conjugated kinetic square for a shifted derivation
+track: extension
+budget_tier: micro
+estimated_tokens: 8k-15k
+status: open
+github_issue: 204
+depends_on:
+  - T001-38
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_49.lean
+instructions: "Follow-up to T001-38. Ai:2024vfa EQ-08, EQ-12 and Ai:2024cnp EQ-16. In the T001-38 algebra, compose shiftedMomentum with itself. Compute the action on a phase times an arbitrary input and compare with the conjugated first-order map. Independently expand the square by Leibniz, tracking D(D W), mixed terms and multiplication by a potential. Determine when the phase removes the first-order shift and contrast equality on a single input with equality of operators. Include a nonconstant test and DW=0. State the remaining functional and operator-domain assumptions. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

@@ -1,0 +1,13 @@
+id: T001-50
+topic: 001-strong-cp-garbrecht-tamarit
+title: Realize the shift and winding laws on a common space of functions
+track: extension
+budget_tier: standard
+estimated_tokens: 18k-35k
+status: open
+github_issue: 205
+depends_on:
+  - T001-38
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+instructions: "Follow-up to T001-38. Ai:2024vfa EQ-10, EQ-12, EQ-13 and EQ-14. On a real line with unit translation and W(x)=x, work with smooth complex functions or explicit differentiability predicates. Construct multiplication by exp(i c W), derive its conjugation of the shifted derivative and characterize its action on the Bloch multiplier for signed integer translations using T001-38. Check the derivative constraint in both bases and a nonzero example. Specify a function class closed under the operations used. Distinguish this representation from a gauge-field realization and avoid assuming the constraint vanishes. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

@@ -1,0 +1,14 @@
+id: T001-44
+topic: 001-strong-cp-garbrecht-tamarit
+title: Classify real lifts of determinant phase covariance along axial orbits
+track: extension
+budget_tier: micro
+estimated_tokens: 8k-15k
+status: open
+github_issue: 199
+depends_on:
+  - T001-34
+  - T001-40
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_44.lean
+instructions: "Follow-up to T001-34, T001-40. Ai:2025quf EQ-04, EQ-05 and ASSUMP-03. For fixed Nf ≠ 0 and a real phase ξ, compare exact SpurionCovariant with the exponential law under (θ,α) ↦ (θ+t,α−t), t=2 Nf β. Starting from invariant complex determinant terms for a nonsingular U, characterize the integer ambiguity and determine how continuity along each orbit affects it. Reuse det_term_phase_forced and T001-40 const_of_two_pi_int_valued. Test discontinuous lifts and singular U by explicit examples. Distinguish the complex term from its real sum with its conjugate and orbit continuity from global periodicity. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

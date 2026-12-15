@@ -1,0 +1,13 @@
+id: T001-47
+topic: 001-strong-cp-garbrecht-tamarit
+title: Derive the chiral pair redefinition from complementary projectors
+track: extension
+budget_tier: standard
+estimated_tokens: 12k-25k
+status: open
+github_issue: 202
+depends_on:
+  - T001-35
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
+instructions: "Follow-up to T001-35. Ai:2025quf EQ-07, EQ-08 and CLAIM-02. Realize left and right projectors in a finite spin space tensored with a finite flavour space. Specify the adjoint operation and a metric involution exchanging the projectors. Derive the barred transformation from the unbarred one and compute the transformed bilinear. Compare the resulting flavour coefficients to T001-35 redef under explicit hypotheses and test a nontrivial unitary example. Isolate any assumptions needed to identify the two coefficients. Do not infer a loop observable from this algebraic calculation. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

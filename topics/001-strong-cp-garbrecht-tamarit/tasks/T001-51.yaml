@@ -1,0 +1,14 @@
+id: T001-51
+topic: 001-strong-cp-garbrecht-tamarit
+title: Relate local and smeared Gauss constraints in a finite boundary model
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: 206
+depends_on:
+  - T001-39
+  - T001-41
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
+instructions: "Follow-up to T001-39, T001-41. Ai:2024vfa EQ-15, EQ-16, CLAIM-03 and LIMIT-05. Model a finite oriented graph with interior and boundary vertices, endomorphism-valued edge data and scalar vertex smearings. Derive the discrete integration-by-parts identity with explicit orientations and boundary sign. Compare the kernels for boundary-vanishing smearings and local interior divergences, testing the converse with point smearings. State any magnetic divergence assumption. Use the existing kernel results to analyze a commuting evolution and give an example with unrestricted boundary data. Keep continuum Gauss law and Noether commutation separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
