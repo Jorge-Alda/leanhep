@@ -1,0 +1,27 @@
+{
+  "id": "20261215T171707Z_Jorge-Alda_R001-49_27d0f2",
+  "task_id": "R001-49",
+  "reviewed_task_id": "T001-49",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-49] Certified T001-49: one-direction conjugated kinetic-square expansion, exact pointwise vs universal cancellation criteria, and power-series tests are sound, honestly scoped, and verified with a concrete PowerSeries C non-vacuity witness.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-49.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_49.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 1,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 215,
+  "created_at": "2026-12-15T17:17:07Z"
+}
