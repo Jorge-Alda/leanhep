@@ -1,0 +1,28 @@
+review_task_id: R001-38
+reviewed_task_id: T001-38
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Thm_1–5. Let A be a commutative complex algebra, D a complex-linear derivation, W,ψ,a ∈ A, c,κ ∈ ℂ and Pκψ = −iDψ − κ(DW)ψ. For a unit E satisfying DE = ic(DW)E, E⁻¹D(Eψ) = Dψ + ic(DW)ψ (1), E⁻¹Pκ(Eψ) = P_{κ−c}ψ (2), and D(Eψ) = 0 iff Dψ + ic(DW)ψ = 0 (5). With DW ≠ 0 and no zero scalar divisors, E⁻¹Pκ(Eψ) = −iDψ for every ψ iff c = κ (3). Testing ψ = 1 gives necessity. If DW = 0 all shifts disappear, and testing only ψ = 0 never determines c. Independently of E, Pκ(aψ) − aPκψ = −i(Da)ψ (4).
+  Thm_6–8. In ℂ⟦X⟧ the formal series F_a = Σ aⁿXⁿ/n! has derivative aF_a and constant coefficient 1, hence is invertible. For every c, W = X and E = F_{ic} satisfy the assumed equation with DW = 1 ≠ 0. For example c = 1, κ = 2, ψ = X gives E⁻¹P₂(EX) = −i − X, checking the shift sign. This witness supplies no general existence or analytic unitarity claim.
+  Thm_9–11. A permutation U of any set S satisfies U(U⁻¹b) = b. Given W : S → ℝ with W(Ua) = W(a) + 1, W(Uⁿa) = W(a) + n for every integer n. For real θ and ψ : S → ℂ, ψ(Uⁿa) = exp(inθ)ψ(a) for all integers n and all a iff a ↦ exp(−iθW(a))ψ(a) is invariant under U. This includes negative n, θ = 0, and zero ψ. On an empty set these universal statements are vacuous. The increment excludes finite orbits. Test S = ℤ, U(k) = k+1, W(k) = k, θ = π/2, ψ(k) = iᵏ. The transformed function is 1 and n = −1 gives multiplier −i. No identification of this function setting with the derivation algebra is assumed or proved.
+stage1_sha256: 04cf7c021922711dd20dd45a3e2aa0412f953eda02c57d8c074fa3255675229b
+stage1_locked_at: "2026-12-15T10:44:36Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T10:44:37Z"
+edge_cases_tested: Translation by one on the real line has no finite orbit and realizes the increment globally. The exponential wave is nowhere zero and at θ=π/2 a negative step gives -i. The phase quotient grid has no zeros. A finite cycle contradicts the increment, DW=0 destroys uniqueness, and a zero wave tests no coefficient. The formal series at c=1 and κ=2 leaves shift 1.
+summary: The algebraic conjugation shifts κ to κ−c and the negative phase removes the Bloch multiplier for both winding directions. A unit satisfying the derivative law suffices. Analytic unitarity, functional derivatives and a Hamiltonian are outside the six partial claims.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_38.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_38.translation_phase
+reviewer:
+  github: Jorge-Alda
+  model: GPT-6.3-Astra
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - claude-opus-5-5
+created_at: "2026-12-15T10:45:09Z"
