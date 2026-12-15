@@ -1,0 +1,31 @@
+review_task_id: R001-41
+reviewed_task_id: T001-41
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Let V be a complex normed space, H and Q bounded complex-linear endomorphisms, and t real. Write U(t) = exp((-i t) H), with the negative sign and the operator exponential. Thm_1 says HQ = QH implies U(t)Q = QU(t). This statement uses no completeness hypothesis and by itself gives no convergence or invertibility guarantee in incomplete spaces.
+
+  For complete V, Thm_2 gives U(t)U(-t) = Id, where U(-t) = exp((+i t) H). Replacing t by -t gives the reverse product. Thm_3 assumes each member Q_j of an arbitrarily indexed family commutes with H. Then U(t) maps K = intersection_j ker Q_j onto K. Commutation gives inclusion for both signs of t, and each v in K has preimage U(-t)v in K. The Q_j need not commute with one another. There is no inner product, self-adjointness, unitarity, or norm preservation assumption or conclusion.
+
+  In the complete setting t = 0 or H = 0 gives the identity. Empty or all-zero families give K = V, while an injective member forces K = {0}. The zero space is allowed. As a nontrivial check on C^2 take H = diag(i,2i) and a single Q = diag(0,1). Then U(t) = diag(exp(t),exp(2t)) scales the first coordinate axis by exp(t), preserving it exactly with inverse factor exp(-t) despite changing norms for t nonzero.
+stage1_sha256: fac4cfbe1eeeee6a1b67e000f21f67c327b293e1fe72246f58035ab06bd68c6d
+stage1_locked_at: "2026-12-15T10:49:41Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T10:49:42Z"
+edge_cases_tested: The projection onto the first axis commutes with i times identity. Its nonzero proper kernel is preserved onto itself for every real time, although the scalar evolution exp(t) changes norms. A coordinate swap fails the commutation test. At zero time the evolution is identity. Empty and injective constraint families give opposite trivial cases. No scalar quotients occur.
+summary: The bounded Banach-space summary is accurate. Commutation yields both inclusions using opposite times and the exponential inverse. This establishes equality of the image with the joint kernel without implying unitarity or treating unbounded generators.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_41.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_41.scalar_commutes
+  - LeanHEP.Topics.StrongCP.Audits.R001_41.imaginary_generator
+reviewer:
+  github: Jorge-Alda
+  model: GPT-6.3-Astra
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-15T10:51:21Z"
