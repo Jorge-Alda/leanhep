@@ -1,0 +1,25 @@
+{
+  "id": "20261215T135401Z_Jorge-Alda_T001-46_f9d45b",
+  "task_id": "T001-46",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For real-parameter complex 2×2 curves with u(0)=diag(a,b) and u²=U, derive the Sylvester equation for a differentiable root. Classify compatible data and free entries, with a unique linear solution exactly when a, b and a+b are nonzero. Each compatible tangent occurs for some squared curve. Existence for a prescribed U remains an assumption. Differentiate u M u for constant M and recover T001-35 dX for diagonal M and supplied dU on the regular locus. Singular examples include distinct unrestricted roots of the same identity curve with different weighted derivatives. Ai:2025quf EQ-07 and CLAIM-01.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_46.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 14,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 201,
+  "created_at": "2026-12-15T13:54:01Z"
+}
