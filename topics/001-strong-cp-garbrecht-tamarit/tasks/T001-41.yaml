@@ -1,0 +1,12 @@
+id: T001-41
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Derive Gauss-law kernel preservation for bounded Hamiltonian evolution (Ai:2024vfa#CLAIM-03)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-12k
+status: open
+github_issue: 177
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_41.lean
+instructions: "Promoted from proposal #168 (@arossia94), extending T001-39 (LeanHEP/Topics/StrongCP/Extensions/T001_39.lean) for Ai:2024vfa#CLAIM-03. Let V be a complex Banach space, H a bounded complex-linear endomorphism, and Q_i a family of bounded complex-linear endomorphisms satisfying H Q_i = Q_i H for all i. Put K = Inter_i ker Q_i and define U(t) = exp((-i*t)*H) via the operator exponential for t : Real. (1) Derive U(t) Q_i = Q_i U(t) for each i, t from the commutation hypothesis on H (e.g., using Mathlib's Commute.exp_left); (2) Prove that U(t) maps K onto K for every real t (reusing joint-kernel invariance for inclusion and exhibiting U(-t) v as a preimage in K for surjectivity). Keep the field-theoretic operator construction, domains, and surface condition in Ai:2024vfa#LIMIT-05 explicitly noted as separate physical inputs."
