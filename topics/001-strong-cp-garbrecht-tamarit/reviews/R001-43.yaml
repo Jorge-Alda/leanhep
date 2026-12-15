@@ -1,0 +1,24 @@
+review_task_id: R001-43
+reviewed_task_id: T001-43
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "SOURCE_1 (L620) makes three assertions: (1) the subspaces admit bases of Hamiltonian eigenstates and are therefore invariant under time evolution (requiring pure point spectrum of H for an eigenbasis, whereas invariance alone only needs commutation/spectral compatibility and fails to require an eigenbasis for continuous spectra); (2) since Omega is arbitrary with Omega=0 on dV, the states satisfying eq:Gauss:law form a subspace invariant under Hamiltonian evolution (requiring linearity, intersection invariance, and domain/commutation compatibility); (3) Omega=0 on dV is equivalent to U_4 being constant on dV (which depends on the unstated relation between Omega and U_4 and connectedness of dV; if U_4 = exp(i Omega), Omega=0 gives U_4=1 rather than an arbitrary constant)."
+stage1_sha256: 5d0b55c243586492d85aa30a4b452ad70a810d9df6636c0edf16066792acb392
+stage1_locked_at: "2026-12-15T16:32:39Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T16:33:05Z"
+edge_cases_tested: "Verified CLAIM-04 verbatim LaTeX excerpt at torus.tex:L620 against blind Stage-1 back-translation; checked that CLAIM-03 preserves original extraction signature, keeps formalization_status partially_proved, and accurately links all eight T001-39 and T001-41 Lean declarations while keeping LIMIT-05, assumed [H, Q(Omega)] = 0, and operator domains explicit; checked that CLAIM-04 faithfully isolates the eigenbasis assertion from evolution invariance without summary drift."
+summary: "Certified T001-43: CLAIM-03 notes and all eight T001-39/T001-41 lean_refs are accurate and honestly scoped as partially_proved, and CLAIM-04 faithfully isolates the torus.tex L620 Hamiltonian-eigenbasis assertion without overclaiming."
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-15T16:33:56Z"
