@@ -1,0 +1,26 @@
+{
+  "id": "20261215T163356Z_Jorge-Alda_R001-43_e95bed",
+  "task_id": "R001-43",
+  "reviewed_task_id": "T001-43",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-43] Certified T001-43: CLAIM-03 notes and all eight T001-39/T001-41 lean_refs are accurate and honestly scoped as partially_proved, and CLAIM-04 faithfully isolates the torus.tex L620 Hamiltonian-eigenbasis assertion without overclaiming.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-43.yaml"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 214,
+  "created_at": "2026-12-15T16:33:56Z"
+}
