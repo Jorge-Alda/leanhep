@@ -1122,14 +1122,35 @@ items:
       - "Ai:2024cnp#ASSUMP-09"
     validity_limits:
       - "Ai:2024cnp#LIMIT-08"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_40.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorWinding.liftedDisplacements_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_40.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorWinding.lifted_displacements_differ
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_40.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorWinding.lifts_differ_by_const
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_40.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorWinding.integral_deriv_mem_windingCoset
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_40.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorWinding.fluxWindings_eq_univ
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_40.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorWinding.freeDisplacements_eq_univ
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:43Z"
-    notes: The restricted comparison in LIMIT-08 would remove this flux. Full boundary data and endpoint data play distinct roles.
+    notes: >-
+      The restricted comparison in LIMIT-08 would remove this flux. Full boundary data and endpoint data play
+      distinct roles. T001-40 (LeanHEP/Topics/StrongCP/Extensions/T001_40.lean) proves the rotor side with
+      circle angles in Real.Angle. For ti < tf, the displacements of real paths continuous on [ti, tf] whose
+      endpoints reduce to phi_i, phi_f mod 2 pi are exactly phi_f - phi_i + 2 pi Z; this inclusion uses only the
+      endpoint conditions. Two lifts of the same circle path, continuous on [ti, tf], differ by one constant in
+      2 pi Z. For a C^1 lift the integral of gamma' lies in the same coset. As a 1D toy contrast, free boundary
+      values, or fixed circle endpoints plus an arbitrary real boundary flux, give every real value. Status
+      partially_proved: the Yang-Mills side is only this toy model, and ASSUMP-07, ASSUMP-09 and LIMIT-08 are
+      not formalized.
   - id: "Ai:2024cnp#EQ-16"
     kind: equation
     title: Canonical translations with shifted momentum
