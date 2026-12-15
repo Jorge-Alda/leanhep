@@ -1,0 +1,25 @@
+id: R001-35
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-35
+excluded_reviewers:
+  - arossia94
+excluded_models:
+  - claude-opus-5-5
+title: "Blind adversarial review of `T001-35` (Analyze two-flavour nucleon-pion mass-spurion couplings under chiral field redefinition (Ai:2025quf#EQ-07, #EQ-08, #CLAIM-01, #CLAIM-02))"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 174
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-35.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R001_35.lean
+instructions: |-
+  Independent blind adversarial audit of `T001-35` (`track: extension`).
+  Excluded original author(s): @arossia94.
+  Excluded exact model(s): claude-opus-5-5 (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-35 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R001-35 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R001_35.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R001-35 --verdict <certified|fault_found> ...`.
