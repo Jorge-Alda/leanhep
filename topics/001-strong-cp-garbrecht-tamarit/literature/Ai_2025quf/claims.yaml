@@ -221,13 +221,22 @@ items:
     mathematical_summary: A common axial rotation by β accompanies the shifts θ ↦ θ + 2N_f β and M ↦ exp(−2iβ) M. The invariant combination is θ + arg det M for invertible M.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.spurionCovariant_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.covariant_iff_add_alpha_invariant
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:44Z"
+    notes: >-
+      T001-34 (LeanHEP/Topics/StrongCP/Extensions/T001_34.lean) encodes the spurious rotation on real (theta,
+      alpha_bar) as theta -> theta + 2 N_f beta, alpha_bar -> alpha_bar - 2 N_f beta, with xi -> xi + 2 N_f beta
+      (SpurionCovariant). For N_f != 0 the invariant functions are exactly the functions of theta_bar = theta +
+      alpha_bar, and xi is covariant iff xi + alpha_bar is invariant.
   - id: "Ai:2025quf#LIMIT-03"
     kind: validity_limit
     title: Auxiliary charge fluctuations in a subvolume
@@ -268,13 +277,30 @@ items:
     assumptions:
       - "Ai:2025quf#ASSUMP-01"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: extended
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.det_phase_rotate
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.det_term_invariant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.det_term_phase_forced
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.det_terms_conj
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.mass_term_full_invariant
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:44Z"
+    notes: >-
+      T001-34 proves, for an N_f x N_f complex U with U -> e^{2 i beta} U, that det U -> e^{2 i N_f beta} det U,
+      so e^{-i xi} det U is invariant when xi -> xi + 2 N_f beta. Conversely, invariance for one U with
+      det U != 0 forces xi' = xi + 2 N_f beta + 2 pi m. For real |lambda|, xi and f_pi the det U^dagger term is
+      the complex conjugate of the det U term. The L175 mass term Tr(M U + U^dagger M^dagger) is invariant under
+      M -> e^{-2 i beta} M, U -> e^{2 i beta} U. Status extended: these are consistency properties of the printed term, which is itself
+      an ansatz ("One possible form", L179).
   - id: "Ai:2025quf#EQ-05"
     kind: equation
     title: Two determinant phases in the rotated basis
@@ -297,13 +323,28 @@ items:
     assumptions:
       - "Ai:2025quf#ASSUMP-01"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.rotated_mass_basis
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.SpurionCovariant.at_rotated_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.options_at_rotated_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.spurionCovariant_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:44Z"
+    notes: >-
+      For N_f != 0, T001-34 proves that the rotation by beta = -theta/(2 N_f) sends (theta, alpha_bar) to
+      (0, theta_bar), where
+      a covariant xi takes the value xi - theta. The options theta and -alpha_bar of EQ-09 there become 0 and
+      -theta_bar, in this order. Covariance alone does not select an option. Every xi = -alpha_bar + h(theta_bar)
+      is covariant. Status partially_proved: the basis-change consistency and non-uniqueness are proved, but the
+      CP statements at L190 and the matching that selects an option are not formalized.
   - id: "Ai:2025quf#EQ-06"
     kind: equation
     title: Approximate two-flavour stationarity conditions
@@ -487,13 +528,34 @@ items:
     assumptions:
       - "Ai:2025quf#ASSUMP-03"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.spurionCovariant_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.spurionCovariant_iff_theta_form
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.theta_covariant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.negAlpha_covariant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.theta_ne_negAlpha
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.affine_covariant_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.options_invariant_phase
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:45Z"
+    notes: >-
+      T001-34 classifies, for N_f != 0, every real xi(theta, alpha_bar) with xi -> xi + 2 N_f beta: exactly
+      xi = -alpha_bar + h(theta + alpha_bar) = theta + g(theta + alpha_bar) for arbitrary h or g. Both options
+      theta and -alpha_bar are covariant and differ by theta_bar. An affine a theta + b alpha_bar + k is covariant
+      iff a - b = 1. The invariant xi + alpha_bar equals theta_bar for the option theta and 0 for -alpha_bar.
+      Status partially_proved: the covariance law is the one of the EQ-04 det term. The large-N_c Lagrangian at
+      L225, whose log-term sign is ANOM-001-05, and the matching at L249 are not formalized.
   - id: "Ai:2025quf#EQ-10"
     kind: equation
     title: Matching prescriptions in the real-mass basis
@@ -516,13 +578,25 @@ items:
     assumptions:
       - "Ai:2025quf#ASSUMP-03"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.real_mass_basis
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.SpurionCovariant.at_real_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.options_at_real_mass
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:45Z"
+    notes: >-
+      For N_f != 0, T001-34 proves that the rotation by beta = alpha_bar/(2 N_f) sends (theta, alpha_bar) to
+      the real-mass point
+      (theta_bar, 0), where a covariant xi takes the value xi + alpha_bar. The options theta and -alpha_bar there
+      become theta_bar and 0, in the same order as in EQ-09. Status partially_proved: the basis-change consistency
+      is proved; the selection between the options is not formalized.
   - id: "Ai:2025quf#EQ-11"
     kind: equation
     title: Local phase after the complement is integrated out

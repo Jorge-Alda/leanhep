@@ -1,0 +1,26 @@
+{
+  "id": "20261215T080328Z_arossia94_T001-34_31e7cf",
+  "task_id": "T001-34",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized the U(1)_A spurion analysis of the determinant phase xi (Ai:2025quf#EQ-04, #EQ-05, #EQ-09, #EQ-10, #ASSUMP-03) in Extensions/T001_34.lean. For N_f != 0, a real xi(theta, alpha_bar) is covariant (xi -> xi + 2 N_f beta under theta -> theta + 2 N_f beta, alpha_bar -> alpha_bar - 2 N_f beta) iff xi = -alpha_bar + h(theta + alpha_bar) for an arbitrary function h (spurionCovariant_iff); invariants are exactly the functions of theta_bar, so covariance leaves an arbitrary function of theta_bar undetermined. Both options theta and -alpha_bar are covariant and distinct; affine a theta + b alpha_bar + k is covariant iff a - b = 1. Rotating to the real-mass point (theta_bar, 0) or the rotated-mass point (0, theta_bar) maps the options {theta, -alpha_bar} to {theta_bar, 0} and {0, -theta_bar}, matching EQ-10 and EQ-05 in order; the invariant xi + alpha_bar is theta_bar for the option theta and 0 for -alpha_bar. For N_f x N_f complex U with U -> e^{2 i beta} U, e^{-i xi} det U is invariant, invariance for one U with det U != 0 forces xi' = xi + 2 N_f beta mod 2 pi, the det U^dagger term is the conjugate of the det U term for real |lambda|, xi, f_pi, and the L175 mass term Tr(M U + U^dagger M^dagger) is invariant under M -> e^{-2 i beta} M. Sorry-free, standard axioms only. EQ-04 extended; EQ-05, EQ-09, EQ-10 partially_proved (option selection by matching and the large-N_c Lagrangian of L225 not formalized); ASSUMP-03 encoded_as_hypothesis.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_34.lean",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2025quf/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 22,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 154,
+  "created_at": "2026-12-15T08:03:28Z"
+}
