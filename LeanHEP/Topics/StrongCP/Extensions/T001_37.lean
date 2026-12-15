@@ -641,10 +641,10 @@ lemma exp_add_exp_neg (φ : ℝ) :
 
 /-- **First-harmonic classification.** A function of the shape
 `h φ = A e^{iφ} + B e^{-iφ}` that is real and even is necessarily of the printed
-single-harmonic form `h φ = 2β cos φ` with `β = Re A`. This is the algebraic step
-that turns the evenness of `h` (proved in `genFunH_even_of_parity`) plus the
-first-harmonic shape produced by the paper's analyticity ansatz into
-`Ai:2022htq#EQ-02`. -/
+single-harmonic form `h φ = 2β cos φ` with `β = Re A`. The two-mode
+representation is a hypothesis here. Applying this lemma to the generator
+gives the cosine exponent in `genFun_exp_form_cos`. Recovering the sector
+coefficients of `Ai:2022htq#EQ-02` requires a separate Fourier inversion. -/
 theorem first_harmonic_eq_two_beta_cos (h : ℝ → ℂ) (A B : ℂ)
     (hform : ∀ φ : ℝ, h φ = A * Complex.exp (Complex.I * (φ : ℂ)) +
       B * Complex.exp (Complex.I * (-(φ : ℂ))))
@@ -690,8 +690,9 @@ theorem first_harmonic_eq_two_beta_cos (h : ℝ → ℂ) (A B : ℂ)
 
 /-- **Sufficient condition for the cosine generating function.** Assume
 (i) subvolume convolution, absolute slice summability,
-the zero-volume normalization and sector parity, (ii) right-differentiability of
-`Ω ↦ G(φ, Ω)` on the ray for every phase `φ`, and (iii) that the volume derivative
+the zero-volume normalization and sector parity, (ii) differentiability of
+`Ω ↦ G(φ, Ω)` within the nonnegative ray at every point for every phase `φ`
+(the right derivative at zero), and (iii) that the volume derivative
 `h(φ) = ∂_Ω G(φ, Ω)|_{Ω=0}` is a **pure first harmonic**,
 `h(φ) = A e^{iφ} + B e^{-iφ}`. Then there is a real `β` with
 `G(φ, Ω) = exp(2 β Ω cos φ)` for all `Ω ≥ 0` — i.e. the generating function is the
@@ -701,9 +702,9 @@ The theorem takes hypothesis (iii) as input. The paper's `eq:Ansatz0`
 (`ĝ_Δn(Ω) = Ω^{|Δn|} f_{|Δn|}(Ω²)`, `f_{|Δn|}(0) ≠ 0`) combined with term-wise
 differentiation in `Ω` at `Ω = 0` produces it, with both coefficients equal to
 `f_1(0)` in the paper's notation.
-The algebraic content — that a real, even first harmonic is necessarily
-`2 β cos φ`, and hence that *no* higher harmonic nor a constant offset survives —
-is `first_harmonic_eq_two_beta_cos`. -/
+Hypothesis (iii) already excludes a constant offset and higher modes.
+The lemma `first_harmonic_eq_two_beta_cos` uses reality and evenness to
+identify the two coefficients with the same real number. -/
 theorem genFun_exp_form_cos (g : ℤ → ℝ → ℝ) (hconv : SubvolumeConvolution g)
     (hsum : ∀ Ω : ℝ, 0 ≤ Ω → Summable fun n : ℤ => ‖g n Ω‖)
     (hnorm : ∀ n : ℤ, g n 0 = if n = 0 then 1 else 0)
