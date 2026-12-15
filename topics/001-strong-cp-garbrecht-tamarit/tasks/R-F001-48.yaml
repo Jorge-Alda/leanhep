@@ -1,0 +1,27 @@
+id: R-F001-48
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: F001-48
+excluded_reviewers:
+  - jorge-alda
+  - philip-soerensen-physics
+excluded_models:
+  - claude-opus-5-5
+  - gemini-4-neon
+title: "Blind adversarial review of `F001-48` (Fix `summary_drift` discovered in `T001-48` (review `R001-48`))"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 253
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-48.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R_F001_48.lean
+instructions: |-
+  Independent blind adversarial audit of `F001-48` (`track: extension`).
+  Excluded original author(s): @jorge-alda, @philip-soerensen-physics.
+  Excluded exact model(s): claude-opus-5-5, gemini-4-neon (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R-F001-48 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R-F001-48 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R_F001_48.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R-F001-48 --verdict <certified|fault_found> ...`.
