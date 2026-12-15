@@ -1,0 +1,14 @@
+id: T001-43
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Reconcile the Gauss-law evolution record and the spectral claim in Ai:2024vfa"
+track: literature
+budget_tier: micro
+estimated_tokens: 6k-12k
+status: open
+github_issue: 198
+depends_on:
+  - T001-39
+  - T001-41
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024vfa/claims.yaml
+instructions: Follow-up to T001-39, T001-41. Revisit torus.tex L603–620 with the pinned literature CLI. Update CLAIM-03 notes and lean_refs to include T001-41 boundedEvolution_commute, boundedEvolution_mul_neg and boundedEvolution_map_jointKernel alongside T001-39. Distinguish the assumed charge commutator, the boundary condition LIMIT-05, the bounded Banach-space result and the assertion about a Hamiltonian eigenbasis at L620. Extract the latter as a separate source-pinned claim if absent, preserving the original extraction signatures. Keep CLAIM-03 partially_proved. Check EQ-15 and EQ-16 cross-references and validate all hashes and declaration names.

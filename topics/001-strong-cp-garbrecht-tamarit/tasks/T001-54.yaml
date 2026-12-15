@@ -1,0 +1,14 @@
+id: T001-54
+topic: 001-strong-cp-garbrecht-tamarit
+title: Analyze resolvent commutation for a generator defined on a proper domain
+track: extension
+budget_tier: standard
+estimated_tokens: 18k-35k
+status: open
+github_issue: 209
+depends_on:
+  - T001-39
+  - T001-41
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_54.lean
+instructions: "Follow-up to T001-39, T001-41. Ai:2024vfa CLAIM-03. Represent a linear generator H on a submodule D of a complex normed space. For a bounded charge Q analyze the relation between Q preserving D and commuting there with H, and commutation with a bounded inverse of H−zI for one resolvent parameter z. State both inverse identities with their correct domains. Treat the joint kernel for a family of charges, and give a concrete nontrivial example. Distinguish the resulting resolvent statement from strong spectral commutation or unitary time evolution. Compare precisely with the bounded T001-41 hypotheses. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

@@ -1,0 +1,13 @@
+id: T001-46
+topic: 001-strong-cp-garbrecht-tamarit
+title: Derive the two-flavour square-root variation and classify singular Sylvester data
+track: extension
+budget_tier: standard
+estimated_tokens: 18k-35k
+status: open
+github_issue: 201
+depends_on:
+  - T001-35
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_46.lean
+instructions: "Follow-up to T001-35. Ai:2025quf EQ-07 and CLAIM-01. Let u(s) be a differentiable complex 2×2 matrix curve with u(0)=diag(a,b) and u(s)^2=U(s). Derive the equation for u′(0) by the product rule. Classify solvability and uniqueness entrywise for arbitrary U′(0), including a=0, b=0 and a+b=0. Relate the regular solution to T001-35 sylv, then differentiate u(s) M u(s) for constant M and recover dX for diagonal M and the supplied dU. Exhibit singular examples. State precisely where existence of a differentiable branch or the input variation is assumed. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

@@ -1,0 +1,14 @@
+id: T001-53
+topic: 001-strong-cp-garbrecht-tamarit
+title: Determine the spectral consequences of commuting bounded charges on a joint kernel
+track: extension
+budget_tier: standard
+estimated_tokens: 20k-38k
+status: open
+github_issue: 208
+depends_on:
+  - T001-39
+  - T001-41
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_53.lean
+instructions: "Follow-up to T001-39, T001-41. Ai:2024vfa CLAIM-03, torus.tex L615–620. Separate invariance, equality of the evolved image and existence of a Hamiltonian eigenbasis. On ℓ²(ℤ) or an equivalent Hilbert space, examine the bilateral shift plus its adjoint or a multiplication operator with continuous spectrum. Construct a nonzero proper kernel of a commuting bounded self-adjoint charge, for example by taking a direct sum. Determine rigorously whether its eigenvectors span the kernel and compare with the eigenbasis assertion. Reuse T001-41 for evolution. State any extra spectral assumptions and avoid claims about the field Hamiltonian. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

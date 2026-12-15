@@ -1,0 +1,13 @@
+id: T001-45
+topic: 001-strong-cp-garbrecht-tamarit
+title: Determine the minimal angle conditions for the two-flavour scalar coefficient
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-12k
+status: open
+github_issue: 200
+depends_on:
+  - T001-35
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_45.lean
+instructions: "Follow-up to T001-35. Ai:2025quf CLAIM-01. Starting from Kang_re, put p=(β+φ₁+φ₂)/2 and d=(φ₁−φ₂)/4. Derive a mass-sum and mass-difference expression for Re K on cos d ≠ 0. Determine which hypotheses of Kang_re_equal_mass are needed for the coefficient and which for equality of the vacuum angles. Cover cos p=0 with explicit stationary data, and distinguish β+ξ from β+φ₁+φ₂ unless C1 is supplied. Treat cos d=0 separately from a removable scalar limit and Lean total division. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

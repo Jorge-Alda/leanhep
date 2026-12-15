@@ -1,0 +1,13 @@
+id: T001-52
+topic: 001-strong-cp-garbrecht-tamarit
+title: Evaluate boundary-dependent winding integrals for fixed endpoint potentials
+track: extension
+budget_tier: standard
+estimated_tokens: 18k-35k
+status: open
+github_issue: 207
+depends_on:
+  - T001-40
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_52.lean
+instructions: "Follow-up to T001-40. Ai:2024cnp CLAIM-05, reply_to_recents.tex L159. On the oriented unit cube (t,x,y,z), use A=f(t) dx+g(t)y dz with f=t(1−t), g=c t f and real c. Derive the coefficient of dA∧dA from antisymmetric components or exterior forms. Evaluate the integral and the oriented lateral contributions of A∧dA. Determine the attainable values with fixed endpoint pullbacks and what changes under periodic y or fixed lateral data. Track any normalization explicitly. Compare to T001-40 FluxWindings without assuming free flux or claiming a non-Abelian construction. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
