@@ -1,0 +1,25 @@
+{
+  "id": "20261215T155054Z_arossia94_T001-50_7a88ca",
+  "task_id": "T001-50",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Realize T001-38 on smooth functions ℝ → ℂ with W(x) = x and U(x) = x + 1. Multiplication by exp(i c x) shifts the Bloch angle from t to t + c for all integer translations. Conjugation replaces κ by κ − c in −i d/dx − κ and removes the shift from the square at c = κ. The derivative of the primed state exp(−i κ x) f vanishes exactly for f(x) = z exp(i κ x). A nonzero such state with angle t exists iff κ − t ∈ 2πℤ. The state exp(i(κ + 2π)x) has angle κ but fails the constraint. These results concern a one-dimensional model. The field-theory equations remain partially proved.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_50.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 27,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 205,
+  "created_at": "2026-12-15T15:50:54Z"
+}

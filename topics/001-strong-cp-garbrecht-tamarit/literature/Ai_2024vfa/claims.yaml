@@ -284,14 +284,18 @@ items:
     mathematical_summary: The charge argument drops a surface integral. A sufficient condition is Ω(x) = 0 on ∂V.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.VanishesOnBoundary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.boundaryFlux_eq_zero_of_vanishes
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:50:29Z"
-    notes: The explicit Gauss law and its charge argument occur just after the gauge-direction constraints of Section 6.
+    notes: The explicit Gauss law and its charge argument occur just after the gauge-direction constraints of Section 6. T001-51 encodes Ω = 0 on ∂V as the explicit hypothesis VanishesOnBoundary on a finite oriented graph and proves that it kills the discrete boundary flux.
   - id: "Ai:2024vfa#DEF-03"
     kind: definition
     title: Transition functions on opposite faces
@@ -570,12 +574,24 @@ items:
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.winding_zpow
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.bloch_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.bloch_iff_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.bloch_twist_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.momentum_preserves_bloch
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.exists_nonzero_iff
     notes: >-
       For the unit winding action, use the same transformation at L389 as in L194–195. The printed shorthand has the mixed convention tested in ANOM-001-09.
       T001-38 (LeanHEP/Topics/StrongCP/Extensions/T001_38.lean) proves, for a bijection U of configurations and real
       W with W(U a) = W a + 1, that W(U^n a) = W a + n for all n : Z, and that Psi(U^n a) = e^{i n theta} Psi(a) for all
       n : Z iff a |-> e^{-i theta W a} Psi(a) is U-invariant. Status partially_proved: U, W and the wave functionals are
       abstract, and the mixed convention of ANOM-001-09 is not addressed (a single consistent U is assumed).
+      T001-50 realizes U(x) = x + 1 and W(x) = x on the real line. Multiplying a smooth state
+      by exp(i c x) shifts its Bloch angle from t to t + c for every signed integer translation.
+      The shifted momentum preserves each Bloch sector. In this model the same coordinate
+      enters the derivative constraint, so a nonzero joint solution exists iff κ − t ∈ 2πℤ.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -685,6 +701,12 @@ items:
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_matching_square
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_49.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_square_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.isPhase
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.conj_momentum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.conj_kinetic
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -702,6 +724,10 @@ items:
       and leaves a multiplication potential unchanged. For c = κ the square acts as −D². The direct
       expansion includes iκ D²W and the mixed term 2iκ (D W) D. The functional operator domains,
       coincident derivatives and integration over directions remain outside this algebraic model.
+      T001-50 constructs the phase on smooth complex functions of a real variable and proves
+      its derivative rule. With W(x) = x, conjugating −i d/dx − κ by exp(i c x) replaces κ by
+      κ − c. Taking c = κ also removes the shift from the square with a smooth multiplication
+      potential. This is a one-dimensional realization of the operator identities.
   - id: "Ai:2024vfa#EQ-13"
     kind: equation
     title: Vanishing gauge derivative in the diagonal basis
@@ -728,6 +754,12 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.deriv_phase_eq_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.constraint_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.phase_solution
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.bloch_not_constraint
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -740,6 +772,9 @@ items:
       D(E Psi) = 0 iff D Psi + i c (D W) Psi = 0, which with c = -(theta - theta_Pi) is the equivalence of EQ-13 and the
       covariant form of EQ-14 along one gauge direction. Status partially_proved: the vanishing itself is not proved, and the
       G^a_i projections are modelled by one derivation per direction.
+      In T001-50 the primed state exp(−i κ x) f has zero derivative for f(x) = exp(i κ x).
+      The state exp(i (κ + 2π) x) has the same Bloch character but its primed derivative
+      is nonzero. The translation law alone does not impose the derivative constraint.
   - id: "Ai:2024vfa#EQ-14"
     kind: equation
     title: Gauge-direction constraint in the original basis
@@ -768,6 +803,12 @@ items:
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_deriv
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.deriv_phase_eq_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.D_primed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.constraint_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.constraint_solutions
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -779,6 +820,9 @@ items:
       (hypothesis IsPhase; exp is not constructed).
       D(E Psi) = E (D Psi + i c (D W) Psi) in the form E^-1 D(E Psi) = D Psi + i c (D W) Psi, and D(E Psi) = 0 iff the
       covariant derivative vanishes; with c = -(theta - theta_Pi) this is the paper's D_A. Status partially_proved: abstract model only; the vanishing is not proved.
+      T001-50 derives (exp(−i κ x) f)′ = exp(−i κ x) (f′ − i κ f) and classifies all solutions
+      of f′ − i κ f = 0 as complex multiples of exp(i κ x). The real line model does not
+      establish vanishing for the field theory or identify its gauge directions.
   - id: "Ai:2024vfa#EQ-15"
     kind: equation
     title: Gauss law for physical states
@@ -798,8 +842,18 @@ items:
     mathematical_summary: In temporal gauge the physical subspace is selected by (D·E)ᵃ Ψ = 0 for each color. This restriction is imposed separately from Hamiltonian evolution.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    notes: >-
+      T001-51 models the local interior divergence constraint on a finite oriented graph with
+      endomorphism-valued edge data and proves that its joint kernel coincides with the joint kernel
+      of boundary-vanishing smeared charges (using interior point smearings for the converse and an
+      explicit interior magnetic-divergence vanishing hypothesis div B = 0). Continuum field
+      operators and continuum Gauss's law remain separate.
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.localInteriorKernel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.smearedGaussKernel_eq_localElectricKernel
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -828,8 +882,20 @@ items:
     mathematical_summary: Integration by parts in Q(Ω) produces a bulk covariant divergence of E − g²θ B/(8π²) and a surface flux with the opposite sign.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    notes: >-
+      T001-51 proves the discrete integration-by-parts identity Q(Ω) = bulkCharge(Ω) - boundaryFlux(Ω)
+      with explicit edge orientations and boundary sign on a finite oriented graph for F = E - c • B,
+      and shows that boundary-vanishing smearings kill boundaryFlux while unrestricted boundary data
+      on starBoundaryGraph can break both kernel inclusion and bulk-kernel invariance. Continuum
+      integration by parts and covariant derivatives remain separate.
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.smearedCharge_eq_bulk_sub_boundary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.smearedGaussCharge_eq_bulk_sub_boundary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.unrestricted_boundary_example
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -873,8 +939,11 @@ items:
       A bounded charge commutes with R exactly when it preserves D and commutes with H there.
       For a family of such charges with joint kernel K, H maps D ∩ K into K and R maps K onto
       D ∩ K. The latter can be strictly smaller than K even for dense D, as shown by taking R
-      to be multiplication by x in T001-53. The identification with the local constraint space,
-      the domains of the field operators and their evolution remain open.
+      to be multiplication by x in T001-53. T001-51 connects the local interior electric kernel
+      and the boundary-vanishing smeared kernel on a finite oriented graph under div B = 0, lifts
+      T001-39 and T001-41 evolution invariance to the local interior kernel, and exhibits an
+      unrestricted-boundary graph example where both kernel inclusion and local-kernel invariance
+      fail. Continuum Gauss's law, field-operator domains, and Noether commutation remain separate.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_39.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.jointKernel_invariant
@@ -892,6 +961,10 @@ items:
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.boundedEvolution_mul_neg
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_41.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.boundedEvolution_map_jointKernel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.localElectricKernel_invariant_of_commute
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.boundedEvolution_map_localElectricKernel
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_53.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.SpectralExample.sector_invariant
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_53.lean
