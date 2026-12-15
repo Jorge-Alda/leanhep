@@ -574,12 +574,24 @@ items:
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.winding_zpow
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.bloch_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.bloch_iff_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.bloch_twist_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.momentum_preserves_bloch
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.exists_nonzero_iff
     notes: >-
       For the unit winding action, use the same transformation at L389 as in L194–195. The printed shorthand has the mixed convention tested in ANOM-001-09.
       T001-38 (LeanHEP/Topics/StrongCP/Extensions/T001_38.lean) proves, for a bijection U of configurations and real
       W with W(U a) = W a + 1, that W(U^n a) = W a + n for all n : Z, and that Psi(U^n a) = e^{i n theta} Psi(a) for all
       n : Z iff a |-> e^{-i theta W a} Psi(a) is U-invariant. Status partially_proved: U, W and the wave functionals are
       abstract, and the mixed convention of ANOM-001-09 is not addressed (a single consistent U is assumed).
+      T001-50 realizes U(x) = x + 1 and W(x) = x on the real line. Multiplying a smooth state
+      by exp(i c x) shifts its Bloch angle from t to t + c for every signed integer translation.
+      The shifted momentum preserves each Bloch sector. In this model the same coordinate
+      enters the derivative constraint, so a nonzero joint solution exists iff κ − t ∈ 2πℤ.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -689,6 +701,12 @@ items:
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_matching_square
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_49.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_square_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.isPhase
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.conj_momentum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.conj_kinetic
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -706,6 +724,10 @@ items:
       and leaves a multiplication potential unchanged. For c = κ the square acts as −D². The direct
       expansion includes iκ D²W and the mixed term 2iκ (D W) D. The functional operator domains,
       coincident derivatives and integration over directions remain outside this algebraic model.
+      T001-50 constructs the phase on smooth complex functions of a real variable and proves
+      its derivative rule. With W(x) = x, conjugating −i d/dx − κ by exp(i c x) replaces κ by
+      κ − c. Taking c = κ also removes the shift from the square with a smooth multiplication
+      potential. This is a one-dimensional realization of the operator identities.
   - id: "Ai:2024vfa#EQ-13"
     kind: equation
     title: Vanishing gauge derivative in the diagonal basis
@@ -732,6 +754,12 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.deriv_phase_eq_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.constraint_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.phase_solution
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.bloch_not_constraint
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -744,6 +772,9 @@ items:
       D(E Psi) = 0 iff D Psi + i c (D W) Psi = 0, which with c = -(theta - theta_Pi) is the equivalence of EQ-13 and the
       covariant form of EQ-14 along one gauge direction. Status partially_proved: the vanishing itself is not proved, and the
       G^a_i projections are modelled by one derivation per direction.
+      In T001-50 the primed state exp(−i κ x) f has zero derivative for f(x) = exp(i κ x).
+      The state exp(i (κ + 2π) x) has the same Bloch character but its primed derivative
+      is nonzero. The translation law alone does not impose the derivative constraint.
   - id: "Ai:2024vfa#EQ-14"
     kind: equation
     title: Gauge-direction constraint in the original basis
@@ -772,6 +803,12 @@ items:
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_deriv
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.deriv_phase_eq_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.D_primed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.constraint_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.constraint_solutions
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -783,6 +820,9 @@ items:
       (hypothesis IsPhase; exp is not constructed).
       D(E Psi) = E (D Psi + i c (D W) Psi) in the form E^-1 D(E Psi) = D Psi + i c (D W) Psi, and D(E Psi) = 0 iff the
       covariant derivative vanishes; with c = -(theta - theta_Pi) this is the paper's D_A. Status partially_proved: abstract model only; the vanishing is not proved.
+      T001-50 derives (exp(−i κ x) f)′ = exp(−i κ x) (f′ − i κ f) and classifies all solutions
+      of f′ − i κ f = 0 as complex multiples of exp(i κ x). The real line model does not
+      establish vanishing for the field theory or identify its gauge directions.
   - id: "Ai:2024vfa#EQ-15"
     kind: equation
     title: Gauss law for physical states
