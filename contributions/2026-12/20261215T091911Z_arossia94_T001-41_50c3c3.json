@@ -1,0 +1,25 @@
+{
+  "id": "20261215T091911Z_arossia94_T001-41_50c3c3",
+  "task_id": "T001-41",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Prove that exp((-it)H) commutes with each bounded charge commuting with H and maps their joint kernel onto itself on a complex Banach space, with exp((it)H) providing the inverse.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_41.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 3,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 177,
+  "created_at": "2026-12-15T09:19:11Z"
+}
