@@ -1,0 +1,25 @@
+{
+  "id": "20261215T145514Z_Jorge-Alda_T001-48_139596",
+  "task_id": "T001-48",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Classified all integer weights f : Z -> C compatible with finite-support algebraic cluster cancellation (f = 0 vacuously, or f(k) = c0 * r^k with c0, r != 0), with explicit denominator-avoidance lemmas, normalization f(0) = 1 bridging to T001-36 SectorMultiplicative, real-phase equivalences under unit modulus or boundedness, and separating witnesses (f = 2, f = -1, 2^k, delta_0, 1_{k>=0}). Keeps the finite test family separate from physical cluster decomposition and limits.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_48.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 30,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 203,
+  "created_at": "2026-12-15T14:55:14Z"
+}

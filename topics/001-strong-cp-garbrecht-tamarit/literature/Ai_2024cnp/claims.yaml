@@ -574,6 +574,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.SectorWeights.exp_phase_eq_iff_angle
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_36.lean
         declaration: LeanHEP.Topics.StrongCP.SectorWeights.two_zpow_not_real_phase
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_48.lean
+        declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.finiteClusterCancellable_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_48.lean
+        declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.finiteClusterCancellable_and_map_zero_eq_one_iff_multiplicative
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_48.lean
+        declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.finiteClusterCancellable_normalized_unit_iff_exists_real_angle
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_48.lean
+        declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.const_two_cancellable_not_multiplicative
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_48.lean
+        declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.const_neg_one_cancellable_unit_not_exp
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -585,10 +595,16 @@ items:
       f(k) = c^k with c != 0, equivalently f(k) = exp(i k theta) with complex theta. Multiplicativity with
       unit modulus holds iff f(k) = exp(i k theta) with real theta, unique modulo 2 pi. The printed
       implication is false without ASSUMP-05: 2^k and the zero weight are multiplicative, and neither has
-      the printed form with real theta (the zero weight has no exp form even with complex theta). Status
-      partially_proved: the printed implication holds only with unit modulus (ASSUMP-05) added as a
-      hypothesis, and the cluster-decomposition argument of ASSUMP-04, which motivates multiplicativity,
-      is not formalized.
+      the printed form with real theta (the zero weight has no exp form even with complex theta).
+      T001-48 (LeanHEP/Topics/StrongCP/Extensions/T001_48.lean) classifies all integer weights f : Z -> C
+      compatible with finite-support algebraic cluster cancellation of the ratio
+      (sum f(n+m) a(n) b(m) O(n)) / (sum f(n+m) a(n) b(m)) across all finitely supported b with nonzero
+      denominator: f satisfies this iff f = 0 (vacuously) or f(k) = c0 * r^k with c0, r != 0. Normalization
+      f(0) = 1 bridges to nonzero SectorMultiplicative (f = 2 is cancellable but not multiplicative; f = -1
+      is cancellable and unit-modulus but not exp(i k theta)), and adding unit modulus or boundedness recovers
+      f(k) = exp(i k theta) with real theta via T001-36. Status remains partially_proved: T001-48 isolates the
+      finite test-weight family and does not formalize physical cluster decomposition (ASSUMP-04), infinite-volume
+      or cutoff limits, or non-integer boundary windings.
   - id: "Ai:2024cnp#EQ-11"
     kind: equation
     title: Reindexing the two cutoff sums
