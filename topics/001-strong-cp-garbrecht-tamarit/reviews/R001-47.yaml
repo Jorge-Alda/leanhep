@@ -1,0 +1,25 @@
+review_task_id: R001-47
+reviewed_task_id: T001-47
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Over finite-dimensional complex matrix Kronecker products M_s(C) tensor M_n(C): Fn_1(PL,PR,u) = PL tensor u^H + PR tensor u, Fn_2(PL,PR,B) = PL tensor B.L + PR tensor B.R, Fn_3(G) = G tensor 1, and Fn_5(Gamma,K,v) = (star v * Gamma) . (K * v). For Gamma^2 = 1, transforming v -> T*v replaces K by Gamma*T^H*Gamma*K*T (Thm_1-2). When PL, PR are Hermitian orthogonal complementary projectors (PL+PR=1, PL*PR=PR*PL=0, PL^H=PL, PR^H=PR) and G is an involution (G^2=1) exchanging them (G*PL*G=PR), Fn_3(G) commutes with taking the conjugate transpose of Fn_1 (Thm_7) and Fn_5(Fn_3 G, Fn_2 B, Fn_1 u * v) = Fn_5(Fn_3 G, Fn_2 (redef u B), v) for any matrix u (Thm_8-9). Unitary u makes PL tensor u + PR tensor u^H the two-sided inverse of Fn_1 (Thm_10-11). Nonzero PL, PR (implied by Nonempty s, PL+PR=1, G^2=1, G*PL*G=PR) make Fn_2 injective, while PL=1, PR=0 in M_1(C) breaks both hex and injectivity (Thm_12-15). Contrasting commuting projectors (G*PL*G=PL, G*PR*G=PR) yields similarity (u*B.L*u^H, u^H*B.R*u) instead of redef, separated at u = i*1, B = (1,1) (Thm_16-18). Concrete 4x4 matrices Fn_6, Fn_7, Fn_8 realize all hypotheses of Thm_9, and unitary 2x2 Fn_9 = [[3/5, 4i/5], [4i/5, 3/5]] gives explicit redef entries 12i(m1+m2)/25 and (9m1-16m2)/25 (Thm_19-22). All divisions are by literal constants 5 and 25."
+stage1_sha256: c5f012c2210e7e7715553b52c47481fe33149dfcae0e9c2684d75b183af7ff62
+stage1_locked_at: "2026-12-15T17:02:31Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T17:02:42Z"
+edge_cases_tested: "Verified no unguarded divisions (only literal constants 5 and 25 in u35 / u35_c1_entries); checked necessity of exchange hypothesis G*PL*G = PR via both the 1D non-injectivity witness (PL=1, PR=0) and the commuting-projector similarity contrast (u=i, L=R=1); proved concrete 4D Weyl-basis + 2-flavour unitary u35 non-vacuity witness with nonzero off-diagonal redefined c1 entry 36i/25 in R001_47.lean; confirmed claims.yaml statuses (EQ-07 extended, EQ-08 extended, CLAIM-02 partially_proved) and scope honesty match the blind Stage-1 back-translation."
+summary: "Certified T001-47: derivation of the chiral-pair redefinition from complementary Hermitian projectors and an exchanging involution, injectivity/invertibility, commuting-metric contrast, and 4D Weyl + 2-flavour realization are sound, honestly scoped, and verified by a concrete non-vacuity witness."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_47.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_47.witness_weyl_u35_nontrivial
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - claude-opus-5-5
+created_at: "2026-12-15T17:07:53Z"
