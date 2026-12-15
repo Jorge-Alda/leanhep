@@ -66,6 +66,88 @@ def _strip_provenance_records(comment_stripped_lean: str) -> str:
     return "\n".join(out).strip()
 
 
+_PHYSICS_VAR_ALIASES: dict[str, str] = {
+    "θbar": "α_param",
+    "θeff": "α_eff",
+    "f_pi": "c_1",
+    "m_u": "μ_1",
+    "m_d": "μ_2",
+}
+
+
+def _apply_symbol_substitutions(
+    text: str,
+    symbol_map: dict[str, str],
+    namespaces: list[str] | None = None,
+) -> str:
+    """Apply Stage-1 anonymization substitutions consistently across code and linter diagnostics."""
+    out = re.sub(r"\bLeanHEP(?:\.[A-Za-z0-9_']+)+\.", "BlindContext.", text)
+    if namespaces:
+        for ns in sorted(set(namespaces), key=len, reverse=True):
+            out = re.sub(rf"\b{re.escape(ns)}\.", "BlindContext.", out)
+    # Replace registered identifiers (longest first, word-bounded), skipping physics var keys handled below
+    for orig in sorted(symbol_map, key=len, reverse=True):
+        if orig in _PHYSICS_VAR_ALIASES:
+            continue
+        alias = symbol_map[orig]
+        out = re.sub(rf"\b{re.escape(orig)}\b", alias, out)
+    for pvar, nvar in _PHYSICS_VAR_ALIASES.items():
+        if pvar in out:
+            out = out.replace(pvar, nvar)
+    return out
+
+
+def _anonymize_lint_report(
+    report: dict[str, Any],
+    file_alias: str,
+    symbol_map: dict[str, str],
+    namespaces: list[str] | None = None,
+) -> dict[str, Any]:
+    """Rewrite a junk-value/precondition lint report using Stage-1 file and declaration aliases."""
+    anon_decls: list[dict[str, Any]] = []
+    fallback_idx = 0
+    for d_rep in report.get("declarations", []):
+        raw_decl = str(d_rep.get("declaration", ""))
+        short_name = raw_decl.rsplit(".", 1)[-1]
+        decl_alias = symbol_map.get(short_name)
+        if not decl_alias:
+            fallback_idx += 1
+            decl_alias = f"AnonDecl_{fallback_idx}"
+
+        anon_preconds: list[dict[str, str]] = []
+        for pc in d_rep.get("defensive_preconditions", []):
+            raw_name = str(pc.get("name", ""))
+            raw_type = str(pc.get("type", ""))
+            anon_name = _apply_symbol_substitutions(raw_name, symbol_map, namespaces)
+            anon_type = _apply_symbol_substitutions(raw_type, symbol_map, namespaces)
+            raw_q = str(pc.get("failure_locus_question", ""))
+            anon_q = raw_q.replace(f"`{raw_name} : {raw_type}`", f"`{anon_name} : {anon_type}`")
+            anon_q = anon_q.replace(f"`{raw_name}`", f"`{anon_name}`")
+            anon_preconds.append(
+                {
+                    "name": anon_name,
+                    "type": anon_type,
+                    "failure_locus_question": anon_q,
+                }
+            )
+
+        anon_decls.append(
+            {
+                "kind": d_rep.get("kind"),
+                "declaration": decl_alias,
+                "line_start": d_rep.get("line_start"),
+                "junk_value_hazards": list(d_rep.get("junk_value_hazards", [])),
+                "defensive_preconditions": anon_preconds,
+            }
+        )
+
+    return {
+        "file": file_alias,
+        "exists": bool(report.get("exists", True)),
+        "declarations": anon_decls,
+    }
+
+
 def anonymize_lean_code(stripped_lean: str) -> tuple[str, dict[str, str]]:
     """Replace domain-specific module, structure, field, def, and theorem names with neutral symbols.
 
@@ -75,6 +157,7 @@ def anonymize_lean_code(stripped_lean: str) -> tuple[str, dict[str, str]]:
     """
     symbol_map: dict[str, str] = {}
     counts = {"Struct": 0, "Fn": 0, "Thm": 0, "field": 0}
+    namespaces: list[str] = []
 
     def register(orig: str, category: str) -> str:
         if orig in symbol_map:
@@ -98,8 +181,10 @@ def anonymize_lean_code(stripped_lean: str) -> tuple[str, dict[str, str]]:
         if s.startswith("import LeanHEP."):
             lines.append("import BlindUpstreamDefs")
             continue
-        if re.match(r"^\s*namespace\s+[A-Za-z0-9_.']+", ln):
+        ns_m = re.match(r"^\s*namespace\s+([A-Za-z0-9_.']+)", ln)
+        if ns_m:
             in_structure = False
+            namespaces.append(ns_m.group(1))
             lines.append("namespace BlindContext")
             continue
         if re.match(r"^\s*end\s+[A-Za-z0-9_.']+", ln):
@@ -136,24 +221,11 @@ def anonymize_lean_code(stripped_lean: str) -> tuple[str, dict[str, str]]:
 
         lines.append(ln)
 
-    anonymized = "\n".join(lines)
-    # Replace registered identifiers (longest first, word-bounded)
-    for orig in sorted(symbol_map, key=len, reverse=True):
-        alias = symbol_map[orig]
-        anonymized = re.sub(rf"\b{re.escape(orig)}\b", alias, anonymized)
-
-    # Also scrub common physics variable names in binders (`θbar`, `θeff`, `f_pi`, `m_u`, `m_d`)
-    physics_vars = {
-        "θbar": "α_param",
-        "θeff": "α_eff",
-        "f_pi": "c_1",
-        "m_u": "μ_1",
-        "m_d": "μ_2",
-    }
-    for pvar, nvar in physics_vars.items():
-        if pvar in anonymized:
+    joined = "\n".join(lines)
+    for pvar, nvar in _PHYSICS_VAR_ALIASES.items():
+        if pvar in joined:
             symbol_map[pvar] = nvar
-            anonymized = anonymized.replace(pvar, nvar)
+    anonymized = _apply_symbol_substitutions(joined, symbol_map, namespaces)
 
     return anonymized, symbol_map
 
@@ -237,25 +309,36 @@ def prepare_blind_review_packet(
 
     stripped_lean_modules: dict[str, str] = {}
     symbol_maps: dict[str, dict[str, str]] = {}
+    file_aliases: dict[str, str] = {}
+    file_namespaces: dict[str, list[str]] = {}
     kernel_declarations: list[dict[str, Any]] = []
     for lf in lean_files:
         raw_src = (REPO_ROOT / lf).read_text(encoding="utf-8")
         no_comments = strip_lean_comments_and_strings(raw_src)
         bare = _strip_provenance_records(no_comments)
+        file_namespaces[lf] = re.findall(r"^\s*namespace\s+([A-Za-z0-9_.']+)", bare, flags=re.MULTILINE)
         if stage == 1 and anonymize:
             anon_code, smap = anonymize_lean_code(bare)
-            stripped_lean_modules[f"BlindModule_{len(stripped_lean_modules) + 1}.lean"] = anon_code
+            file_alias = f"BlindModule_{len(stripped_lean_modules) + 1}.lean"
+            stripped_lean_modules[file_alias] = anon_code
+            file_aliases[lf] = file_alias
             symbol_maps[lf] = smap
         else:
             stripped_lean_modules[lf] = bare
 
         for d in parse_lean_declarations(lf):
             if d["kind"] in ("theorem", "lemma", "def", "abbrev"):
+                if stage == 1 and anonymize:
+                    decl_name = symbol_maps[lf].get(d["short_name"], "(anonymized in stage 1)")
+                    decl_file = file_aliases[lf]
+                else:
+                    decl_name = d["full_name"]
+                    decl_file = lf
                 kernel_declarations.append(
                     {
                         "kind": d["kind"],
-                        "full_name": d["full_name"] if not (stage == 1 and anonymize) else "(anonymized in stage 1)",
-                        "file": lf if not (stage == 1 and anonymize) else "(anonymized)",
+                        "full_name": decl_name,
+                        "file": decl_file,
                         "line": d["line_start"],
                         "has_direct_sorry": d["has_direct_sorry"],
                     }
@@ -302,7 +385,17 @@ def prepare_blind_review_packet(
     if stage == 1:
         from .audit import lint_lean_file_for_junk_and_preconditions
 
-        junk_lint = [lint_lean_file_for_junk_and_preconditions(lf) for lf in lean_files]
+        junk_lint = []
+        for lf in lean_files:
+            rep = lint_lean_file_for_junk_and_preconditions(lf)
+            if anonymize:
+                rep = _anonymize_lint_report(
+                    rep,
+                    file_alias=file_aliases[lf],
+                    symbol_map=symbol_maps[lf],
+                    namespaces=file_namespaces.get(lf),
+                )
+            junk_lint.append(rep)
         if symbol_maps:
             BLIND_REVIEWS_DIR.mkdir(parents=True, exist_ok=True)
             dump_json(symbol_maps, BLIND_REVIEWS_DIR / f"{rev_key}_symbols.json")

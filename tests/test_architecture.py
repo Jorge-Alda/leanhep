@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 import sys
 import tempfile
@@ -26,7 +27,12 @@ from leanhep.datafmt import _fallback_yaml_dump, _fallback_yaml_load, load_yaml,
 from leanhep.harvest import harvest_topic_sorrys, parse_lean_declarations  # noqa: E402
 from leanhep.latex import list_topic_dirs, slice_latex_paper, verify_topic_literature  # noqa: E402
 from leanhep.report import generate_topic_report  # noqa: E402
-from leanhep.review import lock_stage1_backtranslation, prepare_blind_review_packet, submit_adversarial_review  # noqa: E402
+from leanhep.review import (  # noqa: E402
+    format_blind_packet_markdown,
+    lock_stage1_backtranslation,
+    prepare_blind_review_packet,
+    submit_adversarial_review,
+)
 from leanhep.scoreboard import build_scoreboard  # noqa: E402
 from leanhep.session import is_admin, save_session  # noqa: E402
 from leanhep.tasks import claim_task, resume_task  # noqa: E402
@@ -776,6 +782,113 @@ class LeanHEPArchitectureTests(unittest.TestCase):
         self.assertIn(r"`a \| b`", out)
         self.assertIn(r"Already escaped \| stays escaped.", out)
         self.assertIn("<br>- ", out)
+
+    def test_stage1_anonymize_linter_no_identifier_or_path_leak(self) -> None:
+        """Issue #180: Stage-1 --anonymize must not leak declaration names, namespaces, or file paths in linter output."""
+        scaffold_topic(
+            topic_id="999-arch-smoke-test",
+            title="Arch Smoke Test",
+            lean_namespace="ArchSmokeTest",
+        )
+        lean_rel = "LeanHEP/Topics/ArchSmokeTest/Extensions/GaussLawT999.lean"
+        lean_path = REPO_ROOT / lean_rel
+        lean_path.parent.mkdir(parents=True, exist_ok=True)
+        lean_path.write_text(
+            "import LeanHEP.Topics.ArchSmokeTest.GaussLaw\n"
+            "\n"
+            "namespace LeanHEP.Topics.ArchSmokeTest.GaussLaw\n"
+            "\n"
+            "def boundedEvolution (θbar t : Nat) : Nat := θbar / t\n"
+            "\n"
+            "theorem boundedEvolution_commute (θbar t : Nat)\n"
+            "    (h_evol : boundedEvolution θbar t ≠ 0)\n"
+            "    (h_qual : LeanHEP.Topics.ArchSmokeTest.GaussLaw.boundedEvolution θbar t ≠ 0) :\n"
+            "    boundedEvolution θbar t / boundedEvolution θbar t = 1 := by\n"
+            "  sorry\n"
+            "\n"
+            "end LeanHEP.Topics.ArchSmokeTest.GaussLaw\n",
+            encoding="utf-8",
+        )
+        add_task_spec(
+            topic_query="999",
+            task_id="T999-41",
+            title="GaussLaw boundedEvolution commute",
+            track="extension",
+            target_files=[lean_rel],
+            target_declarations=["LeanHEP.Topics.ArchSmokeTest.GaussLaw.boundedEvolution_commute"],
+            instructions="Prove boundedEvolution_commute.",
+        )
+
+        pkt_anon = prepare_blind_review_packet(
+            "T999-41",
+            stage=1,
+            anonymize=True,
+            allow_author_preview=True,
+        )
+        md_anon = format_blind_packet_markdown(pkt_anon)
+        json_anon = json.dumps(pkt_anon, ensure_ascii=False)
+
+        # No domain-specific file path, namespace, declaration name, or physics var may leak in JSON or Markdown
+        leaked_tokens = [
+            "ArchSmokeTest",
+            "GaussLaw",
+            "GaussLawT999",
+            "boundedEvolution",
+            "boundedEvolution_commute",
+            "θbar",
+        ]
+        for tok in leaked_tokens:
+            self.assertNotIn(tok, json_anon, msg=f"Token '{tok}' leaked in anonymized Stage-1 JSON")
+            self.assertNotIn(tok, md_anon, msg=f"Token '{tok}' leaked in anonymized Stage-1 Markdown")
+
+        s1 = pkt_anon["stage_1_blind_inspection"]
+        # Consistent file alias across stripped code, declarations, and linter report
+        self.assertEqual(list(s1["stripped_lean_code"].keys()), ["BlindModule_1.lean"])
+        self.assertTrue(all(d["file"] == "BlindModule_1.lean" for d in s1["declarations"]))
+        self.assertEqual([d["full_name"] for d in s1["declarations"]], ["Fn_1", "Thm_1"])
+
+        lint_reports = s1["junk_value_and_precondition_lint"]
+        self.assertEqual(len(lint_reports), 1)
+        self.assertEqual(lint_reports[0]["file"], "BlindModule_1.lean")
+
+        by_decl = {d["declaration"]: d for d in lint_reports[0]["declarations"]}
+        self.assertEqual(set(by_decl.keys()), {"Fn_1", "Thm_1"})
+
+        # Non-anonymized Stage 1 still preserves original names and file paths
+        pkt_raw = prepare_blind_review_packet(
+            "T999-41",
+            stage=1,
+            anonymize=False,
+            allow_author_preview=True,
+        )
+        raw_lint = pkt_raw["stage_1_blind_inspection"]["junk_value_and_precondition_lint"][0]
+        self.assertEqual(raw_lint["file"], lean_rel)
+        raw_by_decl = {d["declaration"]: d for d in raw_lint["declarations"]}
+        fn_raw = raw_by_decl["LeanHEP.Topics.ArchSmokeTest.GaussLaw.boundedEvolution"]
+        thm_raw = raw_by_decl["LeanHEP.Topics.ArchSmokeTest.GaussLaw.boundedEvolution_commute"]
+
+        # Preserve line numbers and diagnostic categories identically between raw and anonymized reports
+        self.assertEqual(by_decl["Fn_1"]["line_start"], fn_raw["line_start"])
+        self.assertEqual(by_decl["Fn_1"]["junk_value_hazards"], fn_raw["junk_value_hazards"])
+        self.assertEqual(by_decl["Fn_1"]["junk_value_hazards"][0]["hazard"], "division_by_zero_total")
+
+        self.assertEqual(by_decl["Thm_1"]["line_start"], thm_raw["line_start"])
+        self.assertEqual(by_decl["Thm_1"]["junk_value_hazards"], thm_raw["junk_value_hazards"])
+        self.assertEqual(by_decl["Thm_1"]["junk_value_hazards"][0]["hazard"], "division_by_zero_total")
+
+        # Hypothesis types and failure-locus questions use the same aliases
+        preconds = {p["name"]: p for p in by_decl["Thm_1"]["defensive_preconditions"]}
+        self.assertEqual(preconds["h_evol"]["type"], "Fn_1 α_param t ≠ 0")
+        self.assertIn("`h_evol : Fn_1 α_param t ≠ 0`", preconds["h_evol"]["failure_locus_question"])
+        self.assertEqual(preconds["h_qual"]["type"], "BlindContext.Fn_1 α_param t ≠ 0")
+        self.assertIn("`h_qual : BlindContext.Fn_1 α_param t ≠ 0`", preconds["h_qual"]["failure_locus_question"])
+
+        # Markdown renders the anonymized aliases and preserves diagnostics + line numbers
+        self.assertIn(f"- **`Fn_1`** (L{fn_raw['line_start']}):", md_anon)
+        self.assertIn(f"- **`Thm_1`** (L{thm_raw['line_start']}):", md_anon)
+        self.assertIn(f"`division_by_zero_total` (lines {thm_raw['junk_value_hazards'][0]['lines']})", md_anon)
+        self.assertIn("`h_evol : Fn_1 α_param t ≠ 0`", md_anon)
+        self.assertIn("`h_qual : BlindContext.Fn_1 α_param t ≠ 0`", md_anon)
 
 
 if __name__ == "__main__":
