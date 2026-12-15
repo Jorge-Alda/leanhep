@@ -1,0 +1,27 @@
+{
+  "id": "20261215T165906Z_Jorge-Alda_R001-45_bf1603",
+  "task_id": "R001-45",
+  "reviewed_task_id": "T001-45",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-45] Certified T001-45: minimal angle conditions, necessity counterexamples, and singular-locus dichotomy for the two-flavour scalar coefficient are faithfully scoped, properly guarded, and verified with concrete non-vacuity and blow-up witnesses.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-45.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_45.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 216,
+  "created_at": "2026-12-15T16:59:06Z"
+}
