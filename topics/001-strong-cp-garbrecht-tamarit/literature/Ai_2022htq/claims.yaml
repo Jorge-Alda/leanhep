@@ -422,8 +422,19 @@ items:
       - "Ai:2022htq#ASSUMP-01"
     validity_limits:
       - "Ai:2022htq#LIMIT-01"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    notes: "T001-37 formalizes the Fourier-generating-function reduction: the subvolume convolution law plus slice absolute summability give the semigroup law G(phi, Omega1+Omega2) = G(phi, Omega1) G(phi, Omega2) with G(phi,0)=1 (genFun_add, genFun_zero), and G is Hermitian in phi (genFun_neg). It also proves that conv+parity+normalization do NOT by themselves select the printed Bessel form: finite charge support {0,+-1} forces a purely diagonal model (eq_zero_of_finite_support), whose generating function is exp(c*Omega) with c = h constant, and a nonzero constant is not of the single-harmonic form h(phi) = 2 beta cos(phi) (const_not_single_harmonic). Not formalized: existence of the exponential form from continuity in Omega, evenness of h, and the term-wise Omega-differentiation of the ansatz eq:Ansatz0 that yields h(phi) = 2 beta cos(phi). The Bessel identity itself is NOT proved."
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_37.lean
+        declaration: LeanHEP.Topics.StrongCP.GenFun.genFun_add
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_37.lean
+        declaration: LeanHEP.Topics.StrongCP.GenFun.genFun_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_37.lean
+        declaration: LeanHEP.Topics.StrongCP.GenFun.genFun_neg
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_37.lean
+        declaration: LeanHEP.Topics.StrongCP.GenFun.eq_zero_of_finite_support
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_37.lean
+        declaration: LeanHEP.Topics.StrongCP.GenFun.const_not_single_harmonic
     extracted_by:
       github: Jorge-Alda
       model: Gemini 4 Carbon
