@@ -518,6 +518,26 @@ items:
         declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.Kang_re_xi_zero
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
         declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.smallAngle_coefficient
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_45.lean
+        declaration: LeanHEP.Topics.StrongCP.ScalarAngles.Kang_re_sum_diff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_45.lean
+        declaration: LeanHEP.Topics.StrongCP.ScalarAngles.C2_iff_sum_diff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_45.lean
+        declaration: LeanHEP.Topics.StrongCP.ScalarAngles.Kang_re_equal_mass_coeff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_45.lean
+        declaration: LeanHEP.Topics.StrongCP.ScalarAngles.Kang_re_equal_mass_of_window
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_45.lean
+        declaration: LeanHEP.Topics.StrongCP.ScalarAngles.equal_mass_angles_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_45.lean
+        declaration: LeanHEP.Topics.StrongCP.ScalarAngles.stationary_cos_p_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_45.lean
+        declaration: LeanHEP.Topics.StrongCP.ScalarAngles.without_C1_counterexample
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_45.lean
+        declaration: LeanHEP.Topics.StrongCP.ScalarAngles.Kang_eq_zero_of_cos_eq_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_45.lean
+        declaration: LeanHEP.Topics.StrongCP.ScalarAngles.Kang_re_removable
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_45.lean
+        declaration: LeanHEP.Topics.StrongCP.ScalarAngles.Kang_re_abs_tendsto_atTop
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -540,6 +560,19 @@ items:
       kappa_lin = -(m_1(S/2 + d) + m_2(S/2 - d))/2, 8(m_1 + m_2) kappa_lin = -(theta-bar + xi)(m_1^2 + 6 m_1 m_2 + m_2^2). Status partially_proved: (C1) is used
       as an exact hypothesis, the coefficients refer to one pion parametrization, and the chiral-pair
       redefinition rule is a definition.
+      T001-45 (LeanHEP/Topics/StrongCP/Extensions/T001_45.lean), with p = (theta-bar + phi_1 + phi_2)/2: on
+      cos d != 0, Re K = -(m_1 + m_2) sin p / 2 - (m_1 - m_2) cos p sin d / (2 cos d), and (C2) is equivalent to
+      (m_1 - m_2) sin p cos 2d + (m_1 + m_2) cos p sin 2d = 0. For equal masses, cos d != 0 alone gives
+      Re K = -m sin p for every real m, and with (C1) this is -m sin((theta-bar + xi)/2). |phi_1 - phi_2| < 2 pi
+      implies cos d > 0, so that window and (C1) alone give the T001-35 equal-mass value, without m > 0, (C2) or
+      cos((theta-bar + xi)/2) != 0. Equality phi_1 = phi_2 for equal masses follows from m != 0, (C2), cos p != 0 and
+      the window, without (C1). Explicit data show that cos p != 0, m != 0, the window and (C2) are each needed.
+      The data for cos p = 0 are theta-bar = 0, phi_1 = pi, phi_2 = 0, xi = pi: they satisfy (C1), (C2) for all
+      m_1, m_2 and the window, and there Re K = -(m_1 + m_2)/2. Without (C1), theta-bar + xi = 0 does not force
+      Re K = 0: for m > 0, theta-bar = 0, phi_1 = phi_2 = pi/2 and xi = 0, Re K = -m. At cos d = 0, a + b = 0 and Lean's
+      total division gives K = 0. Along theta-bar = B - s, phi_1 = s, phi_2 fixed, as s -> phi_2 + 2 pi (punctured),
+      Re K tends to -(m_1 + m_2) sin p / 2 if (m_1 - m_2) cos p = 0, which differs from the Lean value 0 exactly
+      when (m_1 + m_2) sin p != 0, and |Re K| -> infinity if (m_1 - m_2) cos p != 0.
   - id: "Ai:2025quf#EQ-08"
     kind: equation
     title: Trace spurion in the c₃ interaction

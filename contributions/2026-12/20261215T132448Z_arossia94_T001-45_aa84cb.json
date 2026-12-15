@@ -1,0 +1,25 @@
+{
+  "id": "20261215T132448Z_arossia94_T001-45_aa84cb",
+  "task_id": "T001-45",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Sort out which hypotheses the T001-35 two-flavour scalar coefficient Re K needs for its value and which for equality of the vacuum angles (Ai:2025quf#CLAIM-01). With p = (θ̄+φ₁+φ₂)/2 and d = (φ₁−φ₂)/4: on cos d ≠ 0, Re K = −(m₁+m₂) sin p/2 − (m₁−m₂) cos p sin d/(2 cos d), and (C2) is equivalent to (m₁−m₂) sin p cos 2d + (m₁+m₂) cos p sin 2d = 0. For equal masses, cos d ≠ 0 alone gives Re K = −m sin p for every real m, and with (C1) this is −m sin((θ̄+ξ)/2). The window |φ₁−φ₂| < 2π gives cos d > 0, so the window and (C1) yield the T001-35 value without m > 0, (C2) or cos((θ̄+ξ)/2) ≠ 0. For equal masses, φ₁ = φ₂ follows from m ≠ 0, (C2), cos p ≠ 0 and the window, without (C1). Explicit data show each of these four hypotheses is needed. The cos p = 0 data θ̄ = 0, φ₁ = π, φ₂ = 0, ξ = π satisfy (C1), the window and (C2) for all masses, and give Re K = −(m₁+m₂)/2. Without (C1), θ̄+ξ = 0 does not force Re K = 0: m > 0, θ̄ = 0, φ₁ = φ₂ = π/2, ξ = 0 give Re K = −m. At cos d = 0, a+b = 0 and Lean's total division gives K = 0. Along θ̄ = B−s, φ₁ = s with φ₂ fixed, as s → φ₂+2π (punctured), Re K tends to −(m₁+m₂) sin p/2 when (m₁−m₂) cos p = 0, and this limit differs from the Lean value 0 exactly when (m₁+m₂) sin p ≠ 0; when (m₁−m₂) cos p ≠ 0, |Re K| → ∞. CLAIM-01 stays partially_proved: Re K refers to the T001-35 first-order objects and pion parametrization, and (C1) is used as an exact hypothesis.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_45.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 20,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 200,
+  "created_at": "2026-12-15T13:24:48Z"
+}
