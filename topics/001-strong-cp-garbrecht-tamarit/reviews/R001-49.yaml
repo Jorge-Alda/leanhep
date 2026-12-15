@@ -1,0 +1,25 @@
+review_task_id: R001-49
+reviewed_task_id: T001-49
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Over a commutative C-algebra A with a C-derivation D, elements W, V, Psi in A, scalars c, kappa, a, r in C, and a unit E : A^x (so E^-1 has no division-by-zero hazard): Fn_1(D,W,kappa) is the square of shiftedMomentum(D,W,kappa). Under IsPhase D W c E, conjugating Fn_1 or a*Fn_1 + V by E shifts kappa -> kappa - c, reducing to a*(-D^2) + V at kappa = c (Thm_1,3,4). Expanding Fn_1(kappa) Psi gives -D^2 Psi + i*kappa*(D^2 W)*Psi + 2*i*kappa*(D W)*(D Psi) + kappa^2*(D W)^2*Psi (Thm_2). Conjugated shiftedMomentum equals -i*D pointwise iff kappa = c or (D W)*Psi = 0, and universally iff kappa = c or D W = 0 (Thm_5-6). Pointwise Fn_1(r) Psi = -D^2 Psi iff r = 0 or 2*i*(D W)*(D Psi) + (i*D^2 W + r*(D W)^2)*Psi = 0 (Thm_7), whereas universal conjugated Fn_1(kappa) = -D^2 holds iff kappa = c or (D^2 W = 0 and forall Psi, (D W)*(D Psi) = 0), for which D W = 0 is sufficient (Thm_8-9). Concrete power-series witnesses show: at W=X, kappa=2, Psi=exp(iX), pointwise Fn_1 cancellation occurs even though D Psi != 0, first-order shiftedMomentum differs, and Fn_1 fails to cancel at Psi=1 (Thm_10); at W=X^2, the constant coefficient of Fn_1(kappa)(1) is 2*i*kappa (Thm_11)."
+stage1_sha256: 60e0fbb1cfaf1d71bccd7dc374053f9b25c99f4edb697522f5bc693586829b96
+stage1_locked_at: "2026-12-15T17:14:36Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T17:14:41Z"
+edge_cases_tested: "Verified E : A^x is a unit so E^-1 has zero division-by-zero hazard; checked distinction between pointwise square cancellation (exp(iX) at kappa = 2) and universal operator equality (conj_square_iff), plus detection of D(D W) via W = X^2; proved concrete PowerSeries C non-vacuity witness (W = X, c = 3, E = exp(3iX), a = 5, V = X, Psi = X^2, constantCoeff = -10) in R001_49.lean; confirmed EQ-12 remains partially_proved with zero summary drift."
+summary: "Certified T001-49: one-direction conjugated kinetic-square expansion, exact pointwise vs universal cancellation criteria, and power-series tests are sound, honestly scoped, and verified with a concrete PowerSeries C non-vacuity witness."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_49.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_49.witness_powerSeries_matching_square
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-15T17:17:07Z"
