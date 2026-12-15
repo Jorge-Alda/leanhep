@@ -1,0 +1,31 @@
+review_task_id: R001-51
+reviewed_task_id: T001-51
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For a finite directed graph, any field and vector space, let D_v F be the outgoing minus incoming sum of edge endomorphisms. A test Ω is admissible when zero on marked vertices. Thms 1–11 give the opposite sign on reversal, linearity under subtraction and scaling, and regrouping by endpoints. Q=Σ(Ω_target−Ω_source)(−F_e)=ΣΩ_v D_v F=A−C, with A the unmarked sum and C the marked sum with a minus sign. Thus D(E−cB)=D(E)−cD(B). Admissibility kills C. A point indicator at v extracts D_v F and is admissible at every unmarked vertex.
+  In 12–16 the common kernel of all admissible Q equals K_F, the intersection of unmarked local kernels. For arbitrary c including zero it equals K_E for F=E−cB if D_v B vanishes at every unmarked vertex. Under this condition, commutation with every admissible shifted Q gives invariance of K_E under H and all polynomials in H, or under each member of a commuting family (commutation with Q for each index suffices). In 17, for one arbitrary test with H commuting with Q, ker A is invariant iff CHx=HCx on ker A. In 18–19 forgetting continuity preserves Q, and on a complex Banach space under the shifted hypotheses the imported bounded evolution maps K_E onto itself for each real t.
+  In 20–24 take 0→1, 0→2 with targets marked, Ω=(1,0,1), swap S on ℂ², P(x,y)=(x,0), L=I+S and edges L,P−L. Then D₀=A=P, Q=L and C=P−L≠0. The inadmissible test gives nonzero Q with nontrivial kernel commuting with S, yet K_F is neither contained in ker Q nor preserved by S. Loops cancel and marking all vertices leaves K_F unrestricted.
+stage1_sha256: 4e48efd22546d91f2a3b5bd34fc5b7a1a5ab15e86f66b6d581aedf1312dbdd8f
+stage1_locked_at: "2026-12-15T19:21:00Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T19:21:01Z"
+edge_cases_tested: On the two-edge star with B = (I, −I), the first boundary point gives charge −I and flux I. The admissible shifted kernel is exactly the second axis at every complex coupling, including zero. With B = E and coupling 1, (1,0) satisfies every shifted test but fails the electric constraint. Checked the unrestricted swap example and distinguished the single-charge commutator from the joint hypothesis. The rational-angle flux residual was below 5e−16 through N = 12. The CLI compared formatted signed zeros. No continuum or unbounded-operator conclusion follows.
+summary: The finite graph calculation gives bulk charge minus boundary flux. Point tests recover the local kernel, and zero interior magnetic divergence permits the electric reduction. The new witnesses separate this hypothesis from boundary vanishing. Evolution invariance still assumes commutation with every admissible charge. Review effort was Ultra.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_51.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_51.balanced_div
+  - LeanHEP.Topics.StrongCP.Audits.R001_51.boundary_sign
+  - LeanHEP.Topics.StrongCP.Audits.R001_51.balanced_axis
+  - LeanHEP.Topics.StrongCP.Audits.R001_51.unbalanced_field
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-15T19:28:10Z"
