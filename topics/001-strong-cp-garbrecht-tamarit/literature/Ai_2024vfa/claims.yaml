@@ -846,7 +846,17 @@ items:
     validity_limits:
       - "Ai:2024vfa#LIMIT-05"
     formalization_status: partially_proved
-    notes: "T001-39 proves joint-kernel invariance for everywhere-defined commuting linear maps, polynomials in the Hamiltonian, and a supplied evolution commuting with each charge. The paper supplies the identification with the Gauss-law constraints under its surface condition. Constructing the field operators and their evolution remains open. The finite-dimensional boundary example is an extension."
+    notes: >-
+      The paper uses the local Gauss law (Ai:2024vfa#EQ-15) and D·B = 0 to kill the bulk term in
+      Ai:2024vfa#EQ-16. Under Ai:2024vfa#LIMIT-05 the surface term also vanishes, for example when
+      Ω vanishes on ∂V. This puts physical states in the joint kernel of the admissible Q(Ω).
+      Both Lean developments assume [H,Q(Ω)] = 0 for each charge. T001-39 proves invariance under H
+      and its polynomials for everywhere-defined linear maps. For a supplied evolution it assumes
+      commutation at each time. Its boundary example shows that conserving the full charge need
+      not preserve the bulk kernel. T001-41 derives commutation of U(t) = exp(−itH) with each charge
+      for bounded operators on a complex Banach space. Since U(t)U(−t) = 1, U(t) maps the joint kernel
+      onto itself. These results leave open the identification with the local constraint space,
+      the domains and evolution of the field operators, and the eigenbasis assertion in Ai:2024vfa#CLAIM-04.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_39.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.jointKernel_invariant
@@ -858,6 +868,12 @@ items:
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.bulk_kernel_invariant_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_39.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.boundary_term_counterexample
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_41.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.boundedEvolution_commute
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_41.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.boundedEvolution_mul_neg
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_41.lean
+        declaration: LeanHEP.Topics.StrongCP.GaussLaw.boundedEvolution_map_jointKernel
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1151,3 +1167,27 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:46:57Z"
+  - id: "Ai:2024vfa#CLAIM-04"
+    kind: claim
+    title: Hamiltonian eigenbasis in each charge eigenspace
+    inspire_key: "Ai:2024vfa"
+    arxiv_eprint: 2403.00747v1
+    source_ref:
+      file: torus.tex
+      line_start: 620
+      line_end: 620
+      latex_label: null
+      snippet_sha256: bc12f23405b64022e01a6046a61fc2d0931e308766a8ab9f0f7d9162c45d7a08
+    latex_verbatim: "so that these subspaces have bases made up from eigenstates of the Hamiltonian and are thus invariant under time evolution. As $\\Omega(\\mathbf x)$ is arbitrary (up to the boundary condition $\\Omega(\\mathbf x)=0$ on $\\partial V$), the states that satisfy Gau{\\ss}' law~(\\ref{eq:Gauss:law}) indeed constitute a subspace that is invariant under the Hamiltonian evolution. The requirement $\\Omega({\\bf x})=0$ on $\\partial V$ is equivalent to that $U_4(\\bf{x})$ is constant there."
+    mathematical_summary: "The authors assert that the subspaces of states with a common charge eigenvalue admit bases of Hamiltonian eigenstates, citing [H,Q(Ω)] = 0."
+    assumptions: []
+    validity_limits:
+      - "Ai:2024vfa#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: arossia94
+      model: gpt-6.3-astra
+      reasoning_effort: unknown
+    recorded_at: "2026-12-15T13:16:03Z"
+    notes: "The subspaces are introduced at torus.tex L615 and the commutator is given at L616–619. Ai:2024vfa#CLAIM-03 treats preservation of the common zero eigenspace. Invariance alone does not furnish a basis of eigenvectors. For a self-adjoint restriction on a Hilbert space, an orthonormal eigenbasis requires pure point spectral type. The field Hamiltonian and its spectral type remain to be established."
