@@ -35,10 +35,13 @@ pair `b₁, b₂ : ℤ →₀ ℂ` with `clusterDen f a b₁ ≠ 0` and `cluster
 ### Main Results
 1. **Avoiding vanishing denominators.** Naive fixed test weights (e.g.
    `a = δ₀ + δ_n`) can hit a vanishing denominator when `f(n + m) = -f(m)`.
-   Using `a = c • δ₀ + δ_n` with `c` chosen from `{1, 2}` (for one linear
-   constraint) or `{1, 2, 3}` (for two linear constraints) avoids all
-   vanishing-denominator obstructions unconditionally
+   For `a = c • δ₀ + δ_n` and `b = δ_m`, the denominator is `c f(m) + f(n+m)`.
+   When the slopes `f(m)` are nonzero, the proofs choose `c` from `{1, 2}`
+   for one constraint or `{1, 2, 3}` for two constraints
    (`exists_coeff_avoiding_root`, `exists_coeff_avoiding_two_roots`).
+   If a slope vanishes, the denominator is constant. In
+   `ne_zero_of_ne_zero` the shift makes that constant nonzero. If both
+   terms vanish, no coefficient works for that probe.
 2. **Complete classification (both directions).** `FiniteClusterCancellable f`
    holds iff `f = 0` or `∃ c₀ r : ℂ, c₀ ≠ 0 ∧ r ≠ 0 ∧ ∀ k : ℤ, f k = c₀ * r ^ k`
    (`finiteClusterCancellable_iff`), equivalently `f = 0` or

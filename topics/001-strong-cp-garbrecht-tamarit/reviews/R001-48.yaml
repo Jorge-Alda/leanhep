@@ -1,0 +1,32 @@
+review_task_id: R001-48
+reviewed_task_id: T001-48
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: |-
+  For arbitrary complex sequences f,O on ℤ and finitely supported complex a,b, let D be the sum of f(n+m)a(n)b(m) over n,m, and N the same sum weighted by O(n). P(f) compares N/D for any two b at fixed a,O only when both D are nonzero.
+  Thms 1–5 give D=0 and vacuous P for f=0, linear scaling of both sums and invariance of P under nonzero scaling. In 6–11 a point mass b at m reduces each sum to one index. Taking a=cδ₀+δₙ gives D=cf(m)+f(n+m) and, for n≠0 and O=1 at zero only, N=cf(m). One can choose c≠0 avoiding the roots of two affine expressions with nonzero slopes. In 12–14 f(k)=c₀r^k for r≠0 factors N and D into the same outer factor times inner sums, giving P even for c₀=0.
+  In 15–21 P propagates any nonzero value everywhere and implies f(0)f(n+m)=f(n)f(m). When f(0)≠0 the normalized sequence satisfies the imported multiplicativity predicate. P holds exactly for zero or c₀r^k with c₀,r nonzero complex, equivalently c₀ exp(ikθ) with complex θ on the nonzero branch. P with f(0)=1 is equivalent to nonzero multiplicativity. In 22–25 unit modulus under P yields exactly a real angle with a unit prefactor. Normalization removes the prefactor, and either boundedness over all ℤ or unit modulus at one nonzero index then suffices for a real angle. In 26–30 constant 2 passes P but fails multiplicativity. Constant −1 and 2^k pass P but lack a pure real angle for different reasons. The indicators of zero and of nonnegative indices fail P.
+stage1_sha256: cb07b4fa942ae0d9462e9a98c12390205899f0b7146409482111e0ab55c5647f
+stage1_locked_at: "2026-12-15T19:20:57Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T19:20:58Z"
+edge_cases_tested: For f(k) = (−1)^k and an indicator at zero, c = 1 gives denominator zero with nonzero numerator at every exterior point. At c = 2 every denominator is nonzero and the ratio is 2. For f = δ₀ and n = m = 1, every c fails. This last test refutes unconditional avoidance for arbitrary probes, without assuming δ₀ satisfies cancellation. Checked the zero family, the scale ambiguity, negative indices and the nonzero base needed for integer powers. A grid through N = 12 found recurring zeros of 1 + w^N at five angles and none for 2 + w^N. The probes vary the inner support, with no inference about the volume limit.
+summary: The finite classification is sound. I corrected a scope error in item 1 of T001_48.lean and the EQ-10 notes. For a fixed two-point test, c f(m) + f(n+m) can vanish for every c. The proof uses nonzero slopes or a separately verified nonzero constant. The conclusion about real phases still requires the stated normalization and modulus or boundedness conditions. Review effort was Ultra.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_48.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_48.alternating_cancels
+  - LeanHEP.Topics.StrongCP.Audits.R001_48.signed_denominator
+  - LeanHEP.Topics.StrongCP.Audits.R001_48.excluded_test
+  - LeanHEP.Topics.StrongCP.Audits.R001_48.regular_test
+  - LeanHEP.Topics.StrongCP.Audits.R001_48.flat_test
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-15T19:28:10Z"
