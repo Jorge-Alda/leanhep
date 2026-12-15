@@ -1,0 +1,25 @@
+{
+  "id": "20261215T135800Z_arossia94_T001-47_24ee8f",
+  "task_id": "T001-47",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Derive the T001-35 chiral-pair rule (L, R) ↦ (u†Lu†, uRu) from complementary projectors on spin ⊗ flavour (Ai:2025quf#EQ-07, #EQ-08, #CLAIM-02). Hypotheses on the spin space: (H1) P_L + P_R = 1, (H2) P_L P_R = P_R P_L = 0, (H3) P_L, P_R Hermitian, (H4) G² = 1, (H5) G P_L G = P_R. The metric is Γ = G ⊗ 1, the Dirac adjoint is v̄ = v†Γ, the kernel of N̄(L P_L + R P_R)N is P_L ⊗ L + P_R ⊗ R, and T = P_L ⊗ u† + P_R ⊗ u. (H4) alone gives bar(Tv) = bar(v)·ΓT†Γ for any T, so the bilinear with kernel K at Tv equals that with kernel ΓT†Γ K T at v. (H3)–(H5) give ΓT†Γ = T. (H2) with idempotence (from (H1), (H2)) gives T(P_L ⊗ L + P_R ⊗ R)T = P_L ⊗ u†Lu† + P_R ⊗ uRu, the kernel of redef u (L, R), with no unitarity of u. Hence under (H1)–(H5) the bilinear of (L, R) at Tv equals the bilinear of redef u (L, R) at v. For unitary u, T is invertible with inverse P_L ⊗ u + P_R ⊗ u†. The kernel determines (L, R) when P_L ≠ 0 and P_R ≠ 0. On a nonempty spin space (H1), (H4), (H5) force both nonzero. Without (H5), identification can fail: P_L = 1, P_R = 0, G = 1 on a one-dimensional spin space satisfy (H1)–(H4), and the kernel ignores R. A metric commuting with the projectors gives the different rule (uLu†, u†Ru). For one flavour, u = i and L = R = 1, this gives (1, 1), whereas redef gives (−1, −1). A Weyl-basis realization on a four-dimensional spin space satisfies (H1)–(H5) and G† = G. For the unitary u = [[3/5, 4i/5], [4i/5, 3/5]] and real M = diag(m₁, m₂), the redefined c₁ pair has (uMu)₀₁ = (12/25) i (m₁+m₂) and (uMu)₀₀ = (9/25)m₁ − (16/25)m₂. The fields are vectors: no Grassmann signs, and no loop observable is inferred. EQ-07 and EQ-08 stay extended and CLAIM-02 stays partially_proved; T001-47 lean_refs and notes are added.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_47.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 22,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 202,
+  "created_at": "2026-12-15T13:58:00Z"
+}
