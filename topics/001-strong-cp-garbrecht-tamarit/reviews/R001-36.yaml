@@ -1,0 +1,35 @@
+review_task_id: R001-36
+reviewed_task_id: T001-36
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Write M for f(k+l)=f(k)f(l) for all integers k,l, with f:ℤ→ℂ, and U for |f(k)|=1 for all integers k.
+
+  1–5, 9. M holds exactly for the identically zero function and the functions f(k)=c^k with c≠0. Under M, f(0) is 0 or 1. The former forces f≡0. The latter forces c=f(1)≠0 and the power formula, including negative k. Either f≢0 or |f(1)|=1 suffices for f(0)=1.
+  6–8. Under M, U is equivalent both to |f(1)|=1 and to |f(k₀)|=1 for some nonzero integer k₀. For f≢0 satisfying M, U is also equivalent to a single real upper bound on |f(k)| over all ℤ. Growth occurs for positive k if |c|>1 and negative k if 0<|c|<1.
+  10–12. The zero function satisfies M, fails U, and admits no exponential representation even with complex θ. The map k↦0^k fails M at (1,−1), since Lean gives 0^0=1 and 0^(−1)=0.
+  13–16. For complex θ, Eθ(k)=exp(i k θ)=exp(i θ)^k has modulus exp(−k Im θ), hence satisfies U exactly when Im θ=0. M is equivalent to f≡0 or f=Eθ for some complex θ. For c≠0 one choice is θ=−i log c.
+  17–20. M and U together are equivalent to f=Eθ for some real θ, e.g. arg f(1). Under M a unit modulus at any one nonzero integer suffices. For real θ,θ′, equality for every integer k holds exactly when θ′=θ+2πm for some integer m, equivalently equality in Real.Angle.
+  21–23. f(k)=2^k satisfies M and has moduli 1 at 0 and 2 at 1, excluding real θ. For real φ and r>0, r≠1, (r exp(iφ))^k satisfies M with modulus r^k and fails U.
+
+  Independent check. Choose r=1/2, φ=π/2, θ=π/2+i log 2. Then Eθ(1)=i/2, Eθ(−1)=−2i, and their product is 1. The sequence is bounded on nonnegative k alone and unbounded on negative k, testing both the sign and the domain of boundedness.
+stage1_sha256: 9216da9a5aaa2491709c5e81087f134e086d99b5bf634890ae62a0ec4e64fc4e
+stage1_locked_at: "2026-12-15T10:43:21Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T10:43:21Z"
+edge_cases_tested: Generator 1/2 contracts for positive indices but has norm 2 at -1, testing two-sided boundedness. The zero function is bounded and nonunit. Zero to integer powers fails multiplicativity at (1,-1). Normalization at zero also admits 2^k. On the root-of-unity grid 1/w^N alternates at π without singularities, compatible with unit modulus and no convergence claim.
+summary: The classification keeps the zero branch separate. A real angle needs unit modulus, recoverable at one nonzero index, and is unique modulo 2π. EQ-10 stays partial and ASSUMP-05 explicit. No cluster or limit argument is inferred.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_36.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_36.contracting_generator
+reviewer:
+  github: Jorge-Alda
+  model: GPT-6.3-Astra
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - claude-opus-5-5
+created_at: "2026-12-15T10:43:52Z"
