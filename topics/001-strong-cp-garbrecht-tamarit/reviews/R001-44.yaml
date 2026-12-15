@@ -1,0 +1,26 @@
+review_task_id: R001-44
+reviewed_task_id: T001-44
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For Nf : Nat, Fn_1(xi, V) = exp(-i*xi)*det(V) and Fn_2(xi, V) = exp(-i*xi)*det(V) + exp(i*xi)*det(V^H) = 2*Re(Fn_1). Under the scaling-shift action (theta, alpha, U) -> (theta + 2*Nf*beta, alpha - 2*Nf*beta, exp(2*i*beta) * U), invariance of Fn_1 (Fn_3) is equivalent for U.det != 0 to modulo-2pi real covariance Fn_5: xi(theta+2*Nf*beta, alpha-2*Nf*beta) = xi(theta,alpha) + 2*Nf*beta + 2*pi*m (Thm_4). For Nf != 0, Fn_5 is equivalent to xi(theta,alpha) = -alpha + h(theta+alpha) + 2*pi*n(theta,alpha) (Thm_5). Adding continuity along orbit slices (Fn_6, or ContinuousOn a preconnected s containing 0) removes integer jumps and for Nf != 0, U.det != 0 makes SpurionCovariant equivalent to Fn_3 and Fn_6 (Thm_7-11). For U.det = 0, Fn_3 and Fn_4 hold vacuously for all xi while Fn_5 can fail (Thm_12-14). For Fn_2, pointwise equality at a single angle does not force a 2*pi*Z shift (Thm_24, +/-pi/2), but universal beta-invariance Fn_4 is still equivalent to Fn_5 when Nf != 0 and U.det != 0 via cosine rigidity (Thm_25-26). Discontinuous Fn_7(theta,alpha) = -alpha + 2*pi*floor(alpha) separates Fn_5/Fn_3 from Fn_6/SpurionCovariant, and Thm_27-30 compare global 2*pi*k shifts under joint continuity vs slice-dependent 2*pi*n(theta+alpha). All proof divisions by 2*Nf are guarded by hN : Nf != 0."
+stage1_sha256: aca329dc5b1882301aa9ea41d3cada7f299b6f9020a8b00796712a4bf1390bb1
+stage1_locked_at: "2026-12-15T16:39:15Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T16:39:23Z"
+edge_cases_tested: "Verified all proof divisions by 2*Nf are guarded by hN : Nf != 0 and no theorem statement has unguarded division; checked degenerate cases U.det = 0 and Nf = 0, single-rotation cosine counterexample (+/- pi/2), and discontinuous floorLift separation; proved concrete Nf = 2, U = 1 non-vacuity and separation witnesses in R001_44.lean; confirmed claims.yaml statuses (ASSUMP-03 encoded_as_hypothesis, EQ-04 extended, EQ-05 partially_proved) and public summary match the blind Stage-1 back-translation without overclaiming."
+summary: "Certified T001-44: real-lift classification, orbit-continuity rigidity, Hermitian-sum/cosine equivalence, and separating witnesses are faithfully scoped, properly guarded for Nf != 0 and U.det != 0, and verified with a concrete Nf = 2 non-vacuity witness."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_44.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_44.witness_nf2_identity_nontrivial
+  - LeanHEP.Topics.StrongCP.Audits.R001_44.witness_nf2_floorLift_separates
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - claude-opus-5-5
+created_at: "2026-12-15T16:48:02Z"
