@@ -1,0 +1,25 @@
+{
+  "id": "20261215T132506Z_arossia94_T001-49_ee9017",
+  "task_id": "T001-49",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Prove that conjugation sends a P_κ² + V to a P_(κ−c)² + V in the T001-38 algebra. An independent Leibniz expansion retains iκ D²W and the mixed term 2iκ (D W) D. A matching phase removes the shift. Give exact criteria for agreement on one input and on all inputs, including D W = 0. Formal power series distinguish agreement on exp(iX) from equality of operators and detect D²W for W = X². EQ-12 remains partially proved because this calculation covers one derivation direction and assumes the phase identity. The functional derivatives, operator domains and integrals over directions remain open.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_49.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 11,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 204,
+  "created_at": "2026-12-15T13:25:06Z"
+}
