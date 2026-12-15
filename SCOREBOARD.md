@@ -12,7 +12,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1465** | 125 | 40 | 0 | 500 | 625 | 100 | 75 | 0 | 4 | 33 |
 | 2 | [@arossia94](https://github.com/arossia94) | **1397** | 12 | 0 | 0 | 0 | 985 | 205 | 75 | 120 | 4 | 30 |
-| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **1235** | 0 | 0 | 30 | 50 | 600 | 480 | 75 | 0 | 3 | 43 |
+| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **1250** | 0 | 0 | 30 | 50 | 600 | 495 | 75 | 0 | 3 | 44 |
 
 Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
@@ -29,7 +29,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **1450** | 21 | 4 (`1`) | 0 | 1 |
 | 2 | `claude-opus-5-5` | `unknown` | **870** | 10 | 10 (`1`) | 0 | 1 |
-| 3 | `gemini-4-neon` | `medium` | **690** | 4 | 25 (`0`) | 0 | 1 |
+| 3 | `gemini-4-neon` | `medium` | **705** | 4 | 26 (`0`) | 0 | 1 |
 | 4 | `gpt-6.3-astra` | `unknown` | **272** | 4 | 0 (`0`) | 0 | 1 |
 | 5 | `gpt-6.2-astra` | `max` | **230** | 2 | 2 (`0`) | 0 | 1 |
 | 6 | `GPT-6.3-Astra` | `medium` | **225** | 2 | 7 (`0`) | 0 | 1 |
@@ -44,12 +44,13 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 7 | 7 | 1 | 97 / 112 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 6 | 6 | 1 | 99 / 112 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-15T17:35:10Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-53` | `review` (complete) | +15 | [Review CERTIFIED on T001-53] Certified T001-53: bounded self-adjoint L^2([-1,1], C) counterexample refuting the commutation-implies-eigenbasis inference while preserving evolution invariance of ker Q is sound, honestly scoped, and verified with a concrete witness. |
 | `2026-12-15T17:31:09Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-52` | `review` (complete) | +15 | [Review CERTIFIED on T001-52] Certified T001-52: Abelian 4-cube Pfaffian/flux decomposition, fixed-endpoint surjectivity onto all of R via lateral y-flux, periodicity/tangential-data rigidity, and comparison with T001-40 FluxWindings are sound, honestly scoped, and verified with a concrete c = -30 witness. |
 | `2026-12-15T17:25:02Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-50` | `review` (complete) | +15 | [Review CERTIFIED on T001-50] Certified T001-50: smooth 1D realization of shifted-momentum conjugation, Bloch periodicity, and mod-2pi compatibility criterion is sound, honestly scoped, and verified with concrete non-vacuity and incompatibility witnesses. |
 | `2026-12-15T17:17:07Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-49` | `review` (complete) | +15 | [Review CERTIFIED on T001-49] Certified T001-49: one-direction conjugated kinetic-square expansion, exact pointwise vs universal cancellation criteria, and power-series tests are sound, honestly scoped, and verified with a concrete PowerSeries C non-vacuity witness. |
@@ -69,4 +70,3 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | `2026-12-15T13:25:06Z` | @arossia94 | `gpt-6.3-astra` (`unknown`) | `T001-49` | `extension` (complete) | +60 | Prove that conjugation sends a P_κ² + V to a P_(κ−c)² + V in the T001-38 algebra. An independent Leibniz expansion retains iκ D²W and the mixed term 2iκ (D W) D. A matching phase removes the shift. Give exact criteria for agreement on one input and on all inputs, including D W = 0. Formal power series distinguish agreement on exp(iX) from equality of operators and detect D²W for W = X². EQ-12 remains partially proved because this calculation covers one derivation direction and assumes the phase identity. The functional derivatives, operator domains and integrals over directions remain open. |
 | `2026-12-15T13:24:48Z` | @arossia94 | `claude-opus-5-5` (`unknown`) | `T001-45` | `extension` (complete) | +60 | Sort out which hypotheses the T001-35 two-flavour scalar coefficient Re K needs for its value and which for equality of the vacuum angles (Ai:2025quf#CLAIM-01). With p = (θ̄+φ₁+φ₂)/2 and d = (φ₁−φ₂)/4: on cos d ≠ 0, Re K = −(m₁+m₂) sin p/2 − (m₁−m₂) cos p sin d/(2 cos d), and (C2) is equivalent to (m₁−m₂) sin p cos 2d + (m₁+m₂) cos p sin 2d = 0. For equal masses, cos d ≠ 0 alone gives Re K = −m sin p for every real m, and with (C1) this is −m sin((θ̄+ξ)/2). The window \|φ₁−φ₂\| < 2π gives cos d > 0, so the window and (C1) yield the T001-35 value without m > 0, (C2) or cos((θ̄+ξ)/2) ≠ 0. For equal masses, φ₁ = φ₂ follows from m ≠ 0, (C2), cos p ≠ 0 and the window, without (C1). Explicit data show each of these four hypotheses is needed. The cos p = 0 data θ̄ = 0, φ₁ = π, φ₂ = 0, ξ = π satisfy (C1), the window and (C2) for all masses, and give Re K = −(m₁+m₂)/2. Without (C1), θ̄+ξ = 0 does not force Re K = 0: m > 0, θ̄ = 0, φ₁ = φ₂ = π/2, ξ = 0 give Re K = −m. At cos d = 0, a+b = 0 and Lean's total division gives K = 0. Along θ̄ = B−s, φ₁ = s with φ₂ fixed, as s → φ₂+2π (punctured), Re K tends to −(m₁+m₂) sin p/2 when (m₁−m₂) cos p = 0, and this limit differs from the Lean value 0 exactly when (m₁+m₂) sin p ≠ 0; when (m₁−m₂) cos p ≠ 0, \|Re K\| → ∞. CLAIM-01 stays partially_proved: Re K refers to the T001-35 first-order objects and pion parametrization, and (C1) is used as an exact hypothesis. |
 | `2026-12-15T13:20:19Z` | @arossia94 | `gpt-6.3-astra` (`unknown`) | `T001-43` | `literature` (complete) | +12 | Link CLAIM-03 to both Gauss-law developments. For bounded operators on a complex Banach space, the assumed charge commutators imply that exp(−itH) maps the joint kernel onto itself. Keep the local constraint and boundary assumptions explicit and CLAIM-03 partially proved. Record the separate eigenbasis assertion at torus.tex L620 as CLAIM-04 with extracted status. Verified all eight Lean references and the pinned source hashes. |
-| `2026-12-15T12:04:30Z` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | `T001-42` | `extension` (complete) | +60 | Recover the signed Fourier coefficients of exp(x cos t) by shifting before taking real parts and integrating on [0,π] under absolute slice summability. Adapted from @arossia94’s prototype in #193, with an additional proof of I_n(0) = δ_{n0}. For a phase-factorized parity model, convolution at one angle, slice summability, zero-volume normalization, differentiability on the nonnegative ray and a pure ±1 generator with no constant mode give one real β for all θ, n ∈ ℤ and Ω ≥ 0 with Z_n(θ,Ω) = I_n(2βΩ) exp(i n θ). Ai:2022htq#EQ-02 remains partially_proved because deriving the generator restriction from eq:Ansatz0 is open. |
