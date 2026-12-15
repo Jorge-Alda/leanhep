@@ -1170,13 +1170,21 @@ items:
     mathematical_summary: The magnetic shift Πᵗʳ = Π − θᵗʳ g B/(8π²) preserves the equal-time canonical commutator with A.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.shiftedMomentum_commutator
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:43Z"
+    notes: >-
+      T001-38 (LeanHEP/Topics/StrongCP/Extensions/T001_38.lean) proves in an algebraic model (commutative C-algebra A,
+      derivation D, W : A) that for every shift kappa and multiplication operator a,
+      P_kappa(a Psi) - a P_kappa Psi = -i (D a) Psi with P_kappa Psi = -i D Psi - kappa (D W) Psi, so the commutator
+      does not depend on the shift. Status partially_proved: the distributional delta^3 relation and the Yang-Mills
+      fields are not formalized.
   - id: "Ai:2024cnp#EQ-17"
     kind: equation
     title: Gauge constraint including its surface term

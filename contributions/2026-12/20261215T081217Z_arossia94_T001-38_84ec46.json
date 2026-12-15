@@ -1,0 +1,27 @@
+{
+  "id": "20261215T081217Z_arossia94_T001-38_84ec46",
+  "task_id": "T001-38",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized an algebraic model of the canonical momentum shift, basis change and Bloch winding (Ai:2024vfa#EQ-08, #EQ-10, #EQ-12, #EQ-13, #EQ-14, Ai:2024cnp#EQ-16) in Extensions/T001_38.lean. Wave functionals are elements of a commutative C-algebra A, D is a derivation, W : A, and a unit E with D E = (i c)(D W) E models exp(i c W) (hypothesis IsPhase). Conjugation gives E^-1 D(E Psi) = D Psi + i c (D W) Psi; for P_kappa = -i D - kappa (D W), E^-1 P_kappa (E Psi) = P_{kappa - c} Psi, and for D W != 0 the conjugated operator equals -i D for all Psi iff c = kappa (= theta - theta_Pi). For every shift kappa and multiplication operator a, P_kappa(a Psi) - a P_kappa Psi = -i (D a) Psi. D(E Psi) = 0 iff D Psi + i c (D W) Psi = 0 (EQ-13 vs EQ-14 with c = -(theta - theta_Pi)). For a bijection U of configurations with W(U a) = W a + 1 (real W), W(U^n a) = W a + n, and Psi(U^n a) = e^{i n theta} Psi(a) for all n : Z iff a |-> e^{-i theta W a} Psi(a) is U-invariant. Sorry-free, standard axioms only. IsPhase is satisfiable non-trivially: exp(i c X) in C[[X]] with the formal derivative satisfies it with D X = 1 (isPhase_powerSeries). Statuses: Ai:2024vfa#EQ-08, #EQ-10, #EQ-12, #EQ-13, #EQ-14 and Ai:2024cnp#EQ-16 partially_proved. Functional derivatives, the Yang-Mills Hamiltonian, W, B and delta W/delta A = g B/(8 pi^2) are not constructed; exp(i c W) is assumed via IsPhase.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_38.lean",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024vfa/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 11,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 158,
+  "created_at": "2026-12-15T08:12:17Z"
+}
