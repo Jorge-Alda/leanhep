@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-15T08:06:28Z`
+- **Last Generated:** `2026-12-15T08:21:12Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -15,9 +15,9 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Explicit Physical Assumptions (`ASSUMP`) | 28 |
 | Validity Limits (`LIMIT`) | 19 |
 | Formal Claims, Definitions & Extensions | 24 |
-| Proved / Partially Proved Claims (Pending Audit) | 17 |
+| Proved / Partially Proved Claims (Pending Audit) | 18 |
 | Adversarially Audited / Extended Claims | 6 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `7 / 2 / 0 / 68` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `7 / 3 / 0 / 68` |
 
 ## 2. Locked Literature Sources
 
@@ -91,7 +91,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `Ai:2024cnp#DEF-03` | `definition` | [Ai:2024cnp (`reply_to_recents.tex:L89-L91`)](literature/Ai_2024cnp/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024cnp#CLAIM-03` | `claim` | [Ai:2024cnp (`reply_to_recents.tex:L92-L92`)](literature/Ai_2024cnp/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024cnp#CLAIM-04` | `claim` | [Ai:2024cnp (`reply_to_recents.tex:L101-L101`)](literature/Ai_2024cnp/claims.yaml) | `Ai:2024cnp#ASSUMP-07`, `Ai:2024cnp#LIMIT-06` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
-| `Ai:2024cnp#CLAIM-05` | `claim` | [Ai:2024cnp (`reply_to_recents.tex:L159-L159`)](literature/Ai_2024cnp/claims.yaml) | `Ai:2024cnp#ASSUMP-07`, `Ai:2024cnp#ASSUMP-09`, `Ai:2024cnp#LIMIT-08` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
+| `Ai:2024cnp#CLAIM-05` | `claim` | [Ai:2024cnp (`reply_to_recents.tex:L159-L159`)](literature/Ai_2024cnp/claims.yaml) | `Ai:2024cnp#ASSUMP-07`, `Ai:2024cnp#ASSUMP-09`, `Ai:2024cnp#LIMIT-08` | [`liftedDisplacements_eq`](../../LeanHEP/Topics/StrongCP/Extensions/T001_40.lean#L91)<br>[`lifted_displacements_differ`](../../LeanHEP/Topics/StrongCP/Extensions/T001_40.lean#L109)<br>[`lifts_differ_by_const`](../../LeanHEP/Topics/StrongCP/Extensions/T001_40.lean#L147)<br>[`integral_deriv_mem_windingCoset`](../../LeanHEP/Topics/StrongCP/Extensions/T001_40.lean#L223)<br>[`fluxWindings_eq_univ`](../../LeanHEP/Topics/StrongCP/Extensions/T001_40.lean#L212)<br>[`freeDisplacements_eq_univ`](../../LeanHEP/Topics/StrongCP/Extensions/T001_40.lean#L196) | 🌗 Partially Proved | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024cnp#EQ-16` | `equation` | [Ai:2024cnp (`reply_to_recents.tex:L120-L123`)](literature/Ai_2024cnp/claims.yaml) | — | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024cnp#EQ-17` | `equation` | [Ai:2024cnp (`reply_to_recents.tex:L125-L129`)](literature/Ai_2024cnp/claims.yaml) | `Ai:2024cnp#ASSUMP-08`, `Ai:2024cnp#ASSUMP-09` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2024cnp#EQ-18` | `equation` | [Ai:2024cnp (`reply_to_recents.tex:L131-L134`)](literature/Ai_2024cnp/claims.yaml) | `Ai:2024cnp#ASSUMP-08`, `Ai:2024cnp#ASSUMP-09` | — | 📄 Extracted | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
@@ -199,6 +199,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`R001-33`](tasks/R001-33.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-33.yaml`](reviews/R001-33.yaml) | — |
 | [`R001-36`](tasks/R001-36.yaml) | `review` | `micro` | ⚪ Open | [`R001-36.yaml`](reviews/R001-36.yaml), [`R001_36.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_36.lean) | — |
 | [`R001-39`](tasks/R001-39.yaml) | `review` | `micro` | ⚪ Open | [`R001-39.yaml`](reviews/R001-39.yaml), [`R001_39.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_39.lean) | — |
+| [`R001-40`](tasks/R001-40.yaml) | `review` | `micro` | ⚪ Open | [`R001-40.yaml`](reviews/R001-40.yaml), [`R001_40.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_40.lean) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
 | [`T001-02`](tasks/T001-02.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
 | [`T001-03`](tasks/T001-03.yaml) | `literature` | `standard` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
@@ -238,7 +239,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-37`](tasks/T001-37.yaml) | `extension` | `standard` | ⚪ Open | [`T001_37.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_37.lean), [`claims.yaml`](literature/Ai_2022htq/claims.yaml), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
 | [`T001-38`](tasks/T001-38.yaml) | `extension` | `micro` | ⚪ Open | [`T001_38.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_38.lean), [`claims.yaml`](literature/Ai_2024vfa/claims.yaml), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
 | [`T001-39`](tasks/T001-39.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T001_39.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_39.lean), [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
-| [`T001-40`](tasks/T001-40.yaml) | `extension` | `micro` | ⚪ Open | [`T001_40.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_40.lean), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
+| [`T001-40`](tasks/T001-40.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T001_40.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_40.lean), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
 
 ## 5. Independent Adversarial Reviews
 
@@ -297,6 +298,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-15T07:44:55Z` | `T001-40` | `extension` | `complete` | @arossia94 | `claude-opus-5-5` (`unknown`) | Formalized the rotor side of Ai:2024cnp#CLAIM-05 (reply_to_recents.tex:L159) in Extensions/T001_40.lean, with circle angles in Real.Angle. For ti < tf, the displacements gamma(tf) - gamma(ti) of real paths continuous on [ti, tf] whose endpoints reduce to phi_i, phi_f mod 2 pi are exactly phi_f - phi_i + 2 pi Z (liftedDisplacements_eq); the inclusion uses only the endpoint conditions. Any two such displacements differ by 2 pi m, and distinct coset elements are at least 2 pi apart. Two lifts of the same circle path, both continuous on [ti, tf], differ by one constant in 2 pi Z (lifts_differ_by_const, via the intermediate value theorem). For a C^1 lift with fixed circle endpoints, the integral of gamma' over [ti, tf] lies in the coset. Contrast (1D toy model): for ti != tf, without the endpoint constraint every real number is a displacement and every real number is the integral of a continuous density; with fixed circle endpoints plus an arbitrary real boundary flux, the total takes every real value; the coset is a proper subset of R. Sorry-free, standard axioms only. CLAIM-05 marked partially_proved: the Yang-Mills side is only a toy model, and ASSUMP-07, ASSUMP-09 and LIMIT-08 are not formalized. |
 | `2026-12-15T07:38:37Z` | `T001-36` | `extension` | `complete` | @arossia94 | `claude-opus-5-5` (`unknown`) | Classified all multiplicative sector weights f : Z -> C, f(k+l) = f(k) f(l), in Extensions/T001_36.lean (Ai:2024cnp#EQ-10, #ASSUMP-05). Each solution is identically zero or c^k with c != 0, equivalently exp(i k theta) with complex theta (sectorMultiplicative_iff, sectorMultiplicative_iff_exists_complex_angle). Multiplicativity plus \|f(k)\| = 1 for all k holds iff f(k) = exp(i k theta) with real theta, unique modulo 2 pi (multiplicative_unit_iff_exists_real_angle, exp_phase_eq_iff_angle). For multiplicative f, \|f(k0)\| = 1 at a single k0 != 0 already gives unit modulus everywhere and forces f(0) = 1; for f not identically zero, unit modulus is equivalent to boundedness on Z. Dropping ASSUMP-05: 2^k and (r e^{i phi})^k with r > 0, r != 1 are multiplicative but not unit-modulus, and 2^k has \|f(0)\| = 1, so k0 = 0 does not suffice. Sorry-free, standard axioms only. EQ-10 marked partially_proved: the classification and the unit-modulus characterization are proved, but the printed implication needs ASSUMP-05 added and ASSUMP-04 (cluster decomposition) is not formalized; ASSUMP-05 is marked encoded_as_hypothesis. |
 | `2026-12-15T07:37:48Z` | `T001-39` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`max`) | Prove invariance of the Gauss-law joint kernel under a commuting Hamiltonian, its polynomials and a supplied commuting evolution. For Q = G − S, characterize preservation of ker G by commutation with S on that kernel and exhibit a counterexample on ℂ² when the surface term is present. |
 | `2026-12-14T22:53:09Z` | `R001-29` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on T001-29] Certified T001-29 (periodic SU(2) Pauli-matrix counterexample, exact-form transgression, and periodic face cancellation in Extensions/T001_29.lean). All theorems are sorry-free with standard axioms only, accurately establishing the -1/2 non-integer shift under the mixed convention vs 0 under the consistent transition convention, plus periodic_shift under explicit smoothness, invertibility, mixed-partial, integrability, and face-matching hypotheses. Matches the locked Stage-1 back-translation, keeps Ai:2024vfa#EQ-06/#CLAIM-01 honestly partially_proved, and passes convention-separation, positive-volume non-vacuity, and scaling witnesses in R001_29.lean. |
@@ -321,4 +323,3 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `2026-12-14T18:45:27Z` | `T001-32` | `extension` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Integrate the given Dirac and smooth terms on closed windows and recover the full finite-time formula for arbitrary endpoint displacement. |
 | `2026-12-14T18:45:22Z` | `T001-31` | `extension` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Prove the outer limit under sectorwise convergence and eventual phase nonvanishing, with irrational and even-denominator cases and the strict cutoff translation. |
 | `2026-12-14T18:45:17Z` | `T001-26` | `extension` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Classify zero-volume normalization for nontrivial summable convolution models and construct the parity-even half-circle sinc counterexample. |
-| `2026-12-14T18:45:11Z` | `T001-25` | `extension` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | Extract the printed large-N_c equation and prove the local phase shift, invariant sign and stationary quadratic potential, with corrected working-copy LaTeX. |
