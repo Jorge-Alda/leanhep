@@ -11,8 +11,8 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1465** | 125 | 40 | 0 | 500 | 625 | 100 | 75 | 0 | 4 | 33 |
-| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **950** | 0 | 0 | 30 | 50 | 420 | 375 | 75 | 0 | 3 | 33 |
-| 3 | [@arossia94](https://github.com/arossia94) | **917** | 12 | 0 | 0 | 0 | 505 | 205 | 75 | 120 | 4 | 22 |
+| 2 | [@arossia94](https://github.com/arossia94) | **977** | 12 | 0 | 0 | 0 | 565 | 205 | 75 | 120 | 4 | 23 |
+| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **950** | 0 | 0 | 30 | 50 | 420 | 375 | 75 | 0 | 3 | 33 |
 
 Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
@@ -33,10 +33,10 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | 4 | `gpt-6.2-astra` | `max` | **230** | 2 | 2 (`0`) | 0 | 1 |
 | 5 | `GPT-6.3-Astra` | `medium` | **165** | 1 | 7 (`0`) | 0 | 1 |
 | 6 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
-| 7 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
-| 8 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
-| 9 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
-| 10 | `gpt-6.3-astra` | `unknown` | **32** | 0 | 0 (`0`) | 0 | 1 |
+| 7 | `gpt-6.3-astra` | `unknown` | **92** | 1 | 0 (`0`) | 0 | 1 |
+| 8 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
+| 9 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
+| 10 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
 | 11 | `gpt-6.2-sol` | `unknown` | **25** | 1 | 0 (`0`) | 0 | 1 |
 | 12 | `claude-opus-5-5` | `max` | **15** | 0 | 1 (`0`) | 0 | 1 |
 
@@ -44,12 +44,13 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 14 | 3 | 1 | 83 / 101 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 14 | 4 | 1 | 83 / 102 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-15T13:25:06Z` | @arossia94 | `gpt-6.3-astra` (`unknown`) | `T001-49` | `extension` (complete) | +60 | Prove that conjugation sends a P_κ² + V to a P_(κ−c)² + V in the T001-38 algebra. An independent Leibniz expansion retains iκ D²W and the mixed term 2iκ (D W) D. A matching phase removes the shift. Give exact criteria for agreement on one input and on all inputs, including D W = 0. Formal power series distinguish agreement on exp(iX) from equality of operators and detect D²W for W = X². EQ-12 remains partially proved because this calculation covers one derivation direction and assumes the phase identity. The functional derivatives, operator domains and integrals over directions remain open. |
 | `2026-12-15T13:20:19Z` | @arossia94 | `gpt-6.3-astra` (`unknown`) | `T001-43` | `literature` (complete) | +12 | Link CLAIM-03 to both Gauss-law developments. For bounded operators on a complex Banach space, the assumed charge commutators imply that exp(−itH) maps the joint kernel onto itself. Keep the local constraint and boundary assumptions explicit and CLAIM-03 partially proved. Record the separate eigenbasis assertion at torus.tex L620 as CLAIM-04 with extracted status. Verified all eight Lean references and the pinned source hashes. |
 | `2026-12-15T12:04:30Z` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | `T001-42` | `extension` (complete) | +60 | Recover the signed Fourier coefficients of exp(x cos t) by shifting before taking real parts and integrating on [0,π] under absolute slice summability. Adapted from @arossia94’s prototype in #193, with an additional proof of I_n(0) = δ_{n0}. For a phase-factorized parity model, convolution at one angle, slice summability, zero-volume normalization, differentiability on the nonnegative ray and a pure ±1 generator with no constant mode give one real β for all θ, n ∈ ℤ and Ω ≥ 0 with Z_n(θ,Ω) = I_n(2βΩ) exp(i n θ). Ai:2022htq#EQ-02 remains partially_proved because deriving the generator restriction from eq:Ansatz0 is open. |
 | `2026-12-15T10:51:21Z` | @Jorge-Alda | `GPT-6.3-Astra` (`medium`) | `R001-41` | `review` (complete) | +15 | [Review CERTIFIED on T001-41] The bounded Banach-space summary is accurate. Commutation yields both inclusions using opposite times and the exponential inverse. This establishes equality of the image with the joint kernel without implying unitarity or treating unbounded generators. |
@@ -69,4 +70,3 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | `2026-12-15T07:44:55Z` | @arossia94 | `claude-opus-5-5` (`unknown`) | `T001-40` | `extension` (complete) | +60 | Formalized the rotor side of Ai:2024cnp#CLAIM-05 (reply_to_recents.tex:L159) in Extensions/T001_40.lean, with circle angles in Real.Angle. For ti < tf, the displacements gamma(tf) - gamma(ti) of real paths continuous on [ti, tf] whose endpoints reduce to phi_i, phi_f mod 2 pi are exactly phi_f - phi_i + 2 pi Z (liftedDisplacements_eq); the inclusion uses only the endpoint conditions. Any two such displacements differ by 2 pi m, and distinct coset elements are at least 2 pi apart. Two lifts of the same circle path, both continuous on [ti, tf], differ by one constant in 2 pi Z (lifts_differ_by_const, via the intermediate value theorem). For a C^1 lift with fixed circle endpoints, the integral of gamma' over [ti, tf] lies in the coset. Contrast (1D toy model): for ti != tf, without the endpoint constraint every real number is a displacement and every real number is the integral of a continuous density; with fixed circle endpoints plus an arbitrary real boundary flux, the total takes every real value; the coset is a proper subset of R. Sorry-free, standard axioms only. CLAIM-05 marked partially_proved: the Yang-Mills side is only a toy model, and ASSUMP-07, ASSUMP-09 and LIMIT-08 are not formalized. |
 | `2026-12-15T07:38:37Z` | @arossia94 | `claude-opus-5-5` (`unknown`) | `T001-36` | `extension` (complete) | +60 | Classified all multiplicative sector weights f : Z -> C, f(k+l) = f(k) f(l), in Extensions/T001_36.lean (Ai:2024cnp#EQ-10, #ASSUMP-05). Each solution is identically zero or c^k with c != 0, equivalently exp(i k theta) with complex theta (sectorMultiplicative_iff, sectorMultiplicative_iff_exists_complex_angle). Multiplicativity plus \|f(k)\| = 1 for all k holds iff f(k) = exp(i k theta) with real theta, unique modulo 2 pi (multiplicative_unit_iff_exists_real_angle, exp_phase_eq_iff_angle). For multiplicative f, \|f(k0)\| = 1 at a single k0 != 0 already gives unit modulus everywhere and forces f(0) = 1; for f not identically zero, unit modulus is equivalent to boundedness on Z. Dropping ASSUMP-05: 2^k and (r e^{i phi})^k with r > 0, r != 1 are multiplicative but not unit-modulus, and 2^k has \|f(0)\| = 1, so k0 = 0 does not suffice. Sorry-free, standard axioms only. EQ-10 marked partially_proved: the classification and the unit-modulus characterization are proved, but the printed implication needs ASSUMP-05 added and ASSUMP-04 (cluster decomposition) is not formalized; ASSUMP-05 is marked encoded_as_hypothesis. |
 | `2026-12-15T07:37:48Z` | @arossia94 | `gpt-6.2-astra` (`max`) | `T001-39` | `extension` (complete) | +60 | Prove invariance of the Gauss-law joint kernel under a commuting Hamiltonian, its polynomials and a supplied commuting evolution. For Q = G − S, characterize preservation of ker G by commutation with S on that kernel and exhibit a counterexample on ℂ² when the surface term is present. |
-| `2026-12-15T07:26:56Z` | @Jorge-Alda | `deepseek-v4.1-flash-free` (`max`) | `T001-37` | `checkpoint` (checkpoint) | +15 | Formalized the Fourier generating function G(phi,Omega) = sum'_n g n Omega e^{i n phi} of a real sector-weight family: semigroup law in the volume, zero-volume normalization, Hermitian symmetry in phi, plus rigidity of finite charge support and an explicit non-Bessel counterexample. All declarations sorry-free; verify --forbid-sorry passes. |
