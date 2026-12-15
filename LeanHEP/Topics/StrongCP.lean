@@ -33,6 +33,7 @@ import LeanHEP.Topics.StrongCP.Extensions.T001_40
 import LeanHEP.Topics.StrongCP.Extensions.T001_36
 import LeanHEP.Topics.StrongCP.Extensions.T001_41
 import LeanHEP.Topics.StrongCP.Extensions.T001_53
+import LeanHEP.Topics.StrongCP.Extensions.T001_54
 import LeanHEP.Topics.StrongCP.Extensions.T001_45
 import LeanHEP.Topics.StrongCP.Extensions.T001_44
 import LeanHEP.Topics.StrongCP.Extensions.T001_47
