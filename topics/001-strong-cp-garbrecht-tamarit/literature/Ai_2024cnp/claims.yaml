@@ -584,6 +584,10 @@ items:
         declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.const_two_cancellable_not_multiplicative
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_48.lean
         declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.const_neg_one_cancellable_unit_not_exp
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_48.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_48.flat_test
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_48.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_48.regular_test
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -599,7 +603,10 @@ items:
       T001-48 (LeanHEP/Topics/StrongCP/Extensions/T001_48.lean) classifies all integer weights f : Z -> C
       compatible with finite-support algebraic cluster cancellation of the ratio
       (sum f(n+m) a(n) b(m) O(n)) / (sum f(n+m) a(n) b(m)) across all finitely supported b with nonzero
-      denominator: f satisfies this iff f = 0 (vacuously) or f(k) = c0 * r^k with c0, r != 0. Normalization
+      denominator. This holds exactly for f = 0 (vacuously) or f(k) = c0 * r^k with c0, r != 0.
+      For a = c δ₀ + δₙ and b = δₘ the denominator is c f(m) + f(n+m). A nonzero slope excludes
+      only one coefficient per test. If both values vanish, no c works for that test. R001-48
+      checks both the flat zero case and admissible ratios for alternating weights. Normalization
       f(0) = 1 bridges to nonzero SectorMultiplicative (f = 2 is cancellable but not multiplicative; f = -1
       is cancellable and unit-modulus but not exp(i k theta)), and adding unit modulus or boundedness recovers
       f(k) = exp(i k theta) with real theta via T001-36. Status remains partially_proved: T001-48 isolates the

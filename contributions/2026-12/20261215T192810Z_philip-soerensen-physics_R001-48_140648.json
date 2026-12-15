@@ -1,0 +1,27 @@
+{
+  "id": "20261215T192810Z_philip-soerensen-physics_R001-48_140648",
+  "task_id": "R001-48",
+  "reviewed_task_id": "T001-48",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-48] The finite classification is sound. I corrected a scope error in item 1 of T001_48.lean and the EQ-10 notes. For a fixed two-point test, c f(m) + f(n+m) can vanish for every c. The proof uses nonzero slopes or a separately verified nonzero constant. The conclusion about real phases still requires the stated normalization and modulus or boundedness conditions. Review effort was Ultra.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-48.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_48.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 5,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 226,
+  "created_at": "2026-12-15T19:28:10Z"
+}
