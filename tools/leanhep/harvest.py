@@ -112,7 +112,7 @@ _TOKEN_RE = re.compile(
     r"(?P<sec>^\s*(?:noncomputable\s+)?section(?:\s+(?P<sec_name>[A-Za-z0-9_.']+))?\s*$)|"
     r"(?P<end>^\s*end(?:\s+(?P<end_name>[A-Za-z0-9_.']+))?\s*$)|"
     r"(?P<decl>^\s*(?:@\[[^\]]*\]\s*)*(?:private\s+|protected\s+|noncomputable\s+|unsafe\s+|partial\s+)*"
-    r"(?P<decl_kind>theorem|lemma|def|abbrev|instance)\s+(?P<decl_name>[A-Za-z0-9_']+))",
+    r"(?P<decl_kind>theorem|lemma|def|abbrev|instance)\s+(?P<decl_name>[A-Za-z0-9_']+(?:\.[A-Za-z0-9_']+)*))",
     re.MULTILINE,
 )
 
@@ -175,8 +175,12 @@ def parse_lean_declarations(rel_lean_path: str) -> list[dict[str, Any]]:
         elif m.group("decl"):
             dkind = m.group("decl_kind")
             dname = m.group("decl_name")
-            ns_prefix = [p for kind, parts in scopes if kind == "namespace" for p in parts]
-            full_name = ".".join(ns_prefix + [dname]) if ns_prefix else dname
+            if dname.startswith("_root_."):
+                full_name = dname[len("_root_.") :]
+            else:
+                ns_prefix = [p for kind, parts in scopes if kind == "namespace" for p in parts]
+                full_name = ".".join(ns_prefix + [dname]) if ns_prefix else dname
+            short_name = full_name.rsplit(".", 1)[-1]
             body_start = m.start()
             body_end = tokens[idx + 1].start() if idx + 1 < len(tokens) else len(cleaned)
             snippet = cleaned[body_start:body_end]
@@ -186,7 +190,7 @@ def parse_lean_declarations(rel_lean_path: str) -> list[dict[str, Any]]:
             decls_raw.append(
                 {
                     "kind": dkind,
-                    "short_name": dname,
+                    "short_name": short_name,
                     "full_name": full_name,
                     "file": rel_lean_path,
                     "line_start": offset_to_line(body_start),

@@ -41,7 +41,7 @@ def _find_decl_line(rel_lean_path: str, decl_name: str) -> int | None:
     if not fpath.is_file():
         return None
     short_name = decl_name.rsplit(".", 1)[-1]
-    pat = re.compile(rf"\b(?:theorem|lemma|def|structure|abbrev)\s+{re.escape(short_name)}\b")
+    pat = re.compile(rf"\b(?:theorem|lemma|def|structure|abbrev)\s+(?:[A-Za-z0-9_']+\.)*{re.escape(short_name)}\b")
     for idx, line in enumerate(fpath.read_text(encoding="utf-8").splitlines(), start=1):
         if pat.search(line):
             return idx
