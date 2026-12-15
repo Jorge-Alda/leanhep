@@ -688,12 +688,22 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-04"
     formalization_status: partially_proved
-    notes: "The convolution law itself is encoded as the hypothesis structure SubvolumeConvolution (Claims/SubvolumeConvolution.lean). T001-37 derives its consequence for the Fourier generating function G(phi,Omega) = sum'_n g n Omega * exp(i n phi): multiplicativity in the volume, G(phi,Omega1+Omega2) = G(phi,Omega1) G(phi,Omega2), together with the zero-volume normalization G(phi,0)=1, using only absolute summability of the slices (genFun_add, genFun_zero). The regrouping of the double sum along the antidiagonals is isolated as tsum_diagonal. Not formalized: existence of the closed form exp(Omega h(phi)) and the identification h(phi) = 2 beta cos(phi)."
+    notes: "The convolution law itself is encoded as the hypothesis structure SubvolumeConvolution (Claims/SubvolumeConvolution.lean). T001-37 derives its consequences for the Fourier generating function G(phi,Omega) = sum'_n g n Omega * exp(i n phi): multiplicativity in the volume, G(phi,Omega1+Omega2) = G(phi,Omega1) G(phi,Omega2), together with the zero-volume normalization G(phi,0)=1, using only absolute summability of the slices (genFun_add, genFun_zero). The regrouping of the double sum along the antidiagonals is isolated as tsum_diagonal. Under differentiability of Omega |-> G(phi,Omega) on the ray, genFun_exp_form further proves the closed form G(phi,Omega) = exp(Omega * h(phi)) with h(phi) the one-sided volume derivative at Omega = 0 (genFunH), and sector parity gives G(-phi,Omega) = G(phi,Omega) and the evenness of h (genFun_even_of_parity, genFunH_even_of_parity). The Bessel identification h(phi) = 2 beta cos(phi) is proved only conditionally, given that h is a real first harmonic (first_harmonic_eq_two_beta_cos); the analyticity-to-first-harmonic step is not formalized. The end-to-end classification genFun_exp_form_cos then gives: if h is a first harmonic, then G(phi,Omega) = exp(2 beta Omega cos phi) for some real beta; the reality of h required there is derived from parity and right-differentiability at Omega = 0 (genFunH_im_eq_zero_of_parity, genFunH_conj_eq_self)."
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_37.lean
         declaration: LeanHEP.Topics.StrongCP.GenFun.genFun_add
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_37.lean
         declaration: LeanHEP.Topics.StrongCP.GenFun.tsum_diagonal
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_37.lean
+        declaration: LeanHEP.Topics.StrongCP.GenFun.genFun_exp_form
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_37.lean
+        declaration: LeanHEP.Topics.StrongCP.GenFun.genFun_even_of_parity
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_37.lean
+        declaration: LeanHEP.Topics.StrongCP.GenFun.genFunH_even_of_parity
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_37.lean
+        declaration: LeanHEP.Topics.StrongCP.GenFun.first_harmonic_eq_two_beta_cos
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_37.lean
+        declaration: LeanHEP.Topics.StrongCP.GenFun.genFun_exp_form_cos
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra

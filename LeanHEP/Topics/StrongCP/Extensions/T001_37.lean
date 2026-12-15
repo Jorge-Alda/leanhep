@@ -4,7 +4,10 @@ Released under Apache 2.0 license.
 -/
 import LeanHEP.Common.Provenance
 import LeanHEP.Topics.StrongCP.Claims.SubvolumeConvolution
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
 # Generating functions for the subvolume convolution law (`T001-37`)
@@ -29,44 +32,63 @@ of a real sector-weight family `g : ℤ → ℝ → ℝ`, the object whose close
    the double sum as the reusable lemma `tsum_diagonal`, so the analytic input is
    exactly "the slices are absolutely summable" — no regularity in `Ω` is used.
 2. **Hermitian symmetry** (`genFun_neg`), `G(-φ, Ω) = conj (G(φ, Ω))`. Note that
-   *no parity hypothesis is needed*: this holds for any real sector weights. It is
-   the algebraic content behind the evenness of `h` (an even `h` corresponds to a
-   real, hence `φ`-even, `G`).
-3. **Rigidity of finite charge support** (`eq_zero_of_finite_support`). If `g`
+   *no parity hypothesis is needed*: this holds for any real sector weights.
+3. **Exponential form** (`genFun_exp_form`). If `Ω ↦ G(φ, Ω)` is differentiable on
+   the ray `Ω ≥ 0`, then `G(φ, Ω) = exp(Ω · h(φ))`, where
+   `h(φ) := ∂_Ω G(φ, Ω)|_{Ω=0}` is the one-sided volume derivative (`genFunH`).
+   The proof is the one-sided ODE-uniqueness argument isolated as the general
+   lemma `eq_exp_of_mul`: for continuous multiplicative `F` on the ray with
+   `F 0 = 1`, the function `Ω ↦ F(Ω) exp(-Ω F'(0))` has vanishing derivative on
+   `[0, ∞)`, hence is constant by the mean value theorem.
+4. **Evenness and reality of `h`.** Sector parity allows the Fourier series to be
+   reindexed by `n ↦ -n`, so `G(-φ, Ω) = G(φ, Ω)` (`genFun_even_of_parity`) and
+   `G(φ, Ω)` is fixed by complex conjugation (`genFun_im_eq_zero_of_parity`).
+   Consequently `h(-φ) = h(φ)`: the classification function is **even**
+   (`genFunH_even_of_parity`), with no differentiability hypothesis needed. If in
+   addition `Ω ↦ G(φ, Ω)` is right-differentiable at `Ω = 0`, then `h(φ)` is
+   **real**, `conj (h φ) = h φ` (`genFunH_im_eq_zero_of_parity`,
+   `genFunH_conj_eq_self`): composing the derivative with `Complex.imCLM` and using
+   the pointwise reality of `G` gives a function with vanishing derivative on the ray.
+5. **Rigidity of finite charge support** (`eq_zero_of_finite_support`). If `g`
    vanishes outside `{0, ±1}`, then every charged sector vanishes: the model is
    purely diagonal. The mechanism is the `Δn = 2` convolution channel `1 + 1 = 2`,
    whose only surviving contribution is `g 1 Ω₁ · g 1 Ω₂`; hence `(g 1 Ω)² = 0`.
    Consequently `G(φ, Ω) = g 0 Ω` is `φ`-independent, so `h` is constant.
-4. **Explicit non-Bessel counterexample** (`diagModel`). The diagonal family
+6. **Explicit non-Bessel counterexample** (`diagModel`). The diagonal family
    `n Ω ↦ if n = 0 then e^{cΩ} else 0` satisfies subvolume convolution, sector
    parity, the zero-volume normalization, and absolute summability, with
    `G(φ, Ω) = e^{cΩ}` — i.e. `h ≡ c`. By `const_not_single_harmonic`, a nonzero
    constant is *not* of the printed single-harmonic form `h(φ) = 2β cos φ`.
    Hence the classification hypotheses alone do **not** select the modified-Bessel
    generating function.
+7. **First-harmonic classification** (`first_harmonic_eq_two_beta_cos`). A function
+   of the shape `h(φ) = A e^{iφ} + B e^{-iφ}` that is real and even is necessarily
+   of the printed single-harmonic form `h(φ) = 2β cos φ` with `β = Re A`. This is
+   the algebraic half of the classification: it shows that the *only* extra input
+   needed beyond (3) and (4) is that `h` has no harmonics of order `≥ 2`.
+8. **End-to-end classification** (`genFun_exp_form_cos`). Composing (3), (4) and
+   (7): under subvolume convolution, absolute slice summability, the zero-volume
+   normalization, sector parity, right-differentiability in `Ω`, and the
+   **first-harmonic hypothesis** `h(φ) = A e^{iφ} + B e^{-iφ}`, there is a real `β`
+   with `G(φ, Ω) = exp(2 β Ω cos φ)` for all `Ω ≥ 0`. That is precisely the
+   generating function whose Bessel coefficients reproduce `Ai:2022htq#EQ-02`.
 
 ## What is *not* proved here (explicitly out of scope)
 
-- **Existence of the exponential form** `G(φ, Ω) = exp(Ω · h(φ))` from continuity
-  of `G(φ, ·)` on `[0, ∞)`. The missing step is the standard argument that a
-  continuous multiplicative map `[0, ∞) → ℂ*` with `F(0) = 1` is `F(Ω) = exp(Ω c)`;
-  in this file `F` is only known to be multiplicative on `[0, ∞)` (one-sided), so
-  the required tool is an ODE/`HasDerivWithinAt` uniqueness argument on the ray,
-  together with the nonvanishing of `F` (which follows from multiplicativity and
-  continuity but is not formalized here).
-- **Evenness of `h`**, which follows from (2) once the exponential form and the
-  reality of `G(φ, ·)` are available.
-- **The classification step** `G(φ, Ω) = exp(2βΩ cos φ)`. Combining (3) with the
+- **Derivation of the first-harmonic shape** `h(φ) = A e^{iφ} + B e^{-iφ}` from the
   paper's analyticity input (`eq:Ansatz0`, `CP_proceedings_arxiv.tex:L142-L145`,
-  `ĝ_Δn(Ω) = Ω^{|Δn|} f_{|Δn|}(Ω²)` with `f_{|Δn|}(0) ≠ 0`) requires term-wise
-  differentiation of the series in `Ω` at `Ω = 0`: the ansatz makes the `Ω`-order-`0`
-  and order-`≥2` sectors contribute nothing to `∂_Ω G|_{Ω=0}`, leaving
-  `h(φ) = f_1(0) e^{iφ} + f_{-1}(0) e^{-iφ} = 2β cos φ` with `β = f_1(0)`. The
-  hypothesis that licenses the swap `∂_Ω ∑' = ∑' ∂_Ω` (uniform convergence of the
-  differentiated series) is a genuinely extra analytic assumption, which the present
-  file therefore does not smuggle in; the rigidity result (3) is the purely
-  algebraic shadow of the same phenomenon (any `φ`-dependence of `h` needs charge
-  transport beyond `{0, ±1}`).
+  `ĝ_Δn(Ω) = Ω^{|Δn|} f_{|Δn|}(Ω²)` with `f_{|Δn|}(0) ≠ 0`). This requires
+  term-wise differentiation of the series in `Ω` at `Ω = 0`: the ansatz makes the
+  `Ω`-order-`0` and order-`≥2` sectors contribute nothing to `∂_Ω G|_{Ω=0}`,
+  leaving `h(φ) = f_1(0) e^{iφ} + f_{-1}(0) e^{-iφ}`. The hypothesis that licenses
+  the swap `∂_Ω ∑' = ∑' ∂_Ω` (uniform convergence of the differentiated series) is
+  a genuinely extra analytic assumption, which the present file therefore does not
+  smuggle in: it is carried as an explicit hypothesis of `genFun_exp_form_cos`.
+  Combined with (7), that step completes the derivation of `h(φ) = 2β cos φ` with
+  `β = f_1(0)`.
+- **The Bessel identity itself**, `Z_Δn(Ω) = I_Δn(2 β Ω) e^{i θ̄ Δn}`: the module
+  modifies the exponential into `exp(2 β Ω cos φ)`, whose Fourier coefficients are
+  the modified Bessel functions, but no Bessel function is introduced here.
 
 - **Inspire Key:** `Ai:2024cnp` (`arXiv:2404.16026v2`), `Ai:2022htq` (`arXiv:2205.15093v1`)
 - **LaTeX Source:** `cpconservation.tex:L644-L646` (`Ai:2024cnp#EQ-14`),
@@ -150,6 +172,88 @@ lemma tsum_convolution {w : ℝ → ℤ → ℂ}
     ← tsum_diagonal (F := fun k m => w Ω₁ k * w Ω₂ m) hprod]
   exact tsum_congr fun n => (hconv n h₁ h₂).symm
 
+/-- **Exponential form of a multiplicative function on the ray.** If `F : ℝ → ℂ` is
+multiplicative on `Ω ≥ 0`, normalized by `F 0 = 1`, and right-differentiable on the
+ray, then `F Ω = exp(Ω c)` with `c = ∂_Ω F|_{Ω=0}`. The proof differentiates the
+multiplicativity relation to get the ODE `F' = c F` on the ray, shows that
+`Ω ↦ F Ω · exp(-Ω c)` has vanishing right derivative, and concludes by the mean
+value theorem on the convex set `[0, ∞)`. -/
+theorem eq_exp_of_mul {F : ℝ → ℂ}
+    (hmul : ∀ a b : ℝ, 0 ≤ a → 0 ≤ b → F (a + b) = F a * F b)
+    (hF0 : F 0 = 1)
+    (hdiff : ∀ x : ℝ, 0 ≤ x → DifferentiableWithinAt ℝ F (Set.Ici 0) x) :
+    ∀ Ω : ℝ, 0 ≤ Ω → F Ω = Complex.exp ((Ω : ℂ) * derivWithin F (Set.Ici 0) 0) := by
+  intro Ω hΩ
+  set c : ℂ := derivWithin F (Set.Ici 0) 0 with hc
+  have hxs : UniqueDiffWithinAt ℝ (Set.Ici (0 : ℝ)) 0 :=
+    uniqueDiffOn_Ici 0 0 Set.self_mem_Ici
+  -- Step 1: the right derivative of `F` at `x ≥ 0` is `F x * c`.
+  have hderiv : ∀ x : ℝ, 0 ≤ x → HasDerivWithinAt F (F x * c) (Set.Ici 0) x := by
+    intro x hx
+    have hcomp : HasDerivWithinAt (fun t : ℝ => F (x + t)) (derivWithin F (Set.Ici 0) x)
+        (Set.Ici 0) 0 := by
+      have hinner : HasDerivWithinAt (fun t : ℝ => x + t) 1 (Set.Ici 0) 0 :=
+        (hasDerivAt_id (0 : ℝ)).const_add x |>.hasDerivWithinAt
+      have hst : Set.MapsTo (fun t : ℝ => x + t) (Set.Ici 0) (Set.Ici 0) :=
+        fun t ht => add_nonneg hx ht
+      have h := (hdiff x hx).hasDerivWithinAt.scomp_of_eq 0 (y := x) hinner hst (by simp)
+      rw [one_smul] at h
+      exact h
+    have hconst : HasDerivWithinAt (fun t : ℝ => F x * F t) (F x * c) (Set.Ici 0) 0 := by
+      have h0 : HasDerivWithinAt F c (Set.Ici 0) 0 := by
+        simpa [hc] using (hdiff 0 le_rfl).hasDerivWithinAt
+      simpa using h0.const_mul (F x)
+    have hcongr : derivWithin (fun t : ℝ => F (x + t)) (Set.Ici 0) 0 =
+        derivWithin (fun t : ℝ => F x * F t) (Set.Ici 0) 0 :=
+      derivWithin_congr (fun t ht => hmul x t hx ht) (by rw [add_zero, hF0, mul_one])
+    have h1 : derivWithin (fun t : ℝ => F (x + t)) (Set.Ici 0) 0 =
+        derivWithin F (Set.Ici 0) x := hcomp.derivWithin hxs
+    have h2 : derivWithin (fun t : ℝ => F x * F t) (Set.Ici 0) 0 = F x * c :=
+      hconst.derivWithin hxs
+    have hval : derivWithin F (Set.Ici 0) x = F x * c := by
+      rw [← h1, hcongr, h2]
+    simpa [hval] using (hdiff x hx).hasDerivWithinAt
+  -- Step 2: `P Ω = F Ω * exp (Ω * (-c))` has vanishing right derivative.
+  set P : ℝ → ℂ := F * fun Ω : ℝ => Complex.exp ((Ω : ℂ) * (-c)) with hPdef
+  have hP : ∀ x : ℝ, 0 ≤ x → HasDerivWithinAt P 0 (Set.Ici 0) x := by
+    intro x hx
+    have hE : HasDerivWithinAt (fun Ω : ℝ => Complex.exp ((Ω : ℂ) * (-c)))
+        (Complex.exp ((x : ℂ) * (-c)) * (-c)) (Set.Ici 0) x := by
+      have hinner : HasDerivAt (fun Ω : ℝ => (Ω : ℂ) * (-c)) (-c) x := by
+        have := (Complex.ofRealCLM.hasDerivAt (x := x)).mul_const (-c)
+        simpa using this
+      exact ((Complex.hasDerivAt_exp ((x : ℂ) * (-c))).comp x hinner).hasDerivWithinAt
+    have h := (hderiv x hx).mul hE
+    have hzero : (F x * c) * Complex.exp ((x : ℂ) * (-c)) +
+        F x * (Complex.exp ((x : ℂ) * (-c)) * (-c)) = 0 := by ring
+    rw [hzero] at h
+    simpa [hPdef] using h
+  -- Step 3: `P` is constant on the ray by the mean value theorem.
+  have hPconst : P Ω = 1 := by
+    have hdiffP : DifferentiableOn ℝ P (Set.Ici 0) := fun x hx => (hP x hx).differentiableWithinAt
+    have hzeroP : ∀ x ∈ Set.Ici (0 : ℝ), fderivWithin ℝ P (Set.Ici 0) x = 0 := by
+      intro x hx
+      have hd : derivWithin P (Set.Ici 0) x = 0 :=
+        (hP x hx).derivWithin (uniqueDiffOn_Ici 0 x hx)
+      rw [← toSpanSingleton_derivWithin, hd]
+      exact ContinuousLinearMap.toSpanSingleton_zero ℝ
+    have h := (convex_Ici (0 : ℝ)).is_const_of_fderivWithin_eq_zero (𝕜 := ℝ)
+      hdiffP hzeroP hΩ Set.self_mem_Ici
+    rw [h]
+    simp [hPdef, hF0]
+  -- Step 4: solve for `F Ω`.
+  have hPΩ : F Ω * Complex.exp ((Ω : ℂ) * (-c)) = 1 := by
+    simpa [hPdef, Pi.mul_apply] using hPconst
+  have hexp : Complex.exp ((Ω : ℂ) * (-c)) * Complex.exp ((Ω : ℂ) * c) = 1 := by
+    rw [← Complex.exp_add]
+    have : (Ω : ℂ) * (-c) + (Ω : ℂ) * c = 0 := by ring
+    rw [this, Complex.exp_zero]
+  calc F Ω = F Ω * (Complex.exp ((Ω : ℂ) * (-c)) * Complex.exp ((Ω : ℂ) * c)) := by
+        rw [hexp, mul_one]
+    _ = (F Ω * Complex.exp ((Ω : ℂ) * (-c))) * Complex.exp ((Ω : ℂ) * c) := by ring
+    _ = 1 * Complex.exp ((Ω : ℂ) * c) := by rw [hPΩ]
+    _ = Complex.exp ((Ω : ℂ) * c) := one_mul _
+
 /-- **Zero-volume normalization of the generating function:** `G(φ, 0) = 1`. -/
 theorem genFun_zero (g : ℤ → ℝ → ℝ)
     (hnorm : ∀ n : ℤ, g n 0 = if n = 0 then 1 else 0) (φ : ℝ) :
@@ -192,6 +296,28 @@ theorem genFun_add (g : ℤ → ℝ → ℝ) (hconv : SubvolumeConvolution g)
     rw [← Complex.ofReal_tsum]
     rw [hconv.convolution n Ω₁ Ω₂ h₁' h₂']
 
+/-- The **classification function** `h(φ)` of the Fourier generating function: the
+one-sided volume derivative `∂_Ω G(φ, Ω)` at `Ω = 0`. This is the object that
+`genFun_exp_form` identifies as the exponent of `G`, and `genFunH_even_of_parity`
+shows to be even in `φ`. -/
+noncomputable def genFunH (g : ℤ → ℝ → ℝ) (φ : ℝ) : ℂ :=
+  derivWithin (fun Ω : ℝ => genFun g φ Ω) (Set.Ici 0) 0
+
+/-- **Exponential form of the generating function.** If `Ω ↦ G(φ, Ω)` is
+differentiable on the ray `Ω ≥ 0`, then `G(φ, Ω) = exp(Ω h(φ))` with
+`h(φ) = ∂_Ω G(φ, Ω)|_{Ω=0}`. This is the closed form whose modified-Bessel
+specialization is `Ai:2022htq#EQ-02`. -/
+theorem genFun_exp_form (g : ℤ → ℝ → ℝ) (hconv : SubvolumeConvolution g)
+    (hsum : ∀ Ω : ℝ, 0 ≤ Ω → Summable fun n : ℤ => ‖g n Ω‖)
+    (hnorm : ∀ n : ℤ, g n 0 = if n = 0 then 1 else 0) (φ : ℝ)
+    (hreg : ∀ Ω : ℝ, 0 ≤ Ω →
+      DifferentiableWithinAt ℝ (fun Ω : ℝ => genFun g φ Ω) (Set.Ici 0) Ω)
+    {Ω : ℝ} (hΩ : 0 ≤ Ω) :
+    genFun g φ Ω = Complex.exp ((Ω : ℂ) * genFunH g φ) :=
+  eq_exp_of_mul (F := fun Ω : ℝ => genFun g φ Ω)
+    (fun a b ha hb => genFun_add (Ω₁ := a) (Ω₂ := b) g hconv hsum φ ha hb)
+    (genFun_zero g hnorm φ) hreg Ω hΩ
+
 /-- **Hermitian symmetry.** Under sector parity `g (-n) Ω = g n Ω` the generating
 function satisfies `G(-φ, Ω) = conj (G(φ, Ω))`; in particular `G` is real when `φ = 0`. -/
 theorem genFun_neg (g : ℤ → ℝ → ℝ) (φ Ω : ℝ) :
@@ -207,6 +333,82 @@ theorem genFun_neg (g : ℤ → ℝ → ℝ) (φ Ω : ℝ) :
     simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, map_intCast]
     ring
   rw [h]
+
+/-- **Evenness of the generating function in `φ` under sector parity.** Parity lets
+the Fourier series be reindexed by `n ↦ -n`, so `G(-φ, Ω) = G(φ, Ω)`. -/
+theorem genFun_even_of_parity (g : ℤ → ℝ → ℝ) (hpar : ∀ n Ω, g (-n) Ω = g n Ω)
+    (φ Ω : ℝ) : genFun g (-φ) Ω = genFun g φ Ω := by
+  rw [genFun]
+  rw [← Equiv.tsum_eq (Equiv.neg ℤ) (fun n : ℤ =>
+    (g n Ω : ℂ) * Complex.exp (Complex.I * (n : ℂ) * ((-φ : ℝ) : ℂ)))]
+  rw [genFun]
+  apply tsum_congr
+  intro n
+  simp only [Equiv.neg_apply, hpar n Ω]
+  congr 2
+  push_cast
+  ring
+
+/-- **Reality of the generating function under sector parity.** Combining
+`genFun_neg` with `genFun_even_of_parity` shows that `G(φ, Ω)` is fixed by complex
+conjugation, i.e. the `φ`-Fourier series is a cosine series. -/
+theorem genFun_im_eq_zero_of_parity (g : ℤ → ℝ → ℝ) (hpar : ∀ n Ω, g (-n) Ω = g n Ω)
+    (φ Ω : ℝ) : (genFun g φ Ω).im = 0 := by
+  have h1 : genFun g φ Ω = (starRingEnd ℂ) (genFun g φ Ω) := by
+    rw [← genFun_neg g φ Ω, genFun_even_of_parity g hpar]
+  have := congrArg Complex.im h1
+  simp only [Complex.conj_im] at this
+  linarith
+
+/-- **Evenness of the classification function `h`.** Under sector parity,
+`h(-φ) = h(φ)`: the exponent of the generating function is an even function of the
+phase. No differentiability hypothesis is needed, since the generating functions
+themselves agree. -/
+theorem genFunH_even_of_parity (g : ℤ → ℝ → ℝ) (hpar : ∀ n Ω, g (-n) Ω = g n Ω) (φ : ℝ) :
+    genFunH g (-φ) = genFunH g φ := by
+  rw [genFunH, genFunH]
+  rw [show (fun Ω : ℝ => genFun g (-φ) Ω) = (fun Ω : ℝ => genFun g φ Ω) from
+    funext (genFun_even_of_parity g hpar φ)]
+
+/-- **Reality of the classification function `h`.** Under sector parity and
+right-differentiability of `Ω ↦ G(φ, Ω)` at `Ω = 0`, the exponent `h(φ)` is real
+(its imaginary part vanishes). The proof composes the derivative with the real
+linear functional `Complex.imCLM` and uses the pointwise reality of `G`
+(`genFun_im_eq_zero_of_parity`): the composed function is identically zero on the
+ray, so its derivative vanishes. -/
+theorem genFunH_im_eq_zero_of_parity (g : ℤ → ℝ → ℝ) (hpar : ∀ n Ω, g (-n) Ω = g n Ω)
+    (φ : ℝ)
+    (hreg : DifferentiableWithinAt ℝ (fun Ω : ℝ => genFun g φ Ω) (Set.Ici 0) 0) :
+    (genFunH g φ).im = 0 := by
+  have hxs : UniqueDiffWithinAt ℝ (Set.Ici (0 : ℝ)) 0 :=
+    uniqueDiffOn_Ici 0 0 Set.self_mem_Ici
+  have hcomp : HasDerivWithinAt (fun Ω : ℝ => (genFun g φ Ω).im) (genFunH g φ).im
+      (Set.Ici 0) 0 := by
+    have h2 := Complex.imCLM.hasFDerivAt.comp_hasDerivWithinAt (x := 0)
+      hreg.hasDerivWithinAt
+    convert h2 using 1
+    · funext Ω
+      rfl
+    · rw [Complex.imCLM_apply, genFunH]
+  have hd0 : derivWithin (fun Ω : ℝ => (genFun g φ Ω).im) (Set.Ici 0) 0 = 0 := by
+    have hcongr : derivWithin (fun Ω : ℝ => (genFun g φ Ω).im) (Set.Ici 0) 0 =
+        derivWithin (fun _ : ℝ => (0 : ℝ)) (Set.Ici 0) 0 :=
+      derivWithin_congr (fun Ω _ => genFun_im_eq_zero_of_parity g hpar φ Ω)
+        (genFun_im_eq_zero_of_parity g hpar φ 0)
+    rw [hcongr]
+    simp
+  rw [← hcomp.derivWithin hxs]
+  exact hd0
+
+/-- **Hermitian reality of `h`.** The classification function is fixed by complex
+conjugation under sector parity, i.e. `conj (h φ) = h φ`. -/
+theorem genFunH_conj_eq_self (g : ℤ → ℝ → ℝ) (hpar : ∀ n Ω, g (-n) Ω = g n Ω) (φ : ℝ)
+    (hreg : DifferentiableWithinAt ℝ (fun Ω : ℝ => genFun g φ Ω) (Set.Ici 0) 0) :
+    (starRingEnd ℂ) (genFunH g φ) = genFunH g φ := by
+  have him := genFunH_im_eq_zero_of_parity g hpar φ hreg
+  apply Complex.ext
+  · simp
+  · simp [Complex.conj_im, him]
 
 /-- **Rigidity.** If the charge support is contained in `{0, ±1}` (relative to
 `SubvolumeConvolution`, sector parity and the `n = Δn = ±2` convolution equation),
@@ -330,6 +532,113 @@ theorem const_not_single_harmonic {c : ℝ} (hc : c ≠ 0) :
   have h := hβ (Real.pi / 2)
   rw [Real.cos_pi_div_two, mul_zero] at h
   exact hc h
+
+/-- `exp (i π/2) = i`. -/
+lemma exp_I_mul_pi_div_two : Complex.exp (Complex.I * ((Real.pi / 2 : ℝ) : ℂ)) = Complex.I := by
+  rw [mul_comm Complex.I, Complex.exp_ofReal_mul_I, Real.cos_pi_div_two, Real.sin_pi_div_two]
+  push_cast
+  ring
+
+/-- `exp (-i π/2) = -i`. -/
+lemma exp_I_mul_neg_pi_div_two :
+    Complex.exp (Complex.I * (-((Real.pi / 2 : ℝ) : ℂ))) = -Complex.I := by
+  have h : Complex.I * (-((Real.pi / 2 : ℝ) : ℂ)) =
+      -(Complex.I * ((Real.pi / 2 : ℝ) : ℂ)) := by ring
+  rw [h, Complex.exp_neg, exp_I_mul_pi_div_two, Complex.inv_I]
+
+/-- `exp (i φ) + exp (-i φ) = 2 cos φ` for real `φ`. -/
+lemma exp_add_exp_neg (φ : ℝ) :
+    Complex.exp (Complex.I * (φ : ℂ)) + Complex.exp (Complex.I * (-(φ : ℂ))) =
+      2 * (Real.cos φ : ℂ) := by
+  rw [show Complex.I * (φ : ℂ) = (φ : ℂ) * Complex.I from mul_comm _ _]
+  rw [show Complex.I * (-(φ : ℂ)) = ((-φ : ℝ) : ℂ) * Complex.I by push_cast; ring]
+  rw [Complex.exp_ofReal_mul_I, Complex.exp_ofReal_mul_I, Real.cos_neg, Real.sin_neg]
+  push_cast
+  ring
+
+/-- **First-harmonic classification.** A function of the shape
+`h φ = A e^{iφ} + B e^{-iφ}` that is real and even is necessarily of the printed
+single-harmonic form `h φ = 2β cos φ` with `β = Re A`. This is the algebraic step
+that turns the evenness of `h` (proved in `genFunH_even_of_parity`) plus the
+first-harmonic shape produced by the paper's analyticity ansatz into
+`Ai:2022htq#EQ-02`. -/
+theorem first_harmonic_eq_two_beta_cos (h : ℝ → ℂ) (A B : ℂ)
+    (hform : ∀ φ : ℝ, h φ = A * Complex.exp (Complex.I * (φ : ℂ)) +
+      B * Complex.exp (Complex.I * (-(φ : ℂ))))
+    (hreal : ∀ φ : ℝ, (starRingEnd ℂ) (h φ) = h φ)
+    (heven : ∀ φ : ℝ, h (-φ) = h φ) :
+    ∃ β : ℝ, ∀ φ : ℝ, h φ = 2 * (β : ℂ) * (Real.cos φ : ℂ) := by
+  -- Evenness forces `A = B`.
+  have hAB : A = B := by
+    have e1 := hform (Real.pi / 2)
+    have e2 := hform (-(Real.pi / 2))
+    have ee := heven (Real.pi / 2)
+    simp only [Complex.ofReal_neg, neg_neg] at e1 e2
+    rw [e1, e2, exp_I_mul_pi_div_two, exp_I_mul_neg_pi_div_two] at ee
+    have hkey : (A - B) * (2 * Complex.I) = 0 := by linear_combination -ee
+    have hI : (2 * Complex.I : ℂ) ≠ 0 := by
+      simp [Complex.ext_iff]
+    have hzero : A - B = 0 := by
+      rcases mul_eq_zero.mp hkey with h | h
+      · exact h
+      · exact absurd h hI
+    exact sub_eq_zero.mp hzero
+  -- Reality forces `A` to be real.
+  have hAconj : (starRingEnd ℂ) A = A := by
+    have hr : (starRingEnd ℂ) B = B := by
+      have h0 := hform 0
+      simp only [Complex.ofReal_zero, mul_zero, Complex.exp_zero, mul_one, neg_zero] at h0
+      have hr := hreal 0
+      rw [h0, hAB] at hr
+      rw [map_add] at hr
+      have h2 : (2 : ℂ) * (starRingEnd ℂ) B = 2 * B := by
+        rw [two_mul, two_mul]; exact hr
+      exact mul_left_cancel₀ two_ne_zero h2
+    rw [hAB]
+    exact hr
+  have hAre : A = (A.re : ℂ) := (Complex.conj_eq_iff_re.mp hAconj).symm
+  refine ⟨A.re, fun φ => ?_⟩
+  have hB : B = (A.re : ℂ) := by
+    rw [← hAB]
+    exact hAre
+  rw [hform φ, hAre, hB]
+  simp only [Complex.ofReal_re]
+  linear_combination (↑A.re) * exp_add_exp_neg φ
+
+/-- **Classification of the generating function.** This is the end-to-end form of
+the classification: assume (i) subvolume convolution, absolute slice summability,
+the zero-volume normalization and sector parity, (ii) right-differentiability of
+`Ω ↦ G(φ, Ω)` on the ray for every phase `φ`, and (iii) that the volume derivative
+`h(φ) = ∂_Ω G(φ, Ω)|_{Ω=0}` is a **first harmonic**,
+`h(φ) = A e^{iφ} + B e^{-iφ}`. Then there is a real `β` with
+`G(φ, Ω) = exp(2 β Ω cos φ)` for all `Ω ≥ 0` — i.e. the generating function is the
+one whose Bessel expansion reproduces `Ai:2022htq#EQ-02`.
+
+Hypothesis (iii) is exactly the extra analytic input: the paper's `eq:Ansatz0`
+(`ĝ_Δn(Ω) = Ω^{|Δn|} f_{|Δn|}(Ω²)`, `f_{|Δn|}(0) ≠ 0`) combined with term-wise
+differentiation in `Ω` at `Ω = 0` produces it, with `A = f 1 0`, `B = f (-1) 0`.
+The algebraic content — that a real, even first harmonic is necessarily
+`2 β cos φ`, and hence that *no* higher harmonic nor a constant offset survives —
+is `first_harmonic_eq_two_beta_cos`. -/
+theorem genFun_exp_form_cos (g : ℤ → ℝ → ℝ) (hconv : SubvolumeConvolution g)
+    (hsum : ∀ Ω : ℝ, 0 ≤ Ω → Summable fun n : ℤ => ‖g n Ω‖)
+    (hnorm : ∀ n : ℤ, g n 0 = if n = 0 then 1 else 0)
+    (hpar : ∀ n Ω, g (-n) Ω = g n Ω)
+    (hreg : ∀ (φ Ω : ℝ), 0 ≤ Ω →
+      DifferentiableWithinAt ℝ (fun Ω : ℝ => genFun g φ Ω) (Set.Ici 0) Ω)
+    (A B : ℂ)
+    (hform : ∀ φ : ℝ, genFunH g φ = A * Complex.exp (Complex.I * (φ : ℂ)) +
+      B * Complex.exp (Complex.I * (-(φ : ℂ)))) :
+    ∃ β : ℝ, ∀ (φ Ω : ℝ), 0 ≤ Ω →
+      genFun g φ Ω = Complex.exp ((Ω : ℂ) * 2 * (β : ℂ) * (Real.cos φ : ℂ)) := by
+  have hreal : ∀ φ : ℝ, (starRingEnd ℂ) (genFunH g φ) = genFunH g φ :=
+    fun φ => genFunH_conj_eq_self g hpar φ (hreg φ 0 le_rfl)
+  have heven : ∀ φ : ℝ, genFunH g (-φ) = genFunH g φ := genFunH_even_of_parity g hpar
+  obtain ⟨β, hβ⟩ := first_harmonic_eq_two_beta_cos (fun φ => genFunH g φ) A B hform
+    hreal heven
+  refine ⟨β, fun φ Ω hΩ => ?_⟩
+  rw [genFun_exp_form g hconv hsum hnorm φ (fun Ω hΩ => hreg φ Ω hΩ) hΩ, hβ φ]
+  ring_nf
 
 /-- Extension of `Ai:2024cnp#EQ-14` to its Fourier--generating function:
 multiplicativity in the volume. -/
