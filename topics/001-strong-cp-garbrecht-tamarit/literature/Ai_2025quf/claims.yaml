@@ -493,6 +493,8 @@ items:
         declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.weyl_transformed_bilinear
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
         declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.u35_c1_entries
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_46.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.mass_variation
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -572,6 +574,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.ScalarAngles.Kang_re_removable
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_45.lean
         declaration: LeanHEP.Topics.StrongCP.ScalarAngles.Kang_re_abs_tendsto_atTop
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_46.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.regular_root_derivative
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_46.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.hasDerivAt_dX
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_46.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_46.pionCurve_hasDerivAt
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_46.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_46.pion_mass_term_hasDerivAt
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_46.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_46.unitary_branches
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -582,7 +594,8 @@ items:
       T001-35 computes the p-bar n scalar (CP-odd) coefficient at first order in the parametrization
       U = u0 e^{iP} u0 around U0 = diag(e^{i phi_1}, e^{i phi_2}), with M = diag(m_1, m_2) e^{i theta-bar/2}. The
       first-order objects delta U = i u0 P u0, delta u (Sylvester solution) and delta X = delta u M u0 + u0 M delta u
-      are defined by these formulas; that they are the expansions of e^{iP} and of the square root is not proved.
+      are defined by these formulas. T001-35 does not prove that they are the expansions of e^{iP} and of the square
+      root. T001-46 and R001-46 below do so at first order.
       For Hermitian P, the (0,1) scalar entry of the first-order c_1 pair (delta X^dagger, delta X) and of the c_2
       pair (delta X, delta X^dagger) is Re K * P_01. Exactly, Re K = -(m_1 sin(S/2 + d) + m_2 sin(S/2 - d))/(2 cos d), with
       S = theta-bar + phi_1 + phi_2, d = (phi_1 - phi_2)/4 and cos d != 0. Assume (C1) phi_1 + phi_2 = xi, the
@@ -607,6 +620,12 @@ items:
       total division gives K = 0. Along theta-bar = B - s, phi_1 = s, phi_2 fixed, as s -> phi_2 + 2 pi (punctured),
       Re K tends to -(m_1 + m_2) sin p / 2 if (m_1 - m_2) cos p = 0, which differs from the Lean value 0 exactly
       when (m_1 + m_2) sin p != 0, and |Re K| -> infinity if (m_1 - m_2) cos p != 0.
+      T001-46 (LeanHEP/Topics/StrongCP/Extensions/T001_46.lean) takes a curve u with u(s)^2 = U(s) and
+      u(0) = u0 = diag(a, b) that is differentiable at 0, with U'(0) = delta U and a, b, a + b != 0. Then
+      u'(0) = delta u and (u M u)'(0) = delta X. That u exists is a hypothesis there. R001-46
+      (LeanHEP/Topics/StrongCP/Audits/R001_46.lean) proves that U(s) = u0 e^{isP} u0 has U'(0) = delta U, and that for
+      a + b != 0 it has such a root near s = 0. At a = 1, b = -1 with M = diag(1, 0), unitary roots of the constant
+      curve U = 1 have different derivatives (u M u)'(0).
   - id: "Ai:2025quf#EQ-08"
     kind: equation
     title: Trace spurion in the c₃ interaction

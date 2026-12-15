@@ -1,0 +1,50 @@
+review_task_id: R001-46
+reviewed_task_id: T001-46
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Let a, b, m₁, m₂ ∈ ℂ, d=diag(a,b), let D and P be arbitrary complex 2×2 matrices (indices 0, 1, written by rows), and let u, U : ℝ → M₂(ℂ) satisfy u(0)=d and u(s)²=U(s) for all s.
+
+  Key assumption, not derived: this square-root curve u exists and is differentiable at 0. Also assumed: U′(0)=D.
+
+  Proved, for all a and b: X=u′(0) satisfies dX+Xd=D, i.e. 2aX₀₀=D₀₀, (a+b)X₀₁=D₀₁, (a+b)X₁₀=D₁₀, 2bX₁₁=D₁₁, and (uMu)′(0)=XMd+dMX for every constant matrix M. For any D, dX+Xd=D has a solution X iff D₀₀=0 when a=0, D₁₁=0 when b=0, and D₀₁=D₁₀=0 when a+b=0; it has exactly one iff a, b and a+b are all non-zero. Every solution X is v′(0) for some curve v with v(0)=d and (v²)′(0)=D; that v² equals a prescribed U is not claimed.
+
+  If a, b and a+b are all non-zero and U′(0)=i·dPd (i²=−1; assumed, not derived from a law for U), then
+
+  (u·diag(m₁,m₂)·u)′(0) = i·[[a²m₁P₀₀, κP₀₁], [κP₁₀, b²m₂P₁₁]], where κ = ab(am₁+bm₂)/(a+b).
+
+  The condition a+b≠0 cannot be dropped: for a=1, b=−1 and every r ∈ ℂ, some curve v has v(0)=diag(1,−1), v(s)²=diag(1,1) for all s, and v′(0)=(v·diag(1,0)·v)′(0)=[[0,r],[0,0]], so v² determines neither derivative.
+
+  Not proved: that a given U has such a square-root curve u, even when a, b, a+b are non-zero; any derivative at s≠0; anything for larger matrices or non-diagonal u(0).
+stage1_sha256: 4f374763ac9a12a0ed4fd80bd585ef4dbd9313293413a6e3d386f49c01e47b02
+stage1_locked_at: "2026-12-15T20:27:23Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T20:28:04Z"
+edge_cases_tested: "a = 0, b = 0 and a + b = 0, separately and together. Compatible and incompatible data. Lean's x / 0 = 0 in sylv, which picks the solution with zero free entries. The only denominator that can vanish for unimodular a and b is a + b, at b = −a. There U₀ = a²·1, and the root through a·1 is regular. Non-commuting P with a ≠ b. Numerically, the closed-form root squares to U to 1e-14 and (u M u)′(0) matches dX for random data and for a = 0 and b = 0. The definitions were compared with lines 177 and 193–214 of the pinned source. The 14 reviewed theorems depend only on propext, Classical.choice and Quot.sound."
+summary: The statements agree with the locked blind reading and the public summary. T001-46 openly assumes that a differentiable root exists, so I tested that on the actual curve U(s) = u₀ exp(isP) u₀ of T001-35, with u₀ = diag(a, b). Its tangent is dU for all a, b and P. For a + b ≠ 0 it has such a root near s = 0, and dX is then the derivative of u M u for diagonal M. The hypotheses a ≠ 0 and b ≠ 0 of hasDerivAt_dX are not needed. At a = 1, b = −1 the derivative is ambiguous even among unitary roots, the class the paper uses. The docstrings of variation_free_entry and variation_exists_iff say slightly more than their types, and the witness proves both descriptions. T001-46 was not linked in claims.yaml and CLAIM-01 still called this expansion unproved, so I updated its notes and the references of CLAIM-01 and EQ-07. No claim status changed.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_46.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_46.pionCurve_hasDerivAt
+  - LeanHEP.Topics.StrongCP.Audits.R001_46.hasDerivAt_dX_of_add_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_46.replace_free_entry
+  - LeanHEP.Topics.StrongCP.Audits.R001_46.sylv_selects_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_46.root_sq
+  - LeanHEP.Topics.StrongCP.Audits.R001_46.rt_sq
+  - LeanHEP.Topics.StrongCP.Audits.R001_46.rt_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_46.rt_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_46.rt_differentiableAt
+  - LeanHEP.Topics.StrongCP.Audits.R001_46.entry_differentiableAt
+  - LeanHEP.Topics.StrongCP.Audits.R001_46.exists_pion_root
+  - LeanHEP.Topics.StrongCP.Audits.R001_46.pion_mass_term_hasDerivAt
+  - LeanHEP.Topics.StrongCP.Audits.R001_46.unitary_branches
+reviewer:
+  github: philip-soerensen-physics
+  model: claude-opus-5-5
+  reasoning_effort: max
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-15T20:42:37Z"
