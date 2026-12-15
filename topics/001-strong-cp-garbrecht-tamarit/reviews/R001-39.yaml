@@ -1,0 +1,28 @@
+review_task_id: R001-39
+reviewed_task_id: T001-39
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For a vector space V over any field k, let K be the intersection of the kernels of the linear endomorphisms Q_i over an arbitrary index type. Thm_1 says that if H commutes with every Q_i, then H(K) ⊆ K, since Q_i(Hv) = H(Q_i v). Thm_2 gives p(H)(K) ⊆ K for every polynomial p over k under the same hypothesis. Thm_3 gives U_t(K) ⊆ K for each t if every U_t commutes with every Q_i. No pairwise commutation within either family, group law, continuity, invertibility or finite dimension is required. There is no assertion of equality of images or construction of an exponential. K may be zero or all of V (in particular for an empty family).
+  Thm_4 assumes H(G−S) = (G−S)H. For v in ker G this gives GHv = SHv − HSv. Thus H preserves ker G iff SHv = HSv on ker G, with no global commutation required between S and H. This is vacuous for ker G = 0. For S = 0 preservation follows directly, while S = G makes the original commutation automatic.
+  Thm_5 gives a nondegenerate counterexample over ℂ². Take A(x,y) = (y,x), G(x,y) = (x,0), Q = I+A and S = G−Q, so S(x,y) = (−y,−x−y). Both S and G−S = Q are nonzero. A commutes with Q, whose kernel is the line spanned by (1,−1). Yet (0,1) lies in ker G and A(0,1) = (1,0) does not. Indeed (SA−AS)(0,1) = (1,0) = GA(0,1), checking the sign. No division or partial operations occur.
+stage1_sha256: 041ff55e178c733427e6cd0736baedc9c4c2f60072033587153308f72a57e565
+stage1_locked_at: "2026-12-15T10:45:50Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-15T10:45:50Z"
+edge_cases_tested: Projection Q onto the first coordinate and H=1+Q give a nonzero proper invariant kernel. The swap fails to commute with that projection but commutes with identity plus swap. For the latter constraint and bulk projection, (0,1) leaves the bulk kernel. Empty families give the whole space and injective constraints give the trivial kernel. No quotients occur.
+summary: Joint kernel invariance follows for H and its polynomials. Evolution commutation is supplied separately. Under commutation with G−S the restricted commutator criterion and the swap counterexample agree with the partial scope of CLAIM-03.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_39.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_39.proper_kernel
+reviewer:
+  github: Jorge-Alda
+  model: GPT-6.3-Astra
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-15T10:46:31Z"

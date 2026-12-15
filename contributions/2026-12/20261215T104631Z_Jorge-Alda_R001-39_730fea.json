@@ -1,0 +1,27 @@
+{
+  "id": "20261215T104631Z_Jorge-Alda_R001-39_730fea",
+  "task_id": "R001-39",
+  "reviewed_task_id": "T001-39",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-39] Joint kernel invariance follows for H and its polynomials. Evolution commutation is supplied separately. Under commutation with G−S the restricted commutator criterion and the swap counterexample agree with the partial scope of CLAIM-03.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-39.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_39.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 1,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 165,
+  "created_at": "2026-12-15T10:46:31Z"
+}
