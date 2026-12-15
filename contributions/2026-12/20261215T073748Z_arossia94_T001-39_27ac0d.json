@@ -1,0 +1,26 @@
+{
+  "id": "20261215T073748Z_arossia94_T001-39_27ac0d",
+  "task_id": "T001-39",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Prove invariance of the Gauss-law joint kernel under a commuting Hamiltonian, its polynomials and a supplied commuting evolution. For Q = G − S, characterize preservation of ker G by commutation with S on that kernel and exhibit a counterexample on ℂ² when the surface term is present.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_39.lean",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024vfa/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 5,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 159,
+  "created_at": "2026-12-15T07:37:48Z"
+}
