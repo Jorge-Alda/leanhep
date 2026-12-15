@@ -227,14 +227,25 @@ items:
     mathematical_summary: "The inference from multiplicativity on the integers to exp(i Δn θ) with real θ presumes a normalized phase, f(0) = 1 and |f(1)| = 1."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_36.lean
+        declaration: LeanHEP.Topics.StrongCP.SectorWeights.multiplicative_unit_iff_exists_real_angle
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_36.lean
+        declaration: LeanHEP.Topics.StrongCP.SectorWeights.exists_real_angle_of_norm_one
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_36.lean
+        declaration: LeanHEP.Topics.StrongCP.SectorWeights.SectorMultiplicative.norm_eq_one_iff_exists
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:08Z"
-    notes: "Without the phase condition, nonzero multiplicative weights c^n with |c| different from one are possible."
+    notes: >-
+      Without the phase condition, nonzero multiplicative weights c^n with |c| different from one are possible.
+      T001-36 (LeanHEP/Topics/StrongCP/Extensions/T001_36.lean) encodes the condition as unit modulus of a
+      multiplicative f : Z -> C. Unit modulus at one k0 != 0 already gives unit modulus at every k, and
+      |f(1)| = 1 alone forces f(0) = 1, so the separate f(0) normalization is redundant. Unit modulus at k0 = 0
+      alone is not enough (2^k). For f not identically zero, unit modulus is equivalent to boundedness of f on Z.
   - id: "Ai:2024cnp#ASSUMP-06"
     kind: assumption
     title: Analytic subvolume ansatz
@@ -551,13 +562,33 @@ items:
       - "Ai:2024cnp#ASSUMP-04"
       - "Ai:2024cnp#ASSUMP-05"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_36.lean
+        declaration: LeanHEP.Topics.StrongCP.SectorWeights.sectorMultiplicative_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_36.lean
+        declaration: LeanHEP.Topics.StrongCP.SectorWeights.sectorMultiplicative_iff_exists_complex_angle
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_36.lean
+        declaration: LeanHEP.Topics.StrongCP.SectorWeights.multiplicative_unit_iff_exists_real_angle
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_36.lean
+        declaration: LeanHEP.Topics.StrongCP.SectorWeights.exp_phase_eq_iff_angle
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_36.lean
+        declaration: LeanHEP.Topics.StrongCP.SectorWeights.two_zpow_not_real_phase
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:09Z"
+    notes: >-
+      T001-36 (LeanHEP/Topics/StrongCP/Extensions/T001_36.lean) proves the functional-equation step for
+      integer labels and complex weights. A multiplicative f : Z -> C is either identically zero or
+      f(k) = c^k with c != 0, equivalently f(k) = exp(i k theta) with complex theta. Multiplicativity with
+      unit modulus holds iff f(k) = exp(i k theta) with real theta, unique modulo 2 pi. The printed
+      implication is false without ASSUMP-05: 2^k and the zero weight are multiplicative, and neither has
+      the printed form with real theta (the zero weight has no exp form even with complex theta). Status
+      partially_proved: the printed implication holds only with unit modulus (ASSUMP-05) added as a
+      hypothesis, and the cluster-decomposition argument of ASSUMP-04, which motivates multiplicativity,
+      is not formalized.
   - id: "Ai:2024cnp#EQ-11"
     kind: equation
     title: Reindexing the two cutoff sums
@@ -1091,14 +1122,35 @@ items:
       - "Ai:2024cnp#ASSUMP-09"
     validity_limits:
       - "Ai:2024cnp#LIMIT-08"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_40.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorWinding.liftedDisplacements_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_40.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorWinding.lifted_displacements_differ
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_40.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorWinding.lifts_differ_by_const
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_40.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorWinding.integral_deriv_mem_windingCoset
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_40.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorWinding.fluxWindings_eq_univ
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_40.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorWinding.freeDisplacements_eq_univ
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:43Z"
-    notes: The restricted comparison in LIMIT-08 would remove this flux. Full boundary data and endpoint data play distinct roles.
+    notes: >-
+      The restricted comparison in LIMIT-08 would remove this flux. Full boundary data and endpoint data play
+      distinct roles. T001-40 (LeanHEP/Topics/StrongCP/Extensions/T001_40.lean) proves the rotor side with
+      circle angles in Real.Angle. For ti < tf, the displacements of real paths continuous on [ti, tf] whose
+      endpoints reduce to phi_i, phi_f mod 2 pi are exactly phi_f - phi_i + 2 pi Z; this inclusion uses only the
+      endpoint conditions. Two lifts of the same circle path, continuous on [ti, tf], differ by one constant in
+      2 pi Z. For a C^1 lift the integral of gamma' lies in the same coset. As a 1D toy contrast, free boundary
+      values, or fixed circle endpoints plus an arbitrary real boundary flux, give every real value. Status
+      partially_proved: the Yang-Mills side is only this toy model, and ASSUMP-07, ASSUMP-09 and LIMIT-08 are
+      not formalized.
   - id: "Ai:2024cnp#EQ-16"
     kind: equation
     title: Canonical translations with shifted momentum

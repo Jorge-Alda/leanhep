@@ -1,0 +1,26 @@
+{
+  "id": "20261215T073837Z_arossia94_T001-36_459ee9",
+  "task_id": "T001-36",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Classified all multiplicative sector weights f : Z -> C, f(k+l) = f(k) f(l), in Extensions/T001_36.lean (Ai:2024cnp#EQ-10, #ASSUMP-05). Each solution is identically zero or c^k with c != 0, equivalently exp(i k theta) with complex theta (sectorMultiplicative_iff, sectorMultiplicative_iff_exists_complex_angle). Multiplicativity plus |f(k)| = 1 for all k holds iff f(k) = exp(i k theta) with real theta, unique modulo 2 pi (multiplicative_unit_iff_exists_real_angle, exp_phase_eq_iff_angle). For multiplicative f, |f(k0)| = 1 at a single k0 != 0 already gives unit modulus everywhere and forces f(0) = 1; for f not identically zero, unit modulus is equivalent to boundedness on Z. Dropping ASSUMP-05: 2^k and (r e^{i phi})^k with r > 0, r != 1 are multiplicative but not unit-modulus, and 2^k has |f(0)| = 1, so k0 = 0 does not suffice. Sorry-free, standard axioms only. EQ-10 marked partially_proved: the classification and the unit-modulus characterization are proved, but the printed implication needs ASSUMP-05 added and ASSUMP-04 (cluster decomposition) is not formalized; ASSUMP-05 is marked encoded_as_hypothesis.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_36.lean",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 23,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 156,
+  "created_at": "2026-12-15T07:38:37Z"
+}
