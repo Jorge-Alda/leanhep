@@ -1,0 +1,15 @@
+id: T001-42
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Determine the integer sector weights from the cosine generating function using Bessel integrals (Ai:2022htq#EQ-02)"
+track: extension
+budget_tier: micro
+estimated_tokens: 8k-15k
+status: open
+github_issue: 194
+depends_on:
+  - T001-27
+  - T001-37
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_42.lean
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2022htq/claims.yaml
+instructions: "Promoted from #193 (@arossia94). At fixed Ω, for absolutely summable real coefficients g_k(Ω) with complex Fourier series G(t,Ω) = exp(x cos t) for every real t, determine g_n(Ω) for all integers n using the cosine integral of T001-27. Multiply by exp(-int) before taking real parts on [0,π]. Justify exchanging summation and integration and cover negative indices and zero. Apply genFun_exp_form_cos from T001-37 and the existing sector model and convolution equivalence to determine the complex Z_n(θ̄,Ω) in terms of I_n(2βΩ) and the phase exp(inθ̄). Establish the scope of a single real β across all angles, integer sectors and Ω ≥ 0, including β = 0. Keep the generator restriction to modes ±1 with no constant term explicit. Deriving it from eq:Ansatz0 remains open. Update Lean references and notes for Ai:2022htq#EQ-02 while retaining partially_proved."
