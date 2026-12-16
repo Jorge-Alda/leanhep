@@ -41,14 +41,18 @@ items:
     assumptions:
       - "Ai:2022htq#ASSUMP-03"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    notes: "The nonzero overlap is implicit. Termwise suppression alone does not justify exchanging a limit and an infinite spectral sum. T001-58 encodes the large-T step as the hypotheses of tendsto_rescaled: E_0 < E_n for every n ≠ 0, and summability of ∑ ‖c_n‖ exp(−(E_n − E_0) T₀) at one real T₀, where c_n is the product of the two endpoint overlaps. Finite overlaps alone are not enough. With a uniform gap 1 and all overlap products equal to 1 the series diverges for every T (flat_not_summable). Each truncation still tends to 1 as T → ∞, so the limits in T and in the truncation do not commute. The limit a_0 b_0 itself does not need a_0 b_0 ≠ 0. That condition is used only to read the kernel as asymptotic to its vacuum term (tendsto_kernel_div)."
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.tendsto_rescaled
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.flat_not_summable
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:48:34Z"
-    notes: The nonzero overlap is implicit. Termwise suppression alone does not justify exchanging a limit and an infinite spectral sum.
   - id: "Ai:2022htq#ASSUMP-05"
     kind: assumption
     title: Resolution of the identity at both time boundaries
@@ -64,8 +68,11 @@ items:
     mathematical_summary: Integration over complete endpoint field bases with conjugate vacuum wave functionals projects the kernel onto the vacuum at finite T.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    notes: "In the finite model of T001-58 both resolutions of the identity are modelled by one unitary overlap matrix U (the same endpoint basis at both times), the hypothesis hU of summedBoundary_eq."
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.summedBoundary_eq
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -181,8 +188,23 @@ items:
     assumptions:
       - "Ai:2022htq#ASSUMP-03"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    notes: "T001-58 takes the kernel to be ∑' n, a_n b_n exp(−E_n T) over a countable spectrum; the spectral expansion is the definition, not derived, so partially_proved refers only to the large-T behaviour of this sum, not to the path-integral equality. If E_0 < E_n for n ≠ 0 and ∑ ‖a_n b_n‖ exp(−(E_n − E_0) T₀) is summable at one real T₀, then exp(E_0 T) times the kernel tends to a_0 b_0. If also a_0 b_0 ≠ 0, the kernel divided by a_0 b_0 exp(−E_0 T) tends to 1. With only E_0 ≤ E_n, under the same summability at one T₀, the limit is the sum over all levels with E_n = E_0, which can differ from a_0 b_0 or vanish. A uniform gap E_0 + Δ ≤ E_n (n ≠ 0, Δ ≥ 0) bounds the distance to the limit by exp(−Δ(T − T₀)) times the excited part of the dominating series at T₀. With E_n = 1/n and coefficients (1/2)^n the limit still holds, but exp(δT) times the distance tends to infinity for every δ > 0. With a uniform gap 1 and coefficients 1 the series diverges for every T while each truncation tends to 1. In a finite model the fixed-boundary kernel rescaled by exp(E_m T) tends to U_{im} conj(U_{jm}) whenever every other level n with U_{in} conj(U_{jn}) ≠ 0 lies strictly above E_m, so the limit depends on the endpoints."
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.tendsto_exp_mul_kernel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.tendsto_kernel_div
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.tendsto_rescaled_groundSum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.norm_rescaled_sub_le
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.slow_not_exponential
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.flat_partial_norm_tendsto_atTop
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.tendsto_fixedBoundary_level
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -236,8 +258,13 @@ items:
     assumptions:
       - "Ai:2022htq#ASSUMP-05"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    notes: "T001-58 checks only a finite-dimensional model with a unitary overlap matrix U, where U_{in} stands for the overlap of endpoint i with level n, and arbitrary real levels E. There ∑_{i,j} conj(U_{i0}) K_T(i,j) U_{j0} = exp(−E_0 T) for every real T, with no gap, ordering or limit (summedBoundary_eq). For comparison, the fixed-boundary kernel needs T → ∞ and a gap above E_0, and its vacuum-rescaled limit U_{i0} conj(U_{j0}) depends on the endpoints (tendsto_fixedBoundary). Field eigenstates, path integrals and gauge fields are not modelled."
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.summedBoundary_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.tendsto_fixedBoundary
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
