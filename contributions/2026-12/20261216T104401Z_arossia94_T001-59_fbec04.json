@@ -1,0 +1,25 @@
+{
+  "id": "20261216T104401Z_arossia94_T001-59_fbec04",
+  "task_id": "T001-59",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Discrete-model analysis of Ai:2024vfa#CLAIM-02 / Ai:2024cnp#CLAIM-06,07 (sorry-free). For H linear and U inner-product-preserving with HU = UH on a complex inner-product space: matrix elements <v, H w> between U-eigenvectors of distinct phases vanish, without using self-adjointness of H (inner_map_eq_zero_of_phase_ne; H = 1 gives orthogonality, the discrete counterpart of Ai:2024vfa#EQ-11). Hermiticity does not force a common Bloch angle: on C^2, U = diag(1,-1) and self-adjoint H = diag(0,1) with simple spectrum commute, yet eigenstates carry angles 0 and pi and U is not scalar (distinct_bloch_angles). A common phase follows when a spanning family of U-eigenvectors has a connected Hamiltonian graph (eq_smul_of_connected), with a non-vacuity witness (swapOp_connected). With a degenerate energy, an energy eigenvector need not be a U-eigenvector (superposition_not_eigen). Continuum functional-integral inner products are not modelled; claims.yaml statuses stay extracted, with lean_refs and notes added.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_59.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 28,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 261,
+  "created_at": "2026-12-16T10:44:01Z"
+}

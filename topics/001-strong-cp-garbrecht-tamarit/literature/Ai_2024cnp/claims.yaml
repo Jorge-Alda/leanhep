@@ -1370,7 +1370,17 @@ items:
       - "Ai:2024cnp#ASSUMP-09"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_59.lean
+        declaration: LeanHEP.Topics.StrongCP.CommonBlochAngle.eq_smul_of_connected
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_59.lean
+        declaration: LeanHEP.Topics.StrongCP.CommonBlochAngle.distinct_bloch_angles
+    notes: >-
+      T001-59 (LeanHEP/Topics/StrongCP/Extensions/T001_59.lean) shows in a discrete inner-product space that
+      Hermiticity of H together with HU = UH for a unitary U leaves room for distinct U-phases. A common
+      rephasing requires an extra hypothesis, such as a connected Hamiltonian graph in a U-eigenbasis
+      (eq_smul_of_connected), irreducibility or a single sector. The Gauss-law and boundary-generator
+      setting is not formalized.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1399,13 +1409,21 @@ items:
       - "Ai:2024cnp#ASSUMP-09"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_59.lean
+        declaration: LeanHEP.Topics.StrongCP.CommonBlochAngle.superposition_not_eigen
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-14T18:39:21Z"
-    notes: "See Ai:2024cnp#CLAIM-06 for the common rephasing and Ai:2024cnp#EQ-17 for the constraint. This records the authors’ conclusion without deriving a statement about arbitrary vectors in degenerate eigenspaces."
+    notes: >-
+      See Ai:2024cnp#CLAIM-06 for the common rephasing and Ai:2024cnp#EQ-17 for the constraint. This records the
+      authors’ conclusion without deriving a statement about arbitrary vectors in degenerate eigenspaces.
+      T001-59 (LeanHEP/Topics/StrongCP/Extensions/T001_59.lean, superposition_not_eigen) gives the generic
+      caveat in a discrete model. With H = 1 on ℂ² and a commuting unitary U = diag(1, −1), e0 + e1 is an
+      energy eigenvector that is not a U-eigenvector. Only nondegenerate energy levels force energy
+      eigenvectors to be eigenvectors of a commuting unitary symmetry. Parity itself is not modelled.
   - id: "Ai:2024cnp#EQ-19"
     kind: equation
     title: Yang–Mills path integral from the unrestricted projector
