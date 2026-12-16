@@ -1,0 +1,25 @@
+{
+  "id": "20261216T092232Z_arossia94_T001-55_d40157",
+  "task_id": "T001-55",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Derive the generating-function generator of Ai:2022htq#EQ-02 from the small-volume sector ansatz eq:Ansatz0 (Ai:2024cnp#ASSUMP-06), with the convolution law Ai:2024cnp#EQ-14. SmallVolumeAnsatz: g n Ω = Ω^|n| f_|n|(Ω²) for Ω ≥ 0 only. If f_|n| is differentiable within [0, ∞) at 0, the right derivative of g n at 0 is 0 for n = 0, f_1(0) for |n| = 1 and 0 for |n| ≥ 2. Termwise differentiation: sector right derivatives d_n, absolute slice summability for Ω ≥ 0 and domination |g n Ω − g n 0| ≤ u_n Ω for 0 < Ω ≤ δ with u summable give h(φ) = genFunH g φ = ∑ d_n e^{inφ}. Under the ansatz, with every f_k differentiable within [0, ∞) at 0, absolute slice summability and domination, this is h(φ) = f_1(0) e^{iφ} + f_1(0) e^{−iφ} = 2 f_1(0) cos φ, the two-mode hypothesis of T001-37 with A = B = f_1(0); the conditions f_k(0) ≠ 0 are not used. A function on [0, ∞) that is multiplicative, equals 1 at 0 and has right derivative L at 0 has derivative F(x) L within [0, ∞) at every x ≥ 0, so, applied to G (multiplicative under convolution and absolute slice summability, equal to 1 at 0 under the zero-volume normalization), T001-37's ray-differentiability hypothesis follows. Convolution, absolute slice summability, the ansatz with f_0(0) = 1, differentiability of each f_k at 0 and domination give g n Ω = besselI n (2 f_1(0) Ω) for every n and Ω ≥ 0, with no parity or ray-differentiability hypothesis. Dropping the Ω² dependence at n = 0 (g 0 Ω = F0 Ω for Ω ≥ 0, F0 with right derivative c at 0, charged sectors as before): with absolute slice summability, domination and differentiable charged f_k, h(φ) = c + 2 f_1(0) cos φ; with in addition the convolution law and F0(0) = 1, g n Ω = exp(cΩ) besselI n (2 f_1(0) Ω) for Ω ≥ 0. diagModel c satisfies these weakened hypotheses with f = 0, has h ≡ c, equals exp(cΩ) besselI n 0 for Ω ≥ 0, and for c ≠ 0 satisfies the original ansatz for no f with f_0 differentiable at 0. Domination cannot be dropped: spike sectors satisfy the ansatz with every f_k differentiable at 0 and f_0(0) = 1 and have absolutely summable slices and sector right derivatives 0 at 0, yet Ω ↦ G(0, Ω) is not differentiable within [0, ∞) at 0. The ansatz is an input; the Bessel family is not shown to satisfy the ansatz or domination. claims.yaml: Ai_2022htq EQ-02 stays partially_proved with T001-55 notes and lean_refs; Ai_2024cnp ASSUMP-06 set to encoded_as_hypothesis; EQ-14 notes and lean_refs updated.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_55.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 32,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 257,
+  "created_at": "2026-12-16T09:22:32Z"
+}
