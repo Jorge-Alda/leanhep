@@ -1,0 +1,25 @@
+{
+  "id": "20261216T212130Z_Jorge-Alda_F001-56_d396fa",
+  "task_id": "F001-56",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Corrected the summary_drift found by R001-56 in T001-56. The module summary, docstrings and claim notes now state the hypotheses each result uses: a nonzero local denominator for eq12_ratio_regular and eq12_ratio_N_first, a nonzero corrected denominator for eq12_ratio_at_phase_zero, and HasSum with a nonzero limiting denominator for the diagonal limits (plus eventually regular cutoffs for eq12_iteratedLimit_regular). EQ-09 sums factor identically, but the ratio equality holds only for sufficiently large x and can compare two totalized zeros. New lemma eq09_denominator_eventually_ne_zero_iff: the EQ-09 denominator is eventually nonzero in x iff window theta N1 Z1 is nonzero. Nonexistence of the diagonal iterated limit at odd roots of unity is claimed only for the pair (delta1, delta0). The R001-56 counterexamples are cited. No existing statement, proof or claim status changed; the five claims remain partially_proved.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_56.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 22,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 276,
+  "created_at": "2026-12-16T21:21:30Z"
+}

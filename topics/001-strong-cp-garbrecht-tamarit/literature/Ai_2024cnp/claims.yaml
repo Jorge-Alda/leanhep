@@ -511,7 +511,8 @@ items:
     notes: >-
       T001-56 formalizes the two-region regulated expectation in a finite-cutoff Bessel-kernel
       model (reusing ChargeCutoff.Kernel from T001-28) and contrasts EQ-09 independent cutoffs,
-      EQ-12 bounded-total cutoffs in both limit orders, and odd-root-of-unity oscillation.
+      EQ-12 bounded-total cutoffs in both limit orders, and odd-root-of-unity oscillation for the
+      single pair (O₁, Z₁) = (δ₁, δ₀). The ratio limits assume nonzero local denominators.
       Continuum 4D path-integral factorization remains separate.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
@@ -556,8 +557,10 @@ items:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq09_ratio_eventually_eq
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq09_denominator_eventually_ne_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq09_iteratedLimit
-    notes: "The original bound on Δn₁ + Δn₂ couples the two subvolume labels. ANOM-001-08 tests both prescriptions after the exterior-volume limit. T001-56 proves that under independent cutoffs (eq09Sum), the exterior factor cancels identically for all phases and cutoffs, leaving the θ-dependent local ratio window θ N₁ O₁ / window θ N₁ Z₁."
+    notes: "The original bound on Δn₁ + Δn₂ couples the two subvolume labels. ANOM-001-08 tests both prescriptions after the exterior-volume limit. T001-56 proves in the Kernel model that the independent-cutoff sum factors identically as window θ N₁ u * window ψ N₂ (K.w x) (eq09Sum_eq_mul). The exterior factor is nonzero for all sufficiently large x, so the quotient eventually equals window θ N₁ O₁ / window θ N₁ Z₁ (eq09_ratio_eventually_eq). The denominator is eventually nonzero iff window θ N₁ Z₁ ≠ 0 (eq09_denominator_eventually_ne_zero_iff); otherwise the Lean equality compares two totalized zeros. The diagonal iterated limit assumes HasSum for both θ-weighted local sums and a nonzero limiting denominator."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -709,9 +712,15 @@ items:
     notes: >-
       T001-56 proves the exact algebraic reduction eq12Sum_eq_boundedTotal moving the θ-independent
       local weight ((-1)^Nf exp(i α))⁻¹^j onto the subvolume and leaving effective exterior phase
-      ψ = θ + α + Nf π on the total-charge window; taking N → ∞ first restores the θ-dependent
-      ratio, while taking Ω₂ → ∞ first gives EQ-13 on regular windows and a first-moment
-      2i tan(ψ/2) shift on cancelling windows (no outer limit at odd rational roots of unity).
+      ψ = θ + α + Nf π on the total-charge window. Taking N → ∞ first at fixed N₁ and x > 0 gives
+      the θ-weighted local ratio if window θ N₁ Z₁ ≠ 0. Taking Ω₂ → ∞ first at fixed N₁, N gives
+      the finite-N₁ form of EQ-13 on regular windows if the localPhase-weighted local denominator
+      is nonzero, and a ratio with first-moment terms 2i tan(ψ/2) M₁ on cancelling windows if the
+      corrected denominator M₀ + 2i tan(ψ/2) M₁ of Z₁ is nonzero. For the pair
+      (O₁, Z₁) = (δ₁, δ₀) only, the diagonal iterated limit does not exist at ψ = 2πp/q with q ≥ 3
+      odd and gcd(p, q) = 1. The witness of R001-56 uses Z₁ = δ₋₁ + 2δ₀ + δ₁ and O₁ = δ₀. With
+      Nf = 1, α = 0, θ = -π every exterior window is regular but the ratio grows like x at each
+      diagonal cutoff N ≥ 1. With Nf = 2, α = 0 the Ω₂-first iterated limit is 1/4 at every θ.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12Sum_eq_boundedTotal
