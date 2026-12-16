@@ -1,0 +1,25 @@
+{
+  "id": "20261216T095534Z_arossia94_T001-57_b46d77",
+  "task_id": "T001-57",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Compare the local (Ai:2024cnp#DEF-02) and global (#DEF-03) topological susceptibilities under both limit orders (#CLAIM-03, reply_to_recents.tex L84-L92) in the quantum-rotor toy model of T001-16/T001-24/T001-32, with Euclidean time β in place of Ω. In winding sector k with endpoint shift s the correlator is c δ(τ − τ') + rotorSmoothTerm m β (2π(k + s)) with c = rotorContactSusceptibility m, and the one-point function is (k + s)/β; the correlator decomposition is an input. The window integral of C δ + S over [a, b] is [τ' ∈ [a, b]] C + (b − a) S, and the double integral over [a, b]² is (b − a) C + (b − a)² S (a ≤ b). For a finite sector set with nonzero total weight, and for all of ℤ when the three moment series are summable and the total weight is nonzero, the connected sector-averaged correlator is c δ + (V − c)/β with V = (⟨k²⟩ − ⟨k⟩²)/β (m ≠ 0, β ≠ 0); s drops out. The global susceptibility ((1/β) times the double integral over [−β/2, β/2]²) equals V for every β > 0. The window integral over [a, b] ∋ 0 with the second insertion at 0 is c + (b − a)(V − c)/β, and its β → ∞ limit at fixed window is taken as the local susceptibility. If V(β)/β → L this limit is c + (b − a) L, which is c for every window when L = 0 (in particular whenever V converges) and depends on the window length when L ≠ 0. If V → L', the global susceptibility tends to L', and to c iff L' = c. Volume first (finite sector set K with nonzero limiting denominator ∑_K e^{2πitk}): global → 0, local = c. Single sector: global = 0 for every β > 0, local = c. Volume first at a zero of the symmetric-window phase sum: ‖global‖ → ∞ and the window integral tends to c + (b − a) κ with κ ≠ 0 (T001-24's coefficient, m ≠ 0). Sectors summed first (T001-16's connected, m > 0): off half-integer twists global → c and local = c; at a half-integer twist with 1 + e^{2πis} ≠ 0, Re(global) → −∞ and the window integral tends to c + (b − a) λ with λ ≠ 0. Order of limits: for m > 0, t off the half-integers and K with nonzero limiting denominator, the global susceptibility tends to 0 (volume first) and to c ≠ 0 (sectors first), while the local one is c in both orders. The susceptibilities are the connected ones; nothing is claimed about four-dimensional Yang–Mills correlators or their renormalization. claims.yaml (Ai_2024cnp): CLAIM-03 set to partially_proved; DEF-02 and DEF-03 stay extracted, with notes and lean_refs to the rotor analogues.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_57.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 29,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 259,
+  "created_at": "2026-12-16T09:55:34Z"
+}
