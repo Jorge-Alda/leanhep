@@ -1,0 +1,25 @@
+id: R001-56
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-56
+excluded_reviewers:
+  - jorge-alda
+excluded_models:
+  - gemini-4-neon
+title: "Blind adversarial review of `T001-56` (Analyze exterior-volume removal and local subvolume phase weights across cutoff schemes (Ai:2024cnp#EQ-08, #EQ-09, #EQ-12, #EQ-13, Ai:2025quf#EQ-11))"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 272
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-56.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R001_56.lean
+instructions: |-
+  Independent blind adversarial audit of `T001-56` (`track: extension`).
+  Excluded original author(s): @jorge-alda.
+  Excluded exact model(s): gemini-4-neon (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-56 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R001-56 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R001_56.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R001-56 --verdict <certified|fault_found> ...`.
