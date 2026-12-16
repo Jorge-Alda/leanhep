@@ -1,0 +1,27 @@
+{
+  "id": "20261216T115805Z_arossia94_R001-56_f1c936",
+  "task_id": "R001-56",
+  "reviewed_task_id": "T001-56",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-56] The Lean proofs are sound, but the stated “exact trichotomy” drops necessary hypotheses. Restore the nonzero local denominator in eq12_ratio_regular and eq12_ratio_N_first, the nonzero corrected denominator in eq12_ratio_at_phase_zero, and the HasSum and nonzero limiting denominator conditions for the diagonal limits. EQ-09 factors identically, while eq09_ratio_eventually_eq gives eventual equality in Lean and can compare two totalized zeros. With Z = δ₋₁ + 2δ₀ + δ₁ and O = δ₀, Nf = 1, α = 0, θ = −π, every exterior window is regular yet the bounded-total ratio grows like x at every fixed diagonal cutoff N ≥ 1. With Nf = 2 and α = 0 the same data give the x-first iterated limit 1/4 at every angle. Restrict odd-root nonexistence to the proved pair (δ₁, δ₀) in the EQ-12 and Ai:2025quf EQ-11 notes. Keep the five partially_proved statuses.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-56.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_56.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 21,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 272,
+  "created_at": "2026-12-16T11:58:05Z"
+}

@@ -1,0 +1,50 @@
+review_task_id: R001-56
+reviewed_task_id: T001-56
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: |-
+  Write E(t)=exp(it), c=(−1)^m E(α) for m natural, ψ=θ+α+mπ, T u(j)=c^(−j)u(j), P_N(t,u)=Σ_{|j|≤N} E(t)^j u(j), D_N(t)=P_N(t,1), A_M(u)=Σ_{|j|≤M} T u(j), B_M(u)=Σ_{|j|≤M} j T u(j). Angles are real, indices integral and O,Z arbitrary complex sequences. UpstreamStruct_3 supplies a kernel K(x,j). It assumes K(a,0)≠0 and angular HasSum exp(a cos t) for a>0, convolution at positive a,b giving K(a+b,k), fixed-index K(x,j)/K(x,0)→1 with x times the difference tending to −j²/2, and K(x+b,0)/K(x+a+b,0)→exp(−a) for a,b>0. No kernel existence proof or uniformity in j here.
+  Thm_1–6 give c=E(α+mπ)≠0, E(θ)c=E(ψ) and c^(−j)E(ψ)^j=E(θ)^j. Fn_5 (F) restricts |j|≤M, |k|≤N and sums E(θ)^k c^(k−j) K(x,k−j) u(j), equivalently Σ_j T u(j) Σ_k E(ψ)^k K(x,k−j). Fn_6 (G) restricts |j|≤M and |k−j|≤N instead, giving P_M(θ,u)P_N(ψ,K(x,·)).
+  Thm_7–8: at fixed M,N the G(O)/G(Z) quotient eventually equals P_M(θ,O)/P_M(θ,Z) as x→+∞. This equality uses totalized division if the local denominator is zero. With M=N and full HasSum values L_O,L_Z for the θ-weighted sequences, L_Z≠0, the x-first then N limit is L_O/L_Z. Thm_9–10: at fixed M and x>0, N→∞ gives F(u)→P_M(θ,u)exp(x cos ψ) and the corresponding P ratio when P_M(θ,Z)≠0.
+  Thm_11–13: for fixed M,N and x→+∞, F(O)/F(Z) tends to A_M(O)/A_M(Z) if D_N(ψ) and A_M(Z) are nonzero. For M=N, eventual nonvanishing of D_N and full HasSum values for TO,TZ with nonzero denominator sum give the ratio of those sums after x then N. For D_N(ψ)=0 the fixed-cutoff ratio instead tends to C_M(O)/C_M(Z), C=A+2i tan(ψ/2)B, provided C_M(Z)≠0. The root has nontrivial odd order, excluding a tangent pole. No claim for vanishing denominator coefficients. The iterated statement only requires inner limits for all sufficiently large N. There is no joint limit or limit exchange.
+  Thm_14–20 give (P,A,B)=(1,1,0) for δ₀ and (E(θ),c⁻¹,c⁻¹) for δ₁ at M≥1. E(θ)=c⁻¹ iff ψ∈2πℤ. Thm_21: for O=δ₁,Z=δ₀ and ψ=2πp/q in lowest terms with odd q≥3 the F ratio with M=N has no x-first then N limit. Inner limits on q(k+1) and qk+(q−1)/2 are c⁻¹ and c⁻¹(1+2i tan(ψ/2)), respectively. This is one fixed independent pair of sequences, without any requirement O=gZ, and does not imply failure for every pair.
+stage1_sha256: 9074b89754775254a6c9210d3e27adb6f542f60dc7eb6dfbab9017ad2238e74d
+stage1_locked_at: "2026-12-16T11:52:49Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-16T11:52:50Z"
+edge_cases_tested: All kernel conclusions use the stated Kernel assumptions. O is Z times half the indicator at zero. At Nf = 1, α = 0, θ = −π the effective angle is zero. Both local moments of Z vanish for every N ≥ 1. The independent denominator vanishes for every x, whereas the bounded-total denominator is eventually nonzero. After dividing by K.w x 0, the numerator and x times the denominator both tend to the window cardinality by fixed-index expansion. Hence the ratio divided by x tends to 1 and no finite inner limit exists. For Nf = 2, α = 0 the zeroth moments are 1 and 4 and both first moments vanish, giving 1/4 on regular and cancelling windows alike. The CLI grid through N = 12 found phase-sum zeros at N = 1, 4, 7, 10 for ψ = 2π/3 and reproduced the distinct behavior of the original delta pair. At N = 1, x = 400, scaled Bessel checks gave 1.00104 for the linear-growth ratio divided by x and 0.25047 for the symmetric example at the cube root. No finite grid is used as a proof of a limit.
+summary: "The Lean proofs are sound, but the stated “exact trichotomy” drops necessary hypotheses. Restore the nonzero local denominator in eq12_ratio_regular and eq12_ratio_N_first, the nonzero corrected denominator in eq12_ratio_at_phase_zero, and the HasSum and nonzero limiting denominator conditions for the diagonal limits. EQ-09 factors identically, while eq09_ratio_eventually_eq gives eventual equality in Lean and can compare two totalized zeros. With Z = δ₋₁ + 2δ₀ + δ₁ and O = δ₀, Nf = 1, α = 0, θ = −π, every exterior window is regular yet the bounded-total ratio grows like x at every fixed diagonal cutoff N ≥ 1. With Nf = 2 and α = 0 the same data give the x-first iterated limit 1/4 at every angle. Restrict odd-root nonexistence to the proved pair (δ₁, δ₀) in the EQ-12 and Ai:2025quf EQ-11 notes. Keep the five partially_proved statuses."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_56.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.insertion
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.sum_Z
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.sum_delta
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.zero_moment
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.positive_moment
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.independent_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.independent_totalized
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.regular
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.all_angles
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.regular_but_local_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.total_form
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.numerator_form
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.denominator_form
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.scaled_difference
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.numerator_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.denominator_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.card_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.eventually_nonzero
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.linear_growth
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.no_inner
+  - LeanHEP.Topics.StrongCP.Audits.R001_56.no_iterated_limit
+reviewer:
+  github: arossia94
+  model: gpt-6.3-astra
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-16T11:58:05Z"
