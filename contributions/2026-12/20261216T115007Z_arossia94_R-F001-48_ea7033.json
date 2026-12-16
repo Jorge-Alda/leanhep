@@ -1,0 +1,27 @@
+{
+  "id": "20261216T115007Z_arossia94_R-F001-48_ea7033",
+  "task_id": "R-F001-48",
+  "reviewed_task_id": "F001-48",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-48] F001-48 states the exact criterion for a shared nonzero coefficient. For a fixed shift n and two exterior points m, each pair (f(m), f(n+m)) must differ from (0,0). A zero slope is harmless if the constant term survives. The revised text and EQ-10 notes match the theorem. Two admissible denominators can still give unequal ratios, as the witness shows. EQ-10 remains partially proved and the finite tests do not establish continuum cluster decomposition or an order of limits.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-48.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R_F001_48.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 8,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 253,
+  "created_at": "2026-12-16T11:50:07Z"
+}
