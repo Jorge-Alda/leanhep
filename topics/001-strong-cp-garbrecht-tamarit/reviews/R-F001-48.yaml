@@ -1,0 +1,40 @@
+review_task_id: R-F001-48
+reviewed_task_id: F001-48
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For arbitrary f,O : ℤ → ℂ and finitely supported complex a,b on ℤ, N (Fn_1) sums f(n+m) a(n) b(m) O(n), and D (Fn_2) omits O. P (Fn_3) compares N/D at b₁ and b₂ for every a,b₁,b₂,O with the same a,O and BOTH denominators nonzero. M means f(n+m)=f(n)f(m) for all integers.
+  Thm_1–5 give D=0 and vacuous P for f=0, linear scaling of both sums, and invariance of P under nonzero scaling. Thm_6–12 reduce b=δ_m to a single sum. For a=cδ₀+δ_n this gives D=c f(m)+f(n+m) and, for n≠0 and O=1_{0}, N=c f(m). Nonzero c can avoid the zeros of one or two affine functions with nonzero slopes. For fixed n,m₁,m₂ a common nonzero c makes both denominators nonzero iff each pair (f(mⱼ),f(n+mⱼ)) is not (0,0).
+  Thm_13–18 factor both sums for f(k)=c₀r^k, r≠0, with common factor c₀ Σ_m r^m b(m), giving P even for c₀=0. Under P one nonzero value forces all values nonzero, f(0) f(n+m)=f(n) f(m), and f/f(0) satisfies M when f(0)≠0.
+  Thm_19–22 classify P exactly as f=0 or f(k)=c₀r^k for all integers with c₀,r nonzero complex, equivalently in the latter branch c₀ exp(+ikθ) with θ complex. The nonzero branch is P with f(0)≠0. P with f(0)=1 is equivalent to M with f not identically zero.
+  Thm_23–26 classify P with unit modulus everywhere as c₀ exp(+ikθ) with |c₀|=1 and θ real. With f(0)=1 the prefactor is one. Under P and this normalization, unit modulus at one nonzero integer suffices. P plus normalization and boundedness on all of ℤ is also equivalent to the unscaled real-angle form.
+  Thm_27–31 give constant 2 satisfying P but failing M, constant −1 satisfying P and unit modulus yet lacking the unscaled real-angle form, and 2^k satisfying P and normalization yet lacking that form. The indicators of {0} and of nonnegative integers fail P. Roots of unity are allowed and even nowhere-zero f can give zero denominators. No comparison at such zeros, unique angle, infinite sums, limits, or sufficiency of restricted test families follows.
+stage1_sha256: f622c1516dcee555aae65f6b43b67a4dc42884ac2378e92357d009760bc969cf
+stage1_locked_at: "2026-12-16T11:47:35Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-16T11:47:36Z"
+edge_cases_tested: "With n = 1 and f supported on −1, 0, 1 with values 1, −1, 2, the denominators at −1 and 0 are c − 1 and 2 − c. Coefficients 1 and 2 each fail once. At 3 the same indicator gives 3/2 and 3, so admissibility alone does not imply cancellation. At c = 1 a numerator of 1 survives a zero denominator. At −2 and 2 the denominators are identically 1 and 0 respectively. I instantiated the corrected iff with each flat probe paired with 0 and checked the coincident-site case n = 0. For f(k) = w^k, a = 2δ₀ + δ₁ and exterior δ₀ + δ_N, the CLI grid through N = 12 found recurring zeros of (2+w)(1+w^N), including every odd N for w = −1. With exterior δ₀ + δ_N + δ_{−N} and a primitive cube root, zeros occurred for 3 ∤ N. These probes are excluded by the denominator guards. I checked the vacuous zero family, the nonzero base and normalization before division or complex logarithms, and the separate unit-modulus assumption for the real-angle conclusion."
+summary: F001-48 states the exact criterion for a shared nonzero coefficient. For a fixed shift n and two exterior points m, each pair (f(m), f(n+m)) must differ from (0,0). A zero slope is harmless if the constant term survives. The revised text and EQ-10 notes match the theorem. Two admissible denominators can still give unequal ratios, as the witness shows. EQ-10 remains partially proved and the finite tests do not establish continuum cluster decomposition or an order of limits.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_48.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_48.den_eq
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_48.num_eq
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_48.two_excluded_coefficients
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_48.admissibility_is_weaker_than_cancellation
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_48.weight_not_cancellable
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_48.constant_denominators
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_48.mixed_pair
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_48.coincident_sites
+reviewer:
+  github: arossia94
+  model: gpt-6.3-astra
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - jorge-alda
+  - philip-soerensen-physics
+excluded_models_checked:
+  - claude-opus-5-5
+  - gemini-4-neon
+created_at: "2026-12-16T11:50:07Z"
