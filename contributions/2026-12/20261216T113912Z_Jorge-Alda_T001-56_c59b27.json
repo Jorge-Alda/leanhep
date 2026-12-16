@@ -1,0 +1,25 @@
+{
+  "id": "20261216T113912Z_Jorge-Alda_T001-56_c59b27",
+  "task_id": "T001-56",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized two-region exterior-volume removal and local subvolume phase weights in LeanHEP/Topics/StrongCP/Extensions/T001_56.lean using ChargeCutoff.Kernel (T001-28) for Ai:2024cnp#EQ-08, #EQ-09, #EQ-12, #EQ-13 and Ai:2025quf#EQ-11. Proved exact algebraic identities reducing EQ-12 to boundedTotal at effective phase psi = theta + alpha + Nf*pi with local weight ((-1)^Nf exp(i alpha))^-1^j and factoring EQ-09 into window theta N1 u * window psi N2 (K.w x). Proved the exact trichotomy: (1) EQ-09 independent cutoffs and EQ-12 N -> infinity first both cancel the exterior identically and leave the theta-dependent local ratio window theta N1 O1 / window theta N1 Z1; (2) EQ-12 x -> infinity first yields the theta-independent EQ-13/Ai:2025quf#EQ-11 local ratio on regular windows (phaseWindowSum psi N != 0) and a psi-dependent first-moment shift 2i tan(psi/2) M1 on cancelling windows (phaseWindowSum psi N = 0); (3) on concrete (delta1, delta0), the two local weights agree iff theta + alpha + Nf*pi in 2*pi*Z, and at every nontrivial odd rational root of unity psi = 2*pi*p/q (q >= 3 odd) the outer N -> infinity limit fails to exist. Kept continuum path-integral factorization separate and marked all five claims partially_proved.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_56.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 21,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 258,
+  "created_at": "2026-12-16T11:39:12Z"
+}

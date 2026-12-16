@@ -507,8 +507,17 @@ items:
     mathematical_summary: The numerator and denominator use the same f(Δn) with the topological term removed from the action. Take Ω to infinity at finite N before the outer cutoff limit.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    notes: >-
+      T001-56 formalizes the two-region regulated expectation in a finite-cutoff Bessel-kernel
+      model (reusing ChargeCutoff.Kernel from T001-28) and contrasts EQ-09 independent cutoffs,
+      EQ-12 bounded-total cutoffs in both limit orders, and odd-root-of-unity oscillation.
+      Continuum 4D path-integral factorization remains separate.
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12Sum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12_ratio_N_first
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -540,9 +549,15 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-04"
       - "Ai:2024cnp#LIMIT-05"
-    formalization_status: extracted
-    lean_refs: []
-    notes: "The original bound on Δn₁ + Δn₂ couples the two subvolume labels. ANOM-001-08 tests both prescriptions after the exterior-volume limit."
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq09Sum_eq_mul
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq09_ratio_eventually_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq09_iteratedLimit
+    notes: "The original bound on Δn₁ + Δn₂ couples the two subvolume labels. ANOM-001-08 tests both prescriptions after the exterior-volume limit. T001-56 proves that under independent cutoffs (eq09Sum), the exterior factor cancels identically for all phases and cutoffs, leaving the θ-dependent local ratio window θ N₁ O₁ / window θ N₁ Z₁."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -690,8 +705,22 @@ items:
       - "Ai:2024cnp#LIMIT-03"
       - "Ai:2024cnp#LIMIT-04"
       - "Ai:2024cnp#LIMIT-05"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    notes: >-
+      T001-56 proves the exact algebraic reduction eq12Sum_eq_boundedTotal moving the θ-independent
+      local weight ((-1)^Nf exp(i α))⁻¹^j onto the subvolume and leaving effective exterior phase
+      ψ = θ + α + Nf π on the total-charge window; taking N → ∞ first restores the θ-dependent
+      ratio, while taking Ω₂ → ∞ first gives EQ-13 on regular windows and a first-moment
+      2i tan(ψ/2) shift on cancelling windows (no outer limit at odd rational roots of unity).
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12Sum_eq_boundedTotal
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12_ratio_regular
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12_ratio_at_phase_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12_no_outer_at_odd_root
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -724,8 +753,12 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-04"
       - "Ai:2024cnp#LIMIT-05"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12_iteratedLimit_regular
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.local_phase_agreement_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
