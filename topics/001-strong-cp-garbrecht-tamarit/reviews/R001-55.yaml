@@ -1,0 +1,26 @@
+review_task_id: R001-55
+reviewed_task_id: T001-55
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "With upstream UpstreamFn_3 n x = (int_0^pi exp(x cos t) cos(n t) dt)/pi, convolution semigroup UpstreamStruct_1 g on Omega >= 0, generating function UpstreamFn_6 g phi Omega = tsum n, g n Omega * exp(i n phi), its right-derivative UpstreamFn_7 g phi at 0, and UpstreamFn_8 c n Omega = if n = 0 then exp(c Omega) else 0: (1) Under Fn_1 g f (g n Omega = Omega^|n| * f(|n|, Omega^2) for Omega >= 0) and right-differentiability hf of f k at 0, g n has right-derivative Fn_3 f n at 0 (0 for n = 0 and |n| >= 2, f 1 0 for |n| = 1) (Thm_1-7); under Fn_4 g F0 f (dropping Omega^2 parity at n = 0, with F0'(0^+) = c), the right-derivative is Fn_5 c f n (c at n = 0) (Thm_15). (2) Under slice l^1-summability hsum and dominating Lipschitz bound Fn_2 g (|g n Omega - g n 0| <= u n * Omega on (0, delta] with Summable u), termwise right-differentiation yields UpstreamFn_7 g phi = 2 * f 1 0 * cos phi (under Fn_1) or c + 2 * f 1 0 * cos phi (under Fn_4) (Thm_8-13, 16-17). (3) Combining with UpstreamStruct_1 g and normalization f 0 0 = 1 / F0 0 = 1 proves g n Omega = exp(c Omega) * UpstreamFn_3 n (2 * f 1 0 * Omega) under Fn_4 (Thm_14, 18), reducing to UpstreamFn_3 n (2 * f 1 0 * Omega) under Fn_1 (Thm_19). (4) Counterexamples: UpstreamFn_8 c (c != 0) satisfies Fn_4, Fn_2, UpstreamStruct_1, hsum with UpstreamFn_7 = c, and admits no Fn_1-representation with f 0 right-differentiable at 0 (Thm_20-25); spike model Fn_6/Fn_7 satisfies Fn_1, hf, hsum, and g_n'(0^+) = 0, yet UpstreamFn_6 Fn_6 0 has slope 2(m+1) at (m+1)^-1 and is not right-differentiable at 0, showing Fn_2 is essential (Thm_26-32). All divisions and tsums are properly guarded."
+stage1_sha256: e3353ea2c6e04ade0654fb00c778ec34fc4d47344abf05024bcf027dd3067b73
+stage1_locked_at: "2026-12-16T14:35:50Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-16T14:36:17Z"
+edge_cases_tested: "Verified all division_by_zero_total linter flags are guarded (|c|+1 > 0 in diagModel_slopeDominated; n != 0 and m+1 > 0 in spike/spikeF); verified all tsums are backed by explicit slice l^1-summability or finite support; checked diagModel (c != 0) WeakAnsatz vs SmallVolumeAnsatz separation and spike counterexample showing SlopeDominated is essential; proved concrete non-vacuity and separation witnesses in R001_55.lean; confirmed Ai:2022htq#EQ-02 and Ai:2024cnp#EQ-14 remain partially_proved and Ai:2024cnp#ASSUMP-06 is encoded_as_hypothesis with zero summary drift."
+summary: "Certified T001-55: derivation of genFunH = 2 f_1(0) cos phi and Bessel classification from SmallVolumeAnsatz + SlopeDominated, WeakAnsatz generalization, and both diagModel and spike counterexamples are sound, properly guarded, honestly scoped, and verified by concrete Lean witnesses."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_55.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_55.witness_smallVolumeAnsatz_nonvacuous
+  - LeanHEP.Topics.StrongCP.Audits.R001_55.witness_weakAnsatz_and_spike_separation
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - claude-opus-5-5
+created_at: "2026-12-16T14:40:05Z"
