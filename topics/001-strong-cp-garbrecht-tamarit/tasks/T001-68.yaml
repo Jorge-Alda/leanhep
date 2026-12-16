@@ -1,0 +1,13 @@
+id: T001-68
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Compare local and global susceptibilities in a gapped finite-correlation-length toy model (Ai:2024cnp#DEF-02, #DEF-03, #CLAIM-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-57
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_68.lean
+instructions: "Extending T001-57 (which took a contact-plus-constant rotor correlator as an input), construct a gapped 1D/lattice toy model whose sector-k topological-density correlator has a finite-range exponentially decaying connected part plus a sector-dependent smooth term, F_k(tau, tau') = A * exp(-Delta * |tau - tau'|) + S_k(beta) (with Delta > 0, or derived from a discrete-time rotor / transfer-matrix model). Evaluate both the local susceptibility (fixed-window integral in the beta -> +infinity limit followed by window size -> +infinity) and the global susceptibility ((1/beta) times the double integral over [-beta/2, beta/2]^2) under both limit orders (N -> infinity first vs beta -> infinity first), and determine when chi_loc and chi_glob agree, differ, or diverge as functions of Delta, A, the twist t, and the cutoff scheme. Keep 4D Yang-Mills correlator renormalization separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

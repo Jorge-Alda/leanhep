@@ -1,0 +1,13 @@
+id: T001-63
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Evaluate large-window and outer-cutoff limits of rotor local topological susceptibility (Ai:2024cnp#DEF-02, #DEF-03, #CLAIM-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-57
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_63.lean
+instructions: "Extending T001-57 (LocalGlobal), analyze two outer limits of the quantum-rotor local susceptibility: (1) the large-window limit (b - a) -> +infinity applied after the infinite-volume limit beta -> +infinity of localWindow, classifying when the iterated limit converges to the contact susceptibility c versus diverges linearly in (b - a) at exceptional twists; (2) the outer charge-cutoff limit N -> +infinity applied after beta -> +infinity in the volume-first order for symmetric windows |k| <= N, testing rational roots of unity where cancelling phase sums recur infinitely often; and (3) unified single-theorem order-of-limits comparisons between chi_loc and chi_glob at exceptional twists (half-integer twists and cancelling windows). Keep 4D Yang-Mills correlator renormalization separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

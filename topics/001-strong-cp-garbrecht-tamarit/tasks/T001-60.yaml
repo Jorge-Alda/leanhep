@@ -1,0 +1,13 @@
+id: T001-60
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Test the Bessel converse of SmallVolumeAnsatz and complex first-harmonic generators (Ai:2022htq#EQ-02, Ai:2024cnp#EQ-14, #ASSUMP-06)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-55
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_60.lean
+instructions: "Building on T001-55 (SmallVolume) and T001-42 (besselI), determine whether the modified Bessel family g n Omega = besselI n (2 * beta * Omega) (and the WeakAnsatz family exp (c * Omega) * besselI n (2 * beta * Omega)) satisfies SmallVolumeAnsatz, right-differentiability of each f k at 0, slice l^1-summability, and SlopeDominated, testing whether T001-55's sectors_eq_besselI_of_ansatz upgrades to a bidirectional characterization. Extend the small-volume ansatz to complex-valued sector weights g : Int -> Real -> Complex and classify the resulting generating-function generator genFunH g phi and sector weights when complex slopes A, B at n = +/-1 are allowed (testing when the phase factor exp(i * bar_theta * Delta_n) of Ai:2022htq#EQ-02 emerges versus more general complex-angle weights). Keep physical instanton derivations of eq:Ansatz0 separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

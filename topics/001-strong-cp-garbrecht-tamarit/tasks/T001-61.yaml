@@ -1,0 +1,14 @@
+id: T001-61
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Construct a concrete modified-Bessel instance of ChargeCutoff.Kernel (Ai:2024cnp#EQ-08, #EQ-09, #EQ-11, #EQ-12, #EQ-13, Ai:2025quf#EQ-11)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-28
+  - T001-42
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
+instructions: "Construct a concrete instance of ChargeCutoff.Kernel (from T001-28) using the modified Bessel function besselI from T001-42 (w x j = besselI j x), verifying every structure field: I_0(x) != 0 for x > 0, angular HasSum to exp(x * cos theta), subvolume convolution I_k(a + b) = tsum j, I_j(a) * I_{k-j}(b), fixed-index subleading asymptotics x * (I_j(x) / I_0(x) - 1) -> -j^2 / 2 as x -> +infinity, and ratio asymptotics I_0(x + b) / I_0(x + a + b) -> exp(-a) for a, b > 0. Use the resulting concrete instance to discharge the abstract Kernel parameter in representative T001-28 / T001-56 limit theorems. Keep continuum instanton derivations of the Bessel weight separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

@@ -1,0 +1,13 @@
+id: T001-62
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Classify general local sector data under EQ-12 at odd roots of unity and vanishing local denominators (Ai:2024cnp#EQ-12, #EQ-13, Ai:2025quf#EQ-11)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - F001-56
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
+instructions: "Generalizing T001-56 (which proved odd-root nonexistence only for the single pair (delta1, delta0)) and R001-56's counterexamples, analyze the x -> +infinity limit and diagonal N -> infinity iterated limit of the EQ-12 bounded-total ratio for general finitely supported (or summable) local sector data (O_1, Z_1) : Int -> Complex. Determine the exact algebraic criteria on the local moments M_0(O_tilde), M_1(O_tilde), M_0(Z_tilde), M_1(Z_tilde) separating: (1) angle-independent convergence across all theta including odd rational roots of unity, (2) oscillation across residue classes of N mod q and nonexistence of the diagonal iterated limit at odd rational roots of unity psi = 2*pi*p/q (q >= 3 odd), and (3) O(x) divergence when the local denominator vanishes on regular exterior windows. Exhibit concrete witnesses for each regime. Keep continuum path-integral factorization separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

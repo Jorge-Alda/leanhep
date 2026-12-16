@@ -1,0 +1,13 @@
+id: T001-65
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Extend spectral vacuum projection to separable Hilbert bases and continuous spectra (Ai:2022htq#EQ-04, #EQ-05, #EQ-06, #ASSUMP-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-58
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+instructions: "Extending T001-58 (VacuumProjection, whose summedBoundary_eq was restricted to finite-dimensional unitary matrices), formalize two spectral extensions: (1) on a separable infinite-dimensional complex Hilbert space with an orthonormal basis (HilbertBasis Nat Complex H, encoding completeness Ai:2022htq#ASSUMP-03) and a diagonal/spectral evolution semigroup exp(-E_n * T), formalize Ai:2022htq#EQ-04 (Z[T] = <0|exp(-H*T)|0> = exp(-E_0 * T)) and determine the exact summability / Fubini hypotheses under which the summed-boundary projection over a second orthonormal basis recovers exp(-E_0 * T) (Ai:2022htq#EQ-06), exhibiting a failure when absolute summability fails; (2) for a continuous-spectrum model integral over [E_0, infinity) of exp(-E * T) dmu(E) with a finite or tempered Borel measure mu, determine how exp(E_0 * T) times the integral behaves as T -> +infinity when mu has a point mass at E_0 versus an absolutely continuous threshold. Keep continuum QCD path integrals and field eigenstates separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
