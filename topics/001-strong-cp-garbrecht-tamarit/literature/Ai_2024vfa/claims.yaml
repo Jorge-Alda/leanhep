@@ -624,7 +624,17 @@ items:
       - "Ai:2024vfa#LIMIT-01"
       - "Ai:2024vfa#LIMIT-03"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_59.lean
+        declaration: LeanHEP.Topics.StrongCP.CommonBlochAngle.inner_eq_zero_of_phase_ne
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_59.lean
+        declaration: LeanHEP.Topics.StrongCP.CommonBlochAngle.inner_map_eq_zero_of_phase_ne
+    notes: >-
+      T001-59 (LeanHEP/Topics/StrongCP/Extensions/T001_59.lean) proves only a discrete analogue in an
+      arbitrary complex inner-product space. If U preserves the inner product, HU = UH, Uv = c v, Uw = d w
+      and c ≠ d, then ⟪v, H w⟫ = 0, and with H = 1 the states are orthogonal. Self-adjointness of H is not
+      used. The continuum functional integral, the ν-sum and the non-normalizable δ(θ⁽ⁱ⁾ − θ⁽ʲ⁾) are not
+      modelled, so the status stays extracted.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -653,7 +663,20 @@ items:
       - "Ai:2024vfa#ASSUMP-07"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_59.lean
+        declaration: LeanHEP.Topics.StrongCP.CommonBlochAngle.distinct_bloch_angles
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_59.lean
+        declaration: LeanHEP.Topics.StrongCP.CommonBlochAngle.eq_smul_of_connected
+    notes: >-
+      T001-59 (LeanHEP/Topics/StrongCP/Extensions/T001_59.lean) studies a discrete analogue. A self-adjoint H
+      and an inner-product-preserving U with HU = UH do not force a common phase. On ℂ², U = diag(1, −1)
+      and H = diag(0, 1), where H has simple spectrum, give energy eigenstates with Bloch angles 0 and π, and
+      U is not scalar (distinct_bloch_angles). A common phase follows if a spanning family of U-eigenvectors
+      has a connected Hamiltonian graph (edge iff ⟪e i, H e j⟫ ≠ 0) (eq_smul_of_connected). It also follows
+      under irreducibility or restriction to one sector. Status stays extracted: the claim's functional
+      setting (gauge slice, ASSUMP-06/07, partial integration on 𝒜) is not formalized, and the result shows
+      that the inference needs a hypothesis beyond Hermiticity rather than proving it.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
