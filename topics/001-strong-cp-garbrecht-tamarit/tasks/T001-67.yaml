@@ -1,0 +1,14 @@
+id: T001-67
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Analyze energy-eigenstate parity under a commuting winding shift and anticommuting parity operator (Ai:2024cnp#CLAIM-07)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-38
+  - T001-59
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_67.lean
+instructions: "Complementing T001-59 (which did not model parity) and T001-38 (canonical momentum shift), construct a discrete/rotor complex inner-product-space model with a Hamiltonian H, a unitary winding shift U, and an involutive unitary parity operator P satisfying P^2 = 1, P * U * P = U^(-1), and [H, U] = 0 (testing both [H, P] = 0 and twisted/hidden parity P_theta). Determine: (1) how P acts on U-eigenspaces (mapping exp(i * theta) to exp(-i * theta)); (2) exact conditions on theta and energy degeneracy under which an energy eigenstate in a fixed theta-sector is a P-eigenstate (testing theta in pi*Z versus generic theta, and comparing ordinary parity P against twisted parity P_theta and canonical momentum shifts removing theta); and (3) concrete finite-dimensional witnesses separating each regime. Keep continuum 4D Yang-Mills gauge-orbit derivatives separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

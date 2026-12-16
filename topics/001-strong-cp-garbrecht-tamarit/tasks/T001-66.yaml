@@ -1,0 +1,13 @@
+id: T001-66
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Analyze 1D Bloch-domain self-adjointness and boundary-term coupling across theta-sectors (Ai:2024vfa#CLAIM-02, #EQ-11, Ai:2024cnp#CLAIM-06)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-59
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_66.lean
+instructions: "Complementing T001-59 (which used a globally defined linear map H with no boundary terms), test the integration-by-parts mechanism of Ai:2024vfa#CLAIM-02 on a 1D interval [0, L] (L > 0) with kinetic operator H = -d^2/dx^2 acting on C^2([0, L], Complex) functions obeying Bloch boundary conditions psi(L) = exp(i * theta) * psi(0) and psi'(L) = exp(i * theta) * psi'(0). Compute the exact boundary form <phi, H psi> - <H phi, psi> for a pair (phi, psi) with Bloch angles (theta_1, theta_2), determine the exact conditions under which Hermiticity on a subspace forces exp(i * theta_1) = exp(i * theta_2) versus permits distinct angles (e.g., vanishing boundary values / Dirichlet-Neumann subspace), and construct a finite periodic-chain model (Z / M Z) contrasting discrete orthogonality with the distributional periodic delta 2*pi*delta(theta^(i) - theta^(j)) of Ai:2024vfa#EQ-11. Keep 4D functional-integral inner products and gauge fixing separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

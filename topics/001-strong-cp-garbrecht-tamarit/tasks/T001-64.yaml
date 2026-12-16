@@ -1,0 +1,14 @@
+id: T001-64
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Classify cluster-cancellable sector weights under nonnegative and l^1 test-weight families (Ai:2024cnp#EQ-10, #ASSUMP-05)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-36
+  - F001-48
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_64.lean
+instructions: "Building on T001-36 and T001-48/F001-48 (FiniteClusterCancellable over all finitely supported complex weights Z ->0 C), test two variations of the test-weight family: (1) restrict test weights a, b to nonnegative real finitely supported functions (Z ->0 NNReal, modeling positive partition-function sector weights) and determine whether cluster cancellation still forces f = 0 or f k = c0 * r^k or admits additional solutions (noting denominator-vanishing subtleties when f takes complex or negative values); (2) extend exterior test weights b to absolutely summable l^1(Z) sequences (bridging T001-48 to infinite-support Bessel exterior weights in T001-28/T001-56) under explicit summability and nonzero-denominator hypotheses. Keep continuum cluster decomposition and non-integer boundary windings separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
