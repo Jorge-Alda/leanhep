@@ -1,0 +1,26 @@
+review_task_id: R001-59
+reviewed_task_id: T001-59
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Blind Stage-1 back-translation: On an arbitrary complex inner product space V, Fn_1 U states that U : V ->_C V is a C-linear isometry (<Ux,Uy>=<x,y>, not necessarily surjective in infinite dimensions). Thm_1-Thm_5 prove that if U is a linear isometry commuting with linear H : V ->_C V, and Uv=cv, Uw=dw, then <v,Hw> = conj(c)*d*<v,Hw>; for v!=0, conj(c)*c=1; if c!=d then <v,Hw>=0 (and <v,w>=0 for H=id); contrapositively <v,Hw>!=0 implies c=d. Fn_2 H e i j is <e_i, H e_j> != 0 (symmetric when H.IsSymmetric, Thm_6). Thm_7-Thm_8 prove that if U commutes with H, U(e_k)=c_k e_k for all k, the algebraic linear span of range e equals top (finite linear combinations), and Fn_2 H e is strongly connected (ReflTransGen), then c_i=c_j for all i,j and U x = c_i x for all x in V. Concrete C^2 witnesses (Fn_3-Fn_9, Thm_9-Thm_28): U0=diag(1,-1) and H0=diag(0,1) on standard basis e0,e1 witness necessity of connectivity (commuting linear isometry and symmetric operator with simultaneous eigenbasis, <e0,H0 e1>=0, U0 not a scalar multiple of id, Thm_21-Thm_23); id and e0+e1 witness that an eigenvector of a commuting operator need not be a U0-eigenvector (Thm_24); H1=(x0,x1)->(x1,x0) is symmetric with <e0,H1 e1>=1!=0 and ReflTransGen (Fn_2 H1 ![e0,e1]) strongly connected (Thm_25-Thm_28). Linter flags: zero junk-value/division-by-zero/tsum hazards; all precondition flags are essential and non-vacuous. Scope caveats: algebraic span (not topological closure), linear isometry (not surjective unitarity), and U-eigenbasis assumed a priori."
+stage1_sha256: f566fd15f2db8d1b74d987bc6bfcafbd7c17fa419c4debf4032b8cf5ea83639a
+stage1_locked_at: "2026-12-16T19:59:24Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-16T19:59:30Z"
+edge_cases_tested: "Verified zero division_by_zero_total or tsum_divergent_zero hazards; audited all defensive-precondition flags (PreservesInner, commutation, v!=0, c!=d, <v,Hw>!=0, IsSymmetric, ReflTransGen connectivity, algebraic span) and confirmed every hypothesis is essential and non-vacuous; proved full joint satisfiability of eq_smul_of_connected on E2 with U=id, H=swapOp, e=![e0,e1], c=![1,1] in R001_59.lean alongside separation witnesses (distinct_bloch_angles, inner_eq_zero_of_phase_ne, hdiag_no_cross_edge, superposition_not_eigen, swapOp_couples_sectors); confirmed Ai:2024vfa#EQ-11, #CLAIM-02 and Ai:2024cnp#CLAIM-06, #CLAIM-07 remain extracted with zero summary drift."
+summary: "Certified T001-59: discrete inner-product-space analysis of cross-sector vanishing, orthogonality, C^2 counterexample showing Hermiticity + commuting unitary do not force a common Bloch angle, Hamiltonian-graph connectivity sufficient condition, degenerate-energy superposition witness, and non-commuting coupling witness are sound, honestly scoped, and verified by concrete Lean witnesses."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_59.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_59.witness_eq_smul_of_connected_nonvacuous
+  - LeanHEP.Topics.StrongCP.Audits.R001_59.witness_separation_and_orthogonality
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - claude-opus-5-5
+created_at: "2026-12-16T20:03:15Z"
