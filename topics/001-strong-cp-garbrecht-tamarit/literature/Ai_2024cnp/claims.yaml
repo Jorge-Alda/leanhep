@@ -1082,7 +1082,12 @@ items:
     assumptions: []
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    notes: "T001-57 checks a rotor analogue (Euclidean time beta in place of Omega); the four-dimensional definition is not formalized. The sector correlator is c delta(tau - tau') plus the constant rotorSmoothTerm m beta (2 pi (k + s)), with c = rotorContactSusceptibility m. localWindow is the window integral over a fixed [a, b] containing 0 of the connected, sector-averaged correlator, with the second insertion at 0. Its beta -> infinity limit at fixed window plays the role of the local susceptibility. It equals c + (b - a)(V - c)/beta, where V is the normalized winding variance (localWindow_eq)."
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_57.lean
+        declaration: LeanHEP.Topics.StrongCP.LocalGlobal.localWindow
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_57.lean
+        declaration: LeanHEP.Topics.StrongCP.LocalGlobal.localWindow_eq
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1107,7 +1112,14 @@ items:
     assumptions: []
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    notes: "T001-57 checks a rotor analogue (Euclidean time beta in place of Omega); the four-dimensional definition is not formalized. globalSusc is 1/beta times the double integral over [-beta/2, beta/2]^2 of the connected, sector-averaged correlator. For beta > 0 it equals the normalized winding variance V = (<k^2> - <k>^2)/beta exactly (globalSusc_eq). For m ≠ 0 and beta ≠ 0, the sector average gives this form for any finite sector set with nonzero total weight, and for all of Z when w and the series k w and k^2 w are summable and the total weight sum' w is nonzero (sector_average, sector_average_tsum)."
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_57.lean
+        declaration: LeanHEP.Topics.StrongCP.LocalGlobal.globalSusc
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_57.lean
+        declaration: LeanHEP.Topics.StrongCP.LocalGlobal.globalSusc_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_57.lean
+        declaration: LeanHEP.Topics.StrongCP.LocalGlobal.sector_average
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1128,8 +1140,25 @@ items:
     mathematical_summary: The authors report a vanishing global susceptibility with volume taken first and a nonzero value in the reversed order. Their local prescription keeps the fixed-sector contribution.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    notes: "T001-57 proves the claim in the rotor toy model only, with c = rotorContactSusceptibility m. The local susceptibility is the beta -> infinity limit of the window integral at a fixed window containing 0. For m > 0, a twist t off the half-integers and a finite sector set with nonzero limiting denominator sum_k e^{2 pi i t k}, the global susceptibility tends to 0 with the volume first and to c ≠ 0 with the sectors summed first. The local susceptibility is c in both orders (order_of_limits). In a single sector the global susceptibility is 0 for every beta > 0 while the local one is c (fixedSector_global, fixedSector_local). At exceptional twists the local limit is no longer c. With the volume first, for m ≠ 0 and windows [a, b] with a ≤ 0 ≤ b, at a zero of the phase sum over a symmetric window, the norm of the global susceptibility diverges and the window integral tends to c + (b - a) kappa with kappa ≠ 0 (volumeFirst_exceptional_global, volumeFirst_exceptional_local). With the sectors summed first, for m > 0 at a half-integer twist with 1 + e^{2 pi i s} ≠ 0, Re of the global susceptibility tends to -infinity and the window integral tends to c + (b - a) lambda with lambda ≠ 0 (sumFirst_half_global, sumFirst_half_local). For a window with b > a these limits differ from c, the value in the other order; this comparison combines the cited theorems and is not a single Lean statement. Windows of different lengths give different limits (local_window_dependent). The rotor correlator decomposition is an input, and nothing is claimed about four-dimensional Yang-Mills correlators."
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_57.lean
+        declaration: LeanHEP.Topics.StrongCP.LocalGlobal.order_of_limits
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_57.lean
+        declaration: LeanHEP.Topics.StrongCP.LocalGlobal.fixedSector_global
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_57.lean
+        declaration: LeanHEP.Topics.StrongCP.LocalGlobal.fixedSector_local
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_57.lean
+        declaration: LeanHEP.Topics.StrongCP.LocalGlobal.volumeFirst_exceptional_global
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_57.lean
+        declaration: LeanHEP.Topics.StrongCP.LocalGlobal.volumeFirst_exceptional_local
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_57.lean
+        declaration: LeanHEP.Topics.StrongCP.LocalGlobal.sumFirst_half_global
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_57.lean
+        declaration: LeanHEP.Topics.StrongCP.LocalGlobal.sumFirst_half_local
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_57.lean
+        declaration: LeanHEP.Topics.StrongCP.LocalGlobal.global_tendsto_contact_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
