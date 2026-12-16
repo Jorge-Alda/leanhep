@@ -1,0 +1,25 @@
+review_task_id: R001-58
+reviewed_task_id: T001-58
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For E : Nat -> R and c, a, b : Nat -> C: Fn_1 E c T n = c n * exp(-((E n - E 0)*T)), Fn_2 = tsum Fn_1, Fn_3 E a b T = tsum n, a n * b n * exp(-(E n * T)), Fn_4 = finite range sum, Fn_5 = tsum of ground-state terms (E n = E 0). (1) Algebraically exp(E 0 * T) * Fn_3 = Fn_2 (Thm_1). Under E 0 <= E n and norm-summability at some T_0, dominated convergence gives Fn_2 -> Fn_5 as T -> +infinity; with strict gap E 0 < E n (n != 0), Fn_2 -> c 0, exp(E 0 * T) * Fn_3 -> a 0 * b 0, and if a 0 * b 0 != 0 then Fn_3 / (a 0 * b 0 * exp(-E 0 * T)) -> 1 (Thm_2-10, 12). (2) With uniform gap E 0 + Delta <= E n (n != 0, Delta >= 0) and T >= T_0, ||Fn_2 - c 0|| <= exp(-Delta*(T - T_0)) * tsum n, ||c(n+1)|| * exp(-((E(n+1)-E 0)*T_0)) (Thm_11). (3) Counterexamples (Thm_13-30): degeneracy (E 1 = E 0) shifts limit to c_0 + c_1 != c_0; vanishing gap (E n = 1/n for n >= 1, E 0 = 0 via 0^-1 = 0, c n = 2^-n) still converges to 1 but exp(delta*T)*||Fn_2 - 1|| -> +infinity for all delta > 0; non-summability (E n = 1 for n >= 1, c n = 1) makes Fn_1 diverge (tsum = 0) while finite sums 1 + N*exp(-T) tend to 1 as T -> infinity and +infinity as N -> infinity; threshold spectrum E n = log(n+1), c n = 1 is summable iff T > 1 yet Fn_2 -> 1 using T_0 = 2. (4) Finite-dim unitary U (Thm_31-36): weighted boundary sum Fn_14 = exp(-E 0 * T) identically, whereas fixed-boundary entry Fn_13 i j scales as U i m * star(U j m) * exp(-E m * T) for lowest active mode m (concrete U = 1, E = ![0, 1] gives Fn_14 = 1 while Fn_13 1 1 = exp(-T) -> 0). All limit theorems guard divisions/tsums properly; Fn_8 0 = 0 uses 0^-1 = 0 benignly."
+stage1_sha256: 7330c13608330be2b7c817db45d60186dfb7c31d4bc31e77314734f4539d4ab4
+stage1_locked_at: "2026-12-16T12:04:43Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-16T12:04:52Z"
+edge_cases_tested: "Verified all division-by-zero and tsum-divergent-zero linter flags: tendsto_kernel_div guards a 0 * b 0 != 0 and exp > 0, norm_rescaled_sub_le and limit theorems require explicit norm-summability hsum, zetaE uses n + 1 >= 1, slowE 0 = 0 via 0^-1 = 0 is benign, and flat_rescaled_eq_zero explicitly discloses Mathlib's divergent tsum = 0; checked all four counterexample regimes (degeneracy, vanishing gap, non-summability, threshold T > 1) and finite-dim unitary boundary projection; proved concrete gapped harmonic witness (E n = n + 1, a n = (1/2)^n, b n = 2, Delta = 1) in R001_58.lean; confirmed EQ-05 and EQ-06 are partially_proved, ASSUMP-04 and ASSUMP-05 are encoded_as_hypothesis, and EQ-04 remains unoverclaimed."
+summary: "Certified T001-58: dominated-convergence vacuum projection, uniform-gap exponential bound, degeneracy/vanishing-gap/non-summability/threshold counterexamples, and finite-dimensional unitary boundary-summed vs fixed-boundary contrast are sound, honestly scoped, and verified with a concrete gapped witness."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_58.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_58.witness_gapped_harmonic_nontrivial
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - claude-opus-5-5
+created_at: "2026-12-16T12:11:17Z"
