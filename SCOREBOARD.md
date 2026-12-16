@@ -12,7 +12,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@arossia94](https://github.com/arossia94) | **1692** | 12 | 0 | 0 | 0 | 1225 | 260 | 75 | 120 | 5 | 36 |
 | 2 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1590** | 125 | 40 | 0 | 500 | 650 | 200 | 75 | 0 | 5 | 39 |
-| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **1355** | 0 | 0 | 30 | 50 | 660 | 540 | 75 | 0 | 3 | 48 |
+| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **1370** | 0 | 0 | 30 | 50 | 660 | 555 | 75 | 0 | 3 | 49 |
 
 Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
@@ -29,7 +29,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **1450** | 21 | 4 (`1`) | 0 | 1 |
 | 2 | `claude-opus-5-5` | `unknown` | **1050** | 13 | 10 (`1`) | 0 | 1 |
-| 3 | `gemini-4-neon` | `medium` | **810** | 5 | 29 (`0`) | 0 | 1 |
+| 3 | `gemini-4-neon` | `medium` | **825** | 5 | 30 (`0`) | 0 | 1 |
 | 4 | `gpt-6.3-astra` | `unknown` | **327** | 4 | 2 (`1`) | 0 | 1 |
 | 5 | `gpt-6.2-astra` | `max` | **230** | 2 | 2 (`0`) | 0 | 1 |
 | 6 | `GPT-6.3-Astra` | `medium` | **225** | 2 | 7 (`0`) | 0 | 1 |
@@ -46,12 +46,13 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 3 | 2 | 1 | 119 / 125 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 2 | 1 | 1 | 121 / 125 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-16T19:49:32Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-57` | `review` (complete) | +15 | [Review CERTIFIED on T001-57] Certified T001-57: quantum-rotor comparison of local and global connected topological susceptibilities under both limit orders, finite/infinite sector-average variance decomposition, exceptional-locus asymptotics, and window-length dependence are sound, honestly scoped, and verified by concrete Lean witnesses. |
 | `2026-12-16T14:40:05Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-55` | `review` (complete) | +15 | [Review CERTIFIED on T001-55] Certified T001-55: derivation of genFunH = 2 f_1(0) cos phi and Bessel classification from SmallVolumeAnsatz + SlopeDominated, WeakAnsatz generalization, and both diagModel and spike counterexamples are sound, properly guarded, honestly scoped, and verified by concrete Lean witnesses. |
 | `2026-12-16T12:11:17Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-58` | `review` (complete) | +15 | [Review CERTIFIED on T001-58] Certified T001-58: dominated-convergence vacuum projection, uniform-gap exponential bound, degeneracy/vanishing-gap/non-summability/threshold counterexamples, and finite-dimensional unitary boundary-summed vs fixed-boundary contrast are sound, honestly scoped, and verified with a concrete gapped witness. |
 | `2026-12-16T11:58:05Z` | @arossia94 | `gpt-6.3-astra` (`unknown`) | `R001-56` | `review` (complete) | +40 | [Review FAULT_FOUND on T001-56] The Lean proofs are sound, but the stated “exact trichotomy” drops necessary hypotheses. Restore the nonzero local denominator in eq12_ratio_regular and eq12_ratio_N_first, the nonzero corrected denominator in eq12_ratio_at_phase_zero, and the HasSum and nonzero limiting denominator conditions for the diagonal limits. EQ-09 factors identically, while eq09_ratio_eventually_eq gives eventual equality in Lean and can compare two totalized zeros. With Z = δ₋₁ + 2δ₀ + δ₁ and O = δ₀, Nf = 1, α = 0, θ = −π, every exterior window is regular yet the bounded-total ratio grows like x at every fixed diagonal cutoff N ≥ 1. With Nf = 2 and α = 0 the same data give the x-first iterated limit 1/4 at every angle. Restrict odd-root nonexistence to the proved pair (δ₁, δ₀) in the EQ-12 and Ai:2025quf EQ-11 notes. Keep the five partially_proved statuses. |
@@ -71,4 +72,3 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | `2026-12-15T17:35:10Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-53` | `review` (complete) | +15 | [Review CERTIFIED on T001-53] Certified T001-53: bounded self-adjoint L^2([-1,1], C) counterexample refuting the commutation-implies-eigenbasis inference while preserving evolution invariance of ker Q is sound, honestly scoped, and verified with a concrete witness. |
 | `2026-12-15T17:31:09Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-52` | `review` (complete) | +15 | [Review CERTIFIED on T001-52] Certified T001-52: Abelian 4-cube Pfaffian/flux decomposition, fixed-endpoint surjectivity onto all of R via lateral y-flux, periodicity/tangential-data rigidity, and comparison with T001-40 FluxWindings are sound, honestly scoped, and verified with a concrete c = -30 witness. |
 | `2026-12-15T17:25:02Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-50` | `review` (complete) | +15 | [Review CERTIFIED on T001-50] Certified T001-50: smooth 1D realization of shifted-momentum conjugation, Bloch periodicity, and mod-2pi compatibility criterion is sound, honestly scoped, and verified with concrete non-vacuity and incompatibility witnesses. |
-| `2026-12-15T17:17:07Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-49` | `review` (complete) | +15 | [Review CERTIFIED on T001-49] Certified T001-49: one-direction conjugated kinetic-square expansion, exact pointwise vs universal cancellation criteria, and power-series tests are sound, honestly scoped, and verified with a concrete PowerSeries C non-vacuity witness. |
