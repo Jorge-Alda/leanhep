@@ -1,0 +1,27 @@
+review_task_id: R001-57
+reviewed_task_id: T001-57
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Blind Stage-1 back-translation: (1) Fn_1 integrates C*delta_{tau'} + S*Lebesgue over [a,b]; Thm_1-Thm_2 evaluate Fn_1 = C*1_{[a,b]}(tau') + (b-a)*S and its integral (b-a)*C + (b-a)^2*S for a<=b. (2) Fn_2(c,V,beta)=(V-c)/beta, Fn_3(M0,M1,M2,beta)=(M2/M0 - (M1/M0)^2)/beta, Fn_4(m,beta,s,k)=UpstreamFn_7(m,beta,2pi(k+s)), Fn_5=(k+s)/beta. Thm_3-Thm_6 prove exact algebraic, finite-sum, and tsum (under Summable hypotheses and M0!=0, m!=0, beta!=0) variance-decomposition identities showing shift s cancels and the background constant equals Fn_2(1/(4pi^2 m), Fn_3, beta). (3) Fn_6 is the beta^-1 full-interval [-beta/2,beta/2] double integral (= V identically for beta>0, Thm_7), while Fn_7 is the fixed-window [a,b] integral at tau'=0 (= c + (b-a)(V-c)/beta for a<=0<=b, Thm_8). Thm_9-Thm_15 prove general beta->+infty asymptotics: if V/beta -> L then Fn_7 -> c + (b-a)L (which strictly depends on b-a when L!=0, Thm_15); if V -> L then V/beta -> 0, Fn_6 -> L, and Fn_7 -> c. (4) For finite truncation Fn_8(K,m,s,t,beta): if sum_{k in K} e^{2pi i t k} != 0, Fn_8 -> 0, Fn_6 -> 0, Fn_7 -> 1/(4pi^2 m) (Thm_16-Thm_18, witnessed non-vacuous at singleton K={k0} in Thm_19-Thm_21). For symmetric K=[-N,N] at Dirichlet zeros (UpstreamFn_2(2pi t,N)=0, m!=0), ||Fn_6|| -> +infty while Fn_7 -> 1/(4pi^2 m) + (b-a)*UpstreamFn_15 (nonzero, Thm_23-Thm_24). (5) For full infinite sum UpstreamFn_11 (m>0): off t in Z+1/2 both Fn_6 and Fn_7 -> 1/(4pi^2 m) (Thm_25, combined summary Thm_29); at t=r+1/2 with 1+e^{2pi i s}!=0, Re(Fn_6) -> -infty while Fn_7 -> 1/(4pi^2 m) + (b-a)*Fn_9(m,s) with Fn_9!=0 (Thm_26-Thm_28). Linter flags: division_by_zero_total and tsum_divergent_zero are properly guarded in main theorems (minor unguarded beta=0 in Thm_8/Thm_19 and m=0 in Thm_17/18/20/21, all benign or restored in Thm_29); doubly-degenerate (s,t) in (Z+1/2)^2 excluded by hs; no soundness or vacuity bugs found."
+stage1_sha256: d74fa5fca9135fd7080faab47cdb7428e966b89147d0e05d44a825011f7281de
+stage1_locked_at: "2026-12-16T19:45:16Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-16T19:45:24Z"
+edge_cases_tested: "Verified all division_by_zero_total and tsum_divergent_zero linter flags: algebraic and tsum identities (sectorSmooth_eq, conn_core, sector_average, sector_average_tsum, globalSusc_eq) explicitly guard m!=0, beta!=0/beta>0, Summable, and nonzero denominator; asymptotic theorems guard beta->+infty and m>0 / non-vanishing phase sums or 1+e^{2pi i s}!=0; checked shifted window [1,2] excluding tau'=0 drops contact term C confirming a<=0<=b is essential; proved concrete Lean witnesses for order_of_limits non-vacuity at K={0}, m=1, s=0, t=0, shifted window [1,2], and half-integer twist t=1/2 with window-length dependence between [0,1] and [0,2]; confirmed Ai:2024cnp#DEF-02 and #DEF-03 remain extracted and #CLAIM-03 is partially_proved with zero summary drift."
+summary: "Certified T001-57: quantum-rotor comparison of local and global connected topological susceptibilities under both limit orders, finite/infinite sector-average variance decomposition, exceptional-locus asymptotics, and window-length dependence are sound, honestly scoped, and verified by concrete Lean witnesses."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_57.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_57.witness_order_of_limits_nonvacuous
+  - LeanHEP.Topics.StrongCP.Audits.R001_57.witness_shifted_window_drops_contact
+  - LeanHEP.Topics.StrongCP.Audits.R001_57.witness_half_integer_twist_and_window_dependence
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - claude-opus-5-5
+created_at: "2026-12-16T19:49:32Z"
