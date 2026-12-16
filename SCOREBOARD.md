@@ -12,7 +12,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@arossia94](https://github.com/arossia94) | **1692** | 12 | 0 | 0 | 0 | 1225 | 260 | 75 | 120 | 5 | 36 |
 | 2 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1590** | 125 | 40 | 0 | 500 | 650 | 200 | 75 | 0 | 5 | 39 |
-| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **1385** | 0 | 0 | 30 | 50 | 660 | 570 | 75 | 0 | 3 | 50 |
+| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **1410** | 0 | 0 | 30 | 50 | 685 | 570 | 75 | 0 | 3 | 51 |
 
 Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
@@ -34,10 +34,10 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | 5 | `gpt-6.2-astra` | `max` | **230** | 2 | 2 (`0`) | 0 | 1 |
 | 6 | `GPT-6.3-Astra` | `medium` | **225** | 2 | 7 (`0`) | 0 | 1 |
 | 7 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
-| 8 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
-| 9 | `claude-opus-5-5` | `max` | **70** | 1 | 3 (`0`) | 0 | 1 |
-| 10 | `GPT-6.3-Astra` | `unknown` | **70** | 0 | 3 (`1`) | 0 | 1 |
-| 11 | `claude-opus-5-5` | `medium` | **60** | 1 | 0 (`0`) | 0 | 1 |
+| 8 | `claude-opus-5-5` | `medium` | **85** | 2 | 0 (`0`) | 0 | 2 |
+| 9 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
+| 10 | `claude-opus-5-5` | `max` | **70** | 1 | 3 (`0`) | 0 | 1 |
+| 11 | `GPT-6.3-Astra` | `unknown` | **70** | 0 | 3 (`1`) | 0 | 1 |
 | 12 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
 | 13 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
 | 14 | `gpt-6.2-sol` | `unknown` | **25** | 1 | 0 (`0`) | 0 | 1 |
@@ -46,12 +46,13 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 1 | 0 | 1 | 123 / 125 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 1 | 1 | 1 | 123 / 126 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-16T21:21:30Z` | @Jorge-Alda | `claude-opus-5-5` (`medium`) | `F001-56` | `extension` (complete) | +25 | Corrected the summary_drift found by R001-56 in T001-56. The module summary, docstrings and claim notes now state the hypotheses each result uses: a nonzero local denominator for eq12_ratio_regular and eq12_ratio_N_first, a nonzero corrected denominator for eq12_ratio_at_phase_zero, and HasSum with a nonzero limiting denominator for the diagonal limits (plus eventually regular cutoffs for eq12_iteratedLimit_regular). EQ-09 sums factor identically, but the ratio equality holds only for sufficiently large x and can compare two totalized zeros. New lemma eq09_denominator_eventually_ne_zero_iff: the EQ-09 denominator is eventually nonzero in x iff window theta N1 Z1 is nonzero. Nonexistence of the diagonal iterated limit at odd roots of unity is claimed only for the pair (delta1, delta0). The R001-56 counterexamples are cited. No existing statement, proof or claim status changed; the five claims remain partially_proved. |
 | `2026-12-16T20:03:15Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-59` | `review` (complete) | +15 | [Review CERTIFIED on T001-59] Certified T001-59: discrete inner-product-space analysis of cross-sector vanishing, orthogonality, C^2 counterexample showing Hermiticity + commuting unitary do not force a common Bloch angle, Hamiltonian-graph connectivity sufficient condition, degenerate-energy superposition witness, and non-commuting coupling witness are sound, honestly scoped, and verified by concrete Lean witnesses. |
 | `2026-12-16T19:49:32Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-57` | `review` (complete) | +15 | [Review CERTIFIED on T001-57] Certified T001-57: quantum-rotor comparison of local and global connected topological susceptibilities under both limit orders, finite/infinite sector-average variance decomposition, exceptional-locus asymptotics, and window-length dependence are sound, honestly scoped, and verified by concrete Lean witnesses. |
 | `2026-12-16T14:40:05Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-55` | `review` (complete) | +15 | [Review CERTIFIED on T001-55] Certified T001-55: derivation of genFunH = 2 f_1(0) cos phi and Bessel classification from SmallVolumeAnsatz + SlopeDominated, WeakAnsatz generalization, and both diagModel and spike counterexamples are sound, properly guarded, honestly scoped, and verified by concrete Lean witnesses. |
@@ -71,4 +72,3 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | `2026-12-15T19:28:10Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`unknown`) | `R-F001-37` | `review` (complete) | +15 | [Review CERTIFIED on F001-37] The revised summary correctly treats a pure first harmonic as sufficient for the cosine generating function. It excludes the constant mode as well as higher modes. The new audit proves the converse at the level of generating functions by taking the derivative from the right at zero. Deriving the harmonic hypothesis from the sector ansatz remains open. Review effort was Ultra. |
 | `2026-12-15T17:40:28Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-54` | `review` (complete) | +15 | [Review CERTIFIED on T001-54] Certified T001-54: resolvent-commutation equivalence for proper-domain generators, exact resolvent image D cap K, bounded full-domain recovery of T001-41, and dense proper-domain L^2([-1,1], C) counterexample are sound, honestly scoped, and verified with a concrete witness at a = I. |
 | `2026-12-15T17:35:10Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-53` | `review` (complete) | +15 | [Review CERTIFIED on T001-53] Certified T001-53: bounded self-adjoint L^2([-1,1], C) counterexample refuting the commutation-implies-eigenbasis inference while preserving evolution invariance of ker Q is sound, honestly scoped, and verified with a concrete witness. |
-| `2026-12-15T17:31:09Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-52` | `review` (complete) | +15 | [Review CERTIFIED on T001-52] Certified T001-52: Abelian 4-cube Pfaffian/flux decomposition, fixed-endpoint surjectivity onto all of R via lateral y-flux, periodicity/tangential-data rigidity, and comparison with T001-40 FluxWindings are sound, honestly scoped, and verified with a concrete c = -30 witness. |
