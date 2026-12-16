@@ -21,38 +21,54 @@ sector weight `f(Δn) = exp(i θ Δn)`. Let `ψ = θ + α + Nf * π` be the effe
 phase, and `localPhase Nf α j = ((-1)^Nf * exp(i α))⁻¹ ^ j` be the `θ`-independent local
 weight of `Ai:2024cnp#EQ-13` / `Ai:2025quf#EQ-11`.
 
-We prove the exact trichotomy across cutoff schemes, phases, and limit orders:
-1. **Exact algebraic identities:**
+The results below are conditional on the stated nonzero denominators. They do not classify
+all local data `O₁, Z₁`. All quotients are Lean's totalized division (`a / 0 = 0`).
+1. **Exact algebraic identities (no hypotheses on `u`):**
    - The `EQ-12` bounded-total sum (`|Δn| ≤ N`, `|Δn₁| ≤ N₁`) equals
      `boundedTotal ψ N₁ N (localWeighted Nf α u) (K.w x)` (`eq12Sum_eq_boundedTotal`).
    - The `EQ-09` independent sum (`|Δn₁| ≤ N₁`, `|Δn₂| ≤ N₂`) factors identically as
      `window θ N₁ u * window ψ N₂ (K.w x)` (`eq09Sum_eq_mul`).
-2. **Independent cutoffs (`EQ-09`):** For every `N₁, N₂` and every phase `ψ`, the
-   exterior factor `window ψ N₂ (K.w x)` is eventually nonzero in `x` and cancels
-   identically, leaving the `θ`-dependent local ratio `window θ N₁ O₁ / window θ N₁ Z₁`
-   (independent of `α, Nf`), both at fixed `N₁` and in the `N₁ → ∞` limit (`eq09_ratio_eq`,
-   `eq09_iteratedLimit`).
-3. **Bounded-total cutoffs (`EQ-12`), `N → ∞` first (finite-volume first):** At fixed
-   `x > 0` and `N₁`, summing `Δn` first uses `K.transform` to factor out `exp(x cos ψ) ≠ 0`,
-   cancelling the exterior identically and recovering the **same `θ`-dependent** local ratio
-   `window θ N₁ O₁ / window θ N₁ Z₁` (`eq12_sum_tendsto_N_first`, `eq12_ratio_N_first`).
-4. **Bounded-total cutoffs (`EQ-12`), `x → ∞` first (exterior-volume first):**
-   - On **regular cutoffs** (`phaseWindowSum ψ N ≠ 0`), `phaseWindowSum ψ N` cancels as
-     `x → ∞` and yields the exact **`θ`-independent `EQ-13` / `Ai:2025quf#EQ-11` ratio**
+2. **Independent cutoffs (`EQ-09`):** For every `N₁, N₂` and `ψ`, the exterior factor
+   `window ψ N₂ (K.w x)` is nonzero for all sufficiently large `x`. For those `x` the quotient
+   equals `window θ N₁ O₁ / window θ N₁ Z₁` (`eq09_ratio_eventually_eq`). This is an eventual
+   equality, not an identity in `x`. The `EQ-09` denominator is eventually nonzero iff
+   `window θ N₁ Z₁ ≠ 0` (`eq09_denominator_eventually_ne_zero_iff`). If that window vanishes,
+   the equality only compares two totalized zeros. On the diagonal `N₁ = N₂ = N`, `x → ∞`
+   then `N → ∞` gives `L_O / L_Z` if the `θ`-weighted local sums have `HasSum` values
+   `L_O, L_Z` and `L_Z ≠ 0` (`eq09_iteratedLimit`).
+3. **Bounded-total cutoffs (`EQ-12`), `N → ∞` at fixed `x > 0` and `N₁`:** each sum tends to
+   `window θ N₁ u * exp(x cos ψ)` (`eq12_sum_tendsto_N_first`). If `window θ N₁ Z₁ ≠ 0`, the
+   ratio tends to the `θ`-weighted local ratio `window θ N₁ O₁ / window θ N₁ Z₁`
+   (`eq12_ratio_N_first`).
+4. **Bounded-total cutoffs (`EQ-12`), `x → ∞` at fixed `N₁, N`:**
+   - On **regular cutoffs** (`phaseWindowSum ψ N ≠ 0`), if also
+     `window 0 N₁ (localWeighted Nf α Z₁) ≠ 0`, the ratio tends to the finite-`N₁` form of
+     `EQ-13` / `Ai:2025quf#EQ-11`,
      `window 0 N₁ (localWeighted Nf α O₁) / window 0 N₁ (localWeighted Nf α Z₁)`
-     (`eq12_ratio_regular`, `eq12_iteratedLimit_regular`).
-   - On **cancelling cutoffs** (`phaseWindowSum ψ N = 0`), the leading exterior sum
-     vanishes and the `x → ∞` ratio acquires the **`ψ`-dependent first-moment correction**
-     `(M₀(Õ₁) + 2i tan(ψ/2) M₁(Õ₁)) / (M₀(Z̃₁) + 2i tan(ψ/2) M₁(Z̃₁))`
+     (`eq12_ratio_regular`). On the diagonal `N₁ = N`, if the cutoffs are eventually regular
+     and the `localPhase`-weighted sums have `HasSum` values `L_O, L_Z` with `L_Z ≠ 0`, the
+     iterated limit is `L_O / L_Z` (`eq12_iteratedLimit_regular`).
+   - On **cancelling cutoffs** (`phaseWindowSum ψ N = 0`), if the corrected denominator
+     `M₀(Z̃₁) + 2i tan(ψ/2) M₁(Z̃₁)` is nonzero, the ratio tends to
+     `(M₀(Õ₁) + 2i tan(ψ/2) M₁(Õ₁)) / (M₀(Z̃₁) + 2i tan(ψ/2) M₁(Z̃₁))`
      (`eq12_ratio_at_phase_zero`).
-   - At any nontrivial odd rational root of unity `ψ = 2πp/q` (`q ≥ 3` odd, `gcd(p,q) = 1`),
-     for a concrete local observable (`O₁ = δ₁`, `Z₁ = δ₀`), the `N = qk` and
-     `N = qk + (q-1)/2` subsequences converge to distinct values, so the outer `N → ∞`
-     limit fails to exist (`eq12_no_outer_at_odd_root`).
-   - Even at regular phases (`phaseWindowSum ψ N ≠ 0` for all `N`), the `EQ-09`/`N`-first
-     ratio (`exp(i θ)`) and the `EQ-12` `x`-first ratio (`(-1)^(-Nf) exp(-i α)`) on
-     `O₁ = δ₁, Z₁ = δ₀` agree **if and only if** `θ + α + Nf * π ∈ 2πℤ`
+5. **The specific pair `O₁ = δ₁`, `Z₁ = δ₀`:**
+   - At `ψ = 2πp/q` (`q ≥ 3` odd, `gcd(p,q) = 1`), the `x`-first inner limits along
+     `N = qk` (`k ≥ 1`) and `N = qk + (q-1)/2` are distinct constants, so this pair has no
+     diagonal iterated limit (`eq12_no_outer_at_odd_root`). This is not a statement about
+     other pairs.
+   - The local weights `exp(i θ)` (`EQ-09`, or `EQ-12` with `N` first) and
+     `(-1)^(-Nf) exp(-i α)` (`EQ-12` with `x` first on regular windows), which are the ratios
+     of this pair for `N₁ ≥ 1`, agree **if and only if** `θ + α + Nf * π ∈ 2πℤ`
      (`local_phase_agreement_iff`).
+
+**Why the conditions matter (review `R001-56`, `Audits/R001_56.lean`):** take
+`Z₁ = δ₋₁ + 2δ₀ + δ₁` and `O₁ = δ₀`.
+- For `Nf = 1, α = 0, θ = -π`, every exterior window is regular but the local denominators
+  vanish for every `N₁ ≥ 1`. At every fixed diagonal cutoff `N ≥ 1` the `EQ-12` ratio divided by `x` tends to `1`,
+  so it has no finite `x → ∞` limit (`Audits.R001_56.linear_growth`, `no_iterated_limit`).
+- For `Nf = 2, α = 0`, the `x`-first iterated limit is `1/4` at every `θ`, including odd roots
+  of unity (`Audits.R001_56.all_angles`).
 
 **Scope honesty:** This file models a two-region partition with an abstract Bessel-like
 `ChargeCutoff.Kernel` and explicit local sector weights `O₁, Z₁ : ℤ → ℂ`. Continuum 4D
@@ -60,6 +76,8 @@ path-integral factorization, the physical derivation of `K` from instantons, and
 renormalization of local observables remain separate.
 
 Signed by `@Jorge-Alda` · `gemini-4-neon` · `medium`.
+Scope corrections and `eq09_denominator_eventually_ne_zero_iff` (`F001-56`) signed by
+`@Jorge-Alda` · `claude-opus-5-5` · `medium`.
 -/
 
 namespace LeanHEP.Topics.StrongCP.ExteriorRemoval
@@ -164,8 +182,10 @@ theorem eq09Sum_eq_mul (K : Kernel) (Nf : ℕ) (θ α : ℝ) (N₁ N₂ : ℕ) (
 /-! ### 1. Independent Cutoffs (`Ai:2024cnp#EQ-09`) -/
 
 /-- Under independent cutoffs (`|Δn₁| ≤ N₁`, `|Δn₂| ≤ N₂`), for every `N₁, N₂` and every
-phase `(θ, α, Nf)`, the exterior factor is eventually nonzero in `x` and cancels
-identically, leaving the **`θ`-dependent** local ratio `window θ N₁ O₁ / window θ N₁ Z₁`. -/
+phase `(θ, α, Nf)`, the exterior factor is nonzero for all sufficiently large `x`, and for
+those `x` the quotient equals the `θ`-weighted local ratio `window θ N₁ O₁ / window θ N₁ Z₁`.
+No condition on `Z₁` is assumed: if `window θ N₁ Z₁ = 0`, both sides are totalized zeros
+(see `eq09_denominator_eventually_ne_zero_iff`). -/
 theorem eq09_ratio_eventually_eq (K : Kernel) (Nf : ℕ) (θ α : ℝ) (N₁ N₂ : ℕ)
     (O₁ Z₁ : ℤ → ℂ) :
     ∀ᶠ x in atTop,
@@ -173,6 +193,21 @@ theorem eq09_ratio_eventually_eq (K : Kernel) (Nf : ℕ) (θ α : ℝ) (N₁ N�
         window θ N₁ O₁ / window θ N₁ Z₁ := by
   filter_upwards [exterior_ne K (effAngle θ α Nf) N₂] with x hx
   rw [eq09Sum_eq_mul, eq09Sum_eq_mul, mul_div_mul_right _ _ hx]
+
+/-- The `EQ-09` denominator is nonzero for all sufficiently large `x` exactly when the local
+window `window θ N₁ Z₁` is nonzero. This is the condition under which
+`eq09_ratio_eventually_eq` is a statement about ordinary quotients. -/
+theorem eq09_denominator_eventually_ne_zero_iff (K : Kernel) (Nf : ℕ) (θ α : ℝ) (N₁ N₂ : ℕ)
+    (Z₁ : ℤ → ℂ) :
+    (∀ᶠ x in atTop, eq09Sum K Nf θ α N₁ N₂ x Z₁ ≠ 0) ↔ window θ N₁ Z₁ ≠ 0 := by
+  simp_rw [eq09Sum_eq_mul]
+  constructor
+  · intro h
+    obtain ⟨x, hx⟩ := h.exists
+    exact left_ne_zero_of_mul hx
+  · intro hZ
+    filter_upwards [exterior_ne K (effAngle θ α Nf) N₂] with x hx
+    exact mul_ne_zero hZ hx
 
 /-- Iterated limit along diagonal independent cutoffs `N₁ = N₂ = N` (exterior volume
 `x → ∞` first, then `N → ∞`): converges to the `θ`-dependent local ratio `L_O / L_Z`
@@ -221,8 +256,9 @@ theorem eq12_sum_tendsto_N_first (K : Kernel) (Nf : ℕ) (θ α : ℝ) (N₁ : �
   rw [hval] at hlim
   exact hlim
 
-/-- Taking the cutoff `N → ∞` first at fixed exterior volume `x > 0` in `EQ-12` cancels
-`exp(x cos ψ) ≠ 0` and yields the exact same **`θ`-dependent** local ratio as `EQ-09`. -/
+/-- If the local denominator `window θ N₁ Z₁` is nonzero, taking `N → ∞` at fixed `x > 0` and
+`N₁` in `EQ-12` cancels `exp(x cos ψ) ≠ 0` and yields the same `θ`-weighted local ratio as
+`EQ-09`. -/
 theorem eq12_ratio_N_first (K : Kernel) (Nf : ℕ) (θ α : ℝ) (N₁ : ℕ) {x : ℝ} (hx : 0 < x)
     (O₁ Z₁ : ℤ → ℂ) (hZ : window θ N₁ Z₁ ≠ 0) :
     Tendsto (fun N => eq12Sum K Nf θ α N₁ N x O₁ / eq12Sum K Nf θ α N₁ N x Z₁) atTop
@@ -237,8 +273,10 @@ theorem eq12_ratio_N_first (K : Kernel) (Nf : ℕ) (θ α : ℝ) (N₁ : ℕ) {x
 /-! ### 3. Bounded-Total Cutoffs (`EQ-12`), `Ω₂ → ∞` First: Regular vs Cancelling Windows -/
 
 /-- **Regular exterior window (`phaseWindowSum ψ N ≠ 0`):**
-As `x = 2κΩ₂ → ∞`, the exterior factor `phaseWindowSum ψ N` cancels, yielding the exact
-`θ`-independent local ratio of `Ai:2024cnp#EQ-13` / `Ai:2025quf#EQ-11` at finite `N₁`. -/
+If also the local denominator `window 0 N₁ (localWeighted Nf α Z₁)` is nonzero, then as
+`x = 2κΩ₂ → ∞` the factor `phaseWindowSum ψ N` cancels, yielding the `θ`-independent local ratio
+of `Ai:2024cnp#EQ-13` / `Ai:2025quf#EQ-11` at finite `N₁`. Exterior regularity alone is not
+enough (`Audits.R001_56.linear_growth`). -/
 theorem eq12_ratio_regular (K : Kernel) (Nf : ℕ) (θ α : ℝ) (N₁ N : ℕ)
     (O₁ Z₁ : ℤ → ℂ) (hN : phaseWindowSum (effAngle θ α Nf) N ≠ 0)
     (hZ : window 0 N₁ (localWeighted Nf α Z₁) ≠ 0) :
@@ -256,8 +294,8 @@ theorem eq12_ratio_regular (K : Kernel) (Nf : ℕ) (θ α : ℝ) (N₁ N : ℕ)
 
 /-- **Iterated limit along regular cutoffs (`Ai:2024cnp#EQ-13` / `Ai:2025quf#EQ-11`):**
 If `phaseWindowSum (θ + α + Nf*π) N ≠ 0` eventually and the `θ`-independent local sums
-converge (`HasSum`) with nonzero denominator `L_Z ≠ 0`, then taking `x → ∞` first and
-then `N → ∞` yields `L_O / L_Z` with no residual `θ`-dependence. -/
+converge (`HasSum`) with nonzero denominator `L_Z ≠ 0`, then on the diagonal `N₁ = N` taking
+`x → ∞` first and then `N → ∞` yields `L_O / L_Z` with no residual `θ`-dependence. -/
 theorem eq12_iteratedLimit_regular (K : Kernel) (Nf : ℕ) (θ α : ℝ) (O₁ Z₁ : ℤ → ℂ)
     {L_O L_Z : ℂ}
     (hr : ∀ᶠ N in atTop, phaseWindowSum (effAngle θ α Nf) N ≠ 0)
@@ -287,9 +325,11 @@ def localMoment1 (Nf : ℕ) (α : ℝ) (N₁ : ℕ) (u : ℤ → ℂ) : ℂ :=
   ∑ j ∈ sectorWindow N₁, (j : ℂ) * localWeighted Nf α u j
 
 /-- **Cancelling exterior window (`phaseWindowSum ψ N = 0`):**
-When the leading exterior phase sum vanishes, the `x → ∞` ratio in `EQ-12` is governed
-by the subleading `1/x` expansion (`ChargeCutoff.bounded_first_moment`) and acquires a
-**`ψ`-dependent (hence `θ`-dependent) first-moment contamination** `2i tan(ψ/2) M₁`. -/
+When the leading exterior phase sum vanishes and the corrected denominator
+`M₀(Z̃₁) + 2i tan(ψ/2) M₁(Z̃₁)` is nonzero, the `x → ∞` ratio in `EQ-12` is governed by the
+subleading `1/x` expansion (`ChargeCutoff.bounded_first_moment`), with first-moment terms
+`2i tan(ψ/2) M₁` in numerator and denominator. These terms drop out when both first moments
+vanish. -/
 theorem eq12_ratio_at_phase_zero (K : Kernel) (Nf : ℕ) (θ α : ℝ) (N₁ N : ℕ)
     (O₁ Z₁ : ℤ → ℂ) (hN : phaseWindowSum (effAngle θ α Nf) N = 0)
     (hden :
@@ -431,11 +471,12 @@ theorem local_phase_agreement_iff (θ α : ℝ) (Nf : ℕ) :
     push_cast
     ring
 
-/-- **Subsequence oscillation / failure of the outer `N → ∞` limit in `EQ-12` at every
+/-- **Failure of the diagonal iterated limit in `EQ-12` for the pair `(δ₁, δ₀)` at every
 nontrivial odd rational root of unity `ψ = 2πp/q` (`q ≥ 3` odd, `gcd(p, q) = 1`):**
-For the concrete local observable `(O₁, Z₁) = (δ₁, δ₀)`, the `N = qk` subsequence tends
-to `localPhase Nf α 1`, while the `N = qk + (q-1)/2` subsequence tends to
-`localPhase Nf α 1 * (1 + 2i tan(ψ/2))`, which are distinct. -/
+For `(O₁, Z₁) = (δ₁, δ₀)`, the `x → ∞` inner limit is `localPhase Nf α 1` along `N = qk`
+(`k ≥ 1`) and `localPhase Nf α 1 * (1 + 2i tan(ψ/2))` along `N = qk + (q-1)/2` (`N ≥ 1`), which
+are distinct. Other pairs can have an iterated limit at the same angles
+(`Audits.R001_56.all_angles`). -/
 theorem eq12_no_outer_at_odd_root (K : Kernel) (Nf : ℕ) (θ α : ℝ) (p : ℤ) {q : ℕ}
     (ho : Odd q) (hq : 3 ≤ q) (hc : Int.gcd p q = 1)
     (hψ : effAngle θ α Nf = 2 * Real.pi * (p : ℝ) / q) :
