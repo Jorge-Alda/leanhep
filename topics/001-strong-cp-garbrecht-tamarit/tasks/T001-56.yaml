@@ -4,7 +4,7 @@ title: "Analyze exterior-volume removal and local subvolume phase weights across
 track: extension
 budget_tier: standard
 estimated_tokens: 15k-30k
-status: pending_review
+status: needs_fix
 github_issue: 258
 depends_on:
   - T001-28
@@ -12,3 +12,5 @@ depends_on:
 target_files:
   - LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
 instructions: "Building on T001-28 (ChargeCutoff) and T001-30, model a two-region partition (subvolume Omega_1 + exterior Omega_2) with Bessel-weighted exterior factors I_{dn - dn_1}(2*kappa*Omega_2) * w^(dn - dn_1) and local subvolume weights. Determine the exact conditions on the cutoff scheme (total vs independent charge cutoffs), the phase w = exp(i*(theta + alpha)), and the limit order (Omega_2 -> infinity vs cutoff N -> infinity) under which the exterior factor cancels and yields a theta-independent local weight, and identify where cancellation fails or oscillates (including rational roots of unity). Keep continuum path-integral factorization separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
+fix_tasks:
+  - F001-56

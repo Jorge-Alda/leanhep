@@ -1,0 +1,19 @@
+id: F001-56
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-56
+triggered_by_review: R001-56
+title: "Fix `summary_drift` discovered in `T001-56` (review `R001-56`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 276
+depends_on:
+  - R001-56
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-56` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-56.yaml`).
+  Reviewer finding: The Lean proofs are sound, but the stated “exact trichotomy” drops necessary hypotheses. Restore the nonzero local denominator in eq12_ratio_regular and eq12_ratio_N_first, the nonzero corrected denominator in eq12_ratio_at_phase_zero, and the HasSum and nonzero limiting denominator conditions for the diagonal limits. EQ-09 factors identically, while eq09_ratio_eventually_eq gives eventual equality in Lean and can compare two totalized zeros. With Z = δ₋₁ + 2δ₀ + δ₁ and O = δ₀, Nf = 1, α = 0, θ = −π, every exterior window is regular yet the bounded-total ratio grows like x at every fixed diagonal cutoff N ≥ 1. With Nf = 2 and α = 0 the same data give the x-first iterated limit 1/4 at every angle. Restrict odd-root nonexistence to the proved pair (δ₁, δ₀) in the EQ-12 and Ai:2025quf EQ-11 notes. Keep the five partially_proved statuses.
+  Verify locally with `./leanhep-cli verify --task F001-56` and submit with `./leanhep-cli submit F001-56`.
