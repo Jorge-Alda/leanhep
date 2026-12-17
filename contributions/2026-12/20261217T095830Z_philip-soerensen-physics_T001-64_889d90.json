@@ -1,0 +1,25 @@
+{
+  "id": "20261217T095830Z_philip-soerensen-physics_T001-64_889d90",
+  "task_id": "T001-64",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For integer charges, nonnegative finite tests and complex ℓ¹ exteriors with absolutely summable weighted rows each give exactly the same class as finite complex tests. This is the zero function (vacuous) or c r^k with c and r nonzero. We compare only nonzero denominators. Bounded weights admit every ℓ¹ exterior, and the construction recovers both finite sums. This concerns algebraic cancellation only. Effort was Ultra.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_64.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 21,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 287,
+  "created_at": "2026-12-17T09:58:30Z"
+}

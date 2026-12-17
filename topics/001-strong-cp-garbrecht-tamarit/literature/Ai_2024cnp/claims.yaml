@@ -615,6 +615,12 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Audits.R001_48.flat_test
       - file: LeanHEP/Topics/StrongCP/Audits/R001_48.lean
         declaration: LeanHEP.Topics.StrongCP.Audits.R001_48.regular_test
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_64.lean
+        declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.Tests.classification
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_64.lean
+        declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.Tests.finite_bridge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_64.lean
+        declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.Tests.admissible_unit
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -641,6 +647,11 @@ items:
       f(k) = exp(i k theta) with real theta via T001-36. Status remains partially_proved: T001-48 isolates the
       finite test-weight family and does not formalize physical cluster decomposition (ASSUMP-04), infinite-volume
       or cutoff limits, or non-integer boundary windings.
+      T001-64 obtains the same classification for nonnegative real finite tests and, separately,
+      for finite complex local weights with complex ℓ¹ exteriors b satisfying absolute summability
+      of f(n+m)b(m) over m for each n. Both denominators must be nonzero. Bounded f satisfies
+      the summability requirement for every ℓ¹ exterior. Neither test family alone fixes the
+      normalization or the modulus of the exponential base.
   - id: "Ai:2024cnp#EQ-11"
     kind: equation
     title: Reindexing the two cutoff sums
