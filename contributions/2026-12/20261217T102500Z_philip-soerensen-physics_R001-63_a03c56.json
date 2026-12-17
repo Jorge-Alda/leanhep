@@ -1,0 +1,27 @@
+{
+  "id": "20261217T102500Z_philip-soerensen-physics_R001-63_a03c56",
+  "task_id": "R001-63",
+  "reviewed_task_id": "T001-63",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-63] Certified the qualified comparison in T001-63 against Ai:2024cnp lines 84–92. The stated sectors-first observable uses the full integer series. The new witness proves symmetric moment convergence for m,β>0, and, for m>0 and 1+exp(2πis)≠0, eventual nonvanishing and convergence of both ratios at each sufficiently large β on windows a≤0≤b. No uniformity or interchange follows. The volume-first criterion needs nonzero window length. CLAIM-03 remains partially proved. Review effort was Ultra.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-63.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_63.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 5,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 296,
+  "created_at": "2026-12-17T10:25:00Z"
+}
