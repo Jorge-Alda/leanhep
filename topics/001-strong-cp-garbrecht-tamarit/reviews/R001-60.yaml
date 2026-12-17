@@ -1,0 +1,28 @@
+review_task_id: R001-60
+reviewed_task_id: T001-60
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Given upstream convolution structure UpstreamStruct_1 (summability + additive-in-Omega convolution for Omega1, Omega2 >= 0), integral kernel UpstreamFn_3 n x = (1/pi) * int_0^pi exp(x cos t) cos(n t) dt, and power-series ansatzes UpstreamFn_6 (g n Omega = Omega^|n| f |n| (Omega^2) on Omega>=0), UpstreamFn_8 (arbitrary F0 at n=0, Omega^|n| f |n| (Omega^2) for n!=0), and Fn_7 (complex Z-indexed Omega^|n| f n (Omega^2)), plus uniform Lipschitz domination near 0+ (UpstreamFn_7 / Fn_8) and l^1 summability on Omega>=0: (1) Thm_21 characterizes real families g matching UpstreamFn_3 n (2*beta*Omega) on Omega>=0 iff they satisfy UpstreamStruct_1, l^1-summability, UpstreamFn_7, UpstreamFn_6, f 0 0 = 1, and right-differentiability of f k at 0+. (2) Thm_26/Thm_27/Thm_28 prove that exponentially tilted families Fn_4 c beta n Omega = exp(c*Omega) * UpstreamFn_3 n (2*beta*Omega) admit UpstreamFn_8 with right-differentiable f k (k!=0) iff c=0 or beta=0, and any real UpstreamStruct_1 + UpstreamFn_8 + F0 0=1 + HasDerivWithinAt F0 c 0+ + l^1 + UpstreamFn_7 family satisfies c=0 or f 1 0=0. (3) Thm_49/Thm_53 prove that any complex family satisfying UpstreamStruct_1, l^1, Fn_7, f 0 0=1, right-differentiability of f n at 0+, and Fn_8 equals the two-parameter Cauchy-product family Fn_12 (f 1 0) (f (-1) 0) Omega n on Omega>=0, and takes the phase-rotated form UpstreamFn_3 n (2*beta*Omega) * exp(I*n*theta) on Omega>=0 iff f (-1) 0 = conj(f 1 0). (4) Thm_64/Thm_66 construct the explicit family Fn_13 rho r n Omega = r^n * UpstreamFn_3 n (2*rho*Omega) (for r!=0), proving it satisfies all Thm_49 hypotheses and admits the phase-rotated form (for rho!=0, r!=0) iff r=1 or r=-1. Degeneracies noted: Thm_57/60/61/63/65 omit r!=0 and rely on Lean's 0^(-1)=0 and 0^n=delta_{n,0} conventions at r=0; Thm_62/64/66 require r!=0 (and rho!=0 in Thm_66); all characterizations hold only on Omega>=0."
+stage1_sha256: 1614e33af632215115f7c1dc6b52dcb0834c4f2b98947c5d219cfc30aa8e8e86
+stage1_locked_at: "2026-12-17T18:36:31Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-17T18:36:38Z"
+edge_cases_tested: "Tested non-vacuity at beta=1 (bessel_iff), asymmetric complex witness rho=1 r=2 outside EQ-02 phase form (ratioModel_phase_iff), exponential-tilt boundary c=1 beta=1 failing WeakAnsatz (expBessel_weakAnsatz_iff), degenerate r=0 boundary (0^-1=0 totalization in ratioF_neg_one/ratioModel_genFunHC vs explicit r!=0 guards in ratioModel_convolution/hypotheses/phase_iff), rho=0 degeneracy, and claims.yaml status honesty."
+summary: Certified T001-60 after two-stage blind review with a context-isolated Blind Math Worker subagent. All real Bessel converse (bessel_iff), exponential-tilt obstruction (expBessel_weakAnsatz_iff, weakAnsatz_hypotheses_degenerate), complex two-mode classification (sectors_of_complexAnsatz, phase_form_iff), and asymmetric complex witness (ratioModel_hypotheses, ratioModel_phase_iff) claims match the bare Lean theorem types and quantifiers, with honest claims.yaml statuses (EQ-02/EQ-14 partially_proved, ASSUMP-06 encoded_as_hypothesis). Concrete sorry-free witnesses compiled in LeanHEP/Topics/StrongCP/Audits/R001_60.lean.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_60.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_60.bessel_nonvacuity_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_60.ratioModel_asymmetric_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_60.expBessel_boundary_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_60.ratioModel_r_zero_boundary
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - claude-opus-5-5
+created_at: "2026-12-17T18:42:36Z"
