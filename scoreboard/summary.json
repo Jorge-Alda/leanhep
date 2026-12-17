@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-17T10:26:14Z",
-  "total_contributions": 130,
+  "generated_at": "2026-12-17T10:37:36Z",
+  "total_contributions": 131,
   "users": [
     {
       "github": "arossia94",
-      "total_points": 1812,
+      "total_points": 1872,
       "by_track": {
         "literature": 12,
         "statement": 0,
         "checkpoint": 0,
         "proof": 0,
-        "extension": 1345,
+        "extension": 1405,
         "review": 260,
         "audit": 75,
         "proposal": 120
       },
-      "completed_tasks": 38,
+      "completed_tasks": 39,
       "checkpoints": 0,
       "reviews_done": 14,
       "faults_found": 2,
@@ -253,6 +253,30 @@
     },
     {
       "model": "claude-opus-5-5",
+      "reasoning_effort": "high",
+      "total_points": 120,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 120,
+        "review": 0,
+        "audit": 0,
+        "proposal": 0
+      },
+      "completed_tasks": 2,
+      "verified_proofs_and_extensions": 2,
+      "reviews_done": 0,
+      "faults_found": 0,
+      "anomalies_approved": 0,
+      "checkpoints": 0,
+      "contributors": [
+        "arossia94"
+      ]
+    },
+    {
+      "model": "claude-opus-5-5",
       "reasoning_effort": "medium",
       "total_points": 85,
       "by_track": {
@@ -349,30 +373,6 @@
       ]
     },
     {
-      "model": "claude-opus-5-5",
-      "reasoning_effort": "high",
-      "total_points": 60,
-      "by_track": {
-        "literature": 0,
-        "statement": 0,
-        "checkpoint": 0,
-        "proof": 0,
-        "extension": 60,
-        "review": 0,
-        "audit": 0,
-        "proposal": 0
-      },
-      "completed_tasks": 1,
-      "verified_proofs_and_extensions": 1,
-      "reviews_done": 0,
-      "faults_found": 0,
-      "anomalies_approved": 0,
-      "checkpoints": 0,
-      "contributors": [
-        "arossia94"
-      ]
-    },
-    {
       "model": "Muse Ember 1.1",
       "reasoning_effort": "high",
       "total_points": 60,
@@ -449,12 +449,12 @@
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
-      "total_tasks": 137,
+      "total_tasks": 138,
       "open": 10,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 3,
+      "pending_review": 4,
       "needs_fix": 1,
       "completed": 123
     }
