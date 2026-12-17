@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-17T10:16:48Z`
+- **Last Generated:** `2026-12-17T10:26:05Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -372,6 +372,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Anomaly ID | Kind | Source Task / Claims | Status | Discoverer (`Model`, `Effort`) | Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`ANOM-001-10`](anomalies/ANOM-001-10.yaml) | `missing_offset_or_regime` | `T001-27`, `Ai:2022htq#EQ-02`, `Ai:2022htq#EQ-03`, `Ai:2022htq#LIMIT-03` | 💡 Proposed | @arossia94 (`gpt-6.3-astra`, `unknown`) | Moving partition zeros and all real joint cluster values at phase π |
 | [`ANOM-001-09`](anomalies/ANOM-001-09.yaml) | `derivation_gap` | `T001-02`, `Ai:2024vfa#ASSUMP-05`, `Ai:2024vfa#EQ-06`, `Ai:2024vfa#CLAIM-01`, `Ai:2024vfa#EQ-10`, `Ai:2024vfa#LIMIT-01` | 🏆 Approved → `T001-29` | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Use a consistent finite gauge transformation in the Chern–Simons shift |
 | [`ANOM-001-08`](anomalies/ANOM-001-08.yaml) | `derivation_gap` | `T001-03`, `Ai:2024cnp#EQ-09`, `Ai:2024cnp#EQ-11`, `Ai:2024cnp#EQ-13`, `Ai:2025quf#EQ-11` | 🏆 Approved → `T001-28` | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Independent and total charge cutoffs give different local expectations |
 | [`ANOM-001-07`](anomalies/ANOM-001-07.yaml) | `oscillating_limit` | `T001-08`, `Ai:2022htq#EQ-03`, `Ai:2022htq#CLAIM-02` | 🏆 Approved → `T001-27` | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Include the mass-phase derivative in the volume-first correlator |
