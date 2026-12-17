@@ -1,0 +1,25 @@
+{
+  "id": "20261217T095948Z_philip-soerensen-physics_T001-68_971cfd",
+  "task_id": "T001-68",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For the exponential kernel on an interval with D,m > 0 and unshifted Gaussian winding weights, set B = 2A/D and c = 1/(4π²m). Removing the cutoff first gives B for both observables off half-integer twists. At a half-integer both magnitudes diverge in the outer limits. Taking volume first gives B locally and B−c globally on eventually regular cutoffs. The full symmetric sequence fails at nontrivial odd roots, including at fixed positive local radius. This is a prescribed one-dimensional model. Effort was Ultra.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_68.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 35,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 291,
+  "created_at": "2026-12-17T09:59:48Z"
+}
