@@ -1,0 +1,25 @@
+{
+  "id": "20261217T201006Z_Jorge-Alda_T001-71_d6a18c",
+  "task_id": "T001-71",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Proved the O(x^-2) fixed-index Bessel asymptotic x^2*(I_n(x)/I_0(x) - 1 + n^2/(2x)) -> n^2*(n^2 - 2)/8 on besselKernel (bessel_order_two) and the resulting second-order EQ-12 expansion (eq12_order_two) with explicit O(1), O(x^-1), and O(x^-2) coefficients coeff0, coeff1, coeff2. Classified fixed-cutoff x -> +infty ratios when coeff0(Z) = coeff1(Z) = 0 and coeff2(Z) != 0 (eventually nonzero denominator via eq12_second_order_den_ne_zero): finite limit coeff2(O)/coeff2(Z) when coeff0(O) = coeff1(O) = 0 (second_order_finite), linear blowup coeff1(O)/coeff2(Z) when coeff0(O) = 0 (second_order_linear_blowup), and quadratic blowup coeff0(O)/coeff2(Z) on regular windows (second_order_quadratic_blowup). Exhibited concrete witnesses on besselKernel: cancelling_double_zero_witness (R001-62's Z_cancel at psi = 2pi/3, N = 1 has coeff2 = 3/8, finite limit 1 for Z_cancel, linear blowup ratio/x -> 4/3 for delta0), regular_double_zero_witness (fourth-difference Z_diff4 at psi = 0 has coeff2 = 3(2N+1), quadratic blowup ratio/x^2 -> 1/3 for delta0, linear blowup ratio/x -> -1/3 for O_diff2, finite limit 1 for Z_diff4), and exact_zero_denominator_contrast (Z_odd = delta1 - delta(-1) at psi = 0 gives eq12Sum = 0 for all x, distinguishing Mathlib a/0 = 0 totalization from genuine limits). Extended T001-62 to infinite-support local data: infinite_odd_root_iff proves that under finite first moments HasMoment1 (sum_j (1 + |j|)*||u j|| < infty) with M0_inf(Z) != 0 and D_inf(psi, Z) != 0, the diagonal iterated limit at an odd root exists iff M1_inf(O)*M0_inf(Z) = M0_inf(O)*M1_inf(Z); l1_without_first_moment_diverges shows O(j) = 1/j^2 (j >= 1) with Z = delta0 at psi = 2pi/3 lies in l^1(Z) yet diverges on cancelling windows via the harmonic series. Continuum path-integral factorization remains separate.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_71.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 34,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 320,
+  "created_at": "2026-12-17T20:10:07Z"
+}
