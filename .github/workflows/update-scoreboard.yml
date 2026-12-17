@@ -35,12 +35,35 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Check if Lean toolchain is needed for harvesting
+        id: check-lean
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import sys
+          sys.path.insert(0, "tools")
+          from leanhep.tasks import effective_task_status, iter_all_tasks
+
+          need_lean = False
+          for tdir, _, spec in iter_all_tasks():
+              if spec.get("status") == "decomposed":
+                  need_lean = True
+                  break
+              if spec.get("track") in ("proof", "extension"):
+                  eff, _ = effective_task_status(tdir, spec, check_github=False)
+                  if eff == "checkpointed":
+                      need_lean = True
+                      break
+          print(f"need_lean={'true' if need_lean else 'false'}")
+          PY
+
       - name: Install elan and pinned Lean 4 toolchain
+        if: steps.check-lean.outputs.need_lean == 'true'
         run: |
           curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
       - name: Restore / Fetch Mathlib4 precompiled cache
+        if: steps.check-lean.outputs.need_lean == 'true'
         uses: actions/cache@v5
         with:
           path: ~/.cache/mathlib
@@ -49,7 +72,18 @@ jobs:
             mathlib-olean-
 
       - name: Unpack Mathlib4 cache (`lake exe cache get`)
+        if: steps.check-lean.outputs.need_lean == 'true'
         run: lake exe cache get
+
+      - name: Restore LeanHEP build artifacts (.lake/build)
+        if: steps.check-lean.outputs.need_lean == 'true'
+        uses: actions/cache/restore@v5
+        with:
+          path: .lake/build
+          key: leanhep-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ hashFiles('lakefile.toml', 'LeanHEP.lean', 'LeanHEP/**/*.lean') }}
+          restore-keys: |
+            leanhep-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+            leanhep-build-
 
       - name: Harvest `sorry` declarations into micro-tasks & sync GitHub Issues
         env:
