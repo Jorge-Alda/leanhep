@@ -20,3 +20,11 @@ venv/
 *.swp
 *~
 .vscode/settings.local.json
+
+# LaTeX
+*.aux
+*.fdb_latexmk
+*.log
+*.fls
+*.out
+*.toc
