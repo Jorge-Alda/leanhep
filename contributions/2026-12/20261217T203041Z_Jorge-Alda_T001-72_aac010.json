@@ -1,0 +1,25 @@
+{
+  "id": "20261217T203041Z_Jorge-Alda_T001-72_aac010",
+  "task_id": "T001-72",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized the 1D quantum-rotor joint-scaling (N(beta)/sqrt(beta) -> lam in [0, infty]) and degenerate half-shift/half-integer locus analysis in LeanHEP/Topics/StrongCP/Extensions/T001_72.lean: proved exact full-sum M_0 = 0 and connected = 0 (via Mathlib a/0 = 0 totalization) and finite shifted-window M_0 = 0 on the half-shift/half-integer locus (s = p+1/2, t = r+1/2) contrasted with nonzero symmetric-window boundary terms yielding genuine volume-first limits (chi_glob -> 0, chi_loc -> c(m)); proved the complete three-regime integer-twist (t = 0, s = 0) joint-scaling theorem for slow (lam = 0 -> chi_glob -> 0), intermediate (0 < lam < infty -> chi_glob -> truncSusc m lam in (0, c(m))), and fast (lam = infty -> chi_glob -> c(m)) scaling with chi_loc -> c(m) in all three regimes; and proved non-integer twist slow-scaling contrasts for t = 1/2 (eventually nonzero M_0, chi_glob -> 0) and t = 1/3 (N = 1 vs N = 0). Scope: 1D quantum-rotor model; 4D Yang-Mills correlators remain separate.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_72.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 19,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 321,
+  "created_at": "2026-12-17T20:30:41Z"
+}
