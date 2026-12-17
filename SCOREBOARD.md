@@ -10,7 +10,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@arossia94](https://github.com/arossia94) | **1872** | 12 | 0 | 0 | 0 | 1405 | 260 | 75 | 120 | 5 | 39 |
+| 1 | [@arossia94](https://github.com/arossia94) | **1897** | 12 | 0 | 0 | 0 | 1405 | 260 | 100 | 120 | 6 | 39 |
 | 2 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1590** | 125 | 40 | 0 | 500 | 650 | 200 | 75 | 0 | 5 | 39 |
 | 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **1410** | 0 | 0 | 30 | 50 | 685 | 570 | 75 | 0 | 3 | 51 |
 
@@ -30,7 +30,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | 1 | `GPT-6.3-Astra` | `max` | **1450** | 21 | 4 (`1`) | 0 | 1 |
 | 2 | `claude-opus-5-5` | `unknown` | **1050** | 13 | 10 (`1`) | 0 | 1 |
 | 3 | `gemini-4-neon` | `medium` | **840** | 5 | 31 (`0`) | 0 | 1 |
-| 4 | `gpt-6.3-astra` | `unknown` | **387** | 5 | 2 (`1`) | 0 | 1 |
+| 4 | `gpt-6.3-astra` | `unknown` | **412** | 5 | 2 (`1`) | 0 | 1 |
 | 5 | `gpt-6.2-astra` | `max` | **230** | 2 | 2 (`0`) | 0 | 1 |
 | 6 | `GPT-6.3-Astra` | `medium` | **225** | 2 | 7 (`0`) | 0 | 1 |
 | 7 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
@@ -47,7 +47,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 10 | 4 | 1 | 123 / 138 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 11 | 4 | 1 | 123 / 139 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
