@@ -843,13 +843,17 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
         declaration: LeanHEP.Topics.StrongCP.BesselKernel.regular_diagonal
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.odd_root_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.all_angles_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12_iteratedLimit_regular
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.local_phase_agreement_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12_no_outer_at_odd_root
-    notes: "ANOM-001-08 tests the corresponding exterior cancellation in Ai:2024cnp#EQ-11 through EQ-13. The regulator and normalization matter. A total cutoff with a zero leading phase sum can retain a first-moment term. See reports/ANOM-001-08-reply.tex. T001-56 formalizes the exact local weight ((-1)^Nf exp(i α))⁻¹^j in the ChargeCutoff.Kernel two-region model, proving it emerges in the Ω₂ → ∞ first limit of Ai:2024cnp#EQ-12 on regular windows when the localPhase-weighted local denominator is nonzero. The diagonal iterated limit also assumes eventually regular cutoffs, HasSum for both weighted local sums and a nonzero limiting denominator. Ai:2024cnp#EQ-09 and N → ∞ first retain exp(i θ j) when window θ N₁ Z₁ ≠ 0. The unit-charge weights agree iff θ + α + Nf π ∈ 2πℤ. Nonexistence of the diagonal iterated limit at ψ = 2πp/q (q ≥ 3 odd, gcd(p, q) = 1) is proved only for the pair (O₁, Z₁) = (δ₁, δ₀); R001-56 gives another pair whose limit is 1/4 at every θ for Nf = 2, α = 0."
+    notes: "ANOM-001-08 tests the corresponding exterior cancellation in Ai:2024cnp#EQ-11 through EQ-13. The regulator and normalization matter. A total cutoff with a zero leading phase sum can retain a first-moment term. See reports/ANOM-001-08-reply.tex. T001-56 formalizes the exact local weight ((-1)^Nf exp(i α))⁻¹^j in the ChargeCutoff.Kernel two-region model, proving it emerges in the Ω₂ → ∞ first limit of Ai:2024cnp#EQ-12 on regular windows when the localPhase-weighted local denominator is nonzero. The diagonal iterated limit also assumes eventually regular cutoffs, HasSum for both weighted local sums and a nonzero limiting denominator. Ai:2024cnp#EQ-09 and N → ∞ first retain exp(i θ j) when window θ N₁ Z₁ ≠ 0. The unit-charge weights agree iff θ + α + Nf π ∈ 2πℤ. T001-56 shows nonexistence of the diagonal iterated limit at ψ = 2πp/q (q ≥ 3 odd, gcd(p, q) = 1) for (O₁, Z₁) = (δ₁, δ₀). R001-56 gives another pair whose limit is 1/4 at every θ for Nf = 2, α = 0. T001-62 treats finite local supports without requiring eventually regular cutoffs. With nonzero local normalization and nonzero corrected denominator at cancelling windows, convergence at such an odd root is equivalent to M₁(O) M₀(Z) = M₀(O) M₁(Z) for the phase-weighted data. Under these nonvanishing conditions at all angles the same criterion characterizes agreement with the local ratio for every θ."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra

@@ -726,16 +726,44 @@ items:
       the θ-weighted local ratio if window θ N₁ Z₁ ≠ 0. Taking Ω₂ → ∞ first at fixed N₁, N gives
       the finite-N₁ form of EQ-13 on regular windows if the localPhase-weighted local denominator
       is nonzero, and a ratio with first-moment terms 2i tan(ψ/2) M₁ on cancelling windows if the
-      corrected denominator M₀ + 2i tan(ψ/2) M₁ of Z₁ is nonzero. For the pair
-      (O₁, Z₁) = (δ₁, δ₀) only, the diagonal iterated limit does not exist at ψ = 2πp/q with q ≥ 3
+      corrected denominator M₀ + 2i tan(ψ/2) M₁ of Z₁ is nonzero. T001-56 also shows that for
+      (O₁, Z₁) = (δ₁, δ₀) the diagonal iterated limit does not exist at ψ = 2πp/q with q ≥ 3
       odd and gcd(p, q) = 1. The witness of R001-56 uses Z₁ = δ₋₁ + 2δ₀ + δ₁ and O₁ = δ₀. With
       Nf = 1, α = 0, θ = -π every exterior window is regular but the ratio grows like x at each
       diagonal cutoff N ≥ 1. With Nf = 2, α = 0 the Ω₂-first iterated limit is 1/4 at every θ.
+      T001-62 treats arbitrary finite local supports in the same Kernel model. With M₀(Z) ≠ 0 and
+      a nonzero corrected denominator on cancelling windows, the two inner limits at reduced odd
+      order q ≥ 3 agree iff M₁(O) M₀(Z) = M₀(O) M₁(Z). All moments include the local phase.
+      On a fixed regular window containing both supports, if M₀(Z) = 0 and M₀(O) ≠ 0, the
+      quotient diverges in norm whenever eventually defined. It is eventually defined and O(x)
+      iff S₁ M₁(Z) − S₀ M₂(Z)/2 ≠ 0, where Sᵣ is the exterior phase sum weighted by k^r.
+      If both local zeroth moments vanish, even an ordinary finite diagonal limit can vary
+      with M₂ at fixed zeroth and first moments. Higher cancellations are not classified.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
         declaration: LeanHEP.Topics.StrongCP.BesselKernel.besselKernel
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
         declaration: LeanHEP.Topics.StrongCP.BesselKernel.odd_root_obstruction
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.diagonal_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.defined_on_tail
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.odd_root_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.first_correction
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.linear_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.slope
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.norm_diverges
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.singular_no_outer
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.four_moments_insufficient
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.common_denominator_example
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12Sum_eq_boundedTotal
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
@@ -767,7 +795,7 @@ items:
       \,.
       \end{align}
     mathematical_summary: The authors cancel a common exterior factor after the Ω₂ limit. The resulting local sums weight sector k by (−1)^(−N_f k) exp(−iαk), with no explicit θ.
-    notes: "This step needs control of the leading exterior sector sum as well as a nonzero local normalization. If the leading sum cancels, fixed-index asymptotics alone do not justify division. With a vanishing leading phase sum the first moments of the inner weights enter the ratio. ANOM-001-08 computes this term and also exhibits a separate discrepancy at nonvanishing leading sum."
+    notes: "This step needs control of the leading exterior sector sum as well as a nonzero local normalization. If the leading sum cancels, fixed-index asymptotics alone do not justify division. With a vanishing leading phase sum the first moments of the inner weights enter the ratio. ANOM-001-08 computes this term and also exhibits a separate discrepancy at nonvanishing leading sum. T001-62 proves that for finite local supports in the Kernel model, with nonzero local normalization and nonzero corrected denominator wherever the exterior sum cancels, the Ω₂-first diagonal limit equals the local ratio at every θ iff the two phase-weighted moment pairs satisfy M₁(O) M₀(Z) = M₀(O) M₁(Z). This leaves continuum factorization open."
     assumptions:
       - "Ai:2024cnp#ASSUMP-02"
       - "Ai:2024cnp#ASSUMP-03"
@@ -780,6 +808,12 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
         declaration: LeanHEP.Topics.StrongCP.BesselKernel.regular_diagonal
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.all_angles_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.convergence_example
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.oscillation_example
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12_iteratedLimit_regular
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
