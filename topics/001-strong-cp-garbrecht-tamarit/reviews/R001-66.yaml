@@ -1,0 +1,30 @@
+review_task_id: R001-66
+reviewed_task_id: T001-66
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Two disconnected blocks with fixed parameters (no limits): (1) Classical C^2([0,L]) symmetry (Thm_3..Thm_10): Struct_1 L bundles u, u', u'' : R -> C continuous on [0,L] with HasDerivAt on (0,L); Fn_2 theta u asserts u(L)=e^{i theta}u(0) and u'(L)=e^{i theta}u'(0); Fn_3 u = -u''; Fn_4 L u v = int_0^L conj(u)*v; Fn_5 u v x = conj(u'(x))*v(x) - conj(u(x))*v'(x). For L > 0: Thm_3 proves the Lagrange boundary identity Fn_4 u (-v'') - Fn_4 (-u'') v = Fn_5 u v L - Fn_5 u v 0; Thm_4/5 prove for Fn_2 theta u and Fn_2 phi v that Fn_4 u (-v'') - Fn_4 (-u'') v = (conj(e^{i theta})*e^{i phi} - 1)*Fn_5 u v 0, which vanishes iff e^{i theta} = e^{i phi} or Fn_5 u v 0 = 0; Thm_6 lifts this to arbitrary subsets A, B of Fn_2 domains; Thm_7/10 show Dirichlet pairs u(0)=v(0)=0 satisfy symmetry even when e^{i theta} != e^{i phi} (with nonzero u'(0)=v'(0)=1); Thm_8 constructs cubic witnesses realizing any (u(0), u'(0)) in Fn_2 theta; Thm_9 proves full-domain symmetry across Fn_2 theta x Fn_2 phi holds iff e^{i theta} = e^{i phi}. Scope boundary: establishes only classical C^2 integration-by-parts symmetry, NOT L^2 self-adjointness, adjoint domains, or spectral properties. (2) Discrete ZMod M character orthogonality (Thm_11..Thm_13): Fn_7 theta j = (e^{i theta})^(j.val); for M >= 1 and (e^{i theta})^M = (e^{i phi})^M = 1, Fn_7 is shift-equivariant (Thm_12) and sum_{j in ZMod M} conj(Fn_7 theta j)*Fn_7 phi j = M if e^{i theta} = e^{i phi} else 0 (Thm_13). No theorem connects the continuous [0,L] block to the discrete ZMod M block. No zero-denominator hazards (L > 0 in Thm_8; M = 0 in Thm_11 is tautological)."
+stage1_sha256: 93b721b26db235c4ab118c89c46aea374c3a94968a3a61fefa236fd70ae671ac
+stage1_locked_at: "2026-12-17T19:05:57Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-17T19:06:14Z"
+edge_cases_tested: "Tested distinct-phase L=1 theta=0 phi=pi contrast (full Bloch domains fail mutual symmetry while nonzero Dirichlet states with u'(0)=v'(0)=1 pass), modulo-2pi phase equality at theta=0 phi=2pi, ZMod 2 self- and cross-pairing orthogonality, L>0 and NeZero M guards, and honest scoping of classical C^2 symmetry vs L^2 self-adjointness and claims.yaml statuses."
+summary: Certified T001-66 after two-stage blind review with a context-isolated Blind Math Worker subagent. Mixed Bloch boundary identity, full-domain vs restricted-family symmetry criteria, Dirichlet uncoupled witness, and finite cyclic-chain orthogonality match the bare Lean types, with honest scoping (explicitly distinguishing classical symmetry from L^2 adjoint domains and continuum distributions) and all three claims.yaml entries left at extracted. Concrete sorry-free witnesses compiled in LeanHEP/Topics/StrongCP/Audits/R001_66.lean.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_66.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_66.phase_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_66.phase_pi
+  - LeanHEP.Topics.StrongCP.Audits.R001_66.phase_two_pi
+  - LeanHEP.Topics.StrongCP.Audits.R001_66.distinct_phase_contrast_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_66.equal_phase_mod_two_pi_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_66.cyclic_chain_two_site_witness
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-17T19:11:08Z"
