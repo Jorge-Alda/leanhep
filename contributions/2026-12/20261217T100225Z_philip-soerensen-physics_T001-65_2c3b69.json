@@ -1,0 +1,25 @@
+{
+  "id": "20261217T100225Z_philip-soerensen-physics_T001-65_2c3b69",
+  "task_id": "T001-65",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For Eₙ ≥ E₀ and T ≥ 0, summing over energy and then the two boundaries gives exp(−E₀T). The proof characterizes absolute convergence of the triple sum. A reflected ℓ² basis with energies unbounded below gives divergent inner energy sums, while resolving the endpoints first gives 1. The rescaled finite-measure amplitude tends to the threshold atom. Added working-copy LaTeX corrections for reversed endpoint names at line 93 and the initial overlap at line 103 of CP_proceedings_arxiv.tex, preserving the pinned source. Effort was Ultra.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_65.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 37,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 288,
+  "created_at": "2026-12-17T10:02:25Z"
+}
