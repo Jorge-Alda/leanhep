@@ -1,0 +1,28 @@
+review_task_id: R001-64
+reviewed_task_id: T001-64
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For f : Z -> C, defines three ratio-invariance predicates against the bilinear sums UpstreamFn_2 (weighted by O : Z -> C) and UpstreamFn_3 (denominator): Fn_2 (non-negative finitely supported a, b, d : Z ->0 NNReal cast to C), Fn_4 (2-point natural-weighted a = k*delta_0 + delta_n with 1-point b = delta_0, d = delta_m), and Fn_9 (finitely supported a : Z ->0 C and l^1-admissible b, d : Z -> C satisfying Fn_5 f b, meaning b in l^1 and m -> f(n+m)*b(m) in l^1 for every n : Z), all guarded by non-vanishing denominators. Establishes: (1) Thm_4/Thm_6/Thm_7: Fn_2 f -> Fn_4 f -> (forall n m, f 0 * f (n+m) = f n * f m) -> Fn_3 f (where Fn_3 f means f = 0 or exists c, r in C\\{0} with f k = c * r^k for all k : Z; note ||r|| = 1 is NOT forced); (2) Thm_8: Fn_2 f <-> Fn_3 f; (3) Thm_15..Thm_20: Fn_9 f <-> Fn_3 f, with Thm_16/Thm_17 proving Fn_5 f b holds for all b in l^1(Z) when f is uniformly bounded (in particular ||r|| = 1), and Thm_18/Thm_19 factoring Fn_8 and Fn_7 through Fn_6 f b 0 when f k = f 0 * r^k and Fn_5 f b; (4) Thm_21: (Fn_2 f <-> UpstreamFn_4 f) and (Fn_9 f <-> UpstreamFn_4 f). Degeneracies/caveats: f = 0 is vacuously accepted by all predicates; Fn_3 allows ||r|| != 1 where Fn_5 f b restricts b beyond l^1(Z); in Fn_9, a remains finitely supported (Z ->0 C) rather than l^1; denominators are explicitly guarded != 0, and Fn_6 uses unconditional tsum guarded by Fn_5 inside Fn_9/Thm_18/Thm_19."
+stage1_sha256: 493a8cb4cf6815e818b923ada75c8323121c59ce3a41a1804a6c212efc829767
+stage1_locked_at: "2026-12-17T18:51:58Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-17T18:52:10Z"
+edge_cases_tested: Tested unit-character non-vacuity and universal l^1 admissibility (f k = I^k), non-unit-modulus weight f k = 2^k satisfying all three cancellation predicates while failing Admissible on an explicit l^1 sequence (1/2)^m, vacuous f = 0 witness, non-exponential delta_0 rejection witness, nonzero denominator guards, and claims.yaml status honesty.
+summary: "Certified T001-64 after two-stage blind review with a context-isolated Blind Math Worker subagent. PositiveTests, SummableTests, and FiniteClusterCancellable are proved mutually equivalent and characterized by Form (f = 0 or c*r^k with c, r != 0), with Admissible boundedness/unit-modulus lemmas and honest claims.yaml status (Ai:2024cnp#EQ-10 partially_proved). Concrete sorry-free witnesses compiled in LeanHEP/Topics/StrongCP/Audits/R001_64.lean."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_64.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_64.unit_character_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_64.nonunit_admissibility_boundary
+  - LeanHEP.Topics.StrongCP.Audits.R001_64.vacuous_zero_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_64.delta_zero_not_cancellable
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-17T18:56:39Z"
