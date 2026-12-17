@@ -625,11 +625,18 @@ items:
       - "Ai:2024vfa#LIMIT-03"
     formalization_status: extracted
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_66.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.shift
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_66.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.orthogonality
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_59.lean
         declaration: LeanHEP.Topics.StrongCP.CommonBlochAngle.inner_eq_zero_of_phase_ne
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_59.lean
         declaration: LeanHEP.Topics.StrongCP.CommonBlochAngle.inner_map_eq_zero_of_phase_ne
     notes: >-
+      T001-66 sums cyclic waves over Z/MZ for M positive. For phases with Mth power one,
+      the counting-measure inner product is M for equal phases and zero otherwise. The
+      distributional normalization in the source remains outside this finite model.
       T001-59 (LeanHEP/Topics/StrongCP/Extensions/T001_59.lean) proves only a discrete analogue in an
       arbitrary complex inner-product space. If U preserves the inner product, HU = UH, Uv = c v, Uw = d w
       and c ≠ d, then ⟪v, H w⟫ = 0, and with H = 1 the states are orthogonal. Self-adjointness of H is not
@@ -664,11 +671,23 @@ items:
     validity_limits: []
     formalization_status: extracted
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_66.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.boundary_form
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_66.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.families_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_66.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.full_domains
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_66.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.uncoupled
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_59.lean
         declaration: LeanHEP.Topics.StrongCP.CommonBlochAngle.distinct_bloch_angles
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_59.lean
         declaration: LeanHEP.Topics.StrongCP.CommonBlochAngle.eq_smul_of_connected
     notes: >-
+      T001-66 computes the boundary term for the interval operator −d²/dx². Full Bloch
+      domains are mutually symmetric iff their phases agree, since cubic interpolation realizes
+      arbitrary initial values and slopes. Distinct phases can coexist on restricted families
+      with zero mixed trace pairing. This criterion tests symmetry only.
       T001-59 (LeanHEP/Topics/StrongCP/Extensions/T001_59.lean) studies a discrete analogue. A self-adjoint H
       and an inner-product-preserving U with HU = UH do not force a common phase. On ℂ², U = diag(1, −1)
       and H = diag(0, 1), where H has simple spectrum, give energy eigenstates with Bloch angles 0 and π, and
