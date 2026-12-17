@@ -1,0 +1,28 @@
+review_task_id: R001-61
+reviewed_task_id: T001-61
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Constructs a concrete instance Fn_1 : UpstreamStruct_3 with kernel K(x,j) = (I_j(x) : C) where I_j(x) = UpstreamFn_7 j x = (1/pi) * int_0^pi exp(x cos t) cos(j t) dt, discharging all 5 structure axioms (I_0(a)!=0 for a>0; HasSum (j -> e^{ijt} I_j(x)) (exp(x cos t)) for all x,t:R in Thm_3; HasSum (j -> I_j(a) I_{k-j}(b)) (I_k(a+b)) for all a,b:R, k:Z in Thm_4; ratio asymptotics I_j(x)/I_0(x) -> 1 and x*(I_j(x)/I_0(x)-1) -> -j^2/2 from upstream theorems; and I_0(x+b)/I_0(x+a+b) -> exp(-a) as x->+infty for a>0 in Thm_6). Instantiates four upstream iterated-limit theorems (lim_{N->infty} lim_{x->+infty} with equal cutoffs N, not joint or reversed limits) at Fn_1: (1) Thm_8 (for b>0, fixed theta=pi/3, a=1) proves the UpstreamFn_11 ratio converges to I_0(1)*exp(-1/2), the UpstreamFn_12 ratio converges to I_0(1)*exp(-1), and these two limits are distinct; (2) Thm_9 proves for any f, theta, alpha and O,Z with HasSum (e^{ijtheta} O j) u and HasSum (e^{ijtheta} Z j) v (v!=0) that the UpstreamFn_18 ratio converges in iterated limit to u/v (no restriction on D_N(psi)); (3) Thm_10 proves under hr : eventually N, D_N(theta+alpha+f*pi) != 0 and HasSum (omega^{-j} O j) u, HasSum (omega^{-j} Z j) v (v!=0) that the UpstreamFn_17 ratio converges in iterated limit to u/v (theta-independent); (4) Thm_11 proves on the exact failure locus of hr (theta+alpha+f*pi = 2*pi*p/q with odd q>=3, gcd(p,q)=1) that the iterated limit of the UpstreamFn_17 ratio for test pair (delta_{.,1}, delta_{.,0}) does not exist. All divisions and tsums are backed by non-vanishing and HasSum proofs; hr fails on a countably infinite dense set of odd rational multiples of 2*pi."
+stage1_sha256: 3d4894b6af6abe3c58513f68adf91f9ea747f45a3c84f1c6cdc5f697ba860fd4
+stage1_locked_at: "2026-12-17T18:46:11Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-17T18:46:23Z"
+edge_cases_tested: "Tested concrete b=1 cutoff disagreement at theta=pi/3 (cutoff_disagreement), concrete odd-root obstruction at q=3 theta=2pi/3 (odd_root_obstruction), contrasting eq09Sum convergence at the same odd root 2pi/3 (independent_diagonal), regular zero-angle convergence with explicit phaseWindowSum 0 N = 2N+1 != 0 (regular_diagonal), HasSum/l^1 and v!=0 guards, and claims.yaml status honesty."
+summary: Certified T001-61 after two-stage blind review with a context-isolated Blind Math Worker subagent. All five ChargeCutoff.Kernel axioms are proved without sorry for besselKernel, all four instantiated iterated-limit theorems (cutoff_disagreement, independent_diagonal, regular_diagonal, odd_root_obstruction) match the bare Lean types and hypotheses, and all six claims.yaml items remain honestly marked partially_proved. Concrete sorry-free witnesses compiled in LeanHEP/Topics/StrongCP/Audits/R001_61.lean.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_61.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_61.besselKernel_cutoff_disagreement_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_61.besselKernel_odd_root_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_61.besselKernel_independent_at_odd_root_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_61.besselKernel_regular_zero_angle_witness
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-17T18:49:29Z"
