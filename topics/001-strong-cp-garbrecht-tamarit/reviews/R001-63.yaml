@@ -1,0 +1,34 @@
+review_task_id: R001-63
+reviewed_task_id: T001-63
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Write V=(M₂/M₀−(M₁/M₀)²)/β for sums of k^j exp(−2π²m(k+s)²/β+2πitk) on |k|≤N or the full integer tsum. M₀ is distinct from its zero-damping phase sum D_N. Division and tsum have totalized values. No uniform nonvanishing, interchange, or general joint limit follows. With real c and arbitrary V/β→L, first β→∞ then a→−∞ and b→∞ gives a finite local limit A iff L=0 and A=c. On a closed interval a≤0≤b the inner value is c+(b−a)L. Nonzero L forces norm divergence for expanding windows. At ℓ=β>0 the centered window equals the global observable. For eventually nonnegative ℓ, V→v and ℓ/β→λ give c+λ(v−c), while V/β→L≠0 and ℓ→∞ give norm divergence.
+
+  Set c=1/(4π²m). For m≠0 at fixed N and β→∞ the global limit exists iff D_N≠0, then equals 0. For a≤0≤b the local limit is c on those regular cutoffs and c+(b−a)κ on zeros, κ=tan²(πt)/[4π⁴m²(1−2is tan(πt))²]≠0 there. Zeros cannot be consecutive. The β-then-N global limit exists iff eventually regular, and likewise locally for a≠b, with values 0 and c. Irrational t always works, and reduced p/q with q>0 works iff q=1 or q even. At odd q≥3 the N=qk+(q−1)/2 branch diverges globally in norm and lacks a finite local large-window limit.
+
+  For m>0 the full sums away from half-integer t give c for both observables. At half-integer t and 1+z≠0 for z=exp(2πis), the global real part tends to −∞ and the fixed-window local value tends to c−(b−a)z/[4π²m²(1+z)²], precluding a finite large-window limit. Those half-integers are regular at every finite N. For 1+z≠0 and unequal endpoints the two fixed-window limit formulas coincide iff D_N≠0 and t is not half-integral. Where both global limits exist they differ. The full-sum side uses the defined integer series, separately from any assertion of cutoff convergence at fixed β.
+stage1_sha256: 77318a0142af945a07c925462d88dffccd7a75ea7cae4a31cdc6bbd593c022df
+stage1_locked_at: "2026-12-17T10:20:53Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-17T10:20:53Z"
+edge_cases_tested: "Checked D_N at t=1/3 and N=1,4,7,10, the half-integer shift obstruction at t=s=1/2, and the length-zero exception. Proved in Lean that for m=1, s=0, t=1/3 the fixed [0,1] local limit is 1/(4π²) with the cutoff removed first and fails to exist in reverse order. For [0,0] the reverse order still gives 1/(4π²)."
+summary: "Certified the qualified comparison in T001-63 against Ai:2024cnp lines 84–92. The stated sectors-first observable uses the full integer series. The new witness proves symmetric moment convergence for m,β>0, and, for m>0 and 1+exp(2πis)≠0, eventual nonvanishing and convergence of both ratios at each sufficiently large β on windows a≤0≤b. No uniformity or interchange follows. The volume-first criterion needs nonzero window length. CLAIM-03 remains partially proved. Review effort was Ultra."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_63.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_63.shifted_summable
+  - LeanHEP.Topics.StrongCP.Audits.R001_63.moment_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_63.remove_cutoff
+  - LeanHEP.Topics.StrongCP.Audits.R001_63.third_turn
+  - LeanHEP.Topics.StrongCP.Audits.R001_63.singleton_window
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - claude-opus-5-5
+created_at: "2026-12-17T10:25:00Z"
