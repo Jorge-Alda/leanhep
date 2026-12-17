@@ -1,0 +1,25 @@
+{
+  "id": "20261217T100229Z_philip-soerensen-physics_T001-67_df7e9d",
+  "task_id": "T001-67",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Ordinary parity exchanges winding angles θ and −θ. On a simple joint eigenline, definite parity is equivalent to θ ∈ πℤ and [H,P] vanishing on that state. At θ ∈ πℤ with commuting parity, indefinite parity is possible exactly when both signs occur in the joint space. At a generic angle commuting parity gives an orthogonal partner. Transport under a momentum shift and discrete witnesses distinguish ordinary and hidden parity. This leaves the four-dimensional gauge argument open. Effort was Ultra.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_67.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 41,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 290,
+  "created_at": "2026-12-17T10:02:29Z"
+}
