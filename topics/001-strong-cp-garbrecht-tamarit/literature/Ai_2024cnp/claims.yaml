@@ -1413,11 +1413,18 @@ items:
     validity_limits: []
     formalization_status: extracted
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_66.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.symmetric_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_66.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.dirichlet
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_59.lean
         declaration: LeanHEP.Topics.StrongCP.CommonBlochAngle.eq_smul_of_connected
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_59.lean
         declaration: LeanHEP.Topics.StrongCP.CommonBlochAngle.distinct_bloch_angles
     notes: >-
+      In the T001-66 interval model, symmetry forces equal phases for a pair of states
+      if their initial traces have nonzero boundary pairing. Two zero initial values allow
+      any pair of phases. The calculation does not address four-dimensional gauge orbits.
       T001-59 (LeanHEP/Topics/StrongCP/Extensions/T001_59.lean) shows in a discrete inner-product space that
       Hermiticity of H together with HU = UH for a unitary U leaves room for distinct U-phases. A common
       rephasing requires an extra hypothesis, such as a connected Hamiltonian graph in a U-eigenbasis
