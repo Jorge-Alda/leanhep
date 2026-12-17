@@ -1,0 +1,27 @@
+{
+  "id": "20261217T184236Z_Jorge-Alda_R001-60_4760c3",
+  "task_id": "R001-60",
+  "reviewed_task_id": "T001-60",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-60] Certified T001-60 after two-stage blind review with a context-isolated Blind Math Worker subagent. All real Bessel converse (bessel_iff), exponential-tilt obstruction (expBessel_weakAnsatz_iff, weakAnsatz_hypotheses_degenerate), complex two-mode classification (sectors_of_complexAnsatz, phase_form_iff), and asymmetric complex witness (ratioModel_hypotheses, ratioModel_phase_iff) claims match the bare Lean theorem types and quantifiers, with honest claims.yaml statuses (EQ-02/EQ-14 partially_proved, ASSUMP-06 encoded_as_hypothesis). Concrete sorry-free witnesses compiled in LeanHEP/Topics/StrongCP/Audits/R001_60.lean.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-60.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_60.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 300,
+  "created_at": "2026-12-17T18:42:36Z"
+}
