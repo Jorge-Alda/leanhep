@@ -1,0 +1,25 @@
+{
+  "id": "20261217T082923Z_arossia94_T001-62_af43a1",
+  "task_id": "T001-62",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Classify finite-support EQ-12 limits and test the four-moment criterion\n\nIn the Kernel model, take x → ∞ before removing the diagonal cutoff. All moments below include the local phase.\n\n- With M₀(Z) ≠ 0 and the corrected denominator nonzero on cancelling windows, convergence at a reduced odd root of order ≥ 3 is equivalent to M₁(O) M₀(Z) = M₀(O) M₁(Z). Under those denominator conditions at every angle, the same test characterizes agreement with the local ratio for all θ.\n- On a fixed regular window containing both supports, if M₀(Z) = 0 and M₀(O) ≠ 0, the norm diverges whenever the quotient is eventually defined. Eventual definition and O(x) growth together hold iff S₁ M₁(Z) − S₀ M₂(Z)/2 ≠ 0, where Sᵣ is the exterior phase sum weighted by k^r.\n- Examples give convergence, oscillation and linear growth. With both local zeroth moments zero, the same four moments allow limits 1 and 0 with a common eventually nonzero denominator. Higher cancellations and continuum factorization remain open.\n\nAll 36 lemmas and theorems passed the kernel axiom check. The StrongCP module and source checks passed.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_62.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 36,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 285,
+  "created_at": "2026-12-17T08:29:23Z"
+}
