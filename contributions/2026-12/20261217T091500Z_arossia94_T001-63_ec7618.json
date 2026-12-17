@@ -1,0 +1,25 @@
+{
+  "id": "20261217T091500Z_arossia94_T001-63_ec7618",
+  "task_id": "T001-63",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Extend T001-57 (LocalGlobal) with the outer limits of the quantum-rotor local susceptibility (Ai:2024cnp#DEF-02, #DEF-03, #CLAIM-03, reply_to_recents.tex L84-L92); c = rotorContactSusceptibility m, twist t = θ/2π, shift s, and the rotor correlator decomposition is an input as in T001-57. (1) Large windows after β → ∞: if V(β)/β → L, the β → ∞ limit of the window integral over [a, b] ∋ 0 is c + (b − a) L; as a → −∞, b → +∞ it tends to c iff L = 0 and diverges in norm for L ≠ 0, and the iterated limit (inner β → ∞, outer (a, b) → (−∞, +∞)) exists with value A iff L = 0 and A = c. For a symmetric window of length ℓ(β) ≥ 0 with V → L' and ℓ(β)/β → λ the window integral tends to c + λ(L' − c); the full window [−β/2, β/2] equals the global susceptibility for β > 0; if V(β)/β → L ≠ 0 and ℓ → ∞ the norm diverges. (2) For m ≠ 0, at a zero of the symmetric phase sum ∑_{|k|≤N} e^{2πitk}, T001-24's coefficient equals tan²(πt)/(4π⁴m²(1 − 2is tan(πt))²), independent of N and nonzero; the phase sum never vanishes at two consecutive N. For m ≠ 0 and a ≤ 0 ≤ b, the window integral at symmetric cutoff N tends to c + (b − a)·[phase sum = 0]·that coefficient, and the global susceptibility at cutoff N converges iff the phase sum is nonzero. Outer cutoff N → ∞ after β → ∞ (m ≠ 0): the iterated limit of the global susceptibility exists with value A iff the phase sum is eventually nonzero in N and A = 0; for a ≤ 0 ≤ b with a ≠ b the iterated limit of the window integral exists with value A iff the phase sum is eventually nonzero and A = c. Both exist for irrational t; for t = p/q in lowest terms (q > 0) each exists iff q = 1 or q is even; for odd q ≥ 3 the cancelling cutoffs N = qk + (q − 1)/2 recur infinitely often. (3) Sectors first (m > 0, 1 + e^{2πis} ≠ 0, a ≤ 0 ≤ b): the window integral tends to c + (b − a)·[t ∈ ℤ + 1/2]·λ with T001-16's half-integer coefficient λ, and the global susceptibility converges iff t ∉ ℤ + 1/2. With also a ≠ b and a symmetric cutoff N, the volume-first and sectors-first local limits agree iff the phase sum at N is nonzero and t ∉ ℤ + 1/2; whenever both global limits exist they are 0 and c ≠ 0. At a half-integer twist the volume first gives global → 0, local c and large-window iterated limit c, while the sectors first give Re(global) → −∞, local c + (b − a)λ with λ ≠ 0 and no large-window iterated limit; at a cancelling cutoff of t = p/q (q odd, q ≥ 3) the volume first gives ‖global‖ → ∞, local c + (b − a)κ with κ ≠ 0 and no large-window iterated limit, while the sectors first give global → c, local c and large-window iterated limit c. Nothing is claimed about four-dimensional Yang–Mills correlators or their renormalization. claims.yaml (Ai_2024cnp): CLAIM-03 stays partially_proved with T001-63 notes and lean_refs (the T001-57 note that the exceptional comparison was not a single Lean statement is replaced); DEF-02 and DEF-03 stay extracted with T001-63 notes and lean_refs. Signed with effort high: the session ran at xhigh, which the repository effort scale does not have.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_63.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 33,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 286,
+  "created_at": "2026-12-17T09:15:00Z"
+}
