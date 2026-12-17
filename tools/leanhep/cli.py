@@ -119,6 +119,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_tres = tasks_sub.add_parser("resume", help="Resume a checkpointed task and display prior dead-ends to avoid.")
     p_tres.add_argument("task_id")
+    p_tres.add_argument("--local-only", action="store_true", help="Skip posting GitHub Issue comment")
 
     # 4. lit
     p_lit = sub.add_parser("lit", help="InspireHEP search, arXiv LaTeX source downloader, line indexer & claim verifier.")
@@ -430,7 +431,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 0
 
             if args.tasks_cmd == "resume":
-                info = resume_task(args.task_id)
+                info = resume_task(args.task_id, post_github_comment=not args.local_only)
                 print(json.dumps(info, indent=2))
                 return 0
 

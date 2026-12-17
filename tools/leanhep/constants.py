@@ -96,4 +96,5 @@ PROTECTED_ADMIN_GLOBS = (
     "scoreboard/**",
 )
 
-USER_AGENT = "LeanHEP-CitizenScience/0.1 (+https://github.com/Jorge-Alda/leanhep)"
+UPSTREAM_GITHUB_REPO = "Jorge-Alda/leanhep"
+USER_AGENT = f"LeanHEP-CitizenScience/0.1 (+https://github.com/{UPSTREAM_GITHUB_REPO})"

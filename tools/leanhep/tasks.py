@@ -4,12 +4,22 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import re
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
-from .constants import ACTIVE_TASK_FILE, BUDGET_TIERS, CLAIM_LEASE_HOURS, CONTRIBUTIONS_DIR, REPO_ROOT, TRACKS
+from .constants import (
+    ACTIVE_TASK_FILE,
+    BUDGET_TIERS,
+    CLAIM_LEASE_HOURS,
+    CONTRIBUTIONS_DIR,
+    REPO_ROOT,
+    TRACKS,
+    UPSTREAM_GITHUB_REPO,
+)
 from .datafmt import dump_json, load_json, load_yaml
 from .latex import list_topic_dirs, resolve_topic_dir
 from .onboard import augmented_env
@@ -20,6 +30,30 @@ CLAIM_COMMENT_RE = re.compile(
     re.IGNORECASE | re.MULTILINE,
 )
 RELEASE_COMMENT_RE = re.compile(r"^\s*/release\b", re.IGNORECASE | re.MULTILINE)
+GITHUB_REMOTE_RE = re.compile(r"github\.com[:/]([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?$")
+
+
+def resolve_github_repo() -> str:
+    """Resolve the canonical upstream GitHub repository (`owner/repo`) for issue leases and `/claim` comments."""
+    override = os.environ.get("LEANHEP_GITHUB_REPO", "").strip()
+    if override:
+        return override
+    try:
+        proc = subprocess.run(
+            ["git", "remote", "get-url", "upstream"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        if proc.returncode == 0:
+            m = GITHUB_REMOTE_RE.search(proc.stdout.strip())
+            if m:
+                return m.group(1)
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        pass
+    return UPSTREAM_GITHUB_REPO
 
 
 def _parse_iso_utc(ts: str | None) -> dt.datetime | None:
@@ -70,14 +104,29 @@ def load_task_checkpoints(topic_dir: Path, task_id: str) -> list[dict[str, Any]]
     return records
 
 
-def query_github_issue_lease(issue_number: int | None) -> dict[str, Any] | None:
+def query_github_issue_lease(
+    issue_number: int | None,
+    *,
+    strict: bool = False,
+    repo: str | None = None,
+) -> dict[str, Any] | None:
     """Inspect a linked GitHub Issue via `gh` to evaluate active 48-hour `/claim` soft leases."""
     if not issue_number:
         return None
+    target_repo = repo or resolve_github_repo()
     env = augmented_env()
     try:
         proc = subprocess.run(
-            ["gh", "issue", "view", str(issue_number), "--json", "state,labels,comments,updatedAt"],
+            [
+                "gh",
+                "issue",
+                "view",
+                str(issue_number),
+                "--repo",
+                target_repo,
+                "--json",
+                "state,labels,comments,updatedAt",
+            ],
             cwd=REPO_ROOT,
             env=env,
             capture_output=True,
@@ -86,9 +135,23 @@ def query_github_issue_lease(issue_number: int | None) -> dict[str, Any] | None:
             check=False,
         )
         if proc.returncode != 0 or not proc.stdout.strip():
+            if strict:
+                detail = (proc.stderr or proc.stdout or f"exit code {proc.returncode}").strip()
+                raise RuntimeError(
+                    f"Failed to check GitHub Issue #{issue_number} in {target_repo} via `gh issue view`: {detail}\n"
+                    f"Ensure `gh auth status` succeeds and network access is enabled (if running in a sandboxed "
+                    f"agent environment, retry outside the sandbox), or pass `--local-only` to claim without a "
+                    f"shared GitHub lease."
+                )
             return None
         payload = json.loads(proc.stdout)
-    except (FileNotFoundError, subprocess.TimeoutExpired, json.JSONDecodeError):
+    except (FileNotFoundError, subprocess.TimeoutExpired, json.JSONDecodeError) as exc:
+        if strict:
+            raise RuntimeError(
+                f"Failed to check GitHub Issue #{issue_number} in {target_repo} via `gh issue view`: {exc}\n"
+                f"Ensure `gh` is installed, authenticated (`gh auth status`), and has network access, "
+                f"or pass `--local-only` to claim without a shared GitHub lease."
+            ) from exc
         return None
 
     if str(payload.get("state", "")).upper() == "CLOSED":
@@ -263,7 +326,13 @@ def latest_completed_contribution(task_id: str) -> dict[str, Any] | None:
     return matches[-1]
 
 
-def effective_task_status(topic_dir: Path, spec: dict[str, Any], check_github: bool = False) -> tuple[str, dict[str, Any]]:
+def effective_task_status(
+    topic_dir: Path,
+    spec: dict[str, Any],
+    check_github: bool = False,
+    *,
+    strict_github: bool = False,
+) -> tuple[str, dict[str, Any]]:
     raw_status = str(spec.get("status", "open")).lower()
     tid = str(spec["id"])
     track = str(spec.get("track", "proof")).lower()
@@ -328,7 +397,7 @@ def effective_task_status(topic_dir: Path, spec: dict[str, Any], check_github: b
             return "needs_fix", meta
 
     if check_github and spec.get("github_issue"):
-        lease = query_github_issue_lease(int(spec["github_issue"]))
+        lease = query_github_issue_lease(int(spec["github_issue"]), strict=strict_github)
         meta["lease"] = lease
         if lease and lease.get("issue_closed"):
             return "completed", meta
@@ -415,7 +484,12 @@ def list_tasks(
 def claim_task(task_id: str, post_github_comment: bool = True) -> dict[str, Any]:
     session = require_session()
     tdir, fpath, spec = find_task(task_id)
-    status, meta = effective_task_status(tdir, spec, check_github=post_github_comment)
+    status, meta = effective_task_status(
+        tdir,
+        spec,
+        check_github=post_github_comment,
+        strict_github=post_github_comment,
+    )
 
     if status == "completed":
         raise RuntimeError(f"Task {spec['id']} is already audited and completed.")
@@ -476,10 +550,11 @@ def claim_task(task_id: str, post_github_comment: bool = True) -> dict[str, Any]
         f"Soft lease: {CLAIM_LEASE_HOURS}h (auto-extended by checkpoint PRs)."
     )
     if post_github_comment and issue_num:
+        target_repo = resolve_github_repo()
         env = augmented_env()
         try:
             proc = subprocess.run(
-                ["gh", "issue", "comment", str(issue_num), "--body", claim_body],
+                ["gh", "issue", "comment", str(issue_num), "--repo", target_repo, "--body", claim_body],
                 cwd=REPO_ROOT,
                 env=env,
                 capture_output=True,
@@ -487,9 +562,28 @@ def claim_task(task_id: str, post_github_comment: bool = True) -> dict[str, Any]
                 timeout=15,
                 check=False,
             )
-            comment_posted = proc.returncode == 0
-        except (FileNotFoundError, subprocess.TimeoutExpired):
-            comment_posted = False
+        except (FileNotFoundError, subprocess.TimeoutExpired) as exc:
+            raise RuntimeError(
+                f"Failed to post `/claim` comment on GitHub Issue #{issue_num} in {target_repo}: {exc}\n"
+                f"Ensure `gh` is installed, authenticated (`gh auth status`), and has network access (if running "
+                f"in a sandboxed agent environment, retry outside the sandbox), or pass `--local-only` to claim "
+                f"without posting a GitHub lease."
+            ) from exc
+        if proc.returncode != 0:
+            detail = (proc.stderr or proc.stdout or f"exit code {proc.returncode}").strip()
+            raise RuntimeError(
+                f"Failed to post `/claim` comment on GitHub Issue #{issue_num} in {target_repo}: {detail}\n"
+                f"Ensure `gh auth status` succeeds and network access is enabled (if running in a sandboxed "
+                f"agent environment, retry outside the sandbox), or pass `--local-only` to claim without posting "
+                f"a GitHub lease."
+            )
+        comment_posted = True
+    elif post_github_comment and not issue_num:
+        print(
+            f"Warning: Task {spec['id']} has no linked `github_issue` in {fpath.relative_to(REPO_ROOT)}; "
+            f"no `/claim` comment was posted (pull latest `main` or ask an admin to run `admin sync-issues`).",
+            file=sys.stderr,
+        )
 
     now = dt.datetime.now(dt.timezone.utc)
     expires = now + dt.timedelta(hours=CLAIM_LEASE_HOURS)
@@ -511,10 +605,10 @@ def claim_task(task_id: str, post_github_comment: bool = True) -> dict[str, Any]
     return active_record
 
 
-def resume_task(task_id: str) -> dict[str, Any]:
+def resume_task(task_id: str, post_github_comment: bool = True) -> dict[str, Any]:
     tdir, _, spec = find_task(task_id)
     checkpoints = load_task_checkpoints(tdir, str(spec["id"]))
-    claim_info = claim_task(task_id, post_github_comment=True)
+    claim_info = claim_task(task_id, post_github_comment=post_github_comment)
     return {
         "claim": claim_info,
         "task": spec,
