@@ -1,0 +1,29 @@
+review_task_id: R-F001-56
+reviewed_task_id: F001-56
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For f natural, real θ,α, let ρ=(−1)^f exp(iα), ψ=θ+α+fπ, z=exp(iθ), w=exp(iψ)=zρ. On symmetric windows |j|≤M let S, A, B sum z^j u_j, ρ^(−j) u_j, jρ^(−j) u_j respectively. K is assumed, including nonzero positive-argument zeroth coefficient, angular and convolution HasSum identities, fixed-j leading and −j²/2 subleading normalized asymptotics and shifted ratio limit. No construction or uniformity in j follows. The independent sum factors as S(u) times the exterior w-sum. At fixed M,N its quotient eventually equals S(O)/S(Z) as x→∞, with eventual denominator nonvanishing iff S(Z)≠0. Otherwise this uses totalized division. On M=N, taking x first then N gives the quotient of full z-weighted sums given HasSum and nonzero limiting denominator. For bounded total index k the sum is instead Σ_j ρ^(−j)u_j Σ_{|k|≤N} w^k K(x,k−j). At fixed M and x>0, N→∞ gives S(u)exp(x cos ψ), hence the S ratio for S(Z)≠0. At fixed M,N taking x→∞ gives the A ratio when Σw^k≠0, and the A+2i tan(ψ/2) B ratio when Σw^k=0, each requiring its own nonzero denominator. On M=N eventual noncancellation and HasSum of the rephased sequences with nonzero denominator yield the A ratio in the iterated limit. For O=δ₁, Z=δ₀ and M≥1, z=ρ⁻¹ iff ψ∈2πℤ. At ψ=2πp/q reduced, q odd ≥3, N=q(k+1) and qk+(q−1)/2 give distinct inner limits ρ⁻¹ and ρ⁻¹(1+2i tan(ψ/2)), excluding the diagonal iterated limit for this pair only. No joint limit or conclusion when the relevant moments vanish is established."
+stage1_sha256: 9e3755d296755bb3cd73a9c82cbcb59a0346e0106b33aa0a568333e785778752
+stage1_locked_at: "2026-12-17T09:51:10Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-17T09:51:11Z"
+edge_cases_tested: For O = δ₀ and Z = δ₀ + δ₁, at every local cutoff M ≥ 1 and fixed exterior cutoff, θ = 0 gives an eventual ordinary quotient of 1/2. At θ = π the numerator is eventually nonzero but the denominator is identically zero. Lean gives zero. The phase-sum grid at 2π/3 vanishes at N = 1,4,7,10. I checked the corrected moment sign, both cutoff orders and the restriction of the odd-root result to δ₁,δ₀ against the pinned source ranges and the earlier counterexamples.
+summary: The correction distinguishes exact factorization from eventual division and states the denominator and summability hypotheses for each limit. All five claims remain partially proved. The two-sector witness separates an ordinary quotient at zero angle from division by zero at π for the same positive local data, conditional on the abstract kernel. Review effort was Ultra.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_56.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_56.pair_window
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_56.opposite_signs
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_56.singular
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_56.regular
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-opus-5-5
+  - gemini-4-neon
+created_at: "2026-12-17T09:54:36Z"
