@@ -1,0 +1,25 @@
+{
+  "id": "20261217T195030Z_Jorge-Alda_T001-70_60f481",
+  "task_id": "T001-70",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Relaxed T001-60's Omega^2-parity small-volume ansatz to LinearAnsatzC (g n Omega = Omega^|n| * h n Omega on Omega >= 0) and LinearAnsatz (real symmetric g n Omega = Omega^|n| * h |n| Omega on Omega >= 0), with each h n differentiable within [0, infty) at 0. Proved bidirectional characterizations on Omega >= 0: expTwoMode_iff characterizes exp(c*Omega)*twoMode A B Omega n (c, A, B : C) by SubvolumeConvolution, l^1 slice summability, SlopeDominatedC, LinearAnsatzC, h 0 0 = 1, and right-differentiability at 0; expBessel_iff characterizes exp(c*Omega)*besselI n (2*beta*Omega) (c, beta : R) in the real symmetric case. Bridged both ansatzes to PhaseFactorizedSectorModel (Ai:2022htq#EQ-01): complexAnsatz_phaseFactorized_iff shows ComplexAnsatz families factor through PhaseFactorizedSectorModel on Omega >= 0 iff f (-1) 0 = conj (f 1 0), and linearAnsatzC_phaseFactorized_iff shows LinearAnsatzC families factor on Omega >= 0 iff (derivWithin (h 0) (Ici 0) 0).im = 0 and h (-1) 0 = conj (h 1 0), with sharpness witnesses imagShift_not_phaseFactorized and ratioModel_not_phaseFactorized. Continuum instanton derivations and analyticity derivations remain separate.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_70.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 27,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 319,
+  "created_at": "2026-12-17T19:50:30Z"
+}
