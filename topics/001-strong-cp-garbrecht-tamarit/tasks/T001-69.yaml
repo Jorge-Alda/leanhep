@@ -1,0 +1,15 @@
+id: T001-69
+topic: 001-strong-cp-garbrecht-tamarit
+title: Determine the asymptotic location of the unique positive zero a_M for odd M and classify the right insertion along prescribed paths x = λM and near the transition. Derive error bounds uniform in M, identify the necessary scale around a_M and distinguish exact zeros from genuine finite ratios.
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: 299
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_69.lean
+instructions: |-
+  Promoted from discovered paper anomaly `ANOM-001-10` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-10.yaml`).
+  1. Delegate an open-outcome mathematical analysis of the anomaly regime (In the finite Bessel model of Ai:2022htq L120–128 and L147–160, take z = 1, θ = π and β(u) = u/2. With inclusive radius M = N − 1 the strict phase sum is always (−1)^M. Nevertheless D_M(x) = ∑_{|n|≤M} (−1)^n I_n(x) has a unique simple positive zero for each odd M and stays positive for even M. The zeros escape to infinity. The actual right insertion is −D′_M/D_M on its ordinary domain. Its volume-first iterated limit is −1 as prescribed in EQ-03, and the reverse order gives +1. Every real number is a joint cluster value at nonzero denominators. In particular every c other than ±1 is attained exactly beyond any two thresholds. This is a failure of uniformity in the cutoff and leaves the T001-27 fixed-cutoff result intact.) to a fresh Blind Math Worker subagent.
+  2. Formalize and prove (`0 sorryAx`) the exact mathematical behavior across the affected parameter regime in `LeanHEP/Topics/StrongCP/Extensions/T001_69.lean`.
