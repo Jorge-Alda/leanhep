@@ -1,0 +1,13 @@
+id: T001-70
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Classify linear-in-Omega small-volume sector families and bridge ComplexAnsatz to PhaseFactorizedSectorModel (Ai:2022htq#EQ-01, #EQ-02, Ai:2024cnp#EQ-14, #ASSUMP-06)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-60
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_70.lean
+instructions: "Building on T001-60 (SmallVolumeConverse, where WeakAnsatz rejected exp(c*Omega)*I_n(2*beta*Omega) for c*beta != 0 because charged sectors forced Omega^2 parity), relax the ansatz to g n Omega = Omega^|n| * h n Omega with each h n differentiable within [0, infinity) at 0 (no Omega^2 restriction). Determine whether subvolume convolution, absolute slice summability, h 0 0 = 1, and slope domination bidirectionally characterize the exponential-shifted two-mode family exp(c*Omega) * twoMode A B Omega n (and in particular exp(c*Omega) * besselI n (2*beta*Omega) for real symmetric weights). Separately, determine the exact symmetry, reality, and normalization hypotheses under which a ComplexAnsatz family factors through a PhaseFactorizedSectorModel (Ai:2022htq#EQ-01). Keep continuum instanton derivations separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

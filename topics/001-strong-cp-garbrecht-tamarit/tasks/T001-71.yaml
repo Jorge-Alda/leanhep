@@ -1,0 +1,14 @@
+id: T001-71
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Classify higher-order denominator cancellations and l^1 local data for EQ-12/EQ-13 on BesselKernel (Ai:2024cnp#EQ-12, #EQ-13, Ai:2025quf#EQ-11)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-61
+  - T001-62
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_71.lean
+instructions: "Building on T001-61 (BesselKernel.besselKernel), T001-62 (ExteriorRemoval.Moments), and R001-62 (which proved that the first-order corrected denominator D(psi, Z) = M_0(Z) + 2*i*tan(psi/2)*M_1(Z) can vanish on a cancelling odd-root window even when M_0(Z) != 0), use the O(x^-2) fixed-index asymptotics of I_j(x)/I_0(x) on BesselKernel to classify the fixed-cutoff x -> +infinity and diagonal iterated limits when: (1) S(psi, N) = 0 and D(psi, Z) = 0 on cancelling windows; (2) M_0(Z) = 0 and the O(1/x) coefficient B(psi, N, Z) = 0 on regular windows. Separately, test extending T001-62's finite-support classification to infinite-support local data (O, Z) with finite first/second moments (sum_j (1 + |j|^r) * |u_j| < infinity), determining which tail/summability hypotheses preserve or break the M_1(O)*M_0(Z) = M_0(O)*M_1(Z) convergence criterion. Distinguish exact denominator zeros from genuine finite limits. Keep continuum path-integral factorization separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

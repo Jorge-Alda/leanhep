@@ -1,0 +1,13 @@
+id: T001-76
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Characterize adjoint domains of 1D Bloch extensions and l^2(Z)-to-L^2(S^1) distributional theta-orthogonality (Ai:2024vfa#CLAIM-02, #EQ-11, Ai:2024cnp#CLAIM-06)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-66
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
+instructions: "Upgrading T001-66 (which tested symmetry via the integration-by-parts boundary form on C^2([0, L]) and finite Z/MZ orthogonality): (1) For H = -d^2/dx^2 on [0, L], characterize the maximal symmetric / self-adjoint boundary conditions via the boundary trace map (psi(0), psi'(0), psi(L), psi'(L)) and its U(2) parametrization: determine which self-adjoint extensions preserve a single Bloch phase theta (psi(L) = exp(i*theta)*psi(0), psi'(L) = exp(i*theta)*psi'(0)) versus mix boundary values (e.g. Dirichlet, Neumann, Robin, or quasi-periodic mixed extensions), and verify L^2([0, L]) completeness/orthogonality of the Bloch eigenbasis (1/sqrt(L))*exp(i*(2*pi*n + theta)*x/L); (2) Formalize the Bloch-Floquet unitary map l^2(Z) -> L^2(S^1) and test smeared-wavepacket inner products int_0^{2*pi} conj(f(theta))*g(theta) dtheta/(2*pi) as a rigorous Hilbert-space analogue of the distributional 2*pi*delta(theta^(i) - theta^(j)) orthogonality in Ai:2024vfa#EQ-11. Keep 4D gauge-slice functional integrals separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

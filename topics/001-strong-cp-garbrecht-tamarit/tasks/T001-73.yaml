@@ -1,0 +1,13 @@
+id: T001-73
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Classify cluster-cancellable sector weights on real (non-integer) charges and coupled l^1 test families (Ai:2024cnp#EQ-10, #ASSUMP-05)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-64
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_73.lean
+instructions: "Extending T001-64 (cluster cancellation on Z) to the open non-integer boundary-winding gap noted in Ai:2024cnp#EQ-10: (1) Formulate algebraic cluster cancellation for topological sector weights f : Real -> Complex over real-valued additive charges q in R (modeling open-boundary fractional windings) using finite-support and nonnegative real test weights; determine whether algebraic cluster cancellation alone forces f(q) = c_0 * exp(lambda * q) or admits discontinuous (non-exponential / Hamel-basis) solutions, and determine which minimal regularity hypotheses (e.g. continuity at 0 or measurability) plus unit modulus (ASSUMP-05) recover f(q) = c_0 * exp(i * theta * q); (2) On Z, test whether extending both the local weight a and the exterior weight b in T001-64 to nonnegative l^1(Z) sequences (with absolute summability of the weighted rows) preserves or alters the classification f = 0 or f(k) = c_0 * r^k. Keep continuum cluster decomposition (ASSUMP-04) separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

@@ -1,0 +1,13 @@
+id: T001-74
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Classify general-phase (theta in (-pi, pi]) ray limits and exact O(1) zero constant for finite Bessel sums (Ai:2022htq#EQ-02, #EQ-03, #LIMIT-03)"
+track: extension
+budget_tier: deep
+estimated_tokens: 30k-60k
+status: open
+github_issue: null
+depends_on:
+  - T001-69
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_74.lean
+instructions: "Extending T001-69 (which classified the phase-pi finite Bessel sum D(M, x) and rightInsertion along x = lambda * M) and R001-69: (1) For general phases theta in (-pi, pi], analyze the finite Bessel partition sum Z_M(theta, x) = sum_{|n| <= M} exp(i * n * theta) * besselI n x and its right insertion along rays x = lambda * M (lambda > 0). Determine the critical slope lambda_*(theta) across the three regimes cos(theta) < 0, cos(theta) = 0, and cos(theta) > 0 separating convergence to the infinite-sum value from cutoff-dominated behavior, prove uniform-in-M error bounds in the subcritical and supercritical regimes, and test whether complex zeros of Z_M(theta, x) occur for theta != pi; (2) At theta = pi, refine T001-69's two-sided O(1) bound on the transition point a(M) by determining whether a(M) - lambdaStar * M - log(M) / (2 * cStar) converges to an explicit constant C_* as M -> +infinity and evaluating C_* if it exists. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

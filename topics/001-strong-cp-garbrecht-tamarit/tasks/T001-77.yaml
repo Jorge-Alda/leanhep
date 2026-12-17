@@ -1,0 +1,13 @@
+id: T001-77
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Analyze tight-binding/rotor energy spectra under parity and coupled gauge vs translation angles (Ai:2024cnp#CLAIM-07, Ai:2024vfa#CLAIM-02)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-67
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_77.lean
+instructions: "Instantiating T001-67's abstract (H, U, P) winding-parity algebra in concrete lattice/rotor models: (1) Construct an explicit tight-binding / discrete-rotor Hamiltonian H on l^2(Z) (or finite periodic chain Z/MZ) with parity reflection P(psi)(n) = psi(-n) and winding shift U(psi)(n) = psi(n - 1); determine how the sector dispersion E(theta) depends on theta, whether parity forces E(-theta) = E(theta), and whether degenerate level crossings or definite-parity eigenstates occur at theta = 0 and theta = pi (comparing with the twisted/transported parity P_theta of T001-67); (2) Construct a two-unitary model with commuting gauge-winding and spatial-translation shifts (U_gauge, U_tr) and parity P to determine which algebraic or dynamical hypotheses force the identification theta^tr = theta versus allow independent sectors theta^tr != theta. Keep 4D gauge-orbit derivatives and continuum physical domains separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

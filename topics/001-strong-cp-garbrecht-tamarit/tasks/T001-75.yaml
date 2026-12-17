@@ -1,0 +1,13 @@
+id: T001-75
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Analyze Euclidean-time operator-insertion ratios and continuous-spectrum threshold ratios in separable/measure Hilbert spaces (Ai:2022htq#EQ-04, #EQ-05, #EQ-06, #ASSUMP-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-65
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_75.lean
+instructions: "Extending T001-65 (SpectralProjection, which analyzed scalar vacuum amplitudes Z[T] and threshold point masses), analyze the large-Euclidean-time limit T -> +infinity of normalized operator-insertion ratios <phi_f | exp(-H*T/2) O exp(-H*T/2) | phi_i> / <phi_f | exp(-H*T) | phi_i> in two settings: (1) on a separable Hilbert space with energy HilbertBasis Nat Complex H (encoding Ai:2022htq#ASSUMP-03) and bounded operator O, determine when the ratio converges to <0 | O | 0> (unique ground state with nonzero boundary overlaps <phi_f | 0><0 | phi_i> != 0) versus exhibits boundary dependence under ground-state degeneracy or vanishing ground-state overlap (distinguishing denominator zeros from genuine limits); (2) in a continuous-spectrum Borel measure model on [a, infinity), analyze the ratio (integral exp(-E*T) f(E) dmu(E)) / (integral exp(-E*T) g(E) dmu(E)) as T -> +infinity, testing whether an absolutely continuous threshold (where T001-65's threshold_ac sends both numerator and denominator to 0) still yields convergence of the ratio to f(a)/g(a) under continuity and nonvanishing g(a) != 0, versus fails when g(a) = 0. Keep continuum field-eigenstate path integrals separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
