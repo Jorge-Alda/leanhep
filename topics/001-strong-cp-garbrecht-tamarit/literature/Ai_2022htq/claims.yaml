@@ -17,14 +17,16 @@ items:
     mathematical_summary: The spectral expansion inserts a resolution of the identity in energy eigenstates. The displayed kernel fixes the unprimed field at −T/2 and the primed field at T/2.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.kernel_hasSum
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:48:34Z"
-    notes: "The prose on this line interchanges the endpoints relative to eq:pathint. The equations on L90–92 and L104–110 agree."
+    notes: "The prose on this line interchanges the endpoints relative to eq:pathint. The equations on L90–92 and L104–110 agree. T001-65 models completeness by a countable HilbertBasis e. In a working copy of CP_proceedings_arxiv.tex L93 use the following first sentence. The paths obey $\\phi(-T/2)=\\bar\\phi$ and $\\phi(T/2)=\\bar\\phi'$ as in Eq.~\\eqref{eq:pathint}."
   - id: "Ai:2022htq#ASSUMP-04"
     kind: assumption
     title: Vacuum overlap for large Euclidean time
@@ -65,14 +67,18 @@ items:
       latex_label: null
       snippet_sha256: 6c16ca50936005e5d3f5bab51879120273b597f583b5c46eabbed48a67d0a13c
     latex_verbatim: "The alternative to an infinite spacetime volume is significantly more challenging. In order to ensure that one projects into the vacuum state, one should integrate over the boundary conditions $\\bar\\phi,\\bar\\phi'$ in Eq.~\\eqref{eq:pathint} with weights given by the vacuum wave functionals $\\langle 0|\\bar\\phi'\\rangle$, $\\langle 0|\\bar\\phi\\rangle$. Indeed, by appropriately inserting spectral resolutions of the identity in terms of field eigenstates, one has \\cite{Plascencia:2015pga}"
-    mathematical_summary: Integration over complete endpoint field bases with conjugate vacuum wave functionals projects the kernel onto the vacuum at finite T.
+    mathematical_summary: As in eq:pathint2, the final weight is ⟨0|φ′⟩ and the initial weight is ⟨φ|0⟩. The two resolutions of the identity recover the vacuum projection at finite T.
     assumptions: []
     validity_limits: []
     formalization_status: encoded_as_hypothesis
-    notes: "In the finite model of T001-58 both resolutions of the identity are modelled by one unitary overlap matrix U (the same endpoint basis at both times), the hypothesis hU of summedBoundary_eq."
+    notes: "In the finite model of T001-58 both resolutions of the identity are modelled by one unitary overlap matrix U (the same endpoint basis at both times), the hypothesis hU of summedBoundary_eq. T001-65 resolves both endpoints with one countable HilbertBasis b. In a working copy of CP_proceedings_arxiv.tex L103 replace the second weight $\\langle 0|\\bar\\phi\\rangle$ with $ {}_{-T/2}\\langle\\bar\\phi|0\\rangle$ as in L106 and L108. For a unit scalar kernel a final weight i and initial weight −i give 1, while two factors i give −1."
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
         declaration: LeanHEP.Topics.StrongCP.VacuumProjection.summedBoundary_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.boundary_row
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.endpoint_phase
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -162,8 +168,19 @@ items:
     mathematical_summary: "For a normalized energy eigenstate |0⟩ the Euclidean vacuum amplitude over time T is Z[T] = exp(−E₀ T)."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    notes: "T001-65 proves the amplitude for nonnegative time on a countable orthonormal energy basis with E₀ ≤ Eₙ. The diagonal operators obey the semigroup law. In a separate finite Borel measure model on [a,∞), multiplying the spectral integral by exp(aT) gives a limit equal to the mass of {a}. Absolute continuity near a implies limit zero."
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.vacuum_amplitude
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.evolution_add
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.threshold_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.threshold_atom
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.threshold_ac
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -184,12 +201,12 @@ items:
       \begin{align}\label{eq:pathint}
        {\int_{\phi(-T/2)=\bar\phi}^{\phi(T/2)=\bar\phi'}} {\cal D}\phi {\rm e}^{-{S_E[\phi;\,T]}}= {}_{T/2}\langle\bar\phi'|{\rm e}^{-H T} |\bar\phi\rangle_{-T/2}=\sum_n {}_{T/2}\langle\bar\phi'|n\rangle\langle n|\bar\phi\rangle_{-T/2} {\rm e}^{-E_n T}.
       \end{align}
-    mathematical_summary: For fixed initial and final fields, the kernel sums exp(−E_n T) times the final and initial overlaps with level n. It contains excited-state contributions at finite T.
+    mathematical_summary: For fixed initial and final fields, the kernel sums exp(−E_n T) times the final and initial overlaps with level n. An excited level contributes a nonzero term at finite T exactly when both endpoint overlaps with that level are nonzero.
     assumptions:
       - "Ai:2022htq#ASSUMP-03"
     validity_limits: []
     formalization_status: partially_proved
-    notes: "T001-58 takes the kernel to be ∑' n, a_n b_n exp(−E_n T) over a countable spectrum; the spectral expansion is the definition, not derived, so partially_proved refers only to the large-T behaviour of this sum, not to the path-integral equality. If E_0 < E_n for n ≠ 0 and ∑ ‖a_n b_n‖ exp(−(E_n − E_0) T₀) is summable at one real T₀, then exp(E_0 T) times the kernel tends to a_0 b_0. If also a_0 b_0 ≠ 0, the kernel divided by a_0 b_0 exp(−E_0 T) tends to 1. With only E_0 ≤ E_n, under the same summability at one T₀, the limit is the sum over all levels with E_n = E_0, which can differ from a_0 b_0 or vanish. A uniform gap E_0 + Δ ≤ E_n (n ≠ 0, Δ ≥ 0) bounds the distance to the limit by exp(−Δ(T − T₀)) times the excited part of the dominating series at T₀. With E_n = 1/n and coefficients (1/2)^n the limit still holds, but exp(δT) times the distance tends to infinity for every δ > 0. With a uniform gap 1 and coefficients 1 the series diverges for every T while each truncation tends to 1. In a finite model the fixed-boundary kernel rescaled by exp(E_m T) tends to U_{im} conj(U_{jm}) whenever every other level n with U_{in} conj(U_{jn}) ≠ 0 lies strictly above E_m, so the limit depends on the endpoints."
+    notes: "T001-58 defines the kernel as ∑' n, a_n b_n exp(−E_n T) over a countable spectrum and studies the large-T behaviour of this sum. If E_0 < E_n for n ≠ 0 and ∑ ‖a_n b_n‖ exp(−(E_n − E_0) T₀) is summable at one real T₀, then exp(E_0 T) times the kernel tends to a_0 b_0. If also a_0 b_0 ≠ 0, the kernel divided by a_0 b_0 exp(−E_0 T) tends to 1. With only E_0 ≤ E_n, under the same summability at one T₀, the limit is the sum over all levels with E_n = E_0, which can differ from a_0 b_0 or vanish. A uniform gap E_0 + Δ ≤ E_n (n ≠ 0, Δ ≥ 0) bounds the distance to the limit by exp(−Δ(T − T₀)) times the excited part of the dominating series at T₀. With E_n = 1/n and coefficients (1/2)^n the limit still holds, but exp(δT) times the distance tends to infinity for every δ > 0. With a uniform gap 1 and coefficients 1 the series diverges for every T while each truncation tends to 1. In a finite model the fixed-boundary kernel rescaled by exp(E_m T) tends to U_{im} conj(U_{jm}) whenever every other level n with U_{in} conj(U_{jn}) ≠ 0 lies strictly above E_m, so the limit depends on the endpoints. In T001-65 the spectral expansion of the bounded diagonal evolution follows from completeness for E₀ ≤ Eₙ and T ≥ 0. No equality with a field path integral is asserted."
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
         declaration: LeanHEP.Topics.StrongCP.VacuumProjection.tendsto_exp_mul_kernel
@@ -205,6 +222,8 @@ items:
         declaration: LeanHEP.Topics.StrongCP.VacuumProjection.flat_partial_norm_tendsto_atTop
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
         declaration: LeanHEP.Topics.StrongCP.VacuumProjection.tendsto_fixedBoundary_level
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.kernel_hasSum
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -259,12 +278,24 @@ items:
       - "Ai:2022htq#ASSUMP-05"
     validity_limits: []
     formalization_status: partially_proved
-    notes: "T001-58 checks only a finite-dimensional model with a unitary overlap matrix U, where U_{in} stands for the overlap of endpoint i with level n, and arbitrary real levels E. There ∑_{i,j} conj(U_{i0}) K_T(i,j) U_{j0} = exp(−E_0 T) for every real T, with no gap, ordering or limit (summedBoundary_eq). For comparison, the fixed-boundary kernel needs T → ∞ and a gap above E_0, and its vacuum-rescaled limit U_{i0} conj(U_{j0}) depends on the endpoints (tendsto_fixedBoundary). Field eigenstates, path integrals and gauge fields are not modelled."
+    notes: "T001-58 checks only a finite-dimensional model with a unitary overlap matrix U, where U_{in} stands for the overlap of endpoint i with level n, and arbitrary real levels E. There ∑_{i,j} conj(U_{i0}) K_T(i,j) U_{j0} = exp(−E_0 T) for every real T, with no gap, ordering or limit (summedBoundary_eq). For comparison, if there is a gap above E_0, the vacuum-rescaled fixed-boundary kernel tends to the endpoint-dependent U_{i0} conj(U_{j0}) as T → ∞ (tendsto_fixedBoundary). Field eigenstates, path integrals and gauge fields are not modelled. T001-65 proves the iterated projection for E₀ ≤ Eₙ and T ≥ 0 with energy summed first, then the initial and final boundaries. For Uᵢₙ = ⟨bᵢ|eₙ⟩, unconditional summation of all three indices is equivalent to finiteness of the sum over n of exp(−Eₙ T)(∑ᵢ |Uᵢ₀ Uᵢₙ|)². Finite trace suffices and is unnecessary for coincident bases. Outside the lower-bound hypothesis, reflection in the line spanned by (2⁻ⁿ) with Eₙ = log(4⁻ⁿ), T = 1 gives divergence at every fixed pair of endpoints. Resolving both boundaries first still gives 1. The energy-first tsum returns a default zero on the divergent families."
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
         declaration: LeanHEP.Topics.StrongCP.VacuumProjection.summedBoundary_eq
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
         declaration: LeanHEP.Topics.StrongCP.VacuumProjection.tendsto_fixedBoundary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.projection_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.full_projection_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.flat_identity
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.Failure.kernel_diverges
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.Failure.no_fubini
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.Failure.order_failure
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
