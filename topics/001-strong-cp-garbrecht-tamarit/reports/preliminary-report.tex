@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\thetabar}{\bar{\theta}}
+\newcommand{\alphabar}{\bar{\alpha}}
+\newcommand{\chiloc}{\chi_{\mathrm{loc}}}
+\newcommand{\chiglob}{\chi_{\mathrm{glob}}}
+
+\title{\textbf{Preliminary Physics Report: Independent Audit of the Order-of-Limits and Canonical-Quantization Programme for the Strong $CP$ Problem}}
+\author{LeanHEP Collaboration --- Topic 001 (\texttt{001-strong-cp-garbrecht-tamarit})}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a preliminary physics summary of our ongoing, line-by-line audit of the four papers by Ai, Garbrecht, and Tamarit~\cite{Ai:2022htq,Ai:2024vfa,Ai:2024cnp,Ai:2025quf} arguing that $CP$ is conserved in the strong interactions when the infinite-volume limit ($\Omega \to \infty$) is taken prior to summing over topological winding sectors ($\Delta n \in \mathbb{Z}$), and supporting this conclusion via canonical quantization on $T^4$, chiral effective field theory (EFT), and the 1D quantum rotor. To date, 59 primary investigation tasks (123 independently audited units) have been completed across Waves~1--5, uncovering nine concrete paper-level mathematical and physical anomalies (\texttt{ANOM-001-01} through \texttt{ANOM-001-09}), alongside a systematic map of hidden hypotheses across the entire programme.
+
+Our main physics findings are threefold. First, while several algebraic cores of the programme are sound under explicit regularity conditions, the order-of-limits mechanism is substantially more sensitive to the choice of topological-charge regulator and the phase $\theta$ than presented: on a dense set of rational angles $\theta = 2\pi p/q$ ($q \ge 3$ odd), leading phase sums vanish for infinitely many symmetric cutoffs, causing shifted Bessel ratios and fixed-cutoff rotor susceptibilities to oscillate or diverge rather than converge to $\theta$-independent constants (\texttt{ANOM-001-01}, \texttt{ANOM-001-04}, \texttt{ANOM-001-07}); furthermore, replacing an independent subvolume/exterior cutoff by a bounded total-charge cutoff alters the infinite-volume local expectation even at non-cancelling angles (\texttt{ANOM-001-08}). Second, in the chiral EFT and canonical-quantization analyses, we identify a non-removable $0/0$ discontinuity at the symmetric Dashen point and a missing square in the $\eta'$ mass formula (\texttt{ANOM-001-03}), a relative sign inconsistency in the printed large-$N_c$ effective Lagrangian (\texttt{ANOM-001-05}), a missing summability/normalization input in the subvolume convolution law (\texttt{ANOM-001-06}), and a gauge-transformation convention mismatch in the Chern--Simons shift (\texttt{ANOM-001-09}). Third, we clarify which physical inferences---such as Poisson-summation recovery of the nonzero rotor susceptibility (\texttt{ANOM-001-02}), Hermiticity forcing a single common Bloch angle, or Gauss-law commutation implying an energy eigenbasis---require additional physical assumptions beyond those stated. We conclude with a roadmap of nine follow-up investigations (Wave~6) and a transparent separation of genuinely non-perturbative 4D continuum QCD assumptions.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%======================================================================
+\section{Scope, Audited Literature, and Methodology}
+%======================================================================
+
+The Strong $CP$ programme of Ai, Garbrecht, and Tamarit (AGT) challenges the standard conclusion that the QCD vacuum angle $\thetabar$ induces physical $CP$ violation. Across four papers (summarized in Table~\ref{tab:sources}), the authors advance two complementary arguments:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Path-integral order of limits:} In Euclidean spacetime of finite four-volume $\Omega$, the partition function and correlation functions are decomposed into integer topological sectors $\Delta n \in \mathbb{Z}$. Taking the infinite-volume limit $\Omega \to \infty$ at fixed topological-charge cutoff $|\Delta n| \le N$ \emph{before} taking $N \to \infty$ causes the relative $\thetabar$ phase between sectors to factor out of local observables, leaving effective 't~Hooft vertices aligned with the quark mass phase ($\xi = -\alphabar$) rather than $\theta$.
+  \item \textbf{Canonical quantization and effective-theory checks:} On a spatial three-torus $T^3$ (or spacetime $T^4$), the authors argue that Hermiticity of the Hamiltonian on the gauge-fixed slice forces a state-independent Bloch angle $\theta$, which can then be removed by a canonical momentum shift so that physical energy eigenstates are parity eigenstates. They support these claims using the 1D quantum rotor, two-flavour chiral perturbation theory ($\chi$PT), and the large-$N_c$ effective Lagrangian.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{1.2cm}p{2.3cm}p{5.0cm}p{5.8cm}@{}}
+\toprule
+\textbf{Key} & \textbf{arXiv ID} & \textbf{Short Title} & \textbf{Core Physics Focus} \\
+\midrule
+\cite{Ai:2022htq} & \texttt{2205.15093v1} & \emph{The limits of the strong $CP$ problem} & Order of limits, convolution, vacuum projection \\
+\cite{Ai:2024vfa} & \texttt{2403.00747v1} & \emph{QCD $\theta$ in canonical quantization} & $T^4$ bundles, Chern--Simons shift, Gauss's law, parity \\
+\cite{Ai:2024cnp} & \texttt{2404.16026v2} & \emph{$CP$ Conservation in Strong Interactions} & Dilute instantons, subvolume removal, $\chiloc$ vs $\chiglob$ \\
+\cite{Ai:2025quf} & \texttt{2511.04216v1} & \emph{Reply to ``Clearing up Strong $CP$''} & Rotor susceptibility, 2-flavour $\chi$PT, large-$N_c$ EFT \\
+\bottomrule
+\end{tabular}
+\caption{The four locked source papers audited in Topic~001. Across these papers, 54 equations, 28 explicit physical assumptions, 19 validity limits, and 25 formal claims/definitions have been extracted and tracked.}
+\label{tab:sources}
+\end{table}
+
+\paragraph{Audit methodology.}
+Every equation, assumption, and derivation step in Refs.~\cite{Ai:2022htq,Ai:2024vfa,Ai:2024cnp,Ai:2025quf} was extracted into a structured claim registry and subjected to two independent checks: (i) rigorous mathematical verification of the stated implications using machine-checked proofs (eliminating hidden algebraic slips, unstated convergence hypotheses, and implicit division by zero), and (ii) blind adversarial review by independent contributors and models. Crucially, we maintain a strict boundary between \emph{algebraic/analytic steps} (which can be proved or disproved cleanly in well-defined models) and \emph{non-perturbative continuum 4D QCD inputs} (such as 4D path-integral factorization, dilute instanton gas propagators, or functional-integral inner products), which are tracked explicitly as physical hypotheses rather than assumed implicitly.
+
+As of December 17, 2026, 59 primary tasks spanning Waves~1--5 have been completed (with 123 audited micro-tasks overall; one scope-correction fix \texttt{F001-56} awaits final sign-off), 9 paper-level anomalies have been confirmed and formalized, and 9 targeted follow-up tasks (Wave~6) have been opened.
+
+%======================================================================
+\section{The Nine Paper-Level Anomalies (\texorpdfstring{\texttt{ANOM-001-01}--\texttt{ANOM-001-09}}{ANOM-001-01 to ANOM-001-09})}
+\label{sec:anomalies}
+%======================================================================
+
+A central outcome of the audit so far is the discovery and rigorous verification of nine distinct anomalies in Refs.~\cite{Ai:2022htq,Ai:2024vfa,Ai:2024cnp,Ai:2025quf}. They range from genuine physical/regulator discrepancies that alter the stated infinite-volume limits, to breakdown of naive limits on dense sets of angles, to convention sign errors and typos that affect anyone reusing the printed equations. Table~\ref{tab:anoms} gives an overview; the subsections below present the physics of each anomaly in detail.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\begin{tabular}{@{}p{1.65cm}p{2.35cm}p{5.4cm}p{4.3cm}@{}}
+\toprule
+\textbf{Anomaly} & \textbf{Paper \& Target} & \textbf{Core Physics Finding} & \textbf{Impact on AGT Conclusions} \\
+\midrule
+\texttt{ANOM-001-01} & \cite{Ai:2022htq} Eq.~(3), \cite{Ai:2024cnp} & Leading phase sum $S_N(\theta)=0$ on dense odd rationals $\theta=2\pi p/q$; shifted Bessel ratio oscillates as $1 - 2i\tan(\theta/2)$ while derivative ratio stays $1$. & Exposes dense non-convergence of naive $\Omega$-first limits for shifted ratios; derivative ratio survives. \\[4pt]
+\texttt{ANOM-001-02} & \cite{Ai:2025quf} Eqs.~(1)--(2) & Exact Poisson summation over rotor windings $k\in\mathbb{Z}$ \emph{before} $\beta\to\infty$ recovers $\chi = 1/(4\pi^2 m) > 0$ ($\theta \notin \pi(2\mathbb{Z}+1)$). & Explains why fixed-$\Delta n$ vanishing $\Delta n^2/\beta \to 0$ fails dominated convergence ($|k|\sim\sqrt{\beta}$). \\[4pt]
+\texttt{ANOM-001-03} & \cite{Ai:2025quf} Eqs.~(3), (6), Claim~2 & Non-removable $0/0$ discontinuity in large-$|\lambda|$ stationarity at symmetric Dashen point ($m_u=m_d$, $\xi+\theta=\pi$); missing square in $m_{\eta'}^2$. & Exact finite-$|\lambda|$ minimization gives two canted vacua; printed $m_{\eta'}$ formula misses exponent $2$ and quark-mass term. \\[4pt]
+\texttt{ANOM-001-04} & \cite{Ai:2025quf} Eq.~(2) & Fixed-cutoff ($\beta$-first) rotor susceptibility \emph{diverges linearly in $\beta$}, not vanishes, on the dense locus $\theta=2\pi p/q$ ($q\ge 3$ odd), $N \equiv \frac{q-1}{2}\pmod q$. & Paper's $\theta=0$ case is unaffected, but ``vanishing at fixed finite cutoff'' fails on a dense set of angles. \\[4pt]
+\texttt{ANOM-001-05} & \cite{Ai:2025quf} large-$N_c$ $\mathcal{L}$ & Relative sign between $\frac{i}{2}q\Tr(\log U - \log U^\dagger)$ and $-\theta q$ violates the paper's own $U(1)_A$ spurion rule ($U \to e^{2i\beta} U$). & Conclusions survive once sign is flipped; as printed, integrating out $q$ gives $(\Tr\Phi+\xi)^2$ instead of $(\Tr\Phi-\xi)^2$. \\[4pt]
+\texttt{ANOM-001-06} & \cite{Ai:2022htq} Assump.~1 & Subvolume convolution $\tilde g(\Omega_1+\Omega_2)=\tilde g(\Omega_1)*\tilde g(\Omega_2)$ alone does \emph{not} imply $\tilde g_{\Delta n}(0)=\delta_{\Delta n,0}$. & Allows zero model and non-$\ell^1$ idempotents ($c_n = \frac{\sin(n\pi/2)}{\pi n}$); needs $\ell^1$ + non-vanishing or direct physical input. \\[4pt]
+\texttt{ANOM-001-07} & \cite{Ai:2022htq} Eq.~(3), Claim~2 & Fixed-$\theta$ Wirtinger mass derivative differentiates the mass phase $e^{in\phi}$, adding $-(2i\beta/z)\tan(\phi/2)$ on cancelling windows. & Outer $N\to\infty$ limit fails to exist for every nontrivial odd-order phase $\phi = 2\pi p/q$. \\[4pt]
+\texttt{ANOM-001-08} & \cite{Ai:2024cnp} Eqs.~(9), (11), (13), \cite{Ai:2025quf} Eq.~(11) & Independent subvolume/exterior cutoffs ($|j|\le M, |n|\le N$) vs bounded total-charge cutoff ($|k|\le N$) yield \emph{different} $\Omega_2\to\infty$ limits even off cancelling angles. & \textbf{Substantive regulator gap:} changing variables $k=j+n$ does not turn $|n|\le N$ into $|k|\le N$; local expectations depend on the cutoff scheme. \\[4pt]
+\texttt{ANOM-001-09} & \cite{Ai:2024vfa} Eq.~(6), Claim~1 & Finite gauge-transformation rule reverses the earlier conjugation convention, yielding $W[B]-W[A]=-1/2$ for a periodic $SU(2)$ map with $\nu=0$. & Restoring consistent convention gives $W[B]-W[A]=0$ and flips the surface-term sign; periodicity alone does not fix $U|_{\partial}$. \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the nine formally verified paper-level anomalies discovered in Topic~001.}
+\label{tab:anoms}
+\end{table}
+
+%----------------------------------------------------------------------
+\subsection{Order of Limits, Charge Cutoffs, and Odd-Root Oscillations (\texorpdfstring{\texttt{ANOM-001-01}, \texttt{ANOM-001-07}, \texttt{ANOM-001-08}}{ANOM-001-01, 07, 08})}
+%----------------------------------------------------------------------
+
+In the dilute-instanton / Bessel-weight model of Refs.~\cite{Ai:2022htq,Ai:2024cnp}, the partition function in a finite volume $\Omega$ with symmetric topological-charge cutoff $|\Delta n| \le N$ is weighted by $I_{\Delta n}(x)\,e^{i\Delta n \theta}$ where $x = 2\beta\Omega > 0$. Because $I_n(x)/I_0(x) = 1 - n^2/(2x) + O(x^{-2})$ at fixed $n$ as $x \to \infty$, the authors factor out the leading phase sum
+\begin{equation}
+  S_N(\theta) = \sum_{n=-N}^{N} e^{i n \theta}
+\end{equation}
+from numerator and denominator to argue that $\theta$ cancels in the $\Omega \to \infty$ limit taken at fixed $N$. Three anomalies show that this cancellation is far more delicate than presented:
+
+\paragraph{\texttt{ANOM-001-01}: Dense odd-root-of-unity failure locus.}
+The leading phase sum $S_N(\theta)$ vanishes \emph{if and only if} $\theta = 2\pi p/q$ (in lowest terms) with $q \ge 3$ \textbf{odd} and the cutoff lies in the arithmetic progression $N = qk + \frac{q-1}{2}$ ($k \in \mathbb{N}$). This locus is dense on the circle, and for every such angle there are infinitely many cancelling cutoffs $N$. By contrast, $S_N(\theta)$ never vanishes for even $q$ or irrational $\theta/(2\pi)$.
+
+On this entire failure locus, the subleading $O(1/x)$ denominator coefficient $-M_2(\theta, N)/(2x)$ (where $M_\ell = \sum_{|n|\le N} n^\ell e^{in\theta}$) is strictly nonzero. Consequently, the two ratios that appear in the AGT literature behave completely differently:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item The \emph{derivative ratio} $A_N(x,\theta) = \frac{\sum_{|n|\le N} e^{in\theta} I_n'(x)}{\sum_{|n|\le N} e^{in\theta} I_n(x)}$ still converges to $1$ everywhere (approaching as $1 - \frac{3}{2x}$ on cancelling windows rather than $1 - \frac{1}{2x}$).
+  \item The \emph{shifted Bessel ratio} $B_N(x,\theta) = \frac{\sum_{|n|\le N} e^{in\theta} I_{n+1}(x)}{\sum_{|n|\le N} e^{in\theta} I_n(x)}$ converges to $1$ on regular windows, but on every cancelling window $N = qk + \frac{q-1}{2}$ it converges to
+  \begin{equation}
+    \lim_{x\to\infty} B_N(x,\theta) = 1 - 2i\tan\!\left(\frac{\theta}{2}\right) \neq 1.
+  \end{equation}
+  Thus the outer limit $\lim_{N\to\infty}\lim_{x\to\infty} B_N(x,\theta)$ \textbf{fails to exist} on a dense set of angles. (In addition, if $2\beta\Omega \to -\infty$, the alternating ratio $I_n(x)/I_0(x) \to (-1)^n$ shifts $\theta \to \theta + \pi$.)
+\end{itemize}
+
+\paragraph{\texttt{ANOM-001-07}: Mass-phase derivative in the fixed-$\theta$ correlator.}
+In Ref.~\cite{Ai:2022htq}, fermion bilinear insertions are generated by differentiating the partition function with respect to a complex quark mass $z = |z|e^{i\alpha}$ at fixed microscopic $\theta$. Because the sector phase is $\phi = \theta + \sum_j \arg m_j$, the Wirtinger derivative $\partial/\partial z$ differentiates not only the modulus-dependent Bessel argument $2\beta(|z|^2)\Omega$ (producing the derivative ratio $A_N$) but also the phase factor $e^{in\phi}$ (producing a first-moment insertion $n\,e^{in\phi}$). Combining both contributions yields
+\begin{equation}
+  \lim_{\Omega\to\infty} \mathcal{R}_N(\Omega,\phi) =
+  \begin{cases}
+    c, & S_N(\phi) \neq 0, \\[4pt]
+    c - \dfrac{2i\beta}{z}\tan\!\left(\dfrac{\phi}{2}\right), & S_N(\phi) = 0,
+  \end{cases}
+  \qquad c = -2\bar{z}\,\frac{\partial \beta}{\partial |z|^2}.
+\end{equation}
+In the strict cutoff window $|n| < N$ of Ref.~\cite{Ai:2022htq}, cancellation occurs whenever $q \mid (2N-1)$ for any nontrivial odd order $q \ge 3$, so again the subsequent $N \to \infty$ limit fails to exist on a dense set of phases $\phi$.
+
+\paragraph{\texttt{ANOM-001-08}: Independent vs.\ bounded-total charge cutoffs in exterior removal.}
+This is arguably the most consequential structural anomaly in the programme. In Ref.~\cite{Ai:2024cnp} (and the reply~\cite{Ai:2025quf}), spacetime is partitioned into a finite subvolume $\Omega_1$ containing a local observable $\mathcal{O}_1$ (with topological charge $j$) and an exterior volume $\Omega_2$ (with charge $n$ and total charge $k = j + n$). Two different finite-cutoff prescriptions appear in the paper:
+\begin{equation}
+  R_{M,N} = \frac{\sum_{|j|\le M,\, |n|\le N} e^{i(j+n)\theta} H_j G_n}{\sum_{|j|\le M,\, |n|\le N} e^{i(j+n)\theta} P_j G_n}
+  \qquad \text{vs.} \qquad
+  T_{M,N} = \frac{\sum_{|j|\le M,\, |k|\le N} e^{ik\theta} H_j G_{k-j}}{\sum_{|j|\le M,\, |k|\le N} e^{ik\theta} P_j G_{k-j}},
+\end{equation}
+where $H_j, P_j$ are the local subvolume integrals with/without $\mathcal{O}_1$ and $G_n = d^n I_n(X)$ ($X = 2\kappa\Omega_2$, $d = (-1)^{N_f} e^{i\alpha}$) is the exterior weight.
+
+The paper changes variables $k = j+n$ in $R_{M,N}$ and then imposes $|k|\le N$ as in $T_{M,N}$. However, under $k = j+n$, the independent domain $|n|\le N$ maps to $|k-j|\le N$, \emph{not} $|k|\le N$. These two regulators produce \textbf{different infinite-volume limits}:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item Under \textbf{independent cutoffs} ($R_{M,N}$), the exterior sum factors out identically for any multiplicative weight $f(j+n)=f(j)f(n)$, leaving the $\theta$-dependent local ratio $\frac{\sum_{|j|\le M} e^{ij\theta} H_j}{\sum_{|j|\le M} e^{ij\theta} P_j}$ (whenever the local denominator is nonzero). The exact same $\theta$-dependent ratio is also obtained from $T_{M,N}$ if $N \to \infty$ is taken \emph{before} $\Omega_2 \to \infty$.
+  \item Under \textbf{bounded-total cutoffs} ($T_{M,N}$) with $\Omega_2 \to \infty$ first, writing $\psi = \theta + \alpha + N_f\pi$ and $\widehat{C}_j = d^{-j} C_j$:
+  \begin{itemize}
+    \item On regular exterior windows ($S_N(\psi) \neq 0$) with nonzero local denominator $\sum_{|j|\le M} \widehat{P}_j \neq 0$, the ratio tends to the $\theta$-independent local ratio $\frac{\sum_{|j|\le M} \widehat{H}_j}{\sum_{|j|\le M} \widehat{P}_j}$ of Ref.~\cite{Ai:2024cnp} Eq.~(13) / Ref.~\cite{Ai:2025quf} Eq.~(11).
+    \item Even at the non-cancelling phase $e^{i\pi/3}$ (where $S_N$ never vanishes), $R_{M,N}$ and $T_{M,N}$ disagree: for a zero-charge indicator in a fixed region of Bessel argument $1$ surrounded by a positive buffer, the two limits are $I_0(1)e^{-1/2}$ and $I_0(1)e^{-1}$, respectively.
+    \item On cancelling exterior windows ($S_N(\psi) = 0$), the first moments $\mathcal{C}_1 = \sum_{|j|\le M} j\,\widehat{C}_j$ enter the limit via $(\mathcal{H}_0 + 2i\tan(\psi/2)\mathcal{H}_1)/(\mathcal{P}_0 + 2i\tan(\psi/2)\mathcal{P}_1)$.
+    \item Moreover, our subsequent audit (\texttt{R001-56} on \texttt{T001-56}) uncovered a further edge case: if the local $\theta$-independent denominator $\mathcal{P}_0$ vanishes while every exterior window is regular (e.g., $P = \delta_{-1} + 2\delta_0 + \delta_1$, $H = \delta_0$, $N_f=1, \alpha=0, \theta=-\pi$), the bounded-total ratio $T_{N,N}$ grows linearly as $O(X)$ with no finite $\Omega_2 \to \infty$ limit.
+  \end{itemize}
+\end{itemize}
+In short, the emergence of the $\theta$-independent local phase $(-1)^{-N_f j} e^{-i\alpha j}$ is not an automatic consequence of cluster factorization: it depends crucially on imposing a sharp bound on the \emph{total} charge $|k|\le N$ rather than independent subvolume/exterior bounds, on avoiding cancelling exterior windows, and on non-vanishing local denominators.
+
+%----------------------------------------------------------------------
+\subsection{Quantum Rotor Susceptibility: Poisson Summation vs.\ Fixed-Cutoff Divergence (\texorpdfstring{\texttt{ANOM-001-02}, \texttt{ANOM-001-04}}{ANOM-001-02, 04})}
+%----------------------------------------------------------------------
+
+In Ref.~\cite{Ai:2025quf}, the 1D quantum particle on a circle (quantum rotor of inertia $m$ and Euclidean time extent $\beta$, which plays the role of spacetime volume $\Omega$) is used as an exactly solvable benchmark to compare local and global definitions of the topological susceptibility.
+
+\paragraph{\texttt{ANOM-001-02}: Exact Poisson-summation recovery of $\chi = \frac{1}{4\pi^2 m}$.}
+Integrating the fixed-winding-sector correlator $F_k(\tau, 0; \beta)$ over $[-\beta/2, \beta/2]$ at fixed $\Delta n = k$ gives $\Delta n^2 / \beta \to 0$ as $\beta \to \infty$. Ref.~\cite{Ai:2025quf} cites this fixed-sector vanishing to explain why global-susceptibility calculations in the literature vanish when $\beta \to \infty$ is taken before summing over sectors. However, when one sums over all integer windings $k \in \mathbb{Z}$ with the exact rotor Gaussian weights $w_k(\beta) = \exp\!\bigl(-\frac{m}{2\beta}(2\pi k + \Delta\phi_0)^2 + ik\theta\bigr)$ \emph{at finite $\beta$} before taking $\beta \to \infty$, exact Poisson summation yields the connected global susceptibility
+\begin{equation}
+  \lim_{\beta\to\infty} \frac{\langle k^2\rangle_\beta - \langle k\rangle_\beta^2}{\beta} = \frac{1}{4\pi^2 m} > 0
+  \qquad \forall\,\theta \notin \pi(2\mathbb{Z}+1),
+\end{equation}
+matching the canonical ground-state susceptibility (and agreeing with the contact term). The fixed-sector limit $\Delta n^2/\beta \to 0$ fails to commute with $\sum_{k\in\mathbb{Z}}$ because typical windings in the Gaussian ensemble grow as $|k| \sim \sqrt{\beta}$, violating dominated convergence.
+
+\paragraph{\texttt{ANOM-001-04}: Linear divergence of the fixed-cutoff rotor susceptibility on a dense set of $\theta$.}
+A follow-up audit revealed that even the statement ``taking $\beta \to \infty$ at a fixed finite cutoff $|k|\le N$ makes the connected rotor susceptibility vanish'' is false on a dense set of angles. At $\theta = 2\pi p/q$ ($q \ge 3$ odd) and $N \equiv \frac{q-1}{2}\pmod q$, the limiting partition function $D_N(\theta) = \sum_{|k|\le N} e^{ik\theta}$ vanishes, so $Z_N(\beta) = -\frac{2\pi^2 m}{\beta}(S_2 + 2s S_1) + O(\beta^{-2})$ while the first moment approaches $S_1 \neq 0$. Consequently, the connected susceptibility \emph{diverges linearly in $\beta$}:
+\begin{equation}
+  \frac{\langle k^2\rangle_N - \langle k\rangle_N^2}{\beta} \;\sim\; -\frac{S_1^2\,\beta}{4\pi^4 m^2 (S_2 + 2s S_1)^2} \;\longrightarrow\; \infty
+  \qquad (\beta \to \infty).
+\end{equation}
+For example, at $N=1$, $\theta = 2\pi/3$, and endpoint shift $s=0$, the exact connected susceptibility is $\frac{4x^2 - x}{(1-x)^2\beta}$ with $x = e^{-2\pi^2 m/\beta}$, whose real part tends to $+\infty$. At $\theta = 0$ (the paper's primary case) $D_N(0) = 2N+1 \neq 0$ holds and the susceptibility does vanish, so the paper's $\theta=0$ conclusion is unaffected, but the general $\theta$ statement requires the explicit guard $D_N(\theta) \neq 0$.
+
+%----------------------------------------------------------------------
+\subsection{Chiral EFT, the Dashen Point, and Large-\texorpdfstring{$N_c$}{Nc} Sign Conventions (\texorpdfstring{\texttt{ANOM-001-03}, \texttt{ANOM-001-05}}{ANOM-001-03, 05})}
+%----------------------------------------------------------------------
+
+In Ref.~\cite{Ai:2025quf}, the authors embed their effective 't~Hooft vertex phase $\xi$ into two-flavour $\chi$PT and the large-$N_c$ effective Lagrangian to argue that $CP$ violation vanishes when $\xi = -\alphabar$ (or $\xi = -\theta$ in the real-mass basis).
+
+\paragraph{\texttt{ANOM-001-03}: Dashen-point $0/0$ discontinuity and missing square in $m_{\eta'}^2$.}
+Two concrete mathematical issues were identified in the two-flavour $\chi$PT analysis:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Dashen-point singularity in the large-$|\lambda|$ approximation:} In Ref.~\cite{Ai:2025quf} Eq.~(6), the large-$|\lambda|$ stationarity relation is written as
+  \begin{equation}
+    m_u\sin\!\left(\tfrac{\theta}{2}+\phi_u\right) = m_d\sin\!\left(\tfrac{\theta}{2}+\phi_d\right)
+    \approx \frac{\sin(\xi+\theta)}{\sqrt{m_u^{-2} + m_d^{-2} + 2\cos(\xi+\theta)/(m_u m_d)}}.
+  \end{equation}
+  At the symmetric Dashen locus $m_u = m_d > 0$ and $\xi + \theta = \pi \pmod{2\pi}$, both numerator and denominator vanish, producing a \emph{non-removable $0/0$ discontinuity}: approaching along $\xi+\theta = \pi$ with $m_u \neq m_d$ yields $0$, whereas approaching along $m_u = m_d$ as $\xi+\theta \to \pi^\pm$ yields $\mp m_u$. Exact minimization of the finite-$|\lambda|$ potential instead yields two degenerate canted vacua at $\pm\arccos\!\bigl(\frac{B_0 m_u}{4|\lambda| f_\pi^2}\bigr)$ for $|\lambda| > \frac{B_0 m_u}{4 f_\pi^2}$ (spontaneous $CP$ violation at $\theta + \xi = \pi$).
+  \item \textbf{Missing square in the $\eta'$ mass formula:} Ref.~\cite{Ai:2025quf} writes $m_{\eta'} \approx 8|\lambda| f_\pi^2 \cos(\xi - \phi_u - \phi_d)$, which is dimensionally inconsistent: the canonical Hessian eigenvalue $\partial^2 V / \partial \Phi_+^2$ (with $\Phi_+ = \frac{f_\pi}{2}(\phi_u + \phi_d)$) is the \emph{mass squared},
+  \begin{equation}
+    m_{\eta'}^2 = 8|\lambda| f_\pi^2 \cos(\xi - \phi_u - \phi_d) + B_0\!\left[m_u\cos\!\left(\tfrac{\theta}{2}+\phi_u\right) + m_d\cos\!\left(\tfrac{\theta}{2}+\phi_d\right)\right],
+  \end{equation}
+  which also includes the subleading quark-mass contribution.
+\end{enumerate}
+
+\paragraph{\texttt{ANOM-001-05}: Sign inconsistency in the printed large-$N_c$ effective Lagrangian.}
+Ref.~\cite{Ai:2025quf} prints the Di~Vecchia--Veneziano large-$N_c$ effective Lagrangian as
+\begin{equation}
+\begin{aligned}
+  \mathcal{L}_{\mathrm{eff}} &= \frac{f_\pi^2}{4}\Tr(\partial_\mu U \partial^\mu U^\dagger) + \frac{f_\pi^2 B_0}{2}\Tr(MU + U^\dagger M^\dagger) \\
+  &\quad + \frac{i}{2}\,q\Tr[\log U - \log U^\dagger] + \frac{N_c}{a f_\pi^2} q^2 - \theta q,
+\end{aligned}
+\end{equation}
+and requires invariance under $\psi \to e^{i\beta\gamma_5}\psi$, $\theta \to \theta + 2N_f\beta$, $M \to e^{-2i\beta} M$. Under the paper's own convention $U \sim \bar\psi P_R \psi$, the meson matrix transforms as $U \to e^{2i\beta} U$ (so $\Tr(MU)$ is invariant). Writing $U = e^{i\Phi}$, the logarithmic term equals $-q\Tr\Phi$ and shifts by $-2N_f\beta q$---the \emph{same} sign as $-\theta q$, giving a nonzero total variation $-4N_f\beta q$. Integrating out the auxiliary field $q$ as printed yields $V = \frac{a f_\pi^2}{4N_c}(\Tr\Phi + \xi)^2$, which matches the determinant term only with $\xi \to -\xi$. Flipping the sign of the logarithmic term to $-\frac{i}{2}q\Tr[\log U - \log U^\dagger]$ restores exact spurion invariance and reproduces $V = \frac{a f_\pi^2}{4N_c}(\Tr\Phi - \xi)^2$ with $|\lambda| = a/(4N_c f_\pi^2)$ and $\xi = -\alphabar$. The paper's physical conclusions are unaffected once this convention sign is fixed.
+
+%----------------------------------------------------------------------
+\subsection{Subvolume Convolution Normalization \& Chern--Simons Gauge Convention (\texorpdfstring{\texttt{ANOM-001-06}, \texttt{ANOM-001-09}}{ANOM-001-06, 09})}
+%----------------------------------------------------------------------
+
+\paragraph{\texttt{ANOM-001-06}: Zero-volume normalization does not follow from convolution alone.}
+In Ref.~\cite{Ai:2022htq}, setting $\Omega_2 = 0$ in the subvolume convolution law
+\begin{equation}
+  \tilde g_{\Delta n}(\Omega_1 + \Omega_2) = \sum_{\Delta n_1 \in \mathbb{Z}} \tilde g_{\Delta n_1}(\Omega_1)\,\tilde g_{\Delta n - \Delta n_1}(\Omega_2)
+\end{equation}
+is claimed to yield $\tilde g_{\Delta n}(0) = \delta_{\Delta n, 0}$. In fact, the convolution law alone only forces $\tilde g(\cdot, 0)$ to be a \emph{convolution idempotent} on $\mathbb{Z}$, leaving two obstructions: (i) the identically zero partition function satisfies both convolution and parity; and (ii) without absolute summability ($\ell^1$), nontrivial parity-symmetric idempotents exist, such as $c_n = \frac{\sin(n\pi/2)}{\pi n}$ ($c_0 = 1/2$), which is the Fourier sequence of the indicator function of $[-\pi/2, \pi/2]$ and satisfies $\tilde g(n,\Omega) = c_n$ with absolutely convergent convolution sums by Cauchy--Schwarz. Recovering $\tilde g_{\Delta n}(0) = \delta_{\Delta n,0}$ therefore requires an explicit extra input: absolute summability of $\tilde g(\cdot, 0)$ together with non-vanishing, or directly imposing the physical zero-volume normalization $Z_{\Delta n}(0) = \delta_{\Delta n, 0}$.
+
+\paragraph{\texttt{ANOM-001-09}: Gauge-transformation convention mismatch in the Chern--Simons shift.}
+In Ref.~\cite{Ai:2024vfa}, the finite gauge transformation rule printed in the Chern--Simons shift derivation (\texttt{torus.tex} L253, L389) reverses the conjugation relative to the transition-function convention established earlier in the same paper (L194--195, L204). Under the printed reversed rule, an explicit smooth periodic $SU(2)$ configuration on $T^3$ with $U = \mathbb{I}$ on the boundary has winding number $\nu = 0$ and zero integrated divergence, yet produces a \emph{half-integer} Chern--Simons shift $W[B] - W[A] = -1/2$ instead of $0$. Restoring the earlier transition convention yields $W[B] - W[A] = 0$, requires a $+$ sign on the displayed surface term (L258), and ensures exact cancellation across periodic faces for smooth periodic data. We also note that spatial periodicity of the gauge field alone does not force $U$ to take a constant value on the boundary (L239, L373); that requires an explicit boundary condition.
+
+%======================================================================
+\section{Broader Audit Progress Across Waves 1--5}
+\label{sec:progress}
+%======================================================================
+
+Beyond the nine anomalies, Waves~1--5 systematically audited the remaining algebraic, analytic, and operator-theoretic pillars of Refs.~\cite{Ai:2022htq,Ai:2024vfa,Ai:2024cnp,Ai:2025quf}. We summarize the physical picture established so far:
+
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+  \item \textbf{Multiplicative sector weights and modified-Bessel uniqueness (\texttt{T001-36}, \texttt{T001-37}, \texttt{T001-42}, \texttt{T001-48}, \texttt{T001-55}):}
+  Requiring finite-support cluster cancellation of local expectation values over $\mathbb{Z}$ forces $f = 0$ or $f(k) = c_0 r^k$ ($c_0, r \neq 0$); imposing $f(0) = 1$ and unit modulus $|f(k)| = 1$ (or simply boundedness on $\mathbb{Z}$) uniquely selects the real phase $f(k) = e^{ik\theta}$. Without unit modulus, $f(k) = 2^k$ satisfies multiplicativity and $f(0)=1$. For the volume dependence, combining subvolume convolution, absolute slice summability, zero-volume normalization, the small-volume ansatz $g_n(\Omega) = \Omega^{|n|} f_{|n|}(\Omega^2)$ ($\Omega \ge 0$), and dominated difference quotients uniquely derives the pure first-harmonic generator $h(\phi) = 2f_1(0)\cos\phi$ and the modified Bessel solution $g_n(\Omega) = I_n(2f_1(0)\Omega)$. Dropping the $\Omega^2$-evenness at $n=0$ enlarges the solution family to $e^{c\Omega} I_n(2f_1(0)\Omega)$, and dropping the domination bound breaks differentiability of the generating function at $\Omega = 0$.
+
+  \item \textbf{Local vs.\ global topological susceptibility in the quantum rotor (\texttt{T001-32}, \texttt{T001-57}):}
+  In the quantum rotor with contact-plus-constant connected correlator $c\,\delta(\tau-\tau') + (V-c)/\beta$, where $c = 1/(4\pi^2 m)$ and $V = (\langle k^2\rangle - \langle k\rangle^2)/\beta$, the global susceptibility $\chiglob = \frac{1}{\beta}\iint_{[-\beta/2,\beta/2]^2}$ equals $V$ identically, while the fixed-window local integral over $[a,b] \ni 0$ equals $c + (b-a)(V-c)/\beta$. For twists off the half-integers and regular finite cutoffs, summing sectors first gives $\chiglob \to c$ and $\chiloc = c$, whereas taking $\beta \to \infty$ first gives $\chiglob \to 0$ and $\chiloc = c$. On exceptional loci (cancelling phase sums in the $\beta$-first order, or half-integer twists $\theta \in \pi(2\mathbb{Z}+1)$ in the sum-first order), $\chiglob$ diverges and the fixed-window local limit acquires a nonzero window-length dependence $c + (b-a)\kappa$.
+
+  \item \textbf{Large-Euclidean-time vacuum projection (\texttt{T001-58}):}
+  For a countable energy spectrum $(E_n)_{n\ge 0}$ and fixed-boundary kernel $K(T) = \sum_n a_n b_n e^{-E_n T}$, a strict pointwise gap $E_n > E_0$ ($n\neq 0$) plus absolute summability at a single $T_0$ suffices for $e^{E_0 T} K(T) \to a_0 b_0$. Exponential convergence requires a uniform gap $E_n \ge E_0 + \Delta$; an asymptotically closing gap ($E_n = 1/n$) still converges to $a_0 b_0$ but slower than any exponential. Ground-state degeneracy shifts the limit to the sum over all $E_n = E_0$ states (which can cancel to zero), and non-summability breaks the limit even with a uniform gap. By contrast, in a finite-dimensional unitary model, integrating/summing both boundaries against the vacuum wavefunction recovers $e^{-E_0 T}$ identically at every finite $T$ without needing any spectral gap or $T \to \infty$ limit.
+
+  \item \textbf{Canonical quantization, Gauss's law, and Hermiticity (\texttt{T001-38}--\texttt{T001-41}, \texttt{T001-49}--\texttt{T001-54}, \texttt{T001-59}):}
+  Algebraic unitary conjugation removes a Chern--Simons momentum shift from the kinetic operator, and Bloch winding phases are equivalent to periodic wavefunctions multiplied by $e^{i\theta W}$. Invariance of the Gauss-law kernel under time evolution holds when $[H, Q] = 0$ and boundary surface terms vanish, and extends to proper-domain unbounded generators via resolvent commutation; however, commutation of bounded self-adjoint operators does \emph{not} automatically imply an energy eigenbasis inside the physical kernel (counterexample on $L^2([0,1])$). Most importantly for Ref.~\cite{Ai:2024vfa}, in a discrete complex inner-product space, Hermiticity of $H$ and $[H, U] = 0$ for a unitary winding shift $U$ \textbf{do not force a common Bloch angle}: a simple $2\times 2$ counterexample ($U = \operatorname{diag}(1,-1)$, $H = \operatorname{diag}(0,1)$) has self-adjoint $H$ with simple spectrum yet eigenstates carrying angles $0$ and $\pi$. Forcing a single Bloch angle requires an additional irreducibility or Hamiltonian-graph connectivity hypothesis, and degenerate energy levels need not be $U$-eigenstates.
+
+  \item \textbf{Chiral EFT and $U(1)_A$ spurion covariance (\texttt{T001-34}, \texttt{T001-35}, \texttt{T001-44}--\texttt{T001-47}):}
+  Exact real spurion covariance under $(\theta, \alphabar) \mapsto (\theta + 2N_f\beta, \alphabar - 2N_f\beta)$ is equivalent to $\xi(\theta, \alphabar) = -\alphabar + h(\theta + \alphabar)$ for an arbitrary function $h$, so both $\xi = \theta$ and $\xi = -\alphabar$ are spurion-allowed; selecting between them requires matching a physical observable. The $2\times 2$ chiral field redefinition for two-flavour nucleon--pion couplings holds algebraically away from the antipodal vacuum-phase singularity $\varphi_1 - \varphi_2 \equiv 2\pi \pmod{4\pi}$, where the Sylvester matrix equation becomes singular.
+\end{enumerate}
+
+%======================================================================
+\section{Open Questions, Continuum Boundaries, and Wave 6 Roadmap}
+\label{sec:roadmap}
+%======================================================================
+
+Our post-Wave~5 audit identified nine concrete, tractable follow-up gaps---newly seeded as Wave~6 (\texttt{T001-60}--\texttt{T001-68})---while keeping genuinely non-perturbative continuum 4D QFT questions cleanly separated.
+
+\paragraph{Wave 6 physics targets (\texttt{T001-60}--\texttt{T001-68}).}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Tier~1 (analytic/algebraic completions):} (i) Verify the converse that $I_n(2\beta\Omega)$ satisfies the small-volume ansatz and domination bound, and extend to complex slopes yielding $e^{i\thetabar\Delta n}$ (\texttt{T001-60}); (ii) instantiate the abstract exterior kernel of \texttt{T001-28}/\texttt{T001-56} directly with the physical modified Bessel function $I_k(x)$ (\texttt{T001-61}); (iii) classify general local observables $(O_1, Z_1)$ under bounded-total cutoffs at odd roots of unity and vanishing local denominators (\texttt{T001-62}); (iv) evaluate the large-window ($b-a\to\infty$) and outer-cutoff ($N\to\infty$) limits of the rotor local susceptibility (\texttt{T001-63}); and (v) test whether restricting cluster-cancellation probes to nonnegative real weights (as in physical partition functions) or $\ell^1$ sequences preserves the $e^{ik\theta}$ classification (\texttt{T001-64}).
+  \item \textbf{Tier~2 (solvable toy models):} (i) Extend summed-boundary vacuum projection to separable infinite-dimensional Hilbert spaces and continuous spectra (\texttt{T001-65}); (ii) test the integration-by-parts Hermiticity argument of Ref.~\cite{Ai:2024vfa} directly on 1D $H = -d^2/dx^2$ with Bloch boundary conditions $\psi(L) = e^{i\theta}\psi(0)$ (\texttt{T001-66}); (iii) build a discrete winding-shift plus parity ($PUP = U^{-1}$) model testing when energy eigenstates are parity eigenstates (\texttt{T001-67}); and (iv) generalize the rotor susceptibility comparison to a gapped finite-correlation-length correlator $A e^{-\Delta|\tau-\tau'|} + S_k(\beta)$ (\texttt{T001-68}).
+\end{itemize}
+
+\paragraph{Continuum 4D QCD boundaries (Tier~3, deferred).}
+Even if all Wave~6 targets are resolved, the ultimate physical verdict on the Strong $CP$ problem rests on continuum 4D Yang--Mills and QCD questions that lie outside finite-dimensional or 1D toy models: (a) whether the 4D Euclidean Yang--Mills path integral with open boundary conditions realizes a bounded-total vs.\ independent topological-charge regulator (and how non-integer boundary windings are treated); (b) the non-perturbative derivation of the small-volume sector ansatz and dilute-instanton-gas fermion propagators; (c) renormalization of the 4D topological-density correlator $\langle F\tilde F(x) F\tilde F(0)\rangle$; and (d) the rigorous construction of the temporal-gauge functional-integral inner product and gauge-slice boundary terms on $T^4$. Isolating these continuum inputs from the algebraic and regulator-level anomalies catalogued in Section~\ref{sec:anomalies} provides a sharp, transparent map for future physics discussion.
+
+%======================================================================
+\begin{thebibliography}{9}
+
+\bibitem{Ai:2022htq}
+W.-Y.~Ai, B.~Garbrecht, and C.~Tamarit,
+\emph{The limits of the strong $CP$ problem},
+\href{https://arxiv.org/abs/2205.15093}{arXiv:2205.15093v1} [hep-ph] (2022).
+
+\bibitem{Ai:2024vfa}
+W.-Y.~Ai, B.~Garbrecht, and C.~Tamarit,
+\emph{The QCD $\theta$-parameter in canonical quantization},
+\href{https://arxiv.org/abs/2403.00747}{arXiv:2403.00747v1} [hep-th] (2024).
+
+\bibitem{Ai:2024cnp}
+W.-Y.~Ai, B.~Garbrecht, and C.~Tamarit,
+\emph{$CP$ Conservation in the Strong Interactions},
+\href{https://arxiv.org/abs/2404.16026}{arXiv:2404.16026v2} [hep-ph] (2024).
+
+\bibitem{Ai:2025quf}
+W.-Y.~Ai, B.~Garbrecht, and C.~Tamarit,
+\emph{Reply to ``Clearing up the Strong $CP$ problem''},
+\href{https://arxiv.org/abs/2511.04216}{arXiv:2511.04216v1} [hep-ph] (2025).
+
+\end{thebibliography}
+
+\end{document}
