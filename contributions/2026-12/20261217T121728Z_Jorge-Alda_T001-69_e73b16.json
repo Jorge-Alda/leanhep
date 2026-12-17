@@ -1,0 +1,25 @@
+{
+  "id": "20261217T121728Z_Jorge-Alda_T001-69_e73b16",
+  "task_id": "T001-69",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Proved asymptotic zero location, ray classification, uniform-in-M error bounds, and O(1) transition scaling for the finite Bessel sum at phase pi (at beta(u) = u/2, theta = pi, z = 1, N = M + 1, Omega = x; T001-69 promoted from ANOM-001-10) in LeanHEP/Topics/StrongCP/Extensions/T001_69.lean with 0 sorryAx. Using elementary power-series Turan inequality, two-sided Bessel ratio bounds, Stirling bounds, and log-derivative integral inequalities, proved: (1) unique critical slope lambdaStar > 0 with Phi(lambdaStar) = 0 and cStar = PhiDeriv(lambdaStar) > 2; (2) unique transition point a(M) > 0 with H(M, a(M)) = 1 for all M >= 1, which is the exact unique positive zero of D(M) and partition for odd M (with D'(M, a(M)) < 0), while D(M, x) != 0 and partition != 0 for odd M and x > 0 with x != a(M), and D(M, x) > 0 and partition != 0 for all x > 0 and even M; (3) uniform bounds lambdaStar * M + log M / (2 * cStar) + C_lo < a(M) < lambdaStar * M + log M / (2 * cStar) + C_hi for all M >= 1 (with explicit C_lo = log(3 * sqrt(2 * pi) / 4) / cStar > 0 and an existential constant C_hi), giving a(M) / M -> lambdaStar and (a(M) - lambdaStar * M) / log M -> 1 / (2 * cStar); (4) along subcritical/critical paths 0 < x <= lambdaStar * M, partition != 0 for all M >= 1 and ||rightInsertion - 1|| <= (6 / sqrt(2 * pi)) / sqrt(M) * exp(M * Phi(x / M)), giving convergence to 1 for 0 < lambda <= lambdaStar; (5) for fixed lambda > lambdaStar, there exist C > 0 and M0 such that for all M >= M0 and x >= lambda * M, partition != 0 and ||rightInsertion - (-sqrt(1 + (M/x)^2))|| <= C * log M / M, so along x = lambda * M eventually partition != 0 and rightInsertion -> -sqrt(1 + lambda^(-2)) (strictly less than -1); (6) on the O(1) transition scale x = a(M) + u, for odd M = 2k+1 and u != 0 eventually 0 < a(M) + u, partition != 0, and rightInsertion -> 1 + cStar * exp(cStar * u) / (1 - exp(cStar * u)), while for even M = 2k+2 and any u : R eventually 0 < a(M) + u, partition != 0, and rightInsertion -> 1 - cStar * exp(cStar * u) / (1 + exp(cStar * u)).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_69.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 109,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 299,
+  "created_at": "2026-12-17T12:17:28Z"
+}
