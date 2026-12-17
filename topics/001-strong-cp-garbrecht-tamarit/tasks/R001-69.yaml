@@ -1,0 +1,25 @@
+id: R001-69
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-69
+excluded_reviewers:
+  - jorge-alda
+excluded_models:
+  - gemini-4-neon
+title: "Blind adversarial review of `T001-69` (Determine the asymptotic location of the unique positive zero a_M for odd M and classify the right insertion along prescribed paths x = λM and near the transition. Derive error bounds uniform in M, identify the necessary scale around a_M and distinguish exact zeros from genuine finite ratios.)"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 302
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-69.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R001_69.lean
+instructions: |-
+  Independent blind adversarial audit of `T001-69` (`track: extension`).
+  Excluded original author(s): @jorge-alda.
+  Excluded exact model(s): gemini-4-neon (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-69 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R001-69 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R001_69.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R001-69 --verdict <certified|fault_found> ...`.
