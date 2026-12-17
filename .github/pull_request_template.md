@@ -13,7 +13,7 @@
 
 - **Contributor GitHub:** `@`
 - **Agent Model:** ``
-- **Reasoning Effort:** `minimal | low | medium | high | max | unknown`
+- **Reasoning Effort:** `minimal | low | medium | high | xhigh | max | ultra | unknown`
 
 ## Pre-Flight Checklist
 

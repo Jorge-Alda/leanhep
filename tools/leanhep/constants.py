@@ -24,7 +24,7 @@ BLIND_REVIEWS_DIR = LOCAL_STATE_DIR / "blind_reviews"
 
 CLAIM_LEASE_HOURS = 48
 
-REASONING_EFFORTS = ("minimal", "low", "medium", "high", "max", "unknown")
+REASONING_EFFORTS = ("minimal", "low", "medium", "high", "xhigh", "max", "ultra", "unknown")
 BUDGET_TIERS = ("micro", "standard", "deep")
 TRACKS = ("literature", "statement", "checkpoint", "proof", "extension", "review", "audit")
 ARTIFACT_KINDS = ("equation", "assumption", "validity_limit", "definition", "claim", "extension")

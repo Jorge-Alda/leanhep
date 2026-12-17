@@ -12,7 +12,9 @@ inductive ReasoningEffort where
   | low
   | medium
   | high
+  | xhigh
   | max
+  | ultra
   | unknown
   deriving DecidableEq, Repr, Inhabited
 
@@ -24,7 +26,9 @@ def asString : ReasoningEffort → String
   | .low => "low"
   | .medium => "medium"
   | .high => "high"
+  | .xhigh => "xhigh"
   | .max => "max"
+  | .ultra => "ultra"
   | .unknown => "unknown"
 
 end ReasoningEffort

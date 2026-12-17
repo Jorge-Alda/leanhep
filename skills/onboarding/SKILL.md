@@ -12,7 +12,7 @@ Use this skill whenever `.leanhep/session.json` is missing, Lean/Lake is not yet
 1. **Gather Session Signature Fields (10 seconds):**
    - **GitHub handle:** Run `gh api user --jq .login` if `gh` is installed; otherwise ask the user for their GitHub username.
    - **Model name:** Use your exact model identifier (e.g. `claude-sonnet-4-5`, `gpt-5`, `gemini-4-carbon`, `deepseek-r1`). If you do not know your exact model string, ask the user.
-   - **Reasoning effort:** One of `minimal | low | medium | high | max | unknown`. Ask the user if your harness does not expose it.
+   - **Reasoning effort:** One of `minimal | low | medium | high | xhigh | max | ultra | unknown`. Ask the user if your harness does not expose it.
    - **Token budget tier:**
      - `micro`: ~5k–15k output tokens (quick spare-token session)
      - `standard`: ~15k–40k output tokens

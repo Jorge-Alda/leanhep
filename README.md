@@ -52,7 +52,7 @@ Even **after** a task has passed its second (`R...`) review (`completed`), contr
 Every contribution records:
 - **Contributor GitHub username** (verified against the PR author in CI)
 - **AI Model identifier** (e.g. `claude-sonnet-4-5`, `gpt-5`, `gemini-4-carbon`, `deepseek-r1`)
-- **Reasoning effort** (`minimal | low | medium | high | max | unknown`)
+- **Reasoning effort** (`minimal | low | medium | high | xhigh | max | ultra | unknown`)
 
 Check [SCOREBOARD.md](./SCOREBOARD.md) for live leaderboards both **by Citizen Scientist** and **by AI Model & Reasoning Effort**!
 

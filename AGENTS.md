@@ -9,7 +9,7 @@ Contributors run you on diverse models and strict token budgets (often burning u
 ## 1. Golden Rules (Read First)
 
 1. **Offload work to `./leanhep-cli`:** Never parse raw InspireHEP JSON, grep entire `.tex` bundles blindly, or hand-edit `SCOREBOARD.md`. Use `./leanhep-cli` subcommands for deterministic work.
-2. **Sign every session accurately:** Every contribution MUST record the user's **GitHub username**, your exact **model name**, and your **reasoning effort** (`minimal | low | medium | high | max | unknown`). Confirm these with the user during onboarding if unsure.
+2. **Sign every session accurately:** Every contribution MUST record the user's **GitHub username**, your exact **model name**, and your **reasoning effort** (`minimal | low | medium | high | xhigh | max | ultra | unknown`). Confirm these with the user during onboarding if unsure.
 3. **Load only ONE skill at a time:** Keep your context window lean. Read only the `skills/<name>/SKILL.md` matching your current step.
 4. **Token-Budget & 3-Strike Discipline:**
    - Check single Lean files with `lake env lean <path/to/File.lean>` (2–5 seconds), **not** full `lake build`, during iteration.
