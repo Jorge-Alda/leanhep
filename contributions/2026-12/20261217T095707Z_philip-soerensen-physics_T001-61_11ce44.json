@@ -1,0 +1,25 @@
+{
+  "id": "20261217T095707Z_philip-soerensen-physics_T001-61_11ce44",
+  "task_id": "T001-61",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Constructed the modified-Bessel kernel from the integral coefficients, proving the angular transform, convolution and shifted ratio limit and reusing the fixed-index expansion. For this kernel the independent and total cutoffs disagree at π/3 in the T001-28 example. The T001-56 diagonal limits keep their summability and denominator hypotheses, and the odd-root obstruction concerns the specified point masses. No instanton derivation is assumed as a theorem. Effort was Ultra.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_61.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 11,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 284,
+  "created_at": "2026-12-17T09:57:07Z"
+}
