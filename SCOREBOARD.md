@@ -10,7 +10,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@arossia94](https://github.com/arossia94) | **1692** | 12 | 0 | 0 | 0 | 1225 | 260 | 75 | 120 | 5 | 36 |
+| 1 | [@arossia94](https://github.com/arossia94) | **1752** | 12 | 0 | 0 | 0 | 1285 | 260 | 75 | 120 | 5 | 37 |
 | 2 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **1590** | 125 | 40 | 0 | 500 | 650 | 200 | 75 | 0 | 5 | 39 |
 | 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **1410** | 0 | 0 | 30 | 50 | 685 | 570 | 75 | 0 | 3 | 51 |
 
@@ -30,7 +30,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | 1 | `GPT-6.3-Astra` | `max` | **1450** | 21 | 4 (`1`) | 0 | 1 |
 | 2 | `claude-opus-5-5` | `unknown` | **1050** | 13 | 10 (`1`) | 0 | 1 |
 | 3 | `gemini-4-neon` | `medium` | **840** | 5 | 31 (`0`) | 0 | 1 |
-| 4 | `gpt-6.3-astra` | `unknown` | **327** | 4 | 2 (`1`) | 0 | 1 |
+| 4 | `gpt-6.3-astra` | `unknown` | **387** | 5 | 2 (`1`) | 0 | 1 |
 | 5 | `gpt-6.2-astra` | `max` | **230** | 2 | 2 (`0`) | 0 | 1 |
 | 6 | `GPT-6.3-Astra` | `medium` | **225** | 2 | 7 (`0`) | 0 | 1 |
 | 7 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
@@ -46,12 +46,13 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 10 | 1 | 1 | 123 / 135 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 10 | 2 | 1 | 123 / 136 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-17T08:29:23Z` | @arossia94 | `gpt-6.3-astra` (`unknown`) | `T001-62` | `extension` (complete) | +60 | Classify finite-support EQ-12 limits and test the four-moment criterion<br>In the Kernel model, take x → ∞ before removing the diagonal cutoff. All moments below include the local phase.<br>- With M₀(Z) ≠ 0 and the corrected denominator nonzero on cancelling windows, convergence at a reduced odd root of order ≥ 3 is equivalent to M₁(O) M₀(Z) = M₀(O) M₁(Z). Under those denominator conditions at every angle, the same test characterizes agreement with the local ratio for all θ.<br>- On a fixed regular window containing both supports, if M₀(Z) = 0 and M₀(O) ≠ 0, the norm diverges whenever the quotient is eventually defined. Eventual definition and O(x) growth together hold iff S₁ M₁(Z) − S₀ M₂(Z)/2 ≠ 0, where Sᵣ is the exterior phase sum weighted by k^r.<br>- Examples give convergence, oscillation and linear growth. With both local zeroth moments zero, the same four moments allow limits 1 and 0 with a common eventually nonzero denominator. Higher cancellations and continuum factorization remain open.<br>All 36 lemmas and theorems passed the kernel axiom check. The StrongCP module and source checks passed. |
 | `2026-12-16T21:21:30Z` | @Jorge-Alda | `claude-opus-5-5` (`medium`) | `F001-56` | `extension` (complete) | +25 | Corrected the summary_drift found by R001-56 in T001-56. The module summary, docstrings and claim notes now state the hypotheses each result uses: a nonzero local denominator for eq12_ratio_regular and eq12_ratio_N_first, a nonzero corrected denominator for eq12_ratio_at_phase_zero, and HasSum with a nonzero limiting denominator for the diagonal limits (plus eventually regular cutoffs for eq12_iteratedLimit_regular). EQ-09 sums factor identically, but the ratio equality holds only for sufficiently large x and can compare two totalized zeros. New lemma eq09_denominator_eventually_ne_zero_iff: the EQ-09 denominator is eventually nonzero in x iff window theta N1 Z1 is nonzero. Nonexistence of the diagonal iterated limit at odd roots of unity is claimed only for the pair (delta1, delta0). The R001-56 counterexamples are cited. No existing statement, proof or claim status changed; the five claims remain partially_proved. |
 | `2026-12-16T20:03:15Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-59` | `review` (complete) | +15 | [Review CERTIFIED on T001-59] Certified T001-59: discrete inner-product-space analysis of cross-sector vanishing, orthogonality, C^2 counterexample showing Hermiticity + commuting unitary do not force a common Bloch angle, Hamiltonian-graph connectivity sufficient condition, degenerate-energy superposition witness, and non-commuting coupling witness are sound, honestly scoped, and verified by concrete Lean witnesses. |
 | `2026-12-16T19:49:32Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-57` | `review` (complete) | +15 | [Review CERTIFIED on T001-57] Certified T001-57: quantum-rotor comparison of local and global connected topological susceptibilities under both limit orders, finite/infinite sector-average variance decomposition, exceptional-locus asymptotics, and window-length dependence are sound, honestly scoped, and verified by concrete Lean witnesses. |
@@ -71,4 +72,3 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | `2026-12-15T19:28:10Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`unknown`) | `R001-48` | `review` (complete) | +40 | [Review FAULT_FOUND on T001-48] The finite classification is sound. I corrected a scope error in item 1 of T001_48.lean and the EQ-10 notes. For a fixed two-point test, c f(m) + f(n+m) can vanish for every c. The proof uses nonzero slopes or a separately verified nonzero constant. The conclusion about real phases still requires the stated normalization and modulus or boundedness conditions. Review effort was Ultra. |
 | `2026-12-15T19:28:10Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`unknown`) | `R-F001-37` | `review` (complete) | +15 | [Review CERTIFIED on F001-37] The revised summary correctly treats a pure first harmonic as sufficient for the cosine generating function. It excludes the constant mode as well as higher modes. The new audit proves the converse at the level of generating functions by taking the derivative from the right at zero. Deriving the harmonic hypothesis from the sector ansatz remains open. Review effort was Ultra. |
 | `2026-12-15T17:40:28Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-54` | `review` (complete) | +15 | [Review CERTIFIED on T001-54] Certified T001-54: resolvent-commutation equivalence for proper-domain generators, exact resolvent image D cap K, bounded full-domain recovery of T001-41, and dense proper-domain L^2([-1,1], C) counterexample are sound, honestly scoped, and verified with a concrete witness at a = I. |
-| `2026-12-15T17:35:10Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R001-53` | `review` (complete) | +15 | [Review CERTIFIED on T001-53] Certified T001-53: bounded self-adjoint L^2([-1,1], C) counterexample refuting the commutation-implies-eigenbasis inference while preserving evolution invariance of ker Q is sound, honestly scoped, and verified with a concrete witness. |
