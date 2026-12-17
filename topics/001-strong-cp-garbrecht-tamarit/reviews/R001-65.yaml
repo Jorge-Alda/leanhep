@@ -1,0 +1,27 @@
+review_task_id: R001-65
+reviewed_task_id: T001-65
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Four groups of results with no custom structures or axioms: (1) Thm_1..Thm_10: Given two countable Hilbert bases e, b of a complex Hilbert space H, E : N -> R with global minimum hE : forall n, E 0 <= E n, and fixed T >= 0, Fn_2 is a bounded diagonal semigroup with eigenvalues exp(-E n * T) and ⟪e 0, Fn_2(T)(e 0)⟫ = exp(-E 0 * T); inserting basis b yields genuine HasSum convergence of the inner n-sum, j-sum, and outer i-sum so the iterated sum Fn_4 e b E T equals exp(-E 0 * T) (for fixed T, no T->infty limit). (2) Thm_11..Thm_21: For arbitrary E : N -> R and T : R (no hE, no hT), the n-outer / (i,j)-inner sum always has HasSum equal to exp(-E 0 * T) (Thm_16); joint triple summability over N^3 holds iff Summable (n -> Fn_6 e b n ^ 2 * exp(-E n * T)) where Fn_6 e b n = sum'_i |⟪e 0, b i⟫ ⟪b i, e n⟫| <= 1 (Thm_17..19); Summable (exp(-E n * T)) is sufficient (Thm_20) but not necessary (Thm_21, b=e, E=0, T=1). Thm_22 is an isolated identity I*conj I = 1 and I*I = -1. (3) Thm_23..Thm_27: For a finite measure mu on R and cutoff a : R, exp(a*t) * int_{[a,infty)} exp(-x*t) dmu converges as t -> +infty to mu.real {a} (Thm_25), which is > 0 if mu {a} != 0 (Thm_26) and = 0 if mu.restrict s << volume for some s containing a (Thm_27). (4) Thm_28..Thm_37: Concrete counterexample in l^2(N, C) with standard basis, Householder-reflected basis across v_n = 2^{-n}, E n = -2n log 2 (unbounded below, violating hE), and T = 1: every inner n-sum diverges (Thm_35) and the triple sum is not summable (Thm_36), while the n-outer / (i,j)-inner sum still has HasSum equal to 1 (Thm_37 right conjunct). Caveat: Thm_37 left conjunct proves Fn_4 ... = 0 solely via Mathlib's tsum_eq_zero_of_not_summable junk value (mathematically the inner sum diverges, not 0)."
+stage1_sha256: ccd708c7a0a7da70f541a2193a7ca969f20fc915e000ee0928bc53820cad96a2
+stage1_locked_at: "2026-12-17T18:59:19Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-17T18:59:26Z"
+edge_cases_tested: "Tested bounded-below reflected-basis projection and trace-class unconditional triple sum at E n = n + 1, T = 1 (projection_eq, full_projection_of_trace), threshold-measure contrast between Dirac atom at a = 1 (limit 1 > 0) and Lebesgue measure on [0, 1] at a = 0 (limit 0), unbounded-below divergence of inner energy sum vs genuine endpoint-first HasSum = 1 (and confirmed order_failure explicitly documents tsum = 0 totalization), and claims.yaml status honesty."
+summary: "Certified T001-65 after two-stage blind review with a context-isolated Blind Math Worker subagent. Countable-basis vacuum projection under E_n >= E_0 and T >= 0, exact triple-sum absolute-convergence criterion, finite-measure Laplace threshold asymptotics, and the unbounded-below reflected-l^2 counterexample all match bare Lean types with honest documentation of tsum totalization on divergent sums and honest claims.yaml statuses (ASSUMP-03/05 encoded_as_hypothesis, EQ-04/05/06 partially_proved). Concrete sorry-free witnesses compiled in LeanHEP/Topics/StrongCP/Audits/R001_65.lean."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_65.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_65.bounded_below_projection_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_65.threshold_dirac_and_lebesgue_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_65.unbounded_below_divergence_witness
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-17T19:02:31Z"
