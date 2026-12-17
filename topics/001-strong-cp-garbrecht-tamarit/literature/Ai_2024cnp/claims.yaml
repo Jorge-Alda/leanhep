@@ -523,6 +523,8 @@ items:
       single pair (O₁, Z₁) = (δ₁, δ₀). The ratio limits assume nonzero local denominators.
       Continuum 4D path-integral factorization remains separate.
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
+        declaration: LeanHEP.Topics.StrongCP.BesselKernel.cutoff_disagreement
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12Sum
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
@@ -560,6 +562,8 @@ items:
       - "Ai:2024cnp#LIMIT-05"
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
+        declaration: LeanHEP.Topics.StrongCP.BesselKernel.independent_diagonal
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq09Sum_eq_mul
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
@@ -670,6 +674,8 @@ items:
       - "Ai:2024cnp#LIMIT-05"
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
+        declaration: LeanHEP.Topics.StrongCP.BesselKernel.regular_diagonal
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_28.lean
         declaration: LeanHEP.Topics.StrongCP.ChargeCutoff.reindex_independent
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_28.lean
@@ -718,6 +724,10 @@ items:
       - "Ai:2024cnp#LIMIT-05"
     formalization_status: partially_proved
     notes: >-
+      T001-61 constructs ChargeCutoff.Kernel with weights I_j(x) defined by the
+      cosine integral. It verifies all five analytic inputs including the offset
+      ratio and the fixed-index expansion. The choice of this Bessel weight
+      remains a model input independent of a continuum instanton derivation.
       T001-56 proves the exact algebraic reduction eq12Sum_eq_boundedTotal moving the θ-independent
       local weight ((-1)^Nf exp(i α))⁻¹^j onto the subvolume and leaving effective exterior phase
       ψ = θ + α + Nf π on the total-charge window. Taking N → ∞ first at fixed N₁ and x > 0 gives
@@ -738,6 +748,10 @@ items:
       If both local zeroth moments vanish, even an ordinary finite diagonal limit can vary
       with M₂ at fixed zeroth and first moments. Higher cancellations are not classified.
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
+        declaration: LeanHEP.Topics.StrongCP.BesselKernel.besselKernel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
+        declaration: LeanHEP.Topics.StrongCP.BesselKernel.odd_root_obstruction
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.diagonal_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
@@ -800,6 +814,8 @@ items:
       - "Ai:2024cnp#LIMIT-05"
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
+        declaration: LeanHEP.Topics.StrongCP.BesselKernel.regular_diagonal
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.all_angles_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean

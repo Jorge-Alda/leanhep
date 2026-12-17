@@ -841,6 +841,8 @@ items:
       - "Ai:2025quf#LIMIT-03"
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
+        declaration: LeanHEP.Topics.StrongCP.BesselKernel.regular_diagonal
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.Moments.odd_root_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_62.lean
