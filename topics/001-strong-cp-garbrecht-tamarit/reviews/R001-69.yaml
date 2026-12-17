@@ -1,0 +1,38 @@
+review_task_id: R001-69
+reviewed_task_id: T001-69
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Write I_n(x) for the cosine integral of exp(x cos t) cos(nt) on [0,π] divided by π. Put S_M = ∑_{n=-M}^M (-1)^n I_n, G_M = exp(x)(I_M+I_{M+1}) and H_M = ∫₀ˣ G_M. Denote by Z and Q the finite sum and its negative complex derivative divided by xZ, respectively, at β(s)=s/2, θ=π, z=1 and strict cutoff N=M+1. The derivative acts before z is set to 1. No asymptotic formula enters as a free hypothesis.
+
+  For y>0, write s=√(1+y²), r=y/(1+s), F=y+s+log r and D=1+s/y. F increases through a unique positive zero a in (1/10,1), and F′=D decreases with b=D(a)>2. For M≥1, x>0 and y=x/M the adjacent ratio I_{M+1}/I_M lies strictly between r(x/(M+1)) and r(y). With E=exp(M F(y)), exp(x) I_M lies between 2E/(e√M(1+s)) and E/√(2πM). The logarithmic derivative of G lies between D(y)−1/(2M)>3/2 and D(x/(M+1)). These estimates bound the increasing integral H. For all M, exp(x)S_M=1+(-1)^M H_M. At x>0 with S_M≠0 the quotient is 1−(-1)^M G_M/(exp(x)S_M).
+
+  For every M≥1 there is a unique p_M>0 with H_M(p_M)=1. The difference p_M−aM−log(M)/(2b) lies between log(3√(2π)/4)/b and an absolute constant. The definition sets p_0=0. Odd M have exactly one positive zero of S and Z at p_M, with S′<0 there. Even M have S>0 and Z≠0 for all x>0.
+
+  For M≥1 and 0<x≤aM, Z≠0 and ‖Q−1‖≤6E/√(2πM). Thus on fixed rays x=λM with 0<λ≤a the limit is 1. For each fixed λ>a, uniformly for all sufficiently large M and all x≥λM, Z≠0 and Q=−√(1+(M/x)²)+O_λ(log M/M), with ray limit −√(1+λ⁻²). The threshold can depend on λ.
+
+  For fixed real u at x=p_M+u, H→A=exp(bu) and G→bA. On M=2k+1 and u≠0, Q→1+bA/(1−A). On M=2k+2 and any u, Q→1−bA/(1+A). In both cases x is eventually positive and Z eventually nonzero. These are pointwise limits in u. At the odd centre or x=0, Lean's totalized division yields zero, which does not define an ordinary quotient.
+stage1_sha256: df73eccf8e4a9996a72ac5b47e54a5dceb08fd671d3e52306f3c738611d0d409
+stage1_locked_at: "2026-12-17T13:45:18Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-17T13:45:20Z"
+edge_cases_tested: "I used β(u) = u/2, z = 1, θ = π and N = M + 1 in both sequences. For every ε > 0 and every lower bound on M, there is an odd M above that bound and a slope t in (lambdaStar, lambdaStar + ε) for which the partition sum at tM vanishes. At the odd centre Lean assigns zero to the insertion, whereas substituting u = 0 into the totalized profile gives one. Neither is an ordinary quotient. For M ≥ 1 and x = 0 the partition sum equals one, but the full denominator xZ vanishes. Thus rightInsertion_eq_one_sub needs its positive-volume hypothesis. This endpoint lies outside the claimed asymptotic regime. The standard grid at x = 400 and M = 1 through 12 found no near-zero scaled denominator at π. It does not sample the moving zeros. For M = 80 an independent power-series calculation at 110 and 185 digits gives 0.94916829 on the critical ray and −0.69881337 at the centre x ≈ 37.04563291. I checked the logarithmic displacement, both parity signs and the fixed-u quantifier against the locked reading. No claim status changed."
+summary: "I certify the positive-volume results of T001-69. Even at fixed parity, the limiting value of x/M does not determine the insertion. At even M the critical ray gives 1, whereas x = a(M) gives 1 − cStar/2 < 0. Both denominators stay nonzero. The supercritical estimate requires a fixed slope above lambdaStar. The introductory identity for rightInsertion should state x > 0 explicitly, as the Lean lemma does."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_69.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_69.zero_volume
+  - LeanHEP.Topics.StrongCP.Audits.R001_69.odd_centre
+  - LeanHEP.Topics.StrongCP.Audits.R001_69.zeros_above_critical
+  - LeanHEP.Topics.StrongCP.Audits.R001_69.even_denominators
+  - LeanHEP.Topics.StrongCP.Audits.R001_69.same_slope_distinct_limits
+reviewer:
+  github: arossia94
+  model: gpt-6.3-astra
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-17T13:48:53Z"
