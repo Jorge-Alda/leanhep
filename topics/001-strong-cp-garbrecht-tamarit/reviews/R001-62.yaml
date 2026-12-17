@@ -1,0 +1,28 @@
+review_task_id: R001-62
+reviewed_task_id: T001-62
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For any abstract kernel K satisfying the axiomatized properties of UpstreamStruct_3 (including K(x,0) != 0 for x > 0 and K(x,j)/K(x,0) = 1 - j^2/(2x) + o(1/x) as x -> infinity) and any finitely supported sequences O, Z supported in [-M, M], the module characterizes the fixed-cutoff x -> infinity asymptotics (for N >= M) and the iterated limit lim_{N->infinity} lim_{x->infinity} of the finite double-sum ratio R_K(N, x) = F_K(N, N, x, O) / F_K(N, N, x, Z) in terms of the twisted moments M_r(u) = sum_{j=-M}^M j^r ((-1)^m exp(i alpha))^(-j) u(j) (r = 0, 1, 2) and Dirichlet sums S(psi, N) = sum_{n=-N}^N exp(i n psi) at psi = theta + alpha + m*pi. (i) When M_0(Z) != 0 and D(psi, Z) := M_0(Z) + 2i tan(psi/2) M_1(Z) != 0 whenever S(psi, N) = 0, the denominator is eventually nonzero in N and x, and the iterated limit equals L iff L = M_0(O)/M_0(Z) and, whenever some S(psi, N) = 0 (which occurs at odd-denominator rational angles psi = 2*pi*p/q with odd q >= 3, gcd(p,q) = 1), M_1(O)*M_0(Z) = M_0(O)*M_1(Z); the same proportionality is necessary and sufficient for convergence to M_0(O)/M_0(Z) for all real theta when D(psi, Z) != 0 at all resonant psi. (ii) At subleading order 1/x, x*(F_K(N,N,x,u)/K(x,0) - M_0(u)*S(psi,N)) -> B(psi,N,u) := -(1/2)*S_2*M_0 + S_1*M_1 - (1/2)*S*M_2, giving the subleading ratio limit B(O)/B(Z) when both leading terms vanish and B(Z) != 0, linear growth R_K(N,x)/x -> M_0(O)*S(psi,N)/B(Z) when M_0(Z) = 0 != B(Z), equivalence of eventual denominator non-vanishing plus R_K(N,.) = O(x) with B(Z) != 0 when S(psi,N) != 0 and M_0(O) != 0 = M_0(Z), and divergence ||R_K(N,x)|| -> infinity (hence no iterated limit) when M_0(Z) = 0 != M_0(O) under eventual denominator non-vanishing; if S(psi,N) = 0 and D(psi,Z) = 0 with eventual non-vanishing and finite limit, then D(psi,O) = 0. (iii) Concrete finitely supported witnesses on {-2,..,2} (delta_0, delta_1, u_a) exhibit universal convergence to 1/4, resonant non-convergence at odd roots of unity, linear blowup R_K/x -> 1, failure of O(x) growth at a = 1/4 despite matching M_0 = M_1 = 0, and finite subleading-over-subleading iterated limit 1 - 4a."
+stage1_sha256: e8bc33c282bc36622a0898f9f01215dee7dd5d8343c6d8d96801dba9a19adda0
+stage1_locked_at: "2026-12-17T15:44:40Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-17T15:45:10Z"
+edge_cases_tested: "Tested non-vacuity on concrete BesselKernel.besselKernel (T001-61) at odd root theta = 2*pi/3 (convergence to 1/4 with eventually nonzero denominator for (delta0, probe 0), resonant non-convergence for (delta1, probe 0)) and at psi = 0 (linear blowup ratio/x -> 1, four-moment insufficiency separating a = 0 vs a = 1/4, and distinct subleading limits 1 and 0 with a common eventually nonzero denominator). Verified division-by-zero guards across all quotient theorems, non-triggering of Real.tan totalization on odd-order cancelling windows, and constructed a concrete finitely supported Z on sectorWindow 1 with M_0(Z) = 1 != 0 and corrected denominator = 0 at psi = 2*pi/3 (confirming non-redundancy of the corrected != 0 hypothesis). Checked claims.yaml statuses (all partially_proved) and prose summaries against the locked Stage-1 back-translation."
+summary: "Certified T001-62. The locked blind Stage-1 back-translation matches the module docstrings, public contribution summary, and claims.yaml notes/statuses (Ai:2024cnp#EQ-12, #EQ-13, Ai:2025quf#EQ-11 all remain partially_proved with finite-support and ChargeCutoff.Kernel hypotheses and open higher-cancellation/continuum-factorization caveats stated explicitly). R001_62.lean proves concrete non-vacuity witnesses on BesselKernel.besselKernel across all main regimes and proves non-redundancy of the corrected != 0 hypothesis at the cancelling window psi = 2*pi/3."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_62.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_62.bessel_convergence_and_nonvanishing
+  - LeanHEP.Topics.StrongCP.Audits.R001_62.bessel_oscillation_odd_root
+  - LeanHEP.Topics.StrongCP.Audits.R001_62.bessel_subleading_regimes
+  - LeanHEP.Topics.StrongCP.Audits.R001_62.corrected_can_vanish_at_odd_root
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-17T15:55:21Z"
