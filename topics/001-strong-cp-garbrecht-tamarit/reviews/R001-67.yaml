@@ -1,0 +1,29 @@
+review_task_id: R001-67
+reviewed_task_id: T001-67
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Over an arbitrary complex inner product space V (all operators everywhere-defined C-linear, P linear not antilinear, all parameters fixed, no limits), Struct_1 H U P bundles H.IsSymmetric, U and P C-linear isometries, P^2 = id, U P U = P, and [H, U] = 0 (note [H, P] = 0 is NOT in Struct_1). Establishes: (1) Thm_1..Thm_9: e^{i theta} = e^{-i theta} iff theta in pi*Z; under Struct_1 H U P, P maps e^{i theta}-eigenvectors of U to e^{-i theta}-eigenvectors, so if v != 0, H v = E v, U v = e^{i theta} v, H(P v) = P(H v), and theta notin pi*Z, then v is not a P-eigenvector and P v != 0 is an orthogonal joint (E, e^{-i theta})-eigenvector; (2) Thm_10..Thm_11: if v != 0 spans the 1D joint (E, e^{i theta})-eigenspace (Fn_3), then v is a P-eigenvector iff theta in pi*Z and H(P v) = P(H v); when [H, P] = 0 globally and theta in pi*Z, the joint eigenspace has a nonzero non-P-eigenvector iff it contains both +1 and -1 P-eigenvectors; (3) Thm_12..Thm_18: for a phase-shifted operator e^{-i theta} U, if an input Q satisfies Struct_1 H (e^{-i theta} U) Q and the joint eigenspace is 1D, then v is a Q-eigenvector iff H(Q v) = Q(H v) (no theta in pi*Z restriction), and an input isometric equivalence R intertwining (H, e^{-i theta} U) with (H_0, U_0) transports Struct_1 and [H, P] = 0 (existence of Q or R is not proved abstractly); (4) Thm_19..Thm_21: two decoupled algebraic results sharing theta (derivation conjugation by unit B with D B = i*theta*(D W)*B, and Z-orbit quasi-periodicity / parity on a set X with w(U x)=w(x)+1, w(r x)=-w(x), instantiated on Z); (5) Thm_22..Thm_41: concrete 2D C^2 diagonal/swap models witnessing each case (including theta = pi/2 for Q). No zero-denominator hazards; Thm_7/14/15 omit v!=0 (trivial at v=0)."
+stage1_sha256: 3463762c89c7225684d5226db96dfb33a1549de0d82b46e9f65fc26cdfbf551c
+stage1_locked_at: "2026-12-17T19:13:33Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-17T19:13:46Z"
+edge_cases_tested: "Tested generic angle theta = pi/2 orthogonal partner witness (generic_pair), theta = 0 in pi*Z simple (fixed_simple) vs degenerate-mixed (fixed_mixed) contrast, hidden vs ordinary parity at theta = pi/2 (hidden_example), Z-winding wave contrast at pi/2 vs pi (winding_wave), v = 0 and theta in pi*Z edge cases, and claims.yaml status honesty."
+summary: "Certified T001-67 after two-stage blind review with a context-isolated Blind Math Worker subagent. All abstract winding-reversal parity theorems (opposite, simple_iff, mixed_iff, orthogonal_partner, twisted_simple_iff, transport_model), algebraic winding-orbit lemmas, and concrete 2D C^2 witnesses match bare Lean types with honest scoping (explicitly leaving 4D gauge-orbit derivation open) and honest claims.yaml status (Ai:2024cnp#CLAIM-07 partially_proved). Concrete sorry-free witnesses compiled in LeanHEP/Topics/StrongCP/Audits/R001_67.lean."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_67.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_67.half_pi_not_int_mul_pi
+  - LeanHEP.Topics.StrongCP.Audits.R001_67.generic_angle_orthogonal_partner_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_67.theta_zero_simple_vs_mixed_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_67.hidden_vs_ordinary_parity_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_67.winding_wave_contrast_witness
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-17T19:17:04Z"

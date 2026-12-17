@@ -1,0 +1,27 @@
+{
+  "id": "20261217T191704Z_Jorge-Alda_R001-67_cb0200",
+  "task_id": "R001-67",
+  "reviewed_task_id": "T001-67",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-67] Certified T001-67 after two-stage blind review with a context-isolated Blind Math Worker subagent. All abstract winding-reversal parity theorems (opposite, simple_iff, mixed_iff, orthogonal_partner, twisted_simple_iff, transport_model), algebraic winding-orbit lemmas, and concrete 2D C^2 witnesses match bare Lean types with honest scoping (explicitly leaving 4D gauge-orbit derivation open) and honest claims.yaml status (Ai:2024cnp#CLAIM-07 partially_proved). Concrete sorry-free witnesses compiled in LeanHEP/Topics/StrongCP/Audits/R001_67.lean.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-67.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_67.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 5,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 316,
+  "created_at": "2026-12-17T19:17:04Z"
+}
