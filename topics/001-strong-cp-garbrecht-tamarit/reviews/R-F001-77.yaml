@@ -1,0 +1,31 @@
+review_task_id: R-F001-77
+reviewed_task_id: F001-77
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "No global axioms. Section Line studies algebraic operators on unrestricted sequences Z -> C (not l^2): right shift S (Fn_1), reflection R (Fn_2), Peierls-phase hopping operator L_{eps,t,a} (Fn_3), phase-twisted shift S_gamma = e^{-i gamma} S (Fn_4), local phase transform G_a (Fn_5), twisted reflection R_a = G_{-a} R G_a (Fn_6), plane wave phi_b(n) = e^{-ibn} (Fn_7), and dispersion E(eps,t,a,b) = eps - 2t cos(b-a) (Fn_8). Key results: Thm_14 proves (exists psi != 0, S psi = e^{ib} psi and L psi = E psi) <-> E = E(eps,t,a,b); Thm_16-20 show G_a conjugates L_{eps,t,a} to L_{eps,t,0} and shifts S-eigenvalue by -a; Thm_24/28 show R phi_b (resp. R_a phi_b) is scalar multiple of phi_b iff b in pi Z (resp. b-a in pi Z); Thm_27 shows R_a always commutes with L_{eps,t,a}; Thm_32/34 show E(b)=E(-b) for all b (resp. L commutes with R) iff t=0 or a in pi Z; Thm_35-36 show eps-2t is lower bound for t>=0 and uniquely attained at b in a+2pi Z for t>0; Thm_37-38 show S_gamma R_gamma S_gamma = R_gamma always while S_gamma R S_gamma = R iff gamma in pi Z; Thm_39 packages fixed-point spectrum of S_gamma, G_a conjugation, and R-eigenstate criterion gamma-a in pi Z. Section Ring (M >= 1 via NeZero M, no division by zero in Fn_9 k = 2pi k.val / M) defines symmetric H_{M,eps,t,a}, unitary shift S_M, reflection R_M on C^M satisfying UpstreamStruct_1 (without HP=PH, Thm_45), Fourier modes v_k with eigenvalues e^{i theta_M(k)} and E(eps,t,a,theta_M(k)) (Thm_50,52), sufficiency of a in pi Z for H R_M = R_M H (Thm_54), R_M v_k = v_k when theta_M(k) in pi Z (Thm_55), and for a in pi Z and theta_M(k) not in pi Z (vacuous for M in {1,2}), non-R_M-eigenstate / orthogonal degenerate partner v_{-k} (Thm_56) and R_M-invariant non-S_M-eigenstate v_k + v_{-k} (Thm_57). Section TwoAngles proves on complex inner product spaces V that U_2 = c U_1 constrains simultaneous eigenvalues (Thm_58-60), that U_2 = e^{-i gamma} U_1 with UpstreamStruct_1(H,U_1,P), U_2 P U_2 = P, and non-zero x forces gamma in pi Z (Thm_61), and gives a 2D witness on C^2 with H_0=I, H_1=diag(0,1), U(theta)=diag(e^{i theta},e^{-i theta}), P=swap (Thm_63) where H_1 does not commute with P."
+stage1_sha256: 0cf1343a3ac205dde6db66cfa35c5fb8400908faf0c360e50ef63d5cf8eb5271
+stage1_locked_at: "2026-12-18T17:08:13Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-18T17:08:19Z"
+edge_cases_tested: "Tested second_phase_iff at v=0 with mismatched phases (alpha=0, beta=pi/2, c=1), at nonzero v=e0 with matching phases (beta=alpha+gamma) and degenerate c=0; twist_definite_iff at b-a=0 (eigenvector) vs b-a=-pi/4 (non-eigenvector); finite-ring boundedness via Continuous (hopR M eps t a); ring_even_mixture non-vacuity at smallest valid M=3 (k=1, angle 2pi/3) and vacuity boundary at M=2 where every ringAngle k lies in pi Z; division-by-zero safety of ringAngle via [NeZero M]."
+summary: "Certified F001-77. Both summary_drift grounds from R001-77 are cleanly resolved: T001_77.lean header, contribution summary, and Ai_2024cnp/claims.yaml (CLAIM-07, partially_proved) now scope boundedness strictly to finite-ring operators (M >= 1) while stating that winding-line maps act algebraically on Z -> C; second_phase_iff formally characterizes both v=0 (arbitrary angles) and nonzero v (phase beta = c * phase alpha), with matching updates in T001_77.lean and Ai_2024vfa/claims.yaml (CLAIM-02, extracted); twist_definite_iff prose accurately identifies the plane wave as the eigenvector. All 63 declarations verify with no sorryAx or custom axioms, and R_F001_77.lean compiles cleanly."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_77.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_77.second_phase_zero_branch
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_77.second_phase_nonzero_and_zero_scalar
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_77.twist_definite_witness
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_77.hopR_continuous
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_77.ring_three_nonvacuous
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_77.ring_two_all_real_angles
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - claude-opus-5-5
+  - gpt-6-2-astra
+created_at: "2026-12-18T17:25:02Z"
