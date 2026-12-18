@@ -1,0 +1,25 @@
+id: R001-81
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-81
+excluded_reviewers:
+  - jorge-alda
+excluded_models:
+  - gemini-4-neon
+title: "Blind adversarial review of `T001-81` (Classify complex partition zeros, supercritical tail cancellation, and transition scaling for finite Bessel sums at theta not in pi*Z (Ai:2022htq#EQ-02, #EQ-03, #LIMIT-03))"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 394
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-81.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R001_81.lean
+instructions: |-
+  Independent blind adversarial audit of `T001-81` (`track: extension`).
+  Excluded original author(s): @jorge-alda.
+  Excluded exact model(s): gemini-4-neon (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-81 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R001-81 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R001_81.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R001-81 --verdict <certified|fault_found> ...`.

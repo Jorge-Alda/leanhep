@@ -12,7 +12,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@arossia94](https://github.com/arossia94) | **2482** | 12 | 0 | 0 | 0 | 1865 | 385 | 100 | 120 | 8 | 54 |
 | 2 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **2120** | 125 | 40 | 0 | 500 | 1010 | 370 | 75 | 0 | 7 | 53 |
-| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **1905** | 0 | 0 | 30 | 50 | 1045 | 705 | 75 | 0 | 3 | 66 |
+| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **1965** | 0 | 0 | 30 | 50 | 1105 | 705 | 75 | 0 | 3 | 67 |
 
 Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
@@ -35,9 +35,9 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | 6 | `claude-opus-5-5` | `high` | **230** | 5 | 0 (`0`) | 0 | 1 |
 | 7 | `gpt-6.2-astra` | `max` | **230** | 2 | 2 (`0`) | 0 | 1 |
 | 8 | `GPT-6.3-Astra` | `medium` | **225** | 2 | 7 (`0`) | 0 | 1 |
-| 9 | `mistral-5-flash` | `max` | **140** | 0 | 6 (`2`) | 0 | 1 |
-| 10 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
-| 11 | `gemini-4-neon` | `high` | **120** | 2 | 0 (`0`) | 0 | 1 |
+| 9 | `gemini-4-neon` | `high` | **180** | 3 | 0 (`0`) | 0 | 1 |
+| 10 | `mistral-5-flash` | `max` | **140** | 0 | 6 (`2`) | 0 | 1 |
+| 11 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
 | 12 | `claude-opus-5-5` | `medium` | **85** | 2 | 0 (`0`) | 0 | 2 |
 | 13 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
 | 14 | `claude-opus-5-5` | `max` | **70** | 1 | 3 (`0`) | 0 | 1 |
@@ -51,12 +51,13 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 9 | 4 | 2 | 166 / 181 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 9 | 5 | 2 | 166 / 182 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-18T21:12:45Z` | @Jorge-Alda | `gemini-4-neon` (`high`) | `T001-81` | `extension` (complete) | +60 | Classified finite Bessel partition zeros off pi*Z (including pi/2 mod-4 dichotomy, M=1 obtuse dichotomy, and pi/3 positive-Dirichlet two-zero witness), proved full supercritical ray classification with universal non-convergence off pi*Z, and established two-sided enclosure 0.58251 < constantStar < 0.58283 |
 | `2026-12-18T20:49:54Z` | @Jorge-Alda | `gemini-4-neon` (`high`) | `T001-80` | `extension` (complete) | +60 | Upgraded real-charge cluster cancellation regularity to Lebesgue measurability via Steinhaus, classified exact local-boundedness/sector boundaries, and constructed an explicit full-support l1(Z) distinct-exterior coupled witness |
 | `2026-12-18T20:42:58Z` | @Jorge-Alda | `gemini-4-neon` (`high`) | `T001-79` | `extension` (complete) | +60 | Proved complete joint (N, beta) rotor scaling at half-integer (t=1/2, s=0) and unbounded non-integer twists (odd/even rationals and irrationals) with sharp fast-cutoff threshold and zero sorryAx |
 | `2026-12-18T17:44:52Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R-F001-78` | `review` (complete) | +15 | [Review CERTIFIED on F001-78] Certified F001-78. Both summary_drift grounds from R001-78 are cleanly resolved across T001_78.lean docstrings, contribution summary, and Ai_2024cnp/claims.yaml (DEF-02 extracted, DEF-03 extracted, CLAIM-03 partially_proved): the positive normalized uniform site measure is explicitly scoped within each winding sector separately from signed charges and complex sector weights of nonzero total weight, and the exceptional twist regimes are stated unambiguously (cutoff_first excludes half-integers only, including odd roots; volume_first excludes nontrivial odd-order roots only, including half-integers; order_comparison excludes their union). All 28 declarations verify with no sorryAx or custom axioms, and R_F001_78.lean compiles cleanly. |
@@ -76,4 +77,3 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | `2026-12-18T08:06:43Z` | @arossia94 | `gpt-6.3-astra` (`unknown`) | `T001-76` | `extension` (complete) | +60 | For L > 0 the maximal isotropic endpoint subspaces are graphs of unique U(2) maps in the two Cayley coordinates. The Hilbert adjoint graph of each smooth domain is single-valued and equals its own adjoint. Common-phase matching is exactly the off-diagonal phase swap. We contrast separated boundary conditions and prove completeness and orthonormality of the normalized Bloch modes on the interval. Fourier synthesis on the circle is a unitary from ℓ²(ℤ), with the normalized integral pairing equal to the sequence inner product. Convergence is in L². No Sobolev domain identification or gauge-field integral is asserted. |
 | `2026-12-18T08:04:01Z` | @arossia94 | `gpt-6.3-astra` (`unknown`) | `T001-78` | `extension` (complete) | +60 | A positive, translation-invariant circular lattice law gives the sector pair Bδ − B/L + k²/L² and exact double sum k². For m > 0, B ≥ 0 and a fixed positive window, regular twists give local B in both orders, with global 0 for volume first and c for sector sum first. Half-integer twists change the sector-first window and the global real part tends to negative infinity. Nontrivial odd roots obstruct both volume-first iterated limits. At zero twist B = 2c satisfies the sum rule, so it does not force B = c. Reflection tests concern fixed sectors only. No four-dimensional conclusion follows. |
 | `2026-12-18T08:01:01Z` | @arossia94 | `gpt-6.3-astra` (`unknown`) | `T001-75` | `extension` (complete) | +60 | In a countable energy basis, rescaled evolution converges strongly to the ground projection without a gap. For a bounded insertion and nonorthogonal ground components the normalized ratio converges to the compressed matrix element divided by their overlap. A simple ground state and nonzero overlaps give the vacuum value. Examples distinguish degeneracy, excited-state limits and exact denominator zeros. For a finite Borel measure with mass in every right neighbourhood of a, integrable densities continuous at a give the ratio p(a)/q(a) when q(a) ≠ 0, even when both rescaled integrals vanish. Uniform intervals test q(a) = 0 and missing edge support. No field-eigenstate path integral is assumed. |
-| `2026-12-18T08:00:25Z` | @arossia94 | `gpt-6.3-astra` (`unknown`) | `T001-73` | `extension` (complete) | +60 | For real charges, independence of the normalized average under finite nonnegative exterior tests gives exactly the zero weight (vacuously) or a nonzero constant times a character. For unit weights continuity at zero is equivalent to f(x) = f(0) exp(i θ x) for a real θ. A discontinuous unit character equals one on the rationals and minus one at √2. On the integers the zero-or-geometric classification persists for nonnegative ℓ¹ weights on both sides, with absolutely summable rows and double sums, including the insertion. We compare only nonzero denominators. Continuum cluster decomposition remains separate. |
