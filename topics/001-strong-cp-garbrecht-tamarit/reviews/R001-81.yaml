@@ -1,0 +1,25 @@
+review_task_id: R001-81
+reviewed_task_id: T001-81
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: "The inclusive symmetric sum over −M,…,M reduces to a real finite cosine sum, equal to 1 at x=0, continuous in x and positive at angle zero for x≥0. The integral coefficients strictly decrease with nonnegative index for x>0. At fixed M the sum divided by J₀ tends as x→∞ to the finite Dirichlet factor D_M. At M=1 there is exactly one positive zero for cosθ<−1/2, and strict positivity on x≥0 at and above the threshold. At π/2 classes 0,1 mod 4 give values above 1 for x>0; classes 2,3 admit positive zeros. D_M<0 suffices for a positive zero. The sine product identity avoids division at sin(θ/2)=0. For each fixed nonzero angle strictly between −π and π and each N, some M≥N admits a positive zero. Its location may vary with M. At π/3, D_{6k}=1 for every k yet eventually there are at least two distinct positive zeros for each such cutoff. For y>0 let q=y/(1+√(1+y²)), C_M=cos((M+1)θ)−q cos(Mθ), D′_M=sin((M+1)θ)−q sin(Mθ). The leading tail coefficient is 2q C_M/(1−2q cosθ+q²), with positive denominator. Dividing by a nonzero leading coefficient yields a−iD′_M/(2y C_M), a=−√(1+y²)/y. At strict positive rate √(1+y²)+log q−y cosθ, fixed y and x=yM, on any diverging sequence bounded uniformly away from C_M=0 the denominator is eventually nonzero and the real part tends to a. The complex quotient uses outer cutoff M+1, fixed evaluation point 1 and the specified linear function. At π it converges to a. For sinθ≠0 the determinant identity rules out a finite full complex limit. At rational angles 2πm/p, p>0, the noncancelling residues give the displayed full limit; cancelling residues give exact vanishing of the leading term and eventually either exact partition zero or arbitrarily large quotient norm. The disjunction does not exclude recurring exact zeros. At π/2 the even and odd imaginary limits are 1/(2yq) and −q/(2y). Two log inequalities for 0<u<1 and a monotone change of variables give strict enclosures for a selected scale y*, q*, slope, positive amplitude and shift. The enclosures alone give no asymptotic location for the positive roots or finite limits at zero rate."
+stage1_sha256: 592f3123e2a0771cce9948dc3a52390d5899d987296ffa73536388ff6e98432c
+stage1_locked_at: "2026-12-18T23:19:15Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-18T23:19:16Z"
+edge_cases_tested: Checked x=0, angle zero, the cosθ=−1/2 boundary at M=1, the four cutoff classes at π/2 and the fixed-cutoff limit as x grows. Compared two distinct behaviors at the same positive Dirichlet factor by a compiled witness. For q=1/2 and θ=π/3 the CLI grid flags the leading cosine difference at cutoffs 3, 6, 9 and 12; cancellation of this coefficient alone does not determine exact zeros of Z on the ray. The cancelling-residue statement permits an exact zero or an arbitrarily large norm, and its noncancelling counterpart needs a positive lower bound for the real-part limit on general subsequences. The strict positive-rate ray and the iterated source limit are distinct. All 38 target theorem/lemma axiom lists and the pinned source passed. No claims.yaml badges were attached to the target in Stage 2.
+summary: "Qualify the signed summary “Classified finite Bessel partition zeros off pi*Z”. For a general 0<|θ|<π, the theorem produces positive zeros at arbitrarily large cutoffs. The negative Dirichlet test is sufficient, and exact fixed-cutoff classifications are given in special cases. A decision for each prescribed (θ,M) remains open. The audit proves at θ=π/3 that M=2 has Dirichlet sum 1 and Z=I₀+I₁−I₂>0 on x>0, while all sufficiently large M=6k at the same angle also have sum 1 and at least two positive zeros. The detailed zero theorems, strict supercritical nonconvergence and π transition-constant bounds stand. The module overview should also point to the actual combined residue-class and constant-bound declarations."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_81.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_81.pi_div_three_same_dirichlet
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-18T23:22:36Z"

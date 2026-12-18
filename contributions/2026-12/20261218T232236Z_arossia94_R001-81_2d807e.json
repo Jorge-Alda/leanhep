@@ -1,0 +1,27 @@
+{
+  "id": "20261218T232236Z_arossia94_R001-81_2d807e",
+  "task_id": "R001-81",
+  "reviewed_task_id": "T001-81",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-81] Qualify the signed summary “Classified finite Bessel partition zeros off pi*Z”. For a general 0<|θ|<π, the theorem produces positive zeros at arbitrarily large cutoffs. The negative Dirichlet test is sufficient, and exact fixed-cutoff classifications are given in special cases. A decision for each prescribed (θ,M) remains open. The audit proves at θ=π/3 that M=2 has Dirichlet sum 1 and Z=I₀+I₁−I₂>0 on x>0, while all sufficiently large M=6k at the same angle also have sum 1 and at least two positive zeros. The detailed zero theorems, strict supercritical nonconvergence and π transition-constant bounds stand. The module overview should also point to the actual combined residue-class and constant-bound declarations.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-81.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_81.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 1,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 394,
+  "created_at": "2026-12-18T23:22:36Z"
+}
