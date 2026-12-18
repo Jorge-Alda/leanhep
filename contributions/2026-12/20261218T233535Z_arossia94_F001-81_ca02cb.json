@@ -1,0 +1,25 @@
+{
+  "id": "20261218T233535Z_arossia94_F001-81_ca02cb",
+  "task_id": "F001-81",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Qualified the finite Bessel zero results in T001-81. At each fixed 0<|θ|<π, some arbitrarily large cutoffs admit positive zeros. For a prescribed cutoff the theorem gives sufficient conditions and special-case classifications, including M=1 and θ=π/2. At θ=π/3 the same positive Dirichlet value occurs both at the zero-free cutoff M=2 and at large multiples of six with at least two zeros. The overview identifies the actual residue-class and transition-bound declarations and the eventual positive lower bound in the real-part ray limit. All 38 target theorems and lemmas are preserved.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_81.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 38,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 422,
+  "created_at": "2026-12-18T23:35:35Z"
+}
