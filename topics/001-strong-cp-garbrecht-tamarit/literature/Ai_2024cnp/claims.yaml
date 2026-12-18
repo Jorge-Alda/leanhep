@@ -235,6 +235,8 @@ items:
         declaration: LeanHEP.Topics.StrongCP.SectorWeights.exists_real_angle_of_norm_one
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_36.lean
         declaration: LeanHEP.Topics.StrongCP.SectorWeights.SectorMultiplicative.norm_eq_one_iff_exists
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_73.lean
+        declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.Charges.unit_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -594,7 +596,7 @@ items:
       \label{eq:ftheta}
        f(\Delta n_1+\Delta n_2)=f(\Delta n_1)f(\Delta n_2)\Rightarrow f(\Delta n)={\rm e}^{{\rm i} \Delta n \theta}\,.
       \end{align}
-    mathematical_summary: Multiplicativity f(k+l) = f(k)f(l) together with the phase condition gives f(k) = exp(i k θ). The argument by itself does not choose an order of limits.
+    mathematical_summary: On the integers, multiplicativity f(k+l) = f(k)f(l) together with the phase condition gives f(k) = exp(i k θ). For real charges a unit character has this form if and only if it is continuous at zero. The argument by itself does not choose an order of limits.
     assumptions:
       - "Ai:2024cnp#ASSUMP-04"
       - "Ai:2024cnp#ASSUMP-05"
@@ -633,6 +635,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.Tests.finite_bridge
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_64.lean
         declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.Tests.admissible_unit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_73.lean
+        declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.Charges.real_classification
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_73.lean
+        declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.Charges.unit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_73.lean
+        declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.Charges.discontinuous_example
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_73.lean
+        declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.Charges.coupled_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_73.lean
+        declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.Charges.unit_admissible
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -664,6 +676,13 @@ items:
       of f(n+m)b(m) over m for each n. Both denominators must be nonzero. Bounded f satisfies
       the summability requirement for every ℓ¹ exterior. Neither test family alone fixes the
       normalization or the modulus of the exponential base.
+      T001-73 allows real charges in the finite tests. Apart from the zero weight, cancellation
+      gives a character times an overall constant. For unit weights we recover the phase in
+      EQ-10, up to f(0), if and only if f is continuous at zero. Indeed, a character may equal
+      one on the rationals and minus one at the square root of two. On the integers the same
+      classification as in T001-64 holds when both nonnegative weights are in ℓ¹ and we test
+      only absolutely convergent sums with nonzero denominators. These statements concern
+      the algebraic tests. Continuum cluster decomposition remains an assumption.
   - id: "Ai:2024cnp#EQ-11"
     kind: equation
     title: Reindexing the two cutoff sums
