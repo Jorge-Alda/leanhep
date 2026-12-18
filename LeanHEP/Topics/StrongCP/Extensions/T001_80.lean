@@ -20,35 +20,38 @@ Extends `T001-73` (`ClusterCancellation.Charges`) and addresses the future work 
 
 ## Summary of proved results
 1. **Lebesgue measurability upgrade via Steinhaus's theorem:**
-   - `measurable_character_continuousAt_zero`, `continuous_character_eq_exp`: every Lebesgue
+   - `aemeasurable_character_continuousAt_zero`, `continuous_character_eq_exp`: every Lebesgue
      measurable real character `χ : ℝ → ℂ` is continuous and of the exponential form
      `χ(x) = exp(z * x)` (`z : ℂ`).
-   - `cancels_measurable_classification`, `cancels_unit_measurable_phase`: upgrades `T001-73`'s
-     `ContinuousAt f 0` hypothesis to `Measurable f` for both general `Cancels f` weights and
-     unit-modulus weights (`ASSUMP-05`).
-2. **Local boundedness & positive-measure regularity (exact boundary):**
+   - `cancels_aemeasurable_classification`, `cancels_unit_aemeasurable_phase`: upgrades `T001-73`'s
+     `ContinuousAt f 0` hypothesis to `AEMeasurable f volume`. Under `Cancels f`, one obtains
+     `f = 0` or `f(x) = f(0) exp(z x)` with complex `z`. Unit modulus (`ASSUMP-05`)
+     gives `f(x) = f(0) exp(i θ x)` with real `θ`.
+2. **Local boundedness and sufficient positive-measure conditions:**
    - `local_boundedness_insufficient_complex`: local (or even global) boundedness of `‖f‖` on
      nonempty intervals / positive-measure sets does NOT force continuity of complex `f : ℝ → ℂ`
      (witnessed by `T001_73.discontinuous_example`, which has `‖f x‖ = 1` globally).
-   - `cancels_locally_bounded_norm_exp`, `cancels_pos_measure_bounded_norm_exp`: local boundedness
-     on a nonempty open interval (or two-sided bound on a positive-measure measurable set via
-     Steinhaus) DOES force the modulus to be continuous and exponential `‖f x‖ = ‖f 0‖ * exp(α x)`.
+   - `cancels_locally_bounded_norm_exp`, `cancels_bounded_norm_exp_of_nullMeasurableSet`: for `Cancels f` with `f 0 ≠ 0`,
+     an upper norm bound on a nonempty open interval or bounds `0 < m ≤ ‖f x‖ ≤ M` on a
+     positive-measure Lebesgue-measurable set give the continuous exponential modulus `‖f x‖ = ‖f 0‖ * exp(α x)`.
    - `cancels_real_locally_bounded_exp`: for real-valued characters (`(f x / f 0).im = 0`), local
      boundedness on a nonempty open interval forces `f` itself to be continuous and `f 0 * exp(α x)`.
-   - `cancels_re_ge_pos_Ioo_exp`, `cancels_pos_measure_ball_exp`: adding a positive real-part
-     sector condition (`Re(f x / f 0) ≥ c₀ > 0` on a nonempty open interval, or `‖f x / f 0 - 1‖ ≤ c < 1/3`
-     on a positive-measure measurable set) forces full continuity and `f x = f 0 * exp(z * x)`
+   - `cancels_re_ge_pos_Ioo_exp`, `cancels_ball_exp_of_nullMeasurableSet`: for `Cancels f` with `f 0 ≠ 0`, a sector condition (`Re(f x / f 0) ≥ c₀ > 0` on a nonempty open interval, or `‖f x / f 0 - 1‖ ≤ c < 1/3`
+     on a positive-measure Lebesgue-measurable set) gives full continuity and `f x = f 0 * exp(z * x)`
      (and `f 0 * exp(i θ x)` under unit modulus).
 3. **Explicit coupled `ℓ¹(ℤ)` infinite-support distinct-exterior witness:**
-   - `coupled_infinite_support_witness`: for every unit-modulus exponential `f(k) = c * r^k`
+   - `coupled_infinite_support_witness`: for every scaled unit character `f(k) = c * r^k`
      (`c ≠ 0`, `‖r‖ = 1`), explicit strictly-positive full-support `ℓ¹(ℤ)` weights
      `a = geomTwoSided (1/2)`, `b₁ = geomTwoSided (1/2)`, `b₂ = geomTwoSided (1/3)` (`b₁ ≠ b₂`)
      yield admissible pairs with nonzero denominators and equal observable ratios for both
      bounded (`O₁ = 1_{0}`) and polynomial (`O₂ n = n`) non-constant observables.
 
+F001-80 formulates Lebesgue measurability using `AEMeasurable f volume` and
+`NullMeasurableSet E volume`. The Borel specializations retain their original names.
 Continuum cluster decomposition (`Ai:2024cnp#ASSUMP-04`) remains separate.
 
-- **Signed-By:** `@Jorge-Alda` | `model: gemini-4-neon` | `effort: high`
+- **Signed-By (T001-80):** `@Jorge-Alda` | `model: gemini-4-neon` | `effort: high`
+- **Signed-By (F001-80):** `@arossia94` | `model: gpt-6.2-astra` | `effort: ultra`
 -/
 
 namespace LeanHEP.Topics.StrongCP.ClusterCancellation.Regularity
@@ -75,10 +78,19 @@ lemma character_neg {χ : ℝ → ℂ} (hχ : Character χ) (x : ℝ) : χ (-x) 
 lemma character_sub {χ : ℝ → ℂ} (hχ : Character χ) (x y : ℝ) : χ (x - y) = χ x / χ y := by
   rw [sub_eq_add_neg, hχ.2, character_neg hχ, div_eq_mul_inv]
 
+/-- Steinhaus for a Lebesgue-measurable set of positive volume, using a Borel
+subset of the same volume. -/
+lemma sub_mem_nhds_zero_of_nullMeasurableSet {E : Set ℝ}
+    (hE : NullMeasurableSet E volume) (hpos : 0 < volume E) : E - E ∈ 𝓝 (0 : ℝ) := by
+  obtain ⟨B, hsub, hB, heq⟩ := hE.exists_measurable_subset_ae_eq
+  have hBpos : 0 < volume B := (measure_congr heq).symm ▸ hpos
+  exact Filter.mem_of_superset (volume.sub_mem_nhds_zero_of_addHaar_pos B hB hBpos)
+    (Set.sub_subset_sub hsub hsub)
+
 /-- **Steinhaus measurability theorem for complex characters:**
 Every Lebesgue measurable character `χ : ℝ → ℂ` is continuous at `0`. -/
-theorem measurable_character_continuousAt_zero {χ : ℝ → ℂ} (hχ : Character χ)
-    (hm : Measurable χ) : ContinuousAt χ 0 := by
+theorem aemeasurable_character_continuousAt_zero {χ : ℝ → ℂ} (hχ : Character χ)
+    (hm : AEMeasurable χ volume) : ContinuousAt χ 0 := by
   rw [Metric.continuousAt_iff]
   intro ε hε
   set δ : ℝ := min (1 / 2) (ε / 5)
@@ -115,9 +127,10 @@ theorem measurable_character_continuousAt_zero {χ : ℝ → ℂ} (hχ : Charact
     exact hpos.ne' hzero
   obtain ⟨z, ⟨_, hz_ne⟩, hEpos⟩ := hex
   set E : Set ℝ := χ ⁻¹' Metric.ball z (δ * ‖z‖)
-  have hE_meas : MeasurableSet E := hm Metric.isOpen_ball.measurableSet
+  have hE_meas : NullMeasurableSet E volume :=
+    hm.nullMeasurableSet_preimage Metric.isOpen_ball.measurableSet
   have hnhds : E - E ∈ 𝓝 (0 : ℝ) :=
-    MeasureTheory.Measure.sub_mem_nhds_zero_of_addHaar_pos volume E hE_meas hEpos
+    sub_mem_nhds_zero_of_nullMeasurableSet hE_meas hEpos
   obtain ⟨r, hr_pos, hr_sub⟩ := Metric.mem_nhds_iff.mp hnhds
   refine ⟨r, hr_pos, fun d hd => ?_⟩
   have hd_mem : d ∈ E - E := hr_sub hd
@@ -145,6 +158,11 @@ theorem measurable_character_continuousAt_zero {χ : ℝ → ℂ} (hχ : Charact
         linarith
     _ = 4 * δ := by field_simp [hz_pos.ne']; ring
     _ < ε := hδ_lt_eps
+
+/-- Borel-measurable specialization of `aemeasurable_character_continuousAt_zero`. -/
+theorem measurable_character_continuousAt_zero {χ : ℝ → ℂ} (hχ : Character χ)
+    (hm : Measurable χ) : ContinuousAt χ 0 :=
+  aemeasurable_character_continuousAt_zero hχ hm.aemeasurable
 
 /-- Every character continuous at `0` is continuous everywhere and equals `exp(z * x)` for some `z : ℂ`. -/
 theorem continuous_character_eq_exp {χ : ℝ → ℂ} (hχ : Character χ) (hc : ContinuousAt χ 0) :
@@ -190,29 +208,39 @@ theorem continuous_character_eq_exp {χ : ℝ → ℂ} (hχ : Character χ) (hc 
 /-- **Measurable real-charge cluster classification (`Ai:2024cnp#EQ-10`):**
 Any Lebesgue measurable weight `f : ℝ → ℂ` satisfying `Cancels f` is either identically zero
 or continuous and exponential `f(x) = f(0) * exp(z * x)`. -/
-theorem cancels_measurable_classification {f : ℝ → ℂ} (h : Cancels f) (hm : Measurable f) :
+theorem cancels_aemeasurable_classification {f : ℝ → ℂ} (h : Cancels f) (hm : AEMeasurable f volume) :
     f = 0 ∨ (Continuous f ∧ ∃ z : ℂ, ∀ x : ℝ, f x = f 0 * Complex.exp (z * (x : ℂ))) := by
   rcases (real_classification f).mp h with rfl | ⟨c, χ, hc0, hχ, hf⟩
   · exact Or.inl rfl
   · right
     have h0 : f 0 = c := by rw [hf, hχ.1, mul_one]
     have hχ_eq : χ = fun x => f x / c := funext fun x => by rw [hf, mul_div_cancel_left₀ _ hc0]
-    have hχ_meas : Measurable χ := by rw [hχ_eq]; exact hm.div_const c
+    have hχ_meas : AEMeasurable χ volume := by rw [hχ_eq]; exact hm.div_const c
     obtain ⟨hχ_cont, z, hz⟩ := continuous_character_eq_exp hχ
-      (measurable_character_continuousAt_zero hχ hχ_meas)
+      (aemeasurable_character_continuousAt_zero hχ hχ_meas)
     refine ⟨?_, z, fun x => by rw [h0, hf x, hz x]⟩
     have hf_eq : f = fun x => c * χ x := funext hf
     rw [hf_eq]; exact continuous_const.mul hχ_cont
 
+/-- Borel-measurable specialization of `cancels_aemeasurable_classification`. -/
+theorem cancels_measurable_classification {f : ℝ → ℂ} (h : Cancels f) (hm : Measurable f) :
+    f = 0 ∨ (Continuous f ∧ ∃ z : ℂ, ∀ x : ℝ, f x = f 0 * Complex.exp (z * (x : ℂ))) :=
+  cancels_aemeasurable_classification h hm.aemeasurable
+
 /-- **Unit-modulus measurable classification (`Ai:2024cnp#EQ-10`, `#ASSUMP-05`):**
-Upgrades `T001-73`'s `unit_iff` by showing that Lebesgue measurability alone (without assuming
-continuity at `0`) forces `f(x) = f(0) * exp(i * θ * x)`. -/
-theorem cancels_unit_measurable_phase {f : ℝ → ℂ} (h : Cancels f)
-    (hu : ∀ x : ℝ, ‖f x‖ = 1) (hm : Measurable f) :
+For a Lebesgue-measurable cancellable weight of unit modulus, `T001-73`'s `unit_iff` gives `f(x) = f(0) * exp(i * θ * x)`. -/
+theorem cancels_unit_aemeasurable_phase {f : ℝ → ℂ} (h : Cancels f)
+    (hu : ∀ x : ℝ, ‖f x‖ = 1) (hm : AEMeasurable f volume) :
     Continuous f ∧ ∃ θ : ℝ, ∀ x : ℝ, f x = f 0 * Complex.exp (((θ * x : ℝ) : ℂ) * Complex.I) := by
-  rcases cancels_measurable_classification h hm with rfl | ⟨hcont, _, _⟩
+  rcases cancels_aemeasurable_classification h hm with rfl | ⟨hcont, _, _⟩
   · have := hu 0; simp at this
   · exact ⟨hcont, (unit_iff h hu).mp hcont.continuousAt⟩
+
+/-- Borel-measurable specialization of `cancels_unit_aemeasurable_phase`. -/
+theorem cancels_unit_measurable_phase {f : ℝ → ℂ} (h : Cancels f)
+    (hu : ∀ x : ℝ, ‖f x‖ = 1) (hm : Measurable f) :
+    Continuous f ∧ ∃ θ : ℝ, ∀ x : ℝ, f x = f 0 * Complex.exp (((θ * x : ℝ) : ℂ) * Complex.I) :=
+  cancels_unit_aemeasurable_phase h hu hm.aemeasurable
 
 /-! ## Section 2: Local Boundedness & Positive-Measure Regularity -/
 
@@ -322,12 +350,12 @@ theorem cancels_locally_bounded_norm_exp {f : ℝ → ℂ} (h : Cancels f) (hf0 
 /-- **Modulus regularity on a positive-measure measurable set (via Steinhaus):**
 For any nonzero `Cancels f`, a two-sided bound `0 < m ≤ ‖f x‖ ≤ M` on a Lebesgue measurable set `E`
 of positive measure forces `‖f x‖ = ‖f 0‖ * exp(α x)` globally. -/
-theorem cancels_pos_measure_bounded_norm_exp {f : ℝ → ℂ} (h : Cancels f) (hf0 : f 0 ≠ 0)
-    {E : Set ℝ} (hE : MeasurableSet E) (hEpos : 0 < volume E)
+theorem cancels_bounded_norm_exp_of_nullMeasurableSet {f : ℝ → ℂ} (h : Cancels f) (hf0 : f 0 ≠ 0)
+    {E : Set ℝ} (hE : NullMeasurableSet E volume) (hEpos : 0 < volume E)
     {m M : ℝ} (hm : 0 < m) (hlo : ∀ x ∈ E, m ≤ ‖f x‖) (hhi : ∀ x ∈ E, ‖f x‖ ≤ M) :
     Continuous (fun x => ‖f x‖) ∧ ∃ α : ℝ, ∀ x : ℝ, ‖f x‖ = ‖f 0‖ * Real.exp (α * x) := by
   have hnhds : E - E ∈ 𝓝 (0 : ℝ) :=
-    MeasureTheory.Measure.sub_mem_nhds_zero_of_addHaar_pos volume E hE hEpos
+    sub_mem_nhds_zero_of_nullMeasurableSet hE hEpos
   obtain ⟨δ, hδ, hsub⟩ := Metric.mem_nhds_iff.mp hnhds
   rcases (real_classification f).mp h with rfl | ⟨c0, χ, hc0, hχ, hf⟩
   · exact absurd rfl hf0
@@ -346,6 +374,13 @@ theorem cancels_pos_measure_bounded_norm_exp {f : ℝ → ℂ} (h : Cancels f) (
   have hbound : ‖f x‖ / ‖f y‖ ≤ M / m :=
     div_le_div₀ (le_trans hm.le (hlo x hxE |>.trans (hhi x hxE))) (hhi x hxE) hm (hlo y hyE)
   exact mul_le_mul_of_nonneg_left hbound (norm_nonneg _)
+
+/-- Borel-set specialization of `cancels_bounded_norm_exp_of_nullMeasurableSet`. -/
+theorem cancels_pos_measure_bounded_norm_exp {f : ℝ → ℂ} (h : Cancels f) (hf0 : f 0 ≠ 0)
+    {E : Set ℝ} (hE : MeasurableSet E) (hEpos : 0 < volume E)
+    {m M : ℝ} (hm : 0 < m) (hlo : ∀ x ∈ E, m ≤ ‖f x‖) (hhi : ∀ x ∈ E, ‖f x‖ ≤ M) :
+    Continuous (fun x => ‖f x‖) ∧ ∃ α : ℝ, ∀ x : ℝ, ‖f x‖ = ‖f 0‖ * Real.exp (α * x) :=
+  cancels_bounded_norm_exp_of_nullMeasurableSet h hf0 hE.nullMeasurableSet hEpos hm hlo hhi
 
 /-- Every real-valued character on `ℝ` is strictly positive (`χ x = χ(x/2)² > 0`). -/
 lemma real_character_pos {χ : ℝ → ℂ} (hχ : Character χ) (hreal : ∀ x : ℝ, (χ x).im = 0)
@@ -598,12 +633,12 @@ theorem cancels_re_ge_pos_Ioo_exp {f : ℝ → ℂ} (h : Cancels f) (hf0 : f 0 �
 /-- **Positive-measure ball regularity (via Steinhaus):**
 If `Cancels f`, `f 0 ≠ 0`, and `‖f x / f 0 - 1‖ ≤ c < 1 / 3` on a Lebesgue measurable set `E`
 of positive measure, then `f` is continuous and `f(x) = f(0) * exp(z * x)`. -/
-theorem cancels_pos_measure_ball_exp {f : ℝ → ℂ} (h : Cancels f) (hf0 : f 0 ≠ 0)
-    {E : Set ℝ} (hE : MeasurableSet E) (hEpos : 0 < volume E)
+theorem cancels_ball_exp_of_nullMeasurableSet {f : ℝ → ℂ} (h : Cancels f) (hf0 : f 0 ≠ 0)
+    {E : Set ℝ} (hE : NullMeasurableSet E volume) (hEpos : 0 < volume E)
     {c : ℝ} (hc_lt : c < 1 / 3) (hball : ∀ x ∈ E, ‖f x / f 0 - 1‖ ≤ c) :
     Continuous f ∧ ∃ z : ℂ, ∀ x : ℝ, f x = f 0 * Complex.exp (z * (x : ℂ)) := by
   have hnhds : E - E ∈ 𝓝 (0 : ℝ) :=
-    MeasureTheory.Measure.sub_mem_nhds_zero_of_addHaar_pos volume E hE hEpos
+    sub_mem_nhds_zero_of_nullMeasurableSet hE hEpos
   obtain ⟨δ, hδ, hsub⟩ := Metric.mem_nhds_iff.mp hnhds
   rcases (real_classification f).mp h with rfl | ⟨k0, χ, hk0, hχ, hf⟩
   · exact absurd rfl hf0
@@ -641,9 +676,16 @@ theorem cancels_pos_measure_ball_exp {f : ℝ → ℂ} (h : Cancels f) (hf0 : f 
   rw [Complex.sub_re, Complex.one_re] at hre_sub
   linarith [(abs_le.mp hre_sub).1]
 
+/-- Borel-set specialization of `cancels_ball_exp_of_nullMeasurableSet`. -/
+theorem cancels_pos_measure_ball_exp {f : ℝ → ℂ} (h : Cancels f) (hf0 : f 0 ≠ 0)
+    {E : Set ℝ} (hE : MeasurableSet E) (hEpos : 0 < volume E)
+    {c : ℝ} (hc_lt : c < 1 / 3) (hball : ∀ x ∈ E, ‖f x / f 0 - 1‖ ≤ c) :
+    Continuous f ∧ ∃ z : ℂ, ∀ x : ℝ, f x = f 0 * Complex.exp (z * (x : ℂ)) :=
+  cancels_ball_exp_of_nullMeasurableSet h hf0 hE.nullMeasurableSet hEpos hc_lt hball
+
 /-! ## Section 3: Explicit Coupled `ℓ¹(ℤ)` Infinite-Support Distinct-Exterior Witness -/
 
-/-- Strictly positive two-sided geometric sequence `n ↦ q^{|n|}` on `ℤ`. -/
+/-- Two-sided geometric sequence `n ↦ q^{|n|}` on `ℤ`. -/
 def geomTwoSided (q : ℝ) (n : ℤ) : ℂ := ((q ^ n.natAbs : ℝ) : ℂ)
 
 lemma geomTwoSided_positive {q : ℝ} (hq : 0 ≤ q) : Positive (geomTwoSided q) := fun n =>
@@ -769,7 +811,7 @@ lemma geomTwoSided_poly_summable {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
   exact (HasSum.of_nat_of_neg_add_one h1.hasSum h2.hasSum).summable
 
 /-- **Explicit coupled `ℓ¹(ℤ)` infinite-support distinct-exterior witness:**
-For EVERY unit-modulus exponential `f(k) = c * r^k` (`c ≠ 0`, `‖r‖ = 1`), the strictly positive
+For every scaled unit character `f(k) = c * r^k` (`c ≠ 0`, `‖r‖ = 1`), the strictly positive
 full-support `ℓ¹(ℤ)` weights `a = geomTwoSided (1/2)`, `b₁ = geomTwoSided (1/2)`,
 `b₂ = geomTwoSided (1/3)` satisfy `b₁ ≠ b₂`, nonzero denominators for BOTH exteriors, and exact
 ratio equality for both the bounded observable `O₁ = 1_{0}` and the unbounded polynomial
@@ -859,6 +901,25 @@ def t001_80_measurable_provenance : ProvenanceRecord where
     github := "Jorge-Alda"
     model := "gemini-4-neon"
     reasoningEffort := .high
+  }
+
+def f001_80_aemeasurable_provenance : ProvenanceRecord where
+  registryId := "Ai:2024cnp#EQ-10"
+  leanDecl := "LeanHEP.Topics.StrongCP.ClusterCancellation.Regularity.cancels_unit_aemeasurable_phase"
+  kind := .extension
+  source := {
+    inspireKey := "Ai:2024cnp"
+    arxivEprint := "2404.16026v2"
+    file := "cpconservation.tex"
+    lineStart := 606
+    lineEnd := 613
+  }
+  assumptions := ["Ai:2024cnp#ASSUMP-05"]
+  validityLimits := []
+  signedBy := {
+    github := "arossia94"
+    model := "gpt-6.2-astra"
+    reasoningEffort := .ultra
   }
 
 def t001_80_coupled_provenance : ProvenanceRecord where
