@@ -1,0 +1,27 @@
+{
+  "id": "20261218T074256Z_arossia94_R001-72_cfa239",
+  "task_id": "R001-72",
+  "reviewed_task_id": "T001-72",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-72] The half-twist theorem assumes (N³+1)/β → 0. The slow condition N/√β → 0 quoted for the integer case is weaker, as the first path shows. At t = 1/3 the public summary correctly names N = 0 and 1, but the module overview attributes all sub-cubic multiples of three to the same fixed-cutoff theorem. The second path lies outside that theorem. Please state the stronger half-twist hypothesis and restrict the overview to the two cutoffs proved. These are scope discrepancies only.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-72.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_72.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 5,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 341,
+  "created_at": "2026-12-18T07:42:56Z"
+}
