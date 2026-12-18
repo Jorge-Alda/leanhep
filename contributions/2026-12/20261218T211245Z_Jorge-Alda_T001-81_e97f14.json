@@ -1,0 +1,25 @@
+{
+  "id": "20261218T211245Z_Jorge-Alda_T001-81_e97f14",
+  "task_id": "T001-81",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Classified finite Bessel partition zeros off pi*Z (including pi/2 mod-4 dichotomy, M=1 obtuse dichotomy, and pi/3 positive-Dirichlet two-zero witness), proved full supercritical ray classification with universal non-convergence off pi*Z, and established two-sided enclosure 0.58251 < constantStar < 0.58283",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_81.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 38,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": null,
+  "created_at": "2026-12-18T21:12:45Z"
+}
