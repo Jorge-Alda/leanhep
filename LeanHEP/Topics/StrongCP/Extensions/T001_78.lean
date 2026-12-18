@@ -397,4 +397,3 @@ def provenance : ProvenanceRecord where
   signedBy := { github := "arossia94", model := "gpt-6.3-astra", reasoningEffort := .unknown }
 
 end LeanHEP.Topics.StrongCP.PeriodicWinding
-
