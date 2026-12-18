@@ -1,0 +1,31 @@
+review_task_id: R001-80
+reviewed_task_id: T001-80
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: "For finite real supports and nonnegative weights, H equates the normalized averages of each first-variable observable for two second weights only when both normalizers are nonzero. H(0) is vacuous. A normalized additive-to-multiplicative character never vanishes and takes differences to quotients. Measurability gives continuity at zero, hence global continuity and exp(z x). Under H a measurable f is zero or a continuous f(0) exp(z x), and with norm one the exponent is imaginary. A discontinuous unit-modulus H example has every interval and set norm bound and no scaled exponential representation. A real additive map bounded above on a nonempty open interval is linear. For H(f), f(0) nonzero, an interval norm upper bound or positive two-sided norm bounds on a measurable positive-measure set yield only a continuous exponential modulus. A real normalized character is strictly positive, and if f/f(0) is real throughout, the interval norm bound yields a real exponential times f(0). For a unit character, a positive real part on an open interval gives continuity at zero. For general H and nonzero f(0), a uniform positive lower bound on Re(f/f(0)) on a nonempty open interval or a distance bound |f/f(0)-1| at most c<1/3 on a measurable positive-measure set yields full continuity and a complex exponential. On the integers q^|n| is nonnegative for q>=0, nowhere zero for q>0, norm-summable for 0<=q<1 with finite first moment for 0<q<1. For 0<q<1 and |r|=1 the bilateral sum against r^n is (1-q^2)/((1-qr)(1-q/r)), nonzero. For nonzero c, f(k)=c r^k, local q=1/2, two distinct full-support exterior weights q=1/2,1/3 and observables indicator at zero and the integer n, all specified absolute sums exist, both normalizers are nonzero and the two normalized averages agree for each observable. This last result is a concrete family."
+stage1_sha256: 9068486cbf9c0dc8c6373642f5fdc6f98aefc520aec6d1d792b060eccfb6b20b
+stage1_locked_at: "2026-12-18T21:25:32Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-18T21:25:33Z"
+edge_cases_tested: "The ambient witness is the indicator of a non-Borel subset of the null ternary Cantor set. It is Lebesgue measurable and Borel measurability would make that subset Borel. It serves only to distinguish hypotheses on arbitrary functions. Using a positive-measure Borel subset of the preimage in the Steinhaus step, we separately kernel-checked the character, cancellable-weight and unit-phase theorems under AEMeasurable f volume. The zero weight is an explicit branch. Global norm boundedness allows discontinuous unit characters; under cancellation and f(0) ≠ 0, two-sided positive norm bounds on a positive-measure Borel set give an exponential modulus. The sector conditions suffice for continuity. On ℤ both tested q=1/2,1/3 have nonzero denominators for |r|=1 by the closed form, including all eight sampled phases. At r=-1 their bilateral sums are 1/3 and 1/2. With any nonzero scalar c, the two ratios agree for the zero indicator and n. All 23 target theorems pass the kernel axiom audit. The pinned source arXiv:2404.16026v2, cpconservation.tex lines 606–613, motivates the algebraic extension. EQ-10 remains partially_proved, and ASSUMP-05 remains encoded_as_hypothesis."
+summary: The T001-80 summary claims the Lebesgue-measurable classification. Its Lean declarations require Borel measurability on ℝ, including for the positive-measure test sets. The audit separates these ambient hypotheses and checks the Borel-core step needed for the completed-measure proof. Automatic continuity and the exponential classifications extend to the stated Lebesgue setting. The two full-support integer exterior weights give the asserted ratios for the specified observables.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_80.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_80.volume_cantorSet
+  - LeanHEP.Topics.StrongCP.Audits.R001_80.borel_bound
+  - LeanHEP.Topics.StrongCP.Audits.R001_80.cantor_card
+  - LeanHEP.Topics.StrongCP.Audits.R001_80.exists_nonborel_subset
+  - LeanHEP.Topics.StrongCP.Audits.R001_80.exists_aemeasurable_not_measurable
+  - LeanHEP.Topics.StrongCP.Audits.R001_80.preimage_difference_mem_nhds_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_80.cancels_exp_of_nullMeasurableSet
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-18T21:33:42Z"
