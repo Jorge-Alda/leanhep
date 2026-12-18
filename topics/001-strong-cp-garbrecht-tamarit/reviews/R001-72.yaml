@@ -1,0 +1,36 @@
+review_task_id: R001-72
+reviewed_task_id: T001-72
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: |-
+  For real m, β, s, t, put c=1/(4π²m), A=2πm/β and w(k)=exp(−πA(k+s)²+2πitk). Write Mⱼ for the sum of kʲw(k) over the indicated integers and V=(M₂/M₀−(M₁/M₀)²)/β. The square is complex, without conjugation. Unless specified, the range is [−N,N] with N natural, including zero. All limits take real β→+∞. For fixed real a≤0≤b and β>0 the two integral expressions reduce respectively to G=V and L=c+(b−a)(V−c)/β. The closed interval includes the atom even at an endpoint or when a=b=0.
+
+  For arbitrary integers p,r,k and real A, at s=p+½, t=r+½, reflection k↦−k−2p−1 negates w. For all m,β the all-integer M₀ and V equal zero in Lean. This asserts neither summability nor a defined ordinary quotient. Nonsummable series have totalized sum zero, and division by zero gives zero, including at β=0 or m=0 where applicable. The finite M₀ also vanishes on [−N−2p−1,N], possibly empty. For p=0 the symmetric M₀ instead equals w(N)≠0 for every A. For each fixed N and any m this gives limits (G,L)→(0,c).
+
+  At s=t=0, for any m,β the weights are positive real, M₀>0, M₁=0 and V=M₂/(βM₀). M₂/M₀ is nondecreasing in N. For m,β>0 the scaled ratio is bounded above by its infinite counterpart. For m>0 and any N:ℝ→ℕ, if N(β)/√β tends to 0, λ∈(0,∞), or +∞, the respective limits are (0,c), (F,c), (c,c). Here F is the mean of u² weighted by exp(−2π²mu²) on [−λ,λ], with 0<F<c and some λ achieving c−F<ε for each ε>0. For finite positive λ, every real C¹ function has left sums on [0,N(β)/√β] of mesh 1/√β converging to its integral on [0,λ].
+
+  For m>0 and s=0, t=½, (N(β)³+1)/β→0 suffices for eventual M₀≠0 and limits (0,c). At t=⅓ and a≠b, N=1 gives 1/√β→0 yet ‖G‖→+∞ and L→c+(b−a)tan²(π/3)/(4π⁴m²)≠c. N=0 gives (0,c). These examples impose no growth of N.
+stage1_sha256: 3642a3647a0772b8a9befeb039b7247f8845783bb6ce24a31b3f485ea0ca53c8
+stage1_locked_at: "2026-12-18T07:34:36Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-18T07:34:36Z"
+edge_cases_tested: "At s = t = 1/2 we compared the full sum, [-2,1] and [-1,1]. At s = 0, t = 1/2, m = N = 1 the denominator vanishes at β = 2π²/log 2. At s = t = 0, N = floor(sqrt β) gives the strict intermediate limit. We also checked β = n^6 with N = n² and an unbounded sub-cubic path divisible by three."
+summary: The half-twist theorem assumes (N³+1)/β → 0. The slow condition N/√β → 0 quoted for the integer case is weaker, as the first path shows. At t = 1/3 the public summary correctly names N = 0 and 1, but the module overview attributes all sub-cubic multiples of three to the same fixed-cutoff theorem. The second path lies outside that theorem. Please state the stronger half-twist hypothesis and restrict the overview to the two cutoffs proved. These are scope discrepancies only.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_72.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_72.halfShift_windows
+  - LeanHEP.Topics.StrongCP.Audits.R001_72.halfTwist_finite_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_72.sqrt_ray
+  - LeanHEP.Topics.StrongCP.Audits.R001_72.slow_but_not_subcubic
+  - LeanHEP.Topics.StrongCP.Audits.R001_72.unbounded_regular_cutoff
+reviewer:
+  github: arossia94
+  model: gpt-6.3-astra
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-18T07:42:56Z"
