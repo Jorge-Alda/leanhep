@@ -36,14 +36,15 @@ formalizing unitary Bloch-Floquet fiber decomposition.
 2. **Unitary Bloch-Floquet decomposition of periodic lattice Hamiltonians over `S¹`:**
    - `shiftL2`, `floquet_shiftL2`: unitary lattice shift on `ℓ²(ℤ, ℂ)` intertwined by `floquet`
      into fiberwise multiplication by `fourier k θ` on `Angular = L²(AddCircle (2π))`.
-   - `periodicLatticeOp`, `dispersion`, `bloch_floquet_diagonalization`,
-     `periodicLatticeOp_selfAdjoint`, `dispersion_im_zero_of_hermitian`: finite-range periodic
-     lattice Hamiltonians `H = ∑_{k ∈ s} h_k S_k` are unitarily diagonalized by `floquet` into
-     fiberwise multiplication by `E(θ) = ∑_{k ∈ s} h_k e^{ikθ}` (real-valued & self-adjoint when
-     `h(-k) = conj (h k)`).
+   - `bloch_floquet_diagonalization`: for a finite set of shifts `s`, the Floquet transform
+     takes `H = periodicLatticeOp s h` to multiplication by `dispersion s h`, the function
+     `E(θ) = ∑_{k ∈ s} h k * fourier k θ`.
+   - `periodicLatticeOp_selfAdjoint`: if every `k ∈ s` satisfies both `-k ∈ s` and
+     `h (-k) = conj (h k)`, then `E(θ)` is real for every `θ` and
+     `⟪H a, b⟫ = ⟪a, H b⟫` for all lattice vectors `a, b`.
    - `floquetMulti`, `periodicMultiBandOp`, `bloch_floquet_multiband_diagonalization`: `N`-band
      unitary Bloch-Floquet decomposition into `N × N` fiber matrices `H_θ(i, j)` over `S¹`.
-   - `direct_integral_orthogonality`, `direct_integral_hamiltonian_orthogonality`: exact
+   - `direct_integral_orthogonality`: exact
      orthogonality `⟪a, b⟫ = 0` and vanishing Hamiltonian coupling `⟪a, H b⟫ = 0` between wave
      packets supported on disjoint measurable `θ`-subsets of `S¹`.
 

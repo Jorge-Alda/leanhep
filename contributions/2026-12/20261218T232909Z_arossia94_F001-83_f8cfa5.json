@@ -1,0 +1,25 @@
+{
+  "id": "20261218T232909Z_arossia94_F001-83_f8cfa5",
+  "task_id": "F001-83",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Corrected the T001-83 overview of the finite lattice operator. The Floquet multiplier formula holds for every finite shift set and arbitrary complex coefficients. The real-symbol and self-adjointness theorem assumes that for each k in the set, −k also belongs to it and h(−k) is the conjugate of h(k). The overview now cites the declarations that prove both symmetry conclusions and both disjoint-support orthogonality conclusions. All 23 theorem and lemma statements and proofs are preserved.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_83.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 23,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 415,
+  "created_at": "2026-12-18T23:29:09Z"
+}
