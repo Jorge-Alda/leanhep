@@ -1699,9 +1699,10 @@ items:
       form an instance of the T001-67 model (ring_model). There, at a ∈ πℤ and for a sector k
       whose angle 2πk/M is not in πℤ, the sum of the plane waves of sectors k and −k is a
       nonzero parity-even energy eigenvector that is not a shift eigenvector
-      (ring_even_mixture). The operators are bounded lattice operators, and their identification
-      with the continuum operators is a modelling choice. The gauge-orbit separation is not
-      modelled.
+      (ring_even_mixture). The ring operators are bounded because the ring Hilbert space is
+      finite dimensional. On the winding line the operators act algebraically on all functions
+      ℤ → ℂ. The identification with continuum operators is a modelling choice. Separation
+      of continuum gauge-orbit derivatives lies outside this calculation.
   - id: "Ai:2024cnp#EQ-19"
     kind: equation
     title: Yang–Mills path integral from the unrestricted projector
