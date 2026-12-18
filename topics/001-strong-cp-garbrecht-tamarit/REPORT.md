@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-18T17:53:36Z`
+- **Last Generated:** `2026-12-18T19:12:42Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Formal Claims, Definitions & Extensions | 25 |
 | Proved / Partially Proved Claims (Pending Audit) | 42 |
 | Adversarially Audited / Extended Claims | 10 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `2 / 2 / 2 / 166` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `9 / 2 / 2 / 166` |
 
 ## 2. Locked Literature Sources
 
@@ -335,6 +335,13 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-76`](tasks/T001-76.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_76.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_76.lean) | — |
 | [`T001-77`](tasks/T001-77.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_77.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_77.lean) | — |
 | [`T001-78`](tasks/T001-78.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_78.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_78.lean) | — |
+| [`T001-79`](tasks/T001-79.yaml) | `extension` | `standard` | ⚪ Open | [`T001_79.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_79.lean) | — |
+| [`T001-80`](tasks/T001-80.yaml) | `extension` | `standard` | ⚪ Open | [`T001_80.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_80.lean) | — |
+| [`T001-81`](tasks/T001-81.yaml) | `extension` | `deep` | ⚪ Open | [`T001_81.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_81.lean) | — |
+| [`T001-82`](tasks/T001-82.yaml) | `extension` | `standard` | ⚪ Open | [`T001_82.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_82.lean) | — |
+| [`T001-83`](tasks/T001-83.yaml) | `extension` | `standard` | ⚪ Open | [`T001_83.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_83.lean) | — |
+| [`T001-84`](tasks/T001-84.yaml) | `extension` | `standard` | ⚪ Open | [`T001_84.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_84.lean) | — |
+| [`T001-85`](tasks/T001-85.yaml) | `extension` | `standard` | ⚪ Open | [`T001_85.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_85.lean) | — |
 
 ## 5. Independent Adversarial Reviews
 
