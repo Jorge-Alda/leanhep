@@ -2,27 +2,28 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-18T22:38:58Z`
+- **Last Generated:** `2026-12-18T22:46:09Z`
 
-Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
+Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
 ## 1. Progress Snapshot
 
 | Metric | Count |
 | :--- | :---: |
-| Locked Source Papers (InspireHEP / arXiv) | 4 |
+| Locked Source Papers (InspireHEP / arXiv) | 5 |
 | Extracted Equations (`EQ`) | 54 |
 | Explicit Physical Assumptions (`ASSUMP`) | 28 |
 | Validity Limits (`LIMIT`) | 19 |
 | Formal Claims, Definitions & Extensions | 25 |
 | Proved / Partially Proved Claims (Pending Audit) | 42 |
 | Adversarially Audited / Extended Claims | 10 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `9 / 7 / 4 / 168` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `14 / 6 / 4 / 168` |
 
 ## 2. Locked Literature Sources
 
 | Inspire Key | arXiv Version | Title | Citations |
 | :--- | :--- | :--- | :---: |
+| [`Ai:2020ptm`](https://inspirehep.net/literature/1930570) | [`2001.07152v5`](https://arxiv.org/abs/2001.07152v5) | Consequences of the order of the limit of infinite spacetime volume and the sum over topological sectors for CP violation in the strong interactions | 67 |
 | [`Ai:2022htq`](https://inspirehep.net/literature/2089044) | [`2205.15093v1`](https://arxiv.org/abs/2205.15093v1) | The limits of the strong $CP$ problem | 16 |
 | [`Ai:2024cnp`](https://inspirehep.net/literature/2780689) | [`2404.16026v2`](https://arxiv.org/abs/2404.16026v2) | CP Conservation in the Strong Interactions | 25 |
 | [`Ai:2024vfa`](https://inspirehep.net/literature/2764019) | [`2403.00747v1`](https://arxiv.org/abs/2403.00747v1) | The QCD theta-parameter in canonical quantization | 17 |
@@ -351,6 +352,11 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-83`](tasks/T001-83.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_83.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_83.lean) | — |
 | [`T001-84`](tasks/T001-84.yaml) | `extension` | `standard` | ⚪ Open | [`T001_84.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_84.lean) | — |
 | [`T001-85`](tasks/T001-85.yaml) | `extension` | `standard` | ⚪ Open | [`T001_85.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_85.lean) | — |
+| [`T001-86`](tasks/T001-86.yaml) | `extension` | `standard` | ⚪ Open | [`T001_86.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_86.lean) | — |
+| [`T001-87`](tasks/T001-87.yaml) | `extension` | `deep` | ⚪ Open | [`T001_87.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_87.lean) | — |
+| [`T001-88`](tasks/T001-88.yaml) | `extension` | `standard` | ⚪ Open | [`T001_88.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_88.lean) | — |
+| [`T001-89`](tasks/T001-89.yaml) | `extension` | `standard` | ⚪ Open | [`T001_89.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_89.lean) | — |
+| [`T001-90`](tasks/T001-90.yaml) | `literature` | `micro` | ⚪ Open | [`claims.yaml`](literature/Ai_2020ptm/claims.yaml) | — |
 
 ## 5. Independent Adversarial Reviews
 

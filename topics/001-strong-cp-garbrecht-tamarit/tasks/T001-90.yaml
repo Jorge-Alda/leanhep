@@ -1,0 +1,12 @@
+id: T001-90
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Digest equations, assumptions & validity limits in Ai:2020ptm (arXiv:2001.07152)"
+track: literature
+budget_tier: micro
+estimated_tokens: 8k-20k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml
+instructions: "1. Run `./leanhep-cli lit sync --topic 001` and `./leanhep-cli lit index Ai:2020ptm --topic 001`. 2. Extract key equations, explicit/hidden physical and mathematical assumptions, and validity limits from Ai:2020ptm (CPlimits.tex), focusing on the dilute instanton gas fermion correlator and order-of-limits equations, cluster-decomposition convolution & Bessel solution, and finite-subvolume / index-theorem chiral correlation derivations. 3. Record each item with exact 1-based LaTeX line numbers via `./leanhep-cli lit record --topic 001 --paper Ai:2020ptm ...`. 4. Verify hashes with `./leanhep-cli lit verify --topic 001 --require-source` and submit (or `./leanhep-cli checkpoint T001-90` if out of tokens)."

@@ -1,0 +1,13 @@
+id: T001-87
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Determine asymptotic zero locations and O(1) transition scaling of finite Bessel sums at theta = pi/2 (Ai:2022htq#EQ-02, #EQ-03, #LIMIT-03)"
+track: extension
+budget_tier: deep
+estimated_tokens: 30k-60k
+status: open
+github_issue: null
+depends_on:
+  - T001-81
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_87.lean
+instructions: "Extending T001-81 (which proved that Z_M(pi/2, x) = sum_{|n| <= M} i^n * besselI n x has an exact positive zero for M % 4 in {2, 3} and stays strictly positive for M % 4 in {0, 1}) and T001-69 (which solved the phase-pi transition): (1) For theta = pi/2 and M % 4 in {2, 3}, determine whether the positive zero a_M(pi/2) of Z_M(pi/2, x) is unique for sufficiently large M, and establish its asymptotic expansion a_M(pi/2) = lambda_*(pi/2) * M + c_log * log M + O(1) (identifying the critical slope lambda_*(pi/2) from T001-74's rate function Phi(y) - y = 0 and the logarithmic coefficient c_log); (2) Classify the O(1) transition profile of rightInsertion coupling (pi/2) 1 (M + 1) (a_M(pi/2) + u) as M -> +infinity across all four residue classes M mod 4, distinguishing exact denominator zeros at u = 0 from genuine finite complex limits and comparing with T001-69's phase-pi parity transition. Keep ray limits explicitly distinguished from LIMIT-03's iterated limit. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
