@@ -1,0 +1,27 @@
+id: F001-77
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-77
+triggered_by_review: R001-77
+title: "Fix `summary_drift` discovered in `T001-77` (review `R001-77`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 366
+depends_on:
+  - R001-77
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_77.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-77` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-77.yaml`).
+  Reviewer finding: Fault_found / summary_drift is scoped exclusively to the ORIGINAL frozen signed public prose; no mathematical fault was found, and the corrected Lean extension and audit are explicitly certified. Two prose grounds remain. First, the original contribution summary says “Bounded lattice operators only” and the original module header says “All operators are bounded lattice operators,” although the winding line consists of algebraic maps on ℤ→ℂ with no norm or boundedness asserted. Second, the angles_locked prose omits hv : v≠0 although the zero vector permits arbitrary angles. No overclaimed_status was found: CLAIM-07 remains partially_proved and CLAIM-02 remains extracted.
+
+  An earlier draft listed a third citation issue concerning disp_eq_min_iff. It is withdrawn: that theorem already supports the γ-instance by substituting γ for b, so the citation is not an independent fault. The audit's constrained_min_iff is retained only as an alias documenting the constrained-state bridge through trans_fixed_iff, not as an independent fault witness or as independent mathematical content.
+
+  Corrected T001_77.lean docstrings now preserve independent parameters and the T001-50 distinction, finite-ring-only boundedness, nonzero joint eigenvectors, and definite-parity wording. The section-level [NeZero M] requirement is made explicit in ringAngle's exported signature. The compiling eight-theorem R001_77.lean audit proves nonzero constrained solutions, exact energy values 1 and 1−√2, distinct equal-energy waves under b∉πℤ, definite parity at 0 and π, the constrained minimum bridge, and differently ordered commuting gauge/translation operators with arbitrary joint angles.
+
+  Stage 1 used a fresh context-isolated Mistral Flash 5 blind worker. Lock e6d1c3a12d5319ccf87133e6492a2a4c39a6cc29dac33e811b386378dc6420e8 covers the pre-correction artifact; the ringAngle signature clarification, docstring qualifiers, and new audit theorems were Stage-2 reviewed only, with no retroactive re-lock claimed. Final adversarial reviews by Mistral Flash 5 (mistral-5-0-flash, adversarial-mistral-5-flash) and DeepSeek V4.1 Flash (deepseek-v4-1-flash-1017, adversarial-deepseek-v4-1-flash) both report CLEAN with no remaining issues after five rounds and agree with this prose-only verdict. The reviewed T001-77 author/model exclusions hold. Independence caveat: transitive imports T001-38 and T001-59 and R001-67 include the excluded arossia94 / claude-opus-5-5, so no single review here is independent of the entire dependency chain; this is disclosed rather than overclaimed.
+
+  The final build ends Build completed successfully (6984 jobs). All 73 axiom checks comprise 70 dependency entries using only propext, Classical.choice, and Quot.sound plus 3 no-axiom provenance records; no sorryAx. Literature verification, git diff --check, the exported ringAngle signature check, and numerical grid checks pass. The task-instruction limitation is explicit: no parameter-dependent level crossing was constructed; only fixed degeneracy and definite parity at 0 and π are witnessed. Registry recorded_at/extracted_by attribution, the absent claims.yaml contribution artifact, and the stale boundedness sentence remain maintainer follow-up. Signed manifests and extraction history were preserved, not rewritten. The earlier signed manifest is preserved unchanged; this YAML correction note supersedes its withdrawn citation bullet.
+  Verify locally with `./leanhep-cli verify --task F001-77` and submit with `./leanhep-cli submit F001-77`.

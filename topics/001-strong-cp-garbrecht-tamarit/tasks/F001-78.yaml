@@ -1,0 +1,19 @@
+id: F001-78
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-78
+triggered_by_review: R001-78
+title: "Fix `summary_drift` discovered in `T001-78` (review `R001-78`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 367
+depends_on:
+  - R001-78
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_78.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-78` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-78.yaml`).
+  Reviewer finding: Fault_found / summary_drift for the ORIGINAL signed public prose: it drops the qualifier "within each sector" before invoking sector-summed complex weights, and its "regular twists" wording is ambiguous against the dependency terminology. The Lean mathematics itself is sound: no hidden axioms, denominator/junk-value leak, vacuity, or limit-order error was found. Corrected docstrings now distinguish the positive normalized uniform site measure from signed charge configurations and state exactly that cutoff_first excludes half-integers only (including odd roots), while order_comparison additionally requires ¬ oddRoot. Added compiling witnesses for a nontrivial signed charge with B=1, k=1 and sum rule 1², a zero-twist order_comparison instance with global 0 versus nonzero c, oddRoot 1/3 with phase sum zero but eventual nonzero damped denominator, and distinct half-integer local limits. Stage 1 used a fresh Mistral Flash 5 blind worker. Final adversarial reviews by Mistral Flash 5 (mistral-5-0-flash) and DeepSeek V4.1 Flash (deepseek-v4-1-flash-1017) both report CLEAN after four rounds. Independence caveat: the auditor authored imported T001-68 and extracted the claims records, but the reviewed T001-78 author/model exclusions hold and the dependency proofs were independently inspected. All 37 extension/audit declarations were axiom-checked with only propext, Classical.choice, and Quot.sound; literature verification passes. Signed manifest/REPORT wording and claims extraction signatures were preserved; stale public wording and registry notes are flagged for maintainer follow-up rather than silently rewritten.
+  Verify locally with `./leanhep-cli verify --task F001-78` and submit with `./leanhep-cli submit F001-78`.

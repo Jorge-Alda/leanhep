@@ -4,10 +4,12 @@ title: "Derive local and global susceptibilities from a periodic transfer-matrix
 track: extension
 budget_tier: standard
 estimated_tokens: 15k-30k
-status: pending_review
+status: needs_fix
 github_issue: 327
 depends_on:
   - T001-68
 target_files:
   - LeanHEP/Topics/StrongCP/Extensions/T001_78.lean
 instructions: "Replacing T001-68's hand-prescribed open-interval exponential correlator (where B = 2*A/D was a free parameter independent of c = 1/(4*pi^2*m)) with a derived discrete-time periodic transfer-matrix (or circular lattice) model of length L: construct a concrete positive transfer matrix / winding-step model on a circle S^1_L with periodic distance and topological charge density q_t such that the derived sector-conditioned correlator F_k(t, t') = <q_t q_{t'}>_k satisfies the exact finite-volume charge sum rule sum_{t, t'} F_k(t, t') = k^2 (and reflection positivity if applicable). Evaluate the local window susceptibility chi_loc and global susceptibility chi_glob under both limit orders (L -> infinity first vs sector sum first, including half-integer and odd-root twists) and determine whether the exact finite-volume charge sum rule automatically enforces the B = c global-susceptibility cancellation condition identified in T001-68. Keep 4D Yang-Mills renormalization separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
+fix_tasks:
+  - F001-78
