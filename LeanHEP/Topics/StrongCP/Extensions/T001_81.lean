@@ -15,7 +15,11 @@ Source: `Ai:2022htq` (`arXiv:2205.15093v1`), `CP_proceedings_arxiv.tex:L120-L160
 and `L172` (`#LIMIT-03`). Extends `T001-74` and `R001-74`.
 
 ## Summary of proved results
-1. **Exact partition zeros of `Z_M(θ, x)` for `θ ∈ (-π, π] \ {π}`:**
+1. **Positive zeros as a function of angle and cutoff:** For each fixed `0 < |θ| < π`,
+   arbitrarily large cutoffs `M` admit a zero at some `x > 0`. The zero may depend on `M`.
+   The results below give a complete fixed-cutoff test at `M = 1` and at `θ = π/2`.
+   This formalization leaves open the existence of a positive zero for a general prescribed
+   pair `(θ,M)`.
    - `Z_eq_ofReal`: for every `θ, x : ℝ` and `M : ℕ`, `Z θ M x` is purely real (`(ZReal θ M x : ℂ)`),
      with `ZReal θ M 0 = 1`.
    - `Z_zero_pos`: at `θ = 0`, `Z 0 M x` is strictly positive (never zero) for all `M : ℕ` and `x ≥ 0`.
@@ -24,31 +28,36 @@ and `L172` (`#LIMIT-03`). Extends `T001-74` and `R001-74`.
    - `Z_pi_div_two_dichotomy`: at `θ = π/2`, `Z (π/2) M x > 1` (strictly positive, no zeros) for all
      `x > 0` when `M % 4 = 0 ∨ M % 4 = 1`, whereas `Z (π/2) M x` has an exact zero in `x > 0`
      whenever `M % 4 = 2 ∨ M % 4 = 3` (contrasting with the odd/even dichotomy at `θ = π`).
-   - `Z_exists_pos_zero_of_dirichlet_neg`, `Z_every_nonint_infinitely_many_zeros`: for every
-     `θ ∈ (-π, π) \ {0}`, `ZReal θ M x / besselI 0 x → dirichletSum θ M` as `x → ∞`, and there
-     exist infinitely many cutoffs `M` with `dirichletSum θ M < 0`, each yielding an exact positive
-     zero `x > 0` of `Z θ M`.
+   - `ZReal_div_besselI_zero_tendsto`: for fixed `θ` and `M`, the ratio
+     `ZReal θ M x / besselI 0 x` tends to `dirichletSum θ M` as `x → ∞`.
+     By `Z_exists_pos_zero_of_dirichlet_neg`, a negative Dirichlet sum suffices for a positive
+     zero. By `Z_every_nonint_infinitely_many_zeros`, it is negative at arbitrarily large
+     cutoffs for each `0 < |θ| < π`.
    - `Z_pi_div_three_pos_dirichlet_two_zeros`: positive Dirichlet sum does NOT preclude zeros; at
      `θ = π/3`, along `M = 6k` we have `dirichletSum (π/3) (6k) = 1 > 0`, yet for all sufficiently
      large `k` the finite sum `Z (π/3) (6k)` has at least two distinct exact positive zeros in `x > 0`.
-2. **Supercritical ray classification (`x = y * M`, `rate (cos θ) y > 0`, `q = rho y`):**
+     At the same angle and `M = 2` the Dirichlet sum is also one, and
+     `ZReal (π/3) 2 x = I₀(x) + I₁(x) − I₂(x) > 0` for `x > 0`
+     (see `pi_div_three_same_dirichlet` in the R001-81 audit).
+2. **Supercritical ray classification (`x = y * M`, `y > 0`, `rate (cos θ) y > 0`, `q = rho y`):**
    - `tailCoeff_eq_trig`, `edgeModel_eq_trig`, `supercritical_model_eq`: exact trigonometric closed
      form whenever `cos((M+1)θ) - q cos(Mθ) ≠ 0`:
      `-main θ + edgeModel θ M q / tailCoeff θ M q = -√(1+y²)/y - (i/(2y)) * (sin((M+1)θ) - q sin(Mθ)) / (cos((M+1)θ) - q cos(Mθ))`.
    - `supercritical_real_part_tendsto`: universal real-part limit `Re(rightInsertion) → -√(1+y²)/y`
-     along any non-cancelling subsequence (`d ≤ |cos((N n + 1)θ) - q cos(N n θ)|`).
+     along any `N n → ∞` for which some fixed `d > 0` satisfies
+     `d ≤ |cos((N n + 1)θ) - q cos(N n θ)|` eventually.
    - `supercritical_pi_full_limit`: at `θ = π`, the full sequence converges to `-√(1+y²)/y`.
    - `supercritical_no_full_limit_of_sin_ne_zero`: for EVERY `θ` with `sin θ ≠ 0` (in particular
      every `θ ∈ (-π, π) \ {0}`) and EVERY supercritical `y > 0`, the full sequence
      `M ↦ rightInsertion coupling θ 1 (M + 1) (y * M)` fails to converge to any finite limit in `ℂ`.
-   - `supercritical_rational_residue_limit`, `supercritical_rational_cancelling_diverge`,
+   - `supercritical_rational_residue_classification`,
      `supercritical_pi_div_two_oscillation`: for rational phases `θ = 2πa/p`, non-cancelling residue
      classes converge to explicit residue-dependent complex limits, cancelling residue classes satisfy
      `Z = 0 ∨ R < ‖rightInsertion‖` eventually, and at `θ = π/2` the tail never cancels and the
      insertion oscillates between `-√(1+y²)/y + i/(2yq)` (even `M`) and `-√(1+y²)/y - iq/(2y)` (odd `M`).
 3. **Explicit two-sided numerical enclosure on `T001_74.Transition.constantStar` (`θ = π`):**
-   - `rho_lambdaStar_bounds`, `lambdaStar_bounds`, `cStar_bounds`, `factorStar_bounds`,
-     `constantStar_bounds`: proves `0.2136 < rho lambdaStar < 0.2137`,
+   - `rho_lambdaStar_and_lambdaStar_bounds` and `constantStar_bounds` give
+     `0.2136 < rho lambdaStar < 0.2137`,
      `0.44762 < lambdaStar < 0.44786`, `3.44657 < cStar < 3.44763`, `7.4506 < factorStar < 7.4539`,
      and **`0.58251 < T001_74.Transition.constantStar < 0.58283`** (using elementary Padé bounds and
      Mathlib's `Real.log_two_{gt,lt}_d9`, `Real.pi_{gt,lt}_d6`).
