@@ -1,0 +1,19 @@
+id: F001-71
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-71
+triggered_by_review: R001-71
+title: "Fix `summary_drift` discovered in `T001-71` (review `R001-71`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 351
+depends_on:
+  - R001-71
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_71.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-71` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-71.yaml`).
+  Reviewer finding: The public summary calls the scaled limits linear and quadratic blowup without the respective nonvanishing conditions. With coeff0(O) = 0, a nonzero linear rate requires coeff1(O) ≠ 0. A nonzero quadratic rate requires coeff0(O) ≠ 0 even on regular windows. The Lean witness proves both equivalences and exhibits an eventually constant quotient. The second-order limits and the concrete divergent examples stand. This finding concerns the summary only.
+  Verify locally with `./leanhep-cli verify --task F001-71` and submit with `./leanhep-cli submit F001-71`.
