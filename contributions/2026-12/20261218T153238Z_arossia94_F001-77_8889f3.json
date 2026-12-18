@@ -1,0 +1,25 @@
+{
+  "id": "20261218T153238Z_arossia94_F001-77_8889f3",
+  "task_id": "F001-77",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Corrects the T001-77 summary flagged by R001-77. Boundedness applies to the linear operators on the finite ring with M ≥ 1. On the winding line the operators act algebraically on all functions ℤ → ℂ. For proportional maps U₂ = c U₁ and a vector satisfying U₁v = exp(iα)v, the new theorem second_phase_iff gives U₂v = exp(iβ)v exactly when v = 0 or exp(iβ) = c exp(iα). The zero vector therefore admits arbitrary angles. The module also identifies the plane wave as the eigenvector of the transported reflection. Corrected the notes in Ai_2024cnp/claims.yaml (CLAIM-07, partially_proved) and Ai_2024vfa/claims.yaml (CLAIM-02, extracted), and linked the latter to the new theorem. The continuum gauge-orbit separation lies outside these lattice results.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_77.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 63,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 366,
+  "created_at": "2026-12-18T15:32:38Z"
+}

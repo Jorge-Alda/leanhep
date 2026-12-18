@@ -712,6 +712,8 @@ items:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_77.lean
         declaration: LeanHEP.Topics.StrongCP.LatticeParity.angles_locked
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_77.lean
+        declaration: LeanHEP.Topics.StrongCP.LatticeParity.second_phase_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_77.lean
         declaration: LeanHEP.Topics.StrongCP.LatticeParity.reversal_forces_angle
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_77.lean
         declaration: LeanHEP.Topics.StrongCP.LatticeParity.independent_angles
@@ -730,8 +732,10 @@ items:
       that the inference needs a hypothesis beyond Hermiticity rather than proving it.
 
       T001-77 adds a second commuting unitary. A vector fixed by U₂ = e^{−iγ}U₁ lies in the
-      U₁-sector γ (twisted_fixed_iff), and U₂ = cU₁ locks the two angles of every joint
-      eigenvector (angles_locked). Without such a relation the angles are independent. On ℂ²,
+      U₁-sector γ (twisted_fixed_iff). If U₂ = cU₁ and a nonzero vector has eigenphases
+      α and β under U₁ and U₂, respectively, then exp(iβ) = c exp(iα) (angles_locked).
+      The zero vector satisfies both eigenvalue equations for arbitrary α and β
+      (second_phase_iff). Commutation alone permits independent angles. On ℂ²,
       diag(e^{iα}, e^{−iα}) and diag(e^{iβ}, e^{−iβ}) commute, both are reversed by the swap, and
       both commute with H = 1 and with H = diag(0, 1). Their joint eigenvector e₀ has angles
       (α, β) for arbitrary real α and β (independent_angles).

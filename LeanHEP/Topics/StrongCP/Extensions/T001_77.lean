@@ -43,8 +43,8 @@ These identifications are modelling choices; they are not derived from the conti
    (`hop_comm_refl_iff`), and the band is even in `b` under the same condition
    (`disp_even_iff`). The transported reflection `Q_a = R_{-a} P R_a`, where `R_{-a}` inverts
    `R_a` (`rephase_neg_rephase`), commutes with `H_a` for every `a` (`twist_eq`,
-   `twist_hop`), sends `b` to `2a - b` (`twist_wave`), and has definite parity (is an eigenvector)
-   iff `b - a ∈ πℤ` (`twist_definite_iff`). `Q_γ` reverses `e^{-iγ} T`
+   `twist_hop`) and sends sector `b` to `2a - b` (`twist_wave`). The plane wave in sector
+   `b` is an eigenvector of `Q_a` iff `b - a ∈ πℤ` (`twist_definite_iff`). `Q_γ` reverses `e^{-iγ} T`
    at every `γ` (`trans_twist_trans`); `P` does so iff `γ ∈ πℤ` (`trans_refl_trans_iff`).
 4. Energy. For `t > 0` the band minimum `ε - 2t` is attained exactly at `b ≡ a (mod 2π)`
    (`disp_ge`, `disp_eq_min_iff`). Choosing the lowest sector thus selects `γ ≡ a`; the
@@ -62,7 +62,9 @@ These identifications are modelling choices; they are not derived from the conti
 
 **Two commuting angles** (abstract inner-product space).
 7. `e^{-iγ} U₁` fixes `v` iff `v` lies in the `U₁`-sector `γ` (`twisted_fixed_iff`).
-   `U₂ = c U₁` locks the angles of nonzero joint eigenvectors (`angles_locked`). Given T001-67's
+   If `U₂ = c U₁`, a nonzero joint eigenvector with angles `α` and `β` satisfies
+   `e^{iβ} = c e^{iα}` (`angles_locked`). The zero vector satisfies both eigenvalue equations
+   for every pair of angles (`second_phase_iff`). Given T001-67's
    `Model` for `U₁` and a nonzero vector, an ordinary reversal of `e^{-iγ} U₁` as well forces
    `γ ∈ πℤ` (`reversal_forces_angle`). Without a relation between the unitaries, neither a
    Hamiltonian commuting with the parity (`H = 1`) nor one with one-dimensional eigenspaces
@@ -76,6 +78,7 @@ or the continuum physical domain. The results show what the lattice analogue doe
 does not force; they do not decide the continuum statement.
 
 Signed-By: @arossia94 | model: claude-opus-5-5 | effort: high
+F001-77 scope correction: @arossia94 | model: gpt-6.2-astra | effort: ultra
 -/
 
 namespace LeanHEP.Topics.StrongCP.LatticeParity
@@ -349,8 +352,8 @@ theorem twist_hop (ε t a : ℝ) (ψ : ℤ → ℂ) :
   rw [e1, e2]
   linear_combination (-(t : ℂ)) * ψ (-(n + 1)) * h1 + (-(t : ℂ)) * ψ (-(n - 1)) * h2
 
-/-- The transported reflection has definite parity (is an eigenvector) exactly when
-`b - a ∈ πℤ`. -/
+/-- The plane wave in sector `b` is an eigenvector of the transported reflection
+exactly when `b - a ∈ πℤ`. -/
 theorem twist_definite_iff (a b : ℝ) :
     (∃ c : ℂ, twistL a (wave b) = c • wave b) ↔ ∃ k : ℤ, b - a = k * Real.pi := by
   rw [twist_wave]
@@ -743,6 +746,20 @@ theorem angles_locked {U₁ U₂ : V →ₗ[ℂ] V} {c : ℂ} (h : ∀ x, U₂ x
   dsimp only
   rw [← h2, h, h1, mul_smul]
 
+/-- For proportional maps, the second eigenvalue equation holds precisely when the vector
+vanishes or the two phases satisfy the scalar relation. -/
+theorem second_phase_iff {U₁ U₂ : V →ₗ[ℂ] V} {c : ℂ} (h : ∀ x, U₂ x = c • U₁ x)
+    {v : V} {α β : ℝ} (h₁ : U₁ v = phase α • v) :
+    U₂ v = phase β • v ↔ v = 0 ∨ phase β = c * phase α := by
+  constructor
+  · intro h₂
+    by_cases hz : v = 0
+    · exact Or.inl hz
+    · exact Or.inr (angles_locked h hz h₁ h₂)
+  · rintro (rfl | heq)
+    · simp
+    · rw [h v, h₁, smul_smul, heq]
+
 /-- Ordinary reversal of both `U₁` and `U₂ = e^{-iγ} U₁` forces `γ ∈ πℤ` on any nonzero
 space. For other `γ` only a transported reversal can reverse `U₂`. -/
 theorem reversal_forces_angle {H U₁ U₂ P : V →ₗ[ℂ] V} {γ : ℝ} (m : Model H U₁ P)
@@ -845,6 +862,12 @@ def claim02_provenance : ProvenanceRecord where
     model := "claude-opus-5-5"
     reasoningEffort := .high
   }
+
+/-- F001-77 records the zero-vector case of the two-angle test of Ai:2024vfa#CLAIM-02. -/
+def second_phase_provenance : ProvenanceRecord :=
+  { claim02_provenance with
+    leanDecl := "LeanHEP.Topics.StrongCP.LatticeParity.second_phase_iff"
+    signedBy := { github := "arossia94", model := "gpt-6.2-astra", reasoningEffort := .ultra } }
 
 end
 
