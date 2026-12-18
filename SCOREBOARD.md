@@ -12,7 +12,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@arossia94](https://github.com/arossia94) | **2482** | 12 | 0 | 0 | 0 | 1865 | 385 | 100 | 120 | 8 | 54 |
 | 2 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **2120** | 125 | 40 | 0 | 500 | 1010 | 370 | 75 | 0 | 7 | 53 |
-| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **1785** | 0 | 0 | 30 | 50 | 925 | 705 | 75 | 0 | 3 | 64 |
+| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **1845** | 0 | 0 | 30 | 50 | 985 | 705 | 75 | 0 | 3 | 65 |
 
 Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
@@ -40,22 +40,24 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | 11 | `claude-opus-5-5` | `medium` | **85** | 2 | 0 (`0`) | 0 | 2 |
 | 12 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
 | 13 | `claude-opus-5-5` | `max` | **70** | 1 | 3 (`0`) | 0 | 1 |
-| 14 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
-| 15 | `gpt-6.2-astra` | `ultra` | **50** | 2 | 0 (`0`) | 0 | 1 |
-| 16 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
-| 17 | `gpt-6.2-sol` | `unknown` | **25** | 1 | 0 (`0`) | 0 | 1 |
-| 18 | `claude-opus-5-5` | `low` | **15** | 0 | 1 (`0`) | 0 | 1 |
+| 14 | `gemini-4-neon` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
+| 15 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
+| 16 | `gpt-6.2-astra` | `ultra` | **50** | 2 | 0 (`0`) | 0 | 1 |
+| 17 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
+| 18 | `gpt-6.2-sol` | `unknown` | **25** | 1 | 0 (`0`) | 0 | 1 |
+| 19 | `claude-opus-5-5` | `low` | **15** | 0 | 1 (`0`) | 0 | 1 |
 
 ## 3. Active Research Topics
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 9 | 2 | 2 | 166 / 179 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 9 | 3 | 2 | 166 / 180 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-18T20:42:58Z` | @Jorge-Alda | `gemini-4-neon` (`high`) | `T001-79` | `extension` (complete) | +60 | Proved complete joint (N, beta) rotor scaling at half-integer (t=1/2, s=0) and unbounded non-integer twists (odd/even rationals and irrationals) with sharp fast-cutoff threshold and zero sorryAx |
 | `2026-12-18T17:44:52Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R-F001-78` | `review` (complete) | +15 | [Review CERTIFIED on F001-78] Certified F001-78. Both summary_drift grounds from R001-78 are cleanly resolved across T001_78.lean docstrings, contribution summary, and Ai_2024cnp/claims.yaml (DEF-02 extracted, DEF-03 extracted, CLAIM-03 partially_proved): the positive normalized uniform site measure is explicitly scoped within each winding sector separately from signed charges and complex sector weights of nonzero total weight, and the exceptional twist regimes are stated unambiguously (cutoff_first excludes half-integers only, including odd roots; volume_first excludes nontrivial odd-order roots only, including half-integers; order_comparison excludes their union). All 28 declarations verify with no sorryAx or custom axioms, and R_F001_78.lean compiles cleanly. |
 | `2026-12-18T17:25:02Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R-F001-77` | `review` (complete) | +15 | [Review CERTIFIED on F001-77] Certified F001-77. Both summary_drift grounds from R001-77 are cleanly resolved: T001_77.lean header, contribution summary, and Ai_2024cnp/claims.yaml (CLAIM-07, partially_proved) now scope boundedness strictly to finite-ring operators (M >= 1) while stating that winding-line maps act algebraically on Z -> C; second_phase_iff formally characterizes both v=0 (arbitrary angles) and nonzero v (phase beta = c * phase alpha), with matching updates in T001_77.lean and Ai_2024vfa/claims.yaml (CLAIM-02, extracted); twist_definite_iff prose accurately identifies the plane wave as the eigenvector. All 63 declarations verify with no sorryAx or custom axioms, and R_F001_77.lean compiles cleanly. |
 | `2026-12-18T15:32:38Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `F001-77` | `extension` (complete) | +25 | Corrects the T001-77 summary flagged by R001-77. Boundedness applies to the linear operators on the finite ring with M ≥ 1. On the winding line the operators act algebraically on all functions ℤ → ℂ. For proportional maps U₂ = c U₁ and a vector satisfying U₁v = exp(iα)v, the new theorem second_phase_iff gives U₂v = exp(iβ)v exactly when v = 0 or exp(iβ) = c exp(iα). The zero vector therefore admits arbitrary angles. The module also identifies the plane wave as the eigenvector of the transported reflection. Corrected the notes in Ai_2024cnp/claims.yaml (CLAIM-07, partially_proved) and Ai_2024vfa/claims.yaml (CLAIM-02, extracted), and linked the latter to the new theorem. The continuum gauge-orbit separation lies outside these lattice results. |
@@ -75,4 +77,3 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | `2026-12-18T08:01:01Z` | @arossia94 | `gpt-6.3-astra` (`unknown`) | `T001-75` | `extension` (complete) | +60 | In a countable energy basis, rescaled evolution converges strongly to the ground projection without a gap. For a bounded insertion and nonorthogonal ground components the normalized ratio converges to the compressed matrix element divided by their overlap. A simple ground state and nonzero overlaps give the vacuum value. Examples distinguish degeneracy, excited-state limits and exact denominator zeros. For a finite Borel measure with mass in every right neighbourhood of a, integrable densities continuous at a give the ratio p(a)/q(a) when q(a) ≠ 0, even when both rescaled integrals vanish. Uniform intervals test q(a) = 0 and missing edge support. No field-eigenstate path integral is assumed. |
 | `2026-12-18T08:00:25Z` | @arossia94 | `gpt-6.3-astra` (`unknown`) | `T001-73` | `extension` (complete) | +60 | For real charges, independence of the normalized average under finite nonnegative exterior tests gives exactly the zero weight (vacuously) or a nonzero constant times a character. For unit weights continuity at zero is equivalent to f(x) = f(0) exp(i θ x) for a real θ. A discontinuous unit character equals one on the rationals and minus one at √2. On the integers the zero-or-geometric classification persists for nonnegative ℓ¹ weights on both sides, with absolutely summable rows and double sums, including the insertion. We compare only nonzero denominators. Continuum cluster decomposition remains separate. |
 | `2026-12-18T07:43:12Z` | @arossia94 | `gpt-6.3-astra` (`unknown`) | `R001-70` | `review` (complete) | +15 | [Review CERTIFIED on T001-70] Certified for nonnegative volumes with convolution, absolutely summable slices, dominated slopes, normalization and right differentiability as stated. For the explicit complex family the criterion reduces to Im c = 0 and B = conj A, without division by a harmonic. The real example separates the two regularity assumptions. The result is conditional on the ansatz and does not derive continuum dynamics. |
-| `2026-12-18T07:42:56Z` | @arossia94 | `gpt-6.3-astra` (`unknown`) | `R001-72` | `review` (complete) | +40 | [Review FAULT_FOUND on T001-72] The half-twist theorem assumes (N³+1)/β → 0. The slow condition N/√β → 0 quoted for the integer case is weaker, as the first path shows. At t = 1/3 the public summary correctly names N = 0 and 1, but the module overview attributes all sub-cubic multiples of three to the same fixed-cutoff theorem. The second path lies outside that theorem. Please state the stronger half-twist hypothesis and restrict the overview to the two cutoffs proved. These are scope discrepancies only. |
