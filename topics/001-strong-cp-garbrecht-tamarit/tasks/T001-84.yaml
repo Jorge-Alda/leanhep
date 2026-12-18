@@ -1,0 +1,13 @@
+id: T001-84
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Analyze parameter-dependent level crossings at theta = pi and l^2(Z) continuous spectrum for rotor/tight-binding models (Ai:2024cnp#CLAIM-07, Ai:2024vfa#CLAIM-02)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-77
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
+instructions: "Closing the two gaps flagged in R001-77 and T001-77: (1) Construct a concrete parity-symmetric quantum-rotor or two-band periodic-lattice Hamiltonian H(theta, V) (e.g. a 2-level or finite-truncation rotor with potential V*cos(phi)) exhibiting an exact parameter-dependent ground-state level crossing at theta = pi as V varies: determine whether theta = pi has an exact parity-protected two-fold ground degeneracy (spontaneous parity breaking) at V = 0 versus a gapped definite-parity ground state for V != 0; (2) Formalize the nearest-neighbour hopping operator hopL of T001-77 as a genuine bounded self-adjoint linear operator on the Hilbert space l^2(Z) (not just algebraic functions Z -> Complex), determine its spectrum [epsilon - 2*|t|, epsilon + 2*|t|], and prove that it has no normalizable l^2(Z) eigenvectors (contrasting with the finite-ring eigenbasis of T001-77). Keep 4D gauge-orbit derivatives separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

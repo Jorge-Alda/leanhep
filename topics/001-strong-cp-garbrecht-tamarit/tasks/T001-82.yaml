@@ -1,0 +1,13 @@
+id: T001-82
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Analyze multi-time two-point correlator projection and unbounded polynomial-growth observables in separable Hilbert spaces (Ai:2022htq#EQ-04, #EQ-05, #EQ-06, #ASSUMP-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-75
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_82.lean
+instructions: "Extending T001-75 on a separable Hilbert space with energy HilbertBasis Nat Complex H (encoding Ai:2022htq#ASSUMP-03): (1) Analyze the large-Euclidean-time limit T -> +infinity at fixed separation tau > 0 of the normalized two-point correlator ratio <phi_f | exp(-H*(T/2 - tau)) O_1 exp(-H*tau) O_2 exp(-H*T/2) | phi_i> / <phi_f | exp(-H*T) | phi_i> for bounded operators O_1, O_2, determining when it converges to <0 | O_1 exp(-(H - E_0)*tau) O_2 | 0> versus depends on boundary vectors under ground-state degeneracy or vanishing ground overlap; (2) Extend the single-time insertion ratio of T001-75 to unbounded observables O with polynomial energy growth (e.g. diagonal or band-limited operators with ||O e_n|| <= C*(1 + |E_n|^p)) where exp(-H*T/2) O exp(-H*T/2) remains bounded for T > 0, and test failure when growth is super-exponential. Keep continuum field-eigenstate path integrals separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

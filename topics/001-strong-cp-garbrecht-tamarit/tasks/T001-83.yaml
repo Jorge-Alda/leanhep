@@ -1,0 +1,13 @@
+id: T001-83
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Identify Sobolev H^2([0, L]) domains for 1D Bloch extensions and formalize periodic-operator Bloch-Floquet decomposition (Ai:2024vfa#CLAIM-02, #EQ-11, Ai:2024cnp#CLAIM-06)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-76
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_83.lean
+instructions: "Addressing the explicit domain gap noted in T001-76 (which constructed the self-adjoint Hilbert graph without Sobolev identification): (1) Characterize the self-adjoint Bloch extension domain of H = -d^2/dx^2 on [0, L] via the H^2 Fourier-series space {psi = sum_n c_n e_{n,theta} : sum_n (1 + (2*pi*n + theta)^4) * |c_n|^2 < infinity}, proving uniform convergence of psi and psi' on [0, L], exact Bloch boundary-trace matching psi(L) = exp(i*theta)*psi(0) and psi'(L) = exp(i*theta)*psi'(0), and equivalence with the graph domain of T001-76; (2) Formalize the unitary Bloch-Floquet decomposition of a periodic lattice or differential Hamiltonian H into fibers H_theta over S^1, proving fiberwise diagonalization and direct-integral orthogonality across distinct theta-fibers as a rigorous Hilbert-space counterpart to Ai:2024vfa#EQ-11. Keep 4D gauge-field functional integration separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

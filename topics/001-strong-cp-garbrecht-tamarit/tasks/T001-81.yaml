@@ -1,0 +1,13 @@
+id: T001-81
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Classify complex partition zeros, supercritical tail cancellation, and transition scaling for finite Bessel sums at theta not in pi*Z (Ai:2022htq#EQ-02, #EQ-03, #LIMIT-03)"
+track: extension
+budget_tier: deep
+estimated_tokens: 30k-60k
+status: open
+github_issue: null
+depends_on:
+  - T001-74
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_81.lean
+instructions: "Extending T001-74 and R001-74 for finite Bessel sums Z_M(theta, x) = sum_{|n| <= M} exp(i * n * theta) * besselI n x along rays x = y * M: (1) For general phases theta in (-pi, pi] \\ {pi} (including obtuse angles cos(theta) < 0 and theta = pi/2), determine whether Z_M(theta, x) has exact zeros in x > 0 or stays strictly nonzero for all x > 0 (contrasting with the exact odd-M zeros at theta = pi), and classify the supercritical ray limit of the right insertion along x = y * M when the two boundary-tail phases do not cancel versus cancel periodically along subsequences of M; (2) At theta = pi, establish an explicit two-sided numerical enclosure (both upper and lower bounds) on T001-74's asymptotic constant constantStar = log(cStar * sqrt(2*pi*sStar) / (1 + rStar)) / cStar. Keep ray limits and LIMIT-03's iterated limit explicitly distinguished. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

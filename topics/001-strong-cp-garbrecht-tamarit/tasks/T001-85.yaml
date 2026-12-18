@@ -1,0 +1,13 @@
+id: T001-85
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Derive local and global susceptibilities from a genuine local positive transfer-matrix model obeying the exact winding sum rule (Ai:2024cnp#DEF-02, #DEF-03, #CLAIM-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-78
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_85.lean
+instructions: "Closing the locality gap noted in T001-78 (which used a non-local global-compensation site mixture rather than a local transfer matrix): construct a genuine local discrete-time positive transfer-matrix or i.i.d. local-step winding model on a circular lattice of L sites (e.g. local integer winding increments q_t in {-1, 0, +1} or Villain-type local steps with factorized positive Boltzmann weight prod_{t=1}^L w(q_t) conditioned on total winding sum_{t=1}^L q_t = k). Verify reflection positivity and the exact finite-volume charge sum rule sum_{t, t'} F_k(t, t') = k^2 for the derived sector-conditioned correlator F_k(t, t') = <q_t q_{t'}>_k, and evaluate chi_loc and chi_glob under both limit orders (L -> infinity first vs sector sum first, including half-integer and odd-root twists) to determine whether locality + positivity + the exact sum rule automatically enforces the B = c global-susceptibility cancellation condition of T001-68/T001-78. Keep 4D Yang-Mills renormalization separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

@@ -1,0 +1,13 @@
+id: T001-79
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Evaluate joint (N, beta) rotor scaling at non-integer twists beyond sub-cubic and constant cutoffs (Ai:2024cnp#DEF-02, #DEF-03, #CLAIM-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-72
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_79.lean
+instructions: "Extending T001-72 (RotorJointScaling) and closing the scope gaps flagged in R001-72 / F001-72: (1) At half-integer twist t = 1/2, s = 0, determine the joint (N(beta), beta) behavior of chi_glob and chi_loc([a, b]) beyond T001-72's sub-cubic condition (N^3 + 1)/beta -> 0: test the slow-but-not-subcubic regime N/sqrt(beta) -> 0 with N^3/beta not tending to 0 (e.g. N ~ beta^(1/3)), intermediate rays N/sqrt(beta) -> lambda > 0, and fast cutoffs N/sqrt(beta) -> infinity, distinguishing denominator zeros from genuine limits; (2) For unbounded growing cutoff sequences N(beta) -> infinity at non-integer twists (odd-denominator rational t = p/q such as t = 1/3, even-denominator rational, and irrational t), determine where joint limits exist, diverge, or oscillate across residue classes of N(beta) mod q (moving beyond T001-72's constant cutoffs N = 0 and N = 1). Keep 4D Yang-Mills correlators separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
