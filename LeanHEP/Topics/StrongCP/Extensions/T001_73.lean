@@ -17,10 +17,13 @@ import Mathlib.Topology.Algebra.Module.LocallyConvex
 Ai:2024cnp, `cpconservation.tex`, lines 606–613, EQ-10 and ASSUMP-05.
 
 At the boundary of the two subvolumes the winding numbers need not be
-integers. We therefore ask what follows from independence of the exterior
-weight when the charges take values in ℝ. Positive finite tests determine
-a character up to an overall factor. For unit weights continuity at the
-origin is necessary and sufficient for the usual phase. We give an
+integers, although the source regards integer windings as an adequate
+approximation only for a sufficiently dilute instanton gas. The real-charge
+model below is an unconditional algebraic extension, not a derivation of
+that physical regime. We therefore ask what follows from independence of
+the exterior weight when the charges take values in ℝ. Positive finite tests
+determine a character up to an overall factor. For unit weights continuity
+at the origin is necessary and sufficient for the usual phase. We give an
 example showing why the regularity condition matters.
 
 On ℤ we allow both weights to have infinite support. We compare only
@@ -35,7 +38,6 @@ Signed-By: @arossia94 | model: gpt-6.3-astra | effort: unknown
 namespace LeanHEP.Topics.StrongCP.ClusterCancellation.Charges
 
 open scoped NNReal
-open SectorWeights
 noncomputable section
 
 /-- Setting the observable to one gives the denominator. The two finite
@@ -152,8 +154,10 @@ theorem phase {χ : ℝ → ℂ} (h : Character χ) (hu : ∀ x, ‖χ x‖ = 1)
   rw [← hx]
   exact congrArg (fun z : Circle => (z : ℂ)) (hex x).symm
 
-/-- With unit weights the precise regularity criterion is continuity at one
-point, taken here to be the origin. We retain the overall phase. -/
+/-- Within the class of unit-modulus weights satisfying `Cancels`, continuity
+at the origin is necessary and sufficient for this exponential form. We retain
+the overall phase. Measurability-based regularity criteria are not formalized
+in this module. -/
 theorem unit_iff {f : ℝ → ℂ} (h : Cancels f) (hu : ∀ x, ‖f x‖ = 1) :
     ContinuousAt f 0 ↔
       ∃ θ : ℝ, ∀ x : ℝ, f x = f 0 * Complex.exp (↑(θ * x) * Complex.I) := by
@@ -254,6 +258,9 @@ theorem coupled_positive {f : ℤ → ℂ} (h : Coupled f) : Tests.PositiveTests
   obtain ⟨nd, dd⟩ := finite_pair f (Tests.embed a) (Tests.embed d) O
   rwa [nb, db, nd, dd] at H
 
+/-- This standalone factorization uses Lean's totalized `tsum` when the outer
+family is not summable. Its use in `coupled_iff` is under `Admissible`, which
+supplies the absolute-summability majorants for the compared pairs. -/
 lemma pair_factor {f b : ℤ → ℂ} {r : ℂ} (hr : r ≠ 0)
     (hf : ∀ k, f k = f 0 * r ^ k) (hb : Tests.Admissible f b) (a O : ℤ → ℂ) :
     pair f a b O = Tests.row f b 0 * ∑' n, r ^ n * a n * O n := by
@@ -295,7 +302,9 @@ def provenance : ProvenanceRecord where
   source := { inspireKey := "Ai:2024cnp", arxivEprint := "2404.16026v2",
               file := "cpconservation.tex", lineStart := 606, lineEnd := 613,
               latexLabel := some "eq:ftheta" }
-  assumptions := ["Ai:2024cnp#ASSUMP-05"]
+  -- `Cancels` is the explicit algebraic hypothesis; continuum cluster
+  -- decomposition itself remains outside this module's scope.
+  assumptions := ["Ai:2024cnp#ASSUMP-04", "Ai:2024cnp#ASSUMP-05"]
   validityLimits := []
   signedBy := { github := "arossia94", model := "gpt-6.3-astra", reasoningEffort := .unknown }
 
