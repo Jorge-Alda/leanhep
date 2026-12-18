@@ -1,0 +1,27 @@
+{
+  "id": "20261218T074312Z_arossia94_R001-70_d32524",
+  "task_id": "R001-70",
+  "reviewed_task_id": "T001-70",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-70] Certified for nonnegative volumes with convolution, absolutely summable slices, dominated slopes, normalization and right differentiability as stated. For the explicit complex family the criterion reduces to Im c = 0 and B = conj A, without division by a harmonic. The real example separates the two regularity assumptions. The result is conditional on the ansatz and does not derive continuum dynamics.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-70.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_70.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 5,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 337,
+  "created_at": "2026-12-18T07:43:12Z"
+}

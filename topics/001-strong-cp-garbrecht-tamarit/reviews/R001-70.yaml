@@ -1,0 +1,38 @@
+review_task_id: R001-70
+reviewed_task_id: T001-70
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For any complex family w_n(t), n∈ℤ and t∈ℝ, Thm_21 gives an equivalence on t≥0. One side requires all the following conditions.
+
+  For every n and s,t≥0 the series Σ_k w_k(s)w_{n−k}(t) over ℤ converges unconditionally to w_n(s+t). For every t≥0, Σ_n ‖w_n(t)‖ is finite. There exist δ>0 and one summable real sequence u such that ‖w_n(t)−w_n(0)‖≤u_n t for every n and 0<t≤δ. There exists a complex family h with w_n(t)=t^{|n|}h_n(t) for all n and t≥0, h_0(0)=1, and every h_n right differentiable at zero.
+
+  Equivalently, there exist fixed complex c,A,B such that w_n(t)=exp(ct)t^{|n|}F_n(t²) for all n and t≥0. Writing m=|n|, F_n(y)=Σ_{j≥0} A^{m+j}B^j y^j/((m+j)!j!) for n≥0, interchanging A,B for n<0. Thm_5 allows c=h′_0(0+), A=h_1(0), B=h_{−1}(0). The series converges absolutely for every real y, with norm bounded by max(‖A‖,‖B‖)^m exp(‖A‖‖B‖|y|)/m!. Its derivative at zero is its linear coefficient. The explicit family is absolutely summable over n even for negative t. The equivalence leaves w there unrestricted. For 0<t≤1, writing D=‖A‖‖B‖ and C=max(‖A‖,‖B‖)^m/m!, the c=0 family varies from its initial value by at most t exp(D)(C+1_{n=0}D). Thm_18 bounds ‖exp(z)−1‖ by ‖z‖exp(‖z‖) for all complex z.
+
+  Factorization and right differentiability give coefficient derivatives c,A,B at 0,1,−1 respectively and zero elsewhere. With summability and domination, the right derivative of Σ_n w_n(t)exp(inφ) at zero equals c+A exp(iφ)+B exp(−iφ) for every real φ. This derivative formula requires neither convolution nor normalization. Thm_2 alone is a finite-support identity for arbitrary h using the totalized derivative. Factorization and normalization give initial value one since 0^0=1 and all nonzero modes vanish. For real w, Thm_22 requires shared real factors h_{|n|}, hence evenness, and characterizes exp(ct)I_n(2βt) for unrestricted real c,β, where I_n(x)=π⁻¹∫₀^π exp(x cos θ)cos(nθ)dθ.
+
+  Under the complex hypotheses, one real α and real M even in n represent w_n(t)=exp(inα)M_n(t) throughout t≥0 iff Im(c)=0 and B=conj(A). Replacing h_n(t) by f_n(t²) with the same normalization and right differentiability of f leaves only f_{−1}(0)=conj(f_1(0)). Neither positivity nor uniqueness is asserted. Zero parameters are allowed. Factorials never vanish. Every such representation implies w_{−n}=conj(w_n) on its domain. The choice (i,0,0) satisfies conjugacy but fails representability. Thm_13–14 separately supply normalization and differentiability. Thm_27 excludes representation for 2^n I_n(2t) without restating the hypotheses.
+stage1_sha256: 1b58615f00c3982881a300e8507ee60c2601be32cb590d73c26bdcecaebb7720
+stage1_locked_at: "2026-12-18T07:34:36Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-18T07:34:36Z"
+edge_cases_tested: For expTwoMode we evaluated the first harmonics and the right derivative of the zero mode at zero, including vanishing harmonics. At c = 1, A = i the choice B = -i factors and B = 0 fails. The real family with c = β = 1 satisfies the linear ansatz but admits no differentiable squared-volume residual. Also tested finite Bessel sums with nonzero I₀ normalization.
+summary: Certified for nonnegative volumes with convolution, absolutely summable slices, dominated slopes, normalization and right differentiability as stated. For the explicit complex family the criterion reduces to Im c = 0 and B = conj A, without division by a harmonic. The real example separates the two regularity assumptions. The result is conditional on the ansatz and does not derive continuum dynamics.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_70.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_70.first_modes
+  - LeanHEP.Topics.StrongCP.Audits.R001_70.slope_at_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_70.parameter_test
+  - LeanHEP.Topics.StrongCP.Audits.R001_70.conjugate_pair_and_single_mode
+  - LeanHEP.Topics.StrongCP.Audits.R001_70.strict_relaxation
+reviewer:
+  github: arossia94
+  model: gpt-6.3-astra
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-18T07:43:12Z"
