@@ -1,0 +1,27 @@
+{
+  "id": "20261218T174452Z_Jorge-Alda_R-F001-78_02a55c",
+  "task_id": "R-F001-78",
+  "reviewed_task_id": "F001-78",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-78] Certified F001-78. Both summary_drift grounds from R001-78 are cleanly resolved across T001_78.lean docstrings, contribution summary, and Ai_2024cnp/claims.yaml (DEF-02 extracted, DEF-03 extracted, CLAIM-03 partially_proved): the positive normalized uniform site measure is explicitly scoped within each winding sector separately from signed charges and complex sector weights of nonzero total weight, and the exceptional twist regimes are stated unambiguously (cutoff_first excludes half-integers only, including odd roots; volume_first excludes nontrivial odd-order roots only, including half-integers; order_comparison excludes their union). All 28 declarations verify with no sorryAx or custom axioms, and R_F001_78.lean compiles cleanly.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-78.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R_F001_78.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 6,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 370,
+  "created_at": "2026-12-18T17:44:52Z"
+}

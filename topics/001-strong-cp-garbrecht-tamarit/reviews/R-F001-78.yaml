@@ -1,0 +1,31 @@
+review_task_id: R-F001-78
+reviewed_task_id: F001-78
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "No global axioms or unproved structure fields. Finite-lattice algebra on Fin L (Thm_1-14): Fn_1 is circular distance (zero iff x=y, Thm_1); Fn_2(B,k,x,j) = (k-sqrt(LB))/L + sqrt(LB)*1_{j=x} has uniform average Fn_3 = k/L (Thm_4) and x-sum = k (Thm_3); Fn_4(B,k,x,y) = avg_j Fn_2(x,j)Fn_2(y,j) has double sum k^2 for L>0 (Thm_5) and for B>=0 equals B*1_{x=y} - B/L + (k/L)^2 (Thm_6), is translation-invariant (Thm_7), and changes sign at L=2, B=1 between k=0 (-1/2) and k=2 (+1/2) (Thm_8). For B>=0 and finite weights with M0 != 0, the weighted covariance of Fn_2 equals Fn_5(B, V, x, y) = B*1_{x=y} + (V-B)/L where V = (M2/M0 - (M1/M0)^2)/L (Thm_9, specialized to Gaussian-phase weights on [-N,N] with s=0 in Thm_10). Summing Fn_5(B,V,x,y) over S containing x gives Fn_6(B,V,L,|S|) = B + |S|(V-B)/L (Thm_11, initial window 0<W<=L in Thm_14), full y-sum equals V (Thm_12), and double sum over L equals V for L>0 (Thm_13). With Fn_7(m,t,N,L) = V_{N,L} and Fn_8(B,m,t,W,N,L) = Fn_6(B,Fn_7,L,W), for fixed B,t,W and m>0: Thm_16 proves eventual non-vanishing of infinite and truncated denominators and N->infty convergence for large L; Thm_19 proves eventual non-vanishing of truncated denominator as L->infty for fixed N. Iterated limits: (a) N-first then L (lim_L lim_N): for t not in Z+1/2, Fn_8 -> B and Fn_7 -> 1/(4 pi^2 m) (Thm_17, including odd roots Thm_25); for t = r+1/2, Fn_8 -> B - W/(16 pi^2 m^2) and Re(lim_N Fn_7) -> -infty (Thm_18). (b) L-first then N (lim_N lim_L): for fixed N, Fn_8 -> B and Fn_7 -> 0 when Dirichlet sum D_N(2pi t) != 0 (Thm_20), while Fn_8 -> B + W*tan^2(pi t)/(4 pi^4 m^2) and ||Fn_7|| -> +infty when D_N(2pi t) = 0 (Thm_21); hence lim_N lim_L gives (B, 0) whenever t is not a non-trivial odd root of unity (Thm_22, including half-integers Thm_23), whereas for odd roots (UpstreamFn_19 t) with W>0 neither iterated limit exists (Thm_24). Thm_26 shows ||B + W a|| -> +infty as W->infty for a != 0. Thm_27 summarizes generic-t agreement for Fn_8 (=B) vs disagreement for Fn_7 (0 vs 1/(4pi^2 m) != 0); Thm_28 witnesses t=0, B=2/(4pi^2 m) != 1/(4pi^2 m). Degeneracies: B<0 truncates sqrt(LB)=0 breaking Thm_6/9/10 (guarded by 0<=B); W=0 makes Fn_8 constantly B (guarded by 0<W in Thm_14/24); L=0/m<=0 properly guarded in limit and normalization theorems."
+stage1_sha256: 87c27b4c4a286bbd91a7b829caa2c64e899d016b3ac15a67c856575a1767f4db
+stage1_locked_at: "2026-12-18T17:31:03Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-18T17:31:09Z"
+edge_cases_tested: "Tested nontrivial 5th root twist t=1/5 (oddRoot_one_fifth_split: cutoff_first_odd converges to (1, c(1)) while volume_first_odd proves non-existence for W=1>0); degenerate W=0 boundary at t=1/5 (w_zero_degenerate_limit showing necessity of 0<W in volume_first_odd); negative amplitude B=-1<0 on L=2 (negative_B_breaks_pair_eq showing Real.sqrt truncation and necessity of 0<=B in pair_eq/connected_average); half-integer twist t=1/2 with m=1, B=1, W=2 (half_integer_full_split comparing cutoff_first_half shifted local limit and Re->-infty inner global limit against volume_first_half); concrete L=3, W=2, B=1 finite window and full average witness."
+summary: "Certified F001-78. Both summary_drift grounds from R001-78 are cleanly resolved across T001_78.lean docstrings, contribution summary, and Ai_2024cnp/claims.yaml (DEF-02 extracted, DEF-03 extracted, CLAIM-03 partially_proved): the positive normalized uniform site measure is explicitly scoped within each winding sector separately from signed charges and complex sector weights of nonzero total weight, and the exceptional twist regimes are stated unambiguously (cutoff_first excludes half-integers only, including odd roots; volume_first excludes nontrivial odd-order roots only, including half-integers; order_comparison excludes their union). All 28 declarations verify with no sorryAx or custom axioms, and R_F001_78.lean compiles cleanly."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_78.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_78.oddRoot_one_fifth
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_78.oddRoot_one_fifth_split
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_78.w_zero_degenerate_limit
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_78.negative_B_breaks_pair_eq
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_78.half_integer_full_split
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_78.finite_window_and_full_average_witness
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: medium
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+  - gpt-6-3-astra
+created_at: "2026-12-18T17:44:52Z"
