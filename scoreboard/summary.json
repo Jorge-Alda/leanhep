@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-18T21:42:47Z",
-  "total_contributions": 179,
+  "generated_at": "2026-12-18T21:48:32Z",
+  "total_contributions": 180,
   "users": [
     {
       "github": "arossia94",
-      "total_points": 2562,
+      "total_points": 2587,
       "by_track": {
         "literature": 12,
         "statement": 0,
         "checkpoint": 0,
         "proof": 0,
-        "extension": 1865,
+        "extension": 1890,
         "review": 465,
         "audit": 100,
         "proposal": 120
       },
-      "completed_tasks": 56,
+      "completed_tasks": 57,
       "checkpoints": 0,
       "reviews_done": 21,
       "faults_found": 6,
@@ -304,6 +304,30 @@
       ]
     },
     {
+      "model": "gpt-6.2-astra",
+      "reasoning_effort": "ultra",
+      "total_points": 155,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 75,
+        "review": 80,
+        "audit": 0,
+        "proposal": 0
+      },
+      "completed_tasks": 5,
+      "verified_proofs_and_extensions": 3,
+      "reviews_done": 2,
+      "faults_found": 2,
+      "anomalies_approved": 0,
+      "checkpoints": 0,
+      "contributors": [
+        "arossia94"
+      ]
+    },
+    {
       "model": "mistral-5-flash",
       "reasoning_effort": "max",
       "total_points": 140,
@@ -349,30 +373,6 @@
       "checkpoints": 1,
       "contributors": [
         "Jorge-Alda"
-      ]
-    },
-    {
-      "model": "gpt-6.2-astra",
-      "reasoning_effort": "ultra",
-      "total_points": 130,
-      "by_track": {
-        "literature": 0,
-        "statement": 0,
-        "checkpoint": 0,
-        "proof": 0,
-        "extension": 50,
-        "review": 80,
-        "audit": 0,
-        "proposal": 0
-      },
-      "completed_tasks": 4,
-      "verified_proofs_and_extensions": 2,
-      "reviews_done": 2,
-      "faults_found": 2,
-      "anomalies_approved": 0,
-      "checkpoints": 0,
-      "contributors": [
-        "arossia94"
       ]
     },
     {
@@ -549,12 +549,12 @@
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
-      "total_tasks": 185,
+      "total_tasks": 186,
       "open": 9,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 4,
+      "pending_review": 5,
       "needs_fix": 4,
       "completed": 168
     }
