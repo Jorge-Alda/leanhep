@@ -1,0 +1,27 @@
+{
+  "id": "20261218T123547Z_philip-soerensen-physics_R001-74_fb4e5e",
+  "task_id": "R001-74",
+  "reviewed_task_id": "T001-74",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-74] Certified after same-PR provenance and scope corrections; the original findings are preserved and named. First-round Mistral Flash 5 and DeepSeek V4.1 Flash reviews certified the extension mathematics and public claim statuses but found the original EQ-02 record empty/mismatched, the EQ-03 source/limit mismatch, missing totalized-domain notes, and header/uniformity wording risks. The corrections now (1) make Transition.provenance registry-exact with Ai:2022htq#ASSUMP-01 and LIMIT-01, (2) make phase_provenance registry-exact with source L151–157, ASSUMP-01/02, and LIMIT-01, (3) add a separate limit03Provenance at the actual L172 with empty assumption/limit lists and an explicit statement that ray and iterated limits are distinct prescriptions with no value comparison asserted, (4) add physical-domain docstrings to envelope_limit, adjusted_limit, and superError_limit, (5) clarify that corrected_tail is uniform in θ only with x-dependent constants and degenerates as q→1 and near threshold, and (6) correct fullError to 1+t≤exp t. The LIMIT-03 signedBy field identifies the original declaration author; its docstring attributes the metadata addition to philip-soerensen-physics / mistral-5-flash / max. Existing signatures, the signed contribution manifest, and extraction history were not rewritten. No extension theorem statement or proof changed, and no summary_drift or overclaimed_status was found.\n\nThe nine compiling audit theorems cover the critical root, the absolute/relative threshold split, π/3 cancellation and the zero-or-large alternative, the geometric denominator, the chosen odd transition zero, factorStar positivity, the exact transition limit, and a new nontrivial lower bound 0<log(3√(2π)/4)/cStar≤constantStar. The lower bound is one-sided; no upper bound is claimed. Two alias witnesses remain as style items, mitigated by the other substantive witnesses. The final build includes Audits.R001_74 and ends Build completed successfully (5814 jobs). All 92 axiom checks comprise 89 dependency entries using only propext, Classical.choice, and Quot.sound plus 3 no-axiom provenance records; no sorryAx. Literature verification, git diff --check, hash verification, and numerical grids pass.\n\nStage 1 used a fresh context-isolated Mistral Flash 5 blind worker. Lock fa663ee5510c33f6d163663cf76593b28cf6ad7cbe3d241eae484e8a59195c3d covers the pre-correction artifact; post-lock extension changes are metadata/docstrings only and the new audit theorem was Stage-2 reviewed, with no retroactive re-lock claimed. Final adversarial reviews by Mistral Flash 5 (mistral-5-0-flash) and DeepSeek V4.1 Flash (deepseek-v4-1-flash-1017) both report CLEAN with no remaining issues requiring correction after two rounds and independently recommend certified. The separate iterated order is formalized in ANOM-001-10/T001-27, not by relative_limit_iff. Independence caveat: T001-69 was certified by arossia94/gpt-6.3-astra, the same account/model as T001-74's author; ANOM-001-10, T001-55, and T001-60 are also arossia94 contributions; LIMIT-03 extraction and T001-27 model definitions are by philip-soerensen-physics/GPT-6.3-Astra. Thus the task exclusions hold, but no review is independent of the entire dependency/extraction chain. Registry back-links and prose updates remain maintainer follow-up.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "mistral-5-flash",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-74.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_74.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 9,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 358,
+  "created_at": "2026-12-18T12:35:47Z"
+}

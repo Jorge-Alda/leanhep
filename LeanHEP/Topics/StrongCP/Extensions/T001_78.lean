@@ -12,9 +12,12 @@ Ai:2024cnp, `reply_to_recents.tex`, lines 84–92 (DEF-02, DEF-03, CLAIM-03).
 
 On a circle of L sites, choose a site j uniformly. The charge increments
 consist of a constant background and a single step at j, compensated so
-that the total winding is k. This defines a positive law within each
-sector. The subsequent Fourier weights of the sectors can be complex.
-We subtract the product of means after this second average, as in T001-68.
+that the total winding is k. The uniform choice defines a positive,
+normalized site measure within each sector, and `avg` preserves
+nonnegativity of functions. Individual charge configurations and the
+subsequent Fourier weights can be signed or complex; no pointwise
+positivity of `charge` is asserted. We subtract the product of means
+after this second average, as in T001-68.
 
 The compensation changes the constant term accompanying the contact
 correlation. We can vary the local amplitude B independently of the mass
@@ -196,6 +199,13 @@ theorem window_realised (B : ℝ) (V : ℂ) {W : ℕ} (hW : 0 < W) (h : W ≤ L)
   simp [S]
 
 /-! ## Two orders of limits
+
+In the generic local-limit statements below, `cutoff_first` excludes
+half-integer twists only (and therefore includes odd roots), while
+`order_comparison` additionally requires ¬ oddRoot. Half-integer twists are
+handled separately by `cutoff_first_half` and `volume_first_half`. This local
+usage differs from `Gapped.regular_iff` (¬ oddRoot), under which half-integer
+twists are regular and `volume_first` applies to them.
 
 The next two definitions are the reduced expressions obtained above.
 For fixed W > 0 we only need L ≥ W. The denominator statements ensure

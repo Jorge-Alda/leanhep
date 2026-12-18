@@ -367,8 +367,11 @@ theorem weighted_threshold_ac (ha : AtEdge μ a) {s : Set ℝ} (has : a ∈ s)
   filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
   rw [average, mul_smul, smul_inv_smul₀ (mass_pos μ a ha ht).ne']
 
-/-- The two densities can be complex. The denominator is eventually
-nonzero even when each rescaled integral tends to zero individually. -/
+/-- The two densities can be complex. In the absolutely continuous case of
+`weighted_threshold_ac`, each rescaled integral tends to zero individually;
+this theorem still gives an eventually nonzero denominator and a finite ratio
+when `q a ≠ 0`. That vanishing clause is not assumed by `threshold_ratio`
+itself. -/
 theorem threshold_ratio {K : Type*} [RCLike K] {p q : ℝ → K} (ha : AtEdge μ a)
     (hp : IntegrableOn p (Set.Ici a) μ) (hq : IntegrableOn q (Set.Ici a) μ)
     (hcp : ContinuousAt p a) (hcq : ContinuousAt q a) (hne : q a ≠ 0) :
@@ -497,7 +500,7 @@ def vacuum_limit_provenance : ProvenanceRecord where
     lineEnd := 88
     latexLabel := some "eq:ZQCD"
   }
-  assumptions := ["Ai:2022htq#ASSUMP-03"]
+  assumptions := ["Ai:2022htq#ASSUMP-03", "Ai:2022htq#ASSUMP-04"]
   signedBy := ⟨"arossia94", "gpt-6.3-astra", .unknown⟩
 
 /-- Only the spectral decomposition in EQ-05 enters the countable model. -/
@@ -517,7 +520,9 @@ def compressed_limit_provenance : ProvenanceRecord where
   signedBy := vacuum_limit_provenance.signedBy
 
 /-- The Borel model replaces the sum over levels by a finite spectral
-measure. We impose integrability, support and noncancellation explicitly. -/
+measure. We impose integrability, support and noncancellation explicitly.
+No countable-completeness or boundary-resolution assumption is inherited;
+those are replaced by `AtEdge`, integrability, continuity, and `q a ≠ 0`. -/
 def threshold_ratio_provenance : ProvenanceRecord where
   registryId := "Ai:2022htq#EQ-06"
   leanDecl := "LeanHEP.Topics.StrongCP.Insertion.threshold_ratio"
@@ -530,6 +535,7 @@ def threshold_ratio_provenance : ProvenanceRecord where
     lineEnd := 110
     latexLabel := some "eq:pathint2"
   }
+  assumptions := []
   signedBy := vacuum_limit_provenance.signedBy
 
 end

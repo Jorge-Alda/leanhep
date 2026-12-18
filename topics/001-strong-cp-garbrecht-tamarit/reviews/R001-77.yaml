@@ -1,0 +1,54 @@
+review_task_id: R001-77
+reviewed_task_id: T001-77
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: |-
+  Blind Mistral Flash 5 Stage-1 back-translation from anonymized Lean only. Write e(θ)=exp(iθ) and πℤ={kπ|k:ℤ}. UpstreamFn_1 U says U preserves inner products; it does not itself assert surjectivity. UpstreamStruct_1 H U P packages H symmetric, U and P inner-product preserving, P²=id, U(P(Ux))=Px, and H(Ux)=U(Hx). UpstreamFn_9 P x means ∃c, P x=c•x and is trivially true at x=0, so explicit nonzero hypotheses are material.
+
+  In the line model, Fn_1 shifts, Fn_2 reflects, Fn_3 is the tight-binding Hamiltonian, Fn_4 a gauge shift, Fn_5 a position gauge, Fn_6 combined gauge/reflection, Fn_7 b the plane wave exp(-ibn), and Fn_8 the energy ε-2t cos(b-a). Thm_1–5 prove phase addition, zero, conjugation, cosine, and exp(ix)^2=1 iff x∈πℤ. Thm_11–14 prove shift/plane-wave eigenvalues, that every shift eigenvector is a scalar multiple of the plane wave (including zero), the Hamiltonian plane-wave energy, and that a NONZERO simultaneous shift/Hamiltonian eigenvector exists iff E=Fn_8. Thm_15 identifies gauge fixed points with shift eigenvectors. Thm_16–20 prove gauge removal of a, inverse gauge, momentum shift b→b-a, and shift/gauge phase commutation. Thm_21–28 prove reflection b→-b, shift/reflect/shift=reflection, reflection a→-a, reflected plane-wave proportionality iff b∈πℤ, combined momentum 2a-b, Hamiltonian commutation, and combined proportionality iff b-a∈πℤ.
+
+  Thm_29–36 prove energy symmetries b→-b and b→2a-b, the difference -4t sin a sin b, energy evenness in b for all b iff t=0 or a∈πℤ, reflection/Hamiltonian commutation under the same condition, the lower bound ε-2t for t≥0, and equality at that bound for t>0 exactly when b-a∈2πℤ. Thm_37–39 prove the gauge/reflection inverse identity, reflection/gauge composition identity for all sequences iff γ∈πℤ, and a package containing the nonzero simultaneous eigenvector condition E=Fn_8 ε t a γ, gauge covariance and shift phases, and reflected gauged-plane-wave proportionality iff γ-a∈πℤ.
+
+  In the finite ZMod M section, [NeZero M] is essential for Fn_14 k=2π*k.val/M. Fn_10 is cyclic shift, Fn_11 reflection, Fn_12 the ring Hamiltonian. Thm_40–45 prove coordinate formulas, Hamiltonian symmetry, and all six structure fields for the Hamiltonian/shift/reflection triple. Fn_13 k is an additive-character vector. Thm_46–55 prove it is nonzero, identify its phase and angle, compute shift/reflection/Hamiltonian eigenvalues, show Fn_14 k∈πℤ iff the character equals its negative, prove reflection commutes with the Hamiltonian when a∈πℤ, and prove reflection fixes the character when Fn_14 k∈πℤ. Thm_56 proves that for a∈πℤ but Fn_14 k∉πℤ, the character is not a reflection eigenvector, reflection maps it to its negative, both have the same Hamiltonian energy, shift phases are opposite, and the characters are orthogonal. Thm_57 proves their sum is nonzero, is a Hamiltonian eigenvector with the common energy, is reflection-fixed, but is not a shift eigenvector because the opposite phases differ. These are particular modes, not a proof of complete spectral decomposition.
+
+  Thm_58–60 prove scaled-operator fixed-point/eigenvalue relations and that the structure/reverse-reflection hypotheses with a nonzero vector force γ∈πℤ. Thm_61 identifies the second coordinate line as the 1-eigenspace of diag(0,1), allowing zero. Thm_62 packages four structure instances for identity and diag(0,1) with phase and swap operators, coordinate eigenspaces, commuting phase operators, and phase action on the first basis vector. Most of this package is discharged by imported upstream theorems whose statements are not shown.
+
+  Hazards: zero vectors make eigenvector predicates vacuous unless explicitly excluded; t=0 gives reflection evenness/commutation for every a, while the minimum characterization requires t>0; M=0 is excluded; roots x∈πℤ give common phase ±1 and are exactly the proportional/fixed cases; k=0 is excluded from Thm_56/57 because its angle is in πℤ. Gauge G_a is invertible with inverse G_{-a}, and G_0=id, C_0=R, F_0=S. Nonzero self-inner products and unequal opposite phases are essential for Thm_57. Inner-product preservation alone does not prove surjectivity. No definite algebraic error is visible from the types alone; imported phase, structure, character, and two-angle lemmas still require source and public-scope verification.
+stage1_sha256: e6d1c3a12d5319ccf87133e6492a2a4c39a6cc29dac33e811b386378dc6420e8
+stage1_locked_at: "2026-12-18T10:49:23Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-18T10:49:26Z"
+edge_cases_tested: "Tested b=π/2 satisfying b∉πℤ and proving wave b≠wave(-b) with equal energies at a=0 and a=π; zero-vector vacuity and the explicit nonzero joint-eigenvector hypotheses; t=0 versus t>0 for the band minimum; M=0 excluded by ringAngle's explicit [NeZero M] guard; operator coincidence when α+β∈2πℤ documented rather than denied. Concrete constrained examples cover a=0, γ=π/2 with energy 1 and a=π/4, γ=π/2 with γ≠a and energy 1−√2; minimum examples give −1 versus 1. The M=4, k=1 grid gives phases ±i, squared norm 4, and cross inner product approximately 0. Also checked πℤ/2πℤ root cases, totalized division, and the decision not to claim a parameter-dependent level crossing."
+summary: |-
+  Fault_found / summary_drift is scoped exclusively to the ORIGINAL frozen signed public prose; no mathematical fault was found, and the corrected Lean extension and audit are explicitly certified. Two prose grounds remain. First, the original contribution summary says “Bounded lattice operators only” and the original module header says “All operators are bounded lattice operators,” although the winding line consists of algebraic maps on ℤ→ℂ with no norm or boundedness asserted. Second, the angles_locked prose omits hv : v≠0 although the zero vector permits arbitrary angles. No overclaimed_status was found: CLAIM-07 remains partially_proved and CLAIM-02 remains extracted.
+
+  An earlier draft listed a third citation issue concerning disp_eq_min_iff. It is withdrawn: that theorem already supports the γ-instance by substituting γ for b, so the citation is not an independent fault. The audit's constrained_min_iff is retained only as an alias documenting the constrained-state bridge through trans_fixed_iff, not as an independent fault witness or as independent mathematical content.
+
+  Corrected T001_77.lean docstrings now preserve independent parameters and the T001-50 distinction, finite-ring-only boundedness, nonzero joint eigenvectors, and definite-parity wording. The section-level [NeZero M] requirement is made explicit in ringAngle's exported signature. The compiling eight-theorem R001_77.lean audit proves nonzero constrained solutions, exact energy values 1 and 1−√2, distinct equal-energy waves under b∉πℤ, definite parity at 0 and π, the constrained minimum bridge, and differently ordered commuting gauge/translation operators with arbitrary joint angles.
+
+  Stage 1 used a fresh context-isolated Mistral Flash 5 blind worker. Lock e6d1c3a12d5319ccf87133e6492a2a4c39a6cc29dac33e811b386378dc6420e8 covers the pre-correction artifact; the ringAngle signature clarification, docstring qualifiers, and new audit theorems were Stage-2 reviewed only, with no retroactive re-lock claimed. Final adversarial reviews by Mistral Flash 5 (mistral-5-0-flash, adversarial-mistral-5-flash) and DeepSeek V4.1 Flash (deepseek-v4-1-flash-1017, adversarial-deepseek-v4-1-flash) both report CLEAN with no remaining issues after five rounds and agree with this prose-only verdict. The reviewed T001-77 author/model exclusions hold. Independence caveat: transitive imports T001-38 and T001-59 and R001-67 include the excluded arossia94 / claude-opus-5-5, so no single review here is independent of the entire dependency chain; this is disclosed rather than overclaimed.
+
+  The final build ends Build completed successfully (6984 jobs). All 73 axiom checks comprise 70 dependency entries using only propext, Classical.choice, and Quot.sound plus 3 no-axiom provenance records; no sorryAx. Literature verification, git diff --check, the exported ringAngle signature check, and numerical grid checks pass. The task-instruction limitation is explicit: no parameter-dependent level crossing was constructed; only fixed degeneracy and definite parity at 0 and π are witnessed. Registry recorded_at/extracted_by attribution, the absent claims.yaml contribution artifact, and the stale boundedness sentence remain maintainer follow-up. Signed manifests and extraction history were preserved, not rewritten. The earlier signed manifest is preserved unchanged; this YAML correction note supersedes its withdrawn citation bullet.
+correction_note: |-
+  Record clarification by philip-soerensen-physics / mistral-5-flash / max at 2026-12-18T12:57:03.126Z. The earlier signed contribution manifest is preserved unchanged as append-only history. Its third citation bullet is withdrawn because disp_eq_min_iff already supports the γ-instance by substitution. The active summary above contains only the two supported prose faults and discloses constrained_min_iff as an alias, not independent witness content.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_77.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_77.constrained_solution_example
+  - LeanHEP.Topics.StrongCP.Audits.R001_77.ring_mixture_example
+  - LeanHEP.Topics.StrongCP.Audits.R001_77.gauge_translation_model
+  - LeanHEP.Topics.StrongCP.Audits.R001_77.definite_parity_at_zero_and_pi
+  - LeanHEP.Topics.StrongCP.Audits.R001_77.degenerate_levels_at_zero_and_pi
+  - LeanHEP.Topics.StrongCP.Audits.R001_77.constrained_min_iff
+  - LeanHEP.Topics.StrongCP.Audits.R001_77.minimum_example
+  - LeanHEP.Topics.StrongCP.Audits.R001_77.constrained_solution_example_pi_four
+reviewer:
+  github: philip-soerensen-physics
+  model: mistral-5-flash
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - claude-opus-5-5
+created_at: "2026-12-18T11:20:11Z"

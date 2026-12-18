@@ -1,0 +1,43 @@
+review_task_id: R001-75
+reviewed_task_id: T001-75
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Blind Mistral Flash 5 Stage-1 back-translation from anonymized Lean only. In the discrete section, UpstreamFn_2 is diagonal evolution exp(-E n*T) in a Hilbert basis with E0≤E n and T≥0. Fn_2 uses half time t/2, Fn_3=exp(E0*t/2), and Fn_4 is rescaled evolution. Fn_1 is the coordinate projection onto the ground eigenspace E n=E0. Thm_1/2 prove the projection and rescaled coordinate formulas. Thm_3 proves norm convergence of rescaled evolution to that projection using dominated convergence and square-summable coordinates. Thm_4 proves the full-time/half-time inner-product identity; Thm_5 computes the rescaled inner product; Thm_6 proves the positive exponential factor cancels in the operator-insertion ratio without cancelling a possibly zero denominator. Thm_7 proves that IF the ground-projected inner product is nonzero, the denominator is eventually nonzero and the ratio tends to the ground-projected operator ratio. Thm_8 proves that nondegeneracy E n=E0→n=0 makes the projection rank one. Thm_9 proves that IF the two ground overlaps have nonzero product, the ratio tends to ⟪e0,O(e0)⟫. Thm_10 evaluates rank-one insertion on basis vectors with nonzero denominator and value 1 at n=0 and 0 otherwise. Thm_11 instantiates zero energy at n=0 and n=1, giving a non-vacuity family. Thm_12 uses U n=n to prove nondegeneracy, orthogonality, rank-one normalization, nonzero excited denominator, zero excited rank-one ratio, zero cross denominator, and excited denominator tending to zero; it does not divide by that cross denominator.
+
+  In the continuous section, Fn_8 μ a means every [a,a+r] with r>0 has positive μ.real measure, an explicit right-support hypothesis. UpstreamFn_3 is the Laplace integral Z(t)=∫_{x≥a}exp(-xt)dμ. Thm_13 gives an interval lower bound and Thm_14 proves Z(t)>0 for t≥0 under right support. Fn_9 is the vector weighted integral and Fn_10 normalizes by Z(t)⁻¹. Thm_15 proves weighted integrability for t≥0. Thm_16 bounds the error from f(a) by a near-point epsilon term plus an exponentially weighted tail. Thm_17 shows that tail is eventually dominated by epsilon*Z(t) under right support. Thm_18 proves the Laplace initial-value theorem Fn_10→f(a) for integrable f continuous at a with right support. Thm_19 adds a set s containing a with μ.restrict s absolutely continuous with respect to volume and proves exp(a*t)•Fn_9→0; this is unnormalized decay and depends on an imported theorem whose statement is not shown. Thm_20 proves an unnormalized ratio of weighted integrals tends to p(a)/q(a) when both functions are integrable and continuous at a, right support holds, and q(a)≠0.
+
+  Fn_11 b is volume restricted to [b,b+1]. Thm_21–25 prove absolute continuity, right support, integrability, the constant-one denominator identity, and strict positivity of the f(x)=x weighted integral on [0,1] for t≥0. Thm_26 is fully concrete on [0,1]: F=∫exp(-xt) and G=∫exp(-xt)x both tend to zero, G(t)>0 and G/G=1 for t≥0, while F/G→∞. The normalized G tends to zero from the right, so its inverse diverges; unnormalized decay, a trivial self-ratio, and a divergent threshold ratio must not be conflated. Thm_27 proves that for a≤b, integration over [b,b+1] is unchanged by lowering the lower limit from b to a. Thm_28 moves the threshold to b=1 and proves eventual nonzero denominator and ratio x/1→1.
+
+  Hazards: ground-projected inner products and ground-overlap products can vanish, so Thm_7/9 are conditional, not unconditional ground dominance. Nondegeneracy is separate from E0≤E n; degenerate ground spaces need the projection form, not rank one. Laplace denominators require right support and t≥0; inverse normalization is invalid where Z=0. Absolute continuity is additional for Thm_19, not a consequence of finite measure. Thm_12 allows a denominator nonzero at every finite t yet tending to zero. Thm_26's F/G→∞ coexists with F→0, G→0, and G/G=1. Thm_28's ratio→1 at b=1 is distinct from Thm_26's divergent [0,1] threshold ratio. No definite algebraic error is visible from the types alone; imported evolution, measure, and dominated-convergence lemmas still require source and public-scope verification.
+stage1_sha256: 19862e3553c340964233767633634fa3f8954cc4ff1a54a3f0edc8c69f6bcf8e
+stage1_locked_at: "2026-12-18T10:28:52Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-18T10:28:55Z"
+edge_cases_tested: "Concrete Failure.levels witnesses cover zero-energy ground ratio 1 and excited ratio 0 with nonzero denominators, an exactly zero mixed denominator, and an excited diagonal denominator that is nonzero at every finite time but tends to zero. Numerical checks on [0,1] give F/G = 2, 2.3922, 2.9114, 4.3226, 8.0215, 16.0000, 32 at t = 0,1,2,4,8,16,32 while G/F tends to zero and G/G = 1 throughout. On [1,2], G/F = 1.5, 1.4180, 1.3435, 1.2313, 1.1247, 1.0625 at t = 0,1,2,4,8,16, approaching 1. Formal negations prove that Lean's naive 1/0 = 0 is not the zero-edge limit and that naive 0/1 = 0 is not the [1,2] threshold limit. Also checked degenerate versus nondegenerate ground spaces, zero ground overlap, missing right support, q(a)=0, absolute continuity versus general threshold hypotheses, and totalized division."
+summary: |-
+  Certified for the Lean artifact. The discrete results preserve the distinction between the full ground projection and the rank-one nondegenerate case, and all ratio limits retain their nonzero ground-overlap hypotheses. The continuous results preserve AtEdge/right-support, integrability, continuity, and q(a)≠0; unnormalized decay, normalized convergence, finite threshold ratios, and divergent zero-edge ratios are kept distinct. Concrete Failure.levels and unit-band witnesses cover zero energy, exact zero mixed denominators, finite-time nonzero denominators tending to zero, and formal negations of the naive zero-threshold values. Numerical unit-interval checks agree with the formal results.
+
+  Amendments to the author-signed T001_75.lean are explicitly named: (1) the threshold_ratio docstring now limits the vanishing-rescaled-integrals clause to the absolutely continuous weighted_threshold_ac case; (2) vacuum_limit_provenance now includes ASSUMP-04; (3) threshold_ratio_provenance makes assumptions := [] explicit and documents the replacement hypotheses. The original arossia94 / gpt-6.3-astra signature is retained and was not re-issued; these amendments are by philip-soerensen-physics / mistral-5-flash.
+
+  Stage 1 used a fresh Mistral Flash 5 blind worker, SHA-256 19862e3553c340964233767633634fa3f8954cc4ff1a54a3f0edc8c69f6bcf8e. Mistral Flash 5 final review reports CLEAN. DeepSeek V4.1 Flash (deepseek-v4-1-flash-1017) completed a post-correction cross-model confirmation recorded in scratch/R001-75-deepseek-review.md with final verdict **CLEAN** at `2026-12-18T10:45:24.462Z`. Independence disclosure: the reviewer authored imported T001-65 and all five claims records, so those checks are self-consistency checks, not independent verification; T001-65 has separate certification R001-65 by Jorge-Alda / gemini-4-neon. The reviewed T001-75 author/model exclusions hold, and model normalization maps the recorded GPT spellings to the same excluded slug.
+
+  A post-edit build ends Build completed successfully (5482 jobs). The axiom log contains 33 depends-on entries with only propext, Classical.choice, and Quot.sound, plus 3 provenance records reporting no axioms; no sorryAx. Literature verification and git diff --check pass. The signed public summary and extraction history were not rewritten; remaining wording and recorded_at history items are flagged for maintainer follow-up.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_75.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_75.zero_energy_diagonal_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_75.cross_denominator_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_75.excited_denominator_tendsto_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_75.zero_edge_naive_ratio_not_zero_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_75.naive_zero_threshold_value_not_limit
+reviewer:
+  github: philip-soerensen-physics
+  model: mistral-5-flash
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-18T10:45:53Z"

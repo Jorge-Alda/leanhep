@@ -1,0 +1,27 @@
+{
+  "id": "20261218T114712Z_philip-soerensen-physics_R001-76_064ef9",
+  "task_id": "R001-76",
+  "reviewed_task_id": "T001-76",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-76] Certified after same-PR provenance corrections; the original findings are preserved and named rather than hidden. First-round Mistral Flash 5 and DeepSeek V4.1 Flash reviews found the positive-L mathematics, six audit witnesses, public prose, and extracted claim statuses sound, but identified empty registry links in the original local provenance records. The corrections now (1) add Ai:2024vfa#ASSUMP-06/07 to traceProvenance, (2) add Ai:2024vfa#ASSUMP-08 and LIMIT-01/03 to the EQ-11 record, (3) add a point-of-use smeared_orthogonality docstring distinguishing normalizable circle Parseval from EQ-11's nonnormalizable gauge-field 2πδ overlap, and (4) add claim06Provenance with Ai:2024cnp#ASSUMP-08/09. The CLAIM-06 signedBy field identifies the original declaration author; its docstring explicitly attributes the metadata addition to philip-soerensen-physics / mistral-5-flash / max. Existing signatures, the signed contribution manifest, and extraction history were not rewritten. No theorem statement or proof changed, and no summary_drift or overclaimed_status was found.\n\nThe six compiling audit theorems prove the totalized frequency/mode behavior for L≤0, failure of trace surjectivity at L=0, failure of orthonormality on the zero interval, a concrete positive-L Bloch eigenstate with energy (π/2)², and a nonzero interior density-window value. They support certification and its explicit L>0 scope boundaries. The final build includes Audits.R001_76 and ends Build completed successfully (6192 jobs). All 64 axiom checks comprise 61 dependency entries using only propext, Classical.choice, and Quot.sound plus 3 no-axiom provenance records; no sorryAx. Literature verification, git diff --check, and numerical grids pass, including irrational-angle and unitary checks.\n\nStage 1 used a fresh context-isolated Mistral Flash 5 blind worker. Lock 5d4a49c00dd4d39fe8f9806e2c4d73bb3daf6e2f6b8a129b8c30a45c796ed44a covers the pre-correction artifact; post-lock changes are provenance/docstring metadata only and were reviewed at Stage 2, with no retroactive re-lock claimed. Final adversarial reviews by Mistral Flash 5 (mistral-5-0-flash) and DeepSeek V4.1 Flash (deepseek-v4-1-flash-1017) both report CLEAN with no remaining issues requiring correction after two rounds and independently recommend certified, following R001-75. Independence caveat: the primary reviewer authored imported T001-66 and the claims extraction, so those are self-consistency checks from the primary reviewer's perspective; T001-66 has separate certification R001-66 by Jorge-Alda / gemini-4-neon. The reviewed T001-76 author/model exclusions hold. Residual schema/style suggestions are maintainer follow-up, not blocking defects.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "mistral-5-flash",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-76.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_76.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 6,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 356,
+  "created_at": "2026-12-18T11:47:12Z"
+}

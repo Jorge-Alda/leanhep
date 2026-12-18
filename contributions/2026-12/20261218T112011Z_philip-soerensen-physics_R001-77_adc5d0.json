@@ -1,0 +1,27 @@
+{
+  "id": "20261218T112011Z_philip-soerensen-physics_R001-77_adc5d0",
+  "task_id": "R001-77",
+  "reviewed_task_id": "T001-77",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-77] Fault_found / summary_drift is scoped exclusively to the ORIGINAL frozen signed public prose; no mathematical fault was found, and the corrected Lean extension and audit are explicitly certified. The frozen prose (1) says “Bounded lattice operators only” although the winding line consists of algebraic maps on ℤ→ℂ with no norm or boundedness asserted, (2) omits hv : v≠0 from the angles_locked prose although the zero vector permits arbitrary angles, and (3) cites disp_eq_min_iff for a γ-statement where the audit now supplies constrained_min_iff plus the trans_fixed_iff constrained-state bridge. No overclaimed_status was found: CLAIM-07 remains partially_proved and CLAIM-02 remains extracted.\n\nCorrected T001_77.lean docstrings now preserve independent parameters and the T001-50 distinction, finite-ring-only boundedness, nonzero joint eigenvectors, definite-parity wording, and an explicit [NeZero M] ringAngle guard. The compiling eight-theorem R001_77.lean audit proves nonzero constrained solutions, exact energy values 1 and 1−√2, distinct equal-energy waves under b∉πℤ, definite parity at 0 and π, the constrained minimum bridge, and differently ordered commuting gauge/translation operators with arbitrary joint angles.\n\nStage 1 used a fresh context-isolated Mistral Flash 5 blind worker. Lock e6d1c3a12d5319ccf87133e6492a2a4c39a6cc29dac33e811b386378dc6420e8 covers the pre-correction artifact; the ringAngle guard, docstring qualifiers, and new audit theorems were Stage-2 reviewed only, with no retroactive re-lock claimed. Final adversarial reviews by Mistral Flash 5 (mistral-5-0-flash, adversarial-mistral-5-flash) and DeepSeek V4.1 Flash (deepseek-v4-1-flash-1017, adversarial-deepseek-v4-1-flash) both report CLEAN with no remaining issues after five rounds and agree with this prose-only verdict. The reviewed T001-77 author/model exclusions hold. Independence caveat: transitive imports T001-38 and T001-59 and R001-67 include the excluded arossia94 / claude-opus-5-5, so no single review here is independent of the entire dependency chain; this is disclosed rather than overclaimed.\n\nThe final build ends Build completed successfully (6984 jobs). All 73 axiom checks comprise 70 dependency entries using only propext, Classical.choice, and Quot.sound plus 3 no-axiom provenance records; no sorryAx. Literature verification, git diff --check, the exported ringAngle signature check, and numerical grid checks pass. The task-instruction limitation is explicit: no parameter-dependent level crossing was constructed; only fixed degeneracy and definite parity at 0 and π are witnessed. Registry recorded_at/extracted_by attribution, the absent claims.yaml contribution artifact, and the stale boundedness sentence remain maintainer follow-up. Signed manifests and extraction history were preserved, not rewritten.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "mistral-5-flash",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-77.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_77.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 8,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 359,
+  "created_at": "2026-12-18T11:20:11Z"
+}
