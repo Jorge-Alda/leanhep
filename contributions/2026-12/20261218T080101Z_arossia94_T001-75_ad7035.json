@@ -1,0 +1,25 @@
+{
+  "id": "20261218T080101Z_arossia94_T001-75_ad7035",
+  "task_id": "T001-75",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "In a countable energy basis, rescaled evolution converges strongly to the ground projection without a gap. For a bounded insertion and nonorthogonal ground components the normalized ratio converges to the compressed matrix element divided by their overlap. A simple ground state and nonzero overlaps give the vacuum value. Examples distinguish degeneracy, excited-state limits and exact denominator zeros. For a finite Borel measure with mass in every right neighbourhood of a, integrable densities continuous at a give the ratio p(a)/q(a) when q(a) ≠ 0, even when both rescaled integrals vanish. Uniform intervals test q(a) = 0 and missing edge support. No field-eigenstate path integral is assumed.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_75.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 28,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 324,
+  "created_at": "2026-12-18T08:01:01Z"
+}
