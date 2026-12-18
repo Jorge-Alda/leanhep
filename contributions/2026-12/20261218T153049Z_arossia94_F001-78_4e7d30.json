@@ -1,0 +1,25 @@
+{
+  "id": "20261218T153049Z_arossia94_F001-78_4e7d30",
+  "task_id": "F001-78",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "F001-78 corrects the T001-78 summary and the notes on Ai:2024cnp DEF-02, DEF-03 and CLAIM-03. Within each winding sector the uniform site measure on L > 0 sites is positive and normalized. The charge increments can have either sign. For B ≥ 0 the connected kernel uses a second average with complex sector weights of nonzero total weight. For m > 0 and a fixed window of W > 0 sites containing the insertion, taking the sector sum first gives local B and global c = 1/(4π²m) off the half-integers, including nontrivial odd-order roots of the twist phase. Taking volume first gives local B and global zero away from those odd roots, including at the half-integers. Both formulas apply away from the union. At a half-integer the sector-first local limit is B + W times the nonzero halfCoefficient(m,0), and the real part of the inner global limit tends to negative infinity with L. At a nontrivial odd-order root neither volume-first iterated limit exists for W > 0. These statements concern the periodic lattice model.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_78.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 28,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 367,
+  "created_at": "2026-12-18T15:30:49Z"
+}
