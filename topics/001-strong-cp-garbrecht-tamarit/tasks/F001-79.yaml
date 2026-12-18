@@ -1,0 +1,19 @@
+id: F001-79
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-79
+triggered_by_review: R001-79
+title: "Fix `summary_drift` discovered in `T001-79` (review `R001-79`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 395
+depends_on:
+  - R001-79
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_79.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-79` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-79.yaml`).
+  Reviewer finding: The public summary overstates the half-twist classification. The lower-side fast theorem requires N/beta to tend to zero. For any positive mass and any slope 0<s<=1/(4 pi m), N=floor(s beta) grows faster than sqrt(beta) and satisfies neither fast theorem. The upper regime is proved when N/beta is eventually bounded below by a constant strictly greater than 1/(4 pi m). T001-79 leaves sharpness and the behavior at the threshold open. The fixed-window shift and the t=1/3 local nonconvergence also require a positive-length window containing zero. On [0,0] the local observable equals the contact term at every beta. The 80 original theorem and lemma declarations passed the kernel axiom check.
+  Verify locally with `./leanhep-cli verify --task F001-79` and submit with `./leanhep-cli submit F001-79`.
