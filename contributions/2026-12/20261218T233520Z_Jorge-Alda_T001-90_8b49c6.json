@@ -1,0 +1,25 @@
+{
+  "id": "20261218T233520Z_Jorge-Alda_T001-90_8b49c6",
+  "task_id": "T001-90",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "literature",
+  "status": "complete",
+  "summary": "Extracted 40 SHA-256-verified literature items (8 assumptions, 6 validity limits, 3 definitions, 19 equations, 4 claims) from Ai:2020ptm (CPlimits.tex) covering the dilute instanton gas fermion correlator and order-of-limits equations, cluster-decomposition convolution and Bessel solution plus index-theorem chiral condensate derivations, and finite-subvolume cluster factorization and topological susceptibility, with blind mathematical audit notes.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 0,
+    "literature_items_extracted": 56,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 413,
+  "created_at": "2026-12-18T23:35:20Z"
+}

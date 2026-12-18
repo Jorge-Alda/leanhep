@@ -1,4 +1,1398 @@
 inspire_key: "Ai:2020ptm"
 arxiv_eprint: 2001.07152v5
 title: Consequences of the order of the limit of infinite spacetime volume and the sum over topological sectors for CP violation in the strong interactions
-items: []
+items:
+  - id: "Ai:2020ptm#ASSUMP-01"
+    kind: assumption
+    title: Dilute-gas factorization of fermion and gauge-ghost determinants
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1038
+      line_end: 1049
+      latex_label: "eq:detDirac"
+      snippet_sha256: 460143aaa675c71d63a33b5ae3ba2eb5ea6923ec76c072b457a0459773c8d703
+    latex_verbatim: |-
+      In order to count these fluctuations for the trivial background one time
+      and one time only, instead of Eq.~\eqref{eq:Diracdetgeneralnaive}, the correct contribution is
+      \begin{align}\label{eq:detDirac}
+           \det ({\rm i}\slashed D-m{\rm e}^{{\rm i}\alpha\gamma^5})_{n,\bar{n}}&= \det ({\rm i}\slashed \partial-m{\rm e}^{{\rm i}\alpha\gamma^5})\left(\left. \frac{\det ({\rm i}\slashed D-m{\rm e}^{{\rm i}\alpha\gamma^5})}{\det ({\rm i}\slashed \partial-m{\rm e}^{{\rm i}\alpha\gamma^5})}\right|_{\eta=1}\right)^n\left(\left. \frac{\det ({\rm i}\slashed D-m{\rm e}^{{\rm i}\alpha\gamma^5})}{\det ({\rm i}\slashed \partial-m{\rm e}^{{\rm i}\alpha\gamma^5})}\right|_{\eta=-1}\right)^{\bar n}\notag\\
+           &=\left.|\det (-\slashed \partial^{\rm E}-m{\rm e}^{{\rm i}\alpha\gamma^5})|\right|_{T^{\rm E}\rightarrow \ic T}\,{\rm e}^{-{\rm i}(\bar n-n)\alpha}(-\Theta)^{\bar n+n}\,,
+      \end{align}
+      which can be seen to follow formally from  Eq.~\eqref{eq:proptotal} and
+      where we have used Eqs.~\eqref{eq:detDiractrivial},~\eqref{eq:detrotation},~\eqref{eq:MinkowskiDet} and the fact that $\Theta$ is independent of the winding number $\eta$. Similarly for the functional determinant of the gauge and ghost fields, we have
+      \begin{align}
+          {\det}^\prime_{\bar{A}_{n,\bar n}}={\det}_{\bar{A}=0} \left(\frac{{\det}^\prime_{\bar A}}{{\det}_{\bar{A}=0}}\right)^{n+\bar n}\,,
+      \end{align}
+      where $\bar{A}$ denotes the background gauge-field configuration and a prime on the determinant indicates that factors from zero eigenvalues have been deleted. Here ${\det}_A$ represents the functional determinant of the gauge and ghost fields in the one-instanton backgrounds. We have used  that the determinants for $\eta=1$ and $\eta=-1$ are identical, as can be seen to follow from the fact that the instanton and anti-instanton backgrounds are related by parity conjugation.
+    mathematical_summary: "Assumes multi-(anti-)instanton Dirac and gauge-ghost fluctuation determinants factorize into the trivial-background determinant times single-(anti-)instanton determinant ratios raised to n and nbar, giving (-Theta)^{nbar+n} exp(-i(nbar - n)alpha) for fermions (with winding-independent Theta) and (det'_Abar / det_{Abar=0})^{n+nbar} for gauge and ghost fields (equal for eta = +1 and eta = -1 by parity)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:07Z"
+    notes: "Also relies on analytic continuation of the Minkowski time interval T^E -> iT and renormalization of functional determinants (L960-L973, L1080)."
+  - id: "Ai:2020ptm#ASSUMP-02"
+    kind: assumption
+    title: Collective-coordinate averaging of zero-mode overlap and non-coincident centres
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1125
+      line_end: 1131
+      latex_label: "eq:hav"
+      snippet_sha256: 1ae2dcca8f6e5da610aa9cd9d1fb101b88b44b079a296c65ea9a8ae7621039c9
+    latex_verbatim: |-
+      Note though that this function
+      is independent of $VT$ as we take this spacetime volume to infinity. The overlap integral $h(x,x')$ as defined above depends on other collective coordinates of the instanton, e.g. the scale $\rho$. As such, insertions of $h(x,x')$ do not factor out of the integration over the collective coordinates. We choose then to approximate $h(x,x')$ by its average over the collective coordinates, defined as
+      \begin{align}
+      \label{eq:hav}
+       \bar h(x,x')\equiv\frac{\int d\Omega \,h(x,x')}{\int d\Omega}.
+      \end{align}
+      This approximation allows to carry out all spacetime integrals over the instanton locations and collective coordinates. Neglecting contributions for which two or more of these locations coincide, the result is
+    mathematical_summary: "Replaces the collective-coordinate-dependent zero-mode overlap h(x,x') with its average hbar(x,x') = (int dOmega h(x,x'))/(int dOmega) so spacetime and collective-coordinate integrals factorize, and neglects configurations where two or more (anti-)instanton centres coincide."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:07Z"
+    notes: "Exact factorization requires h(x,x') independent of scale rho and gauge orientation; averaging discards correlations between h(x,x') and the collective-coordinate weight J*Theta*varpi*exp(-S_E)."
+  - id: "Ai:2020ptm#ASSUMP-03"
+    kind: assumption
+    title: "Boundary conditions at infinity dictate taking VT -> infty before summing Delta n"
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1171
+      line_end: 1180
+      latex_label: null
+      snippet_sha256: efb8dc3663c6fea51fa4670bcac47ed59897128b3867c288e1870309d7a7e3ac
+    latex_verbatim: |-
+      For an infinite spacetime volume, in order to have saddle points with finite action,
+      one should impose on the path integral boundary conditions with vanishing physical fields at infinity~\cite{Coleman:1985rnk}. This is a standard procedure. As we will see in Section~\ref{subsec:summation}, its correct implementation turns out however to be decisive for the calculation of correlation functions, in particular when $\alpha+\theta\not=0$. We therefore consider here some aspects of boundary conditions in the present context of the saddle point expansion around instantons.
+
+      In order to appreciate the necessity of using boundary conditions at infinity, we consider in contrast how we would need to proceed when restricting the path integral to a finite region of spacetime. Fixing the boundary conditions up to gauge transformations on its finite surface, which is homeomorphic  to a three sphere, leads to the quantization of topological sectors.  However, while this is the procedure that would lead to the conclusion that $CP$ violation is present in the strong interactions (see Section~\ref{subsec:summation}), there is no physical principle that would allow for only considering a single boundary configuration, for example the vanishing configuration, for the physical fields around a finite spacetime volume. This matter is reviewed in Section~\ref{sec:schroedinger}, where we argue instead that one should sample over a weighted range of boundary conditions that can theoretically be obtained by projecting the Schrödinger wave functional on field eigenstates. Practically, in the presence of interactions, the wave functional is not known in most of its details but yet some essential properties may be inferred. In the present case, this feature is the vacuum angle $\theta$.
+
+      Now, when sampling over a range of boundary conditions, the winding number is no longer restricted to integer values, such that it may not be clear why $\theta$ should behave as an angular variable. However, since the wave functional is not known in detail, the only practicable way of evaluating the path integral again goes via taking the boundaries to infinity. Then, even for a continuum of boundary conditions weighted by the wave functional, the only saddle points of the Euclidean action occur for vanishing physical field configurations, for which the winding number again takes integer values. We note that taking the volume of Euclidean spacetime to infinity projects on the lowest accessible energy eigenstate. (After all, given that only vanishing physical fields on the boundary at infinity lead to saddle points, it should be clear that in this approximation we cannot calculate correlation functions for different states, so that this projection does not amount to an additional restriction.)  Nonetheless, the configurations of fixed $\Delta n$ do not change the vacuum angle $\theta$ such that this quantum number of the vacuum state remains conserved also in the limit of an infinite spacetime volume.
+
+      Another point of view on the boundary conditions on finite spacetime volumes is to leave these open and to integrate out the fluctuations over the remainder of spacetime. We carry this out in Section~\ref{sec:CDC1} and~\ref{sec:CDC}, where it is seen that $CP$ phases from the two partitions of spacetime cancel. This means that after all the boundary condition imposed on the remainder at infinity remains relevant.
+
+      From these considerations, we conclude that when using the saddle point expansion to compute path integrals in the presence of gauge theory instantons---there appear to be no viable alternatives as far as analytical approximations are concerned---the boundary conditions should be given by vanishing physical fields, and for consistency these should be imposed at spacetime infinity. In the following subsection, we show that this has material consequences for the question of $CP$ violation in the strong interactions.
+    mathematical_summary: "Assumes that finite saddle-point Euclidean action forces vanishing physical fields on the S^3 boundary at infinity, so integer topological sectors Delta n are defined only in infinite spacetime volume, mandating the order of limits lim_{N->infty} lim_{VT->infty}."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:07Z"
+    notes: "This physical boundary-condition principle is the sole justification for choosing lim_N lim_{VT} over lim_{VT} lim_N; the paper acknowledges that on a finite boundary one would instead have to integrate over wave-functional-weighted non-pure-gauge boundary conditions."
+  - id: "Ai:2020ptm#ASSUMP-04"
+    kind: assumption
+    title: "Minkowski time-contour regulator T^E -> i exp(-i0^+) T and generic-angle continuation"
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1219
+      line_end: 1224
+      latex_label: null
+      snippet_sha256: 7ef966601322a8938b78312e72168d18b13d750443f619d8ec89e333f95fefcc
+    latex_verbatim: |-
+      In regards to the limit of infinite spacetime volume,in Eq.~\eqref{correlation:effective} we have used the result $\lim_{x\to\infty}I_{\Delta n}({\rm i} x \,{\rm e}^{-{\rm i} 0^+})/I_{\Delta n^\prime}({\rm i}x \,{\rm e}^{-{\rm i} 0^+})=1$. The factor ${\rm e}^{-{\rm i}0^+}$ is due to the rotation $T^\E\rightarrow {\rm i}{\rm e}^{-{\rm i} 0^+} T$ so that the Jacobian $J$ actually contains a factor of ${\rm i}{\rm e}^{-{\rm i}0^+}$. The limit however also holds
+      for real positive arguments in the modified Bessel functions such that the steps presented here can also be applied in Euclidean space.
+      With the leading asymptotic behaviour of the modified Bessel functions then being independent of $\Delta n$, the remaining terms with exponents of $\Delta n$ in Eqs.~(\ref{correlation:sum}) and~(\ref{Z:Delta:n}) lead to a geometric series that cancel between numerator and denominator. For some values where $(\alpha+\theta) = 2\pi q$, with $q$ a rational number, there occur partial sums in the numerator and denominator where the geometric series evaluate to zero. In this case it is not appropriate to proceed by going beyond the leading asymptotic behaviour of the modified Bessel functions, which is suppressed by an extra power of $\kappa VT$ (cf. Eq.~(\ref{eq:Inas2})). For each sector $\Delta n$, this corresponds to an arbitrarily small (as $VT\to\infty$) correction
+      to the leading contribution and therefore cannot be reliably calculated in any approximation. Rather, the problematic partial sums should be dealt with by taking $VT\to \infty$ first for general $(\alpha+\theta)$ and then taking the limit of the problematic rational value for the ratio of the partial sums. Around that rational value, there is always a neighbourhood where the partial sum is well defined using
+      the leading asymptotic behaviour of the modified Bessel functions, such that the limit for the ratio of the partial sums indeed exists. Another point to note is that the fermion determinant included in $\kappa$ contains a leading factor $m$ that
+      cancels with the explicit occurrence of $m^{-1}$ in the final expression in Eq.~\eqref{correlation:effective}, leading to a finite nonperturbative correction even in the massless limit.
+    mathematical_summary: "Introduces the time-rotation regulator T^E -> i exp(-i0^+) T so I_{Delta n}(i x exp(-i0^+))/I_{Delta n'}(i x exp(-i0^+)) -> 1 as x -> infty, and prescribes taking VT -> infty at generic (alpha + theta) before approaching rational angles where the partial phase sum vanishes."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:08Z"
+    notes: "Blind math audit findings: (1) Without the regulator on the pure imaginary axis z = ix, I_{Delta n +/- 1}(ix)/I_{Delta n}(ix) oscillates with infinitely many poles and does not converge; (2) reversing the Stokes-line regulator to exp(+i0^+) (Re z < 0) flips I_{Delta n +/- 1}/I_{Delta n} -> -1 and reverses the sign of the instanton correction in Eq. (correlation:effective); (3) the exact zero locus of S_N(phi) = sum_{|k|<=N} (-1)^k exp(i k phi) is phi/pi = p/q in lowest terms with BOTH p and q odd and q >= 3 (occurring at every N with q | (2N+1)), where taking VT -> infty directly yields an O(1/z) jump +(2 kappa hbar / m) cot(phi/2) gamma^5 exp(-i alpha gamma^5) and causes lim_{N->infty} to diverge."
+  - id: "Ai:2020ptm#ASSUMP-05"
+    kind: assumption
+    title: Subvolume path-integral factorization and additive integer winding numbers
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1718
+      line_end: 1736
+      latex_label: "eq:ftheta"
+      snippet_sha256: b26e91bd7d5d685b7aea3b2eaf37fbbc2a946c602d119e06e65b6fdd8d9399c1
+    latex_verbatim: |-
+      Next, we divide the volume of the spacetime as $\Omega=\Omega_1\cup\Omega_2$ according to Figure~\ref{fig:locality}.
+      Accordingly, the winding numbers behave additively $\Delta n(\Omega)=\Delta n_1(\Omega_1)+\Delta n_2(\Omega_2)$. Now suppose we consider a local operator ${\cal O}_1$ whose spacetime arguments are restricted to lie within $\Omega_1$.
+      Then, we can separate off the contribution from $\Omega_2$ as
+      \begin{align}\label{eq:O1}
+       \langle {\cal O}_1\rangle_\Omega= \lim_{N_2\to\infty \atop N_2\in \mathbbm N}
+       \lim_{N_1\to\infty \atop N_1\in \mathbbm N} \lim_{\Omega\to\infty}\frac{\sum\limits_{\Delta n_1=-N_1}^{N_1}\sum\limits_{\Delta n_2=-N_2}^{N_2} \!\!\!\! f(\Delta n_1+\Delta n_2)\int\limits_{\Delta n_1} {\cal D}\phi\,{\cal O}_1\,{\rm e}^{-S_{\Omega_1}[\phi]}\int\limits_{\Delta n_2} {\cal D}\phi\,{\rm e}^{-S_{\Omega_2}[\phi]}}{\sum\limits_{\Delta n_1=-N_1}^{N_1}\sum\limits_{\Delta n_2=-N_2}^{N_2} \!\!\!\! f(\Delta n_1+\Delta n_2)\int\limits_{\Delta n_1} {\cal D}\phi\,{\rm e}^{-S_{\Omega_1}[\phi]}\int\limits_{\Delta n_2} {\cal D}\phi\,{\rm e}^{-S_{\Omega_2}[\phi]}}
+      \,.
+      \end{align}
+      We note that for this partition, $\Delta n_{1,2}$ cannot strictly be assumed to
+      be integers because the field configurations at the boundary between the two subvolumes do not give rise to topologically conserved winding numbers
+      within each of $\Omega_{1,2}$. We proceed nonetheless, taking above expression
+      as a suitable approximation for sparse populations of instantons.
+
+
+      Independence of $\langle {\cal O}_1\rangle_\Omega$ from the fluctuations in $\Omega_2$ is achieved if both the numerator and the denominator factorize into contributions that separately depend on $\Delta n_1$, $\Omega_1$ and  $\Delta n_2$, $\Omega_2$, respectively. Then the fluctuations within the volume $\Omega_2$ cancel. For this to occur, without using particular properties of the path integral factors to this end, $f(\Delta n)$ needs to satisfy the following functional relation:
+      \begin{align}
+      \label{eq:ftheta}
+       f(\Delta n_1+\Delta n_2)=f(\Delta n_1)f(\Delta n_2)\Rightarrow f(\Delta n)={\rm e}^{{\rm i} \Delta n \theta}\,.
+      \end{align}
+    mathematical_summary: "Splits Omega = Omega_1 union Omega_2 with additive integer charges Delta n = Delta n_1 + Delta n_2 and factorizes the path integral across Omega_1 and Omega_2; demands independent cancellation of Omega_2 factors to deduce f(Delta n_1 + Delta n_2) = f(Delta n_1) f(Delta n_2) => f(Delta n) = exp(i Delta n theta)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:08Z"
+    notes: "Text explicitly notes Delta n_{1,2} are not strictly quantized on the interior boundary between Omega_1 and Omega_2, treating integer additivity as a sparse-instanton approximation. Mathematically, f(a+b)=f(a)f(b) on Z gives f(n)=c^n for any nonzero complex c; restricting to a pure phase exp(i n theta) additionally assumes |f(1)| = 1."
+  - id: "Ai:2020ptm#ASSUMP-06"
+    kind: assumption
+    title: Index-theorem phase isolation and parity symmetry of real-mass sector weights
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1772
+      line_end: 1790
+      latex_label: "eq:parity"
+      snippet_sha256: 9503fba0f9e1d49cfd76f430ed576156131cff7d25df3cf96daa94d19debe5cc
+    latex_verbatim: |-
+      First, we isolate the possible complex phases in $g_{\Delta n}(\Omega)$. The latter can be understood in terms of fluctuation determinants of gauge fields and fermions about a gauge field background with topological charge ${\Delta n}$, where we do not assume here a construction from a dilute gas of instantons and anti-instantons. The Euclidean gauge determinants  are real, while the fermion fluctuation determinants pick up a phase from unpaired right-handed and left-handed zero modes of the massless Dirac operator. Indeed, as discussed in  Section~\ref{sec:cplx:mass:Eucl}, eigenvalues of the massive Dirac operator come in pairs with mutually conjugate eigenvalues (see Eq.~\eqref{sec:cplx:mass:Eucl}) whose product is always real; this applies to arbitrary backgrounds, not just for $\Delta n=\pm1$). The Atiyah-Singer index theorem relates the topological charge $\Delta n$ to the difference in the number of left-handed and right-handed zero modes. This implies that the product of the fermionic fluctuation determinants for the flavours $j=1,\dots,N_f$ with complex masses
+      \begin{align}\label{eq:mathfrakm}
+      m_j {\rm e}^{\ic \alpha_j\gamma_5}=m_j {\rm e}^{\ic \alpha_j}P_{\rm R}+m_j {\rm e}^{-\ic \alpha_j}P_{\rm L}\equiv \mathfrak{m}P_{\rm R}+\mathfrak{m}^* P_{\rm L}
+      \end{align}
+      in a sector with fixed $\Delta n$ carries a phase given by ${\Delta n}\,\bar\alpha$, with $\bar\alpha$ defined as in Eq.~\eqref{eq:alphabar}.
+      Therefore we can write
+      \begin{align}\label{eq:Zgtilde}
+       g_{\Delta n}(\Omega)= {\rm e}^{{\rm i}{\Delta n}\bar \alpha}\tilde g_{\Delta n}(\Omega), \quad \tilde g_{\Delta n}(\Omega)\in\mathbb{R}.
+      \end{align}
+      The requirement of cluster decomposition as in Eq.~\eqref{eq:clusterZ}, together with Eq.~\eqref{eq:Ztheta} and Eq.~\eqref{eq:Zgtilde} implies now
+      \begin{align}\label{eq:clustertilde}
+       \tilde g_{{\Delta n}}(\Omega_1+\Omega_2)=\sum_{{\Delta n}_1=-\infty}^\infty\tilde g_{{\Delta n}_1}(\Omega_1) \tilde g_{{\Delta n}-{\Delta n}_1}(\Omega_2).
+      \end{align}
+
+
+      {Next}, we  assume that, as in standard instanton calculations, parity relates the sectors of opposite charges $\pm {\Delta n}$. The functions $\tilde g_{\Delta n}(\Omega)$ capture the fluctuation determinants for real fermion masses, since when $\alpha_i=0$ one has $g_{\Delta n}(\Omega)|_{\alpha_i\rightarrow0}=\tilde g_{\Delta n}(\Omega)$ (see \eqref{eq:Zgtilde}). But for real fermion masses parity is conserved, so that
+      \begin{align}\label{eq:parity}
+       \tilde g_{-{\Delta n}}(\Omega)=\tilde g_{{\Delta n}}(\Omega).
+      \end{align}
+    mathematical_summary: "Uses the Atiyah-Singer index theorem and complex-conjugate pairing of nonzero Dirac eigenvalues to isolate g_{Delta n}(Omega) = exp(i Delta n alphabar) gtilde_{Delta n}(Omega) with gtilde_{Delta n}(Omega) real (yielding Z_{Delta n}(Omega) = exp(i Delta n (theta + alphabar)) gtilde_{Delta n}(Omega) via eq:Ztheta), and invokes parity conservation for real masses (alpha_i = 0) to require gtilde_{-Delta n}(Omega) = gtilde_{Delta n}(Omega)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:09Z"
+    notes: "Assumes Euclidean gauge determinants are real and parity-even, and that chiral phases enter g_{Delta n} exclusively through the unpaired zero modes counted by Delta n."
+  - id: "Ai:2020ptm#ASSUMP-07"
+    kind: assumption
+    title: "Zero-volume convolution idempotence and power-series ansatz gtilde_{Delta n}(Omega) = Omega^{|Delta n|} f_{|Delta n|}(Omega^2)"
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1791
+      line_end: 1803
+      latex_label: "eq:Ansatz"
+      snippet_sha256: bc3e0e8625468e0a42e5a9956699ab252918d8263addb9e5d9a11b1dd14fd620
+    latex_verbatim: |-
+      In order to find a solution for {$\tilde g_{\Delta n}(\Omega)$ that complies with cluster decomposition through satisfying Eq.~(\ref{eq:clustertilde})}, we consider first the limiting case $\Omega_1=\Omega_2=0$ that implies
+      \begin{align}\label{eq:cond0}
+       \tilde g_{\Delta n}(0)=\sum_{{\Delta n}_1=-\infty}^\infty \tilde{g}_{{\Delta n}_1}(0) \tilde{g}_{{\Delta n}-{\Delta n}_1}(0)\Rightarrow \tilde{g}_{{\Delta n}}(0) = \delta_{{\Delta n} 0}.
+      \end{align}
+      This brings us to the following ansatz:
+      \begin{align}
+      \label{eq:Ansatz}
+       \tilde g_{\Delta n}(\Omega)=\tilde g_{|{\Delta n}|}(\Omega)=\Omega^{|{\Delta n}|} f_{|{\Delta n}|}(\Omega^2), \quad f_{|{\Delta n}|}(0)\neq0.
+      \end{align}
+      The dependence on $|{\Delta n}|$ follows from the parity constraint~(\ref{eq:parity}), while factoring out $\Omega^{|{\Delta n}|}$ guarantees that condition~\eqref{eq:cond0} is met. The latter condition implies now
+      \begin{align}
+       f_0(0)=1.
+      \end{align}
+    mathematical_summary: "Infers gtilde_{Delta n}(0) = delta_{Delta n, 0} from discrete convolution idempotence at Omega = 0, and imposes the ansatz gtilde_{Delta n}(Omega) = Omega^{|Delta n|} f_{|Delta n|}(Omega^2) with f_{|Delta n|}(0) != 0 and f_0(0) = 1 (together with implicit term-by-term differentiability of the infinite sum and real analyticity in Omega)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:09Z"
+    notes: "Blind math audit uncovers three major gaps: (1) Idempotence c = c * c does NOT uniquely force c_k = delta_{k,0}: counterexamples include c == 0 and the uncountable l^2 family c_0 = a/pi, c_k = sin(k a)/(pi k) for 0 < a < pi (uniqueness requires e.g. c in l^1(Z) \\ {0}); (2) the complete l^1 continuous-in-Omega real even solution space to convolution with gtilde_k(0)=delta_{k,0} is the Fourier transform of exp(Omega (a_0 + 2 sum_{m>=1} a_m cos(m phi))), so Ansatz (eq:Ansatz) circularly excludes all exponential rescalings exp(a_0 Omega) I_k(2 beta Omega) and all higher harmonics a_m != 0 (m >= 2); (3) term-by-term differentiation of the infinite sum at Omega_1 = 0 requires a dominating bound, and passing from the Taylor series to gtilde_k = I_k requires real analyticity (vanishing Taylor remainder), not mere C^infty smoothness."
+  - id: "Ai:2020ptm#ASSUMP-08"
+    kind: assumption
+    title: "Dependence of Bessel scale beta solely on squared quark mass moduli m_k m_k^*"
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1858
+      line_end: 1862
+      latex_label: "eq:Znumm0"
+      snippet_sha256: 585742277631282d859e273ff0afab899f894ab99b8bc2a516809272aee56147
+    latex_verbatim: |-
+      To derive the fermion correlation functions, we note that  $\beta$ can still depend on the masses of the quarks.
+      As discussed earlier $\tilde g_{\Delta n}$ is real, and corresponds to the powers of $m_k=\sqrt{\mathfrak{m}_k\mathfrak{m}^*_k}$ coming from the zero modes plus contributions from nonzero modes of the massless Dirac operator to the product of fermion determinants. As discussed earlier, these nonzero modes come in pairs with mutually conjugate eigenvalues, whose product only depends on  $m_k^2=\mathfrak{ m}_k \mathfrak{ m}_k^*$. Then, it follows that $\beta$ in Eqs.~\eqref{eq:gtilde}, \eqref{eq:Zbeta} can only be a function of $\mc_k \mc_k^*$, $\beta=\beta(\mc_k \mc_k^*)$. That is,
+      \begin{align}\label{eq:Znumm0}
+        Z_{\Delta n}(\Omega)=&\,{\rm e}^{\ic{\Delta n}(\theta+\bar\alpha)} I_{\Delta n}(2\beta(\mc_k \mc^*_k)\, \Omega).
+      \end{align}
+    mathematical_summary: "Assumes the scale parameter beta = f_1(0) in Z_{Delta n}(Omega) = exp(i Delta n (theta + alphabar)) I_{Delta n}(2 beta Omega) is a differentiable function solely of the real mass-squared products m_k m_k^* (with nonzero complex masses m_k)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:10Z"
+    notes: "Blind math audit notes that taking the large-Omega chiral-condensate limit in L1909-L1911 also implicitly assumes beta > 0 (since beta < 0 flips (I_{k+1}+I_{k-1})/I_k -> -2, reversing the condensate sign, and beta = 0 gives a cos(theta+alphabar)-dependent ratio)."
+  - id: "Ai:2020ptm#LIMIT-01"
+    kind: validity_limit
+    title: Dilute instanton gas and small quark mass regime m << 1/rho
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 204
+      line_end: 204
+      latex_label: null
+      snippet_sha256: 3f390905979e81333ed72d215dd0cad86bb6880e1a4b4bb3c9debcd98dcca445
+    latex_verbatim: "This approximation is valid for a dilute instanton gas and quark masses such that $m$ is small compared to $1/\\varrho$, where $\\varrho$ is the radius of the instantons (which is not fixed). The spinors $\\varphi_{0{\\rm L,R}}$ are the analytic continuation of the zero modes of the Euclidean Dirac operator in the (anti-)instanton background, that determines the equation of motion for the quark fields, in the massless limit, and"
+    mathematical_summary: The multi-(anti-)instanton zero-mode sum propagator approximation holds only for a dilute instanton gas and quark masses m small compared to 1/rho, where rho is the instanton radius.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:28Z"
+  - id: "Ai:2020ptm#LIMIT-02"
+    kind: validity_limit
+    title: "Modified Bessel large-argument asymptotic sector |arg(x)| < pi/2"
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1532
+      line_end: 1535
+      latex_label: "eq:In_asymp"
+      snippet_sha256: 119d0655f16a361148a9529081172ff2d8744f2533d3ffa8c947fef924077449
+    latex_verbatim: |-
+      \begin{align}\label{eq:In_asymp}
+      I_n(x)\sim\frac{{\rm e}^{x}}{\sqrt{2\pi x}}\quad\text{for}\quad|x|\to\infty\quad\text{and}\quad |{\rm arg}(x)|<\frac{\pi}{2}\,,
+      \end{align}
+      and we can apply the same arguments as in Section~\ref{sec:fermi:corr}. (Recall that the time interval is to be understood as $Te^{-\ic 0^+}$, so that we can apply the asymptotic expansion of Eq.~\eqref{eq:In_asymp}.)
+    mathematical_summary: "I_n(x) ~ exp(x)/sqrt(2 pi x) holds for fixed integer n as |x| -> infty strictly inside the open right half-plane |arg(x)| < pi/2, enforced in Minkowski space by T -> T exp(-i0^+)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:29Z"
+    notes: "Blind audit confirms that on the Stokes line arg(x) = +/- pi/2 (real Minkowski T without regulator), I_n(ix) = i^n J_n(x) oscillates and has infinitely many zeros; the asymptotic is also NOT uniform in n (breaks down for |n| >= sqrt(|x|))."
+  - id: "Ai:2020ptm#LIMIT-03"
+    kind: validity_limit
+    title: Large finite subvolume approximation neglecting boundary-straddling fluctuations
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1961
+      line_end: 1961
+      latex_label: null
+      snippet_sha256: f4a14bc38b2688317c5a274a73b3839bccdc66ce044ca4399d2e5568d024f262
+    latex_verbatim: "As a clarification, we recall that the justification of taking the limit of infinite $\\Omega_2$ before the sum over $\\Delta n$ is related to the fact that the classification into topological sectors labelled by integers is only necessarily enforced for infinite volume, in order for the action of the saddle points to remain finite. As it has been mentioned before, for the volume $\\Omega_1$ the quantity $\\Delta n_1$ is not enforced to be an integer, and the restriction to integer values  should be understood as an approximation in which one neglects contributions coming from particular fluctuations near the boundary of $\\Omega_1$ (e.g. instantons with centres close to the boundary of $\\Omega_1$). We expect the approximation to be accurate whenever $\\Omega_1$ is large but finite and embedded into a much larger volume, such that the region in which the additional fluctuations are ignored has a small relative weight."
+    mathematical_summary: "Restricting subvolume topological charge Delta n_1 to integers in a finite subvolume Omega_1 subset Omega neglects fluctuations near the boundary of Omega_1 and is only accurate when Omega_1 is large (small surface-to-volume weight) and embedded in a much larger volume Omega_2 >> Omega_1."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:29Z"
+  - id: "Ai:2020ptm#LIMIT-04"
+    kind: validity_limit
+    title: Finite-volume fixed-sector cluster factorization scaling regime
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2069
+      line_end: 2070
+      latex_label: null
+      snippet_sha256: 76c1819671fe37892d169cba573912840b90f6afd545a4d850848bf8e4171050
+    latex_verbatim: "As the value of $\\overline{\\Delta n_1}$ can be chosen freely, we can now show that the remainders go to zero as $\\Omega_2\\to\\infty$. The exponentially suppressed corrections in Eq.~(\\ref{eq:O1Omega:cutoff}) are under control when choosing $\\overline{\\Delta n_1}=A\\kappa \\Omega_1$ where $A\\gg1$. In case $\\overline{\\Delta n_1}> |\\Delta n|$, the correction due to ignoring the index of the Bessel function arising from $\\Omega_2$ then is of order $A^2\\kappa \\Omega_1^2/\\Omega_2$  which should also be much smaller than one. Both corrections are then suppressed simultaneously when $\\Omega_2/(\\kappa\\Omega_1^2)\\gg 1$.  When $\\overline{\\Delta n_1}\\leq |\\Delta n|$, one simply takes $\\Omega_2\\gg|\\Delta n|/\\kappa$ in order to keep the correction from ignoring the index of the Bessel function arbitrarily small.\n"
+    mathematical_summary: "Choosing tail cutoff M = A kappa Omega_1 (A >> 1), the paper claims simultaneous suppression of Bessel-index and tail errors requires Omega_2/(kappa Omega_1^2) >> 1 when M > |Delta n|, and Omega_2 >> |Delta n|/kappa when M <= |Delta n|."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:29Z"
+    notes: "Blind math audit detects two quantitative flaws: (1) When M <= |Delta n|, the Bessel-index error is O((|Delta n|+M)^2/(kappa Omega_2)) ~ |Delta n|^2/(kappa Omega_2), which requires Omega_2 >> |Delta n|^2/kappa, NOT |Delta n|/kappa (counterexample: kappa Omega_2 = |Delta n|^{3/2} satisfies Omega_2 >> |Delta n|/kappa yet I_{Delta n}(2 kappa Omega_2)/I_0(2 kappa Omega_2) ~ exp(-|Delta n|^{1/2}/4) -> 0); (2) for M = A kappa Omega_1, the simple large-order formula I_k(z) ~ (ez/(2k))^k/sqrt(2 pi k) is invalid (requires k >> z^2), and in e < A < 3.01776 the true tail grows exponentially to +infty while the paper's bound decays (exponential decay holds only for A > 2/x_0 ~ 3.01776 via Debye/Chernoff bounds)."
+  - id: "Ai:2020ptm#LIMIT-05"
+    kind: validity_limit
+    title: Global topological susceptibility vs. IR-regulated finite-subvolume susceptibility
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2132
+      line_end: 2134
+      latex_label: null
+      snippet_sha256: 9e8f8492fc79c3fb493e4ecb4b7f1bdcc185440b22df75109c3f9c913c01a44c
+    latex_verbatim: |-
+      Now obviously, for a fixed topological sector $\chi_\Omega$ becomes arbitrarily small as $\Omega\to\infty$. For the case where we sum over the topological sectors after taking the spacetime volume to infinity, this also implies a globally vanishing topological susceptibility. This argument applies regardless of the inclusion of fermion fluctuations. One may see this as a problem given the relation between the topological susceptibility in the pure gauge theory and the mass of the $\eta^\prime$-meson that is derived in the limit of a large number of colours in Refs.~\cite{Witten:1979vv,Veneziano:1979ec}. However, as we have seen in Section~\ref{sec:chiral_Lagrangian}, the chiral Lagrangian matched to the `t Hooft vertices of Eq.~\eqref{eq:tHooft} leads to a nonzero mass of $\eta'$ that is equivalent to the standard result from using $\theta$-dependent phases in the chiral Lagrangian. Hence there is in principle no conflict between the vanishing of $\chi_\Omega$ for infinite $\Omega$ and a nonzero value of the $\eta'$ mass. The apparent contradiction with the results of Refs.~\cite{Witten:1979vv,Veneziano:1979ec} can be resolved by noting that the topological susceptibility considered in e.g.~\cite{Witten:1979vv} is constructed with an infrared regulator in momentum space, which acts as a large length cutoff. Hence, the observable should correspond to an operator of the form of Eq.~\eqref{topological:susceptibility} but defined in a finite subvolume $\Omega_1\subset\Omega$. While $\Delta n$
+      is conserved for the full volume $\Omega$ within each topological sector, this is not the case for the subvolume $\Omega_1$, across whose boundaries
+      topological currents may float freely. As a consequence, a nonzero value of $\chi_{\Omega_1}$ can arise. Indeed, when considering the expectation value of the square of the integral of the topological charge density $q$ over a finite subvolume $\Omega_1$, we can
+    mathematical_summary: "Global susceptibility chi_Omega = <Delta n^2>/Omega vanishes as Omega -> infty in a fixed sector or under Omega -> infty first, whereas the IR-regulated susceptibility chi_{Omega_1} defined on a finite subvolume Omega_1 subset Omega receives non-vanishing topological flux across partial Omega_1."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:30Z"
+  - id: "Ai:2020ptm#LIMIT-06"
+    kind: validity_limit
+    title: "Analyticity requirement for linear-response relation <Delta n>/Omega = i(theta - theta_0) chi"
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2224
+      line_end: 2228
+      latex_label: "eq:Deltan_chi"
+      snippet_sha256: b4eb6926e268e01d5779deb0eb431a26ee66be346e62fe5f02bad5827c21047c
+    latex_verbatim: |-
+      For finite volume, the results in Table \ref{tab:summary} are compatible with the property
+      \begin{align}\label{eq:Deltan_chi}
+      \frac{ \langle \Delta n\rangle}{\Omega}=\ic \left(\theta-\theta_0\right) \left.\frac{\langle \Delta n^2\rangle}{\Omega}\right|_{\theta_0}+{\cal O}(\theta-\theta_0)^2
+      \end{align}
+      used in Ref.~\cite{Shifman:1979if}. This property can be derived by performing an expansion in $\theta$ within the path integral, which requires the $\theta$ dependence to remain analytic. While this is true for finite spacetimes (and thus provides a consistency check of the results in Table \ref{tab:summary}), as discussed in Section~\ref{sec:general:correlations} the analyticity is not retained when taking the infinite volume limit before the sum over topological sectors.  In Ref.~\cite{Shifman:1979if}, there is also a nonzero estimate for the topological susceptibility $\langle \Delta n^2\rangle/\Omega|_{\theta_0}$ based on current algebra theorems. As in Ref.~\cite{Witten:1979vv}, the topological susceptibility is defined there with an infrared regulator, and thus should correspond to a finite volume observable. It is in that sense in agreement with our result~(\ref{eq:chi_omega_1}) for $\chi_{\Omega_1}$ in finite subvolumes. Our argument deviates from the literature since in Ref.~\cite{Shifman:1979if}, the presence of $CP$ violation is concluded on the basis of relation~\eqref{eq:Deltan_chi}. As discussed before this is not valid for an infinite spacetime $\Omega$. When considering an infinite $\Omega$ and observables with support in a finite subvolume $\Omega_1\subset\Omega$, as in Section~\ref{sec:clustering:inf:vol}, one can obtain expectation values in terms of a path integral restricted to $\Omega_1$, according to Eq.~\eqref{exp:val:local}. From these observables, $\theta$ is absent, and thus there is no relation analogous to Eq.~\eqref{eq:Deltan_chi} and no $CP$ violation even though $\chi_{\Omega_1}\neq0$.
+    mathematical_summary: "The expansion <Delta n>/Omega = i(theta - theta_0) (<Delta n^2>/Omega)|_{theta_0} + O((theta - theta_0)^2) requires analyticity of the partition function in theta, which holds for finite-volume (sum-first) evaluation but breaks down when Omega -> infty is taken before summing over topological sectors."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:30Z"
+  - id: "Ai:2020ptm#DEF-01"
+    kind: definition
+    title: Single-instanton collective-coordinate weight kappa
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1153
+      line_end: 1157
+      latex_label: "eq:kappadef"
+      snippet_sha256: 8fce8b84e13d17c1f22bf751536cdfb5e546b2e8c8c2c559a7c6f09f86796e50
+    latex_verbatim: |-
+      \begin{align}\label{eq:kappadef}
+      {\rm i}\kappa={\textstyle\int}\!{\rm d}\Omega\,J\,
+      \,\Theta\, \varpi\,{\rm e}^{-S_{\rm E}}\,,
+      \end{align}
+      and $I_\alpha(x)$ is the modified Bessel function. Recall that the Jacobian $J$ contains an imaginary factor ${\rm i}$ and that $\Theta$ is a positive real number so that $\kappa$ is defined to be a positive number as well.
+    mathematical_summary: "Defines i kappa = int dOmega J Theta varpi exp(-S_E), where the Minkowski collective-coordinate Jacobian J = i J^E carries a factor of i and Theta, varpi > 0, so kappa > 0 is real."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:30Z"
+  - id: "Ai:2020ptm#DEF-02"
+    kind: definition
+    title: Multi-flavour total mass phase alphabar and determinant modulus product Thetabar
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1375
+      line_end: 1381
+      latex_label: "eq:alphabar"
+      snippet_sha256: e1b5c258573e9179a84cbfef170849252564a3cd427c6fd14ebae7c384488e70
+    latex_verbatim: |-
+      \begin{align}\label{eq:alphabar}
+       \bar\alpha=\sum_j^{N_f}\alpha_j
+      \end{align}
+      and
+      \begin{align}
+      \bar\Theta=\prod_{j=1}^{N_f}\Theta_j\,,
+      \end{align}
+    mathematical_summary: "Defines alphabar = sum_{j=1}^{N_f} alpha_j (argument of det M) and Thetabar = prod_{j=1}^{N_f} Theta_j > 0 for N_f fundamental Dirac flavours with complex masses m_j exp(i alpha_j gamma^5)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:31Z"
+  - id: "Ai:2020ptm#DEF-03"
+    kind: definition
+    title: Topological susceptibility chi_Omega and topological charge density q(x)
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2123
+      line_end: 2130
+      latex_label: "topological:susceptibility"
+      snippet_sha256: 638315589df71a1549f793e1afc1024b36de791df7f67f15a8b81e3bd51fa758
+    latex_verbatim: |-
+      \begin{align}
+      \label{topological:susceptibility}
+      \chi_\Omega=\frac{1}{\Omega}\,\left.\langle \Delta n^2\rangle\right|_{\bar\theta=1/2(1-(-1)^{N_f})\pi}=\frac{1}{\Omega}\,\left.\left\langle\left(\int_\Omega d^4x \,q(x)\right)^2\right\rangle\right|_{\bar\theta=1/2(1-(-1)^{N_f})\pi}.
+      \end{align}
+      The requirement $\bar\theta = 1/2(1-(-1)^{N_f})\pi\equiv\theta_0$ above is imposed to ensure that when performing the sum over topological sectors for a finite spacetime volume, the vacuum energy is minimal and $\chi$ remains positive, and  $q$ stands for the topological charge density,
+      \begin{align}
+       q=\frac{1}{32\pi^2} F^a_{mn}\tilde F^a_{mn}.
+      \end{align}
+    mathematical_summary: "Defines chi_Omega = (1/Omega) <Delta n^2>|_{thetabar = theta_0} = (1/Omega) <(int_Omega d^4x q(x))^2>|_{thetabar = theta_0} with theta_0 = (1/2)(1 - (-1)^{N_f}) pi and q(x) = (1/(32 pi^2)) F^a_{mn} Ftilde^a_{mn}."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:31Z"
+  - id: "Ai:2020ptm#EQ-01"
+    kind: equation
+    title: Dilute instanton gas multi-(anti-)instanton fermion propagator
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 953
+      line_end: 956
+      latex_label: "eq:proptotal"
+      snippet_sha256: 580e6a01260b5da52c7aabd9069f2041a33ce0e7ecc593dd3ae74caf1fb6ba0b
+    latex_verbatim: |-
+      \begin{align}
+      \label{eq:proptotal}
+       {\rm i}S_{n,\bar n}(x,x^{\prime})\approx{\rm i} S_{\rm 0inst}(x,x^{\prime}){+}\sum_{\bar\nu=1}^{\bar n}\frac{\varphi_{0{\rm L}}(x-x_{0,\bar\nu}){\varphi^\dagger_{0{\rm L}}}(x^{\prime}-x_{0,\bar \nu})}{m {\rm e}^{-{\rm i}\alpha}}{+}\sum_{\nu=1}^n\frac{\varphi_{0{\rm R}}(x-x_{0,\nu}){\varphi^\dagger_{0{\rm R}}}(x^{\prime}-x_{0,\nu})}{m {\rm e}^{{\rm i}\alpha}}\,.
+      \end{align}
+    mathematical_summary: "i S_{n,nbar}(x,x') approx i S_{0inst}(x,x') + sum_{nubar=1}^{nbar} phi_{0L}(x-x_{0,nubar}) phi_{0L}^dag(x'-x_{0,nubar})/(m exp(-i alpha)) + sum_{nu=1}^{n} phi_{0R}(x-x_{0,nu}) phi_{0R}^dag(x'-x_{0,nu})/(m exp(i alpha))."
+    assumptions: []
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:55Z"
+  - id: "Ai:2020ptm#EQ-02"
+    kind: equation
+    title: Fixed-sector single-flavour fermion two-point correlator in terms of modified Bessel functions
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1132
+      line_end: 1151
+      latex_label: "correlation:sum"
+      snippet_sha256: 600e0efdb4b77f8fd588ad912d7a5a111c3b9354763b8d914dab4b1d520790c2
+    latex_verbatim: |-
+      \begin{align}
+      &\langle \psi(x) \bar\psi(x^\prime)\rangle_{\!\Delta n}\notag\\
+      =&
+      \sum\limits_{\bar n,n\geq 0 \atop n-\bar n=\Delta n}\frac{1}{\bar n! n!}
+      \Big[
+      {\,\bar h(x,x^\prime)}\left(\frac{\bar n}{m {\rm e}^{-{\rm i}\alpha}} P_{\rm L}+\frac{n}{ m {\rm e}^{{\rm i}\alpha} }P_{\rm R}\right) \left(VT\right)^{\bar n+n -1}
+      +{\rm i} S_{0{\rm inst}}(x,x^\prime) \left(VT\right)^{\bar n+n}
+      \Big]
+      ({\rm i}\kappa)^{\bar n +n}
+      (-1)^{n+\bar n}
+      {\rm e}^{{\rm i}\Delta n(\alpha + \theta)}
+      \notag\\
+      %%%
+      =&\left[\left({\rm e}^{{\rm i}\alpha} I_{\Delta n+1}(2{\rm i}\kappa VT)P_{\rm L}+{\rm e}^{-{\rm i}\alpha} I_{\Delta n-1}(2{\rm i}\kappa VT) P_{\rm R}\right)\frac{{\rm i}\kappa}{m}\,\bar h(x,x^\prime)
+      +I_{\Delta n}(2{\rm i}\kappa VT){\rm i} S_{0{\rm inst}}(x,x^\prime)\right]
+      (-1)^{\Delta n}
+      {\rm e}^{{\rm i}\Delta n(\alpha + \theta)}
+      \,,
+      \label{correlation:sum}
+      \end{align}
+    mathematical_summary: "<psi(x) psibar(x')>_{Delta n} = [ (exp(i alpha) I_{Delta n+1}(2 i kappa VT) P_L + exp(-i alpha) I_{Delta n-1}(2 i kappa VT) P_R) (i kappa / m) hbar(x,x') + I_{Delta n}(2 i kappa VT) i S_{0inst}(x,x') ] (-1)^{Delta n} exp(i Delta n (alpha + theta))."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-01"
+      - "Ai:2020ptm#ASSUMP-02"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:55Z"
+    notes: "Blind math audit verifies all algebraic steps, index shifts, and signs exactly (using (-1)^{n+nbar} = (-1)^{Delta n} and sum_{n-nbar=d} w^{n+nbar}/(n! nbar!) = I_d(2w)) for m != 0 and VT > 0."
+  - id: "Ai:2020ptm#EQ-03"
+    kind: equation
+    title: "Fixed-sector single-flavour partition function Z_{Delta n}"
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1159
+      line_end: 1162
+      latex_label: "Z:Delta:n"
+      snippet_sha256: aa0d59490d5a657c2d646504bc346e536be35b262ad47045bf0c0ece2d46a6c0
+    latex_verbatim: |-
+      \begin{align}
+      \label{Z:Delta:n}
+      Z_{\Delta n}=I_{\Delta n}(2 {\rm i}\kappa VT)\,(-1)^{\Delta n}{\rm e}^{{\rm i}\Delta n(\alpha+\theta)}\,.
+      \end{align}
+    mathematical_summary: "Z_{Delta n} = I_{Delta n}(2 i kappa VT) (-1)^{Delta n} exp(i Delta n (alpha + theta)) (after dropping common free-field fluctuation determinants)."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-01"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:56Z"
+  - id: "Ai:2020ptm#EQ-04"
+    kind: equation
+    title: "Infinite-volume-first fermion correlator (lim_{N->infty} lim_{VT->infty})"
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1193
+      line_end: 1201
+      latex_label: "correlation:effective"
+      snippet_sha256: a45be0f172b9f57d26e4bf000a70c6f634ead4f1a23363ee6894ffb4fbb556e3
+    latex_verbatim: |-
+      \begin{align}\begin{aligned}
+       \langle\psi(x)\bar\psi(x')\rangle \equiv&\,\,\lim_{N\to\infty \atop N\in \mathbbm N} \lim_{VT\to\infty} \frac{1}{Z(N,VT)} \sum_{{m,n}\atop{|m-n|\leq N}}\,{}_{\rm out}\langle m|\psi(x)\bar\psi(x')|n\rangle_{\rm in}\\=&\lim_{N\to\infty \atop N\in \mathbbm N} \lim_{VT\to\infty}\frac{\sum_{\Delta n=-N}^{N}\sum_{n}{}_{\rm out}\langle n+\Delta n|\psi(x)\bar\psi(x')| n\rangle_{\rm in}}{\sum_{\Delta n=-N}^{N} Z_{\Delta n}}\\
+       %%%
+       =&\,\lim_{N\to\infty \atop N\in \mathbbm N} \lim_{VT\to\infty}\frac{\sum_{\Delta n=-N}^{N}\langle \psi(x) \bar\psi(x^\prime)\rangle_{\!\Delta n}}{\sum_{\Delta n=-N}^{N} Z_{\Delta n}}
+      ={\rm i}S_{0\text{inst}}(x,x^\prime)
+      +{\rm i}\kappa
+      \bar h(x,x^\prime) m^{-1} {\rm e}^{-{\rm i}\alpha\gamma^5}\,.
+      \label{correlation:effective}
+      \end{aligned}\end{align}
+    mathematical_summary: "lim_{N->infty} lim_{VT->infty} (sum_{Delta n=-N}^{N} <psi(x) psibar(x')>_{Delta n}) / (sum_{Delta n=-N}^{N} Z_{Delta n}) = i S_{0inst}(x,x') + i kappa hbar(x,x') m^{-1} exp(-i alpha gamma^5)."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-01"
+      - "Ai:2020ptm#ASSUMP-02"
+      - "Ai:2020ptm#ASSUMP-03"
+      - "Ai:2020ptm#ASSUMP-04"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-01"
+      - "Ai:2020ptm#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:56Z"
+    notes: "Blind math audit confirms: requires projector convention gamma^5 = P_R - P_L (so exp(-i alpha gamma^5) = exp(i alpha) P_L + exp(-i alpha) P_R), requires z = 2 i kappa VT exp(-i epsilon) with kappa > 0 and sin(epsilon) > 0 (reversing to exp(+i epsilon) flips the +i kappa term to -i kappa), and requires (alpha + theta)/pi not of the form p/q with both p, q odd and q >= 3 (otherwise S_N(alpha+theta) = 0 for every N with q | (2N+1), causing an O(1/z) jump +(2 kappa hbar / m) cot((alpha+theta)/2) gamma^5 exp(-i alpha gamma^5) and divergence of lim_{N->infty})."
+  - id: "Ai:2020ptm#EQ-05"
+    kind: equation
+    title: Exchanged-limit (sum-first) fermion correlator and partition function
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1234
+      line_end: 1254
+      latex_label: "correlation:limtsexchanged"
+      snippet_sha256: 717d6f6f4ff113fafb1f6bc0d320de18fee28d365f450a3ccab19e71f2f2dac9
+    latex_verbatim: |-
+      \begin{align}
+      &\sum\limits_{\bar n,n\geq 0}\frac{1}{\bar n! n!}
+      \Big[
+      {\,\bar h(x,x^\prime)}(\bar n\, m^{-1} {\rm e}^{{\rm i}\alpha} P_{\rm L}+n\, m^{-1} {\rm e}^{-{\rm i}\alpha} P_{\rm R}) \left(VT\right)^{\bar n+n -1}
+      +{\rm i} S_{0{\rm inst}}(x,x^\prime) \left(VT\right)^{\bar n+n}
+      \Big]
+      (-\ic\kappa)^{\bar n +n}
+      {\rm e}^{{\rm i}\Delta n(\alpha + \theta)}
+      \notag\\
+      &\hskip2.5cm=\left[-\left({\rm e}^{-{\rm i}\theta} P_{\rm L}+{\rm e}^{{\rm i}\theta}  P_{\rm R}\right)\frac{\ic \kappa}{m}\bar h(x,x^\prime)
+      +{\rm i} S_{0{\rm inst}}(x,x^\prime)\right]{\rm e}^{-2 \ic\kappa VT\cos(\alpha+\theta)}
+      \,.
+      \label{correlation:limtsexchanged}
+      \end{align}
+      Analogously, taking the $VT\rightarrow\infty$ limit in the end, the total partition function would be
+      \begin{align}
+      \label{Z:wrongorderoflimits}
+       Z\rightarrow\sum_{n,\bar n}\frac{1}{n!\bar n!}(-\ic\kappa V T)^{\bar n+n}{
+      \rm e}^{-\ic (\bar n-n)(\alpha+\theta)}={
+      \rm e}^{-2\ic\kappa VT \cos(\alpha+\theta)}.
+      \end{align}
+    mathematical_summary: "Summing freely over all n, nbar >= 0 before VT -> infty yields numerator [ -(exp(-i theta) P_L + exp(i theta) P_R) (i kappa / m) hbar(x,x') + i S_{0inst}(x,x') ] exp(-2 i kappa VT cos(alpha + theta)) and Z = exp(-2 i kappa VT cos(alpha + theta)), giving normalized ratio i S_{0inst}(x,x') - (i kappa / m) hbar(x,x') exp(i theta gamma^5)."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-01"
+      - "Ai:2020ptm#ASSUMP-02"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:56Z"
+    notes: "Blind math audit verifies all signs and factors exactly; unlike EQ-04, the normalized ratio is independent of VT > 0 and needs no regulator. The sign flip relative to EQ-04 arises because shifting Delta n -> Delta n +/- 1 in the unrestricted sum pulls out (-exp(i(alpha+theta)))^{-/+ 1}."
+  - id: "Ai:2020ptm#EQ-06"
+    kind: equation
+    title: "Multi-flavour fixed-sector partition function Z_{Delta n}"
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1385
+      line_end: 1393
+      latex_label: "eq:ZNf"
+      snippet_sha256: a27b0d87bc6967e247d422f8934017aa8606d92ae2fb97b4c9a701466a0baa8b
+    latex_verbatim: |-
+      \begin{align}\label{eq:ZNf}\begin{aligned}
+      Z_{\Delta n}
+      =&\sum\limits_{\bar n,n\geq 0 \atop n-\bar n=\Delta n}\frac{1}{\bar n! n!}
+      \left({\textstyle\int}\!{\rm d}\Omega\,J\, VT \,
+      \bar\Theta\,\varpi\, {\rm e}^{-S_{\rm E}}\right)^{(\bar n +n)}\, (-1)^{N_f(\bar n+n)}
+      {\rm e}^{{\rm i}\Delta n(\bar\alpha+ \theta)}\\
+      %%%%
+      \,\equiv &\,\sum\limits_{\bar n,n\geq 0 \atop n-\bar n=\Delta n}\frac{1}{\bar n! n!}({\rm i}\kappa_{N_f} VT)^{\bar n+n}\,(-1)^{N_f\Delta n}\,{\rm e}^{{\rm i}\Delta n(\bar\alpha+ \theta)}=I_{\Delta n}(2 \ic\kappa_{N_f}VT)\,(-1)^{N_f\Delta n}\,{\rm e}^{{\rm i}\Delta n(\bar\alpha+ \theta)}\,,
+      \end{aligned}\end{align}
+    mathematical_summary: "For N_f flavours, Z_{Delta n} = sum_{n,nbar>=0, n-nbar=Delta n} (1/(nbar! n!)) (i kappa_{N_f} VT)^{nbar+n} (-1)^{N_f Delta n} exp(i Delta n (alphabar + theta)) = I_{Delta n}(2 i kappa_{N_f} VT) (-1)^{N_f Delta n} exp(i Delta n (alphabar + theta))."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-01"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:57Z"
+    notes: "Uses (-1)^{N_f(n+nbar)} = (-1)^{N_f Delta n} since n + nbar = Delta n + 2 nbar."
+  - id: "Ai:2020ptm#EQ-07"
+    kind: equation
+    title: Non-analytic volume-first vs. analytic sum-first multi-flavour partition function
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1441
+      line_end: 1451
+      latex_label: "eq:Zusual"
+      snippet_sha256: 75333d122184ce24a08589e7bd6e288d3d22c85bafbfdbd02984eb236a47560b
+    latex_verbatim: |-
+      \begin{align}
+       Z=\lim_{N\to\infty \atop N\in \mathbbm N} \lim_{VT\to\infty} \sum\limits_{\Delta n=-N}^N Z_{\Delta n},
+      \end{align}
+      with $Z_{\Delta n}$ given in Eq.~\eqref{eq:ZNf}, exhibits a non-analytic behaviour in $\theta$. Indeed, as pointed out above for $VT\rightarrow\infty$, one has $I_{\Delta n}(2\ic \kappa_{N_f} VT)\sim I_0(2\ic \kappa_{N_f} VT)$, so that
+      \begin{align}\begin{aligned}
+      Z=I_0(2\ic \kappa_{N_f} VT)\lim_{N\to\infty \atop N\in \mathbbm N} \sum_{|\Delta n|\leq N}\,{\rm e}^{{\rm i}\Delta n(\bar\alpha+ \theta+N_f\pi)}\,.
+      \end{aligned}\end{align}
+      With $\theta'\equiv \bar\alpha+\theta+N_f\pi$, the dependence on $\theta'$  becomes proportional to a periodic delta function maximized at $0$ and $2\pi$. The corresponding Euclidean partition function is thus maximized at $\theta'=0$, which complies with the general expectations  argued for in Ref.~\cite{Vafa:1984xg}, yet with a nonanalytic dependence on $\theta'$. This is to be contrasted with the standard result
+      \begin{align}\label{eq:Zusual}
+       \lim_{VT\to\infty} \lim_{N\to\infty \atop N\in \mathbbm N} \sum\limits_{\Delta n=-N}^N Z_{\Delta n}={\rm e}^{2\ic\kappa_{N_f} VT\cos(\bar\alpha+\theta+N_f\pi)}
+      \end{align}
+    mathematical_summary: "Taking VT -> infty first yields Z = I_0(2 i kappa_{N_f} VT) lim_{N->infty} sum_{|Delta n|<=N} exp(i Delta n (alphabar + theta + N_f pi)) (periodic delta distribution in theta' = alphabar + theta + N_f pi), whereas summing N -> infty first yields the analytic form exp(2 i kappa_{N_f} VT cos(alphabar + theta + N_f pi))."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-01"
+      - "Ai:2020ptm#ASSUMP-03"
+      - "Ai:2020ptm#ASSUMP-04"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-01"
+      - "Ai:2020ptm#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:57Z"
+  - id: "Ai:2020ptm#EQ-08"
+    kind: equation
+    title: Cluster-decomposition convolution identity for sector partition functions
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1763
+      line_end: 1769
+      latex_label: "eq:clusterZ"
+      snippet_sha256: 7aeffee07f13341bd6d806b908e61d05fefbecca668077eef981a497b110e1b9
+    latex_verbatim: |-
+      \begin{align}\label{eq:clusterZ}
+       Z_{{\Delta n}}(\Omega=\Omega_1+\Omega_2)=\sum_{{\Delta n}_1=-\infty}^\infty Z_{{\Delta n}_1}(\Omega_1) Z_{{\Delta n}-{\Delta n}_1}(\Omega_2)
+      \end{align}
+      with
+      \begin{align}\label{eq:Ztheta}
+       Z_{\Delta n}(\Omega)={\rm e}^{{\rm i}{\Delta n}\theta}g_{\Delta n}(\Omega), \quad g_{\Delta n}(\Omega)=\int_{{\Delta n}} {\Dcal}\phi\,{\rm e}^{-S_{X}[\phi]}.
+      \end{align}
+    mathematical_summary: "Z_{Delta n}(Omega_1 + Omega_2) = sum_{Delta n_1 = -infty}^{infty} Z_{Delta n_1}(Omega_1) Z_{Delta n - Delta n_1}(Omega_2), with Z_{Delta n}(Omega) = exp(i Delta n theta) g_{Delta n}(Omega)."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:57Z"
+  - id: "Ai:2020ptm#EQ-09"
+    kind: equation
+    title: Real sector-weight convolution equation
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1782
+      line_end: 1784
+      latex_label: "eq:clustertilde"
+      snippet_sha256: c5451abe6bf2c0f4a8dc7e03fe46a6dd2908343aa1cd8858e6837576e83669be
+    latex_verbatim: |-
+      \begin{align}\label{eq:clustertilde}
+       \tilde g_{{\Delta n}}(\Omega_1+\Omega_2)=\sum_{{\Delta n}_1=-\infty}^\infty\tilde g_{{\Delta n}_1}(\Omega_1) \tilde g_{{\Delta n}-{\Delta n}_1}(\Omega_2).
+      \end{align}
+    mathematical_summary: "gtilde_{Delta n}(Omega_1 + Omega_2) = sum_{Delta n_1 = -infty}^{infty} gtilde_{Delta n_1}(Omega_1) gtilde_{Delta n - Delta n_1}(Omega_2) for real parity-even weights gtilde_{Delta n}(Omega)."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-05"
+      - "Ai:2020ptm#ASSUMP-06"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:58Z"
+  - id: "Ai:2020ptm#EQ-10"
+    kind: equation
+    title: "Differential recurrence and n-th derivatives of gtilde_{Delta n} at Omega = 0"
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1817
+      line_end: 1831
+      latex_label: "eq:derszero"
+      snippet_sha256: ad3bb16b4996fb6c24d2af44e46bb5194b312d7ecbe774de114300e568467574
+    latex_verbatim: |-
+      \begin{align}
+        \tilde g'_{\Delta n}(\Omega_2)=f_1(0)(\,\tilde g_{{\Delta n}+1}(\Omega_2)+\tilde g_{{\Delta n}-1}(\Omega_2)).
+      \end{align}
+      This allows to solve recursively for all the higher order derivatives of $\tilde g_{\Delta n}(\Omega_2)$ in terms of functions without derivatives. Renaming $\Omega_2\rightarrow\Omega$, one has
+      \begin{align}
+       \frac{{\rm d}^n}{{\rm d}\Omega^n}\tilde g_{\Delta n}(\Omega)=(f_1(0))^n\sum_{m=0}^{n}\left(\begin{array}{c}n\\ m\end{array}\right)\tilde g_{{\Delta n}-n+2m}(\Omega).
+      \end{align}
+      In particular, setting $\Omega=0$ and using Eq.~\eqref{eq:cond0} gives
+      \begin{align}\label{eq:derszero}
+       \frac{{\rm d}^n}{{\rm d}\Omega^n}\,\tilde g_{\Delta n}(0)=\left\{\begin{array}{cc}
+                                                      (f_1(0))^n \left(\begin{array}{c} n\\ \frac{n-{\Delta n}}{2}\end{array}\right) & \text{if} \quad n-{\Delta n}=0,2,4,\dots\\
+                                                      %%%%
+                                                      0& \text{otherwise.}
+                                                     \end{array}\right.
+      \end{align}
+    mathematical_summary: "gtilde'_{Delta n}(Omega) = f_1(0) (gtilde_{Delta n+1}(Omega) + gtilde_{Delta n-1}(Omega)), iterating to d^n/dOmega^n gtilde_{Delta n}(Omega) = (f_1(0))^n sum_{m=0}^{n} binom(n, m) gtilde_{Delta n - n + 2m}(Omega), and evaluating at Omega = 0 via gtilde_k(0) = delta_{k,0}."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-05"
+      - "Ai:2020ptm#ASSUMP-06"
+      - "Ai:2020ptm#ASSUMP-07"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:21:58Z"
+    notes: "Blind math audit detects an index/range bug in Eq. (eq:derszero) (L1827): the stated condition 'n - Delta n = 0, 2, 4, ...' omits the upper bound m = (n - Delta n)/2 <= n, failing for negative Delta n (e.g., Delta n = -2, n = 0 gives n - Delta n = 2 and undefined binom(0, 1)). The exact condition is n - |Delta n| in {0, 2, 4, ...} (equivalently n - Delta n in {0, 2, ..., 2n}), which the paper silently restores when writing the Taylor series on L1836-L1838."
+  - id: "Ai:2020ptm#EQ-11"
+    kind: equation
+    title: Modified Bessel solution for sector weights and Neumann addition check
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1841
+      line_end: 1854
+      latex_label: "eq:Zbeta"
+      snippet_sha256: 137bfb19ffe60bb3ee95498843e9eb64ee346beb7b4ea03718cafea43edc7dad
+    latex_verbatim: |-
+      \begin{align}\label{eq:gtilde}
+       \tilde g_{\Delta n}(\Omega)=\sum_{k=0}^\infty\frac{1}{k!(|{\Delta n}|+k)!}\left(\frac{2\beta\,\Omega}{2}\right)^{|{\Delta n}|+2k}= I_{{\Delta n}}(2\beta\Omega).
+      \end{align}
+      Thus, we recover the modified Bessel functions of the first kind that have been found in the computations with the dilute instanton gas. The partition function for a fixed topological sector is then
+      \begin{align}\label{eq:Zbeta}
+       Z_{\Delta n} = {\rm e}^{\ic \theta\Delta n} g_{\Delta n}(\Omega) = {\rm e}^{\ic (\theta+\bar\alpha)\Delta n} \tilde g_{\Delta n}(\Omega) = I_{\Delta n}(2\beta\Omega)   \,{\rm e}^{\ic (\theta+\bar\alpha)\Delta n} .
+      \end{align}
+      This matches the result of Eq.~\eqref{eq:ZNf} from the dilute instanton gas approximation, up to a redefinition $\theta\rightarrow\theta+N_f\pi$.
+      Note also that the solutions for $\tilde g_{\Delta n}$ satisfy indeed the desired property under parity transformations as $I_{\Delta n}(x)=I_{|{\Delta n}|}(x)$ for integer ${\Delta n}$.
+
+      Since in the derivation we have used the trick of setting $\Omega_1=0$, it may remain to check that the modified Bessel functions satisfy the full requirement of the cluster decomposition principle. But the Bessel functions are readily known to satisfy the required identity
+      \begin{align}\label{eq:clusterbeta0}
+       I_{\Delta n}(2\beta(\Omega_1+\Omega_2))=\sum_{{\Delta n}_1=-\infty}^\infty I_{{\Delta n}_1}(2\beta \Omega_1) I_{{\Delta n}-{\Delta n}_1}(2\beta \Omega_2).
+      \end{align}
+    mathematical_summary: "With beta := f_1(0), gtilde_{Delta n}(Omega) = I_{Delta n}(2 beta Omega), Z_{Delta n}(Omega) = I_{Delta n}(2 beta Omega) exp(i (theta + alphabar) Delta n), and the solution satisfies the full convolution identity I_{Delta n}(2 beta (Omega_1 + Omega_2)) = sum_{Delta n_1 = -infty}^{infty} I_{Delta n_1}(2 beta Omega_1) I_{Delta n - Delta n_1}(2 beta Omega_2)."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-05"
+      - "Ai:2020ptm#ASSUMP-06"
+      - "Ai:2020ptm#ASSUMP-07"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:22:32Z"
+    notes: "Matches Eq. (eq:ZNf) from the dilute instanton gas up to shifting theta -> theta + N_f pi and Wick-rotating 2 i kappa VT -> 2 beta Omega. While I_{Delta n}(2 beta Omega) is indeed a valid solution of Eq. (eq:clustertilde), it is NOT the unique continuous real parity-even solution without Ansatz (eq:Ansatz) (see ASSUMP-07)."
+  - id: "Ai:2020ptm#EQ-12"
+    kind: equation
+    title: Fixed-sector spacetime-averaged chiral condensates via Wirtinger differentiation
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1872
+      line_end: 1898
+      latex_label: "eq:nuI"
+      snippet_sha256: 208fb0894f262d6d9e546670fdf153ded583b4296da1ff6247132106f3664daf
+    latex_verbatim: |-
+      \begin{align}
+       \int {\rm d}^4 x\,\langle \bar\psi_i P_{\rm R} \psi_i \rangle_{\Delta n}=&\,-\frac{\partial}{\partial \mc_i}Z_{\Delta n}, & \int {\rm d}^4 x\,\langle \bar\psi_i P_{\rm L} \psi_i \rangle_{\Delta n}=&\,-\frac{\partial}{\partial \mc^*_i}Z_{\Delta n}.
+      \end{align}
+      Applying this to Eq.~\eqref{eq:Znumm}, noting that $\bar\alpha$ depends on the masses as $\bar\alpha=-\ic \sum_i \log(\sqrt{\mc_i/\mc^*_i})$, gives
+      \begin{align}\begin{aligned}
+       \int {\rm d}^4 x\,\langle \bar\psi_i P_{\rm R} \psi_i \rangle_{\Delta n}=&\,- {\rm e}^{\ic{\Delta n}(\theta+\bar\alpha)}\left(\frac{{\Delta n}}{2\mc_i}I_{\Delta n}(2\beta\Omega)+ 2\Omega\,\mc^*_iI_{\Delta n}'(2\beta\Omega)\frac{\partial}{\partial (\mc_i\mc^*_i)}\, \beta(\mc_k \mc^*_k)\right)\,,\\
+      %%%
+      %%%
+      %%%
+      \int {\rm d}^4 x\,\langle \bar\psi_i P_{\rm L} \psi_i \rangle_{\Delta n}=&\,- {\rm e}^{\ic{\Delta n}(\theta+\bar\alpha)}\left(-\frac{{\Delta n}}{2\mc^*_i}I_{\Delta n}(2\beta\Omega)+ 2\Omega\,\mc_iI_{\Delta n}'(2\beta\Omega)\frac{\partial}{\partial (\mc_i\mc^*_i)}\, \beta(\mc_k \mc^*_k)\right)\,.
+      \end{aligned}\end{align}
+      Using the identities
+      \begin{align}
+      \label{eq:nuI} \frac{{\rm d}}{{\rm d}z}I_{\Delta n}(z)=&\,\frac{1}{2}\,(I_{{\Delta n}+1}(z)+I_{{\Delta n}-1}(z)), &{\Delta n} I_{\Delta n}(z)=&\,-\frac{z}{2}\,(I_{{\Delta n}+1}(z)-I_{{\Delta n}-1}(z)),
+      \end{align}
+      and dividing by $\Omega=VT$, we get the following spacetime averages of the fermionic correlators:
+      \begin{align}\begin{aligned}
+        \frac{1}{VT}\int {\rm d}^4 x\,\langle \bar\psi_i P_{\rm R} \psi_i \rangle_{\Delta n}=&\,- {\rm e}^{\ic{\Delta n}(\theta+\bar\alpha)}\left(-\frac{\beta}{2\mc_i}(I_{{\Delta n}+1}(2\beta\Omega)-I_{{\Delta n}-1}(2\beta\Omega))\right.\\
+        %%%%
+        &\left.+\,\mc^*_i(I_{{\Delta n}+1}(2\beta\Omega)+I_{{\Delta n}-1}(2\beta\Omega))\frac{\partial}{\partial (\mc_i\mc^*_i)}\, \beta(\mc_k \mc^*_k)\right)\,,\\
+      %%%
+      %%%
+      %%%
+       \frac{1}{VT}\int {\rm d}^4 x\,\langle \bar\psi_i P_{\rm L} \psi_i \rangle_{\Delta n}=&\,- {\rm e}^{\ic{\Delta n}(\theta+\bar\alpha)}\left(\frac{\beta}{2\mc^*_i}(I_{{\Delta n}+1}(2\beta\Omega)-I_{{\Delta n}-1}(2\beta\Omega))\right.\\
+        %%%%
+        &\left.+ \,\mc_i(I_{{\Delta n}+1}(2\beta\Omega)+I_{{\Delta n}-1}(2\beta\Omega))\frac{\partial}{\partial (\mc_i\mc^*_i)}\, \beta(\mc_k \mc^*_k)\right)\,.
+      \end{aligned}\end{align}
+    mathematical_summary: "Using int d^4x <psibar_i P_R psi_i>_{Delta n} = -dZ_{Delta n}/d(frak_m_i) and int d^4x <psibar_i P_L psi_i>_{Delta n} = -dZ_{Delta n}/d(frak_m_i^*) (complex mass frak_m_i = m_i exp(i alpha_i)) with I'_{Delta n}(z) = (1/2)(I_{Delta n+1}+I_{Delta n-1}) and Delta n I_{Delta n}(z) = -(z/2)(I_{Delta n+1}-I_{Delta n-1}), obtains (1/VT) int d^4x <psibar_i P_R psi_i>_{Delta n} = -exp(i Delta n (theta + alphabar)) [ -(beta/(2 frak_m_i))(I_{Delta n+1}(2 beta Omega) - I_{Delta n-1}(2 beta Omega)) + frak_m_i^* (I_{Delta n+1}(2 beta Omega) + I_{Delta n-1}(2 beta Omega)) d(beta)/d(frak_m_i frak_m_i^*) ], and analogously for P_L with +beta/(2 frak_m_i^*) and frak_m_i."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-05"
+      - "Ai:2020ptm#ASSUMP-06"
+      - "Ai:2020ptm#ASSUMP-07"
+      - "Ai:2020ptm#ASSUMP-08"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:22:32Z"
+    notes: "Blind math audit confirms every sign, factor of 2, Wirtinger derivative, and Bessel identity in L1872-L1898 is algebraically exact for all Delta n in Z, nonzero complex masses m_i, and Omega > 0."
+  - id: "Ai:2020ptm#EQ-13"
+    kind: equation
+    title: Infinite-volume-first spacetime-averaged chiral condensates
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1908
+      line_end: 1912
+      latex_label: null
+      snippet_sha256: e7ed52695104920606a8fc9b782819c6ded138f62f4501005232ec6bca30815c
+    latex_verbatim: |-
+      \begin{align}\begin{aligned}
+        \frac{1}{VT}\int d^4 x\,\langle \bar\psi_i P_{\rm R} \psi_i \rangle =\frac{{-}\sum_{\Delta m} {\rm e}^{\ic{\Delta m}(\theta+\bar\alpha)}2\mc_i^* I_0(2\beta\Omega)\,\partial_{\mc_i \mc^*_i} \beta(1+O(1/\Omega))}{\sum_{\Delta n} {\rm e}^{\ic{\Delta n}(\theta+\bar\alpha)}I_0(2\beta\Omega)(1+O(1/\Omega))}\rightarrow {-}2\mc^*_i\,\partial_{\mc_i \mc^*_i} \beta(\mc_k \mc^*_k),\\
+        %%%%
+        \frac{1}{VT}\int d^4 x\,\langle \bar\psi_i P_{L} \psi_i \rangle =\frac{{-}\sum_{\Delta m} {\rm e}^{\ic{\Delta m}(\theta+\bar\alpha)}2\mc_i I_0(2\beta\Omega)\,\partial_{\mc_i \mc^*_i} \beta(1+O(1/\Omega))}{\sum_{\Delta n} {\rm e}^{\ic{\Delta n}(\theta+\bar\alpha)}I_0(2\beta\Omega)(1+O(1/\Omega))}\rightarrow {-}2\mc_i\,\partial_{\mc_i \mc^*_i} \beta(\mc_k \mc^*_k).
+      \end{aligned}\end{align}
+    mathematical_summary: "Taking Omega -> infty before summing over topological sectors gives (1/VT) int d^4x <psibar_i P_R psi_i> -> -2 frak_m_i^* d(beta)/d(frak_m_i frak_m_i^*) and (1/VT) int d^4x <psibar_i P_L psi_i> -> -2 frak_m_i d(beta)/d(frak_m_i frak_m_i^*) (with complex mass frak_m_i = m_i exp(i alpha_i)), independent of theta."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-03"
+      - "Ai:2020ptm#ASSUMP-05"
+      - "Ai:2020ptm#ASSUMP-06"
+      - "Ai:2020ptm#ASSUMP-07"
+      - "Ai:2020ptm#ASSUMP-08"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:22:33Z"
+    notes: "Blind math audit flags five critical analytic conditions/edge cases: (1) Summing over Delta n in Z first via Jacobi-Anger yields -2 m_i^* cos(phi) d(beta)/d(m_i m_i^*) - i (beta/m_i) sin(phi) (phi := theta + alphabar), which disagrees for every phi != 0 mod 2 pi; (2) in the written unregularized sum_{Delta n = -infty}^{infty}, cancelling sum exp(i Delta n phi) is a formal divergent/divergent step; (3) for finite symmetric truncation |Delta n| <= K, the phase sum vanishes at phi = 2 pi j/(2K+1) (j not divisible by 2K+1), where O(1/Omega) terms produce a nonzero shift +(2 beta/m_i) (sum k exp(i k phi))/(sum k^2 exp(i k phi)); (4) requires beta > 0 (for beta < 0, the sign flips to +2 m_i^* d(beta)/d(m_i m_i^*); for beta = 0, the ratio is -2 cos(phi) m_i^* d(beta)/d(m_i m_i^*)); (5) singular at m_i = 0."
+  - id: "Ai:2020ptm#EQ-14"
+    kind: equation
+    title: "Local subvolume expectation value after integrating out exterior volume Omega_2 -> infty"
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1944
+      line_end: 1955
+      latex_label: "exp:val:local"
+      snippet_sha256: dc3fd31551d664a5bc127c506c538711451b4f9c1ed30f430f31ddab9e3d71dc
+    latex_verbatim: |-
+      \begin{align}
+      \langle {\cal O}_1\rangle_\Omega=&\lim_{N_1\to\infty \atop N_1\in \mathbbm N}
+       \lim_{N\to\infty \atop N\in \mathbbm N} \lim_{\Omega_2\to\infty} \frac{\sum\limits_{\Delta n=-N}^N\sum\limits_{\Delta n_1=-N_1}^{N_1} \!\!\! f(\Delta n)\,I_{\Delta n-\Delta n_1}(2\kappa\Omega_2){(-1)^{N_f(\Delta n-\Delta n_1)}{\rm e}^{\ic\,\bar \alpha(\Delta n-\Delta n_1)}}\int\limits_{\Delta n_1} {\cal D}\phi\,{\cal O}_1\,{\rm e}^{-S_{\Omega_1}[\phi]}}{\sum\limits_{\Delta n=-N}^N\sum\limits_{\Delta n_1=-N_1}^{N_1} \!\!\! f(\Delta n)\,I_{\Delta n-\Delta n_1}(2\kappa\Omega_2){(-1)^{N_f(\Delta n-\Delta n_1)}{\rm e}^{\ic\,\bar \alpha(\Delta n-\Delta n_1)}}\int\limits_{\Delta n_1} {\cal D}\phi\,{\rm e}^{-S_{\Omega_1}[\phi]}}\,.
+      \label{eq:O1Omega:Bessel}
+      \end{align}
+      Note that we have made explicit here the phase factors from the fermion determinant that have not been absorbed in $\kappa$. Since we assume $\Omega_1$ to be finite and $\Omega\to\infty$, we need to take here $\Omega_2\to\infty$. As indicated, we take
+      again the limit of infinite $\Omega_2$ before summing over $\Delta n$. Then, the Bessel functions with an argument proportional to $\Omega_2$ tend to a common limit, independent of $\Delta n_1$. As a result the sum over $\Delta n$ factorizes  out and one is left with an expression for $\langle {\cal O}_1\rangle$ in terms of a path integration within the volume $\Omega_1$ that is given by
+      \begin{align}
+      \label{exp:val:local}
+      \langle {\cal O}_1\rangle_\Omega=&\frac{\sum\limits_{\Delta n_1=-\infty}^\infty \int\limits_{\Delta n_1} {\cal D}\phi\,{{(-1)^{-N_f\Delta n_1}{\rm e}^{-\ic \,\bar \alpha \Delta n_1}}}{\cal O}_1\,{\rm e}^{-S_{\Omega_1}[\phi]}}{\sum\limits_{\Delta n_1=-\infty}^\infty \int\limits_{\Delta n_1} {\cal D}\phi\,{{(-1)^{-N_f\Delta n_1}{\rm e}^{-\ic\,\bar \alpha    \Delta n_1}}}{\rm e}^{-S_{\Omega_1}[\phi]}}
+      \,.
+      \end{align}
+    mathematical_summary: "Replacing the Omega_2 path integral with I_{Delta n - Delta n_1}(2 kappa Omega_2) (-1)^{N_f(Delta n - Delta n_1)} exp(i alphabar (Delta n - Delta n_1)) and taking Omega_2 -> infty before N -> infty cancels the outer sum over Delta n and leaves <O_1>_Omega = (sum_{Delta n_1} int_{Delta n_1} Dphi (-1)^{-N_f Delta n_1} exp(-i alphabar Delta n_1) O_1 exp(-S_{Omega_1})) / (sum_{Delta n_1} int_{Delta n_1} Dphi (-1)^{-N_f Delta n_1} exp(-i alphabar Delta n_1) exp(-S_{Omega_1}))."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-03"
+      - "Ai:2020ptm#ASSUMP-05"
+      - "Ai:2020ptm#ASSUMP-06"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-02"
+      - "Ai:2020ptm#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:22:33Z"
+    notes: "The induced phase factor (-1)^{-N_f Delta n_1} exp(-i alphabar Delta n_1) from Omega_2 cancels the fermion-determinant phase of the Omega_1 path integral in every sector Delta n_1, eliminating both theta and alphabar interference."
+  - id: "Ai:2020ptm#EQ-15"
+    kind: equation
+    title: Fixed-sector expectation value in a large finite total volume Omega = Omega_1 union Omega_2
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1976
+      line_end: 1979
+      latex_label: "eq:clusterfinite"
+      snippet_sha256: e11cb64a55147434dfe4101491f787c235d737807699d4047cec443d9906fba6
+    latex_verbatim: |-
+      \begin{align}\label{eq:clusterfinite}\begin{aligned}
+       \langle {\cal O}\rangle_{\Delta n\,\Omega}%%%%
+      =&\,\frac{\sum\limits_{\Delta n_1=-\infty}^\infty \!\!\! I_{\Delta n-\Delta n_1}(2\kappa\Omega_2){{}}\int\limits_{\Delta n_1} {\cal D}\phi\,{{(-1)^{-N_f \Delta n_1}\e^{-\ic \,\bar \alpha \Delta n_1}}}{\cal O}_1\,{\rm e}^{-S_{\Omega_1}[\phi]}}{\sum\limits_{\Delta n_1=-\infty}^\infty \!\!\! I_{\Delta n-\Delta n_1}(2\kappa\Omega_2){{}}\int\limits_{\Delta n_1} {\cal D}\phi\,{{(-1)^{-N_f \Delta n_1}\e^{-\ic \,\bar \alpha \Delta n_1}}}{\rm e}^{-S_{\Omega_1}[\phi]}}.
+      \end{aligned}\end{align}
+    mathematical_summary: "Restricting total spacetime Omega = Omega_1 union Omega_2 to a single fixed sector Delta n gives <O>_{Delta n, Omega} = (sum_{Delta n_1 = -infty}^{infty} I_{Delta n - Delta n_1}(2 kappa Omega_2) int_{Delta n_1} Dphi (-1)^{-N_f Delta n_1} exp(-i alphabar Delta n_1) O_1 exp(-S_{Omega_1})) / (sum_{Delta n_1 = -infty}^{infty} I_{Delta n - Delta n_1}(2 kappa Omega_2) int_{Delta n_1} Dphi (-1)^{-N_f Delta n_1} exp(-i alphabar Delta n_1) exp(-S_{Omega_1}))."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-05"
+      - "Ai:2020ptm#ASSUMP-06"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:22:34Z"
+  - id: "Ai:2020ptm#EQ-16"
+    kind: equation
+    title: Hankel large-z Bessel ratio expansion and large-order tail bound
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1999
+      line_end: 2026
+      latex_label: "eq:approx0"
+      snippet_sha256: e7a6c24864cab2d1ccc7e51dfa55f1ec1adadc611dab67de03fe759d7f9c958c
+    latex_verbatim: |-
+      \begin{align}\label{eq:Inas2}
+       I_n(z)\sim\frac{\e^z}{\sqrt{2\pi z}}\sum_{k=0}^\infty(-1)^k\frac{a_k(n)}{z^k}, \quad z\gg1,
+      \quad a_0(n)=1, \quad a_k(n)=\frac{(4n^2-1^2)(4n^2-3^2)\dots(4n^2-(2k-1)^2)}{k!8^k}\,,
+      \end{align}
+      from which it follows that
+      \begin{align}
+       I_{\Delta n-\Delta n_1}(2\kappa\Omega_2) \,I_{\Delta n_1+m_r}(2\kappa\Omega_1)= &\,I_0(2\kappa\Omega_2) \left(1+\frac{I_{\Delta n-\Delta n_1}(2\kappa\Omega_2)-I_0(2\kappa\Omega_2)}{I_0(2\kappa\Omega_2)}\right) \,I_{\Delta n_1+m_r}(2\kappa\Omega_1)\notag\\
+       %%%%
+       =&\,I_{0}(2\kappa\Omega_2)\left(1-\frac{4(\Delta n-\Delta n_1)^2}{16\kappa\Omega_2}+{O}\left(\frac{1}{\Omega_2^2}\right)\right) \,I_{\Delta n_1+m_r}(2\kappa\Omega_1)\,.
+      \label{eq:approx0}
+      \end{align}
+      This means that for finite $\Delta n-\Delta n_1$ it is always possible to take $\Omega_2$ large enough such that
+      \begin{align}
+       I_{\Delta n-\Delta n_1}(2\kappa\Omega_2) \,I_{\Delta n_1+m_r}(2\kappa\Omega_1)\sim I_{0}(2\kappa\Omega_2) \,I_{\Delta n_1+m_r}(2\kappa\Omega_1)\,.
+      \end{align}
+      However, there is no bound on $\Delta n_1$. We therefore need to show that, as anticipated earlier, the contributions from large $\Delta n_1$ can be neglected. This can be accomplished when considering the asymptotic expansion
+      \begin{align}\label{eq:Inas}
+      I_n(z)\sim\frac{1}{\sqrt{2\pi |n|}}\left(\frac{\e z}{2|n|}\right)^{|n|}, \quad |n|\gg 1,\,\,n\in\mathbb{Z}\,,
+      \end{align}
+      that implies an exponential suppression of the factor~(\ref{factor:Omega1}) from the integration over $\Omega_1$ for large $\Delta n_1$.
+
+      To obtain an upper bound on the magnitude of the contributions that arise for large $\Delta n_1$, note the inequalities
+      \begin{align}
+      \sum\limits_{\Delta n_1=\overline{\Delta n_1}}^{\infty} I_{\Delta n_1}(2\kappa\Omega_1)\sim\sum\limits_{\Delta n_1=\overline{\Delta n_1}}^\infty
+      \frac{1}{\sqrt{2\pi \Delta n_1}}\left(\frac{{\rm e}2\kappa\Omega_1}{2\Delta n_1}\right)^{\Delta n_1}<&\frac{1}{\sqrt{2\pi \overline{\Delta n_1}}}\sum\limits_{\Delta n_1=\overline{\Delta n_1}}^\infty
+      \left(\frac{{\rm e}\kappa\Omega_1}{\overline{\Delta n_1}}\right)^{\Delta n_1}\notag\\=&\frac{1}{\sqrt{2\pi \overline{\Delta n_1}}}\frac{\left(\frac{{\rm e}\kappa\Omega_1}{\overline{\Delta n_1}}\right)^{\overline{\Delta n_1}}}{1-\frac{{\rm e}\kappa\Omega_1}{\overline{\Delta n_1}}}\,,
+      \label{est:sum:Omega1}
+      \end{align}
+    mathematical_summary: "Expands I_{Delta n - Delta n_1}(2 kappa Omega_2) / I_0(2 kappa Omega_2) = 1 - 4(Delta n - Delta n_1)^2 / (16 kappa Omega_2) + O(1/Omega_2^2) via Hankel's expansion, and bounds sum_{Delta n_1 = M}^{infty} I_{Delta n_1}(2 kappa Omega_1) by (1/sqrt(2 pi M)) (e kappa Omega_1 / M)^M / (1 - e kappa Omega_1 / M) using the large-order asymptotic I_n(z) ~ (e z / (2|n|))^{|n|} / sqrt(2 pi |n|)."
+    assumptions: []
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-02"
+      - "Ai:2020ptm#LIMIT-04"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:22:34Z"
+    notes: "Blind math audit findings: (1) The Hankel ratio coefficient -4(Delta n - Delta n_1)^2/(16 kappa Omega_2) = -(Delta n - Delta n_1)^2/(4 kappa Omega_2) is exact, but its O(1/Omega_2^2) remainder hides (Delta n - Delta n_1)^4/(kappa Omega_2)^2, requiring |Delta n - Delta n_1| << sqrt(kappa Omega_2), not just kappa Omega_2 >> 1; (2) the tail inequality in Eq. (est:sum:Omega1) is FALSE for M = A kappa Omega_1: the simple asymptotic I_k(z) ~ (ez/(2k))^k/sqrt(2 pi k) requires k >> z^2 (not k >> 1) and underestimates I_k by ~exp(z^2/(4k)) = exp(kappa Omega_1 / A) via Debye asymptotics; for e < A < 3.01776 the true tail grows exponentially to +infty while the claimed bound decays (e.g. at kappa Omega_1 = 100, A = 2.8: true tail 3.60e9 vs claimed 2.04e-4); rigorous Chernoff bound is sum_{k>=M} I_k(z) < exp(M eta(z/M)) <= (ez/(2M))^M exp(z^2/(4M)); (3) misses factor 2 for negative tail Delta n_1 < -M and requires M > max_r |m_r| for shifted indices I_{Delta n_1 + m_r}."
+  - id: "Ai:2020ptm#EQ-17"
+    kind: equation
+    title: Finite-volume fixed-sector error bound and cluster-factorized expectation value
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2050
+      line_end: 2079
+      latex_label: "eq:Ocluster_fixed_sector"
+      snippet_sha256: 24abda9eb24465356b2de821bfbeb18811079f36024f5d9b053ec85b1a0c1d69
+    latex_verbatim: |-
+      \begin{align}
+      \langle {\cal O}_1\rangle_{\Delta n\,\Omega}=&
+      \Bigg[
+      \left(1+{O}\left(\frac{(|\Delta n|+\overline{\Delta n_1})^2}{\kappa\Omega_2}\right)\right)\notag\\
+      &\hskip-.2cm\times\left(
+      \sum\limits_{\Delta n_1=-\infty}^{\infty}
+      \sum\limits_r B_r \e^{\ic\,\bar \alpha m_r} I_0(2\kappa\Omega_2) I_{\Delta n_1+m_r}(2\kappa\Omega_1)
+      +I_{0}(2\kappa \Omega_2)\,{O}\left(\left[\frac{{\rm e}\kappa\Omega_1}{\overline{\Delta n_1}}\right]^{\overline{\Delta n_1}}\right)
+      \right)\Bigg]\Bigg/\notag\\
+      &
+      \Bigg[
+      \left(1+{O}\left(\frac{(|\Delta n| -\overline{\Delta n_1})^2}{\kappa\Omega_2}\right)\right)
+      \notag\\&\hskip2.8cm\times
+      \left(\sum\limits_{\Delta m_1=-\infty}^{\infty}
+      I_0(2\kappa\Omega_2) I_{\Delta m_1}(2\kappa\Omega_1)
+      +I_{0}(2\kappa \Omega_2)\,{O}\left(\left[\frac{{\rm e}\kappa\Omega_1}{\overline{\Delta m_1}}\right]^{\overline{\Delta m_1}}\right)\right)
+      \Bigg]\,.
+      \label{eq:O1Omega:cutoff}
+      \end{align}
+      As the value of $\overline{\Delta n_1}$ can be chosen freely, we can now show that the remainders go to zero as $\Omega_2\to\infty$. The exponentially suppressed corrections in Eq.~(\ref{eq:O1Omega:cutoff}) are under control when choosing $\overline{\Delta n_1}=A\kappa \Omega_1$ where $A\gg1$. In case $\overline{\Delta n_1}> |\Delta n|$, the correction due to ignoring the index of the Bessel function arising from $\Omega_2$ then is of order $A^2\kappa \Omega_1^2/\Omega_2$  which should also be much smaller than one. Both corrections are then suppressed simultaneously when $\Omega_2/(\kappa\Omega_1^2)\gg 1$.  When $\overline{\Delta n_1}\leq |\Delta n|$, one simply takes $\Omega_2\gg|\Delta n|/\kappa$ in order to keep the correction from ignoring the index of the Bessel function arbitrarily small.
+
+      Therefore, as advertised before, $\Omega_2$ can always be chosen large enough such that the path integral restricted to $\Omega_2$ is independent of $\Delta n_1$. Neglecting the remainder of higher order in Eq.~\eqref{eq:O1Omega:cutoff} the result is:
+      \begin{align}\label{eq:Ocluster_fixed_sector}
+       \langle {\cal O}_1\rangle_{\Delta n\,\Omega}\approx&\,
+      \frac{\sum\limits_{\Delta n_1=-\infty}^{\infty}
+      \sum\limits_r B_r \e^{\ic\,\bar \alpha m_r} I_{\Delta n_1+m_r}(2\kappa\Omega_1)
+      }{
+      \sum\limits_{\Delta m_1=-\infty}^{\infty}
+      I_{\Delta m_1}(2\kappa\Omega_1)}=\frac{\sum\limits_{\Delta n_1=-\infty}^\infty \int\limits_{\Delta n_1} {\cal D}\phi\,{{(-1)^{-N_f\Delta n_1}{\rm e}^{-\ic \,\bar \alpha \Delta n_1}}}{\cal O}_1\,{\rm e}^{-S_{\Omega_1}[\phi]}}{\sum\limits_{\Delta m_1=-\infty}^\infty \int\limits_{\Delta m_1} {\cal D}\phi\,{{(-1)^{-N_f\Delta m_1}{\rm e}^{-\ic\,\bar \alpha    \Delta m_1}}}{\rm e}^{-S_{\Omega_1}[\phi]}}.
+      \end{align}
+    mathematical_summary: "Bounds <O_1>_{Delta n, Omega} by splitting |Delta n_1| <= M and |Delta n_1| > M, yielding numerator factor (1 + O((|Delta n|+M)^2/(kappa Omega_2))) and denominator factor written as (1 + O((|Delta n|-M)^2/(kappa Omega_2))) plus O((e kappa Omega_1 / M)^M) tails, reducing when remainders vanish to the Omega_2-independent local expectation value Eq. (exp:val:local)."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-05"
+      - "Ai:2020ptm#ASSUMP-06"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-03"
+      - "Ai:2020ptm#LIMIT-04"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:22:34Z"
+    notes: "Blind math audit identifies three defects: (1) L2061 denominator error contains a sign typo (|Delta n| - M)^2 instead of (|Delta n| + M)^2 (at |Delta n| = M it spuriously predicts zero error); (2) factoring the leading sum out of Term 1 fails whenever C := sum_r B_r exp(i alphabar m_r) = 0 or is small (explicit counterexample: B_1=1, m_1=0, B_2=-1, m_2=1, alphabar=0, Delta n=0 gives Term_0 = 0 yet exact S_num = I_0(2 kappa Omega) - I_1(2 kappa Omega) ~ (exp(2 kappa Omega_1)/(4 kappa Omega_2)) I_0(2 kappa Omega_2)); (3) by the exact Graf/Neumann addition theorem, S_num/S_den = sum_r B_r exp(i alphabar m_r) I_{Delta n + m_r}(2 kappa(Omega_1+Omega_2)) / I_{Delta n}(2 kappa(Omega_1+Omega_2)), which converges to C under the much weaker condition Omega_1 + Omega_2 >> max(|m_r||Delta n|, m_r^2)/kappa."
+  - id: "Ai:2020ptm#EQ-18"
+    kind: equation
+    title: "Finite-subvolume topological susceptibility chi_{Omega_1} = 2 kappa"
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2136
+      line_end: 2140
+      latex_label: "eq:chi_omega_1"
+      snippet_sha256: 0d0f3ff59b37272db1939da090697bad3e14d3999035b58664f414850ac324f3
+    latex_verbatim: |-
+      \begin{align}\label{eq:chi_omega_1}
+      \chi_{\Omega_1}\equiv \frac{1}{\Omega_1}\left\langle\left(\int_{\Omega_1} d^4x \,q(x)\right)^2\right\rangle&=\frac{1}{\Omega_1}
+      \frac{\sum\limits_{{\Delta n_1=-\infty}}^\infty\int{\cal D}A_{\Delta n_1}{ {\cal D}\bar\psi {\cal D}\psi}\int\limits_{\Omega_1}{\rm d}^4 z\, q(z) \int\limits_{\Omega_1}{\rm d}^4 z^\prime\, q(z^\prime){\rm e}^{-S_{\Omega_1}[A_\mu]}{{(-1)^{-N_f \Delta n_1}\e^{-\ic\,\bar \alpha    \Delta n_1}}}}{\sum\limits_{{\Delta n_1=-\infty}}^\infty\int{\cal D}A_{\Delta n_1}{ {\cal D}\bar\psi {\cal D}\psi}{\rm e}^{-S_{\Omega_1}[A_\mu]}{{(-1)^{-N_f \Delta n_1}\e^{-\ic\,\bar \alpha   \Delta n_1}}}}\notag\\
+      =&\frac{1}{\Omega_1}\frac{\sum\limits_{n_1=0}^\infty \sum\limits_{\bar n_1=0}^\infty { \frac{1}{n_1!\bar n_1!}}(n_1-\bar n_1)^2 (\kappa \Omega_1)^{n_1+\bar n_1}}{\sum\limits_{n_1=0}^\infty \sum\limits_{\bar n_1=0}^\infty { \frac{1}{n_1!\bar n_1!}}(\kappa \Omega_1)^{n_1+\bar n_1}}=2\kappa\,.
+      \end{align}
+    mathematical_summary: "Applying Eq. (exp:val:local) to (int_{Omega_1} d^4x q(x))^2 in the dilute instanton gas yields chi_{Omega_1} = (1/Omega_1) [ sum_{n_1, nbar_1 >= 0} (n_1 - nbar_1)^2 (kappa Omega_1)^{n_1 + nbar_1} / (n_1! nbar_1!) ] / [ sum_{n_1, nbar_1 >= 0} (kappa Omega_1)^{n_1 + nbar_1} / (n_1! nbar_1!) ] = 2 kappa."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-01"
+      - "Ai:2020ptm#ASSUMP-05"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-01"
+      - "Ai:2020ptm#LIMIT-03"
+      - "Ai:2020ptm#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:22:35Z"
+    notes: "Algebraically exact: for two independent Poisson(lambda) variables n_1, nbar_1 with lambda = kappa Omega_1, E[(n_1 - nbar_1)^2] = Var(n_1) + Var(nbar_1) = 2 lambda = 2 kappa Omega_1, so dividing by Omega_1 gives 2 kappa identically for every Omega_1 > 0."
+  - id: "Ai:2020ptm#EQ-19"
+    kind: equation
+    title: Fixed-sector instanton density and relative number fluctuation
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2176
+      line_end: 2187
+      latex_label: "eq:deltanav"
+      snippet_sha256: ebce96be712eb1b92b16516dda66c4433ab2afb998eb6f0bac835c4742f14f6e
+    latex_verbatim: |-
+      \begin{align}\label{eq:deltanav}
+      \frac{\langle n \rangle_{\Delta m}}{\Omega}=\kappa\frac{I_{\Delta m -1}(2 \kappa\Omega)}{I_{\Delta m}(2 \kappa\Omega)}\sim\kappa,
+      \end{align}
+      while for the relative fluctuation one has
+      \begin{align}
+      \frac{\sqrt{\langle (n -\langle n\rangle)^2\rangle_{\Delta m}} }{\langle n\rangle_{\Delta m}}={\left(\frac{I_{\Delta m}(2 \kappa  \Omega ){}^2}{I_{\Delta m-1}(2 \kappa  \Omega ){}^2}+\frac{\Delta m I_{\Delta m}(2 \kappa  \Omega )}{\kappa  \Omega  \,I_{\Delta m-1}(2 \kappa  \Omega )}-1\right)^{1/2}}
+      {=\sqrt{\frac{\Delta m}{\kappa\Omega}}}\,,
+      \end{align}
+      where we have indicated the asymptotic behaviour for $\Omega\to \infty$. The value of $\langle  n\rangle/\Omega$ in Eq.~\eqref{eq:deltanav}  coincides with the result obtained when the path integral in $\Omega$ includes a sum over topological sectors after taking the infinite volume limit. When performing instead the sum over a finite volume, one finds
+      \begin{align}
+       \frac{\langle n\rangle}{\Omega}=(-1)^{N_f}\kappa {\rm e}^{\ic\bar\theta}.
+      \end{align}
+    mathematical_summary: "In a fixed sector Delta m of volume Omega, <n>_{Delta m}/Omega = kappa I_{Delta m - 1}(2 kappa Omega) / I_{Delta m}(2 kappa Omega) ~ kappa, and sqrt(<(n - <n>)^2>_{Delta m})/<n>_{Delta m} = (I_{Delta m}^2 / I_{Delta m - 1}^2 + (Delta m / (kappa Omega)) I_{Delta m}/I_{Delta m - 1} - 1)^{1/2}, claimed on L2182 to equal sqrt(Delta m / (kappa Omega)) asymptotically; in a sum-first finite volume, <n>/Omega = (-1)^{N_f} kappa exp(i thetabar)."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-01"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:22:35Z"
+    notes: "MAJOR PAPER ERROR discovered by blind math audit: The exact Bessel formulas for <n>_{Delta m}/Omega (L2177) and the relative standard deviation (L2181) are EXACT for all Delta m in Z and kappa Omega > 0, BUT the claimed large-Omega asymptotic '= sqrt(Delta m / (kappa Omega))' on L2182 is COMPLETELY WRONG! Setting I_{Delta m}/I_{Delta m - 1} -> 1 in the first term dropped (1 - 2 Delta m)/(2 kappa Omega), which is the SAME order O(1/(kappa Omega)) as the kept term Delta m/(kappa Omega) and cancels Delta m identically: I_m(z)^2/I_{m-1}(z)^2 + (2m/z) I_m(z)/I_{m-1}(z) - 1 = 1/z + (1 - 2m)/z^2 + O(z^{-3}) with z = 2 kappa Omega. The true leading asymptotic for EVERY fixed Delta m in Z (positive, zero, or negative) is 1/sqrt(2 kappa Omega) (independent of Delta m). The paper's formula falsely predicts 0 at Delta m = 0, an imaginary value for Delta m < 0, and is off by sqrt(2 Delta m) for Delta m > 0."
+  - id: "Ai:2020ptm#CLAIM-01"
+    kind: claim
+    title: Order of limits selects aligned CP-conserving vs. theta-dependent CP-violating effective operator
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1272
+      line_end: 1307
+      latex_label: "L:eff"
+      snippet_sha256: d941f5638fa2876d0f0735e1bc22050fbde28c8f24c347bd104484d9b158d73f
+    latex_verbatim: |-
+      We observe that in Eq.~(\ref{correlation:effective}) the chiral phase multiplying
+      the anomalous term proportional to $\bar h$ is the same as the
+      one that appears together with ${\rm i}S_{0{\rm inst}}$ (see Eq.~\eqref{S:0inst}).
+      Furthermore, the anomalous
+      term has the expected exponential suppression compared to the contributions
+      corresponding to regions that are not influenced by the instantons.
+      As a consequence, this correlation function does not exhibit $CP$ violation.
+      The instanton effects are often approximated in terms
+      of an effective operator~\cite{tHooft:1976rip,tHooft:1976snw}, which in our case,
+      based on Eq.~(\ref{correlation:effective}) reads
+      \begin{align}
+      \label{L:eff}
+      {\cal L}\to{\cal L}-\bar \psi(x) \Gamma {\rm e}^{{\rm i}\alpha\gamma^5} \psi(x)\,,
+      \end{align}
+      where at leading order in a gradient expansion $\Gamma$ is a real number that can in principle be inferred from Eq.~(\ref{correlation:effective}), in particular after an appropriate
+      treatment of the dilatations, where the symmetry is broken radiatively.
+      This corresponds to an effective mass with a chiral phase that is aligned
+      with the one in the Dirac operator~(\ref{Dirac:massive}).
+      This alignment then leads to the absence of relative $CP$-odd phases in different contributions to an amplitude, as illustrated in Figure~\ref{fig:phase:attribution}.
+      Further when using the
+      operator~(\ref{L:eff}) together with the Dirac mass in order to build an
+      effective theory valid below the scale of chiral symmetry breaking, as we outline in Section~\ref{sec:chiral_Lagrangian}, there is
+      only one $CP$-odd phase that can be removed by a field redefinition. Consequently,
+      the theory explains the absence of $CP$-violating observables, such as the vanishing
+      permanent electric dipole moment of the neutron~\cite{Baluni:1978rf,Crewther:1979pi} or the nonobservation of the
+      decay of an $\eta^\prime$-meson into two pions.
+      This is to be compared with what one would infer from
+      Eq.~(\ref{correlation:limtsexchanged}),
+      %other results, e.g. from Refs.~\cite{tHooft:1986ooh,Choi:1988sy}, that explicitly give the chiral phase in the effective interaction as
+      \begin{align}
+      \label{L:eff:old}
+      {\cal L}\to{\cal L}+\bar \psi(x) \Gamma {\rm e}^{-{\rm i}\theta\gamma^5} \psi(x)\,.
+      \end{align}
+      Here, the difference between the phase $-\theta$ and the phase $\alpha$ from
+      a perturbative insertion of the mass $m$ in a fermion line would indicate
+      a $CP$-odd phase that cannot be removed by a field redefinition.
+    mathematical_summary: "Taking VT -> infty before summing over topological sectors aligns the effective instanton operator L -> L - psibar Gamma exp(i alpha gamma^5) psi with the Dirac mass phase alpha (removable by a chiral rotation, hence no strong CP violation), whereas summing first gives L -> L + psibar Gamma exp(-i theta gamma^5) psi with an unremovable CP-odd phase alpha + theta."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-01"
+      - "Ai:2020ptm#ASSUMP-02"
+      - "Ai:2020ptm#ASSUMP-03"
+      - "Ai:2020ptm#ASSUMP-04"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-01"
+      - "Ai:2020ptm#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:22:49Z"
+  - id: "Ai:2020ptm#CLAIM-02"
+    kind: claim
+    title: Cluster-decomposition and index-theorem derivation implies theta-independent chiral condensates
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1913
+      line_end: 1913
+      latex_label: null
+      snippet_sha256: 9faa4d2401596ba3e9b820eb5e9c2945f00bc1bf5e5268268d08eec7e3c9cad8
+    latex_verbatim: "Thus, the spacetime average of the full coincident correlator has no $\\theta$-dependent phases in the infinite volume limit. The { constant} phases of the correlators  (i.e. insensitive to the integration over spacetime) are all set by the tree-level masses, and therefore there is no $CP$ violation."
+    mathematical_summary: "Concludes without invoking the dilute instanton gas that taking Omega -> infty before summing topological sectors removes theta from spacetime-averaged coincident chiral correlators, aligning their constant phases with the tree-level quark masses so no CP violation arises."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-03"
+      - "Ai:2020ptm#ASSUMP-05"
+      - "Ai:2020ptm#ASSUMP-06"
+      - "Ai:2020ptm#ASSUMP-07"
+      - "Ai:2020ptm#ASSUMP-08"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:22:49Z"
+    notes: "Depends critically on Ansatz (eq:Ansatz) (ASSUMP-07) to restrict the convolution solution to I_{Delta n}(2 beta Omega), and on the non-commuting order of limits (Omega -> infty before sum) with beta > 0 and avoidance of rational phase zeros (EQ-13)."
+  - id: "Ai:2020ptm#CLAIM-03"
+    kind: claim
+    title: Cluster decomposition and absence of CP violation persist in large finite volumes at fixed topological sector
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2080
+      line_end: 2080
+      latex_label: null
+      snippet_sha256: 6d739a415ab48e6349e3bbdf6992b7145114aac557521fc4b9a195976800d7c3
+    latex_verbatim: "In the last step, we used Eqs.~\\eqref{factor:Omega1} and \\eqref{factor:Omega12} and recovered the factorization result of the previous section, Eq.~\\eqref{exp:val:local}. Hence, cluster decomposition and the absence of $CP$ violation also hold in finite volumes, as long as the path integration is restricted to a single topological sector."
+    mathematical_summary: "Concludes from Eq. (eq:Ocluster_fixed_sector) that cluster decomposition and the absence of CP violation hold even in a finite total spacetime volume when the path integral is restricted to a single fixed topological sector Delta n."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-05"
+      - "Ai:2020ptm#ASSUMP-06"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-03"
+      - "Ai:2020ptm#LIMIT-04"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:22:49Z"
+    notes: "Although the paper's intermediate tail bound and scaling regime have quantitative flaws (see LIMIT-04, EQ-16, EQ-17), the exact Graf/Neumann addition identity confirms that the Bessel-modeled fixed-sector ratio converges to the local expectation value whenever Omega_1 + Omega_2 >> max(|m_r||Delta n|, m_r^2)/kappa."
+  - id: "Ai:2020ptm#CLAIM-04"
+    kind: claim
+    title: Nonzero eta-prime mass from finite-subvolume pure-gauge topological susceptibility
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2166
+      line_end: 2171
+      latex_label: "etaprime:mass"
+      snippet_sha256: b982f410895c95f5ef4b52484132f9becdf1ff2d5b58458f24bc51e68f630094
+    latex_verbatim: |-
+      \begin{align}
+      \label{etaprime:mass}
+        m^2_{\eta'}\propto\chi^{\rm gauge}_{\Omega_1} .
+      \end{align}
+      This extends the fully nonperturbative results of Refs.~\cite{Witten:1979vv,Veneziano:1979ec} for large $N_c$
+      to arbitrary $N_c$ in the dilute instanton gas approximation. By Eq.~\eqref{eq:Ocluster_fixed_sector}, the result~\eqref{eq:chi_omega_1} for the topological susceptibility in a subvolume holds for a fixed topological sector just as well. This implies that also in a finite volume---large enough to suppress artefacts---with periodic boundary conditions and fixed topology of the gauge field, there is a massive $\eta^\prime$ meson according to relation~\eqref{etaprime:mass}.
+    mathematical_summary: "Matching the 't Hooft vertex to the chiral Lagrangian gives m_{eta'}^2 propto chi_{Omega_1}^{gauge} for arbitrary N_c in the dilute instanton gas, implying a massive eta' meson even when global chi_Omega = 0 or in a large finite volume with fixed topology."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-01"
+      - "Ai:2020ptm#ASSUMP-05"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-01"
+      - "Ai:2020ptm#LIMIT-03"
+      - "Ai:2020ptm#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: high
+    recorded_at: "2026-12-18T23:22:50Z"
+    notes: "Additionally relies on approximating Theta_i approx m_i (L2154) and chiral-Lagrangian matching m_{eta'}^2 = 8 |lambda| f_pi^2 (L2165)."
