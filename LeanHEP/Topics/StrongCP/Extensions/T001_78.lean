@@ -52,6 +52,8 @@ def charge (B : ℝ) (k : ℤ) (x j : Fin L) : ℝ :=
 
 def avg (u : Fin L → ℝ) : ℝ := (∑ j, u j) / L
 
+/-- Within each winding sector the uniform measure on the distinguished site
+has total mass one and preserves nonnegativity of real test functions. -/
 theorem positive_law (hL : 0 < L) :
     avg (fun _ : Fin L => 1) = 1 ∧
     ∀ u : Fin L → ℝ, (∀ j, 0 ≤ u j) → 0 ≤ avg u := by
@@ -135,6 +137,9 @@ amplitude as the contact term. Here V is the normalised winding variance. -/
 def kernel (B : ℝ) (V : ℂ) (x y : Fin L) : ℂ :=
   (if dist x y = 0 then (B : ℂ) else 0) + smoothConn B V L
 
+/-- After the site average in each sector, form a second average with complex
+sector weights of nonzero total weight. Subtracting the squared one-point
+function at this stage gives the connected kernel. -/
 theorem connected_average {B : ℝ} (hB : 0 ≤ B) (x y : Fin L)
     (K : Finset ℤ) (w : ℤ → ℂ) (h0 : ∑ k ∈ K, w k ≠ 0) :
     (∑ k ∈ K, w k * (pair B k x y : ℂ)) / (∑ k ∈ K, w k) -
@@ -363,9 +368,11 @@ theorem growing_window (B : ℝ) {a : ℂ} (ha : a ≠ 0) :
   simpa only [Function.comp_def, Complex.ofReal_natCast] using
     (Gapped.norm_diverges h ha).comp (tendsto_natCast_atTop_atTop (R := ℝ))
 
-/-- The sum rule cancels the entire local amplitude from the full row.
-This is compatible with every B ≥ 0, even when it differs from the mass
-scale c of the sector weights. -/
+/-- Away from half-integer twists and nontrivial odd-order roots of the twist
+phase, both orders give the same fixed-window value B. The global limit is
+zero with volume taken first and 1/(4π²m) with the sector sum taken first.
+The limit identity allows every real B. For the charge construction giving
+this kernel, `finite_kernel` requires B ≥ 0 and a nonzero partition sum. -/
 theorem order_comparison (B t : ℝ) (W : ℕ) {m : ℝ} (hm : 0 < m)
     (ht : ∀ r : ℤ, t ≠ (r : ℝ) + 1 / 2) (ho : ¬ Gapped.oddRoot t) :
     IteratedLimit (win B m t W) atTop atTop (B : ℂ) ∧
