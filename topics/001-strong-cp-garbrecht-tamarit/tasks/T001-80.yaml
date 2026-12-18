@@ -4,10 +4,12 @@ title: "Test measurability and local-boundedness regularity for real-charge clus
 track: extension
 budget_tier: standard
 estimated_tokens: 15k-30k
-status: pending_review
+status: needs_fix
 github_issue: 385
 depends_on:
   - T001-73
 target_files:
   - LeanHEP/Topics/StrongCP/Extensions/T001_80.lean
 instructions: "Extending T001-73 and addressing the explicit future work noted in R001-73: (1) For real-charge cluster-cancellable sector weights f : Real -> Complex (Ai:2024cnp#EQ-10), determine whether Lebesgue measurability (via Steinhaus's theorem) or local boundedness on a nonempty interval / positive-measure set already forces f to be continuous and hence of the exponential form c_0 * exp(lambda * q) (and c_0 * exp(i * theta * q) under unit modulus ASSUMP-05), upgrading T001-73's continuity-at-0 hypothesis; (2) On Z, construct an explicit coupled l^1(Z) distinct-exterior ratio equality witness where both the local weight a and two distinct exterior weights b_1 != b_2 have infinite support, with nonzero denominators. Keep continuum cluster decomposition (ASSUMP-04) separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
+fix_tasks:
+  - F001-80

@@ -1,0 +1,19 @@
+id: F001-80
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-80
+triggered_by_review: R001-80
+title: "Fix `summary_drift` discovered in `T001-80` (review `R001-80`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 400
+depends_on:
+  - R001-80
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_80.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-80` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-80.yaml`).
+  Reviewer finding: The T001-80 summary claims the Lebesgue-measurable classification. Its Lean declarations require Borel measurability on ℝ, including for the positive-measure test sets. The audit separates these ambient hypotheses and checks the Borel-core step needed for the completed-measure proof. Automatic continuity and the exponential classifications extend to the stated Lebesgue setting. The two full-support integer exterior weights give the asserted ratios for the specified observables.
+  Verify locally with `./leanhep-cli verify --task F001-80` and submit with `./leanhep-cli submit F001-80`.
