@@ -1,0 +1,13 @@
+id: T001-88
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Extend Euclidean-time vacuum projection to non-band-limited polynomial-growth observables and two-point unbounded correlators (Ai:2022htq#EQ-04, #EQ-05, #EQ-06, #ASSUMP-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-82
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_88.lean
+instructions: "Extending T001-82 (which treated band-limited single-time polynomial-growth observables and bounded two-point correlators on a separable HilbertBasis Nat Complex H): (1) Under a Gibbs-summability / trace-class hypothesis sum_n exp(-(E_n - E_0) * T_0) < infinity (T_0 > 0), extend T001-82 to general non-band-limited observables O with arbitrary off-diagonal matrix elements obeying ||a m n|| <= C * (1 + |E_m|^p) * (1 + |E_n|^p): prove that U(T/2) O U(T/2) defines a bounded (Hilbert-Schmidt) linear operator for all T > T_0 and determine when its normalized ratio converges as T -> +infinity to the ground-space compression ratio; (2) Analyze two-point Euclidean-time correlator ratios <phi_f | U(T/2 - tau) O_1 U(tau) O_2 U(T/2) | phi_i> / <phi_f | U(T) | phi_i> for unbounded polynomial-growth observables O_1, O_2 at fixed tau > 0, determining the exact tau and summability hypotheses ensuring convergence to <0 | O_1 U_shift(tau) O_2 | 0> (and testing failure when Gibbs summability is dropped). Keep continuum field-eigenstate path integrals separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

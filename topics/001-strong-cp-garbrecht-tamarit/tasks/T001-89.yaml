@@ -1,0 +1,13 @@
+id: T001-89
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Formalize continuous 1D periodic-potential Bloch-Floquet decomposition on L^2(R) and H^2([0, L]) traces for general U(2) extensions (Ai:2024vfa#CLAIM-02, #EQ-11, Ai:2024cnp#CLAIM-06)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-83
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_89.lean
+instructions: "Extending T001-83 (which identified the H^2([0, L]) Bloch domain for pure twist-theta extensions and formalized Bloch-Floquet decomposition for discrete lattice operators on l^2(Z)): (1) Formalize the unitary Zak / Bloch-Floquet transform from L^2(R) to L^2(S^1; L^2([0, L])) (or via compactly supported / Schwartz-like dense cores) and prove fiberwise intertwining of an L-periodic bounded potential multiplication operator V(x) (and of the periodic Schrödinger operator H = -d^2/dx^2 + V(x) on a smooth periodic/Bloch core) with the fiber operators H_theta = -d^2/dx^2 + V(x) on the InH2Bloch domain of T001-83; (2) Extend T001-83's H^2([0, L]) boundary-trace domain characterization beyond pure Bloch twists to general non-Bloch U(2) self-adjoint extensions from T001-76 (e.g. Dirichlet, Neumann, Robin, and mixed boundary conditions), testing when their domains admit C^1 representatives matching the U(2) trace relation. Keep 4D gauge-field functional integration separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

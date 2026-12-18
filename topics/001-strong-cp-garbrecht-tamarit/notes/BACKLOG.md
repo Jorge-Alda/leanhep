@@ -6,7 +6,7 @@ It is stored under `notes/` so it is never overwritten when `./leanhep-cli repor
 
 ---
 
-## Tier 1 — Completed / Submitted (`T001-34`–`T001-64`, `T001-69`–`T001-74`) & Newly Seeded (`T001-79`–`T001-81`)
+## Tier 1 — Completed / Submitted (`T001-34`–`T001-64`, `T001-69`–`T001-74`, `T001-79`–`T001-81`) & Newly Seeded (`T001-86`–`T001-87`)
 
 Directly formalizable algebraic, analytic, and operator-theoretic targets:
 
@@ -30,27 +30,26 @@ Directly formalizable algebraic, analytic, and operator-theoretic targets:
 | [`T001-69`](../tasks/T001-69.yaml) | `Ai:2022htq#EQ-02`, `#EQ-03`, `#LIMIT-03` | Asymptotic zero location $a_M$, ray classification along $x = \lambda M$ with uniform-in-$M$ error bounds, and $O(1)$ transition scaling for finite Bessel sums at phase $\pi$ *(promoted from `ANOM-001-10`; completed; certified by `R001-69`; followed up by `T001-74`)*. |
 | [`T001-70`](../tasks/T001-70.yaml) | `Ai:2022htq#EQ-01`, `#EQ-02`, `Ai:2024cnp#EQ-14`, `#ASSUMP-06` | Linear-in-$\Omega$ bidirectional characterization (`expTwoMode_iff`, `expBessel_iff`) and `PhaseFactorizedSectorModel` bridge *(completed; certified by `R001-70`; continuum instanton derivation remains in Tier 3A)*. |
 | [`T001-71`](../tasks/T001-71.yaml) / [`F001-71`](../tasks/F001-71.yaml) | `Ai:2024cnp#EQ-12`, `#EQ-13`, `Ai:2025quf#EQ-11` | Second-order $O(x^{-2})$ `besselKernel` asymptotics, double-zero cancellation classification (`C0 = C1 = 0 != C2`), and $\ell^1$ `HasMoment1` dichotomy *(fix `F001-71` merged, `R-F001-71` open; continuum path-integral factorization remains in Tier 3B)*. |
-| [`T001-72`](../tasks/T001-72.yaml) / [`F001-72`](../tasks/F001-72.yaml) | `Ai:2024cnp#DEF-02`, `#DEF-03`, `#CLAIM-03` | Degenerate half-shift ($s \in \mathbb{Z}+\tfrac{1}{2}$) full-sum zero vs symmetric-window contrast, integer-twist joint $(N, \beta)$ scaling, sub-cubic half-integer slow scaling, and fixed-cutoff $t = 1/3$ contrast *(fix `F001-72` merged, `R-F001-72` open; remaining gaps moved to `1K`)*. |
-| [`T001-73`](../tasks/T001-73.yaml) | `Ai:2024cnp#EQ-10`, `#ASSUMP-05` | Real-charge cluster cancellation (positive finite tests, continuity-at-0 characterization, discontinuous Hamel counterexample) and coupled $\ell^1(\mathbb{Z})$ classification *(completed; certified by `R001-73`; remaining gaps moved to `1L`)*. |
-| [`T001-74`](../tasks/T001-74.yaml) | `Ai:2022htq#EQ-02`, `#EQ-03`, `#LIMIT-03` | General-phase $\theta \in (-\pi, \pi]$ ray rate $\Phi(y) - (1+\cos\theta)y$, $\pi/3$ tail-cancellation blowup subsequence, and exact $O(1)$ constant `constantStar` at $\theta = \pi$ *(completed; certified by `R001-74`; remaining gaps moved to `1M`)*. |
+| [`T001-72`](../tasks/T001-72.yaml) / [`F001-72`](../tasks/F001-72.yaml) | `Ai:2024cnp#DEF-02`, `#DEF-03`, `#CLAIM-03` | Degenerate half-shift ($s \in \mathbb{Z}+\tfrac{1}{2}$) full-sum zero vs symmetric-window contrast, integer-twist joint $(N, \beta)$ scaling, sub-cubic half-integer slow scaling, and fixed-cutoff $t = 1/3$ contrast *(fix `F001-72` merged, `R-F001-72` open; followed up by `T001-79`)*. |
+| [`T001-73`](../tasks/T001-73.yaml) | `Ai:2024cnp#EQ-10`, `#ASSUMP-05` | Real-charge cluster cancellation (positive finite tests, continuity-at-0 characterization, discontinuous Hamel counterexample) and coupled $\ell^1(\mathbb{Z})$ classification *(completed; certified by `R001-73`; followed up by `T001-80`)*. |
+| [`T001-74`](../tasks/T001-74.yaml) | `Ai:2022htq#EQ-02`, `#EQ-03`, `#LIMIT-03` | General-phase $\theta \in (-\pi, \pi]$ ray rate $\Phi(y) - (1+\cos\theta)y$, $\pi/3$ tail-cancellation blowup subsequence, and exact $O(1)$ constant `constantStar` at $\theta = \pi$ *(completed; certified by `R001-74`; followed up by `T001-81`)*. |
+| [`T001-79`](../tasks/T001-79.yaml) / [`F001-79`](../tasks/F001-79.yaml) | `Ai:2024cnp#DEF-02`, `#DEF-03`, `#CLAIM-03` | Half-twist slow/intermediate/fast ($N/\beta \to 0$ vs $N/\beta \ge \kappa > \frac{1}{4\pi m}$) joint scaling and unbounded bounded-away/cancelling non-integer cutoff classification at $s = 0$ *(fix `F001-79` merged, `R-F001-79` open; remaining gaps moved to `1N`)*. |
+| [`T001-80`](../tasks/T001-80.yaml) / [`F001-80`](../tasks/F001-80.yaml) | `Ai:2024cnp#EQ-10`, `#ASSUMP-05` | Steinhaus measurability, local-boundedness/positive-measure sector regularity, and coupled $\ell^1(\mathbb{Z})$ distinct-exterior witness *(Borel-vs-Lebesgue fix `F001-80` open from `R001-80`; continuum cluster decomposition remains in Tier 3B)*. |
+| [`T001-81`](../tasks/T001-81.yaml) | `Ai:2022htq#EQ-02`, `#EQ-03`, `#LIMIT-03` | Exact partition zeros off $\pi\mathbb{Z}$ ($\pi/2$ mod-4, $M=1$ obtuse, $\pi/3$ two-zero witness), full supercritical ray non-convergence off $\pi\mathbb{Z}$, and `0.58251 < constantStar < 0.58283` *(merged, `R001-81` open; remaining gap moved to `1O`)*. |
 
-### Newly Seeded Tier 1 Formalization Gaps (Wave 8 — `T001-79`–`T001-81`)
+### Newly Seeded Tier 1 Formalization Gaps (Wave 9 — `T001-86`–`T001-87`)
 
-#### 1K. Joint $(N, \beta)$ Scaling at Non-Integer Twists Beyond Sub-Cubic & Constant Cutoffs ([`T001-79`](../tasks/T001-79.yaml)) *(gap from `T001-72` / `R001-72` / `F001-72`)*
+#### 1N. Half-Twist Linear-Slope Threshold ($0 < \rho \le \frac{1}{4\pi m}$), Near-Cancelling Irrational Paths & Nonzero Shift ($s \neq 0$) in Joint Rotor Scaling ([`T001-86`](../tasks/T001-86.yaml)) *(gap from `T001-79` / `R001-79` / `F001-79`)*
 - **Claims (`extracted` / `partially_proved`):** `Ai:2024cnp#DEF-02`, `#DEF-03`, `#CLAIM-03`
-- **Proposed open-outcome formalization:** Close the exact scope gaps flagged in `R001-72` and `F001-72`: (i) at half-integer twist $t = 1/2, s = 0$, determine the behavior of $\chi_{\mathrm{glob}}(N(\beta), \beta)$ and $\chi_{\mathrm{loc}}([a, b], N(\beta), \beta)$ beyond the sub-cubic condition $(N^3 + 1)/\beta \to 0$ (testing the gap $N/\sqrt{\beta} \to 0$ with $N^3/\beta \not\to 0$, intermediate rays $N/\sqrt{\beta} \to \lambda > 0$, and fast cutoffs $N/\sqrt{\beta} \to \infty$); and (ii) for unbounded growing cutoff sequences $N(\beta) \to \infty$ at non-integer twists (odd-denominator rational $t = p/q$, even-denominator rational, and irrational $t$), determine where joint limits exist, diverge, or oscillate across residue classes of $N(\beta) \bmod q$.
+- **Proposed open-outcome formalization:** Close the three open regimes explicitly flagged in `R001-79` and `F001-79`: (i) at half-integer twist $t = 1/2, s = 0$ along linear-in-$\beta$ cutoffs $N(\beta) = \lfloor \rho \beta \rfloor$ with $0 < \rho \le \frac{1}{4\pi m}$, determine the exact critical slope $\rho_*(m)$ separating positive vs negative divergence of $\mathrm{Re}\,\chi_{\mathrm{glob}}$ (and whether $1/(4\pi m)$ is sharp or the sign flip / transition occurs earlier, including parity sensitivity); (ii) for irrational $t$ along near-cancelling Diophantine paths $|\sin(\pi t(2N(\beta)+1))| \to 0$ violating `T001-79`'s uniform gap $\delta > 0$, classify convergence vs divergence of $\chi_{\mathrm{glob}}$ and $\chi_{\mathrm{loc}}$; and (iii) extend the joint $(N, \beta)$ scaling classification to general nonzero shifts $s \notin \mathbb{Z} + \frac{1}{2}$.
 
-#### 1L. Measurability & Local-Boundedness Regularity for Real-Charge Cluster Cancellation ([`T001-80`](../tasks/T001-80.yaml)) *(gap from `T001-73` / `R001-73`)*
-- **Claims (`partially_proved`):** `Ai:2024cnp#EQ-10`, `Ai:2024cnp#ASSUMP-05`
-- **Proposed open-outcome formalization:** Address the explicit future work flagged in `R001-73`: (i) test whether Lebesgue measurability (via Steinhaus's theorem) or local boundedness on an interval / positive-measure set already forces a real-charge cluster-cancellable weight $f : \mathbb{R} \to \mathbb{C}$ (with $|f| = 1$ or general $f \neq 0$) to be continuous and hence exponential $c_0 e^{\lambda q}$ (upgrading `T001-73`'s continuity-at-$0$ hypothesis); and (ii) construct an explicit coupled $\ell^1(\mathbb{Z})$ distinct-exterior ratio equality witness with non-finitely-supported local and exterior weights.
-
-#### 1M. Complex Partition Zeros, Supercritical Tail Cancellation & Transition Scaling for Finite Bessel Sums at $\theta \notin \pi\mathbb{Z}$ ([`T001-81`](../tasks/T001-81.yaml)) *(gap from `T001-74` / `R001-74`)*
+#### 1O. Asymptotic Zero Locations & $O(1)$ Transition Scaling of Finite Bessel Sums at $\theta = \pi/2$ and General Non-$\pi$ Phases ([`T001-87`](../tasks/T001-87.yaml)) *(gap from `T001-81`)*
 - **Claims (`partially_proved` / `extended`):** `Ai:2022htq#EQ-02`, `#EQ-03`, `#LIMIT-03`
-- **Proposed open-outcome formalization:** Extend `T001-74` beyond the relative-convergence threshold and single $\theta = \pi/3$ subsequence: (i) for general $\theta \in (-\pi, \pi] \setminus \{\pi\}$ (especially obtuse angles $\cos\theta < 0$ and $\theta = \pi/2$), determine whether the complex finite Bessel sum $Z_M(\theta, x) = \sum_{|n|\le M} e^{i n \theta} I_n(x)$ has exact zeros in $x > 0$ or stays strictly nonzero for all $x > 0$, and classify the supercritical ray limit of the right insertion along $x = y M$ when tail phases do not cancel vs cancel periodically; and (ii) establish an explicit two-sided numerical enclosure (upper and lower bounds) on `T001-74`'s `constantStar` at $\theta = \pi$.
+- **Proposed open-outcome formalization:** Extend `T001-81` (which proved exact positive zeros of $Z_M(\pi/2, x)$ for $M \equiv 2, 3 \pmod 4$ and none for $M \equiv 0, 1 \pmod 4$) to determine the asymptotic location $a_M(\pi/2)$ of the zeros along the critical curve $x = \lambda_*(\pi/2) M$ (including leading slope, logarithmic correction, and uniqueness per cutoff), and classify the $O(1)$ transition profile of `rightInsertion` around $x = a_M(\pi/2) + u$ across residue classes $M \bmod 4$ (comparing with `T001-69`'s phase-$\pi$ parity transition).
 
 ---
 
-## Tier 2 — Completed / Submitted (`T001-56`–`T001-59`, `T001-65`–`T001-68`, `T001-75`–`T001-78`) & Newly Seeded (`T001-82`–`T001-85`)
+## Tier 2 — Completed / Submitted (`T001-56`–`T001-59`, `T001-65`–`T001-68`, `T001-75`–`T001-78`, `T001-82`–`T001-83`) & Open / Newly Seeded (`T001-84`–`T001-85`, `T001-88`–`T001-89`)
 
 Formalizable with explicit finite-dimensional, separable-Hilbert, or discrete-lattice toy models:
 
@@ -62,15 +61,15 @@ Formalizable with explicit finite-dimensional, separable-Hilbert, or discrete-la
 
 #### 2B. Local vs Global Topological Susceptibility Under Reversed Limit Orders ([`T001-57`](../tasks/T001-57.yaml)) — *completed; certified by `R001-57`*
 - **Claims (`extracted` / `partially_proved`):** `Ai:2024cnp#DEF-02`, `Ai:2024cnp#DEF-03`, `Ai:2024cnp#CLAIM-03`
-- **Scope:** Quantum-rotor model comparing fixed-window $\chi_{\mathrm{loc}}$ against $\chi_{\mathrm{glob}}$ under both limit orders, including exceptional-locus asymptotics and window-length dependence. Followed up by `T001-63`, `T001-68`, `T001-72`, `T001-78`, `1K`, and `2P`.
+- **Scope:** Quantum-rotor model comparing fixed-window $\chi_{\mathrm{loc}}$ against $\chi_{\mathrm{glob}}$ under both limit orders, including exceptional-locus asymptotics and window-length dependence. Followed up by `T001-63`, `T001-68`, `T001-72`, `T001-78`, `T001-79`, `1N`, and `2P`.
 
 #### 2C. Spectral Expansion & Large-Euclidean-Time Vacuum Projection ([`T001-58`](../tasks/T001-58.yaml)) — *completed; certified by `R001-58`*
 - **Claims (`extracted` / `partially_proved`):** `Ai:2022htq#EQ-04`, `Ai:2022htq#EQ-05`, `Ai:2022htq#EQ-06`
-- **Scope:** Countable-spectrum dominated-convergence vacuum projection, uniform-gap exponential bound, degeneracy/vanishing-gap/non-summability/threshold counterexamples, and finite-dimensional unitary boundary-summed vs fixed-boundary contrast. Followed up by `T001-65`, `T001-75`, and `2M`.
+- **Scope:** Countable-spectrum dominated-convergence vacuum projection, uniform-gap exponential bound, degeneracy/vanishing-gap/non-summability/threshold counterexamples, and finite-dimensional unitary boundary-summed vs fixed-boundary contrast. Followed up by `T001-65`, `T001-75`, `T001-82`, and `2Q`.
 
 #### 2D. Hermiticity & Common Gauge Phase on the Configuration Slice ([`T001-59`](../tasks/T001-59.yaml)) — *completed; certified by `R001-59`*
 - **Claims (`extracted`):** `Ai:2024vfa#EQ-11`, `Ai:2024vfa#CLAIM-02`, `Ai:2024cnp#CLAIM-06`, `Ai:2024cnp#CLAIM-07`
-- **Scope:** Discrete inner-product-space analysis showing cross-sector vanishing without self-adjointness, a $\mathbb{C}^2$ counterexample where Hermiticity and $[H, U] = 0$ do not force a common Bloch angle, a connected-Hamiltonian-graph sufficient condition, and a degenerate-energy superposition witness. Followed up by `T001-66`, `T001-67`, `T001-76`, `T001-77`, `2N`, and `2O`.
+- **Scope:** Discrete inner-product-space analysis showing cross-sector vanishing without self-adjointness, a $\mathbb{C}^2$ counterexample where Hermiticity and $[H, U] = 0$ do not force a common Bloch angle, a connected-Hamiltonian-graph sufficient condition, and a degenerate-energy superposition witness. Followed up by `T001-66`, `T001-67`, `T001-76`, `T001-77`, `T001-83`, `2O`, and `2R`.
 
 #### 2E. Separable Hilbert-Space Spectral Resolution & Continuous-Spectrum Vacuum Projection ([`T001-65`](../tasks/T001-65.yaml)) — *completed; certified by `R001-65`*
 - **Claims (`partially_proved`):** `Ai:2022htq#EQ-04`, `#EQ-05`, `#EQ-06`, `Ai:2022htq#ASSUMP-03`, `#ASSUMP-05`
@@ -90,37 +89,45 @@ Formalizable with explicit finite-dimensional, separable-Hilbert, or discrete-la
 
 #### 2I. Operator-Insertion Ratios & Continuous-Spectrum Threshold Ratios ([`T001-75`](../tasks/T001-75.yaml)) — *completed; certified by `R001-75`*
 - **Claims (`partially_proved`):** `Ai:2022htq#EQ-04`, `#EQ-05`, `#EQ-06`, `Ai:2022htq#ASSUMP-03`
-- **Scope:** Separable `HilbertBasis` bounded-operator insertion ratios (rank-one ground projection vs degenerate ground spaces and vanishing boundary overlaps) and continuous-spectrum threshold ratios (`AtEdge`, `weighted_threshold_ac`, `threshold_ratio`). Remaining gaps moved to `2M`.
+- **Scope:** Separable `HilbertBasis` bounded-operator insertion ratios (rank-one ground projection vs degenerate ground spaces and vanishing boundary overlaps) and continuous-spectrum threshold ratios (`AtEdge`, `weighted_threshold_ac`, `threshold_ratio`). Followed up by `T001-82`.
 
 #### 2J. Unitary $U(2)$ Boundary Conditions & Circle Wave-Packet Orthogonality ([`T001-76`](../tasks/T001-76.yaml)) — *completed; certified by `R001-76`*
 - **Claims (`extracted`):** `Ai:2024vfa#CLAIM-02`, `Ai:2024vfa#EQ-11`, `Ai:2024cnp#CLAIM-06`
-- **Scope:** Green-adjoint classification of maximal boundary conditions for $-d^2/dx^2$ on $[0, L]$, single-valued self-adjoint Hilbert graph construction without Sobolev trace identification, $L^2([0, L])$ Bloch eigenbasis completeness, and circle Parseval smeared orthogonality. Remaining gaps moved to `2N`.
+- **Scope:** Green-adjoint classification of maximal boundary conditions for $-d^2/dx^2$ on $[0, L]$, single-valued self-adjoint Hilbert graph construction without Sobolev trace identification, $L^2([0, L])$ Bloch eigenbasis completeness, and circle Parseval smeared orthogonality. Followed up by `T001-83`.
 
 #### 2K. Tight-Binding Winding Lattice: Parity, Sector Energies & Two Angles ([`T001-77`](../tasks/T001-77.yaml) / [`F001-77`](../tasks/F001-77.yaml)) — *fix `F001-77` merged (`R-F001-77` open)*
 - **Claims (`partially_proved` / `extracted`):** `Ai:2024cnp#CLAIM-07`, `Ai:2024vfa#CLAIM-02`
 - **Scope:** Concrete nearest-neighbour Peierls-phase hopping model `hopL` and twisted translation `transL` on $\mathbb{Z} \to \mathbb{C}$ and finite rings $\mathbb{Z}/M\mathbb{Z}$, proving constrained dispersion $E = \varepsilon - 2t\cos(\gamma - a)$, definite parity iff $\gamma - a \in \pi\mathbb{Z}$, and independent commuting-operator angle locking vs decoupling. Remaining gaps moved to `2O`.
 
-#### 2L. Periodic Winding Model with Exact Charge Constraint ([`T001-78`](../tasks/T001-78.yaml) / [`F001-78`](../tasks/F001-78.yaml)) — *fix `F001-78` merged (`R-F001-78` open)*
+#### 2L. Periodic Winding Model with Exact Charge Constraint ([`T001-78`](../tasks/T001-78.yaml) / [`F001-78`](../tasks/F001-78.yaml)) — *completed via `F001-78`; certified by `R-F001-78`*
 - **Claims (`extracted` / `partially_proved`):** `Ai:2024cnp#DEF-02`, `#DEF-03`, `#CLAIM-03`
 - **Scope:** Circular lattice of $L$ sites with uniform single-step compensated charge configurations obeying $\sum_{t,t'} F_k(t, t') = k^2$ within each sector, demonstrating that without a local transfer matrix the local amplitude $B$ can still vary independently of $m$. Remaining gaps moved to `2P`.
 
-### Newly Seeded Tier 2 Formalization Gaps (Wave 8 — `T001-82`–`T001-85`)
-
-#### 2M. Multi-Time Two-Point Correlator Projection & Unbounded Polynomial-Growth Observables ([`T001-82`](../tasks/T001-82.yaml)) *(gap from `T001-75` / `R001-75`)*
+#### 2M. Multi-Time Two-Point Correlator Projection & Unbounded Polynomial-Growth Observables ([`T001-82`](../tasks/T001-82.yaml)) — *merged (`R001-82` open)*
 - **Claims (`partially_proved`):** `Ai:2022htq#EQ-04`, `#EQ-05`, `#EQ-06`, `Ai:2022htq#ASSUMP-03`
-- **Proposed open-outcome formalization:** Extend `T001-75`'s single-time bounded-operator insertion ratio on a separable `HilbertBasis ℕ ℂ H` to (i) two-point Euclidean-time correlator ratios $\frac{\langle \phi_f | e^{-H(T/2 - \tau)} \mathcal{O}_1 e^{-H\tau} \mathcal{O}_2 e^{-HT/2} | \phi_i \rangle}{\langle \phi_f | e^{-HT} | \phi_i \rangle}$ as $T \to \infty$ at fixed $\tau > 0$ (testing convergence to $\langle 0 | \mathcal{O}_1 e^{-(H - E_0)\tau} \mathcal{O}_2 | 0 \rangle$ and classifying degeneracy / vanishing-overlap failure), and (ii) unbounded energy-polynomially bounded observables $\mathcal{O}$ (e.g. diagonal or band-limited operators with $\| \mathcal{O} e_n \| \le C (1 + |E_n|^p)$) where $e^{-HT/2} \mathcal{O} e^{-HT/2}$ remains bounded for $T > 0$.
+- **Scope:** Two-point correlator large-$T$ projection (`twoPoint_compressed_limit`, `twoPoint_vacuum_limit`), degeneracy & zero-overlap pathologies, band-limited polynomial-growth damped operators, and super-exponential failure for $c_n = e^{n^2}$. Remaining gaps moved to `2Q`.
 
-#### 2N. Sobolev $H^2([0, L])$ Domain Identification & Periodic-Operator Bloch–Floquet Decomposition ([`T001-83`](../tasks/T001-83.yaml)) *(gap from `T001-76` / `R001-76`)*
+#### 2N. Sobolev $H^2([0, L])$ Domain Identification & Periodic-Operator Bloch–Floquet Decomposition ([`T001-83`](../tasks/T001-83.yaml)) — *merged (`R001-83` open)*
 - **Claims (`extracted`):** `Ai:2024vfa#CLAIM-02`, `Ai:2024vfa#EQ-11`, `Ai:2024cnp#CLAIM-06`
-- **Proposed open-outcome formalization:** Address the explicit domain gap noted in `T001-76` by (i) identifying the self-adjoint Bloch extension domain of $-d^2/dx^2$ on $[0, L]$ with the $H^2$ Fourier-series characterization ($\sum_n (1 + (2\pi n + \theta)^4) |c_n|^2 < \infty$) and proving boundary-trace regularity and continuity of $\psi, \psi'$ on $[0, L]$ from the Fourier domain; and (ii) formalizing the unitary Bloch–Floquet decomposition of a periodic lattice or differential Hamiltonian $H$ into fibers $H_\theta$ over $S^1$, proving fiberwise diagonalization and direct-integral orthogonality across distinct $\theta$-fibers.
+- **Scope:** Weighted Fourier `InH2Bloch` domain equivalence to `T001-76`'s Hilbert graph with uniform $C^1$ convergence and exact Bloch traces, plus 1-band and $N$-band unitary Bloch–Floquet diagonalization of periodic lattice Hamiltonians and direct-integral orthogonality over $S^1$. Remaining gaps moved to `2R`.
 
-#### 2O. Parameter-Dependent Level Crossing at $\theta = \pi$ & $\ell^2(\mathbb{Z})$ Spectral Analysis for Rotor / Tight-Binding Models ([`T001-84`](../tasks/T001-84.yaml)) *(gap from `T001-77` / `R001-77` / `F001-77`)*
+### Open Wave 8 & Newly Seeded Wave 9 Tier 2 Formalization Gaps (`T001-84`–`T001-85`, `T001-88`–`T001-89`)
+
+#### 2O. Parameter-Dependent Level Crossing at $\theta = \pi$ & $\ell^2(\mathbb{Z})$ Spectral Analysis for Rotor / Tight-Binding Models ([`T001-84`](../tasks/T001-84.yaml)) *(gap from `T001-77` / `R001-77` / `F001-77`; open)*
 - **Claims (`partially_proved` / `extracted`):** `Ai:2024cnp#CLAIM-07`, `Ai:2024vfa#CLAIM-02`
 - **Proposed open-outcome formalization:** Close the two gaps flagged in `R001-77` and `T001-77`: (i) construct a concrete parity-symmetric rotor or 2-band periodic-lattice Hamiltonian $H(\theta, V)$ exhibiting an exact parameter-dependent ground-state level crossing at $\theta = \pi$ as the potential/coupling $V$ varies (testing spontaneous parity breaking at $\theta = \pi$ for $V = 0$ vs gap opening and definite-parity ground state for $V \neq 0$); and (ii) formalize the nearest-neighbour hopping operator `hopL` as a genuine bounded self-adjoint operator on $\ell^2(\mathbb{Z})$ (not just algebraic functions $\mathbb{Z} \to \mathbb{C}$), determining its spectrum $[\varepsilon - 2|t|, \varepsilon + 2|t|]$ and proving absence of normalizable $\ell^2(\mathbb{Z})$ plane-wave eigenvectors.
 
-#### 2P. Genuine Local Positive Transfer-Matrix Model with Exact Winding Sum Rule & Reflection Positivity ([`T001-85`](../tasks/T001-85.yaml)) *(gap from `T001-78` / `R001-78` / `F001-78`)*
+#### 2P. Genuine Local Positive Transfer-Matrix Model with Exact Winding Sum Rule & Reflection Positivity ([`T001-85`](../tasks/T001-85.yaml)) *(gap from `T001-78` / `R001-78` / `F001-78`; open)*
 - **Claims (`extracted` / `partially_proved`):** `Ai:2024cnp#DEF-02`, `#DEF-03`, `#CLAIM-03`
 - **Proposed open-outcome formalization:** Close the locality gap noted in `T001-78` (which used a non-local global-compensation mixture rather than a local transfer matrix): construct a genuine **local** discrete-time positive transfer-matrix / i.i.d. local-step winding model on a circular lattice of $L$ sites (e.g. local winding increments $q_t \in \{-1, 0, +1\}$ or Villain-type local steps with factorized positive Boltzmann weight $\prod_{t=1}^L w(q_t)$ conditioned on $\sum_{t=1}^L q_t = k$), verify reflection positivity and the exact finite-volume charge sum rule $\sum_{t,t'} F_k(t, t') = k^2$, and evaluate $\chi_{\mathrm{loc}}$ vs $\chi_{\mathrm{glob}}$ under both limit orders to determine whether locality + positivity + sum rule forces $B = c$ (making $\chi_{\mathrm{glob}} \to 0$ in the volume-first order).
+
+#### 2Q. General Non-Band-Limited Unbounded Observables & Two-Point Unbounded Correlator Projection Under Gibbs Summability ([`T001-88`](../tasks/T001-88.yaml)) *(gap from `T001-82`)*
+- **Claims (`partially_proved`):** `Ai:2022htq#EQ-04`, `#EQ-05`, `#EQ-06`, `Ai:2022htq#ASSUMP-03`
+- **Proposed open-outcome formalization:** Extend `T001-82`'s band-limited single-time polynomial-growth result to (i) general non-band-limited observables $\mathcal{O}$ with arbitrary off-diagonal matrix elements obeying $\|a_{mn}\| \le C(1 + |E_m|^p)(1 + |E_n|^p)$ under a Gibbs-summability / trace-class hypothesis $\sum_n e^{-(E_n - E_0) T_0} < \infty$ (proving Hilbert–Schmidt / bounded damping of $e^{-HT/2}\mathcal{O}e^{-HT/2}$ for $T > T_0$ and ratio convergence), and (ii) two-point Euclidean correlators of unbounded polynomial-growth observables $\mathcal{O}_1, \mathcal{O}_2$ at fixed $\tau > 0$ (determining the exact $\tau$-range and summability conditions for large-$T$ vacuum projection).
+
+#### 2R. Continuous 1D Periodic-Potential Bloch–Floquet Decomposition on $L^2(\mathbb{R})$ & $H^2([0, L])$ Traces for General $U(2)$ Extensions ([`T001-89`](../tasks/T001-89.yaml)) *(gap from `T001-83`)*
+- **Claims (`extracted`):** `Ai:2024vfa#CLAIM-02`, `Ai:2024vfa#EQ-11`, `Ai:2024cnp#CLAIM-06`
+- **Proposed open-outcome formalization:** Extend `T001-83` from discrete lattice Hamiltonians and pure Bloch domains to (i) the continuous 1D periodic Schrödinger operator $H = -d^2/dx^2 + V(x)$ on $L^2(\mathbb{R})$ (with $L$-periodic bounded continuous $V$), formalizing the unitary Zak / Bloch–Floquet transform $L^2(\mathbb{R}) \to L^2(S^1; L^2([0, L]))$ and proving fiberwise intertwining with $H_\theta = -d^2/dx^2 + V(x)$ on the `InH2Bloch` domain of `T001-83`; and (ii) characterizing the $H^2([0, L])$ boundary-trace domains of general non-Bloch $U(2)$ self-adjoint extensions (Dirichlet, Neumann, Robin, and mixed) from `T001-76`.
 
 ---
 
