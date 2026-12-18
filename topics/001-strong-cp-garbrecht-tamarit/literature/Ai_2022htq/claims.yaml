@@ -593,6 +593,18 @@ items:
         declaration: LeanHEP.Topics.StrongCP.SmallVolumeConverse.ratioModel_hypotheses
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_60.lean
         declaration: LeanHEP.Topics.StrongCP.SmallVolumeConverse.ratioModel_phase_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_74.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_74.critical_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_74.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_74.non_pi_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_74.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_74.corrected_tail
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_74.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_74.Transition.transition_constant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_74.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_74.relative_limit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_74.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_74.absolute_limit_iff
     extracted_by:
       github: Jorge-Alda
       model: Gemini 4 Carbon
@@ -646,6 +658,18 @@ items:
         declaration: LeanHEP.Topics.StrongCP.OuterCutoff.even_denominator
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_31.lean
         declaration: LeanHEP.Topics.StrongCP.OuterCutoff.mem_strict_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_74.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_74.insertion_edge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_74.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_74.subcritical_and_critical
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_74.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_74.supercritical_partition
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_74.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_74.supercritical_insertion
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_74.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_74.insertion_limit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_74.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_74.third_cutoff_alternative
     extracted_by:
       github: Jorge-Alda
       model: Gemini 4 Carbon
