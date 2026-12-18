@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-18T21:26:12Z`
+- **Last Generated:** `2026-12-18T21:40:31Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Formal Claims, Definitions & Extensions | 25 |
 | Proved / Partially Proved Claims (Pending Audit) | 42 |
 | Adversarially Audited / Extended Claims | 10 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `9 / 4 / 3 / 167` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `9 / 5 / 3 / 167` |
 
 ## 2. Locked Literature Sources
 
@@ -261,6 +261,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`R001-79`](tasks/R001-79.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-79.yaml`](reviews/R001-79.yaml), [`R001_79.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_79.lean) | — |
 | [`R001-80`](tasks/R001-80.yaml) | `review` | `micro` | ⚪ Open | [`R001-80.yaml`](reviews/R001-80.yaml), [`R001_80.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_80.lean) | — |
 | [`R001-81`](tasks/R001-81.yaml) | `review` | `micro` | ⚪ Open | [`R001-81.yaml`](reviews/R001-81.yaml), [`R001_81.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_81.lean) | — |
+| [`R001-82`](tasks/R001-82.yaml) | `review` | `micro` | ⚪ Open | [`R001-82.yaml`](reviews/R001-82.yaml), [`R001_82.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_82.lean) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
 | [`T001-02`](tasks/T001-02.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
 | [`T001-03`](tasks/T001-03.yaml) | `literature` | `standard` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
@@ -342,7 +343,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-79`](tasks/T001-79.yaml) | `extension` | `standard` | 🚨 Fault Found (Needs Fix) | [`T001_79.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_79.lean) | — |
 | [`T001-80`](tasks/T001-80.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_80.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_80.lean) | — |
 | [`T001-81`](tasks/T001-81.yaml) | `extension` | `deep` | 🔍 Pending Adversarial Audit | [`T001_81.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_81.lean) | — |
-| [`T001-82`](tasks/T001-82.yaml) | `extension` | `standard` | ⚪ Open | [`T001_82.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_82.lean) | — |
+| [`T001-82`](tasks/T001-82.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_82.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_82.lean) | — |
 | [`T001-83`](tasks/T001-83.yaml) | `extension` | `standard` | ⚪ Open | [`T001_83.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_83.lean) | — |
 | [`T001-84`](tasks/T001-84.yaml) | `extension` | `standard` | ⚪ Open | [`T001_84.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_84.lean) | — |
 | [`T001-85`](tasks/T001-85.yaml) | `extension` | `standard` | ⚪ Open | [`T001_85.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_85.lean) | — |
@@ -456,6 +457,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-18T21:26:53Z` | `T001-82` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`high`) | Proved two-point correlator large-T projection with degeneracy/zero-overlap counterexamples, constructed bounded two-sided damped operators for band-limited polynomial-growth observables with ratio convergence, and proved super-exponential growth failure for c_n = exp(n^2) |
 | `2026-12-18T21:15:23Z` | `R001-79` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review FAULT_FOUND on T001-79] The public summary overstates the half-twist classification. The lower-side fast theorem requires N/beta to tend to zero. For any positive mass and any slope 0&lt;s<=1/(4 pi m), N=floor(s beta) grows faster than sqrt(beta) and satisfies neither fast theorem. The upper regime is proved when N/beta is eventually bounded below by a constant strictly greater than 1/(4 pi m). T001-79 leaves sharpness and the behavior at the threshold open. The fixed-window shift and the t=1/3 local nonconvergence also require a positive-length window containing zero. On [0,0] the local observable equals the contact term at every beta. The 80 original theorem and lemma declarations passed the kernel axiom check. |
 | `2026-12-18T21:12:45Z` | `T001-81` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`high`) | Classified finite Bessel partition zeros off pi*Z (including pi/2 mod-4 dichotomy, M=1 obtuse dichotomy, and pi/3 positive-Dirichlet two-zero witness), proved full supercritical ray classification with universal non-convergence off pi*Z, and established two-sided enclosure 0.58251 < constantStar < 0.58283 |
 | `2026-12-18T20:49:54Z` | `T001-80` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`high`) | Upgraded real-charge cluster cancellation regularity to Lebesgue measurability via Steinhaus, classified exact local-boundedness/sector boundaries, and constructed an explicit full-support l1(Z) distinct-exterior coupled witness |
@@ -480,4 +482,3 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `2026-12-18T08:00:25Z` | `T001-73` | `extension` | `complete` | @arossia94 | `gpt-6.3-astra` (`unknown`) | For real charges, independence of the normalized average under finite nonnegative exterior tests gives exactly the zero weight (vacuously) or a nonzero constant times a character. For unit weights continuity at zero is equivalent to f(x) = f(0) exp(i θ x) for a real θ. A discontinuous unit character equals one on the rationals and minus one at √2. On the integers the zero-or-geometric classification persists for nonnegative ℓ¹ weights on both sides, with absolutely summable rows and double sums, including the insertion. We compare only nonzero denominators. Continuum cluster decomposition remains separate. |
 | `2026-12-18T07:43:12Z` | `R001-70` | `review` | `complete` | @arossia94 | `gpt-6.3-astra` (`unknown`) | [Review CERTIFIED on T001-70] Certified for nonnegative volumes with convolution, absolutely summable slices, dominated slopes, normalization and right differentiability as stated. For the explicit complex family the criterion reduces to Im c = 0 and B = conj A, without division by a harmonic. The real example separates the two regularity assumptions. The result is conditional on the ansatz and does not derive continuum dynamics. |
 | `2026-12-18T07:42:56Z` | `R001-72` | `review` | `complete` | @arossia94 | `gpt-6.3-astra` (`unknown`) | [Review FAULT_FOUND on T001-72] The half-twist theorem assumes (N³+1)/β → 0. The slow condition N/√β → 0 quoted for the integer case is weaker, as the first path shows. At t = 1/3 the public summary correctly names N = 0 and 1, but the module overview attributes all sub-cubic multiples of three to the same fixed-cutoff theorem. The second path lies outside that theorem. Please state the stronger half-twist hypothesis and restrict the overview to the two cutoffs proved. These are scope discrepancies only. |
-| `2026-12-18T07:42:33Z` | `R001-71` | `review` | `complete` | @arossia94 | `gpt-6.3-astra` (`unknown`) | [Review FAULT_FOUND on T001-71] The public summary calls the scaled limits linear and quadratic blowup without the respective nonvanishing conditions. With coeff0(O) = 0, a nonzero linear rate requires coeff1(O) ≠ 0. A nonzero quadratic rate requires coeff0(O) ≠ 0 even on regular windows. The Lean witness proves both equivalences and exhibits an eventually constant quotient. The second-order limits and the concrete divergent examples stand. This finding concerns the summary only. |
