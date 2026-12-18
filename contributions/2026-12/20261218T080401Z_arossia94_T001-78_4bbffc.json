@@ -1,0 +1,25 @@
+{
+  "id": "20261218T080401Z_arossia94_T001-78_4bbffc",
+  "task_id": "T001-78",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "A positive, translation-invariant circular lattice law gives the sector pair Bδ − B/L + k²/L² and exact double sum k². For m > 0, B ≥ 0 and a fixed positive window, regular twists give local B in both orders, with global 0 for volume first and c for sector sum first. Half-integer twists change the sector-first window and the global real part tends to negative infinity. Nontrivial odd roots obstruct both volume-first iterated limits. At zero twist B = 2c satisfies the sum rule, so it does not force B = c. Reflection tests concern fixed sectors only. No four-dimensional conclusion follows.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_78.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 28,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 327,
+  "created_at": "2026-12-18T08:04:01Z"
+}

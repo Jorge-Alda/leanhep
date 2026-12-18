@@ -1236,6 +1236,10 @@ items:
         declaration: LeanHEP.Topics.StrongCP.LocalGlobalLimits.largeWindow_iteratedLimit_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_63.lean
         declaration: LeanHEP.Topics.StrongCP.LocalGlobalLimits.growingWindow_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_78.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicWinding.window_sum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_78.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicWinding.window_realised
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1278,6 +1282,10 @@ items:
         declaration: LeanHEP.Topics.StrongCP.LocalGlobal.sector_average
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_63.lean
         declaration: LeanHEP.Topics.StrongCP.LocalGlobalLimits.localWindow_full_eq_globalSusc
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_78.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicWinding.sum_rule
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_78.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicWinding.full_average
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1347,6 +1355,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.LocalGlobalLimits.volumeFirst_outer_rat_local_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_63.lean
         declaration: LeanHEP.Topics.StrongCP.LocalGlobalLimits.coefficient_eq_zeroCoefficient
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_78.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicWinding.order_comparison
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_78.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicWinding.volume_first_odd
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_78.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicWinding.cutoff_first_half
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_78.lean
+        declaration: LeanHEP.Topics.StrongCP.PeriodicWinding.mismatch
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
