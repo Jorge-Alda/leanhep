@@ -1,0 +1,71 @@
+review_task_id: R001-74
+reviewed_task_id: T001-74
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  STAGE1 LOCK R001-74 (blind aliases). Legend: w=UpstreamFn_2 theta; q=UpstreamFn_14 y; S(M)=UpstreamFn_9 UpstreamFn_13 theta (M+1) (y*M) 1; T(M)=UpstreamFn_10 UpstreamFn_13 theta 1 (M+1) (y*M); F(M)=Fn_3 theta M (y*M); E(M)=exp(y*M*cos theta); r(M)=F(M)/E(M); g=Fn_1(cos theta)y; g0=Fn_1 0 y.
+
+  REGIMES (y>0, theta fixed, M->inf full seq unless stated):
+  R1 g<=0 (=0 incl.) => Thm_30/54/57: eventually S(M)!=0; r(M)->1; T(M)->-Fn_4 theta.
+  R2 g>0 => Thm_53/56/57: every R, frequently R<||r(M)|| (no limit L); eventually F(M)!=0 => ||T(M)+Fn_4 theta|| >= (1-q)/2/(Fn_7 y+1) > 0. Dichotomies: T->-Fn_4 theta <=> g<=0 (Thm_54); (exists L, r->L) <=> g<=0 (Thm_57).
+  R3 theta-independent: (F-E->0) <=> g0<=0 (Thm_59); g0>0 => frequently ||F-E||>R all R, any theta (Thm_58).
+  R4 roots: -1<=c<1 => exists! y>0, Fn_1 c y=0 (Thm_4); c=1 => Fn_1 1 y<0 all y>0 (Thm_3); (exists! y>0, Fn_1(cos theta)y=0) <=> cos theta<1 (Thm_5); c<d<=1, roots y,z>0 => y<z (Thm_6). c<-1 untreated.
+  R5 subseq (Thm_60/61/62): N n->inf, Fn_10 theta (N n) q->0, g>0 => eventually F(N n)=0 OR R<||T(N n)||. Instance theta=pi/3,y=4/3: q=1/2, g>0, Fn_10 (pi/3) (3n) (1/2)=0 all n (w^3=-1). Thm_55: 0<q<1 => exists eps>0 frequently eps<=||Fn_10 theta N q||; full-seq Fn_10 NOT->0; frequent-large and -zero coexist.
+
+  ZERO-DENOMINATOR DISJUNCTIONS (a/0=0 totalized; junk=0):
+  Z1 T(M) denom (y*M:ℂ)*S(M)=0 iff y*M=0 OR S(M)=0 (iff F(M)=0, Thm_8); then T(M)=0 junk. Guards 0<x, Fn_3 theta M x!=0 (Thm_23), derived in R1; Thm_54 fwd: T(M)!=0 => F(M)!=0 via junk-0.
+  Z2 Fn_9 w q: 1-w*q=0 iff w*q=1 (||w||=1, q real: (q=1,w=1) or (q=-1,w=-1)); guard Thm_34: ||w||=1, 0<=q<1 => nonzero. q=UpstreamFn_14(>0) is always in (0,1) (UpstreamThm_19/20).
+  Z3 Fn_13/Fn_14 denom g=0 exactly at the R4 root; guard hr: 0<g (Thm_42/44/48/49/53/56/60). Thm_43 (Fn_14 theta y->0) has NO guard: junk-0-true when g=0; vacuous outside R2.
+  Z4 M=0: Fn_8/Fn_13/Fn_14 divide by sqrt(M) or M (junk-0); UpstreamFn_24 0=0; UpstreamFn_6 0=empty. All uses guarded 1<=M.
+  Z5 y=0/x=0: UpstreamFn_16 divides by y; UpstreamFn_15 y junk for y<=0 (log of <=0 = 0); UpstreamFn_19 M x divides by UpstreamFn_5 M x (0 at x=0, M>=1). Guards 0<y, 0<x (UpstreamThm_9).
+  Z6 UpstreamFn_7 theta z divides by ||z||: z=0 junk-0; visible uses have z=1. Fn_18/Fn_19 divide by M, x, Fn_16 M x: guarded 1<=M, 0<x; Thm_69 covers x=0 only.
+  Z7 Fn_21=log Fn_20/UpstreamFn_18 needs UpstreamFn_18!=0, Fn_20>0; rests on UpstreamThm_28 (0<UpstreamFn_17), UpstreamThm_30.
+
+  CONSTANT/OFFSET RESULT (Thm_71-80, full seq):
+  UpstreamFn_24 M - UpstreamFn_17*M - log M/(2*UpstreamFn_18) -> Fn_21 = log Fn_20/UpstreamFn_18, Fn_20 = UpstreamFn_18*sqrt 2*sqrt pi/((1+UpstreamFn_14 UpstreamFn_17)*exp(-log(sqrt(1+UpstreamFn_17^2))/2)). Supports: UpstreamThm_53 (UpstreamFn_24 M/M -> UpstreamFn_17); Thm_78 ((UpstreamFn_24 M-UpstreamFn_17*M)^2/M -> 0); Thm_77 (M*UpstreamFn_15(UpstreamFn_24 M/M)-log M/2 -> log Fn_20).
+
+  HIDDEN INPUTS: ALL UpstreamThm_1..55 used unproved (import BlindUpstreamDefs); every Thm_1-80 is conditional on them. Key: UpstreamThm_9 (0<UpstreamFn_5 n x, x>0); UpstreamThm_19/20 (0<q<1, y>0); UpstreamThm_8 (UpstreamFn_5 N x->0); UpstreamThm_15/16 (Z-tsum=exp(x*cos theta)); UpstreamThm_46/47 (Thm_7 bounds); UpstreamThm_27 => UpstreamFn_17=Classical.choose (known only via UpstreamThm_28: 0<UpstreamFn_17); UpstreamThm_49 => UpstreamFn_24 M=Classical.choose (M>=1), known via UpstreamThm_50-55; UpstreamThm_55 (UpstreamFn_22 M (UpstreamFn_24 M)->UpstreamFn_18, inferred). UpstreamStruct_1.ufield_1/ufield_2 and top-level Fn_6 Prop UNUSED.
+
+  HAZARDS:
+  H1 tsum junk: UpstreamFn_20 M t and the Z-tsum in Thm_12 are 0 if divergent; summability hidden; log(UpstreamFn_20 M x) in Fn_18 needs UpstreamFn_20>0 (UpstreamThm_37).
+  H2 scope: Thm_55/56/58 frequently only, never eventually; Thm_60/62 subseq-conditional (Fn_10 theta (N n) q->0, forbidden full-seq by Thm_55); Thm_10: finite-sum zeros Fn_3 theta 1 x=0 occur for large x.
+  H3 non-uniformity: q->1 as y->inf; all 1/(1-q), Fn_7 y, Fn_14 bounds blow up; pointwise in y only; cos theta<0 makes E(M)->0.
+  H4 roots of unity: theta in pi*Q gives periodic degeneracy (Thm_61: w^3=-1 kills Fn_10 on 3n); Thm_55 treats w=w^-1 (theta in pi*Z) separately.
+  H5 name shadowing: UpstreamFn_21's first binder is named UpstreamFn_24; Thm_47 binder UpstreamFn_24; hypotheses UpstreamFn_22/23 shadow defs; duplicate namespace/import. Resolve by line, not name.
+  H6 chosen constants: UpstreamFn_17, UpstreamFn_24 M are Classical.choose of invisible existence theorems; Thm_71-80 inherit all risk from UpstreamThm_27/28/49-55; UpstreamFn_17<=0 makes UpstreamFn_18, Fn_20, Fn_21 junk.
+  H7 Thm_2 needs only c<=1; Thm_4 needs -1<=c; c<-1 open.
+
+  OVERCLAIM FLAGS: (i) Thm_43, Thm_40 (unconditional) and Thm_29 (no hy) are junk-true outside regime via totalized division; cite only inside R2 / 0<=q<1 / y>0. (ii) No theorem gives Fn_10 theta N q a full-seq limit; Thm_55 forbids limit 0. (iii) R2 lower bound (Thm_53) is eventual and conditional on F(M)!=0.
+stage1_sha256: fa663ee5510c33f6d163663cf76593b28cf6ad7cbe3d241eae484e8a59195c3d
+stage1_locked_at: "2026-12-18T12:08:15Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-18T12:08:18Z"
+edge_cases_tested: Tested critical roots at cos θ=1 and cos θ<1, the distinct absolute/relative thresholds at y=1 and θ=0, finite-sum zeros at M=1, nonzero geometric denominators for 0≤q<1, q→1 nonuniformity, M=0 and x/y≤0 totalization, root-of-unity cases w=w⁻¹ and w³=-1, and frequent versus eventual/full-sequence scope. The π/3, y=4/3 witness proves q=1/2, positive relative rate, zero tail coefficients, and the zero-denominator-or-large-insertion alternative. The odd M=1 transition witness proves a positive chosen transition point with H=1 and an exact phase-π zero. Numerical grids cover relative/absolute errors, right insertions, irrational and root-of-unity phases, factorStar/header agreement, and transition residuals for M=1,2,3,5. Also checked totalized log/division/tsum, a.e. versus pointwise statements, and the one-sided lower bound 0<log(3√(2π)/4)/cStar≤constantStar; no upper bound is claimed.
+summary: |-
+  Certified after same-PR provenance and scope corrections; the original findings are preserved and named. First-round Mistral Flash 5 and DeepSeek V4.1 Flash reviews certified the extension mathematics and public claim statuses but found the original EQ-02 record empty/mismatched, the EQ-03 source/limit mismatch, missing totalized-domain notes, and header/uniformity wording risks. The corrections now (1) make Transition.provenance registry-exact with Ai:2022htq#ASSUMP-01 and LIMIT-01, (2) make phase_provenance registry-exact with source L151–157, ASSUMP-01/02, and LIMIT-01, (3) add a separate limit03Provenance at the actual L172 with empty assumption/limit lists and an explicit statement that ray and iterated limits are distinct prescriptions with no value comparison asserted, (4) add physical-domain docstrings to envelope_limit, adjusted_limit, and superError_limit, (5) clarify that corrected_tail is uniform in θ only with x-dependent constants and degenerates as q→1 and near threshold, and (6) correct fullError to 1+t≤exp t. The LIMIT-03 signedBy field identifies the original declaration author; its docstring attributes the metadata addition to philip-soerensen-physics / mistral-5-flash / max. Existing signatures, the signed contribution manifest, and extraction history were not rewritten. No extension theorem statement or proof changed, and no summary_drift or overclaimed_status was found.
+
+  The nine compiling audit theorems cover the critical root, the absolute/relative threshold split, π/3 cancellation and the zero-or-large alternative, the geometric denominator, the chosen odd transition zero, factorStar positivity, the exact transition limit, and a new nontrivial lower bound 0<log(3√(2π)/4)/cStar≤constantStar. The lower bound is one-sided; no upper bound is claimed. Two alias witnesses remain as style items, mitigated by the other substantive witnesses. The final build includes Audits.R001_74 and ends Build completed successfully (5814 jobs). All 92 axiom checks comprise 89 dependency entries using only propext, Classical.choice, and Quot.sound plus 3 no-axiom provenance records; no sorryAx. Literature verification, git diff --check, hash verification, and numerical grids pass.
+
+  Stage 1 used a fresh context-isolated Mistral Flash 5 blind worker. Lock fa663ee5510c33f6d163663cf76593b28cf6ad7cbe3d241eae484e8a59195c3d covers the pre-correction artifact; post-lock extension changes are metadata/docstrings only and the new audit theorem was Stage-2 reviewed, with no retroactive re-lock claimed. Final adversarial reviews by Mistral Flash 5 (mistral-5-0-flash) and DeepSeek V4.1 Flash (deepseek-v4-1-flash-1017) both report CLEAN with no remaining issues requiring correction after two rounds and independently recommend certified. The separate iterated order is formalized in ANOM-001-10/T001-27, not by relative_limit_iff. Independence caveat: T001-69 was certified by arossia94/gpt-6.3-astra, the same account/model as T001-74's author; ANOM-001-10, T001-55, and T001-60 are also arossia94 contributions; LIMIT-03 extraction and T001-27 model definitions are by philip-soerensen-physics/GPT-6.3-Astra. Thus the task exclusions hold, but no review is independent of the entire dependency/extraction chain. Registry back-links and prose updates remain maintainer follow-up.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_74.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_74.lambdaStar_rate_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_74.absolute_relative_threshold_differ
+  - LeanHEP.Topics.StrongCP.Audits.R001_74.third_cutoff_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_74.third_cutoff_alternative_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_74.geom_denominator_pi_third
+  - LeanHEP.Topics.StrongCP.Audits.R001_74.transition_odd_one_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_74.factorStar_pos_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_74.transition_constant_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_74.constantStar_lower_bound_witness
+reviewer:
+  github: philip-soerensen-physics
+  model: mistral-5-flash
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-18T12:35:47Z"

@@ -8,7 +8,8 @@ import LeanHEP.Topics.StrongCP.Extensions.T001_69
 /-!
 # Finite Bessel sums at arbitrary phase (T001-74)
 
-Ai:2022htq, `CP_proceedings_arxiv.tex`, lines 120–160 (EQ-02, EQ-03 and LIMIT-03).
+Ai:2022htq, `CP_proceedings_arxiv.tex`, lines 120–160 (EQ-02 and EQ-03),
+and line 172 (LIMIT-03).
 
 We compare a symmetric finite sum with its full Fourier series along the
 rays x = y M. The rate below compares the size of one boundary term with
@@ -22,7 +23,8 @@ For relative convergence the rate is Φ(y) − (1 + cos θ)y. For the absolute
 error one sets the cosine to zero. At θ = π we also determine the constant
 in the location of the positive zero for odd M. Writing s = √(1 + λ⋆²)
 and r = λ⋆/(1 + s), the constant is log(c⋆ √(2πs)/(1 + r)) / c⋆.
-These joint limits are distinct from the iterated limit of LIMIT-03.
+These ray limits and the iterated limit of LIMIT-03 are distinct prescriptions;
+no equality or inequality between their values is asserted here.
 
 Signed-By: @arossia94 | model: gpt-6.3-astra | effort: unknown
 -/
@@ -373,6 +375,9 @@ theorem insertion_ray_bound (θ : ℝ) {y : ℝ} (hy : 0 < y) {M : ℕ} (hM : 1 
     4 * (besselI M (y*M) / exp (y*M*cos θ)) by ring]
   exact mul_le_mul_of_nonneg_left hb (by norm_num)
 
+/-- Formal envelope limit for the nonpositive-rate regime. The intended physical
+interpretation requires `y > 0`; for `y ≤ 0`, `Phi` and `rate` use totalized `log` and
+this statement carries no physical asymptotic meaning. -/
 lemma envelope_limit {θ y : ℝ} (h : rate (cos θ) y ≤ 0) :
     Tendsto (envelope θ y) atTop (𝓝 0) := by
   have hu : Tendsto (fun M : ℕ => 1 / √(2 * π * (M : ℝ))) atTop (𝓝 0) :=
@@ -537,6 +542,9 @@ lemma adjusted_finite (θ : ℝ) {M N : ℕ} (hM : 1 ≤ M) (hN : M ≤ N)
         tailMajorant M q x N := tailMajorant_step θ hM hN hx
     linarith
 
+/-- Formal adjusted-sum limit. The tail interpretation requires `x > 0` and `0 ≤ q < 1`;
+the theorem's arbitrary-`q` form relies on totalized geometric denominators and must not
+be read as a physical tail estimate for `q ≥ 1` or `q < 0`. -/
 lemma adjusted_limit (θ q : ℝ) {x : ℝ} (hx : 0 < x) :
     Tendsto (adjusted θ q x) atTop (𝓝 (exp (x * cos θ) : ℂ)) := by
   let C := ‖geometricTail (phaseExp θ) q‖ + ‖geometricTail (phaseExp θ)⁻¹ q‖
@@ -552,9 +560,11 @@ lemma adjusted_limit (θ q : ℝ) {x : ℝ} (hx : 0 < x) :
     simp only [norm_mul, norm_pow, phase_norm, norm_inv, inv_one, one_pow, one_mul, C, le_refl]
   simpa only [add_zero] using! (Z_limit θ x).add ht
 
-/-- Uniform in the phase and the positive argument. On a fixed ray the
-absolute error after division by I_M is at most 2q/((1−q)³M). No lower
-bound on the oscillatory coefficient is assumed. -/
+/-- Uniform in the phase `θ`, and valid for every `x > 0` with `x`-dependent
+constants. On a fixed ray the absolute error after division by `I_M` is at most
+`2q/((1−q)³M)`. No lower bound on the oscillatory coefficient is assumed. The
+bound is not uniform in the slope: it degenerates as `q = ρ(x/M) → 1` and near
+the rate threshold. -/
 theorem corrected_tail (θ : ℝ) {M : ℕ} (hM : 1 ≤ M) {x : ℝ} (hx : 0 < x) :
     let q := rho (x / M)
     ‖Z θ M x + tailCoeff θ M q * (besselI M x : ℂ) - ↑(exp (x * cos θ))‖ ≤
@@ -582,7 +592,7 @@ scale we can bound the error uniformly even where the leading terms
 cancel. The quotient requires a further lower bound on their sum. -/
 
 /-- Error in replacing the full sum by zero in units of the boundary
-coefficient. The bound uses only exp(t) ≥ t for t > 0. -/
+coefficient. The bound uses `1 + t ≤ exp t` for `t > 0`. -/
 def fullError (θ y : ℝ) (M : ℕ) : ℝ :=
   (exp 1 * (1 + √(1 + y ^ 2)) / (2 * rate (cos θ) y)) / √(M : ℝ)
 
@@ -606,6 +616,9 @@ theorem full_bound {θ y : ℝ} (hy : 0 < y) (hr : 0 < rate (cos θ) y)
   field_simp
   nlinarith [congrArg (fun t => exp 1 * (1 + √(1 + y ^ 2)) * t) hs]
 
+/-- Formal `superError` limit. Its use as a supercritical error bound requires `y > 0`
+and `0 < rate (cos θ) y`; outside that regime, totalized division can make the statement
+formally true without providing a physical bound. -/
 theorem superError_limit (θ y : ℝ) : Tendsto (superError θ y) atTop (𝓝 0) := by
   have h := (tendsto_const_nhds (x := 2 * rho y / (1 - rho y) ^ 3)).div_atTop
     (tendsto_natCast_atTop_atTop (R := ℝ))
@@ -1347,7 +1360,11 @@ theorem transition_constant :
   ring
 
 /-- We use the Bessel expression for the sector weights as input. The root
-of the finite phase-π sum is the transition point for odd M. -/
+of the finite phase-π sum is the transition point for odd M. R001-74 review
+amendment by @philip-soerensen-physics / mistral-5-flash / max: ASSUMP-01 and
+LIMIT-01 are restored to match registry EQ-02. LIMIT-03 is linked separately
+below rather than substituted for EQ-02's own validity limit. The original
+declaration signature is retained; only metadata and this note were amended. -/
 def provenance : ProvenanceRecord where
   registryId := "Ai:2022htq#EQ-02"
   leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_74.Transition.transition_constant"
@@ -1355,14 +1372,17 @@ def provenance : ProvenanceRecord where
   source := { inspireKey := "Ai:2022htq", arxivEprint := "2205.15093v1",
               file := "CP_proceedings_arxiv.tex", lineStart := 147, lineEnd := 149,
               latexLabel := some "eq:Zbeta0" }
-  assumptions := []
-  validityLimits := ["Ai:2022htq#LIMIT-03"]
+  assumptions := ["Ai:2022htq#ASSUMP-01"]
+  validityLimits := ["Ai:2022htq#LIMIT-01"]
   signedBy := ⟨"arossia94", "gpt-6.3-astra", .unknown⟩
 
 end Transition
 
 /-- Source of the regulated correlator and its mass derivative. The map
-from the coupling and mass to x and the choice of ray are model inputs. -/
+from the coupling and mass to x and the choice of ray are model inputs.
+R001-74 review amendment by @philip-soerensen-physics / mistral-5-flash / max:
+the source range and validity limits now match registry EQ-03 exactly. The
+original declaration signature and signed contribution history are retained. -/
 def phase_provenance : ProvenanceRecord where
   registryId := "Ai:2022htq#EQ-03"
   leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_74.insertion_limit_iff"
@@ -1371,12 +1391,34 @@ def phase_provenance : ProvenanceRecord where
     inspireKey := "Ai:2022htq"
     arxivEprint := "2205.15093v1"
     file := "CP_proceedings_arxiv.tex"
-    lineStart := 120
-    lineEnd := 160
+    lineStart := 151
+    lineEnd := 157
     latexLabel := some "eq:finalcorrelators"
   }
   assumptions := ["Ai:2022htq#ASSUMP-01", "Ai:2022htq#ASSUMP-02"]
-  validityLimits := ["Ai:2022htq#LIMIT-01", "Ai:2022htq#LIMIT-03"]
+  validityLimits := ["Ai:2022htq#LIMIT-01"]
+  signedBy := ⟨"arossia94", "gpt-6.3-astra", .unknown⟩
+
+/-- Review-added separate context link for LIMIT-03 at its actual source line.
+`relative_limit_iff` is only the nearest ray-context anchor; it does not formalize
+LIMIT-03's iterated order, which is formalized separately in ANOM-001-10 and T001-27.
+The `signedBy` field identifies the original declaration author, not the reviewer
+who added this metadata. R001-74 amendment by @philip-soerensen-physics /
+mistral-5-flash / max: the ray and iterated limits are distinct prescriptions;
+no equality or inequality between their values is proved by this record. -/
+def limit03Provenance : ProvenanceRecord where
+  registryId := "Ai:2022htq#LIMIT-03"
+  leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_74.relative_limit_iff"
+  kind := .extension
+  source := {
+    inspireKey := "Ai:2022htq"
+    arxivEprint := "2205.15093v1"
+    file := "CP_proceedings_arxiv.tex"
+    lineStart := 172
+    lineEnd := 172
+  }
+  assumptions := []
+  validityLimits := []
   signedBy := ⟨"arossia94", "gpt-6.3-astra", .unknown⟩
 
 end

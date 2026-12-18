@@ -1,0 +1,27 @@
+{
+  "id": "20261218T104553Z_philip-soerensen-physics_R001-75_228be3",
+  "task_id": "R001-75",
+  "reviewed_task_id": "T001-75",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-75] Certified for the Lean artifact. The discrete results preserve the distinction between the full ground projection and the rank-one nondegenerate case, and all ratio limits retain their nonzero ground-overlap hypotheses. The continuous results preserve AtEdge/right-support, integrability, continuity, and q(a)≠0; unnormalized decay, normalized convergence, finite threshold ratios, and divergent zero-edge ratios are kept distinct. Concrete Failure.levels and unit-band witnesses cover zero energy, exact zero mixed denominators, finite-time nonzero denominators tending to zero, and formal negations of the naive zero-threshold values. Numerical unit-interval checks agree with the formal results.\n\nAmendments to the author-signed T001_75.lean are explicitly named: (1) the threshold_ratio docstring now limits the vanishing-rescaled-integrals clause to the absolutely continuous weighted_threshold_ac case; (2) vacuum_limit_provenance now includes ASSUMP-04; (3) threshold_ratio_provenance makes assumptions := [] explicit and documents the replacement hypotheses. The original arossia94 / gpt-6.3-astra signature is retained and was not re-issued; these amendments are by philip-soerensen-physics / mistral-5-flash.\n\nStage 1 used a fresh Mistral Flash 5 blind worker, SHA-256 19862e3553c340964233767633634fa3f8954cc4ff1a54a3f0edc8c69f6bcf8e. Mistral Flash 5 final review reports CLEAN. DeepSeek V4.1 Flash (deepseek-v4-1-flash-1017) completed a post-correction cross-model confirmation recorded in scratch/R001-75-deepseek-review.md with final verdict **CLEAN** at `2026-12-18T10:45:24.462Z`. Independence disclosure: the reviewer authored imported T001-65 and all five claims records, so those checks are self-consistency checks, not independent verification; T001-65 has separate certification R001-65 by Jorge-Alda / gemini-4-neon. The reviewed T001-75 author/model exclusions hold, and model normalization maps the recorded GPT spellings to the same excluded slug.\n\nA post-edit build ends Build completed successfully (5482 jobs). The axiom log contains 33 depends-on entries with only propext, Classical.choice, and Quot.sound, plus 3 provenance records reporting no axioms; no sorryAx. Literature verification and git diff --check pass. The signed public summary and extraction history were not rewritten; remaining wording and recorded_at history items are flagged for maintainer follow-up.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "mistral-5-flash",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-75.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_75.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 5,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 354,
+  "created_at": "2026-12-18T10:45:53Z"
+}

@@ -34,13 +34,16 @@ These identifications are modelling choices; they are not derived from the conti
    state to sector `γ - a`. Every constrained state is a multiple of the plane wave of sector
    `γ` (`sector_iff`), and the rephased plane wave has definite ordinary parity iff
    `γ - a ∈ πℤ`.
-   In this model the constrained problem therefore does not force `γ = a`.
+   With `a` and `γ` as independent model parameters, this does not force `γ = a`.
+   It is not a counterexample to one-coordinate models such as T001-50, where the
+   same coordinate enters both the constraint and the generator and the angles
+   must agree modulo `2π`.
 3. Parity. `P` reverses `T` (`shift_refl_shift`), sends sector `b` to `-b` (`refl_wave`) and
    `H_a` to `H_{-a}` (`refl_hop`). `H_a` commutes with `P` iff `t = 0` or `a ∈ πℤ`
    (`hop_comm_refl_iff`), and the band is even in `b` under the same condition
    (`disp_even_iff`). The transported reflection `Q_a = R_{-a} P R_a`, where `R_{-a}` inverts
    `R_a` (`rephase_neg_rephase`), commutes with `H_a` for every `a` (`twist_eq`,
-   `twist_hop`), sends `b` to `2a - b` (`twist_wave`), and fixes the plane wave of sector `b`
+   `twist_hop`), sends `b` to `2a - b` (`twist_wave`), and has definite parity (is an eigenvector)
    iff `b - a ∈ πℤ` (`twist_definite_iff`). `Q_γ` reverses `e^{-iγ} T`
    at every `γ` (`trans_twist_trans`); `P` does so iff `γ ∈ πℤ` (`trans_refl_trans_iff`).
 4. Energy. For `t > 0` the band minimum `ε - 2t` is attained exactly at `b ≡ a (mod 2π)`
@@ -59,17 +62,18 @@ These identifications are modelling choices; they are not derived from the conti
 
 **Two commuting angles** (abstract inner-product space).
 7. `e^{-iγ} U₁` fixes `v` iff `v` lies in the `U₁`-sector `γ` (`twisted_fixed_iff`).
-   `U₂ = c U₁` locks the angles of joint eigenvectors (`angles_locked`). Given T001-67's
+   `U₂ = c U₁` locks the angles of nonzero joint eigenvectors (`angles_locked`). Given T001-67's
    `Model` for `U₁` and a nonzero vector, an ordinary reversal of `e^{-iγ} U₁` as well forces
    `γ ∈ πℤ` (`reversal_forces_angle`). Without a relation between the unitaries, neither a
    Hamiltonian commuting with the parity (`H = 1`) nor one with one-dimensional eigenspaces
    (`H = diag(0, 1)`) relates the angles: on `ℂ²` the joint eigenvector `e₀` has arbitrary
    angles `(α, β)` (`independent_angles`).
 
-**Scope.** All operators are bounded lattice operators. Nothing here models the gauge-orbit
-derivatives `δ/δA` of the source, their separation, or the continuum physical domain. The
-results show what the lattice analogue does and does not force; they do not decide the
-continuum statement.
+**Scope.** On the finite ring, all operators are bounded. On the winding line, the
+definitions are algebraic maps on `ℤ → ℂ`; no norm or boundedness is asserted there.
+Nothing here models the gauge-orbit derivatives `δ/δA` of the source, their separation,
+or the continuum physical domain. The results show what the lattice analogue does and
+does not force; they do not decide the continuum statement.
 
 Signed-By: @arossia94 | model: claude-opus-5-5 | effort: high
 -/
@@ -345,7 +349,7 @@ theorem twist_hop (ε t a : ℝ) (ψ : ℤ → ℂ) :
   rw [e1, e2]
   linear_combination (-(t : ℂ)) * ψ (-(n + 1)) * h1 + (-(t : ℂ)) * ψ (-(n - 1)) * h2
 
-/-- The transported reflection fixes the plane wave of sector `b` exactly when
+/-- The transported reflection has definite parity (is an eigenvector) exactly when
 `b - a ∈ πℤ`. -/
 theorem twist_definite_iff (a b : ℝ) :
     (∃ c : ℂ, twistL a (wave b) = c • wave b) ↔ ∃ k : ℤ, b - a = k * Real.pi := by
@@ -475,15 +479,17 @@ theorem trans_refl_trans_iff (γ : ℝ) :
       (phase_sq_eq_one_iff (-γ)).mpr ⟨-k, by rw [hk]; push_cast; ring⟩
     rw [h1, one_smul]
 
-/-- **The constrained problem does not fix the translation angle.** Let `a` be the Peierls
-phase in the Hamiltonian and `γ` the twist of the translation operator.
+/-- **With independent `a` and `γ`, the constrained problem does not force them to agree.**
+Let `a` be the Peierls phase in the Hamiltonian and `γ` the twist of the translation operator.
 1. For every `(a, γ)` the constraint `transL γ ψ = ψ` together with `hopL ε t a ψ = E ψ` has a
    nonzero solution, and the energy is exactly `ε - 2t cos(γ - a)`.
 2. The rephasing `R_a` removes `a` from the Hamiltonian and sends every constrained state to the
    shift sector `γ - a`.
 3. The rephased plane wave `R_a w_γ` (with `w_γ = wave γ`) has definite ordinary parity iff
    `γ - a ∈ πℤ`. Every constrained state `ψ` is a multiple of the unrephased plane wave `w_γ`
-   (`trans_fixed_iff`, `sector_iff`), so `R_a ψ` is a multiple of `R_a w_γ`. -/
+   (`trans_fixed_iff`, `sector_iff`), so `R_a ψ` is a multiple of `R_a w_γ`.
+   This parameterization does not address one-coordinate models such as T001-50,
+   where the same coordinate enters both the constraint and the generator. -/
 theorem constrained_spectrum (ε t a γ : ℝ) :
     (∀ E : ℂ, (∃ ψ : ℤ → ℂ, ψ ≠ 0 ∧ transL γ ψ = ψ ∧ hopL ε t a ψ = E • ψ) ↔
       E = disp ε t a γ) ∧
@@ -500,6 +506,15 @@ theorem constrained_spectrum (ε t a γ : ℝ) :
     exact wave_definite_iff (γ - a)
 
 end Line
+
+section RingAngle
+
+variable {M : ℕ}
+
+/-- Sector angle `2πk/M` of `k ∈ ℤ/Mℤ` (using the representative `k.val ∈ [0, M)`). -/
+def ringAngle [NeZero M] (k : ZMod M) : ℝ := 2 * Real.pi * k.val / M
+
+end RingAngle
 
 /-! ## Periodic winding ring: an instance of the T001-67 model
 
@@ -576,9 +591,6 @@ theorem ring_model (ε t a : ℝ) :
 def waveR (k : ZMod M) : Chain M := WithLp.toLp 2 (fun n => ZMod.stdAddChar (-(k * n)))
 
 @[simp] lemma waveR_apply (k n : ZMod M) : waveR k n = ZMod.stdAddChar (-(k * n)) := rfl
-
-/-- Sector angle `2πk/M` of `k ∈ ℤ/Mℤ` (using the representative `k.val ∈ [0, M)`). -/
-def ringAngle (k : ZMod M) : ℝ := 2 * Real.pi * k.val / M
 
 lemma stdAddChar_eq_phase (k : ZMod M) : ZMod.stdAddChar k = phase (ringAngle k) := by
   rw [ZMod.stdAddChar_apply, ZMod.toCircle_apply, phase, ringAngle]
@@ -722,7 +734,8 @@ theorem twisted_fixed_iff {U₁ U₂ : V →ₗ[ℂ] V} {γ : ℝ} (h : ∀ x, U
     (v : V) : U₂ v = v ↔ U₁ v = phase γ • v := by
   rw [h, phase_neg, inv_smul_eq_iff₀ (phase_ne γ)]
 
-/-- If `U₂ = c U₁`, the angles of every joint eigenvector are locked: `e^{iβ} = c e^{iα}`. -/
+/-- If `U₂ = c U₁`, the angles of every nonzero joint eigenvector are locked:
+`e^{iβ} = c e^{iα}`. -/
 theorem angles_locked {U₁ U₂ : V →ₗ[ℂ] V} {c : ℂ} (h : ∀ x, U₂ x = c • U₁ x) {v : V}
     (hv : v ≠ 0) {α β : ℝ} (h1 : U₁ v = phase α • v) (h2 : U₂ v = phase β • v) :
     phase β = c * phase α := by

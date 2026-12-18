@@ -833,6 +833,10 @@ theorem angular_pairing (f g : Angular) :
     intervalIntegral.integral_of_le Real.two_pi_pos.le]
   simp only [RCLike.inner_apply, mul_comm]
 
+/-- Normalized Parseval for normalizable `ℓ²` wave packets on the fixed `2π` circle.
+This is a Hilbert-space analogue of the integer-phase calculation in EQ-11, not a proof of
+EQ-11's gauge-field functional integral or its nonnormalizable `2π δ(θⁱ−θʲ) δ_ab` overlap;
+`Ai:2024vfa#LIMIT-03` remains outside this model. -/
 theorem smeared_orthogonality (a b : ℓ²(ℤ, ℂ)) :
     (2 * π)⁻¹ • (∫ x in (0 : ℝ)..(2 * π),
       conj (floquet a (x : AddCircle (2 * π))) * floquet b (x : AddCircle (2 * π))) =
@@ -840,6 +844,11 @@ theorem smeared_orthogonality (a b : ℓ²(ℤ, ℂ)) :
   rw [← angular_pairing, floquet.inner_map_map, lp.inner_eq_tsum]
   simp only [RCLike.inner_apply, mul_comm]
 
+/-- Source link for `common_phase_iff`. R001-76 review amendment by
+@philip-soerensen-physics / mistral-5-flash / max: ASSUMP-06 and ASSUMP-07 are
+source-context inputs, not a gauge slice or measure constructed or proved by this
+one-dimensional model. The original declaration signature is retained; only the registry
+links and this correction note were added by the reviewer. -/
 def traceProvenance : ProvenanceRecord where
   registryId := "Ai:2024vfa#CLAIM-02"
   leanDecl := "LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.common_phase_iff"
@@ -847,10 +856,31 @@ def traceProvenance : ProvenanceRecord where
   source := { inspireKey := "Ai:2024vfa", arxivEprint := "2403.00747v1",
               file := "torus.tex", lineStart := 462, lineEnd := 466,
               latexLabel := some "product:function:phase2" }
-  assumptions := []
+  assumptions := ["Ai:2024vfa#ASSUMP-06", "Ai:2024vfa#ASSUMP-07"]
   validityLimits := []
   signedBy := { github := "arossia94", model := "gpt-6.3-astra", reasoningEffort := .unknown }
 
+/-- Review-added registry link for the existing CLAIM-06 references to `twist_iff` and
+`common_phase_iff`. The `signedBy` field identifies the original declaration author, not
+the reviewer who added this metadata. R001-76 amendment by @philip-soerensen-physics /
+mistral-5-flash / max: ASSUMP-08 and ASSUMP-09 remain source context; the Gauss-law and
+boundary-generator setting is not formalized here. -/
+def claim06Provenance : ProvenanceRecord where
+  registryId := "Ai:2024cnp#CLAIM-06"
+  leanDecl := "LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.common_phase_iff"
+  kind := .extension
+  source := { inspireKey := "Ai:2024cnp", arxivEprint := "2404.16026v2",
+              file := "reply_to_recents.tex", lineStart := 135, lineEnd := 135 }
+  assumptions := ["Ai:2024cnp#ASSUMP-08", "Ai:2024cnp#ASSUMP-09"]
+  validityLimits := []
+  signedBy := { github := "arossia94", model := "gpt-6.3-astra", reasoningEffort := .unknown }
+
+/-- Source link for `smeared_orthogonality`. R001-76 review amendment by
+@philip-soerensen-physics / mistral-5-flash / max: ASSUMP-08 and LIMIT-01/LIMIT-03 are
+preserved explicitly. In particular, LIMIT-03's nonnormalizable distributional overlap is
+not the normalizable circle Parseval theorem proved here. The original declaration
+signature is retained; only the registry links and this correction note were added by the
+reviewer. -/
 def provenance : ProvenanceRecord where
   registryId := "Ai:2024vfa#EQ-11"
   leanDecl := "LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.smeared_orthogonality"
@@ -858,8 +888,8 @@ def provenance : ProvenanceRecord where
   source := { inspireKey := "Ai:2024vfa", arxivEprint := "2403.00747v1",
               file := "torus.tex", lineStart := 398, lineEnd := 405,
               latexLabel := some "prod:nonnormalizable" }
-  assumptions := []
-  validityLimits := []
+  assumptions := ["Ai:2024vfa#ASSUMP-08"]
+  validityLimits := ["Ai:2024vfa#LIMIT-01", "Ai:2024vfa#LIMIT-03"]
   signedBy := { github := "arossia94", model := "gpt-6.3-astra", reasoningEffort := .unknown }
 
 end LeanHEP.Topics.StrongCP.BlochBoundary.Extensions
