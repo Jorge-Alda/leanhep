@@ -1,0 +1,19 @@
+id: F001-72
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-72
+triggered_by_review: R001-72
+title: "Fix `summary_drift` discovered in `T001-72` (review `R001-72`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 352
+depends_on:
+  - R001-72
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_72.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-72` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-72.yaml`).
+  Reviewer finding: The half-twist theorem assumes (N³+1)/β → 0. The slow condition N/√β → 0 quoted for the integer case is weaker, as the first path shows. At t = 1/3 the public summary correctly names N = 0 and 1, but the module overview attributes all sub-cubic multiples of three to the same fixed-cutoff theorem. The second path lies outside that theorem. Please state the stronger half-twist hypothesis and restrict the overview to the two cutoffs proved. These are scope discrepancies only.
+  Verify locally with `./leanhep-cli verify --task F001-72` and submit with `./leanhep-cli submit F001-72`.

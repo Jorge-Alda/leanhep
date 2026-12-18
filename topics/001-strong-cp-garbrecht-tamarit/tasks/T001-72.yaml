@@ -4,10 +4,12 @@ title: "Evaluate joint (N, beta) scaling and degenerate half-shift regimes for r
 track: extension
 budget_tier: standard
 estimated_tokens: 15k-30k
-status: pending_review
+status: needs_fix
 github_issue: 321
 depends_on:
   - T001-63
 target_files:
   - LeanHEP/Topics/StrongCP/Extensions/T001_72.lean
 instructions: "Extending T001-63 (LocalGlobalLimits) and R001-63 beyond iterated limits, analyze two open regimes of the quantum-rotor local and global topological susceptibilities chi_loc([a, b], N, beta) and chi_glob(N, beta): (1) Joint scaling N(beta) / sqrt(beta) -> lambda in [0, infinity] as beta -> +infinity: determine how the limiting values (or nonexistence/divergence) of chi_glob and chi_loc depend on lambda and on the arithmetic class of the twist t = theta/(2*pi) (irrational, even-denominator rational, odd-denominator rational, or half-integer), contrasting fast-growing cutoffs (lambda = infinity) against slow-growing cutoffs (lambda = 0) and intermediate rays (0 < lambda < infinity); (2) The degenerate endpoint-shift locus 1 + exp(2*pi*i*s) = 0 (s in Z + 1/2) at half-integer twist t in Z + 1/2 excluded by T001-63/R001-63: determine where the finite-cutoff and full-sum denominators vanish identically versus remain nonzero, distinguishing Lean's totalized division by zero from genuine finite limits. Keep 4D Yang-Mills correlators separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
+fix_tasks:
+  - F001-72
