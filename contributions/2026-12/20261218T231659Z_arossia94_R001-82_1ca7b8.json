@@ -1,0 +1,27 @@
+{
+  "id": "20261218T231659Z_arossia94_R001-82_1ca7b8",
+  "task_id": "R001-82",
+  "reviewed_task_id": "T001-82",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-82] Certified the fixed-separation two-point limit for bounded insertions and nonzero projected overlap, and the separate single-insertion limit for finite-band polynomial-growth matrices at positive damping time. For E_n=n, the audit witnesses give exp(−τ) when the two insertions carry the ground vector through the first excited state, and n exp(−nT) as the exact damped entry of the linearly growing diagonal. The explicit exp(n²) failure and the degenerate and zero-overlap examples have the scope stated in the module.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-82.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_82.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 399,
+  "created_at": "2026-12-18T23:16:59Z"
+}
