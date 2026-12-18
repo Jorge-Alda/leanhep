@@ -1,0 +1,25 @@
+{
+  "id": "20261218T095755Z_arossia94_F001-71_8d1f1b",
+  "task_id": "F001-71",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Corrected the summary_drift found by R001-71 in T001-71 (LeanHEP/Topics/StrongCP/Extensions/T001_71.lean). The module summary and the docstrings of second_order_linear_blowup and second_order_quadratic_blowup no longer call the scaled limits linear or quadratic blowup without conditions. Assuming coeff0(Z) = coeff1(Z) = 0 and coeff2(Z) != 0, on either kind of window: if coeff0(O) = 0 then ratio/x -> coeff1(O)/coeff2(Z), and this limit is nonzero iff coeff1(O) != 0 (new theorem linear_rate_ne_zero_iff); ratio/x^2 -> coeff0(O)/coeff2(Z), and this limit is nonzero iff coeff0(O) != 0 (new theorem quadratic_rate_ne_zero_iff), so a regular window alone does not give quadratic growth; on a cancelling window coeff0(O) = 0 by coeff0_eq. Both new theorems follow from the new lemma scaled_limit_ne_zero_iff and match R001-71's linear_rate_iff and quadratic_rate_iff. The module summary also now cites the existing theorem names (second_order_finite, second_order_linear_blowup, second_order_quadratic_blowup) instead of five names that do not exist, states the witness parameters exactly as in cancelling_double_zero_witness (m = alpha = 0, theta = 2 pi/3, M = N = 1) and regular_double_zero_witness (zero phases, M = 2, every N, with Z_diff4 and O_diff2), and restates l1_without_first_moment_diverges as proved (l^1, no finite first moment, no diagonal iterated limit). No existing statement or proof changed. T001-71 had no claims.yaml links, so the registry is unchanged.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_71.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 37,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 351,
+  "created_at": "2026-12-18T09:57:55Z"
+}

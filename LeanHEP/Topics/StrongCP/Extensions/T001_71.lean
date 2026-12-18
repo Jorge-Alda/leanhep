@@ -21,38 +21,46 @@ and `Ai:2025quf` (`arXiv:2511.04216v1`), `clearingcomment.tex:L257-L261` (`#EQ-1
    Proved directly from integration by parts for `n = 1` and the Bessel recurrence.
 2. **Second-order `EQ-12` expansion (`eq12_order_two`)**:
    For any fixed local cutoff `M` and total cutoff `N`,
-   `eq12Sum besselKernel m θ α M N x u / I_0(x) = C0 + C1 / x + C2 / x² + o(x⁻²)`,
-   yielding exact fixed-cutoff `x → +∞` classifications when:
-   - **(1) Cancelling window** (`phaseWindowSum ψ N = 0`, `C1(Z) = 0`, `C2(Z) ≠ 0`):
-     finite limit `C2(O) / C2(Z)` if `C1(O) = 0`, linear blowup `ratio / x → C1(O) / C2(Z) ≠ 0`
-     if `C1(O) ≠ 0` (`cancelling_second_order_finite`, `cancelling_second_order_linear`).
-   - **(2) Regular window** (`phaseWindowSum ψ N ≠ 0`, `M0(Z) = 0`, `C1(Z) = 0`, `C2(Z) ≠ 0`):
-     finite limit `C2(O) / C2(Z)` if `M0(O) = C1(O) = 0`, linear blowup if `M0(O) = 0, C1(O) ≠ 0`,
-     quadratic blowup `ratio / x² → C0(O) / C2(Z) ≠ 0` if `M0(O) ≠ 0`
-     (`regular_second_order_finite`, `regular_second_order_linear`, `regular_second_order_quadratic`).
+   `eq12Sum besselKernel m θ α M N x u / I_0(x) = C0 + C1 / x + C2 / x² + o(x⁻²)`, where
+   `C0 = phaseWindowSum ψ N · M0` (`coeff0_eq`). Thus `C0` vanishes for all data on a cancelling
+   window (`phaseWindowSum ψ N = 0`) and iff `M0 = 0` on a regular one.
+   Assume `C0(Z) = C1(Z) = 0` and `C2(Z) ≠ 0`. Then the denominator is eventually nonzero
+   (`eq12_second_order_den_ne_zero`), and as `x → +∞`, on either kind of window:
+   - if `C0(O) = C1(O) = 0`, then `ratio → C2(O) / C2(Z)` (`second_order_finite`);
+   - if `C0(O) = 0`, then `ratio / x → C1(O) / C2(Z)` (`second_order_linear_blowup`). This limit
+     is nonzero, so that the ratio grows linearly, iff `C1(O) ≠ 0` (`linear_rate_ne_zero_iff`);
+   - `ratio / x² → C0(O) / C2(Z)` (`second_order_quadratic_blowup`). This limit is nonzero, so
+     that the ratio grows quadratically, iff `C0(O) ≠ 0` (`quadratic_rate_ne_zero_iff`).
+     A regular window alone does not give quadratic growth.
 3. **Concrete witnesses on `besselKernel` & exact-zero contrast**:
-   - At `ψ = 2π/3`, `N = 1`, the `R001-62` denominator `Z_cancel` has `M0 = 1`, `corrected = 0`,
-     and `C2 = 3/8 ≠ 0`, giving finite limit `1` for `O = Z_cancel` and linear blowup `ratio / x → 4/3`
-     for `O = delta0` (`cancelling_double_zero_witness`).
-   - At `ψ = 0`, `N ≥ 2`, the fourth-difference weight `Z4` has `M0 = M1 = M2 = M3 = 0, M4 = 24`,
-     giving `C2 = 3(2N+1) ≠ 0`, quadratic blowup `ratio / x² → 1/3` for `delta0`, linear blowup
-     `ratio / x → -1/3` for `O2`, and finite limit `1` for `Z4` (`regular_double_zero_witness`).
+   - At `ψ = 2π/3` (`m = α = 0`, `M = N = 1`) the `R001-62` denominator `Z_cancel` has
+     `phaseWindowSum ψ 1 = 0`, `C0 = C1 = 0`, `C2 = 3/8` and an eventually nonzero `eq12Sum`.
+     The ratio tends to `1` for `O = Z_cancel`, and `ratio / x → 4/3 ≠ 0` (linear growth) for
+     `O = delta0` (`cancelling_double_zero_witness`).
+   - At zero phases (`m = θ = α = 0`), `M = 2` and every `N`, the fourth-difference weight
+     `Z_diff4` has a regular window, `C0 = C1 = 0`, `C2 = 3(2N+1)` and an eventually nonzero
+     `eq12Sum`. The ratio tends to `1` for `O = Z_diff4`, `ratio / x → -1/3` for `O_diff2`, and
+     `ratio / x² → 1/3` for `delta0` (`regular_double_zero_witness`).
    - Exact denominator zero contrast: `Z_odd = delta1 - delta(-1)` at `ψ = 0` has
      `eq12Sum = 0` identically for all `x : ℝ` (`exact_zero_denominator_contrast`), distinguishing
      Mathlib's `a / 0 = 0` totalization from genuine finite limits.
 4. **Infinite-support `ℓ¹` local data (`HasMoment1`)**:
-   - Under finite first moments `∑_j (1 + |j|) ‖u j‖ < ∞` (`HasMoment1`), with `M0∞(Z) ≠ 0` and
-     `D∞(ψ, Z) ≠ 0`, the diagonal iterated limit at an odd root exists **iff**
-     `M1∞(O) · M0∞(Z) = M0∞(O) · M1∞(Z)` (`infinite_odd_root_iff`).
-   - Without finite first moments, `O(j) = 1 / j²` (`j ≥ 1`) with `Z = delta0` at `ψ = 2π/3` lies
-     in `ℓ¹(ℤ)` (`Summable ‖O ·‖`), converges on regular windows, yet diverges in norm on
-     cancelling windows (harmonic series), breaking diagonal convergence
+   - Under finite first moments `∑_j (1 + |j|) ‖u j‖ < ∞` (`HasMoment1`) for `O` and `Z`, with
+     `M0∞(Z) ≠ 0` and `D∞(ψ, Z) ≠ 0`, at an odd root (`phaseWindowSum ψ N₀ = 0` for some `N₀`)
+     the diagonal iterated limit exists **iff** `M1∞(O) · M0∞(Z) = M0∞(O) · M1∞(Z)`
+     (`infinite_odd_root_iff`).
+   - Without a finite first moment: `O(j) = 1 / j²` (`j ≥ 1`, else `0`) lies in `ℓ¹(ℤ)`
+     (`Summable ‖O ·‖`) and fails `HasMoment1`, and with `Z = delta0` at `m = α = 0`,
+     `θ = 2π/3` the diagonal iterated limit does not exist
      (`l1_without_first_moment_diverges`).
 
 **Scope.** These results concern the explicit `besselKernel` and `eq12Sum` finite-cutoff model.
 Continuum path-integral factorization is separate.
 
 - **Signed-By:** `@Jorge-Alda` | `model: gemini-4-neon` | `effort: medium`
+- Summary corrections for `R001-71` and the lemmas `scaled_limit_ne_zero_iff`,
+  `linear_rate_ne_zero_iff`, `quadratic_rate_ne_zero_iff` (`F001-71`) signed by
+  `@arossia94` | `model: claude-opus-5-5` | `effort: high`
 -/
 
 namespace LeanHEP.Topics.StrongCP.BesselHigherOrder
@@ -623,9 +631,10 @@ theorem second_order_finite {m M N : ℕ} {θ α : ℝ} {O Z : ℤ → ℂ}
   have hb0 : (besselI 0 x : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (besselI_zero_pos x).ne'
   field_simp [hx1, hb0]
 
-/-- **Second-order linear blowup** (applies to both Regime (1) and Regime (2) when
-`coeff0(O) = coeff0(Z) = coeff1(Z) = 0`, `coeff1(O) ≠ 0`, `coeff2(Z) ≠ 0`):
-`ratio / x → coeff1(O) / coeff2(Z) ≠ 0`. -/
+/-- **Second-order linear rate** (on either kind of window). If
+`coeff0(O) = coeff0(Z) = coeff1(Z) = 0` and `coeff2(Z) ≠ 0`, then
+`ratio / x → coeff1(O) / coeff2(Z)`. The limit is nonzero, so that the ratio grows linearly,
+iff `coeff1(O) ≠ 0` (`linear_rate_ne_zero_iff`). -/
 theorem second_order_linear_blowup {m M N : ℕ} {θ α : ℝ} {O Z : ℤ → ℂ}
     (hO0 : coeff0 m θ α M N O = 0) (hZ0 : coeff0 m θ α M N Z = 0)
     (hZ1 : coeff1 m θ α M N Z = 0) (hZ2 : coeff2 m θ α M N Z ≠ 0) :
@@ -642,8 +651,10 @@ theorem second_order_linear_blowup {m M N : ℕ} {θ α : ℝ} {O Z : ℤ → �
   have hb0 : (besselI 0 x : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (besselI_zero_pos x).ne'
   field_simp
 
-/-- **Second-order quadratic blowup** (Regime (2) regular window when `coeff0(Z) = coeff1(Z) = 0`,
-`coeff2(Z) ≠ 0`, and `coeff0(O) ≠ 0`): `ratio / x² → coeff0(O) / coeff2(Z) ≠ 0`. -/
+/-- **Second-order quadratic rate** (on either kind of window). If `coeff0(Z) = coeff1(Z) = 0`
+and `coeff2(Z) ≠ 0`, then `ratio / x² → coeff0(O) / coeff2(Z)`. The limit is nonzero, so that
+the ratio grows quadratically, iff `coeff0(O) ≠ 0` (`quadratic_rate_ne_zero_iff`). On a
+cancelling window `coeff0(O) = 0` by `coeff0_eq`, so the quadratic rate vanishes there. -/
 theorem second_order_quadratic_blowup {m M N : ℕ} {θ α : ℝ} {O Z : ℤ → ℂ}
     (hZ0 : coeff0 m θ α M N Z = 0) (hZ1 : coeff1 m θ α M N Z = 0)
     (hZ2 : coeff2 m θ α M N Z ≠ 0) :
@@ -658,6 +669,37 @@ theorem second_order_quadratic_blowup {m M N : ℕ} {θ α : ℝ} {O Z : ℤ →
   have hx0 : (x : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hx.ne'
   have hb0 : (besselI 0 x : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (besselI_zero_pos x).ne'
   field_simp
+
+/-- A limit of the form `a / b` with `b ≠ 0` is a nonzero limit iff `a ≠ 0`. -/
+lemma scaled_limit_ne_zero_iff {f : ℝ → ℂ} {a b : ℂ} (hb : b ≠ 0)
+    (hf : Tendsto f atTop (𝓝 (a / b))) :
+    (∃ L : ℂ, L ≠ 0 ∧ Tendsto f atTop (𝓝 L)) ↔ a ≠ 0 := by
+  constructor
+  · rintro ⟨L, hL, h⟩ ha
+    apply hL
+    rw [tendsto_nhds_unique h hf, ha, zero_div]
+  · exact fun ha => ⟨_, div_ne_zero ha hb, hf⟩
+
+/-- Under the hypotheses of `second_order_linear_blowup`, `ratio / x` has a nonzero limit iff
+`coeff1(O) ≠ 0` (the equivalence of `R001-71`'s `linear_rate_iff`). -/
+theorem linear_rate_ne_zero_iff {m M N : ℕ} {θ α : ℝ} {O Z : ℤ → ℂ}
+    (hO0 : coeff0 m θ α M N O = 0) (hZ0 : coeff0 m θ α M N Z = 0)
+    (hZ1 : coeff1 m θ α M N Z = 0) (hZ2 : coeff2 m θ α M N Z ≠ 0) :
+    (∃ L : ℂ, L ≠ 0 ∧ Tendsto (fun x =>
+      (eq12Sum besselKernel m θ α M N x O / eq12Sum besselKernel m θ α M N x Z) /
+        (x : ℂ)) atTop (𝓝 L)) ↔ coeff1 m θ α M N O ≠ 0 :=
+  scaled_limit_ne_zero_iff hZ2 (second_order_linear_blowup hO0 hZ0 hZ1 hZ2)
+
+/-- Under the hypotheses of `second_order_quadratic_blowup`, `ratio / x²` has a nonzero limit
+iff `coeff0(O) ≠ 0`; regularity of the window alone does not suffice (the equivalence of
+`R001-71`'s `quadratic_rate_iff`). -/
+theorem quadratic_rate_ne_zero_iff {m M N : ℕ} {θ α : ℝ} {O Z : ℤ → ℂ}
+    (hZ0 : coeff0 m θ α M N Z = 0) (hZ1 : coeff1 m θ α M N Z = 0)
+    (hZ2 : coeff2 m θ α M N Z ≠ 0) :
+    (∃ L : ℂ, L ≠ 0 ∧ Tendsto (fun x =>
+      (eq12Sum besselKernel m θ α M N x O / eq12Sum besselKernel m θ α M N x Z) /
+        (x : ℂ) ^ 2) atTop (𝓝 L)) ↔ coeff0 m θ α M N O ≠ 0 :=
+  scaled_limit_ne_zero_iff hZ2 (second_order_quadratic_blowup (O := O) hZ0 hZ1 hZ2)
 
 /-- On a cancelling window (`phaseWindowSum ψ N = 0`), `coeff1` vanishes iff `corrected` vanishes. -/
 lemma coeff1_eq_zero_iff_corrected {m M N : ℕ} {θ α : ℝ} {u : ℤ → ℂ}
