@@ -625,6 +625,12 @@ items:
       - "Ai:2024vfa#LIMIT-03"
     formalization_status: extracted
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.single_mode
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.wave_packet
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.smeared_orthogonality
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_66.lean
         declaration: LeanHEP.Topics.StrongCP.BlochBoundary.shift
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_66.lean
@@ -671,6 +677,24 @@ items:
     validity_limits: []
     formalization_status: extracted
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.maximal_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.adjoint_domain
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.common_phase_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.separated_not_bloch
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.complete
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.bloch_eigenstate
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.weak_self_adjoint
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.weak_single_valued
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.weak_twist_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_66.lean
         declaration: LeanHEP.Topics.StrongCP.BlochBoundary.boundary_form
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_66.lean

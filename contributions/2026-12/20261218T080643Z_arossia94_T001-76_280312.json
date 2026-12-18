@@ -1,0 +1,25 @@
+{
+  "id": "20261218T080643Z_arossia94_T001-76_280312",
+  "task_id": "T001-76",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For L > 0 the maximal isotropic endpoint subspaces are graphs of unique U(2) maps in the two Cayley coordinates. The Hilbert adjoint graph of each smooth domain is single-valued and equals its own adjoint. Common-phase matching is exactly the off-diagonal phase swap. We contrast separated boundary conditions and prove completeness and orthonormality of the normalized Bloch modes on the interval. Fourier synthesis on the circle is a unitary from ℓ²(ℤ), with the normalized integral pairing equal to the sequence inner product. Convergence is in L². No Sobolev domain identification or gauge-field integral is asserted.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_76.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 55,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 325,
+  "created_at": "2026-12-18T08:06:43Z"
+}
