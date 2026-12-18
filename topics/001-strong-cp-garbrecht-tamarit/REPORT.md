@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-18T21:48:14Z`
+- **Last Generated:** `2026-12-18T21:55:26Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, and Carlos Tamarit (arXiv:2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | Formal Claims, Definitions & Extensions | 25 |
 | Proved / Partially Proved Claims (Pending Audit) | 42 |
 | Adversarially Audited / Extended Claims | 10 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `9 / 5 / 4 / 168` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `9 / 6 / 4 / 168` |
 
 ## 2. Locked Literature Sources
 
@@ -264,6 +264,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`R001-80`](tasks/R001-80.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-80.yaml`](reviews/R001-80.yaml), [`R001_80.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_80.lean) | — |
 | [`R001-81`](tasks/R001-81.yaml) | `review` | `micro` | ⚪ Open | [`R001-81.yaml`](reviews/R001-81.yaml), [`R001_81.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_81.lean) | — |
 | [`R001-82`](tasks/R001-82.yaml) | `review` | `micro` | ⚪ Open | [`R001-82.yaml`](reviews/R001-82.yaml), [`R001_82.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_82.lean) | — |
+| [`R001-83`](tasks/R001-83.yaml) | `review` | `micro` | ⚪ Open | [`R001-83.yaml`](reviews/R001-83.yaml), [`R001_83.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_83.lean) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
 | [`T001-02`](tasks/T001-02.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
 | [`T001-03`](tasks/T001-03.yaml) | `literature` | `standard` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
@@ -346,7 +347,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | [`T001-80`](tasks/T001-80.yaml) | `extension` | `standard` | 🚨 Fault Found (Needs Fix) | [`T001_80.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_80.lean) | — |
 | [`T001-81`](tasks/T001-81.yaml) | `extension` | `deep` | 🔍 Pending Adversarial Audit | [`T001_81.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_81.lean) | — |
 | [`T001-82`](tasks/T001-82.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_82.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_82.lean) | — |
-| [`T001-83`](tasks/T001-83.yaml) | `extension` | `standard` | ⚪ Open | [`T001_83.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_83.lean) | — |
+| [`T001-83`](tasks/T001-83.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_83.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_83.lean) | — |
 | [`T001-84`](tasks/T001-84.yaml) | `extension` | `standard` | ⚪ Open | [`T001_84.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_84.lean) | — |
 | [`T001-85`](tasks/T001-85.yaml) | `extension` | `standard` | ⚪ Open | [`T001_85.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_85.lean) | — |
 
@@ -460,6 +461,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-18T21:47:13Z` | `T001-83` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`high`) | Identified Sobolev H^2([0,L]) Bloch domains via weighted Fourier summability with uniform C^1 convergence, exact Bloch boundary traces, and graph equivalence to T001-76; formalized 1-band and N-band unitary Bloch-Floquet diagonalization and direct-integral orthogonality over S^1 |
 | `2026-12-18T21:40:05Z` | `F001-79` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | Corrected the scope of the zero-shift rotor results in T001-79. At half twist and positive mass, the positive divergence of the global real part requires N/√β → ∞ and N/β → 0. Negative divergence is proved when N/β ≥ κ eventually for a fixed κ > 1/(4πm). The behavior on positive linear slopes up to and including 1/(4πm) remains open in these theorems. The shifted local limits and the local nonconvergence at t = 1/3 on the cube-root floor require a fixed window of positive length containing zero. On [0,0] the local observable equals the contact term at every volume. The amended module also states the uniform sine bound and the specific square-root floor used at t = 1/6. |
 | `2026-12-18T21:33:42Z` | `R001-80` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review FAULT_FOUND on T001-80] The T001-80 summary claims the Lebesgue-measurable classification. Its Lean declarations require Borel measurability on ℝ, including for the positive-measure test sets. The audit separates these ambient hypotheses and checks the Borel-core step needed for the completed-measure proof. Automatic continuity and the exponential classifications extend to the stated Lebesgue setting. The two full-support integer exterior weights give the asserted ratios for the specified observables. |
 | `2026-12-18T21:26:53Z` | `T001-82` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`high`) | Proved two-point correlator large-T projection with degeneracy/zero-overlap counterexamples, constructed bounded two-sided damped operators for band-limited polynomial-growth observables with ratio convergence, and proved super-exponential growth failure for c_n = exp(n^2) |
@@ -484,4 +486,3 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Björn Garbrecht, 
 | `2026-12-18T08:06:43Z` | `T001-76` | `extension` | `complete` | @arossia94 | `gpt-6.3-astra` (`unknown`) | For L > 0 the maximal isotropic endpoint subspaces are graphs of unique U(2) maps in the two Cayley coordinates. The Hilbert adjoint graph of each smooth domain is single-valued and equals its own adjoint. Common-phase matching is exactly the off-diagonal phase swap. We contrast separated boundary conditions and prove completeness and orthonormality of the normalized Bloch modes on the interval. Fourier synthesis on the circle is a unitary from ℓ²(ℤ), with the normalized integral pairing equal to the sequence inner product. Convergence is in L². No Sobolev domain identification or gauge-field integral is asserted. |
 | `2026-12-18T08:04:01Z` | `T001-78` | `extension` | `complete` | @arossia94 | `gpt-6.3-astra` (`unknown`) | A positive, translation-invariant circular lattice law gives the sector pair Bδ − B/L + k²/L² and exact double sum k². For m > 0, B ≥ 0 and a fixed positive window, regular twists give local B in both orders, with global 0 for volume first and c for sector sum first. Half-integer twists change the sector-first window and the global real part tends to negative infinity. Nontrivial odd roots obstruct both volume-first iterated limits. At zero twist B = 2c satisfies the sum rule, so it does not force B = c. Reflection tests concern fixed sectors only. No four-dimensional conclusion follows. |
 | `2026-12-18T08:01:01Z` | `T001-75` | `extension` | `complete` | @arossia94 | `gpt-6.3-astra` (`unknown`) | In a countable energy basis, rescaled evolution converges strongly to the ground projection without a gap. For a bounded insertion and nonorthogonal ground components the normalized ratio converges to the compressed matrix element divided by their overlap. A simple ground state and nonzero overlaps give the vacuum value. Examples distinguish degeneracy, excited-state limits and exact denominator zeros. For a finite Borel measure with mass in every right neighbourhood of a, integrable densities continuous at a give the ratio p(a)/q(a) when q(a) ≠ 0, even when both rescaled integrals vanish. Uniform intervals test q(a) = 0 and missing edge support. No field-eigenstate path integral is assumed. |
-| `2026-12-18T08:00:25Z` | `T001-73` | `extension` | `complete` | @arossia94 | `gpt-6.3-astra` (`unknown`) | For real charges, independence of the normalized average under finite nonnegative exterior tests gives exactly the zero weight (vacuously) or a nonzero constant times a character. For unit weights continuity at zero is equivalent to f(x) = f(0) exp(i θ x) for a real θ. A discontinuous unit character equals one on the rationals and minus one at √2. On the integers the zero-or-geometric classification persists for nonnegative ℓ¹ weights on both sides, with absolutely summable rows and double sums, including the insertion. We compare only nonzero denominators. Continuum cluster decomposition remains separate. |
