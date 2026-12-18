@@ -1608,6 +1608,22 @@ items:
         declaration: LeanHEP.Topics.StrongCP.WindingParity.fixed_mixed
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_67.lean
         declaration: LeanHEP.Topics.StrongCP.WindingParity.hidden_example
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_77.lean
+        declaration: LeanHEP.Topics.StrongCP.LatticeParity.constrained_spectrum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_77.lean
+        declaration: LeanHEP.Topics.StrongCP.LatticeParity.hop_comm_refl_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_77.lean
+        declaration: LeanHEP.Topics.StrongCP.LatticeParity.twist_definite_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_77.lean
+        declaration: LeanHEP.Topics.StrongCP.LatticeParity.trans_refl_trans_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_77.lean
+        declaration: LeanHEP.Topics.StrongCP.LatticeParity.disp_eq_min_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_77.lean
+        declaration: LeanHEP.Topics.StrongCP.LatticeParity.ring_model
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_77.lean
+        declaration: LeanHEP.Topics.StrongCP.LatticeParity.ring_partner
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_77.lean
+        declaration: LeanHEP.Topics.StrongCP.LatticeParity.ring_even_mixture
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1630,6 +1646,23 @@ items:
       phase from the shift transports the symmetry. On a winding orbit the plane wave
       exp(iθn) is even under exp(2iθn) times reflection at every θ. These results leave
       the continuum gauge-orbit separation and the identification θᵗʳ = θ open.
+
+      T001-77 tests the identification on a tight-binding winding lattice. The shift T acts on
+      functions of n ∈ ℤ. The Hamiltonian ε − t(e^{−ia}T + e^{ia}T⁻¹) carries a Peierls phase a
+      in place of θ, and the constraint e^{−iγ}Tψ = ψ carries γ in place of θᵗʳ. For every a and
+      γ the constraint and the Schrödinger equation have a common nonzero solution, and its
+      energy is exactly ε − 2t cos(γ − a) (constrained_spectrum). Multiplication by e^{ian}
+      removes a from the Hamiltonian and moves every constrained state to sector γ − a. The
+      rephased plane wave has definite ordinary parity iff γ − a ∈ πℤ. Ordinary reflection
+      commutes with the Hamiltonian iff t = 0 or a ∈ πℤ (hop_comm_refl_iff), and reverses
+      e^{−iγ}T iff γ ∈ πℤ (trans_refl_trans_iff). For t > 0 the lowest band energy occurs
+      exactly at γ ≡ a mod 2π (disp_eq_min_iff). On ℓ²(ℤ/Mℤ) with M ≥ 1 the same operators
+      form an instance of the T001-67 model (ring_model). There, at a ∈ πℤ and for a sector k
+      whose angle 2πk/M is not in πℤ, the sum of the plane waves of sectors k and −k is a
+      nonzero parity-even energy eigenvector that is not a shift eigenvector
+      (ring_even_mixture). The operators are bounded lattice operators, and their identification
+      with the continuum operators is a modelling choice. The gauge-orbit separation is not
+      modelled.
   - id: "Ai:2024cnp#EQ-19"
     kind: equation
     title: Yang–Mills path integral from the unrestricted projector

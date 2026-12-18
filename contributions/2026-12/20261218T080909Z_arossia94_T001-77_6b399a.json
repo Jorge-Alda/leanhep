@@ -1,0 +1,25 @@
+{
+  "id": "20261218T080909Z_arossia94_T001-77_6b399a",
+  "task_id": "T001-77",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Tight-binding winding lattice for Ai:2024cnp#CLAIM-07 and Ai:2024vfa#CLAIM-02 in LeanHEP/Topics/StrongCP/Extensions/T001_77.lean (sorry-free, 62 theorems and lemmas). On functions of n in Z with shift T, Hamiltonian H_a = eps - t(e^{-ia} T + e^{ia} T^-1) (Peierls phase a in place of theta) and twisted translation e^{-i gamma} T (gamma in place of theta^tr): every shift sector is one-dimensional and its joint eigenvector has energy exactly eps - 2t cos(b - a) (sector_iff, sector_energy_iff). For every (a, gamma) the constraint e^{-i gamma} T psi = psi and H_a psi = E psi have a common nonzero solution, with E = eps - 2t cos(gamma - a) and no other energy, so the constrained problem does not force gamma = a. Multiplication by e^{ian} removes a and moves every constrained state to sector gamma - a, and the rephased plane wave has definite ordinary parity iff gamma - a is in pi Z (constrained_spectrum). P commutes with H_a iff t = 0 or a in pi Z (hop_comm_refl_iff); the transported reflection R_{-a} P R_a commutes with H_a for every a (twist_hop); P reverses e^{-i gamma} T iff gamma in pi Z (trans_refl_trans_iff); for t > 0 the band minimum eps - 2t is attained exactly at gamma = a mod 2 pi (disp_eq_min_iff). On l^2(Z/MZ), M >= 1, the operators instantiate the T001-67 Model for every Peierls phase (ring_model); at a in pi Z, a sector whose angle 2 pi k/M is not in pi Z has no definite parity and an orthogonal partner of the same energy (ring_partner), and w_k + w_{-k} is a nonzero parity-even energy eigenvector that is not a shift eigenvector (ring_even_mixture). Abstractly, U2 = c U1 locks the angles of joint eigenvectors (angles_locked); given a T001-67 Model for U1 and a nonzero vector, an ordinary reversal of e^{-i gamma} U1 forces gamma in pi Z (reversal_forces_angle); on C^2, two commuting diagonal unitaries reversed by the swap and commuting with H = 1 or H = diag(0,1) have a joint eigenvector with arbitrary angles (alpha, beta) (independent_angles). Bounded lattice operators only; gauge-orbit derivatives and the continuum domain are not modelled. Claim statuses unchanged.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_77.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 62,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 326,
+  "created_at": "2026-12-18T08:09:09Z"
+}
