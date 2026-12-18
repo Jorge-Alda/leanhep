@@ -1,0 +1,25 @@
+{
+  "id": "20261218T100939Z_arossia94_F001-72_0c6cb6",
+  "task_id": "F001-72",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Corrected the summary_drift found by R001-72 in T001-72 (LeanHEP/Topics/StrongCP/Extensions/T001_72.lean). The half-integer twist result (joint_slow_half_integer, t = 1/2, s = 0) is now stated with its actual hypotheses m > 0, a <= 0 <= b and (N(beta)^3 + 1)/beta -> 0, in the module overview and in the theorem docstring, and the prose notes that the slow condition N(beta)/sqrt(beta) -> 0 of the integer case does not imply it (R001-72's slow_but_not_subcubic: N = n^2, beta = n^6). The t = 1/3 overview is restricted to the two constant cutoffs that joint_odd_root_slow_contrast proves, with m > 0, a <= 0 <= b, a != b: N = 1 gives ||chi_glob|| -> infinity and chi_loc -> c(m) + (b - a) zeroCoefficient m 0 (1/3) != c(m), while N = 0 gives chi_glob -> 0 and chi_loc -> c(m); other cutoff sequences, such as unbounded multiples of three, are stated as not covered. A conventions sentence now states that a <= 0 <= b is a hypothesis of every chi_loc result and m > 0 of every result in the joint-scaling and non-integer-twist items, while the half-shift results hold for every real m at fixed N. Two smaller wordings were also corrected: truncSusc is stated to lie strictly between 0 and c(m) (truncSusc_bounds) instead of interpolating continuously, and a provenance docstring says intermediate-ray limit instead of interpolation. No statement or proof changed; T001-72 has no claims.yaml links, so the registry is unchanged.",
+  "signature": {
+    "github": "arossia94",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_72.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 19,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 352,
+  "created_at": "2026-12-18T10:09:39Z"
+}

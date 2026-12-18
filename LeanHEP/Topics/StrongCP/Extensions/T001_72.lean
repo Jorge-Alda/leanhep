@@ -15,6 +15,11 @@ Source: `Ai:2024cnp` (`arXiv:2404.16026v2`), `reply_to_recents.tex:L84-L92` (`#D
 
 ## Results
 
+**Conventions.** `χ_loc` is the window integral on `[a, b]`, and `a ≤ 0 ≤ b` is a hypothesis of
+every theorem below that concerns `χ_loc`. The theorems of items 2 and 3 also assume `m > 0`
+(item 2's intermediate ray also `0 < lam`). Those of item 1 hold for every real `m`, and its
+volume-first limits are taken at a fixed cutoff `N`.
+
 1. **Degenerate endpoint-shift locus `s ∈ ℤ + 1/2` at half-integer twist `t ∈ ℤ + 1/2`**:
    - Reflection antisymmetry `weight a (p + 1/2) (r + 1/2) (-(k + 2p + 1)) = -weight a (p + 1/2) (r + 1/2) k`
      forces the full-sum denominator `moment 0 m β (p + 1/2) (r + 1/2) = 0` identically for all
@@ -31,25 +36,29 @@ Source: `Ai:2024cnp` (`arXiv:2404.16026v2`), `reply_to_recents.tex:L84-L92` (`#D
    - **Slow regime (`lam = 0`)**: `χ_glob → 0` and `χ_loc → c(m)` (`joint_slow_integer_twist`).
    - **Intermediate ray (`0 < lam < ∞`)**: By Lipschitz Riemann-sum convergence,
      `χ_glob → truncSusc m lam = (∫_{-lam}^lam u² e^{-2π²mu²} du) / (∫_{-lam}^lam e^{-2π²mu²} du)`,
-     which lies strictly in `(0, c(m))` (`truncSusc_bounds`) and interpolates continuously between
-     the volume-first limit `0` and the cutoff-first limit `c(m)` (`joint_intermediate_integer_twist`),
-     while `χ_loc → c(m)`.
+     which lies strictly between the volume-first limit `0` and the cutoff-first limit `c(m)`
+     (`truncSusc_bounds`), while `χ_loc → c(m)` (`joint_intermediate_integer_twist`).
    - **Fast regime (`lam = ∞`)**: Gaussian tail decay recovers the cutoff-first limit
      `χ_glob → c(m)` and `χ_loc → c(m)` (`joint_fast_integer_twist`).
 3. **Arithmetic-class contrast for non-integer twists**:
-   - **Half-integer twist (`t = 1/2, s = 0`) with sub-cubic growth `N(β)³ / β → 0`**:
-     `|M₀^N(β) - (-1)^N| = O(N³/β) → 0`, so `M₀^N` is eventually nonzero, `χ_glob → 0`, and
-     `χ_loc → c(m)` (`joint_slow_half_integer`).
-   - **Odd-denominator rational (`t = 1/3, s = 0`)**:
-     Sub-cubic regular cutoffs (`N(β) ≡ 0 (mod 3)`, `N(β)³ / β → 0`) give `χ_glob → 0`,
-     `χ_loc → c(m)`, whereas constant cancelling cutoffs (`N = 1`, still `N/√β → 0`) give
-     `‖χ_glob‖ → ∞` and `χ_loc → c(m) + (b - a) * zeroCoefficient m 0 (1/3) ≠ c(m)`
-     (`joint_odd_root_slow_contrast`).
+   - **Half-integer twist (`t = 1/2, s = 0`)** with `m > 0`, `a ≤ 0 ≤ b` and
+     `(N(β)³ + 1) / β → 0`: the cutoff moment `M₀^N(β)` is eventually nonzero, `χ_glob → 0`,
+     and `χ_loc → c(m)` (`joint_slow_half_integer`). The slow condition `N(β) / √β → 0` of the
+     integer case (`joint_slow_integer_twist`) does not imply this hypothesis: along `N = n²`,
+     `β = n⁶` one has `N / √β → 0` but `(N³ + 1) / β → 1` (`R001-72`'s `slow_but_not_subcubic`).
+   - **Odd-denominator rational (`t = 1/3, s = 0`)**, `m > 0`, `a ≤ 0 ≤ b`, `a ≠ b`, two constant
+     cutoffs only (`joint_odd_root_slow_contrast`): the cancelling cutoff `N = 1` (which satisfies
+     `N / √β → 0`) gives `‖χ_glob‖ → ∞` and
+     `χ_loc → c(m) + (b - a) * zeroCoefficient m 0 (1/3) ≠ c(m)`, whereas the regular cutoff
+     `N = 0` gives `χ_glob → 0` and `χ_loc → c(m)`. Other cutoff sequences, such as
+     unbounded multiples of three, are not covered by this theorem.
 
 **Scope.** These results concern the 1D quantum-rotor topological-charge model of `T001-16`/`T001-57`/`T001-63`.
 Four-dimensional Yang–Mills correlators and renormalization remain separate.
 
 - **Signed-By:** `@Jorge-Alda` | `model: gemini-4-neon` | `effort: medium`
+- Scope corrections for `R001-72` (`F001-72`) signed by `@arossia94` |
+  `model: claude-opus-5-5` | `effort: high`
 -/
 
 namespace LeanHEP.Topics.StrongCP.RotorJointScaling
@@ -908,9 +917,10 @@ theorem joint_fast_integer_twist {m : ℝ} (hm : 0 < m) (N : ℝ → ℕ)
 
 /-! ## Part 3: Arithmetic-class contrast for non-integer twists -/
 
-/-- **Half-integer twist (`t = 1/2, s = 0`) with sub-cubic cutoff `N(β)³ / β → 0`:**
-Since `phaseWindowSum π N = (-1)^N` has unit modulus, `M₀^N(β)` is eventually nonzero,
-`χ_glob → 0`, and `χ_loc → c(m)`. -/
+/-- **Half-integer twist (`t = 1/2, s = 0`) with cutoff growth `(N(β)³ + 1) / β → 0`:**
+for `m > 0` and `a ≤ 0 ≤ b`, `M₀^N(β)` is eventually nonzero, `χ_glob → 0`, and
+`χ_loc → c(m)`. The proof uses that `phaseWindowSum π N = (-1)^N` has unit modulus. The
+condition `N(β) / √β → 0` alone does not imply the hypothesis (`R001-72`). -/
 theorem joint_slow_half_integer {m : ℝ} (hm : 0 < m) (N : ℝ → ℕ)
     (hN : Tendsto (fun β => ((N β : ℝ) ^ 3 + 1) / β) atTop (𝓝 0))
     {a b : ℝ} (ha : a ≤ 0) (hb : 0 ≤ b) :
@@ -1145,7 +1155,7 @@ theorem joint_odd_root_slow_contrast {m : ℝ} (hm : 0 < m) {a b : ℝ} (ha : a 
 
 /-! ## Part 4: Provenance -/
 
-/-- Provenance: joint `(N, β)` scaling and intermediate-ray interpolation for `Ai:2024cnp#CLAIM-03`. -/
+/-- Provenance: joint `(N, β)` scaling and the intermediate-ray limit for `Ai:2024cnp#CLAIM-03`. -/
 def t001_72_joint_provenance : ProvenanceRecord where
   registryId := "Ai:2024cnp#CLAIM-03"
   leanDecl := "LeanHEP.Topics.StrongCP.RotorJointScaling.joint_intermediate_integer_twist"
