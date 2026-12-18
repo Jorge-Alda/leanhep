@@ -1,0 +1,26 @@
+review_task_id: R001-82
+reviewed_task_id: T001-82
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "A countable Hilbert basis diagonalizes weights exp(−E_n t) with E_0≤E_n for all n. Removing exp(−E_0 t) gives multipliers exp(−(E_n−E_0)t) and strong convergence on each vector to the projection P onto all minimal-energy coordinates. For bounded O1,O2 and fixed nonnegative τ, the three lengths T/2−τ, τ and T/2 sum to T when T≥2τ. Only there does the rescaled finite-time quotient identity apply. A nonzero inner product of Px and Py ensures eventual nonzero denominator and limit ⟪Px,O1 A(τ) O2 Py⟫/⟪Px,Py⟫. In dimension one of the minimal subspace, a nonzero product of the two boundary overlaps gives the basis-vector matrix element with A(τ) between the insertions. The double-minimum example yields 1/2 and 2/3 for different left vectors; vanishing minimal overlap permits a constant excited value 1 versus minimal value 0 or growth exp(T/2) with finite-time denominators nonzero. No uniformity in τ or positive spectral gap is assumed. The second construction is a single matrix insertion with finite bandwidth b and coefficients bounded by C(1+|E_m|^k+|E_n|^k), C≥0. Positive propagation times bound each damped entry by the factorial estimate. Integer shifts act by zero extension at the boundary, with injective valid indices, summable shifted square norms and strong convergence from uniformly bounded pointwise-convergent coefficients. Summing the finitely many shifts constructs a bounded operator for each T>0 with entries exp(−E_m T/2)a_mn exp(−E_n T/2). Its normalized matrix-element quotient at nonzero projected overlap tends to the corresponding quotient for the compression retaining only pairs of minimal indices. The assigned zero at T=0 does not affect the limit. No second unbounded insertion, operator-norm rate or arbitrary infinite-band matrix is covered. For E_n=n, entries exp(n²−nT) admit no bounded diagonal realization at any fixed T>0, and a single square-summable vector with unit projected norm and nonzero denominators has divergent positive partial sums at every positive T. This is a counterexample for that particular growth law."
+stage1_sha256: bc5da8c318ed843745b5464769d61fa639f0a8bf06f9a6ebc5aee9bce740b5ac
+stage1_locked_at: "2026-12-18T23:14:14Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-18T23:14:15Z"
+edge_cases_tested: Checked the order of the insertions with rank-one raising and lowering maps. The normalized finite-T rewrite requires 2τ≤T; for fixed τ this holds eventually. A simple minimum cancels the boundary coefficients when both overlaps are nonzero. A double minimum permits distinct limits. When projected overlap vanishes the original examples still have nonzero denominators. For E_n=n and x=y=e₀+e₁ the denominator 1+exp(−T) is positive, also on the numerical grid. For the separate matrix theorem the witness realizes B=0, C=1 and p=1 with entries growing as n. Positive time bounds the damped entries, while the declared value at T=0 is immaterial to the limit. The exp(n²) proof uses coefficients 2^(−n) and divergent positive partial sums. All 22 original theorem/lemma axiom lists and the pinned LaTeX source passed; the Stage 2 packet attaches no claims.yaml badge.
+summary: Certified the fixed-separation two-point limit for bounded insertions and nonzero projected overlap, and the separate single-insertion limit for finite-band polynomial-growth matrices at positive damping time. For E_n=n, the audit witnesses give exp(−τ) when the two insertions carry the ground vector through the first excited state, and n exp(−nT) as the exact damped entry of the linearly growing diagonal. The explicit exp(n²) failure and the degenerate and zero-overlap examples have the scope stated in the module.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_82.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_82.excitedIntermediateState
+  - LeanHEP.Topics.StrongCP.Audits.R001_82.dampedLinearDiagonal
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-18T23:16:59Z"
