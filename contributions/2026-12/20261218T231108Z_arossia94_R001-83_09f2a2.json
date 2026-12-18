@@ -1,0 +1,27 @@
+{
+  "id": "20261218T231108Z_arossia94_R001-83_09f2a2",
+  "task_id": "R001-83",
+  "reviewed_task_id": "T001-83",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-83] The T001-83 module overview omits closure of the finite shift set under negation from its scalar self-adjointness claim. For s={1} and h(k)=1 at every integer, coefficient conjugacy holds globally, but the operator sends e₀ to e₁ and e₁ to e₂. Its two symmetry-test matrix elements are 1 and 0. The theorem periodicLatticeOp_selfAdjoint states the sufficient paired-support and conjugacy hypotheses correctly. The overview also lists two absent declaration names; the real-symbol and orthogonality conclusions are already included in the paired conclusions of existing theorems.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-83.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_83.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 1,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 404,
+  "created_at": "2026-12-18T23:11:08Z"
+}

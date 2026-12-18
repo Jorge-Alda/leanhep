@@ -1,0 +1,25 @@
+review_task_id: R001-83
+reviewed_task_id: T001-83
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: "For fixed real t and integers n put w_n=2πn+t. Both reciprocal quadratic weights (unshifted n and shifted w_n) are summable. Summability of (1+w_n^4)|c_n|² gives absolute coefficient summability and, for L>0, absolute summability with an additional factor |w_n/L|. Normalized modes have constant norm 1/√L. The finite-subset sums of the mode series F and its once-differentiated series D converge uniformly on the real line. F is differentiable with continuous derivative D. Both endpoint values acquire exp(it) from 0 to L. For the coefficients of an interval L² class f the reconstructed F agrees with f almost everywhere. The weighted condition is equivalent to existence of a second L² class g satisfying the skew inner-product test against twice classically differentiable test triples with the specified boundary graph. The C² regularity belongs to these tests; the displayed theorem for f supplies a C¹ representative. Pointwise traces of arbitrary L² representatives are not invariant. All interval conclusions use positive L, with no restriction on t; a zero frequency at t∈2πℤ is allowed. On the lattice the integer shift sends an atom at m to m+k and its adjoint is the opposite shift. Inverse Fourier coordinates turn shifts into character multiplication, hence any finite scalar kernel into its polynomial multiplier as an L² identity and almost everywhere on representatives. Symmetric support and conjugate coefficients suffice for a real symbol and scalar inner-product symmetry. A finite number of components with arbitrary matrix coefficients gives componentwise a.e. matrix multiplication, with no asserted Hermiticity. Vectors with transforms supported a.e. on disjoint sets are orthogonal, also after any of these finite scalar kernels acts on the second vector. This is finite-range translation-invariant lattice calculus; it makes no assertion about an arbitrary continuum operator. Empty support or dimension zero is degenerate, whereas opposite unit shifts with both coefficients one give a nonconstant real symbol."
+stage1_sha256: ebeae99c58e7c5a0c8f8268e363d84b0e2f734a805dbac8cbd41ca5879045ede
+stage1_locked_at: "2026-12-18T23:08:20Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-18T23:08:21Z"
+edge_cases_tested: Checked the positive-length interval graph equivalence, C¹ representative, and its two twisted traces against the weighted coefficient assumption. Zero frequency is allowed; the reciprocal quadratic weights have no zero denominator on the CLI rational-angle grid through cutoff 12. Outside the weighted domain, totalized series alone give no convergence guarantee. In the lattice model the empty kernel vanishes, and the singleton forward shift separates global coefficient conjugacy from closure of the actual summation set. The finite-N transform yields a matrix multiplier almost everywhere; scalar orthogonality requires disjoint angular supports. Checked all 23 target theorem/lemma axiom lists and the three pinned source slices. No claims.yaml badge was attached to the target in the Stage 2 packet.
+summary: "The T001-83 module overview omits closure of the finite shift set under negation from its scalar self-adjointness claim. For s={1} and h(k)=1 at every integer, coefficient conjugacy holds globally, but the operator sends e₀ to e₁ and e₁ to e₂. Its two symmetry-test matrix elements are 1 and 0. The theorem periodicLatticeOp_selfAdjoint states the sufficient paired-support and conjugacy hypotheses correctly. The overview also lists two absent declaration names; the real-symbol and orthogonality conclusions are already included in the paired conclusions of existing theorems."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_83.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_83.oneSidedShift_matrix_elements
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-18T23:11:08Z"
