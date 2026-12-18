@@ -1,0 +1,53 @@
+review_task_id: R001-73
+reviewed_task_id: T001-73
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Blind Mistral Flash 5 Stage-1 back-translation from anonymized Lean only. Fn_2 is finite-double-sum ratio invariance under replacement of the second weight family, asserted only when both O=1 denominators are nonzero. Fn_3 means chi 0 = 1 and chi (x+y) = chi x * chi y. Thm_1 derives f 0 * f (x+y) = f x * f y from Fn_2. Thm_2 factors the double sum for f = c*chi. Thm_3 proves Fn_2 f iff f=0 or f=c*chi with c nonzero and Fn_3 chi; the zero branch is vacuous because denominators vanish. Thm_4 propagates continuity at zero to continuity everywhere. Thm_5 adds unit norm and continuity at zero to obtain one fixed real theta with chi x = exp(I*theta*x), without uniqueness. Thm_6 proves that, for Fn_2 f and unit norm f, continuity at zero is equivalent to f x = f 0 * exp(I*theta*x). Thm_7 constructs a unit-norm Fn_3 and Fn_2 example discontinuous at zero with no continuous exponential representation, using a Q-linear map vanishing on rationals and sending sqrt 2 to pi. Thm_8 proves all four summability conditions for finite-support a,b and arbitrary f,O. Thm_9 identifies the iterated tsum expressions with finite double sums for finite-support a,b. Thm_10 derives the finite-support nonnegative ratio property from the general summable integer ratio property Fn_7. Thm_11, for r nonzero, geometric f, and inner convolution summability, factors Fn_6 as the zero-index convolution times tsum (r^n*a n*O n); it assumes no outer summability and therefore is only a total-tsum identity unless convergence is separately established. Thm_12 proves Fn_7 f iff f=0 or f k=c*r^k with c,r nonzero; zero is again vacuous under nonzero-denominator hypotheses. Thm_13 proves the four summability conditions for f n=c*r^n when norm r=1 and the stated a,b,O summability hypotheses hold; it does not prove denominator nonvanishing or a non-vacuous ratio instance. Roots of unity and r=1 are allowed; r=0 is excluded where integer powers require it. Lean's a/0=0 and divergent tsum=0 remain semantic hazards. The statements of imported UpstreamThm_1 through UpstreamThm_5 are absent, so those dependencies cannot be checked from the extract; no additional definite local algebraic gap was found. The two predicates anonymized as Fn_5 must be distinguished by their actual namespaces/signatures."
+stage1_sha256: 18e7739f5970fb31139254b0d051658681a3f7843457238ba8abc3fc357a594e
+stage1_locked_at: "2026-12-18T09:11:47Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-18T09:11:49Z"
+edge_cases_tested: "A fixed Python rational-angle grid (the CLI fuzzer was safety-blocked) covered q=2..12 and N=0..12: 44 nonzero-denominator ratio cases had zero identity failures, and symmetric geometric zeros included q=3 at N=1,4,7,10. Lean witnesses prove real-phase and finite integer denominators equal to 1, a genuinely infinite-support Positive Admissible integer test with nonzero denominator, Admissible implies Summable/HasSum for pair, an alternating zero denominator, and cubeRoot symmetric-window zero at N=1 with cubeRoot^3=1 and cubeRoot≠1. Also checked zero-function vacuity, zero weights, r=0 exclusion, roots of unity, divergent-tsum totalization, theta=0, and the dilute-gas/regularity scope."
+summary: "Certified after corrective review iterations. The real and coupled classifications are mathematically sound and match the EQ-10/ASSUMP-05 scope; no summary drift or inflated claims.yaml status was found. Added compiling witnesses for real-phase and finite/infinite-support integer non-vacuity, the Admissible absolute-summability bridge, alternating zero denominators, and a primitive-cube-root zero window. Clarified T001-73's dilute-gas and continuity scope, documented pair_factor's totalized-tsum scope, added ASSUMP-04 to provenance while keeping continuum cluster decomposition out of scope, and removed an unused open. EQ-10 remains partially_proved and ASSUMP-05 encoded_as_hypothesis; measurability criteria and a distinct-exterior ratio instance remain unformalized future work. Stage-1 used a fresh Mistral Flash 5 blind worker. Final adversarial reviews by Mistral Flash 5 (mistral-5-0-flash) and DeepSeek V4.1 Flash (deepseek-v4-1-flash-1017) both report CLEAN after corrections. Independence caveats: Stage 1 and the primary agent share mistral-5-flash in fresh contexts, with DeepSeek providing the cross-model check; the auditor authored upstream T001-64, but the reviewed T001-73 author/model exclusions hold and both reviewers independently checked the upstream lemmas. T001-73 and the expanded audit compile; #print axioms reports only propext, Classical.choice, and Quot.sound; literature provenance verification passes."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_73.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.realPhase_character
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.realPhase_cancels
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.realPhase_denominator
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.realPhase_nonvacuous
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.integerOne_coupled
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.integerOne_pair_denominator
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.integerOne_nonvacuous
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.alternating_zero_denominator
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.cubeRoot_quadratic
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.cubeRoot_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.cubeRoot_cubed
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.cubeRoot_ne_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.cubeRoot_inv_add_one_add
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.cubeRoot_symmetric_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.summable_geomReal
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.geomReal_nonneg
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.geomReal_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.positive_geomComplex
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.summable_norm_geomComplex
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.summable_geomComplex
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.tsum_geomReal_pos
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.tsum_geomComplex_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.geomComplex_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.integerOne_admissible_tests
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.integerOne_infinite_pair_denominator
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.integerOne_infinite_admissible
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.integerOne_infinite_nonvacuous
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.summable_pair_of_admissible
+  - LeanHEP.Topics.StrongCP.Audits.R001_73.hasSum_pair_of_admissible
+reviewer:
+  github: philip-soerensen-physics
+  model: mistral-5-flash
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-18T09:47:21Z"
