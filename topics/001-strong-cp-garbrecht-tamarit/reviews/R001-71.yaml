@@ -1,0 +1,41 @@
+review_task_id: R001-71
+reviewed_task_id: T001-71
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: |-
+  For every fixed integer n, let I_n(x) = π⁻¹∫₀^π exp(x cos t) cos(nt) dt. Then I_{−n}=I_n for every real x, and I₀(x) ≥ exp(x/2)/3 for x ≥ 0. As real x tends to +∞,
+  x²[I_n(x)/I₀(x) − 1 + n²/(2x)] → n²(n²−2)/8.
+  The integral with weight (1−cos t)² in place of cos(nt), normalized by the same πI₀ and multiplied by x², tends to 3/4.
+
+  Fix natural m,M,N (zero allowed), real θ,α and any u from ℤ to ℂ. Put ψ=θ+α+mπ, v_j=[(−1)^m exp(iα)]^(−j)u(j), w_kj=exp(ikψ)v_j and d=k−j. Sum over |k|≤N, |j|≤M. Write F_u=Σw_kj I_d(x) and A_u,B_u,C_u for sums of w_kj times 1, −d²/2, d²(d²−2)/8 respectively. For this concrete kernel,
+  F_u/I₀=A_u+B_u/x+C_u/x²+o(x⁻²).
+  No uniformity in either cutoff is asserted. With P_M=Σv_j, Q_M=Σjv_j, S_N=Σexp(ikψ), c=2i tan(ψ/2), A_u=S_N P_M. If S_N=0, B_u vanishes iff P_M+cQ_M vanishes.
+
+  Assume A_Z=B_Z=0 and C_Z≠0. Then F_Z is eventually nonzero. For R=F_O/F_Z, R/x²→A_O/C_Z always, R/x→B_O/C_Z if A_O=0, and R→C_O/C_Z if also B_O=0. Scaled limits may vanish. At m=α=0, θ=2π/3, M=N=1, S₁=0 and Z=δ₀+(δ₋₁−δ₁)/(4i√3) gives A_Z=B_Z=0, C_Z=3/8 and R/x→4/3 for O=δ₀. At zero phases and m=0, M=2, every N, S_N≠0 and Z with entries (1,−4,6,−4,1) on [−2,2] gives A_Z=B_Z=0, C_Z=3(2N+1), R/x→−1/3 for O=δ₋₁−2δ₀+δ₁ and R/x²→1/3 for δ₀. Both self-ratios tend to one. At zero phases and m=0, M=1, the odd Z=δ₁−δ₋₁ gives F_Z=0 for every N,x. Lean assigns δ₀’s quotient zero by totalized division.
+
+  Set M=N. Require Σ(1+|j|)|u(j)| finite for both O,Z, S_{N₀}=0 for some natural N₀, and P(Z)≠0, P(Z)+cQ(Z)≠0, where P,Q are the limits of the corresponding symmetric sums. A finite complex iterated limit exists iff Q(O)P(Z)=P(O)Q(Z). Inner x→+∞ limits are required only for sufficiently large N, then N→∞. The statement specifies existence alone. It does not assert a joint limit or exchange of limits. For m=α=0, θ=2π/3, Z=δ₀, O(j)=1/j² for j≥1 and zero otherwise, absolute summability holds, weighted summability fails, and no such limit exists. This example does not establish universal necessity of weighted summability.
+stage1_sha256: 841edbfff28aa6a689148cf4c1ac3033b2ce846f9464ad27a635651f6c9e85a4
+stage1_locked_at: "2026-12-18T07:34:36Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-18T07:34:36Z"
+edge_cases_tested: At m = θ = α = 0, M = 2 and every N, O = Z = Z_diff4 has a nonzero second denominator coefficient, an eventually nonzero denominator and quotient 1 on a tail. Both scaled limits vanish. For the cancelling cube-root window, M = N = 1, delta0/Z_cancel has nonzero linear rate 4/3 and no finite limit. Also checked the odd exact zero and the first-moment restriction.
+summary: The public summary calls the scaled limits linear and quadratic blowup without the respective nonvanishing conditions. With coeff0(O) = 0, a nonzero linear rate requires coeff1(O) ≠ 0. A nonzero quadratic rate requires coeff0(O) ≠ 0 even on regular windows. The Lean witness proves both equivalences and exhibits an eventually constant quotient. The second-order limits and the concrete divergent examples stand. This finding concerns the summary only.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_71.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_71.nonzero_limit_iff
+  - LeanHEP.Topics.StrongCP.Audits.R001_71.linear_rate_iff
+  - LeanHEP.Topics.StrongCP.Audits.R001_71.quadratic_rate_iff
+  - LeanHEP.Topics.StrongCP.Audits.R001_71.regular_finite_contrast
+  - LeanHEP.Topics.StrongCP.Audits.R001_71.no_finite_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_71.cancelling_divergence
+reviewer:
+  github: arossia94
+  model: gpt-6.3-astra
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-18T07:42:33Z"
