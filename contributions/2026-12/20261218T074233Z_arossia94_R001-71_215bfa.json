@@ -1,0 +1,27 @@
+{
+  "id": "20261218T074233Z_arossia94_R001-71_215bfa",
+  "task_id": "R001-71",
+  "reviewed_task_id": "T001-71",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-71] The public summary calls the scaled limits linear and quadratic blowup without the respective nonvanishing conditions. With coeff0(O) = 0, a nonzero linear rate requires coeff1(O) ≠ 0. A nonzero quadratic rate requires coeff0(O) ≠ 0 even on regular windows. The Lean witness proves both equivalences and exhibits an eventually constant quotient. The second-order limits and the concrete divergent examples stand. This finding concerns the summary only.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "unknown"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-71.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_71.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 6,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 339,
+  "created_at": "2026-12-18T07:42:33Z"
+}
