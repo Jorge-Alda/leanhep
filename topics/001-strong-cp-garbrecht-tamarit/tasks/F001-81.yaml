@@ -1,0 +1,19 @@
+id: F001-81
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-81
+triggered_by_review: R001-81
+title: "Fix `summary_drift` discovered in `T001-81` (review `R001-81`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 422
+depends_on:
+  - R001-81
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_81.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-81` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-81.yaml`).
+  Reviewer finding: Qualify the signed summary “Classified finite Bessel partition zeros off pi*Z”. For a general 0<|θ|<π, the theorem produces positive zeros at arbitrarily large cutoffs. The negative Dirichlet test is sufficient, and exact fixed-cutoff classifications are given in special cases. A decision for each prescribed (θ,M) remains open. The audit proves at θ=π/3 that M=2 has Dirichlet sum 1 and Z=I₀+I₁−I₂>0 on x>0, while all sufficiently large M=6k at the same angle also have sum 1 and at least two positive zeros. The detailed zero theorems, strict supercritical nonconvergence and π transition-constant bounds stand. The module overview should also point to the actual combined residue-class and constant-bound declarations.
+  Verify locally with `./leanhep-cli verify --task F001-81` and submit with `./leanhep-cli submit F001-81`.
