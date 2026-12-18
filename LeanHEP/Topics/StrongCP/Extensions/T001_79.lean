@@ -10,12 +10,12 @@ import Mathlib.Analysis.Calculus.MeanValue
 # T001-79: Joint `(N, β)` rotor scaling at non-integer twists beyond sub-cubic and constant cutoffs
 
 Source: `Ai:2024cnp` (`arXiv:2404.16026v2`), `reply_to_recents.tex:L84-L92` (`#DEF-02`, `#DEF-03`,
-`#CLAIM-03`). Extends `T001-72` (`RotorJointScaling`) and closes the scope gaps flagged in
-`R001-72` / `F001-72`.
+`#CLAIM-03`). Extends `T001-72` (`RotorJointScaling`) in the cutoff regimes described below.
 
 All theorems below concern the 1D quantum-rotor topological-charge model at `s = 0`, `m > 0`,
 with window integral `χ_loc` on `[a, b]` (`a ≤ 0 ≤ b`). Four-dimensional Yang–Mills correlators
-and renormalization remain separate.
+and renormalization remain separate. On the singleton window `[0, 0]`, the local integral
+equals the contact term `c(m)` at every volume.
 
 ## Summary of proved results
 1. **Half-integer twist (`t = 1/2, s = 0`):**
@@ -24,24 +24,31 @@ and renormalization remain separate.
    - `halfInt_joint_slow_and_intermediate`, `halfInt_slow_nonSubcubic_witness`: removes
      `T001-72`'s sub-cubic hypothesis `(N³ + 1)/β → 0` for all `N(β)/√β → lam ∈ [0, ∞)`
      (`χ_glob → lam²`, `χ_loc → c(m)`, with witness `N(β) = ⌊β^{1/3}⌋`).
-   - `halfInt_joint_fast_subthreshold`, `halfInt_joint_fast_superthreshold`: sharp fast-cutoff
-     threshold at `N/β = 1/(4πm)`: sub-threshold (`N/√β → ∞, N/β → 0`) gives `Re χ_glob → +∞`,
-     `χ_loc → c(m)`; super-threshold (`N/β ≥ κ > 1/(4πm)`) gives `cutoffVar/β → halfCoefficient m 0`,
-     `Re χ_glob → -∞`, `χ_loc → c(m) + (b - a) * halfCoefficient m 0 ≠ c(m)`.
+   - For `N/√β → ∞` and `N/β → 0`, `halfInt_joint_fast_subthreshold` gives
+     `Re χ_glob → +∞` and `χ_loc → c(m)`.
+   - If `N/β ≥ κ` eventually for some `κ > 1/(4πm)`, `halfInt_joint_fast_superthreshold`
+     gives `cutoffVar/β → halfCoefficient m 0` and `Re χ_glob → -∞`. On a fixed window
+     of positive length containing zero, `χ_loc → c(m) + (b - a) * halfCoefficient m 0 ≠ c(m)`.
+     The sharpness of this sufficient bound remains open. For example, when
+     `N(β) = ⌊ρβ⌋` and `0 < ρ ≤ 1/(4πm)`, both fast theorems leave the susceptibilities
+     undetermined. The cutoff has `N/√β → ∞` and `N/β → ρ` (see `R001_79`).
 2. **Unbounded non-integer cutoffs (`sin(πt) ≠ 0`, `N(β) → ∞`):**
    - `joint_nonint_bounded_away_asymp`, `joint_nonint_slow_bounded_away`: unified bounded-away
-     asymptotic `cutoffVar - lam² / sin²(πt(2N(β)+1)) → 0` for `N(β)/√β → lam`.
+     asymptotic `cutoffVar - lam² / sin²(πt(2N(β)+1)) → 0` for `N(β)/√β → lam`
+     when `|sin(πt(2N(β)+1))| ≥ δ` eventually for some fixed `δ > 0`.
    - `cancelling_unbounded_joint`, `oddRat_cancelling_unbounded_joint`, `rat_nonCancelling_residue_joint`,
      `oddRat_third_unbounded_oscillation`: for odd-denominator rationals `t = p/q` (`q ≥ 3`),
      unbounded cancelling cutoffs `N ≡ (q-1)/2 (mod q)` with `N/√β → lam` satisfy
      `cutoffVar/β → zeroCoefficient m 0 t ≠ 0`, `‖χ_glob‖ → ∞`, and
-     `χ_loc → c(m) + (b - a) * zeroCoefficient m 0 t ≠ c(m)`; non-cancelling classes converge to
-     `lam² / sin²(πt(2r+1))` and `c(m)`; along `N(β) = ⌊β^{1/3}⌋` at `t = 1/3`, neither `χ_glob`
-     nor `χ_loc` converges.
+     `χ_loc → c(m) + (b - a) * zeroCoefficient m 0 t ≠ c(m)` on windows of positive length
+     containing zero. On a fixed non-cancelling residue `r`, the respective limits are
+     `lam² / sin²(πt(2r+1))` and `c(m)`. Along `N(β) = ⌊β^{1/3}⌋` at `t = 1/3`, `χ_glob`
+     has no finite limit. The same holds for `χ_loc` on each fixed window with `a ≤ 0 ≤ b` and `a < b`.
    - `evenRat_slow_unconditional`, `evenRat_quarter_vs_sixth_contrast`: even-denominator rationals
      converge unconditionally in the slow regime `N/√β → 0`; on intermediate rays `lam > 0`,
-     `t = 1/4` gives unconditional `χ_glob → 2 lam²` whereas `t = 1/6` oscillates between `lam²`
-     and `4 lam²` while `χ_loc → c(m)`.
+     `t = 1/4` gives unconditional `χ_glob → 2 lam²`. At `t = 1/6` on the path
+     `N(β) = ⌊lam √β⌋`, the global observable has subsequential limits `lam²` and `4 lam²`,
+     and `χ_loc → c(m)`.
    - `irrational_slow_bounded_away`, `irrational_intermediate_oscillation`: irrational `t`
      converges in slow bounded-away regimes and fails to converge for `χ_glob` along
      `N(β) = ⌊lam √β⌋` (`lam > 0`).
@@ -50,6 +57,7 @@ and renormalization remain separate.
      `χ_loc → c(m)`.
 
 - **Signed-By:** `@Jorge-Alda` | `model: gemini-4-neon` | `effort: high`
+- **F001-79 scope correction:** `@arossia94` | `model: gpt-6.2-astra` | `effort: ultra`
 -/
 
 namespace LeanHEP.Topics.StrongCP.RotorJointNonInteger
@@ -1340,7 +1348,7 @@ theorem joint_nonint_slow_bounded_away {m t δ : ℝ} (hm : 0 < m)
   simp only [zero_pow two_ne_zero, zero_div, Complex.ofReal_zero, sub_zero] at hv
   exact ⟨hne, globalSusc_tendsto _ hv, localWindow_tendsto _ (scaled_tendsto_zero hv) ha hb⟩
 
-/-! ## Section 3: Half-Integer Twist (`t = 1/2, s = 0`) Complete Joint Scaling -/
+/-! ## Section 3: Half-Integer Twist (`t = 1/2, s = 0`) at Finite and Fast Cutoff Ratios -/
 
 lemma halfInt_weight_eq (m β : ℝ) (k : ℤ) :
     weight (2 * Real.pi * m / β) 0 (1 / 2) k = ((-1 : ℂ) ^ k) * (gaussW m β k : ℂ) := by
@@ -2622,7 +2630,8 @@ theorem superthreshold_tail_ratio_tendsto_zero {m t κ : ℝ} {r : ℤ} (hm : 0 
 
 /-- **Super-threshold fast cutoffs at `t = 1/2, s = 0` (`N(β)/β ≥ κ > 1/(4πm)`):**
 The Poisson-dual full sum dominates the cutoff tail, recovering the sectors-first divergence
-`Re χ_glob → -∞` and `χ_loc([a, b]) → c(m) + (b - a) * halfCoefficient m 0 ≠ c(m)`. -/
+`Re χ_glob → -∞`. For `a ≤ 0 ≤ b` and `a < b`,
+`χ_loc([a, b]) → c(m) + (b - a) * halfCoefficient m 0 ≠ c(m)`. -/
 theorem halfInt_joint_fast_superthreshold {m κ : ℝ} (hm : 0 < m)
     (hκ : 1 / (4 * Real.pi * m) < κ) (N : ℝ → ℕ)
     (hN : ∀ᶠ β in atTop, κ ≤ (N β : ℝ) / β)
@@ -3848,7 +3857,8 @@ theorem cancelling_unbounded_joint {m t lam : ℝ} (hm : 0 < m)
 /-- **Odd-denominator rational cancelling residue class (`N(β) % q = (q - 1) / 2`, `N(β) → ∞`):**
 For any odd `q ≥ 3`, `t = p / q` with `sin(π t) ≠ 0`, and any unbounded cutoff `N(β) → ∞`
 with `N(β)/√β → lam ∈ [0, ∞)` staying in the cancelling class `N(β) % q = (q - 1) / 2`,
-`cutoffVar / β → zeroCoefficient m 0 t ≠ 0`, `‖χ_glob‖ → ∞`, and `χ_loc → c(m) + (b - a) * zeroCoefficient ≠ c(m)`. -/
+`cutoffVar / β → zeroCoefficient m 0 t ≠ 0`, `‖χ_glob‖ → ∞`, and, for `a ≤ 0 ≤ b` and `a < b`,
+`χ_loc → c(m) + (b - a) * zeroCoefficient m 0 t ≠ c(m)`. -/
 theorem oddRat_cancelling_unbounded_joint {m lam : ℝ} {p : ℤ} {q : ℕ} (hm : 0 < m)
     (hq_odd : Odd q) (hq3 : 3 ≤ q) (ht : Real.sin (Real.pi * ((p : ℝ) / q)) ≠ 0)
     (N : ℝ → ℕ) (hN_inf : Tendsto N atTop atTop)
