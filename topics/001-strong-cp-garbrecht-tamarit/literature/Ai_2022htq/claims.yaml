@@ -21,6 +21,8 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
         declaration: LeanHEP.Topics.StrongCP.SpectralProjection.kernel_hasSum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_75.lean
+        declaration: LeanHEP.Topics.StrongCP.Insertion.shifted_limit
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -50,6 +52,10 @@ items:
         declaration: LeanHEP.Topics.StrongCP.VacuumProjection.tendsto_rescaled
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
         declaration: LeanHEP.Topics.StrongCP.VacuumProjection.flat_not_summable
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_75.lean
+        declaration: LeanHEP.Topics.StrongCP.Insertion.vacuum_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_75.lean
+        declaration: LeanHEP.Topics.StrongCP.Insertion.missing_overlap
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -181,6 +187,10 @@ items:
         declaration: LeanHEP.Topics.StrongCP.SpectralProjection.threshold_atom
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
         declaration: LeanHEP.Topics.StrongCP.SpectralProjection.threshold_ac
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_75.lean
+        declaration: LeanHEP.Topics.StrongCP.Insertion.vacuum_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_75.lean
+        declaration: LeanHEP.Topics.StrongCP.Insertion.degenerate_boundaries
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -224,6 +234,10 @@ items:
         declaration: LeanHEP.Topics.StrongCP.VacuumProjection.tendsto_fixedBoundary_level
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
         declaration: LeanHEP.Topics.StrongCP.SpectralProjection.kernel_hasSum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_75.lean
+        declaration: LeanHEP.Topics.StrongCP.Insertion.split_denominator
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_75.lean
+        declaration: LeanHEP.Topics.StrongCP.Insertion.compressed_limit
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -296,6 +310,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.SpectralProjection.Failure.no_fubini
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
         declaration: LeanHEP.Topics.StrongCP.SpectralProjection.Failure.order_failure
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_75.lean
+        declaration: LeanHEP.Topics.StrongCP.Insertion.weighted_threshold_ac
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_75.lean
+        declaration: LeanHEP.Topics.StrongCP.Insertion.threshold_ratio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_75.lean
+        declaration: LeanHEP.Topics.StrongCP.Insertion.Windows.vanishing_edge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_75.lean
+        declaration: LeanHEP.Topics.StrongCP.Insertion.Windows.gap_at_zero
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
