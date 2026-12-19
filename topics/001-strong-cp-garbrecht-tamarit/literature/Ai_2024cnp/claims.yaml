@@ -1597,6 +1597,8 @@ items:
     validity_limits: []
     formalization_status: extracted
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_89.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.ContinuousFloquet.weak_iff_weak_second_derivative_trace
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
         declaration: LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.twist_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean

@@ -625,6 +625,8 @@ items:
       - "Ai:2024vfa#LIMIT-03"
     formalization_status: extracted
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_89.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.ContinuousFloquet.zakUnitary
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
         declaration: LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.single_mode
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
@@ -677,6 +679,8 @@ items:
     validity_limits: []
     formalization_status: extracted
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_89.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.ContinuousFloquet.zakState_bloch
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
         declaration: LeanHEP.Topics.StrongCP.BlochBoundary.Extensions.maximal_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
