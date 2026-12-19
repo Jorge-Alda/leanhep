@@ -1,0 +1,18 @@
+task_id: T001-86
+topic: 001-strong-cp-garbrecht-tamarit
+created_at: "2026-12-19T09:47:10Z"
+signature:
+  github: Jorge-Alda
+  model: gpt-6.3-astra
+  reasoning_effort: medium
+summary: Resolve half-twist linear floors at zero shift. The global real part escapes positively below 1/(4πm) and negatively at and above equality. Prove eventual nonvanishing and fixed-window limits for every positive slope. No sorry remains in the current file.
+completed_declarations:
+  - linear_orders
+  - linear_second
+  - tail_lim
+remaining_subgoals:
+  - Other near-cancelling rates, nonzero shifts and exact zero sequences
+failed_approaches:
+  - A strict exponent gap cannot handle equality. Divide by the full Poisson moment there and by the signed first omitted weight below it.
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_86.lean

@@ -111,24 +111,6 @@ theorem scaled {m s t : ℝ} (N : ℝ → ℕ) (D r : ℝ → ℂ) (z u v : ℂ)
   · simp [hr]
   field_simp
 
-/-- Remaining analytic estimates at and below the boundary. Work with
-the second moment directly since the first moment vanishes by symmetry. -/
-lemma linear_second {m ρ : ℝ} (hm : 0 < m) (hr : 0 < ρ) (hle : ρ ≤ edge m) :
-    (∀ᶠ β : ℝ in atTop, Z m β ⌊ρ * β⌋₊ ≠ 0) ∧
-    Tendsto (fun β : ℝ => cutoffMoment (sectorWindow ⌊ρ*β⌋₊) 2
-      (2*Real.pi*m/β) 0 (1/2) / Z m β ⌊ρ*β⌋₊ / (β:ℂ)^2)
-      atTop (𝓝 (if ρ = edge m then halfCoefficient m 0 else (ρ:ℂ)^2)) := by
-  sorry
-
-theorem linear_scaled {m ρ : ℝ} (hm : 0 < m) (hr : 0 < ρ) (hle : ρ ≤ edge m) :
-    (∀ᶠ β : ℝ in atTop, Z m β ⌊ρ * β⌋₊ ≠ 0) ∧
-    Tendsto (fun β : ℝ => cutoffVar (sectorWindow ⌊ρ*β⌋₊) m 0 (1/2) β / (β:ℂ))
-      atTop (𝓝 (if ρ = edge m then halfCoefficient m 0 else (ρ:ℂ)^2)) := by
-  obtain ⟨hn,hs⟩ := linear_second hm hr hle
-  refine ⟨hn, hs.congr' (Eventually.of_forall fun β => ?_)⟩
-  simp only [cutoffVar, normVar, halfInt_moment1_zero, zero_div, Z, sq]
-  ring
-
 /-- Uniform Taylor estimate at the last retained integer. Adapted from
 the mean-value calculation inside T001-79, without any phase condition. -/
 lemma last_diff {a : ℝ} (ha : 0 ≤ a) (m0 : ℕ) :
@@ -538,10 +520,380 @@ theorem intermediate {m t r p c a b : ℝ} (hm : 0 < m)
   filter_upwards [eventually_gt_atTop (0:ℝ)] with β hp
   rw [globalSusc_eq B _ hp]
 
+
+def first (ρ β : ℝ) : ℕ := ⌊ρ*β⌋₊+1
+
+lemma first_lim {ρ : ℝ} (hr : 0 < ρ) :
+    Tendsto (fun β : ℝ => (first ρ β:ℝ)/β) atTop (𝓝 ρ) := by
+  simpa [first, add_div, one_div] using
+    (tendsto_nat_floor_mul_div_atTop hr.le).add tendsto_inv_atTop_zero
+
+def tailTerm (α ρ β : ℝ) (j k : ℕ) :=
+  (-1:ℝ)^k * (((first ρ β:ℝ)+k)/β)^j *
+    Real.exp ((k:ℝ)*(-α*(2*((first ρ β:ℝ)/β)+k/β)))
+
+theorem tail_lim {α ρ : ℝ} (ha : 0 < α) (hr : 0 < ρ) (j : ℕ) :
+    Tendsto (fun β => ∑' k, tailTerm α ρ β j k) atTop
+      (𝓝 (ρ^j * (1+Real.exp (-α*(2*ρ)))⁻¹)) := by
+  let q := Real.exp (-α*(2*ρ))
+  have hq : ‖-q‖ < 1 := by
+    rw [norm_neg, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+    exact Real.exp_lt_one_iff.mpr (by nlinarith)
+  have hs : Summable (fun k : ℕ => (ρ+1+(k:ℝ))^j * q^k) := by
+    have hg : ‖q‖ < 1 := by rwa [norm_neg] at hq
+    have H := (summable_geometric_of_norm_lt_one hg).add
+      (summable_pow_mul_geometric_of_norm_lt_one j hg)
+    refine Summable.of_nonneg_of_le (fun k => by dsimp [q]; positivity) ?_
+      (H.mul_left ((ρ+2)^j))
+    intro k
+    by_cases h : k = 0
+    · subst k
+      simp only [Nat.cast_zero, add_zero, pow_zero, mul_one]
+      exact le_trans (by gcongr; norm_num : (ρ+1)^j ≤ (ρ+2)^j)
+        (le_mul_of_one_le_right (by positivity) (by have := pow_nonneg (by norm_num : (0:ℝ) ≤ 0) j; linarith))
+    have hk : (1:ℝ) ≤ k := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr h
+    have he : ρ+1+(k:ℝ) ≤ (ρ+2)*k := by nlinarith
+    have hp : 0 < q := Real.exp_pos _
+    calc
+      _ ≤ ((ρ+2)*(k:ℝ))^j * q^k := by gcongr
+      _ ≤ _ := by rw [mul_pow, mul_assoc]; gcongr; exact le_add_of_nonneg_left (by positivity)
+  have he : (∑' k : ℕ, ρ^j * (-q)^k) = ρ^j * (1+q)⁻¹ := by
+    rw [tsum_mul_left, tsum_geometric_of_norm_lt_one hq, sub_neg_eq_add]
+  rw [← he]
+  refine tendsto_tsum_of_dominated_convergence hs ?_ ?_
+  · intro k
+    have hk : Tendsto (fun β : ℝ => (k:ℝ)/β) atTop (𝓝 0) :=
+      tendsto_id.const_div_atTop _
+    have h := (((first_lim hr).add hk).pow j).const_mul ((-1:ℝ)^k)
+    have h' := (Real.continuous_exp.tendsto _).comp
+      (((((first_lim hr).const_mul 2).add hk).const_mul (-α)).const_mul (k:ℝ))
+    have H := h.mul h'
+    simp only [Function.comp_def, add_zero, Real.exp_natCast_mul] at H
+    unfold tailTerm
+    simp only [Real.exp_natCast_mul, add_div, show -q = (-1)*q by ring, mul_pow, q]
+    convert H using 2
+    ring
+  · filter_upwards [eventually_ge_atTop (1:ℝ),
+      (first_lim hr).eventually (gt_mem_nhds (show ρ < ρ+1 by linarith))] with β hb hN
+    intro k
+    have hp : 0 < β := by linarith
+    have hn : ρ ≤ (first ρ β:ℝ)/β := by
+      rw [le_div_iff₀ hp]
+      simpa [first] using (Nat.lt_floor_add_one (ρ*β)).le
+    have hk := div_nonneg (Nat.cast_nonneg (α := ℝ) k) hp.le
+    unfold tailTerm
+    rw [Real.norm_eq_abs, abs_mul, abs_mul, abs_pow, abs_neg, abs_one, one_pow, one_mul,
+      abs_of_nonneg (by positivity), abs_of_pos (Real.exp_pos _), add_div]
+    unfold q
+    rw [← Real.exp_natCast_mul]
+    exact mul_le_mul (pow_le_pow_left₀ (by positivity)
+      (add_le_add hN.le (div_le_self (by positivity) hb)) j)
+      (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonpos_left (by linarith) (by linarith)) (by positivity)))
+      (Real.exp_pos _).le (by positivity)
+
+
+def factor (m ρ β : ℝ) : ℂ :=
+  ((2*(-1:ℝ)^first ρ β * gaussW m β (first ρ β) : ℝ) : ℂ)
+
+def T (m ρ β : ℝ) (j : ℕ) : ℂ :=
+  ((∑' k, tailTerm (2*Real.pi^2*m) ρ β j k : ℝ) : ℂ)
+
+def F (m β : ℝ) (j : ℕ) := moment j m β 0 (1/2)
+def P (m ρ β : ℝ) (j : ℕ) :=
+  cutoffMoment (sectorWindow ⌊ρ*β⌋₊) j (2*Real.pi*m/β) 0 (1/2)
+
+lemma expand_tail (m ρ : ℝ) {β : ℝ} (hb : 0 < β) (j : ℕ) :
+    factor m ρ β * T m ρ β j * (β:ℂ)^j =
+      ((2*(-1:ℝ)^first ρ β * ∑' k : ℕ, (-1:ℝ)^k *
+        ((first ρ β+k:ℕ):ℝ)^j * gaussW m β ((first ρ β+k:ℕ):ℤ) : ℝ) : ℂ) := by
+  unfold factor T
+  rw [← Complex.ofReal_mul, ← Complex.ofReal_pow, ← Complex.ofReal_mul]
+  congr 1
+  rw [← tsum_mul_left, ← tsum_mul_right, ← tsum_mul_left]
+  refine tsum_congr fun k => ?_
+  unfold gaussW tailTerm
+  push_cast
+  have he : Real.exp (-(2*Real.pi^2*m/β)*((first ρ β:ℝ)+k)^2) =
+      Real.exp (-(2*Real.pi^2*m/β)*(first ρ β:ℝ)^2) *
+      Real.exp ((k:ℝ)*(-(2*Real.pi^2*m)*(2*((first ρ β:ℝ)/β)+k/β))) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  rw [he, div_pow]
+  field_simp
+
+lemma split_sum {m β : ℝ} (hm : 0 < m) (hb : 0 < β) (ρ : ℝ) (j : ℕ)
+    (hj : j = 0 ∨ j = 2) :
+    P m ρ β j / (β:ℂ)^j = F m β j / (β:ℂ)^j - factor m ρ β * T m ρ β j := by
+  have hβ : (β:ℂ)^j ≠ 0 := pow_ne_zero _ (Complex.ofReal_ne_zero.mpr hb.ne')
+  rw [eq_sub_iff_add_eq, ← mul_left_inj' hβ, add_mul, div_mul_cancel₀ _ hβ,
+    div_mul_cancel₀ _ hβ, expand_tail m ρ hb]
+  rcases hj with rfl | rfl
+  · simpa only [P, F, first, pow_zero, mul_one] using
+      (halfInt_full_eq_cutoff_add_tail ⌊ρ*β⌋₊ hm hb).symm
+  · exact (halfInt_full_m2_eq_cutoff_add_tail ⌊ρ*β⌋₊ hm hb).symm
+
+lemma factor_norm (m ρ β : ℝ) :
+    ‖factor m ρ β‖ = 2 * gaussW m β (first ρ β) := by
+  rw [factor, Complex.norm_real, Real.norm_eq_abs, abs_mul, abs_mul, abs_pow,
+    abs_neg, abs_one, one_pow, mul_one, abs_of_pos two_pos, abs_of_pos (gaussW_pos _ _ _)]
+
+lemma T_lim {m ρ : ℝ} (hm : 0 < m) (hr : 0 < ρ) (j : ℕ) :
+    Tendsto (fun β => T m ρ β j) atTop
+      (𝓝 ((ρ:ℂ)^j * ((1+Real.exp (-(2*Real.pi^2*m)*(2*ρ)))⁻¹:ℝ))) := by
+  simpa only [T, Function.comp_def, Complex.ofReal_mul, Complex.ofReal_pow] using
+    (Complex.continuous_ofReal.tendsto _).comp
+      (tail_lim (show 0 < 2*Real.pi^2*m by positivity) hr j)
+
+
+lemma full_ratio {m : ℝ} (hm : 0 < m) :
+    Tendsto (fun β : ℝ => F m β 2 / (β:ℂ)^2 / F m β 0)
+      atTop (𝓝 (halfCoefficient m 0)) := by
+  obtain ⟨hn,h⟩ := connected_scaled_tendsto_half_integer m 0 0 hm (by norm_num)
+  simp only [Int.cast_zero, zero_add] at hn h
+  refine h.congr' ?_
+  filter_upwards [hn, eventually_gt_atTop (0:ℝ)] with β hz hb
+  have hm1 : moment 1 m β 0 (1 / 2) = 0 := by
+    unfold moment
+    let f : ℤ → ℂ := fun k => (k : ℂ) ^ 1 * weight (2 * Real.pi * m / β) 0 (1 / 2) k
+    let e : ℤ ≃ ℤ := Equiv.neg ℤ
+    have h1 : (∑' k : ℤ, f (e k)) = ∑' k : ℤ, f k := e.tsum_eq f
+    have h2 : (∑' k : ℤ, f (e k)) = -(∑' k : ℤ, f k) := by
+      rw [← tsum_neg]
+      refine tsum_congr fun k => ?_
+      simp only [f, e, Equiv.neg_apply, halfInt_weight_eq, gaussW, pow_one, Int.cast_neg, neg_sq]
+      have hinv : (-1 : ℂ) ^ (-k) = (-1 : ℂ) ^ k := by
+        rw [zpow_neg]
+        rcases Int.even_or_odd k with ⟨j, rfl⟩ | ⟨j, rfl⟩
+        · rw [show j + j = 2 * j by ring, zpow_mul]; norm_num
+        · rw [zpow_add₀ (by norm_num : (-1 : ℂ) ≠ 0), zpow_mul]; norm_num
+      rw [hinv]; ring
+    exact (mul_eq_zero.mp (by linear_combination h1.symm.trans h2 :
+      (2 : ℂ) * (∑' k : ℤ, f k) = 0)).resolve_left two_ne_zero
+  unfold F connected
+  rw [hm1, zero_div, zero_pow two_ne_zero, sub_zero]
+  have hβ : (β:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hb.ne'
+  field_simp
+
+lemma sub_ratio {m ρ : ℝ} (hm : 0 < m) (hr : 0 < ρ) (hlt : ρ < edge m) :
+    Tendsto (fun β : ℝ => F m β 0 / factor m ρ β) atTop (𝓝 0) := by
+  let α := 2*Real.pi^2*m
+  have ha : 0 < α := by unfold α; positivity
+  have hg : α*ρ^2 < 1/(8*m) := by
+    have H := mul_lt_mul_of_pos_left (pow_lt_pow_left₀ hlt hr.le two_ne_zero) ha
+    refine H.trans_eq ?_
+    unfold α edge
+    field_simp
+    norm_num
+  let δ := (1/(8*m)-α*ρ^2)/2
+  have hd : 0 < δ := by unfold δ; linarith
+  have he := ((first_lim hr).pow 2).const_mul α
+  have hlim : Tendsto (fun β : ℝ => 2 * β * Real.exp (-(β*δ))) atTop (𝓝 0) := by
+    have H := ((Real.tendsto_pow_mul_exp_neg_atTop_nhds_zero 1).comp
+      (tendsto_id.atTop_mul_const hd)).const_mul (2/δ)
+    rw [mul_zero] at H
+    refine H.congr fun β => ?_
+    simp only [Function.comp_def, id_eq, pow_one]
+    field_simp
+  rw [tendsto_zero_iff_norm_tendsto_zero]
+  refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ hlim
+  filter_upwards [(halfInt_full_moments_ub hm).1, eventually_gt_atTop (0:ℝ),
+    eventually_ge_atTop (1/(2*Real.pi*m)),
+    he.eventually (gt_mem_nhds (show α*ρ^2 < 1/(8*m)-δ by unfold δ; linarith))]
+    with β h0 hb hbig hgap
+  have hs : Real.sqrt (β/(2*Real.pi*m)) ≤ β := by
+    rw [Real.sqrt_le_iff]
+    exact ⟨hb.le, by rw [sq, div_eq_mul_one_div]; gcongr⟩
+  rw [norm_div, factor_norm, div_le_iff₀ (mul_pos two_pos (gaussW_pos _ _ _))]
+  refine h0.trans ?_
+  have hE : Real.exp (-β/(8*m)) ≤ Real.exp (-(β*δ)) * gaussW m β (first ρ β) := by
+    unfold gaussW
+    rw [← Real.exp_add, Real.exp_le_exp, Int.cast_natCast]
+    have h := mul_lt_mul_of_pos_left hgap hb
+    change β * (α * ((first ρ β:ℝ)/β)^2) < _ at h
+    rw [show -(2*Real.pi^2*m/β)*(first ρ β:ℝ)^2 =
+       -(β*(α*((first ρ β:ℝ)/β)^2)) by unfold α; field_simp]
+    rw [show -β/(8*m) = -(β*(1/(8*m))) by ring]
+    linarith
+  calc
+    _ ≤ 4 * β * (Real.exp (-(β*δ)) * gaussW m β (first ρ β)) := by gcongr
+    _ = _ := by ring
+
+
+lemma critical_ratio {m : ℝ} (hm : 0 < m) :
+    Tendsto (fun β : ℝ => factor m (edge m) β / F m β 0) atTop (𝓝 0) := by
+  have h0 := image_moment_tendsto_half_integer m 0 0 hm 0
+  simp only [Int.cast_zero, zero_add, pow_zero, Complex.ofReal_zero, mul_zero,
+    Complex.exp_zero] at h0
+  have hi := h0.norm
+  rw [show ‖(1:ℂ)+1‖ = 2 by norm_num] at hi
+  have hs : Tendsto (fun β : ℝ => Real.sqrt (β/(2*Real.pi*m))) atTop atTop :=
+    Real.tendsto_sqrt_atTop.comp (tendsto_id.atTop_div_const (by positivity))
+  rw [tendsto_zero_iff_norm_tendsto_zero]
+  refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_
+    (hs.const_div_atTop 2)
+  filter_upwards [eventually_gt_atTop (0:ℝ),
+    hi.eventually (lt_mem_nhds (show (1:ℝ) < 2 by norm_num))] with β hb hI
+  have he : gaussW m β (first (edge m) β) ≤ Real.exp (-β/(8*m)) := by
+    unfold gaussW
+    rw [Real.exp_le_exp, Int.cast_natCast]
+    have hn : edge m * β ≤ (first (edge m) β:ℝ) := by
+      simpa [first] using (Nat.lt_floor_add_one (edge m*β)).le
+    have H := pow_le_pow_left₀ (show 0 ≤ edge m * β by unfold edge; positivity) hn 2
+    refine (mul_le_mul_of_nonpos_left H (by exact neg_nonpos.mpr (by positivity))).trans_eq ?_
+    unfold edge
+    field_simp
+    norm_num
+  rw [norm_div, factor_norm, F, halfInt_m0_eq_image hm hb, norm_mul,
+    Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity),
+    div_le_div_iff₀ (by positivity) (by positivity)]
+  have hs' : 0 < Real.sqrt (β/(2*Real.pi*m)) := by positivity
+  have H := mul_le_mul_of_nonneg_left hI.le
+    (mul_pos hs' (Real.exp_pos (-β/(8*m)))).le
+  nlinarith [mul_le_mul_of_nonneg_right he hs'.le]
+
+lemma normalize {m ρ : ℝ} (hm : 0 < m) (hr : 0 < ρ)
+    (D : ℝ → ℂ) (u v : ℂ)
+    (hu : Tendsto (fun β => F m β 0 / D β) atTop (𝓝 u))
+    (hv : Tendsto (fun β => factor m ρ β / D β) atTop (𝓝 v))
+    (j : ℕ) (hj : j = 0 ∨ j = 2) :
+    Tendsto (fun β : ℝ => P m ρ β j / (β:ℂ)^j / D β) atTop
+      (𝓝 ((if j = 0 then 1 else halfCoefficient m 0) * u -
+        v * ((ρ:ℂ)^j * ((1+Real.exp (-(2*Real.pi^2*m)*(2*ρ)))⁻¹:ℝ)))) := by
+  have hn := (connected_scaled_tendsto_half_integer m 0 0 hm (by norm_num)).1
+  simp only [Int.cast_zero, zero_add] at hn
+  have h : Tendsto (fun β : ℝ => F m β j / (β:ℂ)^j / F m β 0) atTop
+      (𝓝 (if j = 0 then 1 else halfCoefficient m 0)) := by
+    rcases hj with rfl | rfl
+    · simp only [pow_zero, div_one, ite_true]
+      refine tendsto_const_nhds.congr' ?_
+      filter_upwards [hn] with β hb
+      exact (div_self hb).symm
+    · simpa using full_ratio hm
+  refine ((h.mul hu).sub (hv.mul (T_lim hm hr j))).congr' ?_
+  filter_upwards [eventually_gt_atTop (0:ℝ), hn] with β hb hz
+  have he : F m β 0 ≠ 0 := hz
+  rw [split_sum hm hb ρ j hj, sub_div, div_mul_div_cancel₀ he]
+  ring
+
+
+lemma ratio_limit {m ρ : ℝ} (D : ℝ → ℂ) {u v : ℂ} (hu : u ≠ 0)
+    (h0 : Tendsto (fun β : ℝ => P m ρ β 0 / D β) atTop (𝓝 u))
+    (h2 : Tendsto (fun β : ℝ => P m ρ β 2 / (β:ℂ)^2 / D β) atTop (𝓝 v)) :
+    (∀ᶠ β : ℝ in atTop, Z m β ⌊ρ * β⌋₊ ≠ 0) ∧
+    Tendsto (fun β : ℝ => P m ρ β 2 / Z m β ⌊ρ*β⌋₊ / (β:ℂ)^2)
+      atTop (𝓝 (v/u)) := by
+  have hn := h0.eventually (isOpen_ne.mem_nhds hu)
+  constructor
+  · filter_upwards [hn] with β h
+    exact (div_ne_zero_iff.mp h).1
+  refine (h2.div h0 hu).congr' ?_
+  filter_upwards [hn] with β h
+  have hd := (div_ne_zero_iff.mp h).2
+  simp only [Pi.div_apply, div_div_div_cancel_right₀ hd]
+  exact div_right_comm _ _ _
+
+lemma linear_second {m ρ : ℝ} (hm : 0 < m) (hr : 0 < ρ) (hle : ρ ≤ edge m) :
+    (∀ᶠ β : ℝ in atTop, Z m β ⌊ρ * β⌋₊ ≠ 0) ∧
+    Tendsto (fun β : ℝ => cutoffMoment (sectorWindow ⌊ρ*β⌋₊) 2
+      (2*Real.pi*m/β) 0 (1/2) / Z m β ⌊ρ*β⌋₊ / (β:ℂ)^2)
+      atTop (𝓝 (if ρ = edge m then halfCoefficient m 0 else (ρ:ℂ)^2)) := by
+  rcases hle.eq_or_lt with e|e
+  · subst ρ
+    have hu : Tendsto (fun β => F m β 0 / F m β 0) atTop (𝓝 1) := by
+      have hn := (connected_scaled_tendsto_half_integer m 0 0 hm (by norm_num)).1
+      simp only [Int.cast_zero, zero_add] at hn
+      refine tendsto_const_nhds.congr' ?_
+      filter_upwards [hn] with β h
+      exact (div_self h).symm
+    have H := normalize hm hr (fun β => F m β 0) 1 0 hu (critical_ratio hm)
+    have h0 := H 0 (.inl rfl)
+    have h2 := H 2 (.inr rfl)
+    norm_num at h0 h2
+    simpa only [P, div_one, ite_true] using ratio_limit _ one_ne_zero h0 h2
+  · have hv : Tendsto (fun β => factor m ρ β / factor m ρ β) atTop (𝓝 1) := by
+      refine tendsto_const_nhds.congr fun β => (div_self ?_).symm
+      rw [← norm_ne_zero_iff, factor_norm]
+      exact (mul_pos two_pos (gaussW_pos _ _ _)).ne'
+    have H := normalize hm hr (factor m ρ) 0 1 (sub_ratio hm hr e) hv
+    have h0 := H 0 (.inl rfl)
+    have h2 := H 2 (.inr rfl)
+    simp only [pow_zero, div_one, mul_zero, one_mul, zero_sub] at h0 h2
+    let L : ℂ := (((1+Real.exp (-(2*Real.pi^2*m)*(2*ρ)))⁻¹:ℝ):ℂ)
+    have hL : L ≠ 0 := Complex.ofReal_ne_zero.mpr (by positivity)
+    have hh := ratio_limit (factor m ρ) (neg_ne_zero.mpr hL) h0 h2
+    rw [ite_eq_right e.ne]
+    rw [show -((ρ:ℂ)^2 * L) / -L = (ρ:ℂ)^2 by field_simp] at hh
+    exact hh
+
+theorem linear_scaled {m ρ : ℝ} (hm : 0 < m) (hr : 0 < ρ) (hle : ρ ≤ edge m) :
+    (∀ᶠ β : ℝ in atTop, Z m β ⌊ρ * β⌋₊ ≠ 0) ∧
+    Tendsto (fun β : ℝ => cutoffVar (sectorWindow ⌊ρ*β⌋₊) m 0 (1/2) β / (β:ℂ))
+      atTop (𝓝 (if ρ = edge m then halfCoefficient m 0 else (ρ:ℂ)^2)) := by
+  obtain ⟨hn,hs⟩ := linear_second hm hr hle
+  refine ⟨hn, hs.congr' (Eventually.of_forall fun β => ?_)⟩
+  simp only [cutoffVar, normVar, halfInt_moment1_zero, zero_div, Z, sq]
+  ring
+
+
+/-- The critical slope belongs to the negative branch. The sign of
+the omitted tail alternates, but cancels between moments below the
+transition. At equality the full denominator wins by a square root.
+Eventual nonvanishing does not exclude isolated finite-volume zeros. -/
+theorem linear_orders {m ρ a b : ℝ} (hm : 0 < m) (hr : 0 < ρ)
+    (ha : a ≤ 0) (hb : 0 ≤ b) (hab : a ≠ b) :
+    let V := fun β : ℝ => cutoffVar (sectorWindow ⌊ρ*β⌋₊) m 0 (1/2) β
+    let B := rotorContactSusceptibility m
+    let G := fun β => (globalSusc B (V β) β).re
+    let L := if ρ < edge m then (ρ:ℂ)^2 else halfCoefficient m 0
+    (∀ᶠ β : ℝ in atTop, Z m β ⌊ρ*β⌋₊ ≠ 0) ∧
+    Tendsto (fun β : ℝ => V β / (β:ℂ)) atTop (𝓝 L) ∧
+    (ρ < edge m → Tendsto G atTop atTop) ∧
+    (edge m ≤ ρ → Tendsto G atTop atBot) ∧
+    Tendsto (fun β => localWindow B (V β) β a b) atTop
+      (𝓝 (B + ((b-a:ℝ):ℂ)*L)) := by
+  intro V B G L
+  have H : (∀ᶠ β : ℝ in atTop, Z m β ⌊ρ*β⌋₊ ≠ 0) ∧
+      Tendsto (fun β : ℝ => V β / (β:ℂ)) atTop (𝓝 L) := by
+    rcases lt_trichotomy ρ (edge m) with h|h|h
+    · simpa only [V,L,ite_eq_left_iff, h, h.ne, ite_true, ite_false] using linear_scaled hm hr h.le
+    · subst ρ
+      simpa [V,L] using linear_scaled hm hr le_rfl
+    · obtain ⟨κ,hk,hk'⟩ := exists_between h
+      have hh := (tendsto_nat_floor_mul_div_atTop hr.le).eventually (lt_mem_nhds hk')
+      obtain ⟨hz,hs,_⟩ := halfInt_joint_fast_superthreshold hm hk
+        (fun β => ⌊ρ*β⌋₊) (hh.mono fun _ h' => h'.le) ha hb hab
+      exact ⟨hz, by simpa only [L,ite_eq_right h.not_gt] using hs⟩
+  have hre := Complex.continuous_re.continuousAt.tendsto.comp H.2
+  have he : (fun β : ℝ => (V β / (β:ℂ)).re * β) =ᶠ[atTop] G := by
+    filter_upwards [eventually_gt_atTop (0:ℝ)] with β hp
+    unfold G
+    rw [globalSusc_eq _ _ hp, Complex.div_ofReal_re, div_mul_cancel₀ _ hp.ne']
+  refine ⟨H.1,H.2,?_,?_,localWindow_tendsto_of_scaled B H.2 ha hb⟩
+  · intro h
+    have hp : 0 < L.re := by
+      unfold L
+      rw [ite_eq_left h, ← Complex.ofReal_pow, Complex.ofReal_re]
+      positivity
+    exact (Filter.Tendsto.pos_mul_atTop hp hre tendsto_id).congr' he
+  · intro h
+    have hneg : L.re < 0 := by
+      unfold L
+      rw [ite_eq_right h.not_gt]
+      have e : halfCoefficient m 0 = ((-((1 / 4 : ℝ) / (4 * Real.pi ^ 2 * m ^ 2)) : ℝ) : ℂ) := by
+        unfold halfCoefficient
+        simp only [Complex.ofReal_zero, mul_zero, Complex.exp_zero]
+        push_cast
+        ring
+      rw [e, Complex.ofReal_re]
+      exact neg_neg_of_pos (by positivity)
+    exact (Filter.Tendsto.neg_mul_atTop hneg hre tendsto_id).congr' he
+
 end
 def provenance : ProvenanceRecord where
   registryId := "Ai:2024cnp#CLAIM-03"
-  leanDecl := "LeanHEP.Topics.StrongCP.LinearCut.critical_nonzero"
+  leanDecl := "LeanHEP.Topics.StrongCP.LinearCut.linear_orders"
   kind := .extension
   source := { inspireKey := "Ai:2024cnp", arxivEprint := "2404.16026v2",
               file := "reply_to_recents.tex", lineStart := 84, lineEnd := 92 }

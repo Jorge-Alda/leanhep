@@ -1,0 +1,24 @@
+{
+  "id": "20261219T094710Z_Jorge-Alda_T001-86_791342",
+  "task_id": "T001-86",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "checkpoint",
+  "status": "checkpoint",
+  "summary": "Resolve half-twist linear floors at zero shift. The global real part escapes positively below 1/(4πm) and negatively at and above equality. Prove eventual nonvanishing and fixed-window limits for every positive slope. No sorry remains in the current file.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/checkpoints/T001-86/20261219T094710Z_Jorge-Alda.yaml",
+    "LeanHEP/Topics/StrongCP/Extensions/T001_86.lean"
+  ],
+  "metrics": {
+    "helper_declarations_proved": 3,
+    "remaining_subgoals_count": 1,
+    "documented_dead_ends": 1
+  },
+  "github_issue": 409,
+  "created_at": "2026-12-19T09:47:10Z"
+}
