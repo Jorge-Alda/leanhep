@@ -1,0 +1,19 @@
+id: F001-86
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-86
+triggered_by_review: R001-86
+title: "Fix `summary_drift` discovered in `T001-86` (review `R001-86`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 442
+depends_on:
+  - R001-86
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_86.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-86` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-86.yaml`).
+  Reviewer finding: The module overview reverses the two slow-cutoff denominator scales. The partition sum Z enters slow_product as √β Z/N and slow_local_product as β Z/N. Its transition magnitudes are therefore N/√β globally and N/β for a fixed interval of positive length containing zero. At unit mass, zero shift and β=N⁴, the inverse-golden-ratio Fibonacci cutoffs give a positive limit for NZ and variance 20/π². At t=1/3 and N=3k+1, N³Z tends to 4π²/3. The overview should identify √β/N and β/N as the factors multiplying Z. The theorem statements already give the correct products.
+  Verify locally with `./leanhep-cli verify --task F001-86` and submit with `./leanhep-cli submit F001-86`.

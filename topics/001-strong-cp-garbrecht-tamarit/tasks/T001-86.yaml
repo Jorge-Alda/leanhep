@@ -4,10 +4,12 @@ title: "Determine half-twist linear-slope threshold, near-cancelling irrational 
 track: extension
 budget_tier: standard
 estimated_tokens: 15k-30k
-status: pending_review
+status: needs_fix
 github_issue: 409
 depends_on:
   - T001-79
 target_files:
   - LeanHEP/Topics/StrongCP/Extensions/T001_86.lean
 instructions: "Extending T001-79 (and closing the three open regimes explicitly flagged in R001-79 and F001-79): (1) At half-integer twist t = 1/2, s = 0 along linear-in-beta cutoffs N(beta) = floor(rho * beta) with 0 < rho <= 1/(4*pi*m) (the gap between T001-79's N/beta -> 0 and N/beta >= kappa > 1/(4*pi*m) theorems), determine the exact critical slope rho_*(m) separating positive vs negative divergence of Re chi_glob (and whether 1/(4*pi*m) is sharp or transitions earlier, including parity sensitivity of N(beta) and exact denominator zeros); (2) For irrational t along near-cancelling Diophantine sequences where |sin(pi * t * (2*N(beta) + 1))| -> 0 (violating T001-79's uniform gap delta > 0), determine when chi_glob and chi_loc converge versus diverge depending on the rate of approach to zero relative to sqrt(beta); (3) Extend T001-79's joint (N(beta), beta) scaling classification to general nonzero shifts s not in Z + 1/2. Keep 4D Yang-Mills correlators separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
+fix_tasks:
+  - F001-86
