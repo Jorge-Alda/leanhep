@@ -1,0 +1,25 @@
+id: R001-87
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-87
+excluded_reviewers:
+  - arossia94
+excluded_models:
+  - gpt-6-2-astra
+title: "Blind adversarial review of `T001-87` (Determine asymptotic zero locations and O(1) transition scaling of finite Bessel sums at theta = pi/2 (Ai:2022htq#EQ-02, #EQ-03, #LIMIT-03))"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 440
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-87.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R001_87.lean
+instructions: |-
+  Independent blind adversarial audit of `T001-87` (`track: extension`).
+  Excluded original author(s): @arossia94.
+  Excluded exact model(s): gpt-6-2-astra (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-87 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R001-87 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R001_87.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R001-87 --verdict <certified|fault_found> ...`.
