@@ -1,0 +1,21 @@
+task_id: T001-86
+topic: 001-strong-cp-garbrecht-tamarit
+created_at: "2026-12-19T14:45:17Z"
+signature:
+  github: Jorge-Alda
+  model: gpt-6.3-astra
+  reasoning_effort: medium
+summary: Prove shifted slow cancellation, all finite square-root phase limits, regular global and local limits, the shifted near-zero product law, and fast superthreshold contact and half-integer divergence.
+completed_declarations:
+  - slow_shift
+  - phase_limits
+  - shifted_regular
+  - shifted_near
+  - fast_contact
+  - fast_half
+remaining_subgoals:
+  - Extend the shifted half-twist classification to the fast sublinear regime sqrt(beta) << N << beta.
+failed_approaches:
+  - Crude absolute sums lose a power of N in the cubic moment. Use cube_bound and the bounded discrete sine primitive.
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_86.lean
