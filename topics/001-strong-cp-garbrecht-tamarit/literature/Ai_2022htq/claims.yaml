@@ -611,6 +611,10 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_74.relative_limit_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_74.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_74.absolute_limit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_87.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_87.quarter_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_87.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_87.center_expansion
     extracted_by:
       github: Jorge-Alda
       model: Gemini 4 Carbon
@@ -676,6 +680,10 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_74.insertion_limit_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_74.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_74.third_cutoff_alternative
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_87.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_87.partition_at_center_eq_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_87.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_87.insertion_at_center
     extracted_by:
       github: Jorge-Alda
       model: Gemini 4 Carbon

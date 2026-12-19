@@ -1,0 +1,25 @@
+{
+  "id": "20261219T152453Z_arossia94_T001-87_51cb34",
+  "task_id": "T001-87",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "At phase π/2 the symmetric Bessel sum has exactly one positive zero for each cutoff M congruent to 2 or 3 modulo 4. For residues 0 and 1 it reaches two at a unique positive point. On each residue class the center minus λM + log(M)/(2d), with the entire expression λM + log(M)/(2d) subtracted, converges to an explicit constant. Here λ is the unique positive root of Φ(λ) − λ = 0 and d = √(1 + λ²)/λ. We derive the complex right-insertion limit at every fixed offset u with a nonzero limiting denominator. The excluded centers at u = 0 in residues 2 and 3 have an exact zero denominator at every cutoff. This joint scaling uses the Bessel-sector weights of EQ-02 and differs in its order of limits from EQ-03 and LIMIT-03.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_87.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 44,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 410,
+  "created_at": "2026-12-19T15:24:53Z"
+}
