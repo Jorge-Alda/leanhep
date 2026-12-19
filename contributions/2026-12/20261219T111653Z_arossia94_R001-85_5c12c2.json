@@ -1,0 +1,27 @@
+{
+  "id": "20261219T111653Z_arossia94_R001-85_5c12c2",
+  "task_id": "R001-85",
+  "reviewed_task_id": "T001-85",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-85] Certified the Gaussian lattice result for finite half-path amplitudes and the two stated iterated limits. At zero twist the two-coordinate model has local width twice the rotor contact value and vanishing volume-first global susceptibility. The two-link audit recovers the marked response by integration and shows why the finite connected formula requires a nonzero sector denominator.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-85.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_85.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 433,
+  "created_at": "2026-12-19T11:16:53Z"
+}
