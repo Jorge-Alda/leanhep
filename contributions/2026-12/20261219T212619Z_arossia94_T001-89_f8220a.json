@@ -1,0 +1,25 @@
+{
+  "id": "20261219T212619Z_arossia94_T001-89_f8220a",
+  "task_id": "T001-89",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Constructed the unitary Zak transform for positive period and proved that it intertwines bounded periodic multiplication on all of L²(R). For compactly supported C² inputs the Schrödinger graph identity holds at almost every angle. Finite smooth Bloch modes form a graph core for each fiber. Characterized general U(2) interval domains by the weak negative second derivative and C¹ endpoint traces, including Dirichlet, Neumann, separated Robin and mixed conditions.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_89.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 64,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 412,
+  "created_at": "2026-12-19T21:26:19Z"
+}
