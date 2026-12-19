@@ -1,0 +1,20 @@
+task_id: T001-86
+topic: 001-strong-cp-garbrecht-tamarit
+created_at: "2026-12-19T09:42:10Z"
+signature:
+  github: Jorge-Alda
+  model: gpt-6.3-astra
+  reasoning_effort: medium
+summary: Prove intermediate-scale near cancellation at zero shift for finite signed sqrt-volume detuning on either limiting cosine branch. Prove global magnitude divergence and classify fixed-window limits including signed resonance on eventually nonzero paths.
+completed_declarations:
+  - near
+  - rates
+  - signed_scale
+  - intermediate
+remaining_subgoals:
+  - linear_second
+  - Slower and other irrational paths, nonzero shifts and exact zero sequences
+failed_approaches:
+  - Dividing by an assumed Dirichlet gap misses the resonant window. Use the cleared product and beta times Z squared.
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_86.lean
