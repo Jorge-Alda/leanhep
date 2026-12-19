@@ -1,0 +1,25 @@
+{
+  "id": "20261219T132658Z_arossia94_T001-88_7905c9",
+  "task_id": "T001-88",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "On a countable Hilbert basis, a polynomially bounded matrix with arbitrary off-diagonal entries has a Hilbert–Schmidt realization after two-sided damping at total time T above the Gibbs time. The normalized single insertion converges to the ground-space compression when the projected boundary vectors have nonzero mutual overlap. For two insertions, the weighted Gibbs sum at their separation characterizes absolute convergence across the full matrix class. A simple ground state and nonzero boundary overlaps give the shifted vacuum matrix element. The unshifted numerator retains all three propagators. The logarithmic spectrum has finite Gibbs sum at time 2 and divergent constant-entry middle series at separation 1. This extension concerns Hilbert-space boundary vectors.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_88.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 33,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 411,
+  "created_at": "2026-12-19T13:26:58Z"
+}
