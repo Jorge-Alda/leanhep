@@ -1,0 +1,25 @@
+{
+  "id": "20261219T145901Z_Jorge-Alda_T001-86_606ed2",
+  "task_id": "T001-86",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Prove the zero-shift half-twist critical slope 1/(4πm), including negative divergence at equality, the subcritical parity sign and a finite zero. Retain the signed endpoint correction, give global and local rate tests on nonzero paths, and prove asymptotic existence of inverse-golden-ratio partition zeros. Extend the T001-79 finite square-root, sublinear half-twist and fast superthreshold regimes to fixed shifts with explicit two-image and denominator conditions. Divergence at complex near-cancellation is in norm. The new linear boundary result is for zero shift. Supersedes checkpoint #432.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_86.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 99,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 409,
+  "created_at": "2026-12-19T14:59:01Z"
+}
