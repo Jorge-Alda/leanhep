@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import LeanHEP.Common.Provenance
 import LeanHEP.Topics.StrongCP.Extensions.T001_79
+import Mathlib.NumberTheory.Real.GoldenRatio
 
 /-!
 # Linear truncation and the first omitted Gaussian
@@ -1434,6 +1435,204 @@ theorem slow_local_product {m t c : ℝ} (hm : 0 < m) (ht : Real.sin (Real.pi*t)
   field_simp
   ring
 
+
+
+/-! ## Fibonacci subsequence at the inverse golden ratio -/
+
+def gold := -Real.goldenConj
+
+def fibCut (j : ℕ) := Nat.fib (6*j+2)/2
+
+lemma fib_parity (j : ℕ) : Nat.fib (6*j+1) % 2 = 1 ∧ Nat.fib (6*j+2) % 2 = 1 := by
+  induction j with
+  | zero => decide
+  | succ j ih =>
+    rw [show 6*(j+1)+1 = (6*j+1)+6 by omega, show 6*(j+1)+2 = (6*j+1)+7 by omega]
+    rw [show 6*j+2 = 6*j+1+1 by omega] at ih
+    generalize 6*j+1 = n at *
+    change _ ∧ Nat.fib (n+1) % 2 = 1 at ih
+    simp only [Nat.fib_add_two]
+    omega
+
+lemma fib_grows : Tendsto fibCut atTop atTop := by
+  apply tendsto_atTop.2
+  intro b
+  filter_upwards [eventually_ge_atTop (b+1)] with j hj
+  unfold fibCut
+  have := Nat.le_fib_self (show 5 ≤ 6*j+2 by omega)
+  omega
+
+lemma gold_bounds : 1/2 < gold ∧ gold < 1 := by
+  unfold gold Real.goldenConj
+  have h := Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 5)
+  constructor <;> nlinarith [Real.sqrt_nonneg 5]
+
+lemma fib_phase :
+    Tendsto (fun j => (fibCut j:ℝ)*Real.sin (phase gold (fibCut j))) atTop
+      (𝓝 (Real.pi/(2*Real.sqrt 5))) ∧
+    Tendsto (fun j => Real.cos (phase gold (fibCut j))) atTop (𝓝 (-1)) := by
+  let d := fun j : ℕ => Real.goldenConj^(6*j+2)
+  have he (j : ℕ) : phase gold (fibCut j) =
+      Nat.fib (6*j+1)*Real.pi - Real.pi*d j := by
+    have H := (fib_parity j).2
+    have eq : 2*(fibCut j:ℝ)+1 = Nat.fib (6*j+2) := by
+      exact_mod_cast (show 2*fibCut j+1 = Nat.fib (6*j+2) by unfold fibCut; omega)
+    unfold phase gold
+    rw [eq]
+    unfold d
+    linear_combination -Real.pi * (Real.goldenConj_mul_fib_succ_add_fib (6*j+1))
+  have ho (j : ℕ) : (-1:ℝ)^Nat.fib (6*j+1) = -1 :=
+    (Nat.odd_iff.mpr (fib_parity j).1).neg_one_pow
+  have hd : Tendsto d atTop (𝓝 0) := by
+    have H := gold_bounds
+    unfold gold at H
+    exact (tendsto_pow_atTop_nhds_zero_of_abs_lt_one
+      (show |Real.goldenConj| < 1 from abs_lt.mpr (by constructor <;> linarith))).comp
+        (tendsto_atTop.2 fun b => by filter_upwards [eventually_ge_atTop b] with j hj; omega)
+  have hp := hd.const_mul Real.pi
+  rw [mul_zero] at hp
+  have hnd : Tendsto (fun j => (fibCut j:ℝ)*d j) atTop (𝓝 (1/(2*Real.sqrt 5))) := by
+    have H := (((((hd.pow 2).const_sub 1).div_const (Real.sqrt 5)).sub hd).div_const 2)
+    norm_num at H
+    convert H.congr (f₂ := fun j => (fibCut j:ℝ)*d j) ?_ using 2
+    · ring
+    intro j
+    have h := (fib_parity j).2
+    have eq : 2*(fibCut j:ℝ)+1 = Nat.fib (6*j+2) := by
+      exact_mod_cast (show 2*fibCut j+1 = Nat.fib (6*j+2) by unfold fibCut; omega)
+    rw [Real.coe_fib_eq] at eq
+    have e : Real.goldenRatio^(6*j+2)*d j = 1 := by
+      rw [show d j = Real.goldenConj^(6*j+2) from rfl, ← mul_pow, Real.goldenRatio_mul_goldenConj]
+      exact Even.neg_one_pow (by exact ⟨3*j+1, by omega⟩)
+    have E := congrArg (fun x : ℝ => x*d j) eq
+    rw [div_mul_eq_mul_div, sub_mul, e] at E
+    change (2*(fibCut j:ℝ)+1)*d j = (1-d j*d j)/_ at E
+    linear_combination -E/2
+  constructor
+  · have H := (hnd.mul_const Real.pi).mul ((Real.continuous_sinc.tendsto _).comp hp)
+    rw [Real.sinc_zero, mul_one, show 1/(2*Real.sqrt 5)*Real.pi = Real.pi/(2*Real.sqrt 5) by ring] at H
+    refine H.congr fun j => ?_
+    simp only [Function.comp_apply, he, Real.sin_nat_mul_pi_sub, ho, neg_one_mul, neg_neg]
+    by_cases h : Real.pi*d j = 0
+    · have h0 := (mul_eq_zero.mp h).resolve_left Real.pi_ne_zero
+      simp [h0]
+    rw [Real.sinc_of_ne_zero h]
+    have hdj := (mul_ne_zero_iff.mp h).2
+    field_simp
+  · have H := ((Real.continuous_cos.tendsto _).comp hp).neg
+    rw [Real.cos_zero] at H
+    exact H.congr fun j => by simp [he, Real.cos_nat_mul_pi_sub, ho]
+
+
+def angle := Real.pi*gold
+def fibSlope (m : ℝ) :=
+  -(2*Real.pi^2*m)*Real.cos angle / (Real.sin angle*(Real.pi/(2*Real.sqrt 5)))
+
+lemma angle_signs : 0 < Real.sin angle ∧ Real.cos angle < 0 := by
+  obtain ⟨hl,hu⟩ := gold_bounds
+  unfold angle
+  constructor
+  · apply Real.sin_pos_of_pos_of_lt_pi <;> nlinarith [Real.pi_pos]
+  · apply Real.cos_neg_of_pi_div_two_lt_of_lt <;> nlinarith [Real.pi_pos]
+
+def fibVol (v : ℝ) (j : ℕ) := v*(fibCut j:ℝ)^2
+
+lemma fib_limit {m v : ℝ} (hm : 0 < m) (hv : 0 < v) :
+    let α := 2*Real.pi^2*m
+    Tendsto (fun j => (fibCut j:ℝ)*(part m gold (fibCut j) (fibVol v j)).re) atTop
+      (𝓝 (Real.exp (-(α/v)) * ((Real.pi/(2*Real.sqrt 5))/(v*Real.sin angle)) *
+        (v-fibSlope m))) := by
+  intro α
+  have hx := angle_signs.1
+  have hN : Tendsto (fun j => (fibCut j:ℝ)) atTop atTop :=
+    tendsto_natCast_atTop_atTop.comp fib_grows
+  have hi := tendsto_inv_atTop_zero.comp hN
+  have hS : Tendsto (fun j => Real.sin (phase gold (fibCut j))) atTop (𝓝 0) := by
+    have H := fib_phase.1.mul hi
+    rw [mul_zero] at H
+    refine H.congr' ?_
+    filter_upwards [hN.eventually (eventually_gt_atTop 0)] with j hj
+    change 0 < (fibCut j:ℝ) at hj
+    simp only [Function.comp_def]
+    field_simp
+  have hc := (fib_phase.2.mul_const (Real.cos angle)).add (hS.mul_const (Real.sin angle))
+  rw [zero_mul, add_zero, neg_one_mul] at hc
+  have hh := ((fib_phase.1.div_const (Real.sin angle)).sub
+    ((hc.const_mul (α/v)).div_const (Real.sin angle^2))).const_mul (Real.exp (-(α/v)))
+  have he : Real.exp (-(α/v)) * (Real.pi/(2*Real.sqrt 5)/Real.sin angle -
+      α/v * -Real.cos angle / Real.sin angle^2) =
+      Real.exp (-(α/v)) * (Real.pi/(2*Real.sqrt 5)/(v*Real.sin angle)) * (v-fibSlope m) := by
+    unfold fibSlope α
+    field_simp
+  rw [he] at hh
+  have happ : Tendsto (fun j => (fibCut j:ℝ)*approx m gold (fibCut j) (fibVol v j))
+      atTop (𝓝 (Real.exp (-(α/v)) * (Real.pi/(2*Real.sqrt 5)/(v*Real.sin angle)) *
+        (v-fibSlope m))) := by
+    refine hh.congr' ?_
+    filter_upwards [hN.eventually (eventually_gt_atTop 0)] with j hj
+    change 0 < (fibCut j:ℝ) at hj
+    rw [← Real.cos_sub]
+    have eq : phase gold (fibCut j) - angle = 2*angle*(fibCut j:ℝ) := by
+      unfold phase angle; ring
+    rw [eq]
+    change _ = (fibCut j:ℝ)*lead angle (α/(v*(fibCut j:ℝ)^2)) (fibCut j)
+    unfold lead g0
+    rw [show -(α/(v*(fibCut j:ℝ)^2))*(fibCut j:ℝ)^2 = -(α/v) by field_simp]
+    change Real.exp _ * ((fibCut j:ℝ)*Real.sin (angle*(2*(fibCut j:ℝ)+1)) / _ - _) = _
+    field_simp
+  let K := (Real.sqrt v)⁻¹
+  let C := errorBound angle α K
+  have hlim : Tendsto (fun j => C/v/(fibCut j:ℝ)) atTop (𝓝 0) :=
+    hN.const_div_atTop _
+  have hvol : Tendsto (fibVol v) atTop atTop :=
+    ((tendsto_pow_atTop (by decide : 2 ≠ 0)).comp hN).const_mul_atTop hv
+  have hd : Tendsto (fun j => (fibCut j:ℝ) *
+      ((part m gold (fibCut j) (fibVol v j)).re - approx m gold (fibCut j) (fibVol v j)))
+      atTop (𝓝 0) := by
+    rw [tendsto_zero_iff_norm_tendsto_zero]
+    refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ hlim
+    filter_upwards [fib_grows.eventually_ge_atTop 2, hvol.eventually_ge_atTop 1]
+      with j hj hb
+    have hn : 0 < (fibCut j:ℝ) := by exact_mod_cast (show 0 < fibCut j by omega)
+    have hk : (fibCut j:ℝ) ≤ K * Real.sqrt (fibVol v j) := by
+      unfold K fibVol
+      rw [Real.sqrt_mul hv.le, Real.sqrt_sq hn.le, inv_mul_cancel_left₀ (Real.sqrt_pos.mpr hv).ne']
+    rw [Real.norm_eq_abs, abs_mul, abs_of_pos hn]
+    refine (mul_le_mul_of_nonneg_left (uniform hm hx.ne' hj hb hk) hn.le).trans (le_of_eq ?_)
+    change (fibCut j:ℝ)*(C/(v*(fibCut j:ℝ)^2)) = _
+    field_simp
+  simpa only [zero_add, mul_sub, sub_add_cancel] using hd.add happ
+
+
+theorem fibSlope_pos {m : ℝ} (hm : 0 < m) : 0 < fibSlope m := by
+  obtain ⟨hs,hc⟩ := angle_signs
+  unfold fibSlope
+  exact div_pos (mul_pos_of_neg_of_neg (by exact neg_neg_of_pos (by positivity)) hc)
+    (by positivity)
+
+/-- Every fixed positive bracket around the limiting coefficient
+contains an exact partition zero after scaling by the squared cutoff,
+for every sufficiently large index of this Fibonacci subsequence. -/
+theorem fib_zeros {m l u : ℝ} (hm : 0 < m) (hl : 0 < l)
+    (hl' : l < fibSlope m) (hu : fibSlope m < u) :
+    ∀ᶠ j in atTop, ∃ β ∈ Icc (fibVol l j) (fibVol u j),
+      part m gold (fibCut j) β = 0 := by
+  have hp := hl.trans (hl'.trans hu)
+  have hs := angle_signs.1
+  have hL := fib_limit hm hl
+  have hU := fib_limit hm hp
+  dsimp only at hL hU
+  have hneg := hL.eventually (gt_mem_nhds
+    (mul_neg_of_pos_of_neg (by positivity) (sub_neg.mpr hl')))
+  have hpos := hU.eventually (lt_mem_nhds
+    (mul_pos (by positivity) (sub_pos.mpr hu)))
+  filter_upwards [hneg, hpos, fib_grows.eventually (eventually_gt_atTop 0)] with j h1 h2 hj
+  have hn : (0:ℝ) < fibCut j := by exact_mod_cast hj
+  apply crossing
+  · unfold fibVol; positivity
+  · exact mul_le_mul_of_nonneg_right (hl'.trans hu).le (sq_nonneg _)
+  · exact le_of_not_gt fun h => (mul_pos hn h).not_ge h1.le
+  · exact le_of_not_gt fun h => (mul_neg_of_pos_of_neg hn h).not_ge h2.le
 
 end
 def provenance : ProvenanceRecord where

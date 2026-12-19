@@ -1,0 +1,18 @@
+task_id: T001-86
+topic: 001-strong-cp-garbrecht-tamarit
+created_at: "2026-12-19T14:25:59Z"
+signature:
+  github: Jorge-Alda
+  model: gpt-6.3-astra
+  reasoning_effort: medium
+summary: Prove exact partition zeros on the inverse-golden-ratio subsequence 2N+1=F(6j+2). Every fixed positive bracket around the limiting coefficient contains a zero after scaling by N squared for all sufficiently large j.
+completed_declarations:
+  - fib_phase
+  - fib_limit
+  - fib_zeros
+remaining_subgoals:
+  - Further shifted cutoff regimes outside the finite-detuning intermediate window.
+failed_approaches:
+  - A zero of the leading signed expression does not itself prove a partition zero. Use opposite signed limits and continuity.
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_86.lean
