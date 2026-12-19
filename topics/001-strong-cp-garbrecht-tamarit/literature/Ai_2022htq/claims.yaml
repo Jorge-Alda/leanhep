@@ -23,6 +23,8 @@ items:
         declaration: LeanHEP.Topics.StrongCP.SpectralProjection.kernel_hasSum
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_75.lean
         declaration: LeanHEP.Topics.StrongCP.Insertion.shifted_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_88.lean
+        declaration: LeanHEP.Topics.StrongCP.Insertion.Gibbs.single_unshifted_hilbertSchmidt
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -238,6 +240,10 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Insertion.split_denominator
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_75.lean
         declaration: LeanHEP.Topics.StrongCP.Insertion.compressed_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_88.lean
+        declaration: LeanHEP.Topics.StrongCP.Insertion.Gibbs.single_projection
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_88.lean
+        declaration: LeanHEP.Topics.StrongCP.Insertion.Gibbs.twoPoint_vacuum_projection
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
