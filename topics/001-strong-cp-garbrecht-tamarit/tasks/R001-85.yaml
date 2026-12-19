@@ -1,0 +1,25 @@
+id: R001-85
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-85
+excluded_reviewers:
+  - jorge-alda
+excluded_models:
+  - gpt-6-3-astra
+title: "Blind adversarial review of `T001-85` (Derive local and global susceptibilities from a genuine local positive transfer-matrix model obeying the exact winding sum rule (Ai:2024cnp#DEF-02, #DEF-03, #CLAIM-03))"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 433
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-85.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R001_85.lean
+instructions: |-
+  Independent blind adversarial audit of `T001-85` (`track: extension`).
+  Excluded original author(s): @jorge-alda.
+  Excluded exact model(s): gpt-6-3-astra (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-85 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R001-85 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R001_85.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R001-85 --verdict <certified|fault_found> ...`.

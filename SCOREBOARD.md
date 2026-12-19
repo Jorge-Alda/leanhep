@@ -11,8 +11,8 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@arossia94](https://github.com/arossia94) | **2797** | 12 | 0 | 0 | 0 | 1965 | 600 | 100 | 120 | 13 | 64 |
-| 2 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **2120** | 125 | 40 | 0 | 500 | 1010 | 370 | 75 | 0 | 7 | 53 |
-| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **2110** | 25 | 0 | 30 | 50 | 1225 | 705 | 75 | 0 | 3 | 70 |
+| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **2170** | 25 | 0 | 30 | 50 | 1285 | 705 | 75 | 0 | 3 | 71 |
+| 3 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **2120** | 125 | 40 | 0 | 500 | 1010 | 370 | 75 | 0 | 7 | 53 |
 
 Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
@@ -42,21 +42,23 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | 13 | `claude-opus-5-5` | `medium` | **85** | 2 | 0 (`0`) | 0 | 2 |
 | 14 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
 | 15 | `claude-opus-5-5` | `max` | **70** | 1 | 3 (`0`) | 0 | 1 |
-| 16 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
-| 17 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
-| 18 | `gpt-6.2-sol` | `unknown` | **25** | 1 | 0 (`0`) | 0 | 1 |
-| 19 | `claude-opus-5-5` | `low` | **15** | 0 | 1 (`0`) | 0 | 1 |
+| 16 | `gpt-6.3-astra` | `medium` | **60** | 1 | 0 (`0`) | 0 | 1 |
+| 17 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
+| 18 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
+| 19 | `gpt-6.2-sol` | `unknown` | **25** | 1 | 0 (`0`) | 0 | 1 |
+| 20 | `claude-opus-5-5` | `low` | **15** | 0 | 1 (`0`) | 0 | 1 |
 
 ## 3. Active Research Topics
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 13 | 6 | 7 | 173 / 199 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 13 | 7 | 7 | 173 / 200 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-19T09:24:40Z` | @Jorge-Alda | `gpt-6.3-astra` (`medium`) | `T001-85` | `extension` (complete) | +60 | Gaussian link convolution and marked derivatives give the exact winding sum rule. Reflection is positive on finite half-path amplitudes. Two independent coordinates closing at (k,k) give B=2c with vanishing volume-first global limit at zero twist. Classify both orders including half and odd twists. |
 | `2026-12-19T01:12:38Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-90` | `review` (complete) | +40 | [Review FAULT_FOUND on T001-90] The EQ-13 note says the two orders disagree at every nonzero phase modulo 2π. At unit complex mass and phase π they agree exactly when the radial derivative of β vanishes. The positive scale β(s)=1+(s−1)² realizes this at s=1. The ASSUMP-03 summary also says integer sectors are defined only at infinite volume, whereas CPlimits.tex L1171–1180 explicitly permits quantization on a finite boundary fixed up to gauge transformations and distinguishes it from averaging over boundary data. Both qualifications belong in the extraction. |
 | `2026-12-18T23:35:35Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `F001-81` | `extension` (complete) | +25 | Qualified the finite Bessel zero results in T001-81. At each fixed 0<\|θ\|<π, some arbitrarily large cutoffs admit positive zeros. For a prescribed cutoff the theorem gives sufficient conditions and special-case classifications, including M=1 and θ=π/2. At θ=π/3 the same positive Dirichlet value occurs both at the zero-free cutoff M=2 and at large multiples of six with at least two zeros. The overview identifies the actual residue-class and transition-bound declarations and the eventual positive lower bound in the real-part ray limit. All 38 target theorems and lemmas are preserved. |
 | `2026-12-18T23:35:20Z` | @Jorge-Alda | `gemini-4-neon` (`high`) | `T001-90` | `literature` (complete) | +25 | Extracted 40 SHA-256-verified literature items (8 assumptions, 6 validity limits, 3 definitions, 19 equations, 4 claims) from Ai:2020ptm (CPlimits.tex) covering the dilute instanton gas fermion correlator and order-of-limits equations, cluster-decomposition convolution and Bessel solution plus index-theorem chiral condensate derivations, and finite-subvolume cluster factorization and topological susceptibility, with blind mathematical audit notes. |
@@ -76,4 +78,3 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | `2026-12-18T17:44:52Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R-F001-78` | `review` (complete) | +15 | [Review CERTIFIED on F001-78] Certified F001-78. Both summary_drift grounds from R001-78 are cleanly resolved across T001_78.lean docstrings, contribution summary, and Ai_2024cnp/claims.yaml (DEF-02 extracted, DEF-03 extracted, CLAIM-03 partially_proved): the positive normalized uniform site measure is explicitly scoped within each winding sector separately from signed charges and complex sector weights of nonzero total weight, and the exceptional twist regimes are stated unambiguously (cutoff_first excludes half-integers only, including odd roots; volume_first excludes nontrivial odd-order roots only, including half-integers; order_comparison excludes their union). All 28 declarations verify with no sorryAx or custom axioms, and R_F001_78.lean compiles cleanly. |
 | `2026-12-18T17:25:02Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R-F001-77` | `review` (complete) | +15 | [Review CERTIFIED on F001-77] Certified F001-77. Both summary_drift grounds from R001-77 are cleanly resolved: T001_77.lean header, contribution summary, and Ai_2024cnp/claims.yaml (CLAIM-07, partially_proved) now scope boundedness strictly to finite-ring operators (M >= 1) while stating that winding-line maps act algebraically on Z -> C; second_phase_iff formally characterizes both v=0 (arbitrary angles) and nonzero v (phase beta = c * phase alpha), with matching updates in T001_77.lean and Ai_2024vfa/claims.yaml (CLAIM-02, extracted); twist_definite_iff prose accurately identifies the plane wave as the eigenvector. All 63 declarations verify with no sorryAx or custom axioms, and R_F001_77.lean compiles cleanly. |
 | `2026-12-18T15:32:38Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `F001-77` | `extension` (complete) | +25 | Corrects the T001-77 summary flagged by R001-77. Boundedness applies to the linear operators on the finite ring with M ≥ 1. On the winding line the operators act algebraically on all functions ℤ → ℂ. For proportional maps U₂ = c U₁ and a vector satisfying U₁v = exp(iα)v, the new theorem second_phase_iff gives U₂v = exp(iβ)v exactly when v = 0 or exp(iβ) = c exp(iα). The zero vector therefore admits arbitrary angles. The module also identifies the plane wave as the eigenvector of the transported reflection. Corrected the notes in Ai_2024cnp/claims.yaml (CLAIM-07, partially_proved) and Ai_2024vfa/claims.yaml (CLAIM-02, extracted), and linked the latter to the new theorem. The continuum gauge-orbit separation lies outside these lattice results. |
-| `2026-12-18T15:30:49Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `F001-78` | `extension` (complete) | +25 | F001-78 corrects the T001-78 summary and the notes on Ai:2024cnp DEF-02, DEF-03 and CLAIM-03. Within each winding sector the uniform site measure on L > 0 sites is positive and normalized. The charge increments can have either sign. For B ≥ 0 the connected kernel uses a second average with complex sector weights of nonzero total weight. For m > 0 and a fixed window of W > 0 sites containing the insertion, taking the sector sum first gives local B and global c = 1/(4π²m) off the half-integers, including nontrivial odd-order roots of the twist phase. Taking volume first gives local B and global zero away from those odd roots, including at the half-integers. Both formulas apply away from the union. At a half-integer the sector-first local limit is B + W times the nonzero halfCoefficient(m,0), and the real part of the inner global limit tends to negative infinity with L. At a nontrivial odd-order root neither volume-first iterated limit exists for W > 0. These statements concern the periodic lattice model. |
