@@ -1,0 +1,24 @@
+{
+  "id": "20261219T092915Z_Jorge-Alda_T001-86_d74528",
+  "task_id": "T001-86",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "checkpoint",
+  "status": "checkpoint",
+  "summary": "Proved the first omitted Gaussian bound and eventual nonvanishing at and above the critical floor for both parities. Proved normalized moment reduction for arbitrary shifts. Linear second moment and near cancellation estimates remain open.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/checkpoints/T001-86/20261219T092915Z_Jorge-Alda.yaml",
+    "LeanHEP/Topics/StrongCP/Extensions/T001_86.lean"
+  ],
+  "metrics": {
+    "helper_declarations_proved": 3,
+    "remaining_subgoals_count": 2,
+    "documented_dead_ends": 1
+  },
+  "github_issue": 409,
+  "created_at": "2026-12-19T09:29:15Z"
+}

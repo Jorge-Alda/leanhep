@@ -1,0 +1,19 @@
+task_id: T001-86
+topic: 001-strong-cp-garbrecht-tamarit
+created_at: "2026-12-19T09:29:15Z"
+signature:
+  github: Jorge-Alda
+  model: gpt-6.3-astra
+  reasoning_effort: medium
+summary: Proved the first omitted Gaussian bound and eventual nonvanishing at and above the critical floor for both parities. Proved normalized moment reduction for arbitrary shifts. Linear second moment and near cancellation estimates remain open.
+completed_declarations:
+  - tail_bound
+  - critical_nonzero
+  - scaled
+remaining_subgoals:
+  - linear_second
+  - Irrational near-cancellation rates, local and global limits, and shifted regimes
+failed_approaches:
+  - Strict exponential gap comparison loses the critical slope. Use the extra square-root prefactor as in critical_nonzero. T001-79 small-step estimate requires a(2N+3) ≤ 1 and cannot cover the full linear interval.
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_86.lean
