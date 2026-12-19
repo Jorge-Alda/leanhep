@@ -1,0 +1,20 @@
+task_id: T001-86
+topic: 001-strong-cp-garbrecht-tamarit
+created_at: "2026-12-19T09:38:06Z"
+signature:
+  github: Jorge-Alda
+  model: gpt-6.3-astra
+  reasoning_effort: medium
+summary: Keep the signed endpoint correction for arbitrary real t with nonzero sine at zero shift. Prove an explicit uniform remainder for N ≤ K√β and a sufficient sign bracket for exact complex partition zeros.
+completed_declarations:
+  - signed_endpoint
+  - signed_form
+  - error_uniform
+  - bracket
+remaining_subgoals:
+  - linear_second
+  - Convert signed asymptotics to susceptibility limits and specialize Diophantine paths. Extend to nonzero shifts.
+failed_approaches:
+  - Absolute sine alone loses the sign of the first Abel endpoint correction and cannot certify a uniform gap.
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_86.lean
