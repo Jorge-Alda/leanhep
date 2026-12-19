@@ -1,0 +1,27 @@
+review_task_id: R001-85
+reviewed_task_id: T001-85
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "The one-step exponential is the n=1 specialization of the unnormalised Gaussian block. For real n,c>0 a real-line convolution takes (n,H,Q) to (n+1,H+h,Q+h²), with the stated positive square-root prefactor. At zero source the block of width d=1/(4π²m), times the sector phase, equals the specified weight for each integer k, with totalised zero arguments allowed in this algebraic identity. The finite amplitude double sum has nonnegative real part for arbitrary amplitudes and integer indices: it is a squared modulus and can vanish. At positive c and sites x,y in Fin L (hence L>0), the normalised source ratio is an explicit quadratic exponential. Its first derivative is k/L and its mixed derivative is k²/L²+c(1[x=y]−1/L). These match the uniform first and uncentred product averages of specified finite vectors. The mixed derivatives sum to k² for all integers k, L>0. For a finite symmetric cutoff with nonzero complex normalisation the connected combination is c·1[x=y]+(V−c)/L, where V is the algebraic centred sector moment divided by L. There is no conjugation in the square or positivity of the weights at general phase. For m>0, fixed positive natural W, real c,t, taking L first and N second yields local and global values (c,0) except at nontrivial odd-order roots of exp(2πit), where neither finite iterated limit exists. Taking N first then L yields (c,d) away from half-integers. At a half-integer the local limit is c−W/(16π²m²), the global inner limit eventually equals the infinite-sum quotient, and its real part tends to minus infinity. These are eventual iterated limits. For m>0, two positive zero-source link factors at B=2d give a product of blocks with the prescribed phased sector weight when the two endpoints have the same integer k. Sourcing only the first block preserves its B-width response. At t=0 any natural W admits B>0 distinct from d, satisfying the fixed-sector double sum for every positive length and integer k and giving (B,0) in the L-first order. The finite-amplitude positivity, moment matching and specific factorisation are the extents of the corresponding identities."
+stage1_sha256: f13d5773f96ad229e05bd252d3d1da13a2092a4d0fc0dd7345d574a7455d322d
+stage1_locked_at: "2026-12-19T11:09:46Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-19T11:09:47Z"
+edge_cases_tested: "At unit winding and width two the diagonal and mixed moments are 5/4 and −3/4. The four ordered pairs sum to one. For N=1 and two sites at half twist, the finite denominator can vanish at positive mass. The choice m=log(2)/π² gives weights −1/2, 1, −1/2. The Lean witness reuses the finite zero from R001-72 and proves that total division gives zero for every pair of numerators while the off-diagonal kernel equals −1. The nonzero hypothesis of LocalWalk.finite is therefore essential. For positive c and length the convolution factor and unmarked block are strictly positive. At zero mass or zero length the algebraic weight identity can reduce to a pure phase. The limit classification requires m>0 and fixed W>0. The value W=0 gives a constant local window and is allowed in the separate zero-twist mismatch theorem. On the limiting geometric-sum grid the phase exp(2πi/3) cancels at N=1,4,7,10 through cutoff 12. The two orders in the locked reading account separately for nontrivial odd-order roots and half-integer twists. Reflection is the finite squared-amplitude inequality with all pairs of lift indices included. The cited DEF-02 and DEF-03 remain extracted and CLAIM-03 remains partially proved. The source lines 84–92 concern four-dimensional observables. The extension establishes a lattice analogue. All eleven original theorems use only propext, Classical.choice and Quot.sound. Repository inspection exposed the original commit summary to the coordinating reviewer. The two isolated Stage 1 readers received only anonymised mathematical inputs and returned their readings before the lock."
+summary: Certified the Gaussian lattice result for finite half-path amplitudes and the two stated iterated limits. At zero twist the two-coordinate model has local width twice the rotor contact value and vanishing volume-first global susceptibility. The two-link audit recovers the marked response by integration and shows why the finite connected formula requires a nonzero sector denominator.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_85.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_85.twoLinkResponse
+  - LeanHEP.Topics.StrongCP.Audits.R001_85.twoSiteMoments
+  - LeanHEP.Topics.StrongCP.Audits.R001_85.halfTwistRequiresNonzeroDenominator
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-19T11:16:53Z"
