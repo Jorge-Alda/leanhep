@@ -1,0 +1,19 @@
+task_id: T001-86
+topic: 001-strong-cp-garbrecht-tamarit
+created_at: "2026-12-19T09:58:24Z"
+signature:
+  github: Jorge-Alda
+  model: gpt-6.3-astra
+  reasoning_effort: medium
+summary: Prove signed rate tests for unbounded sub-square-root cutoffs at zero shift. Global and local products have nonzero limits on either cosine branch, using sqrt(beta) Z/N and beta Z/N respectively. Preserve the contact correction before scaling.
+completed_declarations:
+  - slow_product
+  - slow_local_product
+  - alternatives
+  - signed_rate
+remaining_subgoals:
+  - Other shifted cutoff regimes and classification outside square-root windows
+failed_approaches:
+  - Normalizing the first moment by sqrt(beta) loses its leading term for slower cutoffs. Normalize by N.
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_86.lean

@@ -1215,6 +1215,226 @@ theorem shifted_intermediate {m s t r p c a b : ℝ} (hm : 0 < m) (hs' : s ≠ 0
   rw [globalSusc_eq _ _ hp, norm_div, Complex.norm_real, Real.norm_eq_abs,
     abs_of_pos hp, id_eq, div_mul_cancel₀ _ hp.ne']
 
+/-! ## Cutoffs below the square-root scale
+
+Use j-th moments divided by N^j. The Abel estimates from T001-79
+then have errors polynomial in q = α N² / β and y = 1/N,
+with a common factor y. -/
+def e1 (x q y : ℝ) :=
+  2*y*(1/(2*|Real.sin x|) + 1/(4*Real.sin x^2)*
+    ((1+2*q*(1+y)^2)+(1+8*q*y^2)+(6*q*(1+2*y)+4*q^2*(1+2*y)^3)))
+
+def e2 (x q y : ℝ) :=
+  y*(1/(2*Real.sin x^2))*((2*(1+y)+2*q*(1+y)^3) + y*(2+2*q*y^2) +
+    (2+10*q*(1+2*y)^2+4*q^2*(1+2*y)^4))
+
+lemma cut_errors {m β t : ℝ} (hm : 0 < m) (hβ : 0 < β)
+    (ht : Real.sin (Real.pi*t) ≠ 0) (N : ℕ) (hn : 0 < N) :
+    let α := 2*Real.pi^2*m
+    let n := (N:ℝ)
+    let q := α/β*n^2
+    let E := Real.exp (-q)
+    ‖M m 0 t β N 1 / (n:ℂ) -
+        Complex.I * ((2*sinKernelB t N*E:ℝ):ℂ)‖ ≤ e1 (Real.pi*t) q n⁻¹ ∧
+    ‖M m 0 t β N 2 / (n:ℂ)^2 -
+        ((dirichletK t N*E:ℝ):ℂ)‖ ≤ e2 (Real.pi*t) q n⁻¹ := by
+  intro α n q E
+  have ha : 0 ≤ α/β := by unfold α; positivity
+  have hp : (0:ℝ) < N := by exact_mod_cast hn
+  unfold M n E q
+  constructor
+  · rw [cutoffMoment_s0_1_eq]
+    have hsum_eq : ∑ k ∈ Finset.range N, ((k + 1 : ℕ) : ℝ) * gaussW m β ((k + 1 : ℕ) : ℤ) *
+        Real.sin (2 * Real.pi * t * ((k + 1 : ℕ) : ℝ)) =
+        ∑ k ∈ Finset.range N, g1 (α / β) ((k + 1 : ℕ) : ℝ) *
+          Real.sin (2 * Real.pi * t * ((k + 1 : ℕ) : ℝ)) := by
+      refine Finset.sum_congr rfl fun k _ => ?_
+      unfold g1
+      rw [show Real.exp (-(α / β) * ((k + 1 : ℕ) : ℝ) ^ 2) = gaussW m β ((k + 1 : ℕ) : ℤ) by
+        have := g0_eq_gaussW m β (k + 1); unfold g0 at this; exact this]
+    rw [hsum_eq, mul_div_assoc, ← Complex.ofReal_div, ← mul_sub, norm_mul, Complex.norm_I, one_mul,
+      ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
+    have hlead : 2*sinKernelB t N*Real.exp (-(α/β*(N:ℝ)^2)) =
+        2*(g1 (α/β) N*sinKernelB t N)/(N:ℝ) := by
+      unfold g1
+      rw [neg_mul]
+      field_simp
+    rw [hlead, ← sub_div, ← mul_sub, abs_div, abs_mul, abs_of_pos two_pos, abs_of_pos hp]
+    refine (div_le_div_of_nonneg_right
+      (mul_le_mul_of_nonneg_left (g1_sin_abel_rem_bound t ht ha N) zero_le_two)
+      hp.le).trans (le_of_eq ?_)
+    unfold e1
+    ring_nf
+    field_simp
+    ring
+  · rw [cutoffMoment_s0_2_eq, ← Complex.ofReal_pow]
+    have heq : ∑ k ∈ Finset.range N, ((k + 1 : ℕ) : ℝ) ^ 2 * gaussW m β ((k + 1 : ℕ) : ℤ) *
+        (2 * Real.cos (2 * Real.pi * t * ((k + 1 : ℕ) : ℝ))) =
+        g2 (α / β) N * dirichletK t (N : ℤ) +
+          ∑ k ∈ Finset.range N, (g2 (α / β) k - g2 (α / β) ((k + 1 : ℕ) : ℝ)) * dirichletK t (k : ℤ) := by
+      have ha := even_cos_abel1 t ht (fun k => g2 (α / β) (k : ℝ)) N
+      have h0 : g2 (α / β) 0 = 0 := by simp [g2]
+      rw [Nat.cast_zero, h0, zero_add] at ha
+      convert ha using 1
+      refine Finset.sum_congr rfl fun k _ => ?_
+      unfold g2
+      rw [show Real.exp (-(α / β) * ((k + 1 : ℕ) : ℝ) ^ 2) = gaussW m β ((k + 1 : ℕ) : ℤ) by
+        have := g0_eq_gaussW m β (k + 1); unfold g0 at this; exact this]
+    rw [heq, ← Complex.ofReal_div, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
+    have hlead : dirichletK t N*Real.exp (-(α/β*(N:ℝ)^2)) =
+        g2 (α/β) N*dirichletK t N/(N:ℝ)^2 := by
+      unfold g2
+      rw [neg_mul]
+      field_simp
+    rw [hlead, ← sub_div, add_sub_cancel_left, abs_div, abs_of_pos (pow_pos hp 2)]
+    refine (div_le_div_of_nonneg_right (g2_abel_rem_bound t ht ha N)
+      (sq_nonneg _)).trans (le_of_eq ?_)
+    unfold e2
+    field_simp
+    ring
+
+lemma approx_limit {f g : ℝ → ℂ} {e : ℝ → ℝ} {a : ℂ}
+    (hg : Tendsto g atTop (𝓝 a)) (he : Tendsto e atTop (𝓝 0))
+    (h : ∀ᶠ β in atTop, ‖f β - g β‖ ≤ e β) : Tendsto f atTop (𝓝 a) := by
+  have H : Tendsto (fun β => f β - g β) atTop (𝓝 0) :=
+    tendsto_zero_iff_norm_tendsto_zero.mpr
+      (squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) h he)
+  simpa using H.add hg
+
+def slowD (m t : ℝ) (N : ℝ → ℕ) (β : ℝ) : ℂ :=
+  (β:ℂ) * (part m t (N β) β / (N β:ℂ))^2
+
+/-- At slower cutoffs the two relevant scales of the denominator are
+N/√β globally and N/β locally. The product limit is nonzero even
+when N/√β tends to zero. -/
+theorem slow_product {m t c : ℝ} (hm : 0 < m) (ht : Real.sin (Real.pi*t) ≠ 0)
+    (N : ℝ → ℕ) (hi : Tendsto N atTop atTop)
+    (hn : Tendsto (fun β => (N β:ℝ)/Real.sqrt β) atTop (𝓝 0))
+    (hs : Tendsto (fun β => Real.sin (phase t (N β))) atTop (𝓝 0))
+    (hc : Tendsto (fun β => Real.cos (phase t (N β))) atTop (𝓝 c))
+    (hz : ∀ᶠ β in atTop, part m t (N β) β ≠ 0) :
+    Tendsto (fun β => cutoffVar (sectorWindow (N β)) m 0 t β * slowD m t N β)
+      atTop (𝓝 (((-c / Real.sin (Real.pi*t) : ℝ):ℂ)^2)) := by
+  let α := 2*Real.pi^2*m
+  let q := fun β : ℝ => α/β*(N β:ℝ)^2
+  let y := fun β : ℝ => (N β:ℝ)⁻¹
+  have hy : Tendsto y atTop (𝓝 0) :=
+    tendsto_inv_atTop_zero.comp (tendsto_natCast_atTop_atTop.comp hi)
+  have hq : Tendsto q atTop (𝓝 0) := by
+    have H := (hn.pow 2).const_mul α
+    norm_num at H
+    refine H.congr' ?_
+    filter_upwards [eventually_gt_atTop (0:ℝ)] with β hp
+    unfold q
+    rw [div_pow, Real.sq_sqrt hp.le]; ring
+  have hE : Tendsto (fun β => Real.exp (-q β)) atTop (𝓝 1) := by
+    simpa [Function.comp_def] using (Real.continuous_exp.tendsto _).comp hq.neg
+  have hD : Tendsto (fun β => dirichletK t (N β:ℤ)) atTop (𝓝 0) := by
+    simpa [dirichletK,phase] using hs.div_const (Real.sin (Real.pi*t))
+  have hB : Tendsto (fun β => 2 * sinKernelB t (N β:ℤ)) atTop
+      (𝓝 (-c / Real.sin (Real.pi*t))) := by
+    have H := (hc.neg.div_const (2*Real.sin (Real.pi*t))).const_mul 2
+    rw [show 2*(-c/(2*Real.sin (Real.pi*t))) = -c/Real.sin (Real.pi*t) by ring] at H
+    simpa [sinKernelB,phase] using H
+  have hpair := hq.prodMk_nhds hy
+  have he1 : Tendsto (fun β => e1 (Real.pi*t) (q β) (y β)) atTop (𝓝 0) := by
+    have H : Continuous (fun z : ℝ × ℝ => e1 (Real.pi*t) z.1 z.2) := by
+      unfold e1; fun_prop
+    simpa [Function.comp_def,e1] using (H.tendsto _).comp hpair
+  have he2 : Tendsto (fun β => e2 (Real.pi*t) (q β) (y β)) atTop (𝓝 0) := by
+    have H : Continuous (fun z : ℝ × ℝ => e2 (Real.pi*t) z.1 z.2) := by
+      unfold e2; fun_prop
+    simpa [Function.comp_def,e2] using (H.tendsto _).comp hpair
+  have he := (eventually_gt_atTop (0:ℝ)).and (hi.eventually (eventually_gt_atTop 0))
+  have h1 := (((Complex.continuous_ofReal.tendsto _).comp (hB.mul hE)).const_mul Complex.I)
+  have h2 := ((Complex.continuous_ofReal.tendsto _).comp (hD.mul hE))
+  rw [mul_one] at h1
+  rw [zero_mul, Complex.ofReal_zero] at h2
+  have hU : Tendsto (fun β => M m 0 t β (N β) 1 / (N β:ℂ)) atTop
+      (𝓝 (Complex.I*((-c/Real.sin (Real.pi*t):ℝ):ℂ))) :=
+    approx_limit h1 he1 (he.mono fun β h => (cut_errors hm h.1 ht (N β) h.2).1)
+  have hV : Tendsto (fun β => M m 0 t β (N β) 2 / (N β:ℂ)^2) atTop (𝓝 0) :=
+    approx_limit h2 he2 (he.mono fun β h => (cut_errors hm h.1 ht (N β) h.2).2)
+  have h0 := (near_moments hm ht N hn hs hc).1
+  have H := (hV.mul h0).sub (hU.pow 2)
+  rw [zero_mul, mul_pow, Complex.I_sq, neg_one_mul, zero_sub, neg_neg] at H
+  refine H.congr' ?_
+  filter_upwards [hz, eventually_gt_atTop (0:ℝ)] with β hβ hp
+  have hp' : (β:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hp.ne'
+  unfold part at hβ
+  simp only [slowD, part, M, cutoffVar, normVar]
+  field_simp
+
+
+/-- A rate test shared by both observables. For the global observable
+take W = √β, for the scaled variance entering the local window take
+W = β. The comparison function is the signed leading term, never
+the magnitude of the sine alone. -/
+theorem signed_rate {m t : ℝ} (hm : 0 < m) (ht : Real.sin (Real.pi*t) ≠ 0)
+    (N : ℝ → ℕ) (hi : Tendsto N atTop atTop)
+    (hn : Tendsto (fun β => (N β:ℝ)/Real.sqrt β) atTop (𝓝 0))
+    (W : ℝ → ℝ) (hw : ∀ᶠ β in atTop, 0 ≤ W β ∧ W β ≤ β) :
+    Tendsto (fun β => ((W β / (N β:ℝ):ℝ):ℂ) *
+      (part m t (N β) β - (approx m t (N β) β:ℂ))) atTop (𝓝 0) := by
+  let C := errorBound (Real.pi*t) (2*Real.pi^2*m) 1
+  have hlim : Tendsto (fun β => C/(N β:ℝ)) atTop (𝓝 0) :=
+    (tendsto_natCast_atTop_atTop.comp hi).const_div_atTop C
+  rw [tendsto_zero_iff_norm_tendsto_zero]
+  refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ hlim
+  filter_upwards [hw,hi.eventually_ge_atTop 2, eventually_ge_atTop (1:ℝ),
+    hn.eventually (gt_mem_nhds zero_lt_one)] with β h hN hb hK
+  have hp : 0 < β := by linarith
+  have hh := uniform hm ht hN hb ((div_lt_iff₀ (Real.sqrt_pos.mpr hp)).mp hK).le
+  have he : ‖part m t (N β) β - (approx m t (N β) β:ℂ)‖ ≤ C/β := by
+    rw [part, cutoffMoment_s0_0_eq, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
+    rw [part, cutoffMoment_s0_0_eq, Complex.ofReal_re] at hh
+    exact hh
+  rw [norm_mul, Complex.norm_real, Real.norm_eq_abs,
+    abs_of_nonneg (div_nonneg h.1 (Nat.cast_nonneg _))]
+  refine (mul_le_mul (div_le_div_of_nonneg_right h.2 (Nat.cast_nonneg _)) he
+    (norm_nonneg _) (by positivity)).trans (le_of_eq ?_)
+  field_simp
+
+lemma alternatives {V D : ℝ → ℂ} {A : ℂ} (ha : A ≠ 0)
+    (h : Tendsto (fun β => V β * D β) atTop (𝓝 A)) :
+    (Tendsto D atTop (𝓝 0) → Tendsto (fun β => ‖V β‖) atTop atTop) ∧
+    (∀ d : ℂ, d ≠ 0 → Tendsto D atTop (𝓝 d) → Tendsto V atTop (𝓝 (A/d))) ∧
+    (Tendsto (fun β => ‖D β‖) atTop atTop → Tendsto V atTop (𝓝 0)) := by
+  refine ⟨product_escape ha h,?_,?_⟩
+  · intro d hd he
+    refine (h.div he hd).congr' ?_
+    filter_upwards [he.eventually (isOpen_ne.mem_nhds hd)] with β hβ
+    exact mul_div_cancel_right₀ _ hβ
+  · intro he
+    rw [tendsto_zero_iff_norm_tendsto_zero]
+    refine (h.norm.div_atTop he).congr' ?_
+    filter_upwards [he.eventually (eventually_gt_atTop 0)] with β hβ
+    rw [norm_mul, mul_div_cancel_right₀ _ hβ.ne']
+
+/-- Reinsert the finite-volume contact subtraction before scaling.
+The added (b-a) B / β vanishes in the unscaled local limit. -/
+theorem slow_local_product {m t c : ℝ} (hm : 0 < m) (ht : Real.sin (Real.pi*t) ≠ 0)
+    (N : ℝ → ℕ) (hi : Tendsto N atTop atTop)
+    (hn : Tendsto (fun β => (N β:ℝ)/Real.sqrt β) atTop (𝓝 0))
+    (hs : Tendsto (fun β => Real.sin (phase t (N β))) atTop (𝓝 0))
+    (hc : Tendsto (fun β => Real.cos (phase t (N β))) atTop (𝓝 c))
+    (hz : ∀ᶠ β in atTop, part m t (N β) β ≠ 0)
+    (B a b : ℝ) (ha : a ≤ 0) (hb : 0 ≤ b) :
+    let V := fun β => cutoffVar (sectorWindow (N β)) m 0 t β
+    Tendsto (fun β : ℝ => (localWindow B (V β) β a b - B + ((b-a:ℝ):ℂ)*B/β) *
+      ((β:ℂ)*part m t (N β) β/(N β:ℂ))^2) atTop
+      (𝓝 (((b-a:ℝ):ℂ)*((-c / Real.sin (Real.pi*t) : ℝ):ℂ)^2)) := by
+  intro V
+  have H := slow_product hm ht N hi hn hs hc hz
+  refine (H.const_mul ((b-a:ℝ):ℂ)).congr' ?_
+  filter_upwards [eventually_gt_atTop (0:ℝ)] with β hp
+  have he : (β:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hp.ne'
+  rw [localWindow_eq B _ _ ha hb]
+  unfold slowD V
+  field_simp
+  ring
+
+
 end
 def provenance : ProvenanceRecord where
   registryId := "Ai:2024cnp#CLAIM-03"
