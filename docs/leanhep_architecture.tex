@@ -1,0 +1,553 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures[-]{encoding = T1, family = tt*}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,calc}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{xurl}
+\emergencystretch=1.5em
+
+% Subtle color palette suitable for a hep-ph technical report
+\definecolor{leanbg}{RGB}{248,249,252}
+\definecolor{leanborder}{RGB}{205,214,228}
+\definecolor{leankw}{RGB}{25,65,145}
+\definecolor{leancomment}{RGB}{85,105,120}
+\definecolor{boxblue}{RGB}{235,243,252}
+\definecolor{boxteal}{RGB}{234,247,244}
+\definecolor{boxamber}{RGB}{254,246,232}
+\definecolor{boxslate}{RGB}{242,244,248}
+\definecolor{borderblue}{RGB}{45,95,165}
+\definecolor{borderteal}{RGB}{30,125,110}
+\definecolor{borderamber}{RGB}{185,115,25}
+\definecolor{borderslate}{RGB}{85,95,115}
+
+% Lean 4 listing style (ASCII-safe literate mappings for pdflatex)
+\lstdefinelanguage{Lean4}{
+  morekeywords={import,namespace,end,structure,inductive,def,noncomputable,theorem,lemma,where,by,let,have,refine,exact,unfold,rw,simp,intro,if,then,else,Prop,Type,Option,List,String,Nat,Bool},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[n]{/-}{-/},
+  morestring=[b]"
+}
+
+\lstset{
+  language=Lean4,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{leankw},
+  commentstyle=\itshape\color{leancomment},
+  backgroundcolor=\color{leanbg},
+  frame=single,
+  rulecolor=\color{leanborder},
+  framesep=5pt,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  literate=
+    {->}{{$\to$}}2
+    {=>}{{$\Rightarrow$}}2
+    {/\\}{{$\land$}}2
+    {forall^f}{{$\forall^f$}}2
+    {forall}{{$\forall$}}1
+    {exists}{{$\exists$}}1
+    {theta}{{$\theta$}}1
+    {Omega}{{$\Omega$}}1
+    {<=}{{$\le$}}2
+    {!=}{{$\ne$}}2
+    {in}{{$\in$}}1
+    {C_set}{{$\mathbb{C}$}}1
+    {R_set}{{$\mathbb{R}$}}1
+    {Z_set}{{$\mathbb{Z}$}}1
+    {N_set}{{$\mathbb{N}$}}1
+}
+
+\newcommand{\cli}[1]{\texttt{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\fpath}[1]{\nolinkurl{#1}}
+
+\title{\textbf{LeanHEP: A Provider-Agnostic Citizen-Science\\
+Architecture for Machine-Verified \texttt{hep-ph} in Lean~4}}
+
+\author{LeanHEP Architecture Report\\
+\small\textit{Technical Documentation for the High-Energy Physics Phenomenology Community}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Theoretical derivations in high-energy physics phenomenology (\texttt{hep-ph}) frequently hinge on delicate interchanges of limits, implicit regularity or symmetry assumptions, asymptotic expansions, and non-vanishing denominators whose failure loci are easily overlooked in prose arguments. While interactive theorem provers such as Lean~4 and modern AI coding agents make formalization increasingly accessible, naive AI-assisted formalization suffers from two pervasive failure modes: (i)~vacuous or axiom-cheating proofs (including silent exploitation of totalized library operators such as $a/0 = 0$), and (ii)~motivated reasoning (\emph{summary drift}), where an agent aware of a paper's advertised physics claim writes prose summaries that overstate what its formal theorem actually proves.
+
+We present the architecture of \textbf{LeanHEP}, a Git-native, provider-agnostic citizen-science platform for formalizing, auditing, and extending \texttt{hep-ph} results in Lean~4 and Mathlib4. LeanHEP combines four tightly integrated layers: (1)~cryptographic literature provenance linking InspireHEP records and version-pinned, gitignored arXiv \LaTeX{} line ranges to formal declarations via SHA-256 locks; (2)~a strict \emph{no global axioms} discipline encoding physical assumptions and validity limits as explicit Lean \code{structure} fields and theorem hypotheses, checked in CI via the Lean kernel's \code{\#print axioms}; (3)~a token-budget-resilient micro-task workflow featuring 48-hour soft leases, graceful checkpointing with logged dead-ends, and automated \code{sorry} harvesting with anti-farming safeguards; and (4)~an epistemic firewall consisting of two-stage anonymized blind adversarial review (requiring a distinct contributor and distinct AI model, a SHA-256-locked blind back-translation, and a compiling Lean witness) alongside retrospective junk-value linting, root-of-unity numerical grid fuzzing, and a paper-anomaly discovery pipeline. We illustrate the architecture with empirical results from its pilot \texttt{hep-ph} topic on the Strong~CP order-of-limits debate (5~papers, 51{,}650 lines of Lean~4, 2{,}391 theorems and lemmas, 86 blind reviews, 10 caught \code{summary\_drift} faults, and 10 approved paper-level anomalies).
+\end{abstract}
+
+\tableofcontents
+\vspace{0.5em}
+\hrule
+\vspace{1em}
+
+% ============================================================================
+\section{Introduction: Why \texttt{hep-ph} Needs a Specialized Formalization Architecture}
+\label{sec:intro}
+
+High-energy physics phenomenology occupies an intermediate epistemic space between experimental data analysis and pure mathematics. Crucial theoretical conclusions---ranging from the behavior of topological sectors in the Strong~CP problem to effective field theory (EFT) matching, vacuum stability, and thermal or infinite-volume asymptotics---often turn on analytical subtleties:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Non-commuting limits:} Taking spacetime volume $\Omega \to \infty$ before or after a topological-charge cutoff $N \to \infty$, or exchanging Euclidean time $T \to \infty$ with spectral sums.
+  \item \textbf{Unstated regularity and normalization conditions:} Implicit assumptions of measurability, uniform convergence, parity invariance, or zero-volume boundary normalization.
+  \item \textbf{Hidden singular loci:} Denominators (such as truncated phase sums $\sum_{|n|\le N} e^{i n \theta}$) that vanish along dense rational submanifolds of parameter space or along moving finite-volume zeros.
+\end{itemize}
+Traditional journal refereeing rarely audits every algebraic manipulation, convergence interchange, or edge case across a multi-paper research program. At the same time, interactive theorem proving in Lean~4~\cite{Moura2021Lean4} backed by Mathlib4~\cite{Mathlib2020} has matured to the point where real analysis, measure theory, complex exponentials, Fourier series, and filter-based asymptotics can be checked down to a small trusted kernel.
+
+However, applying general-purpose AI coding agents directly to formalize \texttt{hep-ph} papers introduces distinct failure modes that conventional software engineering workflows do not prevent:
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Axiom smuggling and Mathlib totalization (``junk values''):} Without strict kernel checks, a formalization may declare physical assertions as global Lean \code{axiom}s. Even without custom axioms, Mathlib totalizes partial mathematical operations: $a / 0 = 0$, $0^{-1} = 0$, $\sum'_n f(n) = 0$ whenever $f$ is not \code{Summable}, $\sqrt{x} = 0$ for $x < 0$, and $\log 0 = 0$. A theorem using unguarded division or \code{tsum} can compile with zero \code{sorry}s while silently collapsing to a trivial identity on the exact singular regime of physical interest.
+  \item \textbf{Motivated reasoning and \emph{summary drift}:} Because frontier LLMs have extensive pre-training exposure to physics debates (e.g., ``Strong~CP'' or ``cluster decomposition''), an agent reading a paper's abstract and narrative is prone to reverse-engineering defensive hypotheses that make a proof pass, and then describing the resulting theorem in prose as if it established the paper's full physical conclusion.
+  \item \textbf{Token-budget abandonment and lost partial work:} Non-trivial analytical proofs often exceed a single interactive agent session or exhaust a contributor's subscription quota, leading to discarded partial proofs and repeated dead-end tactics by subsequent contributors.
+  \item \textbf{Provenance drift and copyright constraints:} Formalizations often cite ``Eq.~(14) of Ref.~[3]'' without pinning an arXiv version or verifying line-level correspondence, while committing third-party arXiv \LaTeX{} bundles directly into a public Git repository violates redistribution norms.
+\end{enumerate}
+
+\textbf{LeanHEP} is designed specifically to solve these four problems. It is a provider-agnostic citizen-science platform in which physicists contribute using any AI agent with terminal access (Claude Code, Codex, Gemini CLI/Antigravity, Cursor, Aider, Copilot, etc.)---even utilizing spare or expiring subscription tokens---while a deterministic, zero-dependency Python CLI (\cli{./leanhep-cli}), Lean~4 kernel audits, and GitHub Actions workflows enforce end-to-end scientific rigor.
+
+% ============================================================================
+\section{System Overview and Trust Architecture}
+\label{sec:overview}
+
+LeanHEP is structured as a single self-contained Git repository organized into four architectural layers, illustrated in Figure~\ref{fig:architecture}. Every deterministic operation---InspireHEP querying, arXiv source hashing, \LaTeX{} indexing, blind review anonymization, junk-value linting, numerical fuzzing, \code{sorry} harvesting, CI verification, and scoreboard generation---is offloaded from the AI agent to \cli{./leanhep-cli} (implemented in \code{tools/leanhep/} using only the Python~3.10+ standard library).
+
+\begin{figure}[t]
+\centering
+\resizebox{0.96\linewidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.55cm and 0.6cm,
+  layer/.style 2 args={draw=#1, fill=#2, rounded corners=4pt, thick, inner sep=8pt, align=left, font=\small},
+  box/.style={draw=borderslate, fill=white, rounded corners=3pt, inner sep=4.5pt, align=center, font=\footnotesize, minimum height=1.15cm},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=borderslate}
+]
+% Layer 1: Literature
+\node[box, text width=3.3cm] (inspire) {\textbf{InspireHEP \& arXiv}\\Version-pinned e-prints\\(gitignored cache)};
+\node[box, text width=3.3cm, right=0.6cm of inspire] (lock) {\textbf{SHA-256 Locks}\\ \code{sources.lock.json}\\Line-hashed \code{claims.yaml}};
+\node[box, text width=3.3cm, right=0.6cm of lock] (slice) {\textbf{Indexed Slicing}\\ \cli{lit index} \&\\ \cli{lit slice --math-only}};
+
+\begin{scope}[on background layer]
+  \node[layer={borderblue}{boxblue}, fit=(inspire)(lock)(slice)] (L1) {};
+  \node[anchor=south west, font=\footnotesize\bfseries\color{borderblue}] at (L1.north west) {Layer 1: Literature \& Provenance};
+\end{scope}
+
+% Layer 2: Lean 4 Formalization
+\node[box, text width=3.3cm, below=1.15cm of inspire] (common) {\textbf{Common Primitives}\\ \code{Provenance.lean}\\ \code{Regime.lean}};
+\node[box, text width=3.3cm, right=0.6cm of common] (topics) {\textbf{Topic Formalizations}\\ \code{Defs/}, \code{Claims/},\\ \code{Extensions/}};
+\node[box, text width=3.3cm, right=0.6cm of topics] (audits) {\textbf{Lean Witnesses}\\ \code{Audits/R*.lean}\\ \code{Audits/ANOM*.lean}};
+
+\begin{scope}[on background layer]
+  \node[layer={borderteal}{boxteal}, fit=(common)(topics)(audits)] (L2) {};
+  \node[anchor=south west, font=\footnotesize\bfseries\color{borderteal}] at (L2.north west) {Layer 2: Lean 4 (\code{v4.37.0-rc1}) + Mathlib4 Kernel};
+\end{scope}
+
+% Layer 3: Agent & CLI Orchestration
+\node[box, text width=3.3cm, below=1.15cm of common] (agent) {\textbf{Any AI Agent}\\ \code{AGENTS.md} state machine\\Single-skill loading};
+\node[box, text width=3.3cm, right=0.6cm of agent] (cli) {\textbf{\cli{./leanhep-cli}}\\Tasks, checkpoints,\\ \code{review}, \code{audit lint/fuzz}};
+\node[box, text width=3.3cm, right=0.6cm of cli] (blind) {\textbf{Epistemic Firewall}\\Anonymized Stage~1\\Blind Math Subagent};
+
+\begin{scope}[on background layer]
+  \node[layer={borderamber}{boxamber}, fit=(agent)(cli)(blind)] (L3) {};
+  \node[anchor=south west, font=\footnotesize\bfseries\color{borderamber}] at (L3.north west) {Layer 3: Provider-Agnostic Orchestration \& Epistemic Firewall};
+\end{scope}
+
+% Layer 4: Governance, CI & Attribution
+\node[box, text width=3.3cm, below=1.15cm of agent] (ci) {\textbf{PR Verification CI}\\Admin guard, signatures,\\ \code{\#print axioms}, \LaTeX{}};
+\node[box, text width=3.3cm, right=0.6cm of ci] (harvest) {\textbf{Post-Merge Bot}\\ \code{harvest-sorrys},\\Issue sync, 48h leases};
+\node[box, text width=3.3cm, right=0.6cm of harvest] (score) {\textbf{Living Artifacts}\\Append-only \code{contributions/},\\ \code{REPORT.md}, \code{SCOREBOARD.md}};
+
+\begin{scope}[on background layer]
+  \node[layer={borderslate}{boxslate}, fit=(ci)(harvest)(score)] (L4) {};
+  \node[anchor=south west, font=\footnotesize\bfseries\color{borderslate}] at (L4.north west) {Layer 4: GitHub Governance, CI \& Signed Attribution};
+\end{scope}
+
+% Horizontal intra-layer arrows
+\draw[arr] (inspire) -- (lock);
+\draw[arr] (lock) -- (slice);
+\draw[arr] (common) -- (topics);
+\draw[arr] (topics) -- (audits);
+\draw[arr] (agent) -- (cli);
+\draw[arr] (cli) -- (blind);
+\draw[arr] (ci) -- (harvest);
+\draw[arr] (harvest) -- (score);
+
+% Clean inter-layer arrows (no crossing through boxes)
+\draw[arr] (lock) -- (topics);
+\draw[arr] (cli) -- (topics);
+\draw[arr] (blind) -- (audits);
+\draw[arr] (L1.east) -- ++(0.35,0) |- node[pos=0.25, right, font=\scriptsize, align=left]{math-only\\slice} (L3.east);
+\draw[arr] (L2.west) -- ++(-0.35,0) |- node[pos=0.25, left, font=\scriptsize, align=right]{PR diff\\\& Lean build} (L4.west);
+\end{tikzpicture}}
+\caption{Four-layer architecture of LeanHEP. Deterministic tasks are handled by \cli{./leanhep-cli} and GitHub Actions, freeing AI agents to focus on literature extraction, formal proofs, blind back-translations, and regime analysis while keeping kernel and provenance verification strictly outside the agent's control.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Repository Layout and Governance Boundaries}
+
+To allow open citizen-science participation while preventing task-queue manipulation, self-approved bounties, or verification bypasses, LeanHEP separates \emph{contributor-editable} scientific artifacts from \emph{admin-only} governance paths (Table~\ref{tab:layout}).
+
+\begin{table}[t]
+\centering
+\small
+\caption{Repository structure and three-layer access control boundaries.}
+\label{tab:layout}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{5.7cm} l >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Path} & \textbf{Access} & \textbf{Architectural Role} \\
+\midrule
+\code{AGENTS.md}, \code{skills/*/SKILL.md} & Repo & Universal agent state machine and 7 modular task playbooks. \\
+\code{LeanHEP/Common/} & Repo & Topic-agnostic \code{Provenance.lean} and \code{Regime.lean} scaffolding. \\
+\code{LeanHEP/Topics/<NS>/} & Contributor & Formal definitions, claims, proofs, extensions, and \code{Audits/} witnesses. \\
+\code{topics/<id>/literature/} & Contributor & \code{sources.lock.json} and extracted \code{claims.yaml} registries. \\
+\code{topics/<id>/\{checkpoints,reviews,}\\ \code{\ \ anomalies,notes\}/} & Contributor & Structured checkpoint logs, blind review records, and proposed anomalies. \\
+\code{contributions/YYYY-MM/*.json} & Contributor & Append-only signed contribution manifests (PR-actor verified). \\
+\midrule
+\code{config/\{admins,scoring\}.yaml} & Admin-only & Authorized topic administrators and multi-track point schedules. \\
+\code{topics/<id>/\{topic.yaml,}\\ \code{\ \ tasks/*.yaml\}} & Admin-only & Official research topic metadata and scored micro-task definitions. \\
+\code{tools/leanhep/}, \code{leanhep-cli}, \code{.github/} & Admin-only & Verification CLI, GitHub Actions CI workflows, and \code{CODEOWNERS}. \\
+\code{SCOREBOARD.md}, \code{scoreboard/}, \code{REPORT.md} & Bot / Admin & Automatically regenerated leaderboards and traceability matrices. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Admin-only paths are enforced at three independent layers: (i)~\cli{./leanhep-cli verify --pr-actor} fails any Pull Request modifying protected globs unless the PR author is listed in \code{config/admins.yaml}; (ii)~\code{.github/CODEOWNERS} is mechanically synced from \code{config/admins.yaml}; and (iii)~an automated Issue gatekeeper (\code{issue-claim-bot.yml}) strips the \code{leanhep-task} label and applies \code{needs-admin-approval} whenever a non-admin opens a \code{[TASK]} issue. Regular contributors can still propose new \texttt{hep-ph} topics or follow-up extensions via a dedicated GitHub Issue template (\code{extension\_proposal.yml}), earning 20~points if promoted by an admin.
+
+\subsection{Zero-Setup Provider-Agnostic Onboarding}
+
+A central goal for adoption among working phenomenologists is eliminating Lean~4 toolchain friction. Running \cli{./leanhep-cli onboard} automatically:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+  \item Installs \code{elan} and the pinned Lean~4 toolchain (\code{leanprover/lean4:v4.37.0-rc1}) if absent.
+  \item Fetches precompiled Mathlib4 \code{.olean} caches via \code{lake exe cache get} (typically 1--2 minutes instead of a multi-hour build from source).
+  \item Records the contributor's local session signature in gitignored \code{.leanhep/session.json}: GitHub username, normalized AI model identifier, reasoning effort tier (\code{minimal}, \code{low}, \code{medium}, \code{high}, \code{xhigh}, \code{max}, \code{ultra}, or \code{unknown}), and preferred token-budget tier (\code{micro}, \code{standard}, or \code{deep}).
+\end{enumerate}
+To preserve context-window efficiency across heterogeneous models, \code{AGENTS.md} enforces a \emph{single-skill loading} rule: an agent reads only the specific \code{skills/<track>/SKILL.md} matching its current step (\code{onboarding}, \code{literature-digestion}, \code{lean-formalization}, \code{adversarial-review}, \code{derivation-audit}, \code{checkpoint-and-submit}, or \code{topic-admin}).
+
+% ============================================================================
+\section{Literature Provenance and Physics-First Formalization}
+\label{sec:provenance}
+
+\subsection{Version-Pinned arXiv Provenance Without Redistributing \LaTeX{}}
+
+For a formalization to be useful to the \texttt{hep-ph} community, every Lean definition and theorem must trace cleanly back to the exact equations and assumptions in the literature---yet committing downloaded arXiv source bundles to Git would bloat history and raise copyright issues. LeanHEP resolves this tension through a \emph{gitignored source cache + cryptographic lockfile} pattern:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{InspireHEP \& arXiv pinning (\cli{lit fetch}):} Given an arXiv ID or InspireHEP \code{texkey}, \cli{./leanhep-cli} queries the InspireHEP literature REST API for canonical metadata (\code{inspire\_key}, \code{recid}, Bib\TeX{}, citation count) and the arXiv Atom API to pin the exact version (e.g., \code{2205.15093v1}). The e-print tarball or gzipped \code{.tex} file is unpacked into gitignored \code{.leanhep/cache/latex/<topic>/<texkey>/} with path-traversal guards.
+  \item \textbf{Lockfile and line-range hashing:} Only cryptographic metadata---the bundle SHA-256 and per-file SHA-256 digests and normalized line counts---are committed to \fpath{topics/<topic>/literature/sources.lock.json}. Any contributor or CI runner executes \cli{./leanhep-cli lit sync} to recreate a byte-identical local \LaTeX{} tree.
+  \item \textbf{Deterministic indexing and recording:} Rather than letting an LLM grep raw \LaTeX{} blindly, \cli{lit index} outputs a 1-based structural index of sections, display-equation environments (\code{\textbackslash label\{...\}}), and assumption/limit prose cues. Recording an artifact via \cli{lit record} extracts the exact inclusive line range, computes its snippet SHA-256 digest, and writes an entry into \code{claims.yaml} typed as one of six artifact kinds: \code{EQ} (equation), \code{ASSUMP} (explicit or implicit physical assumption), \code{LIMIT} (validity regime), \code{DEF} (definition), \code{CLAIM} (physics claim), or \code{EXT} (extension beyond the paper).
+  \item \textbf{CI verification (\cli{lit verify --require-source}):} CI automatically downloads the locked arXiv sources and checks that every recorded snippet SHA-256 still matches the exact pinned \LaTeX{} lines, guaranteeing that citations cannot drift or be fabricated.
+\end{itemize}
+
+\subsection{Explicit Physical Assumptions and the ``No Global Axioms'' Rule}
+
+A defining convention of LeanHEP is that \textbf{physical assumptions and validity limits may never be declared as global Lean \code{axiom}s}. In \code{lakefile.toml}, both \code{autoImplicit} and \code{relaxedAutoImplicit} are disabled so that no undeclared type variable can silently weaken a statement. Every physical premise must appear explicitly as a Lean \code{structure} field or theorem hypothesis linked to its extracted \code{ASSUMP-*} and \code{LIMIT-*} registry identifiers.
+
+In CI, \cli{./leanhep-cli verify} invokes the Lean~4 kernel via \code{\#print axioms} on every target declaration and rejects any proof depending on \code{sorryAx} or any axiom outside Lean/Mathlib's three standard foundational axioms:
+\begin{equation}
+  \mathcal{A}_{\mathrm{allowed}} = \{\code{propext},\; \code{Classical.choice},\; \code{Quot.sound}\}.
+\end{equation}
+Furthermore, \code{LeanHEP/Common/Provenance.lean} defines machine-readable structures (\code{LaTeXRef}, \code{ContributionSignature}, \code{ProvenanceRecord}) embedded directly inside Lean modules so that \cli{./leanhep-cli report} can synthesize a live \LaTeX{}-to-Lean traceability matrix (\code{REPORT.md}) mapping every equation, assumption, and validity limit to exact Lean file line numbers and verification status badges (\code{extracted}, \code{encoded\_as\_hypothesis}, \code{defined}, \code{statement\_ready}, \code{checkpointed}, \code{partially\_proved}, \code{proved}, \code{audited}, \code{extended}).
+
+\subsection{Topic-Agnostic Regime and Order-of-Limits Scaffolding}
+
+Because order-of-limits subtleties recur across quantum field theory and phenomenology (IR/UV cutoffs, thermodynamic limits, large-$N_c$, zero-mass limits), \code{LeanHEP/Common/Regime.lean} provides reusable filter-based predicates using Mathlib's \code{Filter.Tendsto}. In particular, sequential limits $\lim_{l_1}\lim_{l_2} f(x,y) = a$ are formalized via \code{IteratedLimit} without requiring the inner limit function $g(x)$ to exist outside the asymptotic filter $l_1$:
+
+\begin{lstlisting}[caption={Filter-based sequential limit predicates in \code{LeanHEP/Common/Regime.lean} (simplified ASCII rendering of Unicode notation) and an explicit physical model bundle from \code{LeanHEP/Topics/StrongCP/Defs/SectorPartition.lean}.},label={lst:regime}]
+def IteratedLimit {a b g : Type*} [TopologicalSpace g]
+    (f : a -> b -> g) (l1 : Filter a) (l2 : Filter b) (lim : g) : Prop :=
+  exists h : a -> g,
+    (forall^f x in l1, Filter.Tendsto (fun y => f x y) l2 (nhds (h x))) /\
+    Filter.Tendsto h l1 (nhds lim)
+
+def LimitsDisagree {a b g : Type*} [TopologicalSpace g]
+    (f : a -> b -> g) (l1 : Filter a) (l2 : Filter b) : Prop :=
+  exists a12 a21 : g, a12 != a21 /\
+    IteratedLimit f l1 l2 a12 /\ IteratedLimit (fun y x => f x y) l2 l1 a21
+
+structure PhaseFactorizedSectorModel where
+  g : Z_set -> R_set -> R_set                      -- real sector weight g_tilde_{Delta n}(Omega)
+  g_neg : forall (n : Z_set) (Omega : R_set), g (-n) Omega = g n Omega
+
+structure UniformSectorRatioAsymptotic (M : PhaseFactorizedSectorModel) : Prop where
+  g0_eventually_ne_zero : forall^f Omega in Filter.atTop, M.g 0 Omega != 0
+  ratio_tendsto_one : forall n : Z_set,
+    Filter.Tendsto (fun Omega => M.g n Omega / M.g 0 Omega) Filter.atTop (nhds 1)
+\end{lstlisting}
+
+Notice how this pattern separates physical modeling from mathematical deduction: the \code{PhaseFactorizedSectorModel} structure captures the Atiyah--Singer phase factorization $Z_{\Delta n}(\Omega) = e^{i \Delta n \bar\theta} \tilde{g}_{\Delta n}(\Omega)$ and parity invariance (\code{Ai:2022htq\#EQ-01}), while \code{UniformSectorRatioAsymptotic} explicitly isolates the large-volume ratio property $\lim_{\Omega\to\infty}\tilde{g}_n(\Omega)/\tilde{g}_0(\Omega)=1$ (\code{Ai:2022htq\#ASSUMP-02}). Any theorem proved from these structures carries its exact physical assumptions in its type signature, and counterexamples can be constructed by instantiating or relaxing individual fields.
+
+% ============================================================================
+\section{Micro-Task Lifecycle, Token-Budget Resilience, and Multi-Track Scoring}
+\label{sec:lifecycle}
+
+\subsection{Bite-Sized Micro-Tasks and 48-Hour Soft Leases}
+
+Research topics are partitioned by administrators into bite-sized micro-tasks sized to 10--30 minutes of interactive work (approximately 5k--25k output tokens, labeled \code{micro}, \code{standard}, or \code{deep}). Each task is stored as a declarative YAML specification under \code{topics/<topic>/tasks/<TASK\_ID>.yaml} and synchronized to a GitHub Issue (\cli{admin sync-issues}).
+
+To prevent contributors from colliding on the same proof without creating permanent locks, \cli{./leanhep-cli tasks claim <TASK\_ID>} posts a structured \code{/claim} comment on the linked GitHub Issue. The workflow \code{issue-claim-bot.yml} applies the \code{status:claimed} label with a \textbf{48-hour soft lease} that automatically extends on checkpoint PRs and is automatically expired by a 6-hourly cron sweep if abandoned.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  st/.style={draw=borderblue, fill=boxblue, rounded corners=4pt, thick, minimum width=2.6cm, minimum height=0.95cm, align=center, font=\footnotesize\bfseries},
+  st2/.style={draw=borderteal, fill=boxteal, rounded corners=4pt, thick, minimum width=2.6cm, minimum height=0.95cm, align=center, font=\footnotesize\bfseries},
+  st3/.style={draw=borderamber, fill=boxamber, rounded corners=4pt, thick, minimum width=2.6cm, minimum height=0.95cm, align=center, font=\footnotesize\bfseries},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, color=borderslate},
+  lbl/.style={font=\scriptsize, align=center, inner sep=2pt}
+]
+\node[st] (open) {open\\(\code{T...})};
+\node[st, right=1.65cm of open] (claimed) {claimed\\(48h soft lease)};
+\node[st, right=1.65cm of claimed] (pend) {pending\_review\\(spawns \code{R...})};
+\node[st2, right=1.85cm of pend] (done) {completed\\(audited)};
+
+\node[st3, below=1.45cm of open] (decomp) {decomposed\\(2--6 child \code{T...a,b})};
+\node[st3, below=1.45cm of claimed] (ckpt) {checkpointed\\(logged dead-ends)};
+\node[st3, below=1.45cm of pend] (fix) {needs\_fix\\(spawns \code{F...})};
+\node[st2, below=1.45cm of done] (audit) {post-review \code{D...}\\ \& \code{ANOM-...}};
+
+% Top row transitions
+\draw[arr] (open.east) -- node[lbl, above]{\cli{claim}} (claimed.west);
+\draw[arr] (claimed.north west) to[bend right=24] node[lbl, above]{48h expiry / \code{/release}} (open.north east);
+\draw[arr] (claimed.east) -- node[lbl, above]{\cli{submit}} (pend.west);
+\draw[arr] (pend.east) -- node[lbl, above]{\code{certified}} (done.west);
+
+% Checkpointing & decomposition loop
+\draw[arr] ([xshift=0.25cm]claimed.south) -- node[lbl, right]{\cli{checkpoint}} ([xshift=0.25cm]ckpt.north);
+\draw[arr] ([xshift=-0.25cm]ckpt.north) -- node[lbl, left]{\cli{resume}} ([xshift=-0.25cm]claimed.south);
+\draw[arr] (ckpt.west) -- node[lbl, above=2pt, fill=white, inner sep=1pt]{\code{harvest-sorrys}} (decomp.east);
+\coordinate (botL) at ($(decomp.south)+(0,-0.55)$);
+\coordinate (botR) at ($(audit.east)+(1.35,0)$);
+\coordinate (botCorner) at (botR |- botL);
+\draw[arr] (decomp.south) -- (botL) -- node[lbl, below]{all children completed + \code{\#print axioms} (\code{0 sorryAx})} (botCorner) |- (done.east);
+
+% Fault / fix / re-review cycle & retrospective audit
+\draw[arr] (pend.south) -- node[lbl, left]{\code{fault\_found}} (fix.north);
+\draw[arr] (fix.north east) -- node[lbl, sloped, above]{\code{F...} + \code{R-F...} certified} (done.south west);
+\draw[arr] (done.south) -- node[lbl, right, align=left]{retrospective\\ \cli{audit lint/fuzz}} (audit.north);
+\end{tikzpicture}}
+\caption{Micro-task state machine enforced by \cli{./leanhep-cli} and GitHub Actions. Every merged work task enters \code{pending\_review} and spawns a blind review task (\code{R...}); caught faults spawn fix tasks (\code{F...}) that must themselves pass independent review (\code{R-F...}). Completed tasks remain eligible for non-destructive post-review regime audits (\code{D...}) and anomaly discovery (\code{ANOM-...}).}
+\label{fig:lifecycle}
+\end{figure}
+
+\subsection{3-Strike Checkpointing and Automatic \code{sorry} Harvesting}
+
+To ensure contributors never lose partial progress when hitting token limits or difficult subgoals, \code{AGENTS.md} prescribes a \textbf{3-strike rule}: during iteration, agents check single Lean files via \cli{lake env lean <file>} (2--5\,s) rather than full workspace builds; if a subgoal fails after three distinct tactic strategies or tokens run low, the agent factors the unfinished step into a named helper lemma with \code{sorry}, verifies compilation, and runs:
+\begin{quote}\small
+\cli{./leanhep-cli checkpoint <TASK\_ID> --summary "..." --dead-end "..." --open-pr}
+\end{quote}
+Checkpoints record structured \code{failed\_approaches} in \code{topics/<topic>/checkpoints/}, which \cli{./leanhep-cli tasks resume} displays prominently so future sessions avoid repeating dead-end tactics.
+
+When PRs merge to \code{main}, \code{update-scoreboard.yml} automatically runs \cli{./leanhep-cli admin harvest-sorrys --sync-issues}, automating three lifecycle transitions with built-in anti-farming safeguards:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Statement $\to$ Proof spawning:} Every \code{sorry}-stubbed theorem in a newly completed \code{statement} task spawns an official \code{track: proof} micro-task and GitHub Issue.
+  \item \textbf{Parallel sub-lemma decomposition:} If a checkpointed \code{proof} or \code{extension} task has eliminated direct \code{sorry}s from its target theorem body and reduced the theorem's \emph{transitive local dependency cone} to $2 \le k \le 6$ independent helper \code{sorry} lemmas (at decomposition depth $\le 2$), \code{harvest-sorrys} marks the parent \code{decomposed} and spawns parallel child tasks (\code{T001-05a}, \code{T001-05b}, \dots). Single-\code{sorry} checkpoints deliberately do \emph{not} split, preventing 1-to-1 wrapper farming, and dead-code \code{sorry}s outside the dependency cone are ignored.
+  \item \textbf{Parent auto-completion:} Once all child sub-lemma tasks complete, \code{harvest-sorrys} compiles the target file, verifies \code{\#print axioms} (\code{0 sorryAx}) on the parent theorem, and auto-completes the parent task.
+\end{enumerate}
+
+\subsection{Seven Scored Tracks and Signed Attribution}
+
+Every contribution appends an immutable JSON manifest under \code{contributions/YYYY-MM/} signed with the contributor's GitHub handle (cross-checked against \code{github.actor} in CI), AI model identifier, and reasoning effort tier. \cli{./leanhep-cli scoreboard} deterministically compiles \code{SCOREBOARD.md} and \code{scoreboard/summary.json} into dual leaderboards---both \emph{by Citizen Scientist} and \emph{by AI Model \& Reasoning Effort}---creating an empirical benchmark of model capabilities on \texttt{hep-ph} formalization. Table~\ref{tab:tracks} summarizes the seven tracks defined in \code{config/scoring.yaml}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Multi-track citizen-science scoring schedule (\code{config/scoring.yaml}). Approved non-admin topic/extension proposal issues separately award 20~points.}
+\label{tab:tracks}
+\begin{tabularx}{\textwidth}{@{}l X c@{}}
+\toprule
+\textbf{Track} & \textbf{Scientific Deliverable \& Verification Gate} & \textbf{Points} \\
+\midrule
+\code{literature} & InspireHEP + version-pinned arXiv extraction of \code{EQ}/\code{ASSUMP}/\code{LIMIT}/\code{CLAIM} with verified line SHA-256 hashes (10 base + 2/item). & 10--25 \\
+\code{statement} & Type-checked Lean~4 \code{structure}s, \code{def}s, and theorem statements linked to literature IDs. & 20 \\
+\code{checkpoint} & Compilable partial proof decomposition ($\ge 1$ helper or subgoal reduction) + documented dead-ends (capped at 2 scored per user/task). & 15 \\
+\code{proof} & Kernel-verified proof (\code{0 sorryAx}, no custom global axioms). Variant points: 35 from checkpoint, 25 split sub-lemma, 20 fix (\code{F...}). & 50 \\
+\code{extension} & Beyond-the-paper formalization: solvable toy models, sharper classifications, or counterexamples to dropped limits (25 for fix \code{F...}). & 60 \\
+\code{review} & Independent blind two-stage audit (distinct user + distinct exact model): Stage-1 SHA-256 lock + compiling Lean witness. & 15 / 40$^\dagger$ \\
+\code{audit} & Post-review regime/derivation audit (junk-value linting, root-of-unity numerical fuzzing); approved \code{ANOM-*} adds discovery bounty. & 20 (+25) \\
+\bottomrule
+\multicolumn{3}{@{}l@{}}{\footnotesize $^\dagger$15~pts for \code{certified}; 40~pts for verified \code{fault\_found} (incentivizing adversarial scrutiny over rubber-stamping).}
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Epistemic Firewalls: Blind Review and Regime Auditing}
+\label{sec:epistemic}
+
+Lean's kernel guarantees \emph{logical soundness}: a theorem whose \code{\#print axioms} output lies in $\mathcal{A}_{\mathrm{allowed}}$ is a valid deduction from its stated hypotheses. In physics, however, logical soundness is only half the battle. A formalization can still fail scientifically if (a)~its theorem statement is weaker than the prose summary advertised to physicists, (b)~its hypotheses are vacuous or fail on a physically dense parameter set, or (c)~totalized Mathlib operators mask division by zero or divergent series. LeanHEP combats these failure modes through two complementary mechanisms.
+
+\subsection{Two-Stage Anonymized Blind Adversarial Review (\code{track: review})}
+
+Every merged \code{literature}, \code{statement}, \code{proof}, or \code{extension} PR transitions its task to \code{pending\_review} and automatically spawns an independent review task (\code{R...}). Certification is gated by four hard constraints enforced in \cli{./leanhep-cli verify}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Dual independence:} The reviewer must have both a \emph{different GitHub username} and a \emph{different normalized exact AI model} from every contributor who authored or checkpointed the target task (different models within the same provider family are permitted, e.g., Sonnet vs.\ Opus, or Astra vs.\ Sol). Even repository admins are strictly barred from self-reviewing.
+  \item \textbf{Stage-1 blind anonymization (\cli{review prepare --stage 1 --anonymize}):} Before the reviewer is permitted to see the task title, PR summary, docstrings, \code{ProvenanceRecord}s, or \code{claims.yaml} status badges, the CLI strips all comments, strings, and provenance blocks from the target Lean file \emph{and} transitively collects referenced upstream definitions. With \code{--anonymize}, domain- and physics-revealing identifiers (namespaces, structures, fields, functions, theorems, and variables such as $\theta$\code{bar}, \code{f\_pi}, \code{m\_u}) are deterministically renamed to neutral mathematical tokens (\code{BlindContext}, \code{Struct\_1}, \code{Fn\_1}, \code{Thm\_1}, \code{field\_1}, $\alpha$\code{\_param}), while leaving Lean keywords and Mathlib symbols (\code{Filter.Tendsto}, \code{Complex.exp}, \code{Real.cos}) intact. This anonymized packet is designed to be handed to a fresh, context-isolated \emph{Blind Math Worker subagent}, neutralizing pre-training physics priors and motivated reasoning.
+  \item \textbf{Cryptographic Stage-1 lock (\cli{review lock-stage1}):} The reviewer records the strongest mathematical statement actually justified by the stripped Stage-1 types alone. The CLI computes \code{stage1\_sha256} and records \code{stage1\_locked\_at} locally \emph{before} \cli{review prepare --stage 2} unlocks the public prose summaries and \code{claims.yaml} records (timestamped \code{stage2\_unlocked\_at}). CI rejects any review PR whose submitted \code{blind\_backtranslation} fails to match \code{stage1\_sha256} or whose lock timestamp postdates Stage-2 reveal.
+  \item \textbf{Compiling Lean witness (\code{Audits/R*.lean}):} For all Lean tracks, the reviewer must submit a compiling, \code{sorry}-free Lean witness file proving either nontrivial instantiation / edge-case checks (\code{certified}) or a concrete counterexample / scope gap (\code{fault\_found}). Faults are classified into seven explicit categories: \code{summary\_drift}, \code{overclaimed\_status}, \code{division\_by\_zero}, \code{missing\_hypothesis}, \code{vacuous\_assumption}, \code{formula\_mismatch}, and \code{other}.
+\end{enumerate}
+
+When a review returns \code{fault\_found}, \code{harvest-sorrys} transitions the target task to \code{needs\_fix} and spawns a fix task (\code{F...}), whose merged repair must in turn pass an independent re-review (\code{R-F...}) before the original claim can be certified. Notably, the scoring schedule awards 40~points for a verified fault versus 15~points for certification (Table~\ref{tab:tracks}), aligning contributor incentives with genuine adversarial scrutiny.
+
+\subsection{Post-Review Regime Audits, Junk-Value Linting, and Numerical Grid Fuzzing}
+
+A review certifies that a Lean module is faithful to its stated scope, yet a paper-level derivation may still hide an interesting physical singularity \emph{outside} a theorem's defensive preconditions (e.g., an innocent-looking hypothesis $h_{\mathrm{phase}} : \sum_{|n|\le N} e^{i n \bar\theta} \ne 0$). To encourage deep phenomenological interrogation even on tasks that have already passed review (\code{status: completed})---without revoking prior contributor credit---LeanHEP provides \code{track: audit} (\code{D...} tasks) backed by two automated CLI diagnostics in \code{tools/leanhep/audit.py}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Mathlib junk-value and defensive-precondition linter (\cli{audit lint}):} Scans Lean files (including completed tasks) for four totalization hazard classes---division/inversion (\code{/}, ${}^{-1}$), unconditional infinite sums ($\sum'$, \code{tsum}), classical limits (\code{limUnder}, \code{limsSup}, \code{limsInf}), and domain-truncated real/complex functions (\code{Real.sqrt}, \code{Real.log}, \code{Complex.log}, \code{Complex.arg})---and extracts every hypothesis binder \code{(h... : T)}, prompting the auditor to classify its failure locus in the paper's physical parameter space as (a)~empty, (b)~isolated/finite, or (c)~an infinite/dense submanifold.
+  \item \textbf{Pure-stdlib numerical ``fuzz-first'' grid probe (\cli{audit fuzz}):} Deterministically evaluates candidate analytic ratios $\text{num}(\theta, N, x) / \text{den}(\theta, N, x)$ across rational angles $\theta = 2\pi p / q$ (e.g., $q \in \{1,2,3,4,6\}$), finite cutoffs $N = 1,\dots,N_{\max}$, and large volumes $x \in \{25, 100, 400\}$. For topological-sector and lattice models involving modified Bessel functions $I_n(x)$, the CLI ships an overflow-free exponentially scaled quadrature implementation of $e^{-|x|} I_n(x) = \frac{1}{\pi}\int_0^\pi e^{x\cos t - |x|}\cos(nt)\,dt$ achieving $\sim 10^{-14}$ accuracy even at $x = 10^5$. The fuzzer automatically flags recurring near-zero denominators ($|\text{den}| < 10^{-10}$), cutoff-dependent oscillations, and $\theta$-dependence across convergent angles.
+  \item \textbf{Paper-Anomaly Discovery Pipeline (\code{ANOM-NNN-XX}):} Whenever a reviewer or auditor uncovers a genuine paper-level gap, typo, or unmodeled singular regime, they submit a structured YAML record under \fpath{topics/<topic>/anomalies/} (\code{status: proposed}) categorized as \code{precondition\_failure\_locus}, \code{derivation\_gap}, \code{oscillating\_limit}, \code{missing\_offset\_or\_regime}, \code{junk\_value\_hazard}, or \code{paper\_ambiguity}. CI blocks non-admins from self-approving anomalies; upon admin approval (\cli{admin approve-anomaly}), the discoverer earns a \textbf{+25~pt Discovery Bounty} and an official follow-up extension task is automatically spawned.
+\end{itemize}
+
+% ============================================================================
+\section{Continuous Integration and Verification Guarantees}
+\label{sec:ci}
+
+All trust guarantees are enforced automatically on every Pull Request by \fpath{.github/workflows/verify-pr.yml}, which executes:
+\begin{quote}\footnotesize
+\cli{./leanhep-cli verify --pr-actor <author> --base-ref origin/main --require-latex-source}
+\end{quote}
+This single verification entrypoint enforces six gates:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Admin path guardrails:} Rejects edits to protected paths (\code{config/}, \code{tools/}, \code{.github/}, \code{topics/*/tasks/}, \code{SCOREBOARD.md}) by non-admins.
+  \item \textbf{Signature anti-spoofing:} Verifies that every added manifest in \code{contributions/}, review in \code{reviews/}, and anomaly in \code{anomalies/} matches the authenticated GitHub PR author and records a valid model/effort tuple.
+  \item \textbf{Review \& anomaly integrity:} Enforces dual author/model independence, checks \code{stage1\_sha256} and Stage-1/Stage-2 timestamp ordering, compiles every review \code{witness\_file} and verifies it contains at least one \code{sorry}-free theorem/lemma, and forbids setting \code{formalization\_status: audited} in \code{claims.yaml} without an existing \code{certified} review record.
+  \item \textbf{Cryptographic \LaTeX{} verification:} Downloads locked arXiv e-prints and checks byte-exact snippet SHA-256 digests for every literature item.
+  \item \textbf{Full Lean compilation + un-imported module trap:} Runs \code{lake build} with cached Mathlib4 \code{.olean} artifacts and additionally invokes \code{discover\_unbuilt\_lean\_files()} to detect and compile any \code{.lean} file under \code{LeanHEP/} that was omitted from root imports (closing a common CI blind spot where standalone files silently skip type-checking).
+  \item \textbf{Kernel axiom audit:} Runs \code{\#print axioms} via \code{lake env lean --stdin} on every declaration targeted by completed \code{proof} or \code{extension} submissions in the PR diff, failing on \code{sorryAx} or any axiom outside $\mathcal{A}_{\mathrm{allowed}}$.
+\end{enumerate}
+Upon merge to \code{main}, \code{update-scoreboard.yml} checks whether Lean is needed (installing \code{elan} only if \code{decomposed} or checkpointed proof tasks require kernel verification), runs \cli{admin harvest-sorrys --sync-issues}, regenerates \code{REPORT.md} and \code{SCOREBOARD.md}, and commits the updated artifacts with \code{[skip ci]}.
+
+% ============================================================================
+\section{Pilot Case Study: Order of Limits in the Strong~CP Problem}
+\label{sec:casestudy}
+
+To validate the architecture on an active, mathematically subtle \texttt{hep-ph} research program, LeanHEP launched its first topic (\code{001-strong-cp-garbrecht-tamarit}) examining five papers by Wen-Yuan Ai, Juan~S.\ Cruz, Bj\"orn Garbrecht, and Carlos Tamarit~\cite{Ai:2020ptm,Ai:2022htq,Ai:2024vfa,Ai:2024cnp,Ai:2025quf} on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in the Strong~CP problem.
+
+\subsection{Empirical Deployment Metrics}
+
+Within six days of launch (December~13--18, 2026), three citizen-scientist physicists operating nine distinct AI models (across 19 model/effort configurations, including GPT, Claude, Gemini, Mistral, DeepSeek, and Muse families) produced the verified corpus summarized in Table~\ref{tab:pilot}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Empirical deployment snapshot of LeanHEP Topic~001 (\code{001-strong-cp-garbrecht-tamarit}) as of 2026-12-18T23:01Z (\code{scoreboard/summary.json} and \code{REPORT.md}).}
+\label{tab:pilot}
+\begin{tabular}{@{}l r@{\qquad\qquad} l r@{}}
+\toprule
+\textbf{Corpus / Activity Metric} & \textbf{Count} & \textbf{Verification / Audit Metric} & \textbf{Count} \\
+\midrule
+Locked InspireHEP / arXiv papers & 5 & Signed contributions merged & 182 \\
+Extracted equations (\code{EQ}) & 54 & Active physicists / distinct AI models & 3 / 9 \\
+Explicit assumptions (\code{ASSUMP}) & 28 & Micro-tasks audited \& completed & 168 / 193 \\
+Validity limits (\code{LIMIT}) & 19 & Independent blind reviews completed & 86 \\
+Lean~4 source files / total LOC & 154 / 51{,}650 & Reviews \code{certified} vs.\ \code{fault\_found} & 76 / 10 \\
+Formal theorems \& lemmas & 2{,}391 & Faults categorized as \code{summary\_drift} & 10 / 10 \\
+Definitions / structures & 737 / 20 & Approved paper anomalies (\code{ANOM-*}) & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Empirical Lesson 1: Why the Epistemic Firewall Matters}
+
+A striking empirical finding from the 86 independent blind reviews is the fault distribution: \textbf{every single one of the 10 \code{fault\_found} verdicts was classified as \code{summary\_drift}} (with zero kernel soundness failures and zero custom axioms). Typical faults caught by Stage-1 blind back-translation included:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item Public summaries claiming a classification for \emph{Lebesgue}-measurable weights when the Lean theorems actually required \emph{Borel} measurability (\code{R001-80}, subsequently upgraded to Lebesgue measurability via Steinhaus's theorem in \code{F001-80}).
+  \item Prose stating ``bounded lattice operators only'' when the winding-line operators were purely algebraic maps $\mathbb{Z}\to\mathbb{C}$ with boundedness proved only on finite rings, or omitting the $v \ne 0$ guard in joint eigenvector angle-locking statements (\code{R001-77}, fixed in \code{F001-77}).
+  \item Overstating threshold sharpness or omitting fixed-window positivity hypotheses $a \le 0 \le b$, $a \ne b$ in joint $(N,\beta)$ quantum-rotor scaling laws (\code{R001-72}, \code{R001-79}).
+\end{itemize}
+This confirms the core thesis of LeanHEP's review design: once the Lean~4 kernel eliminates deductive errors, \emph{prose-to-type overclaiming} becomes the dominant failure mode of AI-assisted formalization---and two-stage anonymized back-translation catches it systematically.
+
+\subsection{Empirical Lesson 2: Genuine \texttt{hep-ph} Insights from Regime Audits}
+
+Rather than merely reproducing published equations, the combination of explicit hypothesis structures, junk-value linting, and numerical root-of-unity fuzzing uncovered \textbf{10 approved paper-level anomalies} (\code{ANOM-001-01} through \code{ANOM-001-10}), each spawning follow-up formalization tasks. Representative examples illustrate the range of physics and mathematical findings:
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Dense odd-root-of-unity failure loci (\code{ANOM-001-01}, \code{ANOM-001-04}):} Auditing the defensive non-vanishing hypothesis $h_{\mathrm{phase}}: S_N(\theta) = \sum_{|n|\le N} e^{i n \theta} \ne 0$ in \code{T001-08} revealed that $S_N(\theta) = 0$ if and only if $\theta = 2\pi p/q$ with odd $q \ge 3$ and $N \equiv (q-1)/2 \pmod q$---a dense set of angles with infinitely many cutoffs. On this entire locus, the derivative Bessel ratio $\sum e^{in\theta} I_n'(x) / \sum e^{in\theta} I_n(x)$ still converges to $1$ via its nonzero subleading $O(1/x)$ term, whereas the shifted ratio $\sum e^{in\theta} I_{n+1}(x) / \sum e^{in\theta} I_n(x)$ jumps to $1 - 2i\tan(\theta/2) \ne 1$, preventing the volume-first iterated limit from existing. Similarly, in the quantum rotor model (\code{Ai:2025quf\#EQ-02}), the fixed-cutoff connected susceptibility diverges linearly in $\beta$ on this dense locus instead of vanishing.
+  \item \textbf{Paper typos, discontinuities, and sign ambiguities (\code{ANOM-001-03}, \code{ANOM-001-05}):} Line-by-line formalization flagged a $0/0$ discontinuity at the Dashen point in the large-$|\lambda|$ stationarity formula, a missing square on $m_{\eta'}^2$ in a printed claim, and an inconsistent relative sign in the printed large-$N_c$ effective Lagrangian relative to the paper's own $U$-matrix convention.
+  \item \textbf{Implicit normalization and cutoff-scheme dependence (\code{ANOM-001-06}, \code{ANOM-001-08}, \code{ANOM-001-09}):} Formalizing subvolume convolution proved that the zero-volume boundary normalization $\tilde{g}_{\Delta n}(0) = \delta_{\Delta n,0}$ does not follow from convolution alone, and separated independent vs.\ total charge cutoffs in cluster-decomposition sums.
+  \item \textbf{Moving partition zeros and non-uniformity at $\theta = \pi$ (\code{ANOM-001-10}):} In the finite Bessel model at $\theta = \pi$, even though the strict phase sum is always $(-1)^M \ne 0$, the finite-volume denominator $D_M(x) = \sum_{|n|\le M}(-1)^n I_n(x)$ possesses a unique simple positive zero $a_M$ for every odd $M$ that escapes to infinity as $M\to\infty$. Consequently, although the two iterated limits give $-1$ and $+1$, \emph{every real number} is attained as a joint $(M,x)$ cluster value at nonzero denominators, exposing a sharp failure of uniformity in the cutoff.
+\end{itemize}
+
+% ============================================================================
+\section{Discussion, Limitations, and Roadmap}
+\label{sec:discussion}
+
+\subsection{Value Proposition for the \texttt{hep-ph} Community}
+
+LeanHEP demonstrates a practical blueprint for bringing machine-checked rigor to theoretical phenomenology without requiring every physicist to become a full-time Lean expert:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Turning contentious debates into explicit assumption graphs:} Instead of arguing informally over whether a paper ``implicitly assumes'' cluster decomposition or uniform convergence, LeanHEP turns each premise into a named, provenance-linked hypothesis field whose necessity can be tested with exact toy models and counterexamples.
+  \item \textbf{Pooling heterogeneous AI budgets:} Micro-task sizing, checkpointing, and cross-model review let a distributed collaboration combine small daily token allowances from multiple commercial and open-weight models into a unified, kernel-verified library.
+  \item \textbf{Living, auditable reviews:} \code{REPORT.md} provides an always-current table linking every arXiv equation line to its Lean proofs, audit witnesses, and known regime anomalies.
+\end{enumerate}
+
+\subsection{Current Limitations and Honest Caveats}
+
+Several architectural and mathematical boundaries remain important to state clearly:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Continuum QFT vs.\ rigorous reductions:} Mathlib4 does not yet contain constructive non-Abelian Yang--Mills path integrals in four dimensions. LeanHEP therefore formalizes the \emph{exact mathematical arguments actually deployed in \texttt{hep-ph} papers}---finite-volume sector partition sums, modified Bessel asymptotics, 1D quantum rotors, lattice transfer matrices, Sobolev/Bloch-Floquet spectral domains, cluster-decomposition functional equations, and effective Lagrangians---while explicitly scoping each claim away from unproven continuum QFT existence.
+  \item \textbf{Transitive dependency independence:} While CI enforces strict author and model independence on every individual task--review pair, in a small contributor pool a reviewer may have previously authored an upstream dependency or literature extraction imported by the reviewed module. In Topic~001, reviewers transparently document such transitive overlaps in their review summaries; scaling the contributor base naturally strengthens full dependency-chain independence.
+  \item \textbf{Stage-1 anonymization boundaries:} Syntactic identifier anonymization suppresses obvious domain keywords, yet sufficiently distinctive mathematical formulas (e.g., Bessel ratios or $\theta$-periodicity) may still hint at a physical context to advanced models. Pairing anonymization with mandatory Lean witnesses and numerical fuzzing mitigates residual prior bias.
+\end{itemize}
+
+\subsection{Extending LeanHEP to New \texttt{hep-ph} Topics}
+
+Launching a new research topic requires only a single admin command (\cli{./leanhep-cli admin add-topic --arxiv ... --fetch-sources --seed-wave1}), which resolves InspireHEP records, locks arXiv \LaTeX{} hashes, scaffolds the Lean namespace, and generates Wave-1 literature digestion micro-tasks. Natural future targets across \texttt{hep-ph} include SMEFT/LEFT operator-basis redundancies and matching identities, renormalization-group fixed-point and positivity/unitarity bounds, thermal field theory resummation limits, and cosmological phase-transition bounce existence/uniqueness arguments. Any physicist can propose a new topic or extension via the repository's GitHub Issue proposal template, turning collaborative phenomenology into a cumulative, machine-verified scientific record.
+
+% ============================================================================
+\begin{thebibliography}{9}
+
+\bibitem{Moura2021Lean4}
+L.~de~Moura and S.~Ullrich,
+\textit{The Lean~4 Theorem Prover and Programming Language},
+in \textit{Automated Deduction -- CADE~28}, LNCS~12699, pp.~625--635 (Springer, 2021).
+
+\bibitem{Mathlib2020}
+The mathlib Community,
+\textit{The Lean Mathematical Library},
+in \textit{Proc.\ 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, pp.~367--381 (2020),
+\href{https://arxiv.org/abs/1910.09336}{arXiv:1910.09336}.
+
+\bibitem{Ai:2020ptm}
+W.-Y.~Ai, J.~S.~Cruz, B.~Garbrecht, and C.~Tamarit,
+\textit{Consequences of the order of the limit of infinite spacetime volume and the sum over topological sectors for CP violation in the strong interactions},
+Phys.\ Lett.\ B \textbf{822}, 136616 (2021),
+\href{https://arxiv.org/abs/2001.07152}{arXiv:2001.07152 [hep-ph]}.
+
+\bibitem{Ai:2022htq}
+W.-Y.~Ai, J.~S.~Cruz, B.~Garbrecht, and C.~Tamarit,
+\textit{The limits of the strong $CP$ problem},
+\href{https://arxiv.org/abs/2205.15093}{arXiv:2205.15093 [hep-ph]}.
+
+\bibitem{Ai:2024vfa}
+W.-Y.~Ai, B.~Garbrecht, and C.~Tamarit,
+\textit{The QCD $\theta$-parameter in canonical quantization},
+\href{https://arxiv.org/abs/2403.00747}{arXiv:2403.00747 [hep-ph]}.
+
+\bibitem{Ai:2024cnp}
+W.-Y.~Ai, B.~Garbrecht, and C.~Tamarit,
+\textit{CP Conservation in the Strong Interactions},
+\href{https://arxiv.org/abs/2404.16026}{arXiv:2404.16026 [hep-ph]}.
+
+\bibitem{Ai:2025quf}
+W.-Y.~Ai, B.~Garbrecht, and C.~Tamarit,
+\textit{Reply to ``Clearing up the Strong $CP$ problem''},
+\href{https://arxiv.org/abs/2511.04216}{arXiv:2511.04216 [hep-ph]}.
+
+\end{thebibliography}
+
+\end{document}
