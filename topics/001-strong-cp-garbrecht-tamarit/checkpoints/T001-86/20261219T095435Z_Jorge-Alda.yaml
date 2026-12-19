@@ -1,0 +1,19 @@
+task_id: T001-86
+topic: 001-strong-cp-garbrecht-tamarit
+created_at: "2026-12-19T09:54:35Z"
+signature:
+  github: Jorge-Alda
+  model: gpt-6.3-astra
+  reasoning_effort: medium
+summary: Prove the nonzero endpoint shift theorem at intermediate scale with finite signed detuning. The shift produces a nonvanishing imaginary component, excluding exact zeros eventually. Obtain the scaled variance and local limit.
+completed_declarations:
+  - tilt_bound
+  - moved
+  - shifted_limit
+  - shifted_intermediate
+remaining_subgoals:
+  - Other cutoff growth rates including slow irrational near cancellation and fast shifted regimes.
+failed_approaches:
+  - Deleting the tilt before passing to the limit erases a leading imaginary correction when the real endpoint terms cancel.
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_86.lean
