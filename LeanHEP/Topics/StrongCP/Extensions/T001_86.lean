@@ -25,9 +25,14 @@ Tail monotonicity below follows T001-79. All results concern the rotor.
   and `rates` when the cutoff ratio has a positive limit. Global
   divergence here means divergence in norm. The local rate variable
   is β times the square of the complex partition sum.
-* At slower growing cutoffs use `slow_product`, `slow_local_product`,
-  `slow_shift` and `alternatives`. The two relevant denominator
-  scales are √β/N and β/N. The signed approximation `signed_rate`
+* For N → ∞ with N/√β → 0, write Zₙ for the zero-shift partition
+  sum `part m t N β`. Assume m > 0, sin(πt) ≠ 0 and Zₙ ≠ 0 eventually.
+  Along a branch where sin(πt(2N+1)) → 0 and cos(πt(2N+1)) converges,
+  `slow_product` uses the square of (√β/N) Zₙ. The global transition
+  thus occurs at |Zₙ| of order N/√β. For a fixed interval of positive
+  length containing zero, `slow_local_product` uses the square of
+  (β/N) Zₙ, giving a local transition at |Zₙ| of order N/β.
+  See also `alternatives`. The signed approximation `signed_rate`
   retains the first endpoint correction. `shifted_branch` and
   `slow_shift` identify the additional imaginary term on each
   limiting cosine branch. At zero shift `fib_zeros` gives actual
