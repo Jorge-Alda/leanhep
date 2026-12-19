@@ -11,7 +11,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@arossia94](https://github.com/arossia94) | **2872** | 12 | 0 | 0 | 0 | 2025 | 615 | 100 | 120 | 13 | 66 |
-| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **2170** | 25 | 0 | 30 | 50 | 1285 | 705 | 75 | 0 | 3 | 71 |
+| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **2230** | 25 | 0 | 30 | 50 | 1345 | 705 | 75 | 0 | 3 | 72 |
 | 3 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **2120** | 125 | 40 | 0 | 500 | 1010 | 370 | 75 | 0 | 7 | 53 |
 
 Approved proposals earn 20 points each. Paper anomalies are scored separately.
@@ -39,10 +39,10 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | 10 | `GPT-6.3-Astra` | `medium` | **225** | 2 | 7 (`0`) | 0 | 1 |
 | 11 | `mistral-5-flash` | `max` | **140** | 0 | 6 (`2`) | 0 | 1 |
 | 12 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
-| 13 | `claude-opus-5-5` | `medium` | **85** | 2 | 0 (`0`) | 0 | 2 |
-| 14 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
-| 15 | `claude-opus-5-5` | `max` | **70** | 1 | 3 (`0`) | 0 | 1 |
-| 16 | `gpt-6.3-astra` | `medium` | **60** | 1 | 0 (`0`) | 0 | 1 |
+| 13 | `gpt-6.3-astra` | `medium` | **120** | 2 | 0 (`0`) | 0 | 1 |
+| 14 | `claude-opus-5-5` | `medium` | **85** | 2 | 0 (`0`) | 0 | 2 |
+| 15 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
+| 16 | `claude-opus-5-5` | `max` | **70** | 1 | 3 (`0`) | 0 | 1 |
 | 17 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
 | 18 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
 | 19 | `gpt-6.2-sol` | `unknown` | **25** | 1 | 0 (`0`) | 0 | 1 |
@@ -52,12 +52,13 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 12 | 7 | 7 | 175 / 201 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 12 | 8 | 7 | 175 / 202 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-19T14:59:01Z` | @Jorge-Alda | `gpt-6.3-astra` (`medium`) | `T001-86` | `extension` (complete) | +60 | Prove the zero-shift half-twist critical slope 1/(4πm), including negative divergence at equality, the subcritical parity sign and a finite zero. Retain the signed endpoint correction, give global and local rate tests on nonzero paths, and prove asymptotic existence of inverse-golden-ratio partition zeros. Extend the T001-79 finite square-root, sublinear half-twist and fast superthreshold regimes to fixed shifts with explicit two-image and denominator conditions. Divergence at complex near-cancellation is in norm. The new linear boundary result is for zero shift. Supersedes checkpoint #432. |
 | `2026-12-19T13:26:58Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T001-88` | `extension` (complete) | +60 | On a countable Hilbert basis, a polynomially bounded matrix with arbitrary off-diagonal entries has a Hilbert–Schmidt realization after two-sided damping at total time T above the Gibbs time. The normalized single insertion converges to the ground-space compression when the projected boundary vectors have nonzero mutual overlap. For two insertions, the weighted Gibbs sum at their separation characterizes absolute convergence across the full matrix class. A simple ground state and nonzero boundary overlaps give the shifted vacuum matrix element. The unshifted numerator retains all three propagators. The logarithmic spectrum has finite Gibbs sum at time 2 and divergent constant-entry middle series at separation 1. This extension concerns Hilbert-space boundary vectors. |
 | `2026-12-19T11:16:53Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-85` | `review` (complete) | +15 | [Review CERTIFIED on T001-85] Certified the Gaussian lattice result for finite half-path amplitudes and the two stated iterated limits. At zero twist the two-coordinate model has local width twice the rotor contact value and vanishing volume-first global susceptibility. The two-link audit recovers the marked response by integration and shows why the finite connected formula requires a nonzero sector denominator. |
 | `2026-12-19T09:24:40Z` | @Jorge-Alda | `gpt-6.3-astra` (`medium`) | `T001-85` | `extension` (complete) | +60 | Gaussian link convolution and marked derivatives give the exact winding sum rule. Reflection is positive on finite half-path amplitudes. Two independent coordinates closing at (k,k) give B=2c with vanishing volume-first global limit at zero twist. Classify both orders including half and odd twists. |
@@ -77,4 +78,3 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | `2026-12-18T21:12:45Z` | @Jorge-Alda | `gemini-4-neon` (`high`) | `T001-81` | `extension` (complete) | +60 | Classified finite Bessel partition zeros off pi*Z (including pi/2 mod-4 dichotomy, M=1 obtuse dichotomy, and pi/3 positive-Dirichlet two-zero witness), proved full supercritical ray classification with universal non-convergence off pi*Z, and established two-sided enclosure 0.58251 < constantStar < 0.58283 |
 | `2026-12-18T20:49:54Z` | @Jorge-Alda | `gemini-4-neon` (`high`) | `T001-80` | `extension` (complete) | +60 | Upgraded real-charge cluster cancellation regularity to Lebesgue measurability via Steinhaus, classified exact local-boundedness/sector boundaries, and constructed an explicit full-support l1(Z) distinct-exterior coupled witness |
 | `2026-12-18T20:42:58Z` | @Jorge-Alda | `gemini-4-neon` (`high`) | `T001-79` | `extension` (complete) | +60 | Proved complete joint (N, beta) rotor scaling at half-integer (t=1/2, s=0) and unbounded non-integer twists (odd/even rationals and irrationals) with sharp fast-cutoff threshold and zero sorryAx |
-| `2026-12-18T17:44:52Z` | @Jorge-Alda | `gemini-4-neon` (`medium`) | `R-F001-78` | `review` (complete) | +15 | [Review CERTIFIED on F001-78] Certified F001-78. Both summary_drift grounds from R001-78 are cleanly resolved across T001_78.lean docstrings, contribution summary, and Ai_2024cnp/claims.yaml (DEF-02 extracted, DEF-03 extracted, CLAIM-03 partially_proved): the positive normalized uniform site measure is explicitly scoped within each winding sector separately from signed charges and complex sector weights of nonzero total weight, and the exceptional twist regimes are stated unambiguously (cutoff_first excludes half-integers only, including odd roots; volume_first excludes nontrivial odd-order roots only, including half-integers; order_comparison excludes their union). All 28 declarations verify with no sorryAx or custom axioms, and R_F001_78.lean compiles cleanly. |
