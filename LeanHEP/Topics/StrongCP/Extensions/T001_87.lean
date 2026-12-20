@@ -12,10 +12,11 @@ There the sum vanishes for M ≡ 2, 3 mod 4 and equals two for M ≡ 0, 1.
 
 Write λ for the positive root of Φ(λ) − λ = 0 and d = √(1 + λ²)/λ.
 On each residue class the difference between the center and λM + log(M)/(2d)
-converges to the explicit constant in `offset`. At fixed
-distance from this point the complex insertion has a finite limit whenever
-the limiting denominator is nonzero. At phase π the corresponding profiles
-in T001_69 are real and their denominators alternate between even and odd
+converges to the explicit constant in `offset`. For unit mass z = 1 and
+coupling β(s) = s/2, the complex right insertion at a fixed offset u from
+the center tends to `insertionProfile r u`. This holds for every u on
+residues r = 0, 1 and for u ≠ 0 on residues r = 2, 3. At phase π the
+corresponding profiles in T001_69 are real and their denominators alternate between even and odd
 cutoffs. Here the boundary contribution to the denominator changes sign in
 pairs of cutoff classes, and the imaginary boundary term depends on parity.
 
@@ -391,7 +392,8 @@ theorem bessel_window_tendsto (hN : Tendsto N l atTop) (hu : Tendsto u l (𝓝 v
 /-- Sign of the endpoint contribution at the quarter turn, for representatives `r < 4`. -/
 def residueSign (r : ℕ) : ℝ := if r < 2 then 1 else -1
 
-/-- Magnitude of the endpoint coefficient in the partition function. -/
+/-- Magnitude of the endpoint coefficient in the partition function for
+r < 4 and geometric ratio 0 ≤ q < 1. -/
 def residueAmplitude (r : ℕ) (q : ℝ) : ℝ :=
   if r % 2 = 0 then 2 * q ^ 2 / (1 + q ^ 2) else 2 * q / (1 + q ^ 2)
 
@@ -399,7 +401,9 @@ def residueAmplitude (r : ℕ) (q : ℝ) : ℝ :=
 def residueEdge (r : ℕ) (q : ℝ) : ℂ :=
   if r % 2 = 0 then (q : ℂ) - Complex.I / 2 else 1 - Complex.I * q / 2
 
-/-- Limiting value of the finite partition function when the endpoint Bessel coefficient tends to B. -/
+/-- For M = 4k+r with fixed r < 4, the quarter-turn sum tends to
+`residuePartition r (rho y) B` when xₖ/M → y > 0 and the endpoint
+Bessel coefficient of order M at xₖ tends to B. -/
 def residuePartition (r : ℕ) (q B : ℝ) : ℝ := 1 + residueSign r * residueAmplitude r q * B
 
 lemma quarter_coefficients (k r : ℕ) (hr : r < 4) {q : ℝ}
@@ -434,8 +438,9 @@ lemma continuous_residueEdge (r : ℕ) : Continuous (residueEdge r) := by
   unfold residueEdge
   split_ifs <;> fun_prop
 
-/-- Sequence form of the quarter-turn limit. The envelope is the actual endpoint Bessel
-coefficient, and strict cutoff `4*k+r+1` corresponds to the symmetric window `4*k+r`. -/
+/-- Quarter-turn limits along M = 4k+r at fixed r < 4 when xₖ/M → y > 0
+and the endpoint Bessel coefficient tends to B. The right insertion uses
+strict cutoff M+1, z = 1 and β(s) = s/2 and requires a nonzero limiting partition sum. -/
 theorem residue_sequence_profile {r : ℕ} (hr : r < 4) {x : ℕ → ℝ} {y B : ℝ} (hy : 0 < y)
     (hx : Tendsto (fun k : ℕ => x k / ((4*k+r : ℕ) : ℝ)) atTop (𝓝 y))
     (hB : Tendsto (fun k : ℕ => besselI (4*k+r : ℕ) (x k)) atTop (𝓝 B)) :
@@ -573,7 +578,7 @@ lemma window_eventually_pos (r : ℕ) (v : ℝ) :
   exact (div_pos_iff_of_pos_right hm).mp hk
 
 /-- On each residue class the error after the linear and logarithmic terms
-converges to a constant. For residues two and three this locates the unique zero. -/
+converges to a constant. For residues two and three this locates the unique positive zero. -/
 theorem center_expansion (r : ℕ) (hr : r < 4) :
     Tendsto (fun k : ℕ => center (4*k+r) - window (4*k+r) 0) atTop (𝓝 (offset r)) := by
   apply tendsto_order.mpr
@@ -618,8 +623,8 @@ lemma centered_denominator_ne (r : ℕ) {u : ℝ} (hu : r < 2 ∨ u ≠ 0) :
     have he : exp (speed*u) = 1 := by linarith
     exact (mul_ne_zero speed_pos.ne' hn) (by simpa only [Real.exp_eq_one_iff] using he)
 
-/-- At the center the physical denominator vanishes precisely on the two
-decreasing residue classes. -/
+/-- For z = 1 and β(s) = s/2 at phase π/2, the partition sum at the center
+vanishes precisely for M ≡ 2, 3 mod 4. -/
 theorem partition_at_center_eq_zero_iff (M : ℕ) :
     partition coupling (π / 2) (M+1) (center M) 1 = 0 ↔ M % 4 = 2 ∨ M % 4 = 3 := by
   rw [partition_Z]
@@ -631,16 +636,18 @@ theorem partition_at_center_eq_zero_iff (M : ℕ) :
   · intro hr
     exact (quarter_zero_iff hr (center_pos M).le).mpr rfl
 
-/-- In an order-one neighbourhood of the center this is the limit of the
-insertion wherever the limiting denominator is nonzero. The imaginary boundary
-term depends on whether the cutoff is even or odd. -/
+/-- Limit of the right insertion at phase π/2, z = 1 and β(s) = s/2, for a
+fixed offset u from the center with nonzero limiting denominator.
+The imaginary boundary term depends on the parity of the window radius. -/
 def insertionProfile (r : ℕ) (u : ℝ) : ℂ :=
   -Complex.I/2 - (residueSign r : ℂ) * residueEdge r (rho crit) *
     ((exp (speed*u) / residueAmplitude r (rho crit) : ℝ) : ℂ) /
       ((1 + residueSign r * exp (speed*u) : ℝ) : ℂ)
 
-/-- Along each residue class the shifted centers give a genuine finite quotient
-for the indicated offsets. At the center its denominator is nonzero for residues zero and one. -/
+/-- Fix r < 4 and u with r < 2 or u ≠ 0. At phase π/2, z = 1 and β(s) = s/2,
+the right insertion converges to `insertionProfile r u` along M = 4k+r at
+strict cutoff M+1 and volume `center M + u`. This volume is eventually
+positive and the partition sum is eventually nonzero. -/
 theorem insertion_at_center (r : ℕ) (hr : r < 4) (u : ℝ) (hu : r < 2 ∨ u ≠ 0) :
     (∀ᶠ k : ℕ in atTop, 0 < center (4*k+r)+u ∧
       partition coupling (π/2) ((4*k+r)+1) (center (4*k+r)+u) 1 ≠ 0) ∧
@@ -682,7 +689,8 @@ def center_expansion_provenance : ProvenanceRecord where
     latexLabel := some "eq:Zbeta0" }
   signedBy := { github := "arossia94", model := "gpt-6.2-astra", reasoningEffort := .ultra }
 
-/-- Joint cutoff and volume scaling for the right insertion appearing in EQ-03. -/
+/-- Joint cutoff and volume scaling for the right insertion of EQ-03 at
+phase π/2, unit mass z = 1 and coupling β(s) = s/2. -/
 def insertion_at_center_provenance : ProvenanceRecord where
   registryId := "Ai:2022htq#EQ-03"
   leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_87.insertion_at_center"

@@ -1,0 +1,33 @@
+{
+  "id": "20261220T112117Z_arossia94_F001-87_433326",
+  "task_id": "F001-87",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "At phase π/2, unit mass z = 1 and coupling β(s) = s/2, fix r ∈ {0,1,2,3} and an offset u. Along M = 4k+r, with strict cutoff M+1 and volume center(M)+u, the complex right insertion tends to insertionProfile(r,u) when r < 2 or u ≠ 0. The volume is then eventually positive and the partition sum eventually nonzero. At u = 0 in residues 2 and 3 the partition sum vanishes at every cutoff on the sequence.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_87.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 44,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 451,
+  "created_at": "2026-12-20T11:21:17Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "fb573a527946f2ad3f86e82097bc9b766129b82a7c7d61f156ec1cfae9955116",
+    "report_sha256": "ef87570b9c94944bae43f5f42afe93d613516f3bb6f49f727ae8984a5cb7d995",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "attested_at": "2026-12-20T11:15:03Z"
+  }
+}
