@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-20T15:24:06Z`
+- **Last Generated:** `2026-12-20T15:52:45Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -14,10 +14,10 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Extracted Equations (`EQ`) | 90 |
 | Explicit Physical Assumptions (`ASSUMP`) | 40 |
 | Validity Limits (`LIMIT`) | 28 |
-| Formal Claims, Definitions & Extensions | 38 |
-| Proved / Partially Proved Claims (Pending Audit) | 42 |
+| Formal Claims, Definitions & Extensions | 39 |
+| Proved / Partially Proved Claims (Pending Audit) | 43 |
 | Adversarially Audited / Extended Claims | 10 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `15 / 8 / 7 / 187` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `15 / 9 / 7 / 187` |
 
 ## 2. Locked Literature Sources
 
@@ -73,6 +73,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | `Ai:2020ptm#CLAIM-02` | `claim` | [Ai:2020ptm (`CPlimits.tex:L1913-L1913`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-03`, `Ai:2020ptm#ASSUMP-05`, `Ai:2020ptm#ASSUMP-06`, `Ai:2020ptm#ASSUMP-07`, `Ai:2020ptm#ASSUMP-08`, `Ai:2020ptm#LIMIT-02` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `high`) |
 | `Ai:2020ptm#CLAIM-03` | `claim` | [Ai:2020ptm (`CPlimits.tex:L2080-L2080`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-05`, `Ai:2020ptm#ASSUMP-06`, `Ai:2020ptm#LIMIT-03`, `Ai:2020ptm#LIMIT-04` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `high`) |
 | `Ai:2020ptm#CLAIM-04` | `claim` | [Ai:2020ptm (`CPlimits.tex:L2166-L2171`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-01`, `Ai:2020ptm#ASSUMP-05`, `Ai:2020ptm#LIMIT-01`, `Ai:2020ptm#LIMIT-03`, `Ai:2020ptm#LIMIT-05` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `high`) |
+| `Ai:2020ptm#EXT-01` | `extension` | [Ai:2020ptm (`CPlimits.tex:L1640-L1642`)](literature/Ai_2020ptm/claims.yaml) | — | [`matrixPotential_diagonal`](../../LeanHEP/Topics/StrongCP/Extensions/T001_96.lean#L78)<br>[`unshiftedPotential_translate`](../../LeanHEP/Topics/StrongCP/Extensions/T001_96.lean#L92)<br>[`unshiftedPotential_stationary_iff`](../../LeanHEP/Topics/StrongCP/Extensions/T001_96.lean#L136)<br>[`shiftedPotential_stationary_iff`](../../LeanHEP/Topics/StrongCP/Extensions/T001_96.lean#L141)<br>[`singlet_kinetic_trace`](../../LeanHEP/Topics/StrongCP/Extensions/T001_96.lean#L200)<br>[`singlet_mass_sq`](../../LeanHEP/Topics/StrongCP/Extensions/T001_96.lean#L307)<br>[`singletPotential_quartic_remainder`](../../LeanHEP/Topics/StrongCP/Extensions/T001_96.lean#L253) | 🟠 Proved (Pending Audit) | @arossia94 (`gpt-6.2-astra`, `ultra`) |
 | `Ai:2020ptm#ASSUMP-09` | `assumption` | [Ai:2020ptm (`CPlimits.tex:L527-L536`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
 | `Ai:2020ptm#ASSUMP-10` | `assumption` | [Ai:2020ptm (`CPlimits.tex:L855-L865`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
 | `Ai:2020ptm#ASSUMP-11` | `assumption` | [Ai:2020ptm (`CPlimits.tex:L1639-L1650`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
@@ -354,6 +355,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`R001-89`](tasks/R001-89.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-89.yaml`](reviews/R001-89.yaml), [`R001_89.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_89.lean) | — |
 | [`R001-90`](tasks/R001-90.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-90.yaml`](reviews/R001-90.yaml) | — |
 | [`R001-91`](tasks/R001-91.yaml) | `review` | `micro` | ⚪ Open | [`R001-91.yaml`](reviews/R001-91.yaml) | — |
+| [`R001-96`](tasks/R001-96.yaml) | `review` | `micro` | ⚪ Open | [`R001-96.yaml`](reviews/R001-96.yaml), [`R001_96.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_96.lean) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
 | [`T001-02`](tasks/T001-02.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
 | [`T001-03`](tasks/T001-03.yaml) | `literature` | `standard` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
@@ -449,7 +451,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`T001-93`](tasks/T001-93.yaml) | `extension` | `standard` | ⚪ Open | [`T001_93.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_93.lean) | — |
 | [`T001-94`](tasks/T001-94.yaml) | `extension` | `standard` | ⚪ Open | [`T001_94.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_94.lean) | — |
 | [`T001-95`](tasks/T001-95.yaml) | `extension` | `standard` | ⚪ Open | [`T001_95.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_95.lean) | — |
-| [`T001-96`](tasks/T001-96.yaml) | `extension` | `standard` | ⚪ Open | [`T001_96.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_96.lean) | — |
+| [`T001-96`](tasks/T001-96.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T001_96.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_96.lean) | — |
 | [`T001-97`](tasks/T001-97.yaml) | `extension` | `standard` | ⚪ Open | [`T001_97.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_97.lean) | — |
 
 ## 5. Independent Adversarial Reviews
@@ -579,6 +581,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-20T15:39:49Z` | `T001-96` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | For three massless flavours, zero determinant coupling phase and nonzero f, the squared mass at the identity along the canonically normalized singlet is 12 \|λ\| f². The stationarity equations for diagonal unitary fields have determinant coefficient 2 \|λ\| f⁴ in both angle conventions. |
 | `2026-12-20T15:13:51Z` | `T001-91` | `literature` | `complete` | @Jorge-Alda | `gemini-4-helium` (`xhigh`) | Digested remaining sections of Ai:2020ptm (CPlimits.tex §3, §4.6, §6.3, §6.5, Appendix A): added 30 SHA-256-verified entries (ASSUMP-09..12, LIMIT-07..09, DEF-04..06, EQ-20..36, CLAIM-05..07) with Blind Math Worker open-outcome audits flagging normalization, Pauli curvature, chiral EFT f_pi^4/eta'-mass/sign, canonical-rescaling/rephasing, and Appendix A spatial-sign/timelike/branch-cut/Jordan/missing-alpha discrepancies. |
 | `2026-12-20T15:02:45Z` | `R-F001-87` | `review` | `complete` | @Jorge-Alda | `gemini-4-helium` (`xhigh`) | [Review CERTIFIED on F001-87] Certified F001-87: the revised docstrings and public summary of T001_87.lean faithfully restrict insertion_at_center to phase π/2, unit mass z = 1, coupling β(s) = s/2, fixed r ∈ {0,1,2,3}, and fixed u : ℝ with r < 2 or u ≠ 0 along M = 4k+r (strict cutoff M+1, volume center M + u). Their T001_87 declarations for EQ-02 (partially_proved) and EQ-03 (extended) match the Lean statements. Witness R_F001_87.lean verifies coupling(1)=coupling'(1)=1/2, center 0 = center 1, nonzero partition sum at M=0,1 and zero at M=2,3 (cutoffs 1-4, center M), non-vacuity at (r=0,u=0) and (r=2,u=1), the negative solution -center 0 < 0 of ZReal (π/2) 0 x = 2, non-periodicity residueSign 4 = -1 ≠ 1 = (-1)^((4*0+4)/2), and the pole junk value insertionProfile 2 0 = -I/2. |
 | `2026-12-20T11:25:42Z` | `R-F001-90` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review CERTIFIED on F001-90] Certified the two changes in F001-90. For nonzero complex mass m and real β and d = ∂β/∂\|m\|², the sum-first right insertion equals the volume-first expression quoted in EQ-13 precisely when 2\|m\|²d(1−cos φ) = 0 and β sin φ = 0. For β > 0 this gives φ = 0 modulo 2π for every d, and φ = π modulo 2π when d = 0. ASSUMP-03 now distinguishes two finite-volume prescriptions in CPlimits.tex L1171–1180. Fixing boundary data up to gauge transformations on S³ gives quantized sectors in the source. Sampling over weighted boundary data allows noninteger winding. Both records retain extracted status. |
@@ -603,4 +606,3 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | `2026-12-18T23:16:59Z` | `R001-82` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review CERTIFIED on T001-82] Certified the fixed-separation two-point limit for bounded insertions and nonzero projected overlap, and the separate single-insertion limit for finite-band polynomial-growth matrices at positive damping time. For E_n=n, the audit witnesses give exp(−τ) when the two insertions carry the ground vector through the first excited state, and n exp(−nT) as the exact damped entry of the linearly growing diagonal. The explicit exp(n²) failure and the degenerate and zero-overlap examples have the scope stated in the module. |
 | `2026-12-18T23:11:08Z` | `R001-83` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review FAULT_FOUND on T001-83] The T001-83 module overview omits closure of the finite shift set under negation from its scalar self-adjointness claim. For s={1} and h(k)=1 at every integer, coefficient conjugacy holds globally, but the operator sends e₀ to e₁ and e₁ to e₂. Its two symmetry-test matrix elements are 1 and 0. The theorem periodicLatticeOp_selfAdjoint states the sufficient paired-support and conjugacy hypotheses correctly. The overview also lists two absent declaration names; the real-symbol and orthogonality conclusions are already included in the paired conclusions of existing theorems. |
 | `2026-12-18T21:51:23Z` | `F001-80` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | Under finite real-charge cancellation, a Lebesgue-measurable complex weight is zero or is continuous with f(x) = f(0) exp(z x) for a complex z. Unit modulus gives f(x) = f(0) exp(i θ x) for real θ. For f(0) ≠ 0, the positive-measure tests also extend to Lebesgue-measurable sets E. Bounds 0 < m ≤ \|f(x)\| ≤ M on E give an exponential modulus. A bound \|f(x)/f(0) − 1\| ≤ c < 1/3 on E gives the full continuous complex exponential. These set tests require no global measurability of f. Each proof applies Steinhaus to a Borel subset of the same volume. The original Borel theorem interfaces are preserved. |
-| `2026-12-18T21:47:13Z` | `T001-83` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`high`) | Identified Sobolev H^2([0,L]) Bloch domains via weighted Fourier summability with uniform C^1 convergence, exact Bloch boundary traces, and graph equivalence to T001-76; formalized 1-band and N-band unitary Bloch-Floquet diagonalization and direct-integral orthogonality over S^1 |
