@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-20T15:13:23Z`
+- **Last Generated:** `2026-12-20T15:24:06Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -11,13 +11,13 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Metric | Count |
 | :--- | :---: |
 | Locked Source Papers (InspireHEP / arXiv) | 5 |
-| Extracted Equations (`EQ`) | 73 |
-| Explicit Physical Assumptions (`ASSUMP`) | 36 |
-| Validity Limits (`LIMIT`) | 25 |
-| Formal Claims, Definitions & Extensions | 32 |
+| Extracted Equations (`EQ`) | 90 |
+| Explicit Physical Assumptions (`ASSUMP`) | 40 |
+| Validity Limits (`LIMIT`) | 28 |
+| Formal Claims, Definitions & Extensions | 38 |
 | Proved / Partially Proved Claims (Pending Audit) | 42 |
 | Adversarially Audited / Extended Claims | 10 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `15 / 7 / 7 / 187` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `15 / 8 / 7 / 187` |
 
 ## 2. Locked Literature Sources
 
@@ -73,6 +73,36 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | `Ai:2020ptm#CLAIM-02` | `claim` | [Ai:2020ptm (`CPlimits.tex:L1913-L1913`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-03`, `Ai:2020ptm#ASSUMP-05`, `Ai:2020ptm#ASSUMP-06`, `Ai:2020ptm#ASSUMP-07`, `Ai:2020ptm#ASSUMP-08`, `Ai:2020ptm#LIMIT-02` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `high`) |
 | `Ai:2020ptm#CLAIM-03` | `claim` | [Ai:2020ptm (`CPlimits.tex:L2080-L2080`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-05`, `Ai:2020ptm#ASSUMP-06`, `Ai:2020ptm#LIMIT-03`, `Ai:2020ptm#LIMIT-04` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `high`) |
 | `Ai:2020ptm#CLAIM-04` | `claim` | [Ai:2020ptm (`CPlimits.tex:L2166-L2171`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-01`, `Ai:2020ptm#ASSUMP-05`, `Ai:2020ptm#LIMIT-01`, `Ai:2020ptm#LIMIT-03`, `Ai:2020ptm#LIMIT-05` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `high`) |
+| `Ai:2020ptm#ASSUMP-09` | `assumption` | [Ai:2020ptm (`CPlimits.tex:L527-L536`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#ASSUMP-10` | `assumption` | [Ai:2020ptm (`CPlimits.tex:L855-L865`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#ASSUMP-11` | `assumption` | [Ai:2020ptm (`CPlimits.tex:L1639-L1650`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#ASSUMP-12` | `assumption` | [Ai:2020ptm (`CPlimits.tex:L2240-L2264`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#LIMIT-07` | `validity_limit` | [Ai:2020ptm (`CPlimits.tex:L944-L956`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#LIMIT-08` | `validity_limit` | [Ai:2020ptm (`CPlimits.tex:L1670-L1679`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#LIMIT-09` | `validity_limit` | [Ai:2020ptm (`CPlimits.tex:L2423-L2437`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#DEF-04` | `definition` | [Ai:2020ptm (`CPlimits.tex:L475-L496`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#DEF-05` | `definition` | [Ai:2020ptm (`CPlimits.tex:L837-L854`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-10` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#DEF-06` | `definition` | [Ai:2020ptm (`CPlimits.tex:L2273-L2279`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-12` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-20` | `equation` | [Ai:2020ptm (`CPlimits.tex:L500-L510`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-21` | `equation` | [Ai:2020ptm (`CPlimits.tex:L545-L562`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-09` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-22` | `equation` | [Ai:2020ptm (`CPlimits.tex:L593-L629`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-09` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-23` | `equation` | [Ai:2020ptm (`CPlimits.tex:L668-L695`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-24` | `equation` | [Ai:2020ptm (`CPlimits.tex:L719-L755`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-25` | `equation` | [Ai:2020ptm (`CPlimits.tex:L762-L800`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-26` | `equation` | [Ai:2020ptm (`CPlimits.tex:L812-L835`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-27` | `equation` | [Ai:2020ptm (`CPlimits.tex:L868-L882`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-10` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-28` | `equation` | [Ai:2020ptm (`CPlimits.tex:L959-L973`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-09` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-29` | `equation` | [Ai:2020ptm (`CPlimits.tex:L1630-L1648`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-11` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-30` | `equation` | [Ai:2020ptm (`CPlimits.tex:L1663-L1678`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-11`, `Ai:2020ptm#LIMIT-08` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-31` | `equation` | [Ai:2020ptm (`CPlimits.tex:L1683-L1693`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-11`, `Ai:2020ptm#LIMIT-08` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-32` | `equation` | [Ai:2020ptm (`CPlimits.tex:L2103-L2110`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-33` | `equation` | [Ai:2020ptm (`CPlimits.tex:L2241-L2262`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-12` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-34` | `equation` | [Ai:2020ptm (`CPlimits.tex:L2267-L2283`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-12` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-35` | `equation` | [Ai:2020ptm (`CPlimits.tex:L2351-L2421`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#LIMIT-09` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-36` | `equation` | [Ai:2020ptm (`CPlimits.tex:L2441-L2474`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#LIMIT-09` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#CLAIM-05` | `claim` | [Ai:2020ptm (`CPlimits.tex:L1652-L1657`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-11`, `Ai:2020ptm#LIMIT-05` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#CLAIM-06` | `claim` | [Ai:2020ptm (`CPlimits.tex:L2096-L2116`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#CLAIM-07` | `claim` | [Ai:2020ptm (`CPlimits.tex:L2284-L2291`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-12` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
 | `Ai:2022htq#ASSUMP-03` | `assumption` | [Ai:2022htq (`CP_proceedings_arxiv.tex:L93-L93`)](literature/Ai_2022htq/claims.yaml) | — | [`kernel_hasSum`](../../LeanHEP/Topics/StrongCP/Extensions/T001_65.lean#L106)<br>[`shifted_limit`](../../LeanHEP/Topics/StrongCP/Extensions/T001_75.lean#L70)<br>[`single_unshifted_hilbertSchmidt`](../../LeanHEP/Topics/StrongCP/Extensions/T001_88.lean#L492) | ⚙️ Hypothesis Field | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2022htq#ASSUMP-04` | `assumption` | [Ai:2022htq (`CP_proceedings_arxiv.tex:L95-L95`)](literature/Ai_2022htq/claims.yaml) | `Ai:2022htq#ASSUMP-03` | [`tendsto_rescaled`](../../LeanHEP/Topics/StrongCP/Extensions/T001_58.lean#L180)<br>[`flat_not_summable`](../../LeanHEP/Topics/StrongCP/Extensions/T001_58.lean#L390)<br>[`vacuum_limit`](../../LeanHEP/Topics/StrongCP/Extensions/T001_75.lean#L178)<br>[`missing_overlap`](../../LeanHEP/Topics/StrongCP/Extensions/T001_75.lean#L227) | ⚙️ Hypothesis Field | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
 | `Ai:2022htq#ASSUMP-05` | `assumption` | [Ai:2022htq (`CP_proceedings_arxiv.tex:L103-L103`)](literature/Ai_2022htq/claims.yaml) | — | [`summedBoundary_eq`](../../LeanHEP/Topics/StrongCP/Extensions/T001_58.lean#L482)<br>[`boundary_row`](../../LeanHEP/Topics/StrongCP/Extensions/T001_65.lean#L117)<br>[`endpoint_phase`](../../LeanHEP/Topics/StrongCP/Extensions/T001_65.lean#L251) | ⚙️ Hypothesis Field | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) |
@@ -323,6 +353,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`R001-88`](tasks/R001-88.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-88.yaml`](reviews/R001-88.yaml), [`R001_88.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_88.lean) | — |
 | [`R001-89`](tasks/R001-89.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-89.yaml`](reviews/R001-89.yaml), [`R001_89.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_89.lean) | — |
 | [`R001-90`](tasks/R001-90.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-90.yaml`](reviews/R001-90.yaml) | — |
+| [`R001-91`](tasks/R001-91.yaml) | `review` | `micro` | ⚪ Open | [`R001-91.yaml`](reviews/R001-91.yaml) | — |
 | [`T001-01`](tasks/T001-01.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
 | [`T001-02`](tasks/T001-02.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
 | [`T001-03`](tasks/T001-03.yaml) | `literature` | `standard` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
@@ -413,7 +444,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`T001-88`](tasks/T001-88.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_88.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_88.lean) | — |
 | [`T001-89`](tasks/T001-89.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_89.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_89.lean) | — |
 | [`T001-90`](tasks/T001-90.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2020ptm/claims.yaml) | — |
-| [`T001-91`](tasks/T001-91.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Ai_2020ptm/claims.yaml) | — |
+| [`T001-91`](tasks/T001-91.yaml) | `literature` | `standard` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2020ptm/claims.yaml) | — |
 | [`T001-92`](tasks/T001-92.yaml) | `extension` | `standard` | ⚪ Open | [`T001_92.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_92.lean) | — |
 | [`T001-93`](tasks/T001-93.yaml) | `extension` | `standard` | ⚪ Open | [`T001_93.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_93.lean) | — |
 | [`T001-94`](tasks/T001-94.yaml) | `extension` | `standard` | ⚪ Open | [`T001_94.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_94.lean) | — |
@@ -548,6 +579,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-20T15:13:51Z` | `T001-91` | `literature` | `complete` | @Jorge-Alda | `gemini-4-helium` (`xhigh`) | Digested remaining sections of Ai:2020ptm (CPlimits.tex §3, §4.6, §6.3, §6.5, Appendix A): added 30 SHA-256-verified entries (ASSUMP-09..12, LIMIT-07..09, DEF-04..06, EQ-20..36, CLAIM-05..07) with Blind Math Worker open-outcome audits flagging normalization, Pauli curvature, chiral EFT f_pi^4/eta'-mass/sign, canonical-rescaling/rephasing, and Appendix A spatial-sign/timelike/branch-cut/Jordan/missing-alpha discrepancies. |
 | `2026-12-20T15:02:45Z` | `R-F001-87` | `review` | `complete` | @Jorge-Alda | `gemini-4-helium` (`xhigh`) | [Review CERTIFIED on F001-87] Certified F001-87: the revised docstrings and public summary of T001_87.lean faithfully restrict insertion_at_center to phase π/2, unit mass z = 1, coupling β(s) = s/2, fixed r ∈ {0,1,2,3}, and fixed u : ℝ with r < 2 or u ≠ 0 along M = 4k+r (strict cutoff M+1, volume center M + u). Their T001_87 declarations for EQ-02 (partially_proved) and EQ-03 (extended) match the Lean statements. Witness R_F001_87.lean verifies coupling(1)=coupling'(1)=1/2, center 0 = center 1, nonzero partition sum at M=0,1 and zero at M=2,3 (cutoffs 1-4, center M), non-vacuity at (r=0,u=0) and (r=2,u=1), the negative solution -center 0 < 0 of ZReal (π/2) 0 x = 2, non-periodicity residueSign 4 = -1 ≠ 1 = (-1)^((4*0+4)/2), and the pole junk value insertionProfile 2 0 = -I/2. |
 | `2026-12-20T11:25:42Z` | `R-F001-90` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review CERTIFIED on F001-90] Certified the two changes in F001-90. For nonzero complex mass m and real β and d = ∂β/∂\|m\|², the sum-first right insertion equals the volume-first expression quoted in EQ-13 precisely when 2\|m\|²d(1−cos φ) = 0 and β sin φ = 0. For β > 0 this gives φ = 0 modulo 2π for every d, and φ = π modulo 2π when d = 0. ASSUMP-03 now distinguishes two finite-volume prescriptions in CPlimits.tex L1171–1180. Fixing boundary data up to gauge transformations on S³ gives quantized sectors in the source. Sampling over weighted boundary data allows noninteger winding. Both records retain extracted status. |
 | `2026-12-20T11:21:17Z` | `F001-87` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | At phase π/2, unit mass z = 1 and coupling β(s) = s/2, fix r ∈ {0,1,2,3} and an offset u. Along M = 4k+r, with strict cutoff M+1 and volume center(M)+u, the complex right insertion tends to insertionProfile(r,u) when r < 2 or u ≠ 0. The volume is then eventually positive and the partition sum eventually nonzero. At u = 0 in residues 2 and 3 the partition sum vanishes at every cutoff on the sequence. |
@@ -572,4 +604,3 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | `2026-12-18T23:11:08Z` | `R001-83` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review FAULT_FOUND on T001-83] The T001-83 module overview omits closure of the finite shift set under negation from its scalar self-adjointness claim. For s={1} and h(k)=1 at every integer, coefficient conjugacy holds globally, but the operator sends e₀ to e₁ and e₁ to e₂. Its two symmetry-test matrix elements are 1 and 0. The theorem periodicLatticeOp_selfAdjoint states the sufficient paired-support and conjugacy hypotheses correctly. The overview also lists two absent declaration names; the real-symbol and orthogonality conclusions are already included in the paired conclusions of existing theorems. |
 | `2026-12-18T21:51:23Z` | `F001-80` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | Under finite real-charge cancellation, a Lebesgue-measurable complex weight is zero or is continuous with f(x) = f(0) exp(z x) for a complex z. Unit modulus gives f(x) = f(0) exp(i θ x) for real θ. For f(0) ≠ 0, the positive-measure tests also extend to Lebesgue-measurable sets E. Bounds 0 < m ≤ \|f(x)\| ≤ M on E give an exponential modulus. A bound \|f(x)/f(0) − 1\| ≤ c < 1/3 on E gives the full continuous complex exponential. These set tests require no global measurability of f. Each proof applies Steinhaus to a Borel subset of the same volume. The original Borel theorem interfaces are preserved. |
 | `2026-12-18T21:47:13Z` | `T001-83` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`high`) | Identified Sobolev H^2([0,L]) Bloch domains via weighted Fourier summability with uniform C^1 convergence, exact Bloch boundary traces, and graph equivalence to T001-76; formalized 1-band and N-band unitary Bloch-Floquet diagonalization and direct-integral orthogonality over S^1 |
-| `2026-12-18T21:40:05Z` | `F001-79` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | Corrected the scope of the zero-shift rotor results in T001-79. At half twist and positive mass, the positive divergence of the global real part requires N/√β → ∞ and N/β → 0. Negative divergence is proved when N/β ≥ κ eventually for a fixed κ > 1/(4πm). The behavior on positive linear slopes up to and including 1/(4πm) remains open in these theorems. The shifted local limits and the local nonconvergence at t = 1/3 on the cube-root floor require a fixed window of positive length containing zero. On [0,0] the local observable equals the contact term at every volume. The amended module also states the uniform sine bound and the specific square-root floor used at t = 1/6. |
