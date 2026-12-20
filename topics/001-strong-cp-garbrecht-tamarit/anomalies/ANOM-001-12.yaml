@@ -1,0 +1,21 @@
+id: ANOM-001-12
+topic: 001-strong-cp-garbrecht-tamarit
+status: proposed
+kind: derivation_gap
+title: "Invalid Bessel tail bound (Laplace limit A_*=3.01776), denominator typo, C=0 breakdown, and scaling mismatch in fixed-sector cluster factorization"
+summary: "In Ai:2020ptm (CPlimits.tex L1999-2079), four mathematical defects occur in the finite-volume fixed-sector cluster factorization derivation: (1) The tail bound est:sum:Omega1 (L2020-2025) invokes I_k(2x_1) ~ (e x_1/k)^k/sqrt(2 pi k), which requires k >> x_1^2, not k >> 1. In the chosen regime M = A x_1 (x_1 = kappa Omega_1), the true Debye rate psi(A) = sqrt(A^2+4) - A arsinh(A/2) strictly exceeds A(1-ln A) for all A > 0; its root is A_* = 2 sinh(s_*) = 3.0177591231 where s_* tanh(s_*) = 1 (s_* = 1.1996786403). For e < A < A_* the paper bound decays while the true tail grows exponentially (at x_1=100, A=2.8: true tail 3.596e9 vs bound 2.044e-4; A=3.0: 2.522e-1 vs 3.480e-14). A rigorous bound for all M, x_1 > 0 is sum_{k>=M} I_k(2x_1) < exp(sqrt(M^2+4x_1^2) - M arsinh(M/(2x_1))). (2) L2061 writes the denominator relative error as (|Delta n|-M)^2/(kappa Omega_2) instead of (|Delta n|+M)^2/(kappa Omega_2) (predicting zero error at |Delta n|=M). (3) Factoring out C = sum_r B_r exp(i alphabar m_r) fails when C=0: for B_1=1, m_1=1, B_2=-1, m_2=0, alphabar=0, Delta n=0, exact Q = I_1(2(x_1+x_2))/I_0(2(x_1+x_2)) - 1 ~ -1/(4(x_1+x_2)) (-2.4978e-4 at x_1=1, x_2=1000) rather than an exponentially small tail. (4) For M <= |Delta n|, replacing I_{Delta n - k}(2x_2) by I_0(2x_2) requires x_2 >> |Delta n|^2, not x_2 >> |Delta n| (at d=256, x_2=d^{3/2}=4096: I_d/I_0=0.018317 ~ exp(-sqrt(d)/4)), whereas exact Neumann addition yields Q = sum_r B_r exp(i alphabar m_r) I_{Delta n+m_r}(2(x_1+x_2))/I_{Delta n}(2(x_1+x_2)), which converges under the sharp linear condition kappa(Omega_1+Omega_2) >> max(1, |Delta n|)."
+proposed_extension: "Formalize the Chernoff tail bound for modified Bessel sums, the C=0 counterexample, and the exact Neumann-addition linear scaling theorem kappa(Omega_1+Omega_2) >> max(1, |Delta n|) in Lean 4."
+source_task_id: T001-90
+claim_ids:
+  - "Ai:2020ptm#EQ-16"
+  - "Ai:2020ptm#EQ-17"
+  - "Ai:2020ptm#LIMIT-04"
+note_file: topics/001-strong-cp-garbrecht-tamarit/notes/ANOM-001-12.md
+witness_file: null
+discovered_by:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: high
+created_at: "2026-12-20T12:20:38Z"
+github_issue: null
+spawned_task_id: null
