@@ -1,0 +1,30 @@
+review_task_id: R001-96
+reviewed_task_id: T001-96
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Pure explicit definitions on Fin 3 complex matrices (no structures or axioms): Fn_4 f b lam ξ M U = -(b f^2/2) Re(Tr(MU + (MU)†)) - |lam| f^4 Re(e^{-iξ} det U + conj); Fn_5, Fn_6 restrict strictly to diagonal M = Fn_2 m α and diagonal unitary U = Fn_3 θ (Thm_5, Thm_6: shift φ = θ + α). Thm_7–Thm_10 give coordinatewise derivatives and iff stationarity equations b f^2 m_i sin(θ_i + α_i) = 2|lam| f^4 sin(ξ - ∑θ_j) (and shifted form with φ_i and ξ + ∑α_j - ∑φ_j). Thm_11–Thm_13 derive these only as necessary first-order conditions for IsLocalMin of Fn_5/Fn_6 (diagonal U only; no sufficiency, existence, uniqueness, or off-diagonal directions; Thm_11 lacks differentiability so deriv junk-zero applies to general V). Thm_14 cancels f^2 > 0 for f ≠ 0 in K(b f^2 m) < |lam| f^4 <-> K(b m) < |lam| f^2 (standalone, arbitrary signs of b, lam, m, K). Fn_7 f s = diag(e^{i(√(2/3)/f)s}) has det = e^{i(√6/f)s} (Thm_24) and normalized kinetic term (f^2/4) Re(Tr(Fn_8 Fn_8†)) = 1/2 for f ≠ 0 (Thm_16, Thm_17, independent of sign f, false at f=0). For hard-coded M = 0 and ξ = 0 only, Fn_4 f b lam 0 0 (Fn_7 f s) = Fn_9 f lam s = -2|lam| f^4 cos((√6/f)s) (Thm_25; b drops out), with Fn_9'(0) = 0 (Thm_21), Fn_9''(0) = 12|lam| f^2 for f ≠ 0 (Thm_22, Thm_26; matches quadratic term 6|lam| f^2 s^2 in Thm_23 with remainder ≤ (15/4)|lam| s^4 for |(√6/f)s| ≤ 1; no explicit minimality claim). Absent hypotheses: f > 0, b > 0, lam ≠ 0, m_i > 0. Degenerate cases: f = 0 yields 0 via Lean total division x/0 = 0 (Thm_16,17,19 false at f=0); lam = 0 or b = 0 or m = 0 collapses terms; M ≠ 0 shifts curvature by (2/3) b Re(Tr M) and first derivative by √(2/3) b f Im(Tr M); ξ = π flips Fn_4(M=0) to -Fn_9 with curvature -12|lam| f^2 (maximum, not minimum)."
+stage1_sha256: 14ec3b73e29cb35aac2bb7cd792af069e11f14e2025a86f0e5181376ea8ba962
+stage1_locked_at: "2026-12-20T18:25:47Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-20T18:26:10Z"
+edge_cases_tested: "Verified f = 0 at s = 0 (kinetic trace collapses to 0 ≠ 1/2 under Lean total division), f < 0 (covered by hf : f ≠ 0; singletPotential, fixed-U potential, and curvature are even in f — no separate R001_96 witness), lam = 0 / b = 0 / m = 0 degeneracies (unconstrained in T001_96.lean), M = massMatrix m 0 (incl. M ≠ 0) real diagonal mass curvature shift +(2/3) b ∑ m_i at s = 0, ξ = 0, f ≠ 0, at M = 0 and f ≠ 0 ξ = π curvature flip to -12 |lam| f² at s = 0 (< 0 for lam ≠ 0) and curvature restoration to +12 |lam| f² at s₀ = ξ f / √6 for arbitrary ξ, nonzero quark phases α = (π/2, -π/2, 0) between shifted and unshifted stationarity equations, and scope honesty of T001_96 summary and EXT-01 (diagonal U, M = 0, ξ = 0, f ≠ 0 all explicitly disclosed; coordinate_deriv_zero_of_localMin applied only to smooth trigonometric potentials)."
+summary: "Certified T001-96 (Ai:2020ptm#EXT-01, ANOM-001-15) after two-stage blind adversarial review. All 19 theorem declarations (plus 7 public lemmas, 26 total) in T001_96.lean follow from eq:LC (CPlimits.tex L1640–1642) and the parametrization in L1630–1638/L1644/L1664 — correcting L1655, L1668, and L1670 — and match the explicitly scoped summary and EXT-01 record (singlet mass: three massless flavours M = 0, zero determinant phase ξ = 0, f ≠ 0; stationarity: diagonal unitary fields). Added 6 sorry-free witness theorems in LeanHEP/Topics/StrongCP/Audits/R001_96.lean: non-vacuous singlet witness at (f, b, lam, ξ, M) = (1, 2, 3, 0, 0) (kinetic trace 1/2 and curvature 36 > 0 at s = 0; quartic remainder at s = 1/5), non-vacuous shifted/unshifted stationarity witness with nonzero phases α = (π/2, -π/2, 0), f = 0 failure of kinetic trace at s = 0 (0 ≠ 1/2 under total division x / 0 = 0), ξ = π curvature flip at M = 0, s = 0 to -12 |lam| f² for f ≠ 0 (< 0 when also lam ≠ 0), arbitrary-ξ curvature restoration to +12 |lam| f² at s₀ = ξ f / √6 (for M = 0, f ≠ 0), and real diagonal mass curvature shift +(2/3) b ∑ m_i at s = 0, ξ = 0, f ≠ 0."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_96.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_96.r001_96_nonvacuous_singlet_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_96.r001_96_nonvacuous_stationarity_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_96.r001_96_f_zero_kinetic_fails
+  - LeanHEP.Topics.StrongCP.Audits.R001_96.r001_96_xi_pi_flips_singlet_curvature
+  - LeanHEP.Topics.StrongCP.Audits.R001_96.r001_96_xi_shifted_minimum_curvature
+  - LeanHEP.Topics.StrongCP.Audits.R001_96.r001_96_nonzero_mass_curvature_shift
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-helium
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-20T18:35:42Z"

@@ -1,0 +1,35 @@
+{
+  "id": "20261220T183542Z_Jorge-Alda_R001-96_6be6b9",
+  "task_id": "R001-96",
+  "reviewed_task_id": "T001-96",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-96] Certified T001-96 (Ai:2020ptm#EXT-01, ANOM-001-15) after two-stage blind adversarial review. All 19 theorem declarations (plus 7 public lemmas, 26 total) in T001_96.lean follow from eq:LC (CPlimits.tex L1640–1642) and the parametrization in L1630–1638/L1644/L1664 — correcting L1655, L1668, and L1670 — and match the explicitly scoped summary and EXT-01 record (singlet mass: three massless flavours M = 0, zero determinant phase ξ = 0, f ≠ 0; stationarity: diagonal unitary fields). Added 6 sorry-free witness theorems in LeanHEP/Topics/StrongCP/Audits/R001_96.lean: non-vacuous singlet witness at (f, b, lam, ξ, M) = (1, 2, 3, 0, 0) (kinetic trace 1/2 and curvature 36 > 0 at s = 0; quartic remainder at s = 1/5), non-vacuous shifted/unshifted stationarity witness with nonzero phases α = (π/2, -π/2, 0), f = 0 failure of kinetic trace at s = 0 (0 ≠ 1/2 under total division x / 0 = 0), ξ = π curvature flip at M = 0, s = 0 to -12 |lam| f² for f ≠ 0 (< 0 when also lam ≠ 0), arbitrary-ξ curvature restoration to +12 |lam| f² at s₀ = ξ f / √6 (for M = 0, f ≠ 0), and real diagonal mass curvature shift +(2/3) b ∑ m_i at s = 0, ξ = 0, f ≠ 0.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-helium",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-96.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_96.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 6,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 478,
+  "created_at": "2026-12-20T18:35:42Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "b980f9692e3482b486475304b6629af38b21bab350ba78ac6e149f0a69f27832",
+    "report_sha256": "0c7f8edc93ba543776f9c5d836ed6b2051f975c25270ad0bb187d39aab3281b0",
+    "checker_model": "gemini-4-helium",
+    "subagent_used": true,
+    "attested_at": "2026-12-20T18:35:02Z"
+  }
+}
