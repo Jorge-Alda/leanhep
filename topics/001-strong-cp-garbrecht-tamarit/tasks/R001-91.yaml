@@ -1,0 +1,24 @@
+id: R001-91
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-91
+excluded_reviewers:
+  - jorge-alda
+excluded_models:
+  - gemini-4-helium
+title: "Blind adversarial review of `T001-91` (Digest remaining unextracted sections of Ai:2020ptm (CPlimits.tex §3, §4.6, §6.3, §6.5 & Appendix A))"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 475
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-91.yaml
+instructions: |-
+  Independent blind adversarial audit of `T001-91` (`track: literature`).
+  Excluded original author(s): @jorge-alda.
+  Excluded exact model(s): gemini-4-helium (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-91 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R001-91 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Reconstruct formulas from `mathematical_summary` alone at a non-trivial input (non-zero endpoint offset, shifted window, sign convention) and compare against the pinned LaTeX excerpt.
+  4. Submit via `./leanhep-cli review submit R001-91 --verdict <certified|fault_found> ...`.

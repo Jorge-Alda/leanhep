@@ -1436,3 +1436,1243 @@ items:
       reasoning_effort: ultra
     recorded_at: "2026-12-20T15:20:54Z"
     notes: T001-96 derives the corrections to CPlimits.tex L1655 and L1664–1670 from the Lagrangian at L1641 and the singlet normalization at L1631–1636. ANOM-001-15 relates this calculation to the susceptibility discussion in CLAIM-04.
+  - id: "Ai:2020ptm#ASSUMP-09"
+    kind: assumption
+    title: Complex saddle-point contour deformation for Minkowski BPST instanton
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 527
+      line_end: 536
+      latex_label: null
+      snippet_sha256: efbecd3713e7e375fc3c44affa1440b5f255207c921e8eb7682239ff98343024
+    latex_verbatim: |-
+      First, one should note that when recasting expressions in terms of
+      Minkowskian metric tensors (e.g. $-\delta_{mn}\to \eta_{\mu\nu}\equiv{\rm diag}(1,-1,-1,-1)$) and Dirac matrices, it is natural to define the components $A_\mu$ of the Minkowski gauge field as:
+      \begin{align}
+      A_0(x^0,\vec{x})={\rm i}A^{\E}_4(\vec{x},x_4=\ic x^0)\;\,\text{and}\;\,A^{{}}_i(x^0,\vec{x})= A^{\E}_i(\vec{x},x_4=\ic x^0)\;\,\text{for}\;\,i=1,2,3\,.
+      \end{align}
+      When expressing
+      { $A_\mu=(\tau^a/2)A^a_\mu$},  this implies however that the components $A^{{\rm }a}_\mu$ when evaluated for the $\eta=-1$ instanton solution (Eq.~\eqref{A:antiinstanton})  continued to
+      $\vartheta=0^+$ are in general complex. Since the physical fields $A^{{\rm }a}_\mu$ are however real, a deformation of the integration contour of the path integral is required in order to capture
+      the analytically continued solution, which constitutes then a complex saddle point from which  appropriate complex integration contours that lead to well-behaved integrands can be obtained by  means of steepest-descent flows~\cite{Witten:2010cx,Tanizaki:2014xba}. In Ref.~\cite{Ai:2019fri} it is derived how to evaluate the path integration of bosonic fluctuations on the deformed contours using Picard-Lefschetz theory, which would have
+      to be applied here in order to deal with the fluctuations of the gauge field. The saddle point for the fermion field is still given by the vanishing field configuration, and the path integral of the Gra\ss mannian fermion fluctuations can be carried out as usual.
+    mathematical_summary: Assumes the path integral contour for the real gauge fields A_mu^a can be deformed via Picard-Lefschetz steepest-descent flows to capture the complex BPST saddle point obtained at vartheta = 0^+ (A_0 = i A^E_4, A_i = A^E_i at x_4 = i x^0), while the fermion saddle remains zero.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:05Z"
+  - id: "Ai:2020ptm#ASSUMP-10"
+    kind: assumption
+    title: Holomorphic continuation and Cauchy contour rotation for vartheta-adjoint modes
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 855
+      line_end: 865
+      latex_label: null
+      snippet_sha256: 6cbb575659e4995b29b5e0a33ec6c3625aad383b1c3df6d6942cd65990de0d33
+    latex_verbatim: "We refer to this operation indicated by a tilde and to the associated inner product in Eq.~\\eqref{eq:tildeproduct} as {\\it $\\vartheta$-adjoint} and {\\it $\\vartheta$-adjoint inner product}, respectively.\nIn Eq.~\\eqref{eq:modes}, the dagger operation is to be understood assuming that the corresponding coordinates and asymptotic parameters are treated as real, i.e. $\\psi^\\E_{\\{\\vec{k},k_4\\}}(\\vec{x},x_4)^\\dagger$ should be calculated assuming $k_m,x_m$ are real, and the same goes for $k^0,\\vec{k},x^0,\\vec{x}$ when evaluating $\\psi^{\\vartheta}_{n}(x)^\\dagger$. The last equalities in both lines of Eq.~\\eqref{eq:modes} follow from the fact that the transformations $x_0\\rightarrow-{\\rm e}^{-2{\\rm i}\\vartheta}x^0,\\ k_0\\rightarrow{-}{\\rm e}^{2{\\rm i}\\vartheta}k^0$ undo the complex conjugation of the combinations $\\ic {\\rm e}^{-\\ic \\theta} x^0,- \\ic {\\rm e}^{\\ic \\theta} k^0$ corresponding to the Euclidean variables $x_4,k_4$. A consequence of the above definition  is that both $\\psi^{\\vartheta}$ and $\\tilde\\psi^{\\vartheta}$ are holomorphic functions of $x^0$ and $k^0$. Then one can prove orthogonality and completeness of the $\\vartheta$ eigenfunctions constructed as above by relating all integrals over the parameters $x^0,k^0$ to their Euclidean counterparts  $x_4,k_4$ using the Cauchy theorem \\cite{Ai:2019fri}. In particular, the discrete modes have the normalization\n\\begin{align}\n (\\psi^\\vartheta_m,\\psi^\\vartheta_n)_\\vartheta= \\delta_{mn}\\, ,\n\\end{align}\nwhere as advertised earlier the prefactors $\\sqrt{{\\rm i}{\\rm e}^{-{\\rm i}\\vartheta}}$  in Eqs.~\\eqref{eq:discrete} and Eq.~\\eqref{eq:modes} cancel the Jacobian from the rotation of the contour to the Euclidean time. On the other hand, for the eigenfunctions in the continuum one has\n\\begin{align}\n (\\psi^\\vartheta_{\\{k\\}},\\psi^\\vartheta_{\\{{k'}\\}})_\\vartheta=\\delta^{4}(k-k')\\,,\n\\end{align}\nwhere in this case the Jacobian from the rotation to Euclidean time is cancelled by the the one arising from the analytic continuation of the Euclidean delta function of the asymptotic momenta.\n"
+    mathematical_summary: "Assumes discrete and continuum eigenfunctions psi^vartheta and their vartheta-adjoints tilde psi^vartheta are holomorphic in x^0 and k^0 so that Cauchy's theorem rotates orthogonality and completeness integrals from x_4 = i e^{-i vartheta} x^0 and k_4 = -i e^{i vartheta} k^0 back to Euclidean space."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:06Z"
+    notes: "Requires analyticity with no crossed singularities/branch cuts and vanishing arc contributions at infinity during contour rotation from vartheta = pi/2 to vartheta -> 0^+."
+  - id: "Ai:2020ptm#ASSUMP-11"
+    kind: assumption
+    title: Three-flavour chiral EFT matching and neglected eta_8-eta_1 mixing
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1639
+      line_end: 1650
+      latex_label: "eq:LC"
+      snippet_sha256: 618d08421f0acb6c875d7bc916222df72097d855559e7bd6a5bd0ccf43b1a104
+    latex_verbatim: |-
+      where $f_\pi$ is the pion decay constant. Here we are neglecting mixing effects among the mesons $\eta_{8,1}$ and readily approximate these with $\eta$ and $\eta^\prime$. The lowest-order terms in the chiral Lagrangian are given by
+      \begin{align}\label{eq:LC}
+       {\cal L} = \frac{f_\pi^2}{4}{\rm Tr} \,\partial_\mu U\partial^\mu U^\dagger+\frac{f_\pi^2 B_0}{2}\,{\rm Tr} (MU+U^\dagger M^\dagger)+|\lambda| {\rm e}^{-\ic\xi} f_\pi^4\,{\rm det}\, U+|\lambda| {\rm e}^{\ic\xi} f_\pi^4\,{\rm det}\, U^\dagger\,.
+      \end{align}
+      It is understood here that $U_0$ is a unitary field expecation value and $\Phi$ describes the meson expectaions about $U_0$ so that $\langle U\rangle =U_0$.
+      Above, $M$ is a diagonal matrix with ${\rm diag}{M}=\{m_u {\rm e}^{\ic \alpha_u},m_d {\rm e}^{\ic \alpha_d},m_s {\rm e}^{\ic \alpha_s}\}$ being fixed by the light quark masses. The parameter $B_0$ in Eq.~\eqref{eq:LC} is real, while the matrices $U$ and $M$ inherit the following transformations under the selection rule of Eq.~\eqref{eq:selectionNf}:
+      \begin{align}
+      \label{chiral:trafo:EFT}
+       U\rightarrow {\rm e}^{2 \ic\beta}U\,\Rightarrow\,\det U\rightarrow {\rm e}^{2 {\rm i}N_f\beta}\det U,  \qquad M\rightarrow {\rm e}^{-2\ic\beta}M, \qquad {\theta\rightarrow\theta+2N_f\beta}\,,
+      \end{align}
+      where the relation to the quark fields of the ultraviolet theory is given by $\arg U=\arg\langle \bar\psi(x) P_{\rm R} \psi(x)\rangle$.
+      The effective Lagrangian~(\ref{eq:LC}) is thus constructed in such a way that its properties under chiral transformations are determined by the quark mass terms and the `t~Hooft operator from Eq.~(\ref{digest:eff:operator}).
+    mathematical_summary: "Approximates octet/singlet mesons eta_8, eta_1 by physical eta, eta', retains only lowest-order kinetic, quark-mass (real B_0, diagonal M), and determinant ('t Hooft) operators in the chiral Lagrangian, and matches the anomalous phase xi to the UV chiral transformation rule (xi = theta or xi = -bar_alpha)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:06Z"
+    notes: "Parametrization U = U_0 exp(i Phi / f_pi) yields canonical kinetic terms since Tr(Phi^2) = 2(pi^0)^2 + 2 eta^2 + 2 (eta')^2 + 4 pi^+ pi^- + ...; requires |lambda| > 0, B_0 m_i > 0, and cos delta > 0, cos varphi_i > 0 for positive vacuum curvature."
+  - id: "Ai:2020ptm#ASSUMP-12"
+    kind: assumption
+    title: Hybrid gauge-field rescaling and canonical momentum shift freedom alpha
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2240
+      line_end: 2264
+      latex_label: "E:canonicalmomentum"
+      snippet_sha256: fe416be724d8901ac939e2c5ea785305efee8f7f424ff991f94f57fc26735df0
+    latex_verbatim: " Working in Minkowski spacetime and noting that ${g}{\\vec{E}^a={-}\\partial/\\partial t\\,\\vec A^a}$ and ${g}{ \\vec B^a=\\nabla\\times \\vec A^a-1/2\\,f^{abc} \\vec{A}^a \\times\\vec{A}^b}$, the canonical momentum conjugate to $\\vec A^a$ is given by\n\\begin{align}\n{g}{ \\vec{\\Pi}^a={-} \\vec E^a+\\frac{g^2}{8\\pi^2} \\theta \\vec B^a\\,.}\n\\end{align}\nThe corresponding quantized operator must observe the commutation relations\n\\begin{align}\n[A^{a,i}(\\vec x),\\Pi^{b,j}(\\vec x^{\\,\\prime})]={\\rm i} \\delta^{ij}\\delta^{ab}\\delta^3(\\vec x-\\vec x^{\\,\\prime})\n\\,,\n\\quad\n[\\Pi^{a,i}(\\vec x),\\Pi^{b,j}(\\vec x^{\\,\\prime})]=0\\,.\n\\end{align}\nHere, $i,j,\\ldots$ are indices of three-dimensional space and $a,b,\\ldots$ for the adjoint representation of { the gauge group}. These commutators hold for\n\\begin{align}\n\\label{E:canonicalmomentum}\n\\vec{\\Pi}^a=\\frac{\\delta}{{\\rm i}\\delta \\vec A^a}+\\alpha\\frac{g}{8\\pi^2} \\vec B^a\\,,\n\\end{align}\nwhere we are free to choose the parameter $\\alpha$.\n\nThe Hamiltonian density is then given by\n\\begin{align}\\label{eq:Hthetaalpha}\n{\\cal H}=\\frac 12\\left(({\\vec E^a})^2+(\\vec B^a)^2\\right)\n=\\frac 12 \\left(\\left(g\\frac{\\delta}{{\\rm i}\\delta \\vec A^a}-\\frac{g^2}{8\\pi^2} (\\theta-\\alpha)\\vec B^a\\right)^2+(\\vec B^a)^2\\right)\\,.\n\\end{align}\nDue to the freedom of choosing $\\alpha$, the parameter $\\theta$ turns out to be irrelevant for the form of the Schr\\\"odinger equation. For example, imposing that the operator ${\\rm i}\\delta/\\delta\\vec A^a$ corresponds to the field $\\vec E^a$ is met by the choice $\\alpha=\\theta$.\n Note that changing $\\alpha$ in Eq.~(\\ref{E:canonicalmomentum}) does not have an impact on the extra constraint from the Gau{\\ss} law that should be imposed---{$ \\vec D_{ab} \\cdot \\vec E_b=0$}, where $\\vec D$ is the covariant derivative---because $\\vec D_{ab}\\cdot \\vec B_b=0$. Hence, we end up with a Hamiltonian and constraint that are $\\theta$-independent, as will be the spectrum and the corresponding eigenstates. Nonetheless, one should be aware that the choice of $\\alpha$ determines the coefficient of the topological term when constructing the action that appears in the path integral starting from the canonically quantized theory."
+    mathematical_summary: "Works in temporal gauge A^{a,0} = 0 with a free shift parameter alpha in Pi^a = delta/(i delta A^a) + alpha (g / (8 pi^2)) B^a; preserves canonical commutators (since B^a is proportional to delta W / delta A^a) and Gauss's law D_{ab} . E_b = 0 (using the Bianchi identity D_{ab} . B_b = 0)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:07Z"
+    notes: "Blind math audit shows L2242, L2246, L2254, L2261, and L2278 are simultaneously consistent ONLY under the hybrid rescaling A^a = g A_canon^a, Pi^a = Pi_canon^a / g, E^a = E_canon^a, B^a = B_canon^a (corresponding to L = -(1/(4g^2)) F^2 + (theta/(32 pi^2)) F tilde F with F = g F_canon, A_i = -A^i, epsilon^{0123} = +1)."
+  - id: "Ai:2020ptm#LIMIT-07"
+    kind: validity_limit
+    title: Zero-mode dominance near instanton core and asymptotic free propagator
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 944
+      line_end: 956
+      latex_label: "eq:proptotal"
+      snippet_sha256: a96807717c622c11ad8453592b6c2aa7af46d73a148bf0a45fb0a4fc83355300
+    latex_verbatim: |-
+      Furthermore, we have explicitly inserted the dependence on the translational coordinates $x_0$ of the instanton. Noting that ${\rm i}S_{0\rm inst}$ has a spectral decomposition purely in terms of continuum modes and that  ${\rm i}S_{0\rm inst}(x,x^{\prime})\approx{\rm i}S(x,x^{\prime})$ for $|{x}^2|,|{x^{\prime 2}}|\gg\rho^2$
+      is an approximation to the Green's function in the instanton background that is valid
+      at large distances from the centre of the instanton, explains the last equality in Eq.~\eqref{eq:prop}.
+      In Eq.~(\ref{S:0inst}),
+      we have chosen the $\epsilon$-prescription corresponding to the Feynman propagator, while of course also other boundary conditions are of interest,
+      e.g. in view of applications within the Schwinger-Keldysh formalism. The Fourier integral can be straightforwardly evaluated, while the explicit result is not relevant to this end.
+
+      The propagator in the $\eta=+1$ instanton background follows from the $\eta=-1$ case
+      by switching the chiral block of the zero mode in Eq.~\eqref{eq:zeromodeantiM}, using the resulting right-handed zero mode $\varphi_{0{\rm R}}$ in place of $\varphi_{0{\rm L}}$ in Eq.~\eqref{eq:prop}, and replacing $\alpha\to-\alpha$. For a background consisting of a dilute gas of $n$ instantons and $\bar n$ anti-instantons with centres $x_{0,\nu},x_{0,\bar\nu}$, the propagator can be approximated again by the ordinary contribution plus a sum over the zero-mode contributions of the instantons and anti-instantons:
+      \begin{align}
+      \label{eq:proptotal}
+       {\rm i}S_{n,\bar n}(x,x^{\prime})\approx{\rm i} S_{\rm 0inst}(x,x^{\prime}){+}\sum_{\bar\nu=1}^{\bar n}\frac{\varphi_{0{\rm L}}(x-x_{0,\bar\nu}){\varphi^\dagger_{0{\rm L}}}(x^{\prime}-x_{0,\bar \nu})}{m {\rm e}^{-{\rm i}\alpha}}{+}\sum_{\nu=1}^n\frac{\varphi_{0{\rm R}}(x-x_{0,\nu}){\varphi^\dagger_{0{\rm R}}}(x^{\prime}-x_{0,\nu})}{m {\rm e}^{{\rm i}\alpha}}\,.
+      \end{align}
+    mathematical_summary: "Approximates the one-instanton Minkowski Green's function by the free propagator i S_{0inst} plus the zero-mode pole term phi_{0L} phi_{0L}^dag / (m e^{-i alpha}), valid only close to the instanton center x_0 (zero-mode dominance) and far away at |x^2|, |x'^2| >> rho^2 (i S_{cont} approx i S_{0inst}), extended additively to dilute multi-(anti-)instanton gases."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:08Z"
+    notes: Also assumes small quark mass m << 1/rho (see LIMIT-01) and non-coincident instanton centers.
+  - id: "Ai:2020ptm#LIMIT-08"
+    kind: validity_limit
+    title: Chiral EFT large-anomaly and small-angle vacuum alignment regimes
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1670
+      line_end: 1679
+      latex_label: mphi
+      snippet_sha256: 852653c6a3f7d9deac41f76b282bcda8cc77bbb37e254dad6e8aa236fcb87d0e
+    latex_verbatim: |-
+      for $i=u,d,s$, which implies that $m_u \sin \varphi_u=m_d \sin \varphi_d=m_s \sin \varphi_s$. Assuming that $|\lambda|\gg B_0 f_\pi^2 m_i$, a leading order solution is obtained when setting $\xi+\alpha_u+\alpha_d+\alpha_s-\varphi_u-\varphi_d-\varphi_s=0$. Neglecting the contributions from the strange quark, one finds the solution~\cite{Cheng:1987gp,Srednicki:2007qs}
+      \begin{align}
+      m_{u,d} \sin \varphi_{u,d}=\frac{\sin(\xi+\alpha_u+\alpha_d)}{\sqrt{1/m_u^2+1/m_d^2+2\cos(\xi+\alpha_u+\alpha_d)/(m_u m_d)}}\,.
+      \end{align}
+      For three flavours, provided $\xi+\alpha_u+\alpha_d+\alpha_s\ll 1$, one can approximate $m_u \varphi_u=m_d  \varphi_d=m_s \varphi_s$, what leads to~\cite{Baluni:1978rf}
+      \begin{align}
+      \label{mphi}
+      m_i \varphi_i=\frac{m_u m_d m_s (\xi+\alpha_u+\alpha_d+\alpha_s)}{m_u m_d + m_d m_s + m_s m_u}=\tilde m (\xi+\alpha_u+\alpha_d+\alpha_s)\,.
+      \end{align}
+      This result serves in Refs.~\cite{Baluni:1978rf,Crewther:1979pi} as the input to calculate $CP$-violating observables using current algebra techniques. Here, we discuss the consequences in the framework of effective chiral perturbation theory, which is presented in view of $CP$-violation in the strong interactions in Ref.~\cite{Srednicki:2007qs}.
+    mathematical_summary: "Approximates the N_f=3 vacuum stationarity solution by setting xi + alpha_u + alpha_d + alpha_s - varphi_u - varphi_d - varphi_s = 0 (requiring large anomaly coefficient), decouples the strange quark for the N_f=2 formula, and linearizes sin varphi_i approx varphi_i for |xi + bar_alpha| << 1."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:09Z"
+    notes: "Blind math audit notes dimensionally the large-anomaly condition is |lambda| f_pi^2 >> B_0 m_i (with f_pi^4 restored in L1668); N_f=2 formula assumes m_u, m_d > 0 and is singular (0/0, Dashen point) at m_u = m_d and xi + alpha_u + alpha_d = pi mod 2 pi; N_f=3 linear formula assumes |varphi_i| << 1 for all i, m_u m_d + m_d m_s + m_s m_u != 0, B_0 m_i > 0, |lambda| > 0, and B_0 tilde_m << 2 |lambda| f_pi^2 (finite-|lambda| denominator is 1 + B_0 tilde_m / (2 |lambda| f_pi^2))."
+  - id: "Ai:2020ptm#LIMIT-09"
+    kind: validity_limit
+    title: Spacelike momentum restriction for free Minkowski vartheta=0 eigenbasis
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2423
+      line_end: 2437
+      latex_label: "eq:tildef"
+      snippet_sha256: 68997872e367f47d180cc4679fdd01810c1e3eca541e5961d9b11da6c77f26f1
+    latex_verbatim: |-
+      These eigenvectors satisfy orthogonality with respect to a $\vartheta$-adjoint inner product:
+      \begin{align}
+       \tilde f_i(k) f_j(k)=\delta_{ij}\,,
+      \end{align}
+      with the tilde operation defined in accordance with our general arguments in Eq.~\eqref{eq:modes} applied to $\vartheta=0$:
+      \begin{align}
+      \label{eq:tildef}
+       \tilde f_i(k)=f_i(k)^\dagger|_{k_0\rightarrow-k_0}\,.
+      \end{align}
+
+      Moreover, one can explicitly verify the completeness relation
+      \begin{align}
+      \label{eq:completenessk}
+       \sum_{i=1}^4 f_i(k)\tilde f_i(k) =\mathbb{I}_4\,.
+      \end{align}
+    mathematical_summary: "In Appendix A, literal orthogonality tilde f_i(k) f_j(k) = delta_{ij} (with tilde f_i = f_i^dag|_{k_0 -> -k_0}) and completeness sum_i f_i tilde f_i = I_4 are stated without momentum-regime restriction across all k in R^4."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:10Z"
+    notes: "Blind math audit (matching spatial sign convention) proves literal orthogonality and completeness hold strictly for spacelike k^2 < 0: at k^2 = 0 denominators vanish; for 0 < k^2 < m_I^2, tilde f_i f_j = diag(+1,+1,-1,-1) (m_I > 0) or diag(-1,-1,+1,+1) (m_I < 0); at k^2 = m_I^2, all f_i divide by zero and the matrix has two 2x2 Jordan blocks; for k^2 > m_I^2, principal sqrt flips signs in f_3,f_4 (m_I > 0) or f_1,f_2 (m_I < 0), and even with consistent factorized branches tilde f_i f_j swaps (1,2) <-> (3,4) (tilde f_i f_i = 0)."
+  - id: "Ai:2020ptm#DEF-04"
+    kind: definition
+    title: Euclidean QCD Weyl-basis Dirac matrices, covariant derivatives, and field strength
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 475
+      line_end: 496
+      latex_label: null
+      snippet_sha256: 306cefe2f8dcc807af9457678b5a37b0329cafc75b23562f35cf0a7c720e9dc5
+    latex_verbatim: |-
+      The various quantities in the action are defined as follows. First, $F^{\E a}_{mn}\equiv\partial_m A^{\E a}_n-\partial_n A_{m}^{\E a}+ f^{abc}A^{\E b}_m A^{\E c}_n$ are the components of the field strength tensor and $\widetilde{F}^\E_{mn}\equiv \frac{1}{2}\varepsilon_{mnlq}F^\E_{lq}$ are their Hodge dual ($\varepsilon_{mnlq}$ is the totally anti-symmetric tensor). The Euclidean Dirac operator is $\slashed{D}^\E\equiv\gamma_m^\E D^\E_m$, where $\gamma^\E_m$ are the Dirac matrices in Euclidean space, satisfying $\{\gamma^\E_m,\gamma^\E_n\}=2\delta_{mn}$.
+      Since chiral fermions are central to the discussion of the ABJ anomaly~\cite{Bell:1969ts,Adler:1969gk} and the strong CP problem, it is convenient to employ the Weyl basis for the Dirac matrices:
+      \begin{align}
+      \gamma^\E_m=\begin{pmatrix}
+      0 & -\ic\sigma^\E_m \\
+      \ic\bar{\sigma}^\E_m & 0
+      \end{pmatrix},\quad
+      \gamma^5=\begin{pmatrix}
+      -\mathsf{1}_2 & 0\\
+      0 & \mathsf{1}_2
+      \end{pmatrix}\,,
+      \end{align}
+      where $\sigma^\E_m=\left(\vec{\tau},\ic\mathsf{1}_2\right)$ and $\bar{\sigma}^\E_m=(\vec{\tau},-\ic\mathsf{1}_2)$ with $\mathsf{1}_2$ being the unit $2\times 2$ matrix and $\vec{\tau}^i$ the Pauli matrices.
+      The covariant derivative takes the form
+      \begin{align}
+      D^\E_m\psi^\E_i=\left(\partial_m-\ic A_m^{\E a} T^a\right)\psi^\E_i
+      \end{align}
+      when $\psi^\E_i$ lives in the fundamental representation of the gauge group, and
+      \begin{align}
+      D^\E_m\psi^\E_i=\partial_m\psi^\E_i-\ic A_m^{\E a}[T^a,\psi^\E_i]
+      \end{align}
+      when $\psi^\E_i$ lives in the adjoint representation. Here $T^a\equiv \tau^a/2$ are the generators of the gauge group and satisfy $[T^a,T^b]= \ic f^{abc}T^c$ and ${\rm tr} T^a T^b=\delta^{ab}/2$. {When restricting to the subgroup ${\rm SU}(2)$, the structure constants are $f^{abc}\equiv \varepsilon^{abc}$.}  The subscript $i$ on the fermions is the flavor index, to be distinguished from the spatial vector index.
+    mathematical_summary: "Defines F^E a_{mn} = partial_m A^E a_n - partial_n A^E a_m + f^{abc} A^E b_m A^E c_n, Hodge dual tilde F^E_{mn}, Weyl-basis Euclidean Dirac matrices gamma^E_m with {gamma^E_m, gamma^E_n} = 2 delta_{mn} and gamma^5 = diag(-1_2, 1_2), sigma^E_m = (tau, i 1_2), bar sigma^E_m = (tau, -i 1_2), and fundamental/adjoint covariant derivatives D^E_m = partial_m - i A^E a_m T^a."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:25Z"
+    notes: "Note: D_m = partial_m - i A_m^a T^a with [T^a, T^b] = i f^{abc} T^c yields [D_m, D_n] = -i (partial_m A_n - partial_n A_m + f^{abc} A_m^b A_n^c T^a) when matching signs (with +f^{abc} in L475)."
+  - id: "Ai:2020ptm#DEF-05"
+    kind: definition
+    title: Rotated-contour vartheta-adjoint spinor and bilinear inner product
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 837
+      line_end: 854
+      latex_label: "eq:tildeproduct"
+      snippet_sha256: 0da2475ab93ace0608b897aa5f3d79919d6097a2c63326e0a4ea1eb1e112ffdb
+    latex_verbatim: |-
+      \begin{align}\label{eq:tildeproduct}
+       (\psi^{\vartheta}_{\xi},\psi^{\vartheta}_{\xi'})_\vartheta=\int {\rm d}^4x \,\tilde\psi^{\vartheta}_{\xi}(x)\,\psi^{\vartheta}_{\xi'}(x)\,,
+      \end{align}
+      with $\tilde\psi^\vartheta$ defined as
+      \begin{align}
+      \label{eq:modes}
+      \begin{aligned}
+      \tilde\psi^{\vartheta}_{n}(x^0,\vec{x})=&\,\sqrt{\ic {\rm e}^{-\ic \vartheta}}\left.(\psi^\E_n(\vec{x},x_4))^\dagger\right|_{x_4={\rm i}{\rm e}^{-{\rm i}\vartheta}x^0}=\,\ic {\rm e}^{-\ic \vartheta}\left.(\psi^{\vartheta}_{n}(x^0,\vec{x}))^\dagger\right|_{{x^0}\rightarrow-{\rm e}^{-2{\rm i}\vartheta}x^0}\,, &\text{discrete spectrum}\\
+      %%
+       \tilde\psi^{\vartheta}_{\{k^0,\vec{k}\}}(x^0,\vec{x})=&\,\left.\left(\psi^\E_{\{\vec{k},k_4\}}(\vec{x},x_4)\right)^\dagger\right|_{\scriptsize\begin{array}{ll}
+          x_4={\rm i}{\rm e}^{-{\rm i}\vartheta}x^0\\
+      k_4={-\rm i}{\rm e}^{{\rm i}\vartheta}k^0
+       \end{array}
+      }= \,\left.\psi^{\vartheta}_{\{k^0,\vec{k}\}}(x^0,\vec{x})^\dagger\right|_{\scriptsize\begin{array}{ll}
+         { x^0}\rightarrow-{\rm e}^{-2{\rm i}\vartheta}x^0\\
+      {k^0}\rightarrow{-}{\rm e}^{2{\rm i}\vartheta}k^0
+      \end{array}}\,,& \text{continuum spectrum.}
+      \end{aligned}\end{align}
+    mathematical_summary: "Defines (psi^vartheta_xi, psi^vartheta_{xi'})_vartheta = int d^4x tilde psi^vartheta_xi(x) psi^vartheta_{xi'}(x), with tilde psi^vartheta_n(x^0, vec x) = i e^{-i vartheta} psi^vartheta_n(x^0, vec x)^dag|_{x^0 -> -e^{-2 i vartheta} x^0} for discrete modes and tilde psi^vartheta_{k}(x) = psi^vartheta_{k}(x)^dag|_{x^0 -> -e^{-2 i vartheta} x^0, k^0 -> -e^{2 i vartheta} k^0} for continuum modes."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-10"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:26Z"
+  - id: "Ai:2020ptm#DEF-06"
+    kind: definition
+    title: Chern-Simons functional W(A) and rephased Schrodinger wave functional
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2273
+      line_end: 2279
+      latex_label: "theta:rephasing"
+      snippet_sha256: b8a1db0c0a4fe8f153ae2dced873cd04dd7e0fdd3e094379106b692de798809c
+    latex_verbatim: |-
+      \label{theta:rephasing}
+      \Psi^\prime(\vec A^a)={\rm e}^{-{\rm i}\theta^\prime W(\vec A^a) }\Psi(\vec A^a)
+      \end{align}
+      with
+      \begin{align}
+       W(\vec A^a)=\frac{1}{8\pi^2}\,\epsilon^{ijk}\int {\rm d}^3 x\left(\frac{1}{2}\,A^{a,i}\partial_j A^{a,k}-\frac{1}{6} \,f^{abc} A^{a,i} A^{b,j} A^{c,k}\right)\,.
+      \end{align}
+    mathematical_summary: "Defines W(A^a) = (1/(8 pi^2)) epsilon^{ijk} int d^3x ((1/2) A^{a,i} partial_j A^{a,k} - (1/6) f^{abc} A^{a,i} A^{b,j} A^{c,k}) and the rephased wave functional Psi'(A^a) = exp(-i theta' W(A^a)) Psi(A^a) satisfying G_n Psi' = Psi'."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-12"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:27Z"
+    notes: "Blind math audit confirms delta W / delta A^{a,i} = +(g/(8 pi^2)) B_canon^{a,i} and W = +1 on unit-winding SU(2) pure gauge under the hybrid rescaling A_i = -A^i, D_j = partial_j - i A_j."
+  - id: "Ai:2020ptm#EQ-20"
+    kind: equation
+    title: Euclidean BPST instanton and anti-instanton gauge fields
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 500
+      line_end: 510
+      latex_label: "A:antiinstanton"
+      snippet_sha256: 4fdef1c176c63c72fa0a71c940ba75f01fbbcface3fee5d3eb3ade23cffd6e9d
+    latex_verbatim: |-
+      \begin{align}
+      \label{A:antiinstanton}
+      A^{\E a}_m(\vec{x},x_4)=2\eta_{amn}\frac{x_n}{(x^\E)^2+\varrho^2}\,,
+      \end{align}
+      }
+      where the 't Hooft symbols $\eta_{a mn}$ are defined as~\cite{tHooft:1976snw}
+      \begin{align}
+      \eta_{a m n}=\begin{cases}\varepsilon_{amn},\quad &m,n=1,2,3 \\ -\delta_{an}, &m=4 \\ \delta_{am}, &n=4 \\ 0, &m=n=4 \end{cases}\,.
+      \end{align}
+      The expression for the anti-instanton with $\eta=-1$, which is the parity conjugate of Eq.~\eqref{A:antiinstanton}, is obtained when replacing
+      $\eta_{amn}\to\bar\eta_{amn}$ where the $\bar{\eta}_{amn}$ differ from $\eta_{amn}$ by a change in the sign of $\delta$.
+    mathematical_summary: "Gives the eta = +1 BPST instanton A^E a_m(x) = 2 eta_{amn} x_n / ((x^E)^2 + rho^2) using the 't Hooft symbols eta_{amn}, and the eta = -1 anti-instanton by replacing eta_{amn} -> bar eta_{amn} (flipping the delta sign)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:28Z"
+    notes: "Note: LaTeX label is A:antiinstanton although the text at L499 states eta = +1 instanton."
+  - id: "Ai:2020ptm#EQ-21"
+    kind: equation
+    title: Analytic continuation of Euclidean massive Dirac operator to Minkowski space
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 545
+      line_end: 562
+      latex_label: "Dirac:massive"
+      snippet_sha256: cd8d29caac2ffc0774eedad7df6314c553bfbb7c29c01518f2b1920738fe0b7b
+    latex_verbatim: |-
+      \label{Dirac:continuation}
+      \slashed D^{\E}=(\slashed\partial^{\E}_m{\color{teal}-{\rm i}}\gamma^{\E}_m A^{\E}_m)\rightarrow&\,
+      \left(
+      -{\rm i}\frac{\partial}{\partial x^0}\gamma^{\E}_4
+      +\vec \gamma^{\E}\cdot\nabla-{\rm i}\gamma^{\E}_4 A^{\E}_4(\vec{x},x_4=\ic x^0) -{\rm i} \vec\gamma^{\E} \cdot \vec A^{\E}(\vec{x},x_4=\ic x^0)\right)\\
+      %%%%
+      =&\,-{\rm i}\left(
+      \frac{\partial}{\partial x^0}\gamma^{0}
+      +\vec \gamma\cdot\nabla-{\rm i}\gamma^{0} A_0(x^0,\vec{x}) -{\rm i} \vec\gamma \cdot \vec A(x^0,\vec{x})\right)=-{\rm i}\slashed D
+      \,,
+      \end{aligned}\end{align}
+      where $\vec{\gamma}^{}\cdot\nabla\equiv \sum_i\gamma^{i}\partial_i$ and accordingly for $\vec{\gamma}\cdot\vec{A}$.
+      We can generalize this continuation such as to include a complex mass
+      $m {\rm e}^{{\rm i}\alpha}\equiv m_{\rm R}+{\rm i} m_{\rm I}$, resulting in
+      \begin{align}
+      \label{Dirac:massive}
+      \slashed D^{\E} +m_{\rm R}+{\rm i} \gamma^5 m_{\rm I}\rightarrow-\left({\rm i}\slashed D-m_{\rm R}-{\rm i}\gamma^5 m_{\rm I}\right)\,.
+      \end{align}
+    mathematical_summary: "Continues x_4 -> i x^0 (vartheta = 0^+) with gamma^0 = gamma^E_4, gamma^i = i gamma^E_i, A_0 = i A^E_4, A_i = A^E_i to map slashed D^E -> -i slashed D and slashed D^E + m_R + i gamma^5 m_I -> -(i slashed D - m_R - i gamma^5 m_I)."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:29Z"
+  - id: "Ai:2020ptm#EQ-22"
+    kind: equation
+    title: BPST left-handed zero mode, perturbatively regulated Euclidean propagator, and Minkowski continuation
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 593
+      line_end: 629
+      latex_label: "eq:masspertE"
+      snippet_sha256: 8820b2172ea3fb1ef3d0e84dd26322b4effdf1c8b1814981280444b04732b4f7
+    latex_verbatim: |-
+      \begin{align}
+      \label{eq:zeromodeanti}
+      \psi^{\rm E}_{0{\rm L}}(x^{\rm E})=\left(\begin{array}{c}\chi^{\rm E}_0(x^{\rm E})\\[1mm]\left(\begin{array}{c}0\\0\end{array}\right)\end{array}\right)\,,\quad\text{where}\quad
+      \chi^{\rm E}_0(x^{\rm E})=\frac{\varrho  u}{\pi\left[\varrho^2+{(x^{\rm E})^2}\right]^{\frac32}}
+      \end{align}
+      and $u$ is a $2\times2$ antisymmetric matrix with a Weyl index $\alpha$ and an index $b$ labelling the fundamental representation of ${\rm SU}(2)$, i.e.  $u^{\alpha b}=\varepsilon^{\alpha b}$,  with $\varepsilon^{12}=1$.  As anticipated the mode is left chiral,
+      i.e. $P_{\rm L}\psi^{\rm E}_{0{\rm L}}(x^{\rm E})=\psi^{\rm E}_{0{\rm L}}(x^{\rm E})$, where $P_{\rm L,R}=\frac{1\mp\gamma^5}{2}$
+      are the chiral projectors. The solution $\psi^{\rm E}_{0{\rm R}}$ in the $\eta=+1$ instanton background can be obtained by switching the chiral block in Eq.~\eqref{eq:zeromodeanti}.
+
+      A small complex mass term can serve as a regulator of the zero-mode contribution to Eq.~\eqref{Euclidean:Green:massless:sum} because, for fermions in the fundamental representation
+      of the gauge group in the $\eta=-1$ instanton background, one obtains at first order in perturbation
+      theory~\cite{Shifman:1979uw}
+      \begin{align}
+      \label{eq:masspertE}
+      S^{\E}(x^{\E},x^{\E\prime})
+      =\frac{\hat\psi^{\E}_0(x^{\E})\hat\psi_0^{\E\dagger}(x^{\E\prime})}{m {\rm e}^{-{\rm i}\alpha}}+\SumInt\limits_{\lambda^{\E}\not=0}
+      \frac{\hat\psi^{\E}_\lambda(x^{\E})\hat\psi^{\E\dagger}_\lambda(x^{\E\prime})}{\lambda^{\E}}\,.
+      \end{align}
+      From Eq.~(\ref{Dirac:massive}), it then follows that we may analytically continue this solution as
+      \begin{align}
+      \label{eq:analyCon;Greens}
+      {\rm i}S^{}(x,x^{\prime})
+      =S^{\E}(x^{\E},x^{\E\prime})\big|_{x_4={\rm i} x^0,\, x'_4={\rm i} x^{\prime0}}\,,
+      \end{align}
+      where the dependence on $x^{(\prime)}$ is understood to refer to the components $x^{(\prime)0}$ and $\vec x^{(\prime)}$ of the corresponding four-vector $x^{(\prime)\mu}$ as in Eq.~\eqref{Minkowskivector}. This
+      Minkowski-space Green's function
+      approximately solves the equation
+      \begin{align}
+      \label{Dirac:massive:Minkowski}
+      \left({\rm i}\slashed D-m_{\rm R}-{\rm i}\gamma^5 m_{\rm I}\right){\rm i}S(x,x^{\prime})={\rm i}\delta^4(x-x^{\prime})\,.
+      \end{align}
+      The above equation can be obtained from an analytic continuation of Eq.~\eqref{Euclidean:Green:massless}, with the continuation of the  delta function giving $\delta^4(x^{\E}-x^{\E\prime})\rightarrow-{\rm i}\delta^4(x-x')$. (For example, one can start with the representation of $\delta(x)$ in terms of its Fourier-transform and analytically continue $x$ away from the real line.) On the other hand, taking Eqs.~\eqref{Euclidean:Green:massless} and~\eqref{Dirac:massive:Minkowski} as the definitions of the Euclidean and Minkowskian Green's functions, respectively, one can infer from the path integral the following correspondence between the Green's functions and the fermion propagators in the one-instanton background:
+      \begin{align}
+          S^{\E}(x^{\E},x^{\E\prime})=&\langle\psi^{\E}(x^{\E})\psi^{\E\dagger}(x^{\E\prime})\rangle,&{\rm i} S^{}(x^{},x^{\prime}) =\langle \psi^{}(x^{}) \bar{\psi}^{}(x^{\prime})\rangle\,.
+      \end{align}
+      Recalling that the mapping between Euclidean and Minkowskian fermion fields goes as
+      $\psi^{\E}(\vec{x},x_4={\rm i}x^0)={\psi}(x^0,\vec{x})$, $\psi^{\E\dagger}(\vec{x},x_4={\rm i}x^0)=\bar{\psi}(x^0,\vec{x})$, one can confirm that the  Euclidean and Minkowskian Green's functions are indeed related by the analytic continuation of Eq.~\eqref{eq:analyCon;Greens}. (The present notation differs from that used in  Ref.~\cite{Vainshtein:1981wh} where $\psi^{\E\dagger}(\vec{x},x_4={\rm i}x^0)=\ic\bar{\psi}(x^0,\vec{x})$.)
+    mathematical_summary: "Gives the eta = -1 left-handed zero mode chi^E_0(x^E) = rho u / (pi (rho^2 + (x^E)^2)^{3/2}), the first-order complex-mass regulated Euclidean propagator S^E = hat psi_0 hat psi_0^dag / (m e^{-i alpha}) + sum_{lambda != 0} hat psi_lambda hat psi_lambda^dag / lambda^E, and the Minkowski continuation i S(x,x') = S^E|_{x_4 = i x^0, x'_4 = i x'^0}."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:30Z"
+    notes: "Single zero mode assumed (n_+ + n_- = 1, eta = -1); for eta = +1 switch chiral block and replace alpha -> -alpha."
+  - id: "Ai:2020ptm#EQ-23"
+    kind: equation
+    title: Euclidean complex-mass 2x2 Dirac block, eigenvectors, and spectral propagator
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 668
+      line_end: 695
+      latex_label: "eq:eigenv"
+      snippet_sha256: d70cfe67dd69e800b9e57f421e280396bdd443b41d27e4d0e70d0ec9cdb8eb19
+    latex_verbatim: "\\begin{align}\n\t\\label{Dirac:pair}\n\t\\scriptstyle\n\t\\begin{pmatrix}\n\t\t\\slashed{D}^\\E+m_{\\rm R} + \\ic \\gamma^5 m_{\\rm I} & 0 \\\\\n\t\t0 & \\slashed{D}^\\E+m_{\\rm R} + \\ic \\gamma^5 m_{\\rm I}\n\t\\end{pmatrix}\n\t\\left(\\begin{array}{c}\\hat\\psi^\\E_\\lambda\\\\\\gamma^5\\hat\\psi^\\E_\\lambda\\end{array}\\right)\t= \\left(\\begin{array}{cc}\\lambda^\\E+m_{\\rm R} & \\ic  m_{\\rm I}\\\\ \\ic m_{\\rm I} & -\\lambda^\\E+m_{\\rm R} \\end{array}\\right) \\left(\\begin{array}{c}\\hat\\psi^\\E_\\lambda \\\\ \\gamma^5\\hat\\psi^\\E_\\lambda\\end{array}\\right)\\,.\n\\end{align}}\n\nThe eigenvalues of this matrix are\n\\begin{align}\\label{eq:xipm}\n\\xi^\\E_\\pm(\\lambda^\\E)=m_{\\rm R}\\pm\\sqrt{(\\lambda^\\E)^2-m_{\\rm I}^2}\\\n\\end{align}\nand the normalized eigenvectors are\n\\begin{align}\n\\label{eq:eigenv}\n\\psi^\\E_{\\xi\\pm}=\n\\frac{1}{\\sqrt{2\\lambda^\\E}}\\left(\\frac{m_{\\rm I}}{\\sqrt{\\lambda^\\E\\mp\\sqrt{(\\lambda^\\E)^2-m_{\\rm I}^2}}}\\hat\\psi^\\E_\\lambda+{\\rm i}\\sqrt{\\lambda^\\E\\mp\\sqrt{(\\lambda^\\E)^2-m_{\\rm I}^2}}\\gamma^5\\hat\\psi^\\E_\\lambda\\right)\\,.\n\\end{align}\nThe spinors $\\psi^\\E_{\\xi\\pm}$\nare pairwise orthogonal, which can be checked explicitly when making use of the fact that $\\slashed D^\\E$ is anti-Hermitian such that $\\lambda^\\E$ is purely imaginary. Since the zero mode  is chiral, it is still an eigenfunction $\\psi^\\E_0\\equiv\\hat\\psi^\\E_0$ for the Dirac operator when a complex mass is added.\nAltogether, we still have an orthonormal system such that the Green's function in the $\\eta=-1$ instanton background is given by\n\\begin{align}\n\\label{spectralsum:complexmass}\nS^\\E(x^\\E,x^{\\E \\prime})=\\frac{\\psi^\\E_0(x){\\psi^{\\E \\dagger}_0}(x^{\\E\\prime})}{m {\\rm e}^{-{\\rm i}\\alpha}}\n+\\SumInt\\limits_{\\lambda^\\E/{\\rm i}>0}\\sum\\limits_\\pm\\frac{\\psi^\\E_{\\xi\\pm}(x^\\E){\\psi^{\\E\\dagger}_{\\xi\\pm}}(x^{\\E \\prime})}{\\xi^\\E_{\\pm}}\\,.\n\\end{align}"
+    mathematical_summary: "Writes the complex-mass Euclidean Dirac operator in the (hat psi^E_lambda, gamma^5 hat psi^E_lambda) basis with eigenvalues xi^E_pm = m_R pm sqrt((lambda^E)^2 - m_I^2), eigenvectors psi^E_{xi pm} with prefactor 1/sqrt(2 lambda^E), and the eta = -1 spectral sum S^E(x,x')."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:31Z"
+    notes: "Blind math audit finds eq:eigenv is NOT unit-normalized: for purely imaginary lambda^E = i r (r > 0) and real m_I != 0, ||psi^E_{xi pm}||^2 = sqrt(r^2 + m_I^2)/r = sqrt(1 + m_I^2/|lambda^E|^2) > 1. Unit normalization requires replacing 1/sqrt(2 lambda^E) with 1/sqrt(2 sqrt(r^2 + m_I^2)). Also singular at lambda^E = 0 and 0/0 for one sign at m_I = 0; L693 assumes single eta = -1 zero mode."
+  - id: "Ai:2020ptm#EQ-24"
+    kind: equation
+    title: Chiral anomaly divergence identity and Euclidean determinant phase
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 719
+      line_end: 755
+      latex_label: "eq:EuclideanDet0"
+      snippet_sha256: 65ca8335b4f47776c5480e459f0f8c06ec2004a3a40402124f9d240bea31c436
+    latex_verbatim: |-
+      \begin{align}
+      \partial^\E_m{\rm tr}\,\gamma^5\gamma^\E_m \psi^\E_{\xi\pm}(x^\E) {\psi^{\E\dagger}_{\xi\pm}}(x^\E)
+      =&
+      {\rm tr}\Big\{\gamma^5\left[\left(\slashed D^\E +m {\rm e}^{{\rm i}\alpha\gamma^5}+{\rm i}\gamma^\E_m A^\E_m-m {\rm e}^{{\rm i}\alpha\gamma^5}\right)\psi^\E_{\xi\pm}(x^\E)\right]{\psi^{\E\dagger}_{\xi\pm}} (x^\E)\notag\\
+      -&\gamma^5 \psi^\E_{\xi\pm}(x^\E)\left[\left(\slashed D^\E -m {\rm e}^{-{\rm i}\alpha\gamma^5}+{\rm i}\gamma^\E_m A^\E_m+m {\rm e}^{-{\rm i}\alpha\gamma^5}\right)\psi^\E_{\xi\pm}(x^\E)\right]^\dagger\Big\}
+      \notag\\
+      =&
+      {\rm tr}\left\{2\gamma^5\xi^\E_\pm \psi^\E_{\xi\pm}(x^\E) {\psi^{\E\dagger}_{\xi\pm}}(x^\E)-2\gamma^5 m{\rm e}^{{\rm i}\alpha\gamma^5} \psi^\E_{\xi\pm}(x^\E) {\psi^{\E\dagger}_{\xi\pm}}(x^\E)\right\}\,,
+      \end{align}
+      and that the according relation also holds for the zero mode $\psi^\E_0(x^\E)$.
+      The trace is understood to run over the spinor indices, and we have substituted the eigenvalues
+      of the massive Dirac operator and its Hermitian conjugate as discussed above.
+      Substituting this into Eq.~(\ref{spectralsum:complexmass}), we indeed obtain
+      \begin{align}\label{eq:anomaly}
+      \partial^\E_m {\rm tr}\,\gamma^5\gamma^\E_m S^\E(x^\E,x^\E)=
+      2{\psi^{\E\dagger}_{0}}(x^\E)\gamma^5 \psi^\E_{0}(x^\E)+
+      \SumInt\limits_{\lambda^\E/{\rm i}>0}\sum_\pm 2{\psi^{\E\dagger}_{\xi\pm}}(x^\E)\gamma^5 \psi^\E_{\xi\pm}(x^\E)
+      {+2}\langle{\psi^{\E\dagger}}(x^\E)\gamma^5 m {\rm e}^{{\rm i}\alpha\gamma^5} \psi^\E(x^\E)\rangle\,.
+      \end{align}
+      We note that the second term on the right-hand side vanishes because the trace of $\gamma^5$ over the nonzero modes is not anomalous. The first term on the right gives the usual anomaly upon integration over spacetime and accounting for the unit norm of the zero modes: For  a $\eta=\pm1$ background with a right (left)-handed zero mode, one gets a change of chirality by $\pm$2 units. The last term in Eq.~\eqref{eq:anomaly} reproduces the classical divergence of the current.
+
+      From the spectral decomposition we can also observe that the phase of the determinant of the operator $\slashed D^\E+m_{\rm R}+{\rm i}\gamma^5 m_{\rm I}$ is entirely determined by the zero modes of $\slashed D^\E$.  For a $\eta=\pm1$ instanton background with a right(left)-handed zero mode one has
+      \begin{align}
+      \label{eq:EuclideanDet0}
+       \det (-\slashed D^\E-m_{\rm R}-{\rm i}\gamma^5 m_{\rm I}) = \det (-\slashed D^\E-m {\rm e}^{{\rm i} \alpha\gamma_5})=-m{\rm e}^{{\rm i}\eta\alpha}\prod_{\lambda^\E/{\rm i}>0}\xi^\E_+(\lambda^\E)\xi^\E_-(\lambda^\E)=-m {\rm e}^{{\rm i}\eta\alpha}\prod_{\lambda^\E/{\rm i}>0}(m^2+|\lambda^\E|^2)\,.
+      \end{align}
+      As a consequence, we can write
+      \begin{align}
+      \label{eq:EuclideanDet}
+       \det (-\slashed D^\E-m{\rm e}^{{\rm i}\alpha\gamma^5}) =-{\rm e}^{{\rm i}\eta\alpha}|\det (-\slashed D^\E-m{\rm e}^{{\rm i}\alpha\gamma^5})|\,, \quad  \eta=\pm1\,.
+      \end{align}
+      One can use the fact that the instanton and anti-instanton backgrounds are simply related by parity conjugation to prove that the determinants in both backgrounds are related by the substitution  $\alpha\rightarrow-\alpha$. This is consistent with the phases in Eqs.~\eqref{eq:EuclideanDet0} and~\eqref{eq:EuclideanDet}. Moreover, according to Eq.~\eqref{eq:EuclideanDet0}, $|{\rm det} (-\slashed D^{\rm E}-m{\rm e}^{{\rm i}\alpha\gamma_5})|$ is independent of $\alpha$, and thus it is identical for both backgrounds.
+      A similar analysis can be done for the operator $-\slashed\partial^{\rm E} -m_{\rm R}-{\rm i}\gamma^5m_{\rm I}$. In this case, since the gauge-field background is trivial with zero winding number, according to the Atiyah–Singer index theorem the number of left-handed zero modes for $\slashed{\partial}^\E$ must equal to the number of right-handed zero modes, ending up with a vanishing chiral phase in the determinant:
+      \begin{align}
+      \label{eq:detDiractrivial}
+          \det (-\slashed \partial^\E-m{\rm e}^{{\rm i}\alpha\gamma^5}) =|\det (-\slashed \partial^\E-m{\rm e}^{{\rm i}\alpha\gamma^5})|\,.
+      \end{align}
+    mathematical_summary: "Derives partial^E_m tr(gamma^5 gamma^E_m S^E(x,x)) = 2 psi_0^dag gamma^5 psi_0 + nonzero-mode sum + 2 <psi^dag gamma^5 m e^{i alpha gamma^5} psi> and the determinant phase det(-slashed D^E - m e^{i alpha gamma^5}) = -m e^{i eta alpha} prod_{lambda/i>0}(m^2 + |lambda|^2) = -e^{i eta alpha} |det| (plus trivial-background det = |det|)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:32Z"
+    notes: "Blind math audit: eq:anomaly sign +2 is exact under Grassmann action S_E = +int psi^dag (slashed D^E + m e^{i alpha gamma^5}) psi with color+Dirac trace, unit-normalized modes, and UV/point-splitting regularization. General determinant for n_+ right and n_- left zero modes is (-m)^{n_+ + n_-} e^{i(n_+ - n_-) alpha} prod(m^2 + |lambda|^2), so -e^{i eta alpha}|det| requires n_+ + n_- = 1 and m > 0 (and L754 requires n_+ = n_-)."
+  - id: "Ai:2020ptm#EQ-25"
+    kind: equation
+    title: Squared Euclidean Dirac operator and continuum complex-mass eigenvalues
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 762
+      line_end: 800
+      latex_label: "eq:Euccontinuum"
+      snippet_sha256: 655859196b7262653114da0723d8a35ffb2e8642d34d7831d52908a4147304da
+    latex_verbatim: |-
+      \begin{align}\label{eq:Euclidid}\begin{aligned}
+       (\slashed D^\E+m{\rm e}^{{\rm i}\alpha\gamma^5})\psi^\E_\xi(x^\E)=&\,\xi^\E\psi^\E_\xi(x^\E)\,,\\
+       %%%
+       (\slashed D^\E+m{\rm e}^{{\rm i}\alpha\gamma^5})^\dagger\psi^\E_\xi(x^\E)=&\,(-\slashed D^\E+m{\rm e}^{-{\rm i}\alpha\gamma^5})\psi_\xi^\E(x^\E)=(\xi^{\E })^*\psi^\E_\xi(x^\E)\,,
+      \end{aligned}\end{align}
+      which gives
+      \begin{align}
+       (\slashed D^\E+m{\rm e}^{{\rm i}\alpha\gamma^5}) (-\slashed D^\E+{
+      m e}^{-{\rm i}\alpha\gamma^5})\psi^\E_\xi=|\xi^E|^2\psi^\E_\xi = (-(\partial_m-{\rm i}A^\E_m)(\partial_m-{\rm i}A^\E_m)+m^2)\psi^\E_\xi\,.
+      \end{align}
+      Therefore the Euclidean eigenvalue problem implies
+      \begin{align}
+      ( (\partial_m-{\rm i}A^\E_m)(\partial_m-{\rm i}A^\E_m)-m^2+|\xi^E|^2)\psi^\E_\xi=0\,.
+      \end{align}
+      For a solution going asymptotically as a plane wave in the infinite Euclidean past---thus being improperly normalizable and belonging to the continuum spectrum---one has
+      \begin{align}
+      \label{eq:scalareq}
+       \psi^\E_{\{k^\E\}}\sim {\rm e}^{{\rm i} k_m x_m}\ { \rm as}\  x_4\rightarrow-\infty\,,
+      \end{align}
+      and the Euclidean eigenvalues satisfy (using the fact that the instanton background $A^\E_m$ goes to zero at infinity)
+      \begin{align}
+      \label{eq:Euclideancont}
+      |\xi^\E_{\{k^\E\}}|^2=m^2+k_m k_m\,.
+      \end{align}
+      As the background also goes to zero for $x_4\rightarrow+\infty$, the solutions  will tend to a superposition of plane waves with the same value of $k^2=k_m k_m$, fixed in terms of $|\xi^\E_{\{k_m\}}|^2$ as above. In this sense, the eigenvalue equation is analogous to a wave-mechanical scattering problem. We expect that we can form a basis for the continuum spectrum by considering all possible plane waves at
+      $ x_4\rightarrow-\infty$. As the solutions are eigenfunctions of a Hermitian operator, the   $\psi^\E_{\{k_m\}}$ are orthogonal, and they can be normalized so that the norm is a delta function in $k$-space:
+      \begin{align}
+       (\psi^\E_{\{k^\E\}},\psi^\E_{\{k^{\E\prime}\}})=\delta^{4}(k^\E-k^{\E\prime})\,.
+      \end{align}
+
+      In the massless limit, as discussed above the continuum eigenvalues must become purely imaginary. Denoting these massless eigenvalues as $\lambda^\E_{\{k_m\}}$ and using Eq.~\eqref{eq:Euclideancont} in the massless limit, if follows that
+      \begin{align}
+       \lambda^\E_{\{k^\E\}}=\ic \sqrt{k_m k_m}\,.
+      \end{align}
+      Then, the results of Eq.~\eqref{eq:xipm} imply that the continuum Euclidean eigenvalues for a general complex mass have the form
+      \begin{align}
+      \label{eq:Euccontinuum}
+       \xi^\E_{\pm\{k^\E\}}=m_{\rm R}\pm\ic\sqrt{k_mk_m+m^2_{\rm I}}\,.
+      \end{align}
+    mathematical_summary: "Applies (slashed D^E + m e^{i alpha gamma^5})(-slashed D^E + m e^{-i alpha gamma^5}) to psi^E_xi to write |xi^E|^2 psi^E_xi = (-(partial_m - i A^E_m)^2 + m^2) psi^E_xi, deduces |xi^E_{k^E}|^2 = m^2 + k_m k_m from plane-wave asymptotics at x_4 -> -infty, and states xi^E_{pm {k^E}} = m_R pm i sqrt(k_m k_m + m_I^2)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:45Z"
+    notes: "Blind math audit finds the Pauli curvature term +(i/4)[gamma^E_m, gamma^E_n] F^E_{mn} (equivalently +(1/2) sigma^E_{mn} F^E_{mn}) is missing from L770 and L774-775 (and -i (slashed partial alpha) m gamma^5 e^{-i alpha gamma^5} if alpha is non-constant). Thus L770/L775 hold only for flat/pure-gauge backgrounds F^E_{mn} = 0 or asymptotically as x_4 -> -infty where F^E_{mn} -> 0 and A^E_m -> 0."
+  - id: "Ai:2020ptm#EQ-26"
+    kind: equation
+    title: Arbitrary time-contour Dirac operator, rotated matrices, and continued modes
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 812
+      line_end: 835
+      latex_label: "eq:Diraccont"
+      snippet_sha256: 028e971dc27202c675f49691894353e962acfdb7e0237756cef928b509e7e28c
+    latex_verbatim: |-
+      \begin{align}
+      \label{eq:Diraccont}
+       -\slashed D^\E-m{\rm e}^{{\rm i}\alpha\gamma^5}\,\rightarrow\ {\rm i}\slashed{D}^\vartheta-m{\rm e}^{{\rm i}\alpha\gamma^5}\,,   \qquad \slashed{D}^\vartheta = \,\gamma^{\vartheta\mu}(\partial_\mu-{\rm i}A^\vartheta_{\mu}(x))\,,
+      \end{align}
+      with  the following $\gamma$-matrices and  gauge field components:
+      \begin{align}\begin{aligned}
+       \gamma^{\vartheta0}= & {\rm e}^{{\rm i}\vartheta} \gamma^0\,,&\gamma^{\vartheta i}=&\,\gamma^i\,,\\
+      A^{\vartheta 0}(x^0,\vec{x})=&\,\ic {\rm e}^{-\ic \vartheta}A^\E_4(\vec{x},x_4={\rm i}{\rm e}^{-{\rm i}\vartheta}x^0)\,,& A^{\vartheta i}(x^0,\vec{x})=&\,A^\E_i(\vec{x},x_4={\rm i}{\rm e}^{-{\rm i}\vartheta}x^0)\, .
+      \end{aligned}\end{align}
+      Recall that $x^0$ is meant to be real, parameterizing the rotated time contour; one also has $\partial_\mu=\partial/\partial x^\mu$ with $x^\mu$ the components of the four-vector in Eq.~\eqref{Minkowskivector}.
+      The matrices $\gamma^{\vartheta\mu}$, which have been defined in terms of their Minkowskian counterparts $\gamma^{\mu}$, satisfy a Clifford algebra $\{\gamma^{\vartheta\mu},\gamma^{\vartheta\nu}\}=g^{\vartheta \mu\nu}$, with the metric $g^{\vartheta \mu\nu}={\rm diag}\{{\rm e}^{2\ic\vartheta},-1,-1,-1\}$. The latter
+      coincides with the effective metric appearing in the kinetic terms for scalar fields for arbitrary $\vartheta$ in Ref.~\cite{Ai:2019fri}. Note that here we are looking at the analytic continuation between the two operators in Eq.~\eqref{eq:Diraccont}. When taking $\vartheta=\pi/2$, the $\gamma^{\vartheta\mu}$ do not render the Euclidean $\gamma$-matrices but differ from these by a factor of ${\rm i}$. This is due to the signature $(+,-,-,-)$ used in Minkowski spacetime, as opposed to the positive signature in Euclidean spacetime. However ${\rm i}\slashed{D}^\vartheta-m{\rm e}^{{\rm i}\alpha\gamma^5}$ does return to $-\slashed D^\E-m{\rm e}^{{\rm i}\alpha\gamma^5}$ for $\vartheta=\pi/2$.
+
+
+      As in Ref.~\cite{Ai:2019fri}, one can construct (im)properly normalizable eigenfunctions for the  differential operator for arbitrary $\vartheta$ by analytic continuation of the corresponding Euclidean eigenfunctions in the time variable and, for the continuum spectrum, additionally in the asymptotic parameter $k_4$. In order to obtain eigenfunctions $\psi^\vartheta_n$ in the discrete spectrum it suffices to perform the usual analytic continuation, for which one obtains same eigenvalues as in Euclidean space, safe for the minus sign that follows from Eq.~\eqref{eq:Diraccont} and the fact that the Euclidean eigenvalues were defined as corresponding to the operator $\slashed{D}^\E+m{\rm e}^{{\rm i}\alpha\gamma^5}$:
+      \begin{align}
+      \label{eq:discrete}
+       \psi^\vartheta_{n}(x)=\psi^\vartheta_{n}(x^0,\vec{x})=\sqrt{{\rm i}{\rm e}^{-{\rm i}\vartheta}}\,\psi^\E_{n}(\vec{x},x_4={\rm i}{\rm e}^{-{\rm i}\vartheta}x^0)\, ,\quad \xi^{\vartheta}_{n}=-\xi^\E_n\,, \quad\text{discrete spectrum}.
+      \end{align}
+      The factor of $\sqrt{{\rm i}{\rm e}^{-{\rm i}\vartheta}}$ is taken to lie in the principal branch and is necessary to guarantee a unit norm, defined with an inner product that will be described below. For the continuum spectrum, in order to preserve the plane-wave behaviour at $t\rightarrow-\infty$, one needs to rotate the asymptotic parameter $k_4$, and as a result the continuum eigenvalues in Minkowski are $\vartheta$-dependent:
+      \begin{align}
+      \label{eq:continuum}
+       \psi^{\vartheta}_{\{k\}}(x)= \psi^{\vartheta}_{\{k^0,\vec{k}\}}(x^0,\vec{x})=\,\psi^\E_{\{\vec{k},-{\rm i}{\rm e}^{{\rm i}\vartheta}k_0\}}(\vec{x},x_4={\rm i}{\rm e}^{-{\rm i}\vartheta}x^0)\,, \quad \xi^{\vartheta}_{\{k^0,\vec{k}\}}=-\xi^\E_{\{\vec{k},-{\rm i}{\rm e}^{{\rm i}\vartheta}k_0\}}\quad\text{continuum spectrum}.
+      \end{align}
+    mathematical_summary: "Continues -slashed D^E - m e^{i alpha gamma^5} to i slashed D^vartheta - m e^{i alpha gamma^5} with gamma^{vartheta 0} = e^{i vartheta} gamma^0, gamma^{vartheta i} = gamma^i, A^{vartheta 0} = i e^{-i vartheta} A^E_4, A^{vartheta i} = A^E_i at x_4 = i e^{-i vartheta} x^0, and defines rotated discrete and continuum eigenfunctions with eigenvalues xi^vartheta = -xi^E."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:46Z"
+    notes: "Minor typo in L822: Clifford algebra {gamma^{vartheta mu}, gamma^{vartheta nu}} = g^{vartheta mu nu} is missing a factor of 2 on the RHS (2 g^{vartheta mu nu}); also A^{vartheta 0} vs A^vartheta_0 index placement in L819."
+  - id: "Ai:2020ptm#EQ-27"
+    kind: equation
+    title: Spectral resolution and analytic continuation of the rotated-contour propagator
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 868
+      line_end: 882
+      latex_label: "eq:Scontinuation"
+      snippet_sha256: 9b4976eed76dfb5e0cd53c1ad780bbf59a140f8c5b0fb76886ab4feaa498c24e
+    latex_verbatim: |-
+      \begin{align}
+       {\rm i}\slashed D^\vartheta-m{\rm e}^{{\rm i}\alpha\gamma^5}=&\,\SumInt_{\xi^\vartheta} \xi^\vartheta \psi^{\vartheta}_{\xi}(x)\tilde\psi^{\vartheta}_{\xi}(x')= \sum_n\,{\xi^\vartheta_n}\,\psi^{\vartheta}_{n}(x)\tilde\psi^{\vartheta}_ {n}(x')+\int {\rm d}^4 k \,\xi^\vartheta_{\{k\}}\psi^{\vartheta}_{\{k\}}(x)\tilde\psi^{\vartheta}_{\{k\}}(x')\,,
+       \end{align}
+       and thus its inverse, i.e. the propagator, is given by
+       \begin{align} \begin{aligned}
+       %%%%%
+       S^\vartheta(x,x')\equiv\,( {\rm i}\slashed D^\vartheta-m{\rm e}^{{\rm i}\alpha\gamma_5})^{-1}(x,x')=&\,\SumInt_{\xi^\vartheta}\frac{1}{ \xi^\vartheta}\, \psi^{\vartheta}_{\xi}(x)\tilde\psi^{\vartheta}_{\xi}(x')\\
+       %%%
+       =&\,\sum_n\,\frac1{\xi^\vartheta_n}\,\psi^{\vartheta}_{n}(x)\tilde\psi^{\vartheta}_{n}(x')+\int {\rm d}^4 k \,\frac1{\xi^\vartheta_{\{k\}}}\psi^{\vartheta}_{\{k\}}(x)\tilde\psi^{\vartheta}_{\{k\}}(x')\,.
+      \end{aligned}\end{align}
+      The above propagator is nothing but the analytic continuation of its Euclidean counterpart, up to an overall constant:
+      \begin{align}\label{eq:Scontinuation}
+      S^\vartheta(x,x')=-{\rm i} {\rm e}^{-{\rm i}\vartheta}S^\E(x^\E,x^{\E\prime })|_{x_{4}\rightarrow {\rm i}{\rm e}^{-{\rm i}\vartheta}x^0,\, x'_4\rightarrow {\rm i}{\rm e}^{-{\rm i}\vartheta}x^{\prime0}}\,,
+      \end{align}
+      The overall minus in Eq.~\eqref{eq:Scontinuation} arises as a result of Eq.~\eqref{eq:Diraccont} (or equivalently from the minus signs in the relations between rotated and Euclidean eigenvalues in Eqs.~\eqref{eq:discrete} and \eqref{eq:continuum}). The constant ${\rm i} {\rm e}^{-{\rm i}\vartheta}$ appears in the contribution from the discrete spectrum due to the different normalization of the modes, see Eqs.~\eqref{eq:discrete}~and ~\eqref{eq:modes}, while for the continuum spectrum the same factor arises when relating the integral over the rotated $k^0$ to its Euclidean counterpart $k_4=-{\rm i}{\rm e}^{{\rm i}\vartheta}k^0$. Note that for $\vartheta=\pi/2$ one recovers the Euclidean result up to a minus sign, arising because the propagator $S^{\vartheta=\pi/2}$ is the inverse of $\slashed D^{\vartheta=\frac{\pi}{2}}-m{\rm e}^{{\rm i}\alpha\gamma^5}=-\slashed D^\E-m{\rm e}^{{\rm i}\alpha\gamma^5}$. {For $\vartheta=0^+$, one recovers the relation~\eqref{eq:analyCon;Greens}.}
+    mathematical_summary: "Resolves i slashed D^vartheta - m e^{i alpha gamma^5} and its inverse S^vartheta(x,x') via vartheta-adjoint projectors psi^vartheta_xi tilde psi^vartheta_xi, and relates S^vartheta(x,x') = -i e^{-i vartheta} S^E(x^E, x'^E)|_{x_4 = i e^{-i vartheta} x^0, x'_4 = i e^{-i vartheta} x'^0}."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-10"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:46Z"
+    notes: "At vartheta = pi/2 recovers -S^E; at vartheta = 0^+ recovers i S(x,x') = S^E|_{x_4 = i x^0} (eq:analyCon;Greens). Minkowski zero-mode continuation is given at L913-936."
+  - id: "Ai:2020ptm#EQ-28"
+    kind: equation
+    title: Minkowski fermion determinant ratio continuation
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 959
+      line_end: 973
+      latex_label: "eq:MinkowskiDet"
+      snippet_sha256: 7c1172cceaf8170f29c067c3118b687e60c301b67a141c9dcdab099bb7a3570a
+    latex_verbatim: |-
+      To end this section, we may note that, using the results of Ref.~\cite{Ai:2019fri}, the determinant of the Minkowski-space operator ${\rm i}\slashed D-m_{\rm R}-{\rm i}\gamma^5 m_{\rm I}$ can be obtained from the Euclidean result of Eq.~\eqref{eq:EuclideanDet} by analytic continuation of the time interval $T^\E\rightarrow {\rm i} T$ (with $T^\E$ and $T$ referring to the Euclidean and Minkowskian time intervals of the spacetime volume $VT^\E$ and $VT$, respectively),
+      \begin{align}
+      \label{eq:detrotation}
+           \det ({\rm i}\slashed D-m{\rm e}^{{\rm i}\alpha\gamma^5})=\det (-\slashed D^\E-m{\rm e}^{{\rm i}\alpha\gamma^5})\big|_{T^\E\rightarrow {\rm i}T}\,.
+      \end{align}
+      Actually, in physical quantities it is the ratio $\det ({\rm i}\slashed D-m{\rm e}^{{\rm i}\alpha\gamma^5})/\det ({\rm i}\slashed \partial-m{\rm e}^{{\rm i}\alpha\gamma^5})$ (and the corresponding one in Euclidean space) that enters. And it turns out that for such ratios the $T$-dependence cancels out. It is shown in Ref.~\cite{Ai:2019fri} that the $T$-dependence appears only in the integral over the collective time-coordinate of the instanton which originates from the time-translational zero mode of the gauge-field fluctuations in our case (see Eqs.~\eqref{Correlation:PathIntegral},~\eqref{eq:Zn} below). Therefore we simply have
+      \begin{align}
+          \frac{\det ({\rm i}\slashed D-m{\rm e}^{{\rm i}\alpha\gamma^5})}{\det ({\rm i}\slashed \partial-m{\rm e}^{{\rm i}\alpha\gamma^5})}=\frac{\det (-\slashed D^\E-m{\rm e}^{{\rm i}\alpha\gamma^5})}{\det (-\slashed \partial^\E-m{\rm e}^{{\rm i}\alpha\gamma^5})}\,.
+      \end{align}
+      This means, in particular, that the only dependence on the chiral phase $\alpha$ is again coming from the zero modes of $\slashed{D}^\E$ alone. We therefore define
+      \begin{align}
+      \label{eq:MinkowskiDet}
+           \frac{\det ({\rm i}\slashed D-m{\rm e}^{{\rm i}\alpha\gamma^5})}{\det ({\rm i}\slashed \partial-m{\rm e}^{{\rm i}\alpha\gamma^5})}\equiv -{\rm e}^{{\rm i}\eta\alpha}\Theta\,,\qquad\Theta=\left| \frac{\det ({\rm i}\slashed D-m{\rm e}^{{\rm i}\alpha\gamma^5})}{\det ({\rm i}\slashed \partial-m{\rm e}^{{\rm i}\alpha\gamma^5})}\right|=\left|\frac{\det (-\slashed D^\E-m{\rm e}^{{\rm i}\alpha\gamma^5})}{\det (-\slashed \partial^\E-m{\rm e}^{{\rm i}\alpha\gamma^5})}\right|\,,
+      \end{align}
+      where $\Theta$ is a positive real number. As follows from the discussion in Section~\ref{sec:cplx:mass:Eucl}, $\Theta$ is the same for both instantons and anti-instantons, hence the omission of a label indicating  $\eta$.
+    mathematical_summary: "Continues det(i slashed D - m e^{i alpha gamma^5}) = det(-slashed D^E - m e^{i alpha gamma^5})|_{T^E -> i T}, notes T-cancellation in the ratio to the trivial background, and defines det(i slashed D - m e^{i alpha gamma^5}) / det(i slashed partial - m e^{i alpha gamma^5}) = -e^{i eta alpha} Theta with positive real Theta independent of eta = pm 1."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:47Z"
+    notes: "Inherits single zero-mode (n_+ + n_- = 1) and m > 0 restrictions from eq:EuclideanDet0 (EQ-24)."
+  - id: "Ai:2020ptm#EQ-29"
+    kind: equation
+    title: Three-flavour chiral EFT meson matrix, Lagrangian, and chiral transformation
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1630
+      line_end: 1648
+      latex_label: "chiral:trafo:EFT"
+      snippet_sha256: c5483177b09e5b6228694f71f324e0d12be887f75116b691465f2d9412d5d389
+    latex_verbatim: |-
+      \begin{align}
+       U= U_0 {\rm e}^{\frac{\ic}{f_\pi}\Phi},\quad \Phi=\left[\begin{array}{ccc}
+           \pi^0+\frac{1}{\sqrt{3}}\eta+\sqrt{\frac23}\eta^\prime & \sqrt{2}\,\pi^+ & \sqrt{2}\,K^+\\
+           %%%
+           \sqrt{2}\,\pi^- & -\pi^0+\frac{1}{\sqrt{3}}\eta+\sqrt{\frac23}\eta^\prime & \sqrt{2}\,K^0\\
+           %%%
+           \sqrt{2}\,K^- & \sqrt{2}\,\bar K^0 & -\frac{2}{\sqrt{3}}\,\eta+\sqrt{\frac23}\eta^\prime
+          \end{array}\right],
+      \end{align}
+      where $f_\pi$ is the pion decay constant. Here we are neglecting mixing effects among the mesons $\eta_{8,1}$ and readily approximate these with $\eta$ and $\eta^\prime$. The lowest-order terms in the chiral Lagrangian are given by
+      \begin{align}\label{eq:LC}
+       {\cal L} = \frac{f_\pi^2}{4}{\rm Tr} \,\partial_\mu U\partial^\mu U^\dagger+\frac{f_\pi^2 B_0}{2}\,{\rm Tr} (MU+U^\dagger M^\dagger)+|\lambda| {\rm e}^{-\ic\xi} f_\pi^4\,{\rm det}\, U+|\lambda| {\rm e}^{\ic\xi} f_\pi^4\,{\rm det}\, U^\dagger\,.
+      \end{align}
+      It is understood here that $U_0$ is a unitary field expecation value and $\Phi$ describes the meson expectaions about $U_0$ so that $\langle U\rangle =U_0$.
+      Above, $M$ is a diagonal matrix with ${\rm diag}{M}=\{m_u {\rm e}^{\ic \alpha_u},m_d {\rm e}^{\ic \alpha_d},m_s {\rm e}^{\ic \alpha_s}\}$ being fixed by the light quark masses. The parameter $B_0$ in Eq.~\eqref{eq:LC} is real, while the matrices $U$ and $M$ inherit the following transformations under the selection rule of Eq.~\eqref{eq:selectionNf}:
+      \begin{align}
+      \label{chiral:trafo:EFT}
+       U\rightarrow {\rm e}^{2 \ic\beta}U\,\Rightarrow\,\det U\rightarrow {\rm e}^{2 {\rm i}N_f\beta}\det U,  \qquad M\rightarrow {\rm e}^{-2\ic\beta}M, \qquad {\theta\rightarrow\theta+2N_f\beta}\,,
+      \end{align}
+    mathematical_summary: "Embeds pi, K, eta, eta' into U = U_0 exp(i Phi / f_pi), writes L = (f_pi^2/4) Tr(d_mu U d^mu U^dag) + (f_pi^2 B_0/2) Tr(M U + U^dag M^dag) + |lambda| e^{-i xi} f_pi^4 det U + |lambda| e^{i xi} f_pi^4 det U^dag, and states the chiral transformation U -> e^{2 i beta} U, M -> e^{-2 i beta} M, theta -> theta + 2 N_f beta."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-11"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:49Z"
+    notes: "Blind math audit: for N_f = 3, Tr(Phi) = sqrt(6) eta', so det U = (det U_0) exp(i sqrt(6) eta'/f_pi) and the anomalous term yields -6 |lambda| f_pi^2 cos(delta) (eta')^2, giving anomalous mass contribution Delta m_{eta'}^2 = 12 |lambda| f_pi^2 cos(delta) (generally 4 N_f |lambda| f_pi^2 cos delta), NOT 8 |lambda| f_pi^2 as printed at L1655."
+  - id: "Ai:2020ptm#EQ-30"
+    kind: equation
+    title: Chiral EFT vacuum parametrization, stationarity equations, and N_f=2,3 solutions
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1663
+      line_end: 1678
+      latex_label: mphi
+      snippet_sha256: e9fed65b8881d837c30427a5b5046b82857ce05db01e3327318c7ba2101b8f26
+    latex_verbatim: |-
+      \begin{align}
+      \langle U \rangle=U_0=\text{diag}\left({\rm e}^{{\rm i}\varphi_u},{\rm e}^{{\rm i}\varphi_d},{\rm e}^{{\rm i}\varphi_s}\right)\,.
+      \end{align}
+      The minimization of the potential in Eq.~(\ref{eq:LC}) leads to the system of equations
+      \begin{align}
+      B_0 f_\pi^2 m_i \sin \varphi_i - 2 |\lambda| \sin(\xi+\alpha_u+\alpha_d+\alpha_s-\varphi_u-\varphi_d-\varphi_s)=0
+      \end{align}
+      for $i=u,d,s$, which implies that $m_u \sin \varphi_u=m_d \sin \varphi_d=m_s \sin \varphi_s$. Assuming that $|\lambda|\gg B_0 f_\pi^2 m_i$, a leading order solution is obtained when setting $\xi+\alpha_u+\alpha_d+\alpha_s-\varphi_u-\varphi_d-\varphi_s=0$. Neglecting the contributions from the strange quark, one finds the solution~\cite{Cheng:1987gp,Srednicki:2007qs}
+      \begin{align}
+      m_{u,d} \sin \varphi_{u,d}=\frac{\sin(\xi+\alpha_u+\alpha_d)}{\sqrt{1/m_u^2+1/m_d^2+2\cos(\xi+\alpha_u+\alpha_d)/(m_u m_d)}}\,.
+      \end{align}
+      For three flavours, provided $\xi+\alpha_u+\alpha_d+\alpha_s\ll 1$, one can approximate $m_u \varphi_u=m_d  \varphi_d=m_s \varphi_s$, what leads to~\cite{Baluni:1978rf}
+      \begin{align}
+      \label{mphi}
+      m_i \varphi_i=\frac{m_u m_d m_s (\xi+\alpha_u+\alpha_d+\alpha_s)}{m_u m_d + m_d m_s + m_s m_u}=\tilde m (\xi+\alpha_u+\alpha_d+\alpha_s)\,.
+      \end{align}
+    mathematical_summary: "Sets U_0 = diag(e^{i varphi_u}, e^{i varphi_d}, e^{i varphi_s}), writes stationarity B_0 f_pi^2 m_i sin varphi_i - 2 |lambda| sin(xi + sum alpha_j - sum varphi_j) = 0, quotes the N_f=2 solution for m_{u,d} sin varphi_{u,d}, and gives the linearized N_f=3 solution m_i varphi_i = tilde m (xi + alpha_u + alpha_d + alpha_s)."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-11"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-08"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:50Z"
+    notes: "Blind math audit detects two discrepancies: (1) L1668 omits f_pi^4 on 2|lambda| (exact: B_0 f_pi^2 m_i sin varphi_i - 2 |lambda| f_pi^4 sin(...) = 0, or divided by f_pi^2); (2) matching the angle combination in L1668 requires shifted U_0 = diag(e^{i(varphi_i - alpha_i)}), since unshifted U_0 = diag(e^{i varphi_i}) of L1664 yields cos(alpha_i + varphi_i) and cos(xi - sum varphi_j). Finite-|lambda| linearized N_f=3 denominator is 1 + B_0 tilde m / (2 |lambda| f_pi^2)."
+  - id: "Ai:2020ptm#EQ-31"
+    kind: equation
+    title: "CP-odd eta'->2pi meson and meson-nucleon effective operators"
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1683
+      line_end: 1693
+      latex_label: "EFT:CPV:nucleons"
+      snippet_sha256: 773b792138f8af94f7826fa7aff5872f32d2c7e8492bff0fa7cf8a59b0cd24cc
+    latex_verbatim: |-
+      \begin{align}
+      \label{EFT:CPV:mesons}
+      -\frac{{\rm i} \sqrt{2} B_0}{\sqrt{3} f_\pi} \tilde m (\xi+\alpha_u+\alpha_d+\alpha_s) \eta^\prime (\pi^0\pi^0+ 2\pi^+ \pi^-)\,.
+      \end{align}
+      These lead to $CP$-violating decays $\eta^\prime\to 2\pi$.
+
+      The main observable of interest is the permanent electric dipole moment of the neutron~\cite{Baluni:1978rf,Crewther:1979pi}. Considering the transformation of the nucleon multiplet $N$, the quark mass matrix $M$ and the meson fields $U$ under chiral field redefinitions leads to an effective theory of the interactions of mesons and nucleons that is consistent with these symmetries and the way in which these are broken. Given the quark mass matrix $M$ and the expectation value $U_0$, it can be shown that this includes a $CP$-odd operator~\cite{Srednicki:2007qs}
+      \begin{align}
+      \label{EFT:CPV:nucleons}
+      \frac{c_+\tilde m (\xi+\alpha_u+\alpha_d+\alpha_s)}{2 f_\pi}\bar N \Phi N\,,
+      \end{align}
+    mathematical_summary: "Gives the CP-odd meson vertex -(i sqrt(2) B_0 / (sqrt(3) f_pi)) tilde m (xi + bar_alpha) eta' (pi^0 pi^0 + 2 pi^+ pi^-) and the CP-odd meson-nucleon coupling (c_+ tilde m (xi + bar_alpha) / (2 f_pi)) bar N Phi N, both vanishing when xi = -bar_alpha."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-11"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-08"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:11:51Z"
+    notes: "Blind math audit finds a spurious -i in L1685 (EFT:CPV:mesons): expanding (f_pi^2 B_0/2) Tr(M U_0 e^{i Phi/f_pi} + h.c.) to O(Phi^3) yields +(sqrt(2) B_0 / (sqrt(3) f_pi)) tilde m (xi + bar_alpha) eta' (pi^0 pi^0 + 2 pi^+ pi^-) (Hermitian, no -i; Feynman rule i L has +i, not -i), plus an equally leading eta(pi^0 pi^0 + 2 pi^+ pi^-) term. In L1692, reducing off-diagonal Phi_{ij} to bar N Phi N uses the symmetric parametrization U = u_0 e^{i Phi/f_pi} u_0."
+  - id: "Ai:2020ptm#EQ-32"
+    kind: equation
+    title: Double-well sector partition functions and parity expectation value
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2103
+      line_end: 2110
+      latex_label: null
+      snippet_sha256: b247839e3b0d16f9ed97472fd42ee04ecb16258870e1a6da7b48b2f34f4eb5de
+    latex_verbatim: |-
+      \begin{align}
+      Z_{\overset{\scalebox{0.71}[0.5]{=}}{\scalebox{0.71}[0.5]{\text{$\times$}}}}=\frac{1}{2}\sqrt{\frac{\omega}{\pi}}{\rm e}^{-\frac{\omega T}{2}}\left({\rm e}^{\kappa \exp(-S_{\rm E}) T}\pm {\rm e}^{-\kappa \exp(-S_{\rm E})T}\right)\,,
+      \end{align}
+      where $\omega$ denotes the oscillator frequency to quadratic order around the classical minima and $\kappa$ arises from the functional determinant, with an analogous parameter appearing in the calculation for gauge theory instantons. Note that, in contrast to the partition function~(\ref{Z:Delta:n}) for instantons in a fixed sector $\Delta n$, the configurations sum here to exponentials rather than modified Bessel functions. In analogy to the $CP$ violation we look for in the fermion correlation function, we may consider here the expectation value for parity $P$. The possible states now correspond to even and odd wave functions, for which we obtain (when summing over the path integrals in the sectors  \scalebox{1}[0.7]{$=$} and \scalebox{1}[0.7]{${\times}$} with coefficients set by projection on the wave functions of the even and odd states at the minima of the well)
+      \begin{align}
+      \langle P \rangle_{\rm even/odd}
+      =\frac{ \pm Z_{\scalebox{0.8}[0.56]{$=$}} + Z_{\scalebox{0.8}[0.56]{${\times}$}}}{Z_{\scalebox{0.8}[0.56]{$=$}}\pm Z_{\scalebox{0.8}[0.56]{${\times}$}}}=\pm 1\,.
+      \end{align}
+    mathematical_summary: "Gives Z_{=/x} = (1/2) sqrt(omega/pi) e^{-omega T/2} (e^{kappa exp(-S_E) T} pm e^{-kappa exp(-S_E) T}) and the parity expectation value <P>_{even/odd} = (pm Z_= + Z_x) / (Z_= pm Z_x) = pm 1."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:13:16Z"
+    notes: "Only two boundary-condition sectors exist (finite sum), so no order-of-limits ambiguity arises as T -> infty."
+  - id: "Ai:2020ptm#EQ-33"
+    kind: equation
+    title: Canonical momentum, commutation relations, and theta-alpha Hamiltonian density
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2241
+      line_end: 2262
+      latex_label: "eq:Hthetaalpha"
+      snippet_sha256: 8f74d9acd3cc468a0943e85e4dd9b5e53d54254227692715e7cf7ccdbdd2a360
+    latex_verbatim: |-
+      \begin{align}
+      {g}{ \vec{\Pi}^a={-} \vec E^a+\frac{g^2}{8\pi^2} \theta \vec B^a\,.}
+      \end{align}
+      The corresponding quantized operator must observe the commutation relations
+      \begin{align}
+      [A^{a,i}(\vec x),\Pi^{b,j}(\vec x^{\,\prime})]={\rm i} \delta^{ij}\delta^{ab}\delta^3(\vec x-\vec x^{\,\prime})
+      \,,
+      \quad
+      [\Pi^{a,i}(\vec x),\Pi^{b,j}(\vec x^{\,\prime})]=0\,.
+      \end{align}
+      Here, $i,j,\ldots$ are indices of three-dimensional space and $a,b,\ldots$ for the adjoint representation of { the gauge group}. These commutators hold for
+      \begin{align}
+      \label{E:canonicalmomentum}
+      \vec{\Pi}^a=\frac{\delta}{{\rm i}\delta \vec A^a}+\alpha\frac{g}{8\pi^2} \vec B^a\,,
+      \end{align}
+      where we are free to choose the parameter $\alpha$.
+
+      The Hamiltonian density is then given by
+      \begin{align}\label{eq:Hthetaalpha}
+      {\cal H}=\frac 12\left(({\vec E^a})^2+(\vec B^a)^2\right)
+      =\frac 12 \left(\left(g\frac{\delta}{{\rm i}\delta \vec A^a}-\frac{g^2}{8\pi^2} (\theta-\alpha)\vec B^a\right)^2+(\vec B^a)^2\right)\,.
+      \end{align}
+    mathematical_summary: "Writes g Pi^a = -E^a + (g^2/(8 pi^2)) theta B^a, canonical commutators [A^{a,i}(x), Pi^{b,j}(x')] = i delta^{ij} delta^{ab} delta^3(x-x') and [Pi^{a,i}, Pi^{b,j}] = 0, shift realization Pi^a = delta/(i delta A^a) + alpha (g/(8 pi^2)) B^a, and H = (1/2)((g delta/(i delta A^a) - (g^2/(8 pi^2))(theta - alpha) B^a)^2 + (B^a)^2)."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-12"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:13:18Z"
+  - id: "Ai:2020ptm#EQ-34"
+    kind: equation
+    title: "Large gauge eigenvalue condition and rephased Hamiltonian H'"
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2267
+      line_end: 2283
+      latex_label: "theta:eigenvalue"
+      snippet_sha256: 3bf63bf0564ebb6c8e1874b61a54b8af5c45cfc4c11c446ab9dc18ac30ca17b4
+    latex_verbatim: |-
+      \begin{align}
+      \label{theta:eigenvalue}
+      {\cal G}_n\Psi(\vec A^a)={\rm e}^{-{\rm i}n\theta^\prime }\Psi(\vec A^a)\,,
+      \end{align}
+      where the eigenvalue must be a pure phase in order to comply with gauge invariance. States with this property constitute subspaces invariant under the action of the Hamiltonian, i.e. $\theta^\prime$ is protected by a superselection rule. The question of whether the spectra of these subspaces are identical is crucial for the physical relevance of the vacuum angle. That is, even when starting with a Hamiltonian and constraint with no explicit dependence on a vacuum angle, if the spectrum of the Hamiltonian changed between sectors with different values of $\theta'$, one would conclude that  the latter can be in some way observable. The only viable analytical approach to this question appears to be given by the saddle point expansion, where we find that the angle is irrelevant and therefore all of these subspaces should have the same spectra. Given states with the property of Eq.~\eqref{theta:eigenvalue}  and evolving under the Hamiltonian of Eq.~\eqref{eq:Hthetaalpha} with $\alpha=\theta$ (so that there is no explicit dependence on the vacuum angle in $\cal H$) we consider new sates $\Psi^\prime$ defined as
+      \begin{align}
+      \label{theta:rephasing}
+      \Psi^\prime(\vec A^a)={\rm e}^{-{\rm i}\theta^\prime W(\vec A^a) }\Psi(\vec A^a)
+      \end{align}
+      with
+      \begin{align}
+       W(\vec A^a)=\frac{1}{8\pi^2}\,\epsilon^{ijk}\int {\rm d}^3 x\left(\frac{1}{2}\,A^{a,i}\partial_j A^{a,k}-\frac{1}{6} \,f^{abc} A^{a,i} A^{b,j} A^{c,k}\right)\,.
+      \end{align}
+      This satisfies ${\cal G}_n\Psi^\prime=\Psi^\prime$ as well as
+      \begin{align}
+      \frac 12 \left(\left(g\frac{\delta}{{\rm i}\delta \vec A}+\frac{g^2}{8\pi^2}\theta^\prime\vec B\right)^2+\vec B^2\right)\Psi^\prime(\vec A)=:{\cal H}^\prime \Psi^\prime(\vec A)=E\,\Psi^\prime(\vec A)\,.
+      \end{align}
+    mathematical_summary: "Imposes G_n Psi(A^a) = e^{-i n theta'} Psi(A^a) for large gauge transformations shifting Chern-Simons number by n, and writes H' Psi' = (1/2)((g delta/(i delta A) + (g^2/(8 pi^2)) theta' B)^2 + B^2) Psi' = E Psi' for Psi' = e^{-i theta' W(A)} Psi."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-12"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:13:19Z"
+    notes: "Blind math audit: substituting Psi = e^{+i theta' W} Psi' into eq:Hthetaalpha yields shift +(g^2/(8 pi^2))(theta' - theta + alpha) B, so L2282 holds only when alpha = theta (dropped -(theta - alpha) term); also requires (G_n Psi)(A) = Psi(G_n^{-1} A) with W(G_n A) = W(A) + n."
+  - id: "Ai:2020ptm#EQ-35"
+    kind: equation
+    title: Free Minkowski complex-mass Dirac eigenvalues and explicit spinor eigenvectors
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2351
+      line_end: 2421
+      latex_label: "eq:fs"
+      snippet_sha256: 305aa01dd193a04f41f8778a6aa208d9e0e7cb2a79c7769029d0127fc19fdfb3
+    latex_verbatim: |-
+      \begin{align}
+       (\slashed k-m{\rm e}^{\ic\alpha\gamma^5})f(k)=\xi_{\{k\}}f(k)\,,
+      \end{align}
+      so that the spinors $f(k)$ are eigenvectors of the operator $\slashed k-m{\rm e}^{\ic\alpha\gamma^5}$. We can explicitly obtain these eigenvectors and their corresponding eigenvalues. The latter are:
+      \begin{align}
+      \label{eq:xiM}
+       \xi_{\{k \},i}=\left\{-m_{\rm R}-\ic\sqrt{m_{\rm I}^2-k^2},-m_{\rm R}-\ic\sqrt{m_{\rm I}^2-k^2},-m_{\rm R}+\ic\sqrt{m_{\rm I}^2-k^2},-m_{\rm R}+\ic\sqrt{m_{\rm I}^2-k^2}\right\}\,,
+      \end{align}
+      which can be understood from the Euclidean results for the continuum spectrum given in Eq.~\eqref{eq:Euccontinuum} and the relation between rotated and Euclidean eigenvalues given in Eq.~\eqref{eq:continuum}.
+      The eigenvectors corresponding to the eigenvalues in Eq.~\eqref{eq:xiM} are
+
+      \begin{align}\label{eq:fs}
+      \begin{aligned}
+       f_1(k)=&\,\left[
+       \begin{array}{c}
+      \frac{k^2+\ic k^1}{\sqrt{2} \sqrt{\sqrt{m_{\rm I}^2-k^2} \left(\sqrt{m_{\rm I}^2-k^2}+m_{\rm I}\right)}}\\
+      %%%%
+      \frac{\ic \left(k^0-k^3\right)}{\sqrt{2} \sqrt{\sqrt{m_{\rm I}^2-k^2} \left(\sqrt{m_{\rm I}^2-k^2}+m_{\rm I}\right)}}\\
+      %%
+      0\\
+      %%
+      \frac{1}{\sqrt{2}}\sqrt{\frac{\sqrt{m_{\rm I}^2-k^2}+m_{\rm I}}{\sqrt{m_{\rm I}^2-k^2}}}
+       \end{array}
+       \right]\,,
+      \\
+       f_2(k)=&\,\left[
+       \begin{array}{c}
+      \frac{\ic \left(k^0+k^3\right)}{\sqrt{2} \sqrt{\sqrt{m_{\rm I}^2-k^2} \left(\sqrt{m_{\rm I}^2-k^2}+m_{\rm I}\right)}}\\
+      %%%%
+      \frac{-k^2+\ic k^1}{\sqrt{2} \sqrt{\sqrt{m_{\rm I}^2-k^2} \left(\sqrt{m_{\rm I}^2-k^2}+m_{\rm I}\right)}}\\
+      %%
+      \frac{1}{\sqrt{2}}\sqrt{\frac{\sqrt{m_{\rm I}^2-k^2}+m_{\rm I}}{\sqrt{m_{\rm I}^2-k^2}}}\\
+      %%
+      0
+       \end{array}
+       \right]\,,
+      \end{aligned}
+       \end{align}
+      \begin{align}
+      \begin{aligned}
+       f_3(k)=&\,\left[
+       \begin{array}{c}
+      -\frac{1}{\sqrt{2}}
+      \frac{k^2+\ic k^1}{\sqrt{\sqrt{m_{\rm I}^2-k^2} \left(\sqrt{m_{\rm I}^2-k^2}-m_{\rm I}\right)}}\\
+      %%%%
+      -
+      \frac{1}{\sqrt{2}}
+      \frac{\ic(k^0-k^3)}{\sqrt{\sqrt{m_{\rm I}^2-k^2} \left(\sqrt{m_{\rm I}^2-k^2}-m_{\rm I}\right)}}\\
+      %%
+      0\\
+      %%
+      \frac{1}{\sqrt{2}}
+      \sqrt{\frac{\sqrt{m_{\rm I}^2-k^2}-m_{\rm I}}{\sqrt{m_{\rm I}^2-k^2}}}
+       \end{array}
+       \right]\,,
+      \\
+       f_4(k)=&\,\left[
+       \begin{array}{c}
+      -\frac{1}{\sqrt{2}}
+      \frac{\ic \left(k^0+k^3\right)}{\sqrt{\sqrt{m_{\rm I}^2-k^2} \left(\sqrt{m_{\rm I}^2-k^2}-m_{\rm I}\right)}}\\
+      %%%%
+      -\frac{1}{\sqrt{2}}
+      \frac{-k^2+\ic k^1}{\sqrt{\sqrt{m_{\rm I}^2-k^2} \left(\sqrt{m_{\rm I}^2-k^2}-m_{\rm I}\right)}}\\
+      %%
+      \frac{1}{\sqrt{2}}
+      \sqrt{\frac{\sqrt{m_{\rm I}^2-k^2}-m_{\rm I}}{\sqrt{m_{\rm I}^2-k^2}}}\\
+      %%
+      0
+       \end{array}
+       \right]\,.
+      \end{aligned}\end{align}
+    mathematical_summary: "Gives eigenvalues xi_{k,i} = {-m_R - i sqrt(m_I^2 - k^2) (twice), -m_R + i sqrt(m_I^2 - k^2) (twice)} and explicit 4-component spinors f_1(k)..f_4(k) for (kslash - m e^{i alpha gamma^5}) f(k) = xi_k f(k)."
+    assumptions: []
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-09"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:13:20Z"
+    notes: "Blind math audit: (1) Under gamma^0 = gamma^E_4, gamma^j = +i gamma^E_j and kslash = k^0 gamma^0 - k^j gamma^j, f_1..f_4 are NOT eigenvectors; they match kslash = [[0, k^0 + k.tau], [k^0 - k.tau, 0]] (opposite spatial sign); (2) at k^2 = 0 and k^2 = m_I^2 denominators vanish (at k^2 = m_I^2 matrix has two 2x2 Jordan blocks); (3) for k^2 > m_I^2, principal sqrt breaks eigenvalue eq on f_3,f_4 (m_I>0) or f_1,f_2 (m_I<0), requiring consistent factorized branches."
+  - id: "Ai:2020ptm#EQ-36"
+    kind: equation
+    title: Free Minkowski propagator spectral sum and Dirac-adjoint zero-norm/pseudo-Hermiticity
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2441
+      line_end: 2474
+      latex_label: null
+      snippet_sha256: 7e8924bb688ebec7d87d2d4bd007128dde1bc3ed6daf87630d565de3a8598c90
+    latex_verbatim: |-
+      \begin{align}
+       \tilde\psi_{\{k\},j}(x)=\frac{1}{(2\pi)^2}\,\tilde f_j(k)\,{\rm e}^{\ic kx}\,,
+      \end{align}
+      and we have the $\vartheta$-adjoint inner products
+      \begin{align}
+       (\psi_{\{k\},i}(x),\psi_{\{{k'}\},j}(x))=\int {\rm d}^4x \,\tilde\psi_{\{k\},i}(x)\psi_{\{k'\},j}(x)=\frac{1}{(2\pi)^4}\int {\rm d}^4x\, {\rm e}^{\ic(k-k')x} \tilde f_i(k)f_j(k)=\delta_{ij}\delta^4(k-k')\,,
+      \end{align}
+      which imply orthogonality of the eigenfunctions. Similarly, one can derive the completeness relation
+      \begin{align}
+       \sum_i \int {\rm d}^4 k\,  \psi_{\{k\},i}(x)\tilde \psi_{\{k\},i}(x')=\frac{1}{(2\pi)^4} \int {\rm d}^4 k\, {\rm e}^{-\ic k(x-x')}\sum_i f_i(k)\tilde f_i(k)=\delta^4(x-x'\,)\mathbb{I}_4\,,
+      \end{align}
+      where we used Eq.~\eqref{eq:completenessk}. From the completeness and orthogonality it follows that we can write the Minkowskian free propagator as
+      \begin{align}
+       S_0(x,x')=\sum_i\int {\rm d}^4 p \,\frac{1}{\xi_{\{p\},i}} \,\psi_{\{p\},i}(x)\tilde\psi_{\{p\},i}(x')=\frac{1}{(2\pi)^4}\int {\rm d}^4 p \,{\rm e}^{-{\rm i}p(x-x')}\,\sum_i\frac{1}{\xi_{\{p\},i}} \, f_{i}(p)\tilde f_{i}(p)\,.
+      \end{align}
+      Direct evaluation with the $\xi_i(p)$ in Eq.~\eqref{eq:xiM}, the eigenvectors $f_i(p)$ in Eqs.~\eqref{eq:fs} and the $\vartheta$-adjoint of Eq.~\eqref{eq:tildef} gives again the result of Eq.~\eqref{S:0inst}:
+      \begin{align}
+        S_0(x,x')=\,\int\frac{{\rm d}^4p}{(2\pi)^4} \,{\rm e}^{-{\rm i}p(x^{\rm }-x^{{\rm }\prime})}\,\frac{(\slashed{p}+m{\rm e}^{-{\rm i}\gamma^5})}{p^2-m^2+{\rm i}\epsilon}\,.
+      \end{align}
+
+      To end, let us note that the operator in Eq.~\eqref{eq:MinkowskiDirac} is Hermitian under the Dirac adjoint inner product
+      \begin{align}
+       \langle\psi_{\{k\},i},\psi_{\{k'\},j}\rangle \equiv\int {\rm d}^4x \,\bar\psi_{\{k\},i}(x)\psi_{\{k'\},j}\,.
+      \end{align}
+      However, this does not enter in conflict with the fact that the eigenvalues in Eq.~\eqref{eq:xiM} are complex, because
+      the eigenfunctions \eqref{eq:planewaves} have zero norm under the Dirac adjoint inner product, as can be verified by noting that the spinors $f_i(k)$ satisfy
+      \begin{align}
+       \bar f_i(k)f_i(k)=0\,.
+      \end{align}
+      Moreover, the $f_i(k)$ are not orthogonal under the Dirac adjoint inner product, which again does not conflict with Hermiticity because the nonzero mixed products relate eigenvectors $f_i(k),f_j(k)$ with mutually conjugate eigenvalues. (Note that the eigenvalues in Eq.~\eqref{eq:xiM} come in conjugate pairs.) Hermiticity implies
+      \begin{align}
+       \langle\psi_{\{k\}i},(\ic\slashed \partial-m{\rm e}^{\ic\alpha\gamma^5})\psi_{\{k\}j}\rangle=\xi_{\{k\},j}\langle\psi_{\{k\}i},\psi_{\{k\}j}\rangle=\langle(\ic\slashed \partial-m{\rm e}^{\ic\alpha\gamma^5})\psi_{\{k\}i},\psi_{\{k\}j}\rangle=\xi^*_{\{k\},i}\langle\psi_{\{k\}i},\psi_{\{k\}j}\rangle\,,
+      \end{align}
+      which allows nonzero mixed products $\langle\psi_{\{k\}i},\psi_{\{k\}j}\rangle$ as long as $\xi^*_{\{k\},i}=\xi_{\{k\},j}$.
+    mathematical_summary: "Derives position-space orthogonality/completeness of plane waves psi_{k,i}(x) under the vartheta=0 adjoint, evaluates S_0(x,x') = sum_i int d^4p xi_{p,i}^{-1} psi_{p,i}(x) tilde psi_{p,i}(x') to recover the free Feynman propagator, and shows bar f_i(k) f_i(k) = 0 with Dirac-adjoint Hermiticity allowing nonzero off-diagonal products only when xi^*_{k,i} = xi_{k,j}."
+    assumptions: []
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-09"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:13:21Z"
+    notes: "Blind math audit: (1) L2458 omits alpha in the numerator (m e^{-i gamma^5} should be m e^{-i alpha gamma^5}); (2) L2446 writes f_j(k) instead of f_j(k') prior to delta^4(k-k'); (3) +i epsilon in L2458 is inserted by hand while L2454 has unregularized poles at p^2 = m^2; (4) for k^2 > m_I^2, eigenvalues are real so bar f_i f_i = pm (k^0 mp k^3)/sqrt(k^2) != 0 (fails L2468), and L2472 requires real m, alpha and wavepacket boundary terms."
+  - id: "Ai:2020ptm#CLAIM-05"
+    kind: claim
+    title: "Nonzero eta' mass and absence of neutron EDM when xi = -bar_alpha"
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1652
+      line_end: 1657
+      latex_label: null
+      snippet_sha256: f589223c03802e7165dffac4d63b2d6d539ceca7c84ff1c1af5ea0c43dcf7e19
+    latex_verbatim: |-
+      It does not appear to be widely acknowledged that invariance of the chiral Lagrangian under the former transformations can be achieved for two choices of the phase $\xi$: $\xi=\theta$---the standard choice, leading to $CP$-violating effects \cite{Baluni:1978rf,Crewther:1979pi}---and $\xi=-\bar\alpha=-\alpha_u-\alpha_d-\alpha_s$, as it is required by the topological quantization of the winding number in infinite spacetime volumes. (Recall that $\theta$ and $\bar\alpha$ transform as given in Eq.~\eqref{eq:selectionNf}.) The latter result for $\xi$ leads to no $CP$-violating effects, as in this case it can be easily seen that all the phases  can be removed by a field redefinition. Thus, our results for the `t~Hooft vertices in QCD implying $\xi=-\bar\alpha$, leads to no $CP$ violation  and no electric dipole moment for the neutron. {It should be pointed out that in some of the literature assuming the standard choice $\xi=\theta$, the anomalous terms is not written in terms of ${\rm det} \,U,\;{\rm det} \,U^\dagger$ but keeping the first terms in an expansion of the determinants of Eq.~\eqref{eq:LC} in terms of ${\rm tr}\log U,\; {\rm tr}\log U^\dagger$. Such expressions are obtained after integrating out an auxiliary field related to the topological charge density \cite{DiVecchia:1980yfw}.
+
+      Let us further comment that the `t Hooft operator~(\ref{eq:tHooft}) does not vanish in the limit of massless quarks---due to the cancellation of powers of the fermion masses in the fluctuation determinants and the zero mode contributions to the propagators, as discussed with the details on Eq.~\eqref{correlation:effective}---a property that is shared with the chiral Lagrangian above.
+      The absence of $CP$ violation inherent in the result $\xi=-\bar\alpha$ is therefore not in conflict with the observed enhancement in the mass of the $\eta'$-boson. From the Lagrangian~(\ref{eq:LC}), one still gets a nonzero mass for $\eta^\prime$ even for massless quarks, going as  $m^2_{\eta'}=8|\lambda|\,f_\pi^2$.
+
+      Furthermore, as discussed in Section~\ref{subsec:suceptibility}, our results are not in conflict with the relation between the mass of the $\eta'$  boson and the infrared regulated topological susceptibility $\chi_\Omega=\langle\Delta n^2\rangle/\Omega$  in the pure gauge theory, which is found in the limit of a large number of colours in Refs.~\cite{Witten:1979vv,DiVecchia:1980yfw}. Matching the coefficient $|\lambda|$ in Eq.~\eqref{eq:LC} to the instanton calculations, we do find proportionality between the mass of the $\eta'$ meson and the topological susceptibility defined in finite subvolumes of the pure gauge theory for arbitrary number of colours. Crucially, a nonzero value of $\chi_\Omega$ for finite subvolumes does not imply $\theta$-dependence of the partition function in the full volume. This is due to the nonanalytic dependence of $Z$ on $\theta$, as discussed at the end of Section~\ref{sec:several:flavours}.
+    mathematical_summary: "Claims xi = -bar_alpha eliminates all CP-violating phases and the neutron EDM in the three-flavour chiral EFT while preserving a nonzero eta' mass even for massless quarks (printed as m_{eta'}^2 = 8 |lambda| f_pi^2) proportional to the finite-subvolume pure-gauge topological susceptibility chi_Omega."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-11"
+    validity_limits:
+      - "Ai:2020ptm#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:13:22Z"
+    notes: "Blind math audit: for N_f = 3 with canonical kinetic term, the anomalous quadratic term in eq:LC gives m_{eta'}^2 = 12 |lambda| f_pi^2 (generally 4 N_f |lambda| f_pi^2), NOT 8 |lambda| f_pi^2 as printed at L1655 (which corresponds to N_f = 2)."
+  - id: "Ai:2020ptm#CLAIM-06"
+    kind: claim
+    title: Gauge-theory theta superselection vs. quantum-mechanical periodic and double-well potentials
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2096
+      line_end: 2116
+      latex_label: null
+      snippet_sha256: 4bb26419182e9ba667f37f3f50dade777d528ddae3cd085ba16d775ec1183dc9
+    latex_verbatim: |-
+      Nonetheless, we emphasize that the evolution in a fixed topological sector over large or infinite spacetime volumes $\Omega$ does not project a given state $|\theta\not=0\rangle$ onto $|\theta=0\rangle$ (as one may suspect because of the spacetime dependence of the amplitude), in contrast with what we have just stated about periodic potentials, simply because the time evolution changes the state only by an overall factor as $\Delta n$ is fixed. Thus, considering a fixed topological sector in an infinite spacetime volume is not at odds with $\theta$ being a good quantum number.
+
+      As for the energy, in periodic potentials it can be inferred from the logarithm of the partition function on ${\cal I}_1$. For gauge theory, the corresponding quantity in the present case is therefore the partition function in the finite subvolume $\Omega_1$, i.e. the denominator in Eq.~(\ref{exp:val:local}), from which we can infer the approximate energy density for fixed topological sectors in large volumes. In that expression, as discussed above, the phases incurred by fermion determinants cancel the explicit phases. In addition, the $\theta$-dependent phases from $f(\Delta n)$ have been cancelled as well. The reason is that the total phases are fixed by $\Delta n$, i.e. the boundary conditions imposed on the spacetime volume $\Omega$, such that the phases in $\Omega_1$ and $\Omega \setminus \Omega_1$ are not independent. It is therefore crucial that for periodic potentials one can obtain observables by just considering a finite interval ${\cal I}_1$, while in gauge theory for finite $\Omega_1$ one must not ignore phases incurred in the complement $\Omega \setminus \Omega_1$.
+
+      To explain this, the relevant difference between the quantum mechanical case and gauge theory is that the parameter $\theta_{\mathcal{I}}$ in the quantum-mechanical example, which is related to the crystal momentum of a particle, is not exactly conserved. This is because the finite size of the crystal necessarily breaks periodicity. States with a given $\theta_{\mathcal{I}}\not=0$ therefore have a finite lifetime. For a circular crystal, i.e. a system with periodic minima and periodic boundary conditions, there are states with conserved angular momentum. Then however, there is only a finite number of sectors $\Delta i$ given by the number of degenerate minima, such that there are no material consequences when changing the order of their sum with the integral over ${\cal I}$.
+
+      Another case of interest is a quantum mechanical potential with a finite number of degenerate minima. While for the above reasons, it is not possible to find exact eigenstates of crystal momentum or $\theta_{\mathcal{I}}$, closely analogous are energy eigenstates corresponding to standing wave configurations. The archetypical example of such a potential is the double well. In contrast to gauge theory, instead of an infinite number of equivalence classes of boundary conditions, here there are effectively only two, corresponding to trajectories that either start and end in the same well or do so in different wells. We label these two classes by \scalebox{1}[0.7]{$=$} and \scalebox{1}[0.7]{${\times}$}, respectively. The partition functions for these sectors are then given by~\cite{Coleman:1985rnk}
+      \begin{align}
+      Z_{\overset{\scalebox{0.71}[0.5]{=}}{\scalebox{0.71}[0.5]{\text{$\times$}}}}=\frac{1}{2}\sqrt{\frac{\omega}{\pi}}{\rm e}^{-\frac{\omega T}{2}}\left({\rm e}^{\kappa \exp(-S_{\rm E}) T}\pm {\rm e}^{-\kappa \exp(-S_{\rm E})T}\right)\,,
+      \end{align}
+      where $\omega$ denotes the oscillator frequency to quadratic order around the classical minima and $\kappa$ arises from the functional determinant, with an analogous parameter appearing in the calculation for gauge theory instantons. Note that, in contrast to the partition function~(\ref{Z:Delta:n}) for instantons in a fixed sector $\Delta n$, the configurations sum here to exponentials rather than modified Bessel functions. In analogy to the $CP$ violation we look for in the fermion correlation function, we may consider here the expectation value for parity $P$. The possible states now correspond to even and odd wave functions, for which we obtain (when summing over the path integrals in the sectors  \scalebox{1}[0.7]{$=$} and \scalebox{1}[0.7]{${\times}$} with coefficients set by projection on the wave functions of the even and odd states at the minima of the well)
+      \begin{align}
+      \langle P \rangle_{\rm even/odd}
+      =\frac{ \pm Z_{\scalebox{0.8}[0.56]{$=$}} + Z_{\scalebox{0.8}[0.56]{${\times}$}}}{Z_{\scalebox{0.8}[0.56]{$=$}}\pm Z_{\scalebox{0.8}[0.56]{${\times}$}}}=\pm 1\,.
+      \end{align}
+      Corresponding to the procedure in Section~\ref{subsec:summation}, we may evaluate the ratios of partial sums in the limit $T\to\infty$. The main difference is that in the present case the sum is finite so that there arises no question about at which point $T$ is to be taken to infinity.
+
+      In contrast to the possible nonconservation of $\theta_{\cal I}$ in the quantum mechanical case, for gauge theory $\theta$ is a good quantum number protected by a superselection rule due to gauge invariance. The latter requires boundary conditions on spatial hypersurfaces that lead to the conservation of $\theta$, whereas such strict conservation does not apply to the quantum-mechanical system.
+      In a crystal, states with  $\theta_{\mathcal{I}}\not=0$ are therefore observable after finite $T_1$ through
+      their spontaneous decay or through some measurement that does not conserve $\theta_{\mathcal{I}}$. It may also be possible to determine  $\theta_{\mathcal{I}}$ by a measurement in a finite spacetime volume, e.g. when switching on and off a measurement device. Finally, for systems with a finite number of degenerate minima, only a finite number of boundary conditions needs to be considered such that the question of the correct order of limits does not arise in first place.
+      Neither of these possibilities is viable in gauge theory: The parameter $\theta$, once chosen, is a constant of the theory, it is not possible to switch on the gauge couplings of quarks in a finite spacetime volume only and off outside of it and gauge invariance requires to sum over an infinite number of boundary conditions.
+    mathematical_summary: "Claims fixed-sector evolution in gauge theory does not project |theta != 0> onto |theta = 0> (unlike finite-size periodic potentials where crystal momentum theta_I decays), and that finite-minimum systems like the double well have only finitely many sectors so the order of limits does not arise."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:13:23Z"
+    notes: Grounded in the exact two-sector double-well result EQ-32.
+  - id: "Ai:2020ptm#CLAIM-07"
+    kind: claim
+    title: "Equivalence of H on theta'-eigenstates and H' on invariant states via canonical transformation"
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 2284
+      line_end: 2291
+      latex_label: null
+      snippet_sha256: 01efb315ac2ab465113fd2bcb2fa698be5c9dea880a0c8197810d65e9300555d
+    latex_verbatim: |-
+      Hence,  for states that transform according to Eq.~(\ref{theta:eigenvalue}) the operator ${\cal H}$ has the same spectrum as ${\cal H}^\prime$ for states with ${\cal G}_n\Psi^\prime=\Psi^\prime$. Note that ${\cal H}^\prime$ corresponds to the Hamiltonian of Eq.~\eqref{eq:Hthetaalpha} with $\alpha=\theta-\theta'$. While ${\cal H}\not={\cal H}^\prime$ in general, they nonetheless lead to the same predictions for the observables.
+       In order for ${\cal H}^\prime$ to correspond to the energy density, we
+      should identify ${\vec E}$ with  $-{\rm i}g\delta/\delta\vec A+g^2/(8\pi^2)\,\theta^\prime {\vec B}$ such that after all ${\cal H}^\prime(\vec E)={\cal H}(\vec E)$. Note that the latter identity holds also when adding some interaction terms to the Hamiltonian through which one can observe the field $\vec{E}$. Therefore, the predicted observables in the subspace of the states $\Psi^\prime$ are identical to those in the subspace of the states $\Psi$.
+      Now, while the phase has been removed from the relation ${\cal G}_n\Psi^\prime=\Psi^\prime$,
+      there is the parameter $\theta^\prime$ appearing in ${\cal H}^\prime$. Constructing the path integral from this Hamiltonian then leads to a topological term $1/(16\pi^2) \theta^\prime\, {\rm tr}\,F \widetilde F$ in the Lagrangian. We make use of this freedom of redefinition in Section~\ref{sec:path:int:fixed:top} when projecting on the vacuum states given by the wave functional. This is possible even though the wave functional is not known exactly because in the limit of infinite spacetime volumes only configurations that reduce to vanishing physical fields at infinity lead to saddle points, as discussed in Section~\ref{sec:bc}.
+
+
+      As a final remark, we note that the freedom of choosing $\alpha$ in Eq.~\eqref{E:canonicalmomentum}  can be understood in terms of quantum canonical transformations that preserve the commutation relations and do not affect the physics. Different choices of $\alpha$ lead to different sets of eigenfunctions which are related by unitary transformations that preserve the spectrum and the inner product. Equation~\eqref{theta:rephasing} for example corresponds to the mapping between eigenstates of Hamiltonians related by a canonical transformation corresponding to $\delta\alpha=-\theta'$.
+    mathematical_summary: "Claims that under alpha = theta, H on states with G_n Psi = e^{-i n theta'} Psi has the same spectrum and observable predictions (including interacting E-field observables) as H' = H|_{alpha = theta - theta'} on G_n-invariant states Psi', interpreting the rephasing as a quantum canonical transformation delta alpha = -theta'."
+    assumptions:
+      - "Ai:2020ptm#ASSUMP-12"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-helium
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-20T15:13:24Z"
+    notes: "Requires matching identification of the physical electric field E = -i g delta/delta A + (g^2/(8 pi^2)) theta' B in the rephased representation; spectrum equality across different theta' sectors itself is asserted to rest on the saddle-point expansion (L2271)."
