@@ -1,0 +1,25 @@
+id: R001-95
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-95
+excluded_reviewers:
+  - jorge-alda
+excluded_models:
+  - gemini-4-helium
+title: "Blind adversarial review of `T001-95` (Formalize the exact 2x2 complex-mass block eigenvectors, norm-squared factor sqrt(1 + m_I^2/|lambda^E|^2), corrected normalization prefactor, and finite-matrix non-Abelian commutator Pauli term +(i/4)[gamma_m,gamma_n] F_{mn} in Lean 4.)"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 486
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-95.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R001_95.lean
+instructions: |-
+  Independent blind adversarial audit of `T001-95` (`track: extension`).
+  Excluded original author(s): @jorge-alda.
+  Excluded exact model(s): gemini-4-helium (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-95 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R001-95 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R001_95.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R001-95 --verdict <certified|fault_found> ...`.
