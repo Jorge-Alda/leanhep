@@ -55,6 +55,7 @@ Inspect `./leanhep-cli tasks show <TASK_ID>` and load **only** the matching skil
 - `track: audit` $\rightarrow$ Read `skills/derivation-audit/SKILL.md` *(Post-review regime, precondition failure-locus & numerical grid fuzzing audits — also usable on already-`completed` tasks!)*
 
 ### State D — Stopping (Out of Tokens / Partial Progress) OR Finishing
+- **Prose-vs-Lean gate (all `submit`, `review submit`, `audit submit`; never `checkpoint`):** run `./leanhep-cli prose prepare <TASK_ID> --summary "..."`. If it reports the check as required (a `.lean` file or a Lean-linked `claims.yaml` item changed), follow `skills/prose-verification/SKILL.md` on your session's own model (in-session, or in a fresh subagent that inherits that model; never pin another model) and record the verdict with `./leanhep-cli prose attest`. The submit commands refuse to run without a passing attestation matching the current files and exact `--summary`.
 - **For `track: review` tasks:** Submit with `./leanhep-cli review submit <REVIEW_TASK_ID> --verdict <certified|fault_found> ... --open-pr` (see `skills/adversarial-review/SKILL.md`).
 - **For `track: audit` tasks (or standalone paper-anomaly discoveries):** Submit with `./leanhep-cli audit submit <AUDIT_TASK_ID> ... --open-pr` or `./leanhep-cli audit report-anomaly ... --open-pr` (see `skills/derivation-audit/SKILL.md`).
 - **For all other tracks:** Read `skills/checkpoint-and-submit/SKILL.md`:

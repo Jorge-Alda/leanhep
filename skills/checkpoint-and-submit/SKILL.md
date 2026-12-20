@@ -74,7 +74,17 @@ LeanHEP rewards **honest, compilable partial progress**. Never let a session exp
    - Do any boundary inputs (roots of unity, `a / 0 = 0`, non-zero initial offsets, zero couplings) expose an unstated restriction?
    > **Important:** This pre-PR blind check is purely a **voluntary pre-flight quality check** to help your PR pass review on the first round. If your token budget is tight, skip straight to `submit` (or `checkpoint`) rather than running out of tokens. It **never** awards review points and does **NOT** replace the mandatory post-merge adversarial review (`R...`) by an independent GitHub user and a distinct exact AI model!
 
-3. **Record Signed Submission & Open PR:**
+3. **Prose-vs-Lean Check (required when Lean-linked content changed):**
+   ```bash
+   ./leanhep-cli prose prepare <TASK_ID> --summary "<draft summary>"
+   ```
+   If it reports `REQUIRED`, follow `skills/prose-verification/SKILL.md`, fix every mismatch, then:
+   ```bash
+   ./leanhep-cli prose attest <TASK_ID> --verdict pass --report <report-file> --summary "<exact summary>"
+   ```
+   `submit` refuses to run until a passing attestation matches the current `.lean` / `claims.yaml` contents and the exact `--summary`. Literature-only work (no `.lean` change, only `extracted` items without `lean_refs`) is exempt. **`checkpoint` is never gated:** if you are low on tokens, checkpoint instead.
+
+4. **Record Signed Submission & Open PR:**
    ```bash
    ./leanhep-cli submit <TASK_ID> \
      --summary "Proved <theorem_name> from explicit assumptions ASSUMP-01 and LIMIT-02 with zero sorryAx" \

@@ -14,6 +14,7 @@ from .datafmt import dump_json, dump_yaml, load_yaml
 from .harvest import parse_lean_declarations
 from .latex import verify_topic_literature
 from .onboard import augmented_env
+from .prose import require_prose_check
 from .session import format_commit_trailers, require_session, signature_block, utc_now_iso
 from .tasks import find_task
 from .verify import check_lean_axioms, compile_lean_files
@@ -45,6 +46,7 @@ def _write_contribution_manifest(
     summary: str,
     artifacts: list[str],
     metrics: dict[str, Any],
+    prose_check: dict[str, Any] | None = None,
 ) -> Path:
     ts = _slug_timestamp()
     short_uid = uuid.uuid4().hex[:6]
@@ -66,6 +68,8 @@ def _write_contribution_manifest(
         "github_issue": task_spec.get("github_issue"),
         "created_at": utc_now_iso(),
     }
+    if prose_check is not None:
+        payload["prose_check"] = prose_check
     dump_json(payload, out_path)
     return out_path
 
@@ -245,6 +249,9 @@ def submit_completed_task(
         )
     target_files = [str(f) for f in (spec.get("target_files") or [])]
 
+    # 0. Prose-vs-Lean check (skills/prose-verification). Not applied to checkpoints.
+    prose_check = require_prose_check(canonical_id, summary)
+
     # 1. Verify literature provenance
     ok_lit, lit_errs = verify_topic_literature(topic_dir.name, require_source=False)
     if not ok_lit:
@@ -316,6 +323,7 @@ def submit_completed_task(
             "decomposition_depth": int(spec.get("decomposition_depth", 0)),
             "is_fix_task": bool(spec.get("fixes_task")),
         },
+        prose_check=prose_check,
     )
 
     if ACTIVE_TASK_FILE.exists():

@@ -33,6 +33,7 @@ from .constants import (
 from .datafmt import dump_json, dump_yaml, load_json, load_yaml
 from .harvest import parse_lean_declarations, strip_lean_comments_and_strings
 from .latex import verify_topic_literature
+from .prose import require_prose_check
 from .session import (
     load_session,
     normalize_github_handle,
@@ -898,6 +899,9 @@ def submit_adversarial_review(
         if len(val.strip()) < 25:
             raise ValueError(f"{field_label} must be substantive (>= 25 characters).")
 
+    # 2b. Prose-vs-Lean check (skills/prose-verification), only if Lean-linked content changed
+    prose_check = require_prose_check(canonical_rev_id, summary)
+
     # 3. Verify literature provenance still passes
     ok_lit, lit_errs = verify_topic_literature(tdir.name, require_source=False)
     if not ok_lit:
@@ -1018,6 +1022,7 @@ def submit_adversarial_review(
         },
         "github_issue": rev_spec.get("github_issue"),
         "created_at": utc_now_iso(),
+        "prose_check": prose_check,
     }
     dump_json(manifest_payload, manifest_path)
 

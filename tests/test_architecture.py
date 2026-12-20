@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -33,6 +34,7 @@ from leanhep.review import (  # noqa: E402
     prepare_blind_review_packet,
     submit_adversarial_review,
 )
+from leanhep.prose import SKIP_ENV  # noqa: E402
 from leanhep.scoreboard import build_scoreboard  # noqa: E402
 from leanhep.session import is_admin, save_session  # noqa: E402
 from leanhep.tasks import claim_task, resume_task  # noqa: E402
@@ -40,7 +42,16 @@ from leanhep.verify import check_lean_axioms, parse_print_axioms_output, verify_
 
 
 class LeanHEPArchitectureTests(unittest.TestCase):
+    def setUp(self) -> None:
+        # The prose-vs-Lean gate has its own tests (test_prose_check.py); these smoke tests use the human opt-out.
+        self._prev_skip = os.environ.get(SKIP_ENV)
+        os.environ[SKIP_ENV] = "1"
+
     def tearDown(self) -> None:
+        if self._prev_skip is None:
+            os.environ.pop(SKIP_ENV, None)
+        else:
+            os.environ[SKIP_ENV] = self._prev_skip
         # Clean up any temporary smoke-test topic/artifacts if created
         shutil.rmtree(TOPICS_DIR / "999-arch-smoke-test", ignore_errors=True)
         shutil.rmtree(LEAN_DIR / "Topics" / "ArchSmokeTest", ignore_errors=True)
@@ -214,13 +225,18 @@ class LeanHEPArchitectureTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             submit_completed_task("T999-01", summary="Premature submit with sorry")
 
-        # Saving a checkpoint must succeed!
-        ckpt = create_checkpoint(
-            "T999-01",
-            summary="Factored target into helper_step",
-            failed_approaches=["rfl alone fails because Nat.add is defined by recursion on second arg"],
-            open_pr=False,
-        )
+        # Saving a checkpoint must succeed, and is never gated by the prose-vs-Lean check
+        # (Lean files changed, no attestation, no opt-out).
+        os.environ.pop(SKIP_ENV, None)
+        try:
+            ckpt = create_checkpoint(
+                "T999-01",
+                summary="Factored target into helper_step",
+                failed_approaches=["rfl alone fails because Nat.add is defined by recursion on second arg"],
+                open_pr=False,
+            )
+        finally:
+            os.environ[SKIP_ENV] = "1"
         self.assertTrue((REPO_ROOT / ckpt["checkpoint_file"]).is_file())
 
         # 3. Second contributor with a different model resumes from the checkpoint
