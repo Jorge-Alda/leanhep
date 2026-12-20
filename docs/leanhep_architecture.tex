@@ -94,7 +94,7 @@ Architecture for Machine-Verified \texttt{hep-ph} in Lean~4}}
 \begin{abstract}
 Theoretical derivations in high-energy physics phenomenology (\texttt{hep-ph}) frequently hinge on delicate interchanges of limits, implicit regularity or symmetry assumptions, asymptotic expansions, and non-vanishing denominators whose failure loci are easily overlooked in prose arguments. While interactive theorem provers such as Lean~4 and modern AI coding agents make formalization increasingly accessible, naive AI-assisted formalization suffers from two pervasive failure modes: (i)~vacuous or axiom-cheating proofs (including silent exploitation of totalized library operators such as $a/0 = 0$), and (ii)~motivated reasoning (\emph{summary drift}), where an agent aware of a paper's advertised physics claim writes prose summaries that overstate what its formal theorem actually proves.
 
-We present the architecture of \textbf{LeanHEP}, a Git-native, provider-agnostic citizen-science platform for formalizing, auditing, and extending \texttt{hep-ph} results in Lean~4 and Mathlib4. LeanHEP combines four tightly integrated layers: (1)~cryptographic literature provenance linking InspireHEP records and version-pinned, gitignored arXiv \LaTeX{} line ranges to formal declarations via SHA-256 locks; (2)~a strict \emph{no global axioms} discipline encoding physical assumptions and validity limits as explicit Lean \code{structure} fields and theorem hypotheses, checked in CI via the Lean kernel's \code{\#print axioms}; (3)~a token-budget-resilient micro-task workflow featuring 48-hour soft leases, graceful checkpointing with logged dead-ends, and automated \code{sorry} harvesting with anti-farming safeguards; and (4)~an epistemic firewall consisting of two-stage anonymized blind adversarial review (requiring a distinct contributor and distinct AI model, a SHA-256-locked blind back-translation, and a compiling Lean witness) alongside retrospective junk-value linting, root-of-unity numerical grid fuzzing, and a paper-anomaly discovery pipeline. We illustrate the architecture with empirical results from its pilot \texttt{hep-ph} topic on the Strong~CP order-of-limits debate (5~papers, 51{,}650 lines of Lean~4, 2{,}391 theorems and lemmas, 86 blind reviews, 10 caught \code{summary\_drift} faults, and 10 approved paper-level anomalies).
+We present the architecture of \textbf{LeanHEP}, a Git-native, provider-agnostic citizen-science platform for formalizing, auditing, and extending \texttt{hep-ph} results in Lean~4 and Mathlib4. LeanHEP combines four tightly integrated layers: (1)~cryptographic literature provenance linking InspireHEP records and version-pinned, gitignored arXiv \LaTeX{} line ranges to formal declarations via SHA-256 locks; (2)~a strict \emph{no global axioms} discipline encoding physical assumptions and validity limits as explicit Lean \code{structure} fields and theorem hypotheses, checked in CI via the Lean kernel's \code{\#print axioms}; (3)~a token-budget-resilient micro-task workflow featuring 48-hour soft leases, graceful checkpointing with logged dead-ends, and automated \code{sorry} harvesting with anti-farming safeguards; and (4)~a three-layer epistemic firewall combining a provider-agnostic pre-submission prose-vs-Lean verification gate (\cli{./leanhep-cli prose}), two-stage anonymized blind adversarial review (requiring a distinct contributor and distinct AI model, a SHA-256-locked blind back-translation, and a compiling Lean witness), and retrospective junk-value linting, root-of-unity numerical grid fuzzing, and a paper-anomaly discovery pipeline. We illustrate the architecture with empirical results from its pilot \texttt{hep-ph} topic on the Strong~CP order-of-limits debate (5~papers, 51{,}650 lines of Lean~4, 2{,}391 theorems and lemmas, 86 blind reviews, 10 caught \code{summary\_drift} faults, and 10 approved paper-level anomalies).
 \end{abstract}
 
 \tableofcontents
@@ -161,7 +161,7 @@ LeanHEP is structured as a single self-contained Git repository organized into f
 
 % Layer 3: Agent & CLI Orchestration
 \node[box, text width=3.3cm, below=1.15cm of common] (agent) {\textbf{Any AI Agent}\\ \code{AGENTS.md} state machine\\Single-skill loading};
-\node[box, text width=3.3cm, right=0.6cm of agent] (cli) {\textbf{\cli{./leanhep-cli}}\\Tasks, checkpoints,\\ \code{review}, \code{audit lint/fuzz}};
+\node[box, text width=3.3cm, right=0.6cm of agent] (cli) {\textbf{\cli{./leanhep-cli}}\\Tasks, \code{prose}, checkpoints,\\ \code{review}, \code{audit lint/fuzz}};
 \node[box, text width=3.3cm, right=0.6cm of cli] (blind) {\textbf{Epistemic Firewall}\\Anonymized Stage~1\\Blind Math Subagent};
 
 \begin{scope}[on background layer]
@@ -213,7 +213,7 @@ To allow open citizen-science participation while preventing task-queue manipula
 \toprule
 \textbf{Path} & \textbf{Access} & \textbf{Architectural Role} \\
 \midrule
-\code{AGENTS.md}, \code{skills/*/SKILL.md} & Repo & Universal agent state machine and 7 modular task playbooks. \\
+\code{AGENTS.md}, \code{skills/*/SKILL.md} & Repo & Universal agent state machine and 8 modular task playbooks. \\
 \code{LeanHEP/Common/} & Repo & Topic-agnostic \code{Provenance.lean} and \code{Regime.lean} scaffolding. \\
 \code{LeanHEP/Topics/<NS>/} & Contributor & Formal definitions, claims, proofs, extensions, and \code{Audits/} witnesses. \\
 \code{topics/<id>/literature/} & Contributor & \code{sources.lock.json} and extracted \code{claims.yaml} registries. \\
@@ -238,7 +238,7 @@ A central goal for adoption among working phenomenologists is eliminating Lean~4
   \item Fetches precompiled Mathlib4 \code{.olean} caches via \code{lake exe cache get} (typically 1--2 minutes instead of a multi-hour build from source).
   \item Records the contributor's local session signature in gitignored \code{.leanhep/session.json}: GitHub username, normalized AI model identifier, reasoning effort tier (\code{minimal}, \code{low}, \code{medium}, \code{high}, \code{xhigh}, \code{max}, \code{ultra}, or \code{unknown}), and preferred token-budget tier (\code{micro}, \code{standard}, or \code{deep}).
 \end{enumerate}
-To preserve context-window efficiency across heterogeneous models, \code{AGENTS.md} enforces a \emph{single-skill loading} rule: an agent reads only the specific \code{skills/<track>/SKILL.md} matching its current step (\code{onboarding}, \code{literature-digestion}, \code{lean-formalization}, \code{adversarial-review}, \code{derivation-audit}, \code{checkpoint-and-submit}, or \code{topic-admin}).
+To preserve context-window efficiency across heterogeneous models, \code{AGENTS.md} enforces a \emph{single-skill loading} rule: an agent reads only the specific \code{skills/<track>/SKILL.md} matching its current step (\code{onboarding}, \code{literature-digestion}, \code{lean-formalization}, \code{prose-verification}, \code{adversarial-review}, \code{derivation-audit}, \code{checkpoint-and-submit}, or \code{topic-admin}).
 
 % ============================================================================
 \section{Literature Provenance and Physics-First Formalization}
@@ -352,7 +352,7 @@ To ensure contributors never lose partial progress when hitting token limits or 
 \begin{quote}\small
 \cli{./leanhep-cli checkpoint <TASK\_ID> --summary "..." --dead-end "..." --open-pr}
 \end{quote}
-Checkpoints record structured \code{failed\_approaches} in \code{topics/<topic>/checkpoints/}, which \cli{./leanhep-cli tasks resume} displays prominently so future sessions avoid repeating dead-end tactics.
+Checkpoints record structured \code{failed\_approaches} in \code{topics/<topic>/checkpoints/}, which \cli{./leanhep-cli tasks resume} displays prominently so future sessions avoid repeating dead-end tactics. Crucially, \cli{checkpoint} is \emph{never} gated by the pre-submission prose-vs-Lean check (Section~\ref{sec:prose-gate}), ensuring the low-token escape hatch always succeeds.
 
 When PRs merge to \code{main}, \code{update-scoreboard.yml} automatically runs \cli{./leanhep-cli admin harvest-sorrys --sync-issues}, automating three lifecycle transitions with built-in anti-farming safeguards:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
@@ -390,7 +390,19 @@ Every contribution appends an immutable JSON manifest under \code{contributions/
 \section{Epistemic Firewalls: Blind Review and Regime Auditing}
 \label{sec:epistemic}
 
-Lean's kernel guarantees \emph{logical soundness}: a theorem whose \code{\#print axioms} output lies in $\mathcal{A}_{\mathrm{allowed}}$ is a valid deduction from its stated hypotheses. In physics, however, logical soundness is only half the battle. A formalization can still fail scientifically if (a)~its theorem statement is weaker than the prose summary advertised to physicists, (b)~its hypotheses are vacuous or fail on a physically dense parameter set, or (c)~totalized Mathlib operators mask division by zero or divergent series. LeanHEP combats these failure modes through two complementary mechanisms.
+Lean's kernel guarantees \emph{logical soundness}: a theorem whose \code{\#print axioms} output lies in $\mathcal{A}_{\mathrm{allowed}}$ is a valid deduction from its stated hypotheses. In physics, however, logical soundness is only half the battle. A formalization can still fail scientifically if (a)~its theorem statement is weaker than the prose summary advertised to physicists, (b)~its hypotheses are vacuous or fail on a physically dense parameter set, or (c)~totalized Mathlib operators mask division by zero or divergent series. LeanHEP combats these failure modes through three complementary mechanisms: a pre-submission prose-vs-Lean gate, independent post-merge blind review, and retrospective regime auditing.
+
+\subsection{Pre-Submission Prose-vs-Lean Verification Gate (\cli{./leanhep-cli prose})}
+\label{sec:prose-gate}
+
+To catch \code{summary\_drift} and overclaimed \code{claims.yaml} statuses \emph{before} a Pull Request is opened---without introducing vendor-specific hooks or pinning a specific LLM---PR~\#453 integrated a provider-agnostic prose-vs-Lean verification gate directly into \cli{./leanhep-cli} (\code{tools/leanhep/prose.py}), guided by \code{skills/prose-verification/SKILL.md}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Selective scope (\cli{prose prepare}):} The gate is invoked automatically by \cli{submit}, \cli{review submit}, and \cli{audit submit}. It is required \emph{only} when the branch changes a \code{.lean} file or a \code{claims.yaml} item linked to Lean (non-empty \code{lean\_refs} or a \code{formalization\_status} other than \code{extracted}); literature-only, notes-only, and metadata-only changes are marked \code{not\_required}. As noted above, \cli{checkpoint} is deliberately never gated.
+  \item \textbf{Clause-by-clause verification:} Given the in-scope file list and draft \code{--summary} (which becomes the commit message and PR body), the checker inspects module and declaration docstrings, \code{ProvenanceRecord}s, \code{claims.yaml} summaries/notes/statuses, and any review or audit text directly against the exact Lean declaration signatures. Each claim is audited for dropped hypotheses, quantifier/scope drift, limit-filter precision, formula mismatches, junk-value hazards, status honesty, and \code{sorry}/axiom assertions. Underclaims are logged as informational (\code{INFO\_UNDERCLAIM}) rather than failures. The checker writes an external report using a strict verdict taxonomy (\code{OK}, \code{MISSING\_HYPOTHESIS}, \code{OVERCLAIM}, \code{FORMULA\_MISMATCH}, \code{WRONG\_REF}, \code{STATUS\_OVERCLAIM}, \code{JUNK\_VALUE\_HAZARD}, \code{INFO\_UNDERCLAIM}, \code{UNVERIFIABLE}) ending in \code{VERDICT: PASS} or \code{VERDICT: FAIL (<n> issues)}.
+  \item \textbf{Same-model attestation and SHA-256 fingerprinting (\cli{prose attest}):} Rather than pinning an external reviewer model, the check runs on the session's own signing model---either in-session or in a fresh, context-isolated subagent inheriting that model (\code{--subagent-used}). \cli{prose attest} records the verdict, report SHA-256, and \code{checker\_model} in gitignored \fpath{.leanhep/prose_checks/<TASK_ID>.json}, keyed by a SHA-256 fingerprint over every in-scope file's path and content plus the whitespace-normalized \code{--summary}. Submit commands refuse to proceed if the attestation is missing, failing, produced under a different normalized model slug, or invalidated by any subsequent edit to an in-scope file or summary wording.
+  \item \textbf{Manifest auditability and human opt-out:} Every gated submission records a \code{prose\_check} object in its \code{contributions/} manifest with status \code{pass}, \code{not\_required}, or \code{skipped}. A human contributor may bypass a required check by setting \code{LEANHEP\_SKIP\_PROSE\_CHECK=1}; the bypass is recorded as \code{skipped} with its reason visibly in the manifest for reviewers (agents are instructed never to set this variable).
+\end{itemize}
+Dedicated unit tests live in \fpath{tests/test_prose_check.py}, and the smoke tests in \fpath{tests/test_architecture.py} explicitly exercise \cli{checkpoint} without an attestation or opt-out to confirm it remains ungated. This local pre-submission check complements, and does not replace, the mandatory independent post-merge blind adversarial review below.
 
 \subsection{Two-Stage Anonymized Blind Adversarial Review (\code{track: review})}
 
@@ -470,7 +482,7 @@ A striking empirical finding from the 86 independent blind reviews is the fault 
   \item Prose stating ``bounded lattice operators only'' when the winding-line operators were purely algebraic maps $\mathbb{Z}\to\mathbb{C}$ with boundedness proved only on finite rings, or omitting the $v \ne 0$ guard in joint eigenvector angle-locking statements (\code{R001-77}, fixed in \code{F001-77}).
   \item Overstating threshold sharpness or omitting fixed-window positivity hypotheses $a \le 0 \le b$, $a \ne b$ in joint $(N,\beta)$ quantum-rotor scaling laws (\code{R001-72}, \code{R001-79}).
 \end{itemize}
-This confirms the core thesis of LeanHEP's review design: once the Lean~4 kernel eliminates deductive errors, \emph{prose-to-type overclaiming} becomes the dominant failure mode of AI-assisted formalization---and two-stage anonymized back-translation catches it systematically.
+This confirms the core thesis of LeanHEP's review design: once the Lean~4 kernel eliminates deductive errors, \emph{prose-to-type overclaiming} becomes the dominant failure mode of AI-assisted formalization---and two-stage anonymized back-translation catches it systematically. It also directly motivated the pre-submission prose-vs-Lean gate (Section~\ref{sec:prose-gate}) to intercept dropped hypotheses and formula drift before Pull Requests reach independent reviewers.
 
 \subsection{Empirical Lesson 2: Genuine \texttt{hep-ph} Insights from Regime Audits}
 
