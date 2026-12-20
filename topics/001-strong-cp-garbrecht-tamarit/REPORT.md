@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-20T13:29:22Z`
+- **Last Generated:** `2026-12-20T13:51:10Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Formal Claims, Definitions & Extensions | 32 |
 | Proved / Partially Proved Claims (Pending Audit) | 42 |
 | Adversarially Audited / Extended Claims | 10 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `9 / 8 / 8 / 184` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `10 / 8 / 8 / 184` |
 
 ## 2. Locked Literature Sources
 
@@ -413,6 +413,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`T001-88`](tasks/T001-88.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_88.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_88.lean) | — |
 | [`T001-89`](tasks/T001-89.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_89.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_89.lean) | — |
 | [`T001-90`](tasks/T001-90.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2020ptm/claims.yaml) | — |
+| [`T001-91`](tasks/T001-91.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Ai_2020ptm/claims.yaml) | — |
 
 ## 5. Independent Adversarial Reviews
 
