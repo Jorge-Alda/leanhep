@@ -4,7 +4,7 @@ title: "Encode the exact condition n - |Delta n| in 2 Z_{>=0} for g_d^{(n)}(0) a
 track: extension
 budget_tier: standard
 estimated_tokens: 8k-20k
-status: pending_review
+status: needs_fix
 github_issue: 472
 depends_on: []
 target_files:
@@ -13,3 +13,5 @@ instructions: |-
   Promoted from discovered paper anomaly `ANOM-001-16` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-16.yaml`).
   1. Delegate an open-outcome mathematical analysis of the anomaly regime (Secondary index, regime, and convention defects verified in Ai:2020ptm (CPlimits.tex): (1) EQ-10 (eq:derszero, L1827) states the nonvanishing condition for d^n/dOmega^n gtilde_{Delta n}(0) as 'n - Delta n = 0, 2, 4, ...', omitting the upper bound n - Delta n <= 2n (equivalently Delta n >= -n). This fails for negative Delta n with 0 <= n < |Delta n| and n === Delta n (mod 2), e.g., n=0, Delta n=-2 gives n - Delta n = 2 yet gtilde_{-2}(0)=0 and binom(0,1) is out of range; the exact condition is n - |Delta n| in 2 Z_{>=0} (plus beta != 0 for n >= 1). (2) In EQ-04 / ASSUMP-04 / LIMIT-02 (L1193-1224, L1532-1535), Minkowski time rotation z = 2 i kappa VT exp(-i 0^+) lies directly next to the Bessel Stokes line: setting epsilon=0 makes I_{Delta n +- 1}(ix)/I_{Delta n}(ix) oscillate with infinitely many poles, while reversing to exp(+i 0^+) (Re z < 0) flips the ratio to -1 and reverses the sign of the instanton correction +i kappa -> -i kappa. Grid fuzzing also confirms shifted odd-root non-convergence in EQ-04 at theta = 2 pi/6, 10 pi/6 (N=10 jump +3.4582i) and in EQ-13 difference ratio at theta = 2 pi/3, 4 pi/3 (N=10 jump -+6.9164i). (3) Minor typos: L542 writes gamma^E_1 gamma^E_2 gamma^E_3 gamma^E_4 = +gamma^5 (equals -gamma^5 under L478-485); L2240 repeats free index a in f^{abc} A^a x A^b (should be f^{abc} A^b x A^c); L2458 writes m exp(-i gamma^5) omitting alpha.) to a fresh Blind Math Worker subagent.
   2. Formalize and prove (`0 sorryAx`) the exact mathematical behavior across the affected parameter regime in `LeanHEP/Topics/StrongCP/Extensions/T001_97.lean`.
+fix_tasks:
+  - F001-97

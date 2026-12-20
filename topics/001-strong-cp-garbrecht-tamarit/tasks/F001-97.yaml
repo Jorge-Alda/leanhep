@@ -1,0 +1,19 @@
+id: F001-97
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-97
+triggered_by_review: R001-97
+title: "Fix `summary_drift` discovered in `T001-97` (review `R001-97`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 491
+depends_on:
+  - R001-97
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-97` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-97.yaml`).
+  Reviewer finding: T001-97 describes zeros of the imaginary-axis denominator as poles and invokes 0/0 at those zeros. For real x tending to zero through nonzero values, I₂(ix)/I₁(ix) tends to zero with an eventually nonzero denominator, although I₁(0) and I₂(0) both vanish. For every integer d, either fixed adjacent shift s = ±1 and every a > 2|d|, there is an x in (a, a + 2π) where I_d(ix) vanishes, I_{d+s}(ix) is nonzero and Lean assigns their quotient zero. The fault concerns the description of denominator zeros. The fixed-ray and large-x theorems retain their stated hypotheses.
+  Verify locally with `./leanhep-cli verify --task F001-97` and submit with `./leanhep-cli submit F001-97`.
