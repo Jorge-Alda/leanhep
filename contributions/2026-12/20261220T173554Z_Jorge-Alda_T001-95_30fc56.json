@@ -1,0 +1,33 @@
+{
+  "id": "20261220T173554Z_Jorge-Alda_T001-95_30fc56",
+  "task_id": "T001-95",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized ANOM-001-14 (Ai:2020ptm Section 3.2, CPlimits.tex L668-695, L710, and L768-775): proved normality and invertibility of the 2x2 complex-mass block A for omega^2 + b^2 > 0, principal-branch eigenvalues xi_+- = a +- i sqrt(omega^2 + b^2), exact properties of printed eq:eigenv vectors for omega != 0 and b != 0 (eigenvectors of A and A^dagger, orthogonal under Hermitian pairing, norm^2 = R/|omega| = sqrt(1 + b^2/|i omega|^2) > 1 with R = sqrt(omega^2 + b^2), spectral sum S*A = sqrt(1 + b^2/|i omega|^2)*I_2 != I_2, and unconjugated pairing v_+-^T v_+- = +-R/omega with v_+^T v_- = 0), degenerate b = 0 collapse for omega != 0 (totalized x/0 = 0 gives S*A = diag(0, 1) != I_2), numerical witness at (omega, a, b) = (3, 1, 4) (norm^2 = 5/3), singularity-free real orthonormal eigenbasis uReal for all omega^2 + b^2 > 0, and corrected 1/csqrt(2 mu) prefactor for omega != 0, b != 0; and for Hermitian Euclidean chiral gamma matrices (sigma^E = (I_2, -i tau), sigmaBar^E = (I_2, i tau), unitarily equivalent to L478-486 via U = diag(I_2, -i I_2) and (4,1,2,3) -> (0,1,2,3), gamma^E_0 gamma^E_1 gamma^E_2 gamma^E_3 = +gamma^5) over any associative unital C-algebra R, proved M_+(m, alpha) M_-(m, alpha) = M_-(m, alpha) M_+(m, alpha) = -Dslash^2 + m^2 I_4 for all m, alpha in C, exact Pauli curvature identity -Dslash^2 = -(sum D_m^2) I_4 + (i/4) sum [gamma^E_m, gamma^E_n] x F_{mn} = -(sum D_m^2) I_4 + (i/2) sum (gamma^E_m gamma^E_n) x F_{mn} with F_{mn} = i[D_m, D_n], gauge curvature sign i[D_m, D_n] = dA_{mn} - dA_{nm} - i[A_m, A_n] for D_k = d_k - i A_k with [d_m, d_n] = 0 and [d_m, A_n] = dA_{mn}, antisymmetric vanishing equivalence pauliProd F = 0 <-> forall m n, F m n = 0, antisymmetric self-dual (F_{01}=F_{23}, F_{02}=-F_{13}, F_{03}=F_{12}) / anti-self-dual (negated) annihilation P_+ * pauliProd F = 0 / P_- * pauliProd F = 0, and explicit M_2(C) witness (D_0 = -i tau_1, D_1 = -i tau_2, D_2 = D_3 = 0, F_{01} = 2 tau_3, pauliProd F != 0).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-helium",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_95.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 38,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 470,
+  "created_at": "2026-12-20T17:35:54Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "d4f71132698458c3fc244c6a67f6cc2091a0d444a9d436fc2e4efc0b4649b533",
+    "report_sha256": "27d713f8db07f153e63d95774a02ed90c783a6460f29eecbcd0b9227164cb0fc",
+    "checker_model": "gemini-4-helium",
+    "subagent_used": true,
+    "attested_at": "2026-12-20T17:34:48Z"
+  }
+}
