@@ -1,0 +1,19 @@
+id: ANOM-001-15
+topic: 001-strong-cp-garbrecht-tamarit
+status: proposed
+kind: derivation_gap
+title: N_f=3 chiral EFT eta-prime mass coefficient (8 vs 12) and missing f_pi^4 in vacuum stationarity
+summary: "In Ai:2020ptm (CPlimits.tex Section 4.6, L1630-1670), three algebraic and dimensional discrepancies occur in the N_f=3 chiral Lagrangian eq:LC (L1641): (1) For the canonically normalized singlet Phi = sqrt(2/3) eta' I_3 at M=0, U_0=I_3, xi=0, det U = exp(i sqrt(6) eta'/f_pi) gives L_det = 2|lambda| f_pi^4 cos(sqrt(6) eta'/f_pi) = 2|lambda| f_pi^4 - 6|lambda| f_pi^2 (eta')^2 + O(eta'^4), so m_{eta'}^2 = 12|lambda| f_pi^2 (= 4 N_f |lambda| f_pi^2), not 8|lambda| f_pi^2 as printed on L1655 (which is the N_f=2 value). (2) Differentiating V = -L|_{dU=0} yields B_0 f_pi^2 m_i sin(phi_i) - 2|lambda| f_pi^4 sin(xi + alpha_u + alpha_d + alpha_s - phi_u - phi_d - phi_s) = 0, and the large-|lambda| condition is |lambda| f_pi^2 >> B_0 m_i (i.e. |lambda| f_pi^4 >> B_0 f_pi^2 m_i), whereas L1668 omits f_pi^4 from -2|lambda| sin(...) and L1669 writes the dimensionally inconsistent |lambda| >> B_0 f_pi^2 m_i. (3) L1668 requires the shifted parametrization U_0 = diag(exp(i(phi_i - alpha_i))), inconsistent with the unshifted U_0 = diag(exp(i phi_i)) defined on L1664 (which leaves alpha_i inside sin(phi_i + alpha_i))."
+proposed_extension: "Formalize the exact N_f=3 singlet quadratic mass term m_{eta'}^2 = 4 N_f |lambda| f_pi^2 and the exact f_pi^4-weighted stationarity equations under both shifted and unshifted U_0 parametrizations in Lean 4."
+source_task_id: T001-90
+claim_ids:
+  - "Ai:2020ptm#CLAIM-04"
+note_file: topics/001-strong-cp-garbrecht-tamarit/notes/ANOM-001-15.md
+witness_file: null
+discovered_by:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: high
+created_at: "2026-12-20T12:21:05Z"
+github_issue: null
+spawned_task_id: null
