@@ -1,0 +1,33 @@
+review_task_id: R001-88
+reviewed_task_id: T001-88
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Let H be a separable complex Hilbert space with orthonormal basis (e_n)_{n in N}, let Ham e_n = E_n e_n with E_0 <= E_n for all n, and let P_0 be the projection onto span{e_n : E_n = E_0}. Assume sum_n e^{-(E_n-E_0)T_0} < inf (this forces T_0 > 0 and E_n -> inf). Then any matrix a with |a_mn| <= C(1+|E_m|^p)(1+|E_n|^q), C >= 0, yields for every r >= 0 with 2r > T_0 a bounded Hilbert-Schmidt B with <e_m, B e_n> = e^{-(E_m-E_0)r} a_mn e^{-(E_n-E_0)r}. The product c_mn = sum_k a_mk e^{-(E_k-E_0)tau} b_kn of two such matrices converges absolutely whenever sum_k (1+|E_k|^{p_A})(1+|E_k|^{p_B}) e^{-(E_k-E_0)tau} < inf (holds for tau > T_0; assumed directly in the operator theorem) and again gives such an operator F. For any bounded B and fixed tau, r >= 0, the ratio R(T) = e^{-E_0 T} <e^{-(T/2 - tau - r)(Ham-E_0)} x, B e^{-(T/2 - r)(Ham-E_0)} y> / <x, e^{-T Ham} y> (truncated subtraction in R>=0) satisfies, as T -> inf in R>=0: if <P_0 x, P_0 y> != 0 the denominator is eventually nonzero and R(T) -> <P_0 x, B P_0 y>/<P_0 x, P_0 y>; if E_0 is nondegenerate and <x,e_0><e_0,y> != 0, R(T) -> a_00 for B as above, and -> sum_k a_0k e^{-(E_k-E_0)tau} b_k0 for F. No gap or rate is asserted. For T/2 >= tau + r the numerator is independent of r with explicit matrix elements. Counterexamples: nondegeneracy alone (d = (0,1,1,...)) or summability at a different exponent (sum (k+1)^{-2} vs sum (k+1)^{-1}) does not give the needed summability; sum (k+1)^{-u} < inf iff u > 1. Caveats: R is 0 where its denominator vanishes (controlled only for large T); the tsum defining c is 0 if divergent but summability is proved/assumed wherever used; truncated subtraction excluded by tau + r <= T/2; the zero matrix satisfies everything trivially but nontrivial data exist (E_n = n, T_0 = 1, x = y = e_0, a = 1). Proofs rely on upstream semigroup/projection lemmas; no sorry or axiom."
+stage1_sha256: 2dcaf3921f79e90624ff731ac0edae35ad7f94b37416ab6b90a22db241fb3a38
+stage1_locked_at: "2026-12-20T09:27:47Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-20T09:27:48Z"
+edge_cases_tested: "Division by zero: insertionRatio divides by ⟨x, e^{−TH} y⟩. compression_limit proves this is eventually nonzero when ⟨P₀x, P₀y⟩ ≠ 0. simple_matrix_limit needs ⟨x,e₀⟩⟨e₀,y⟩ ≠ 0 and a simple ground level, and then ⟨P₀x, P₀y⟩ = ⟨x,e₀⟩⟨e₀,y⟩ ≠ 0. The limits therefore never rest on the x/0 = 0 convention. tsum junk values: middleEntry is a tsum, but every theorem using it either proves absolute summability (two_insertions, middleEntry_spec) or assumes it (physical_twoPoint_basis). Truncated ℝ≥0 subtraction in outerPair is excluded by τ + r ≤ T/2 in the basis identities and is irrelevant for T → ∞. Hypothesis loci: hG forces T₀ > 0 and E_n → ∞. The weighted condition at τ fails at τ = 0. noGibbs_middle_failure (energies 0,1,1,…) shows that a simple ground level alone does not suffice. laterGibbs_middle_failure (E_k = log(k+1)) shows that Gibbs summability at time 2 does not give summability at separation 1. This is consistent with middle_summable_of_lt needing τ > T₀. Degenerate data: the zero matrix satisfies every hypothesis, so the witness uses nonzero constant matrices and gets a limit (1 − e^{−τ})⁻¹ > 1, not zero. Prose back-reconstruction: the summary's \"two-sided damping at total time T\" is Represents B (T/2), i.e. damping T/2 on each side. \"Polynomially bounded\" refers to 1 + |E_n|^p, not to the index n. The ground-space compression is ⟨P₀x, B P₀y⟩/⟨P₀x, P₀y⟩, and ground_pair_eq shows it does not depend on the reserve. Task-title items EQ-04 and EQ-06 are not linked to T001-88 in claims.yaml; this is an underclaim, not an overclaim. #print axioms twoPoint_nontrivial: propext, Classical.choice, Quot.sound."
+summary: "Certified. The locked blind back-translation matches the public summary, the docstrings and the claims.yaml statuses. damped_realization gives a Hilbert–Schmidt realization for total damping time T strictly above a time with finite Gibbs sum. The degrees in the two indices may differ, and the growth is polynomial in |E_n|. compression_limit needs only a nonzero overlap of the projected boundary vectors, and its denominator is eventually nonzero. For weights at least one, weightedGibbs_iff characterizes absolute summability of all intermediate series, uniformly over all matrices obeying the entrywise weight bounds. twoPoint_vacuum_projection makes several assumptions: a finite Gibbs sum Σ_n e^{−(E_n−E_0)T₀} at some T₀, a reserve r with T₀ < 2r, the weighted Gibbs condition at τ for the polynomial weights of the two matrices, and a simple ground level. It gives a Hilbert–Schmidt F representing the intermediate matrix with reserve r. For all x, y with ⟨x,e₀⟩⟨e₀,y⟩ ≠ 0, the normalized ratio, as T → ∞ at fixed τ and r, tends to the shifted entry Σ_k a_{0k} e^{−(E_k−E_0)τ} b_{k0}. For τ + r ≤ T/2 and given absolute summability of the shifted middle series, physical_twoPoint_basis keeps three propagators of lengths T/2−τ, τ and T/2. The logarithmic counterexample has Gibbs sum finite at time 2 and a divergent constant-entry middle series at separation 1. ASSUMP-03 is encoded_as_hypothesis through the Hilbert basis. EQ-05 is partially_proved, with Hilbert-space boundary vectors, not field eigenstates. The witness shows the two-insertion theorem is not vacuous. For E_n = n, the constant matrices of degree 0, τ > 0, r = 1 and x = y = e_0, all hypotheses hold, and the normalized ratio tends to (1 − e^{−τ})⁻¹ > 1."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_88.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_88.Elin_ground
+  - LeanHEP.Topics.StrongCP.Audits.R001_88.Elin_simple
+  - LeanHEP.Topics.StrongCP.Audits.R001_88.Elin_gibbs
+  - LeanHEP.Topics.StrongCP.Audits.R001_88.exp_geom
+  - LeanHEP.Topics.StrongCP.Audits.R001_88.geom_summable
+  - LeanHEP.Topics.StrongCP.Audits.R001_88.ones_gibbs
+  - LeanHEP.Topics.StrongCP.Audits.R001_88.ones_middle
+  - LeanHEP.Topics.StrongCP.Audits.R001_88.limit_gt_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_88.twoPoint_nontrivial
+reviewer:
+  github: Jorge-Alda
+  model: claude-opus-5-5
+  reasoning_effort: high
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-20T09:36:20Z"
