@@ -1,0 +1,28 @@
+review_task_id: R001-87
+reviewed_task_id: T001-87
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: "Let I_n(x) = (1/pi) int_0^pi e^{x cos t} cos(nt) dt and S_M(x) = I_0(x) + 2 sum_{k=1}^M cos(k pi/2) I_k(x), the M-th partial sum at angle pi/2 of the Jacobi-Anger series (exact value 1). For every M in N there is a unique x*_M > 0 with |S_M(x*_M) - 1| = 1, unique on [0, inf). S_M is strictly increasing on [0, inf) for M = 0,1 mod 4 and strictly decreasing for M = 2,3 mod 4; correspondingly x*_M is the unique x >= 0 with S_M(x) = 2, resp. with sum_{|n|<=M} i^n I_n(x) = 0, and that sum vanishes at x*_M iff M = 2,3 mod 4. Let lambda ~ 0.6627 be the unique y > 0 with sqrt(1+y^2) + log(y/(1+sqrt(1+y^2))) = 0, kappa = sqrt(1+lambda^2)/lambda, C = (1+lambda^2)^{-1/4}/sqrt(2 pi). For any filter, N -> inf and u -> v give I_N(lambda N + log N/(2 kappa) + u) -> C e^{kappa v}. For each r in {0,1,2,3}, as k -> inf, x*_{4k+r} - lambda(4k+r) - log(4k+r)/(2 kappa) -> c_r = -kappa^{-1} log(C g_r(rho(lambda))), rho(y) = y/(1+sqrt(1+y^2)), g_r(q) = 2q^2/(1+q^2) (r even), 2q/(1+q^2) (r odd); c_r depends only on parity. For real u with (r in {0,1} or u != 0), at Omega = x*_{4k+r} + u, z = 1, F(z) = sum_{|n|<=4k+r} (i z/|z|)^n I_n(2 beta(|z|^2) Omega) with beta(s) = s/2: eventually Omega > 0 and F(1) != 0, and -d_z F(1)/(Omega F(1)) (Wirtinger derivative) -> -i/2 - s_r h_r(rho(lambda)) (e^{kappa u}/g_r(rho(lambda)))/(1 + s_r e^{kappa u}), s_r = 1 (r<2), -1 (r>=2), h_r(q) = q - i/2 (r even), 1 - i q/2 (r odd). General Thm_33: if x_k/(4k+r) -> y > 0 and I_{4k+r}(x_k) -> B then the M=4k+r sum tends to d = 1 + s_r g_r(rho(y)) B, and if d != 0 the ratio tends to -i/2 - s_r h_r(rho(y)) B/d. Caveats: r in {2,3}, u = 0 is excluded since the limit denominator vanishes there (Lean junk value -i/2; F(1) = 0 exactly at x*_M). All statements rest on upstream Bessel lemmas (derivative recursion, positivity, Debye-remainder and truncation-error bounds). No sorry or axiom in the module; choose constants come from uniqueness statements."
+stage1_sha256: b531d0bb44a82c4007b7b2bf784f7c7c8eafe02b0e7abacf9fcc50315bd48d49
+stage1_locked_at: "2026-12-20T09:16:15Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-20T09:16:17Z"
+edge_cases_tested: "Locked the blind back-translation first, then compared it with the summary, docstrings and claims. M = 0: the window is Icc(0,0) via strict cutoff 1, and the center is the unique x > 0 with I_0(x) = 2, so this case is not degenerate. The excluded case r ∈ {2,3}, u = 0 is exactly where 1 + s_r e^{κu} = 0. There the partition sum at the center vanishes for every M ≡ 2,3 mod 4 (partition_at_center_eq_zero_iff), so excluding it is correct and no junk quotient enters insertion_at_center. residue_sequence_profile takes the endpoint limit B as a hypothesis. Its hypotheses can hold, and the theorem is used nontrivially at y = crit (insertion_at_center supplies B from bessel_window_tendsto). The choose-defined constants (center, crit) come from uniqueness statements. The offset depends only on the parity of r; this is an underclaim, not a fault. Scale dependence: rightInsertion_slope_shift gives the exact identity rightInsertion β θ 1 N Ω = rightInsertion coupling θ 1 N Ω − (2b' − 1)·A/F for β(1) = 1/2, HasDerivAt β b' 1, Ω ≠ 0 (both sides are 0 − 0 when F = 0). rightInsertion_ne_coupling gives non-vanishing at N = 1, Ω > 0, b' ≠ 1/2. The witness does not prove that the shift survives in the T001-87 scaling window. The window has a nonzero limiting endpoint Bessel coefficient, so the endpoint part of A/F is not expected to vanish there. #print axioms: propext, Classical.choice, Quot.sound only."
+summary: "The public summary states \"We derive the complex right-insertion limit at every fixed offset u with a nonzero limiting denominator\" without qualification. The module docstring says the same (\"the complex insertion has a finite limit\"). insertion_at_center proves this only for rightInsertion coupling (π/2) 1, i.e. at unit mass z = 1 and the scale coupling s = s/2, which fixes β(1) = 1/2 and β'(1) = 1/2. The partition sum at z = 1 depends only on β(1). The Wirtinger derivative also carries a term proportional to β'(1). The witness proves that every scale with β(1) = 1/2 and slope b' at 1 shifts the insertion by exactly −(2b' − 1)·A/F, where A = Σ phaseⁿ (I_{n−1}+I_{n+1})/2. This holds at every angle, strict cutoff and nonzero Ω; with Lean's x/0 = 0 both sides are 0 when F = 0, so it has content only where F ≠ 0. At strict cutoff 1 and Ω > 0 the shift is nonzero whenever b' ≠ 1/2. The witness does not show that the shift survives along the T001-87 scaling window. The summary and docstrings should restrict the insertion result to z = 1 and β(s) = s/2. The zero-set, monotonicity, center-uniqueness and center-expansion statements match the Lean."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_87.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_87.partition_eq_coupling
+  - LeanHEP.Topics.StrongCP.Audits.R001_87.wirtinger_split
+  - LeanHEP.Topics.StrongCP.Audits.R001_87.rightInsertion_slope_shift
+  - LeanHEP.Topics.StrongCP.Audits.R001_87.rightInsertion_ne_coupling
+reviewer:
+  github: Jorge-Alda
+  model: claude-opus-5-5
+  reasoning_effort: high
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-20T09:25:20Z"
