@@ -1,0 +1,33 @@
+{
+  "id": "20261220T153949Z_arossia94_T001-96_2d1c90",
+  "task_id": "T001-96",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For three massless flavours, zero determinant coupling phase and nonzero f, the squared mass at the identity along the canonically normalized singlet is 12 |λ| f². The stationarity equations for diagonal unitary fields have determinant coefficient 2 |λ| f⁴ in both angle conventions.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_96.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 26,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 471,
+  "created_at": "2026-12-20T15:39:49Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "e700851ba7ef4eff2bc198ce475e462349bf0c74111b253ac79afc168049895b",
+    "report_sha256": "d8b4d14f5cc53b23ca28fddda205074fe6e14bc1fb1ee63b032c36bda20e464e",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "attested_at": "2026-12-20T15:32:31Z"
+  }
+}

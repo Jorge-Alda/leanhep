@@ -1396,3 +1396,43 @@ items:
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:50Z"
     notes: "Additionally relies on approximating Theta_i approx m_i (L2154) and chiral-Lagrangian matching m_{eta'}^2 = 8 |lambda| f_pi^2 (L2165)."
+  - id: "Ai:2020ptm#EXT-01"
+    kind: extension
+    title: Three-flavour singlet curvature and diagonal vacuum stationarity
+    inspire_key: "Ai:2020ptm"
+    arxiv_eprint: 2001.07152v5
+    source_ref:
+      file: CPlimits.tex
+      line_start: 1640
+      line_end: 1642
+      latex_label: "eq:LC"
+      snippet_sha256: cc4382821c718d369121e3fafb673eb7a95e23e2c3a5884cf26809484184c6e6
+    latex_verbatim: |-
+      \begin{align}\label{eq:LC}
+       {\cal L} = \frac{f_\pi^2}{4}{\rm Tr} \,\partial_\mu U\partial^\mu U^\dagger+\frac{f_\pi^2 B_0}{2}\,{\rm Tr} (MU+U^\dagger M^\dagger)+|\lambda| {\rm e}^{-\ic\xi} f_\pi^4\,{\rm det}\, U+|\lambda| {\rm e}^{\ic\xi} f_\pi^4\,{\rm det}\, U^\dagger\,.
+      \end{align}
+    mathematical_summary: "On the massless singlet path about the identity at zero determinant phase and nonzero f, the static potential has curvature 12 |lambda| f² at the origin. For arbitrary real vacuum angles on diagonal unitary fields the three stationarity equations carry the determinant coefficient 2 |lambda| f⁴, with the quark mass phases translated between the mass term and the determinant under the change of angles."
+    assumptions: []
+    validity_limits: []
+    formalization_status: proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_96.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_96.matrixPotential_diagonal
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_96.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_96.unshiftedPotential_translate
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_96.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_96.unshiftedPotential_stationary_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_96.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_96.shiftedPotential_stationary_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_96.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_96.singlet_kinetic_trace
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_96.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_96.singlet_mass_sq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_96.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_96.singletPotential_quartic_remainder
+    extracted_by:
+      github: arossia94
+      model: gpt-6.2-astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-20T15:20:54Z"
+    notes: T001-96 derives the corrections to CPlimits.tex L1655 and L1664–1670 from the Lagrangian at L1641 and the singlet normalization at L1631–1636. ANOM-001-15 relates this calculation to the susceptibility discussion in CLAIM-04.
