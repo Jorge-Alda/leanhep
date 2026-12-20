@@ -51,6 +51,7 @@ from .latex import (
     verify_topic_literature,
 )
 from .onboard import run_onboard
+from .prose import PROSE_VERDICTS, attest_prose_check, prepare_prose_check
 from .report import generate_all_reports, generate_topic_report
 from .scoreboard import build_scoreboard
 from .session import load_session, print_session_summary, save_session
@@ -189,6 +190,24 @@ def build_parser() -> argparse.ArgumentParser:
     p_sub.add_argument("--open-pr", action="store_true", help="Commit signed trailers, push branch & open PR")
 
     # 6b. review (epistemically isolated two-stage blind adversarial review track)
+    p_prose = sub.add_parser(
+        "prose",
+        help="Prose-vs-Lean check required before submit / review submit / audit submit (not checkpoint).",
+    )
+    prose_sub = p_prose.add_subparsers(dest="prose_cmd", required=True)
+    p_pprep = prose_sub.add_parser("prepare", help="Show whether a check is needed and which files it must cover.")
+    p_pprep.add_argument("task_id")
+    p_pprep.add_argument("--summary", help="Draft --summary you intend to submit")
+    p_pprep.add_argument("--json", action="store_true", dest="as_json")
+    p_patt = prose_sub.add_parser(
+        "attest", help="Record the check's verdict against the current Lean/claims content and summary."
+    )
+    p_patt.add_argument("task_id")
+    p_patt.add_argument("--verdict", required=True, choices=PROSE_VERDICTS)
+    p_patt.add_argument("--report", required=True, help="Report file ending in `VERDICT: PASS` or `VERDICT: FAIL (<n> issues)`")
+    p_patt.add_argument("--summary", help="Exactly the --summary you will submit")
+    p_patt.add_argument("--subagent-used", action="store_true", help="The check ran in a fresh subagent on the session's model")
+
     p_rev = sub.add_parser("review", help="Two-stage epistemically isolated blind review packets, locks, and submissions.")
     rev_sub = p_rev.add_subparsers(dest="review_cmd", required=True)
 
@@ -543,6 +562,30 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             print(json.dumps(res, indent=2))
             return 0
+
+        if args.cmd == "prose":
+            if args.prose_cmd == "prepare":
+                info = prepare_prose_check(args.task_id, summary=args.summary)
+                if args.as_json:
+                    print(json.dumps(info, indent=2))
+                    return 0
+                print(f"Prose-vs-Lean check for {info['task_id']}: {'REQUIRED' if info['required'] else 'not required'}")
+                for f in info["lean_files"]:
+                    print(f"  lean:   {f}")
+                for f, ids in info["claims_items"].items():
+                    print(f"  claims: {f} ({', '.join(ids)})")
+                print(info["next"])
+                return 0
+            if args.prose_cmd == "attest":
+                rec = attest_prose_check(
+                    args.task_id,
+                    verdict=args.verdict,
+                    report_file=args.report,
+                    summary=args.summary,
+                    subagent_used=args.subagent_used,
+                )
+                print(json.dumps(rec, indent=2))
+                return 0 if rec["verdict"] == "pass" else 1
 
         if args.cmd == "review":
             if args.review_cmd == "prepare":

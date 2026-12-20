@@ -59,6 +59,8 @@ If checking a multi-equation derivation chain in the paper:
    > *"Does Equation (k) imply Equation (k+1) for all parameter values in the stated domain? Identify every singular parameter locus where the transition fails or requires subleading expansion, and compute the exact limit on that locus."*
 
 ### 4. Submit the Audit (and Optional `+25 pt` Paper Anomaly Proposal!)
+Before submitting, run `./leanhep-cli prose prepare <D_TASK_ID> --summary "..."`. If it says the prose-vs-Lean check is required (a `.lean` file or Lean-linked `claims.yaml` item changed), follow `skills/prose-verification/SKILL.md` and record the verdict with `./leanhep-cli prose attest`; `audit submit` refuses to run without a passing attestation that matches the current files and `--summary`.
+
 - **If executing an official `D...` (`track: audit`) task:**
   ```bash
   ./leanhep-cli audit submit <D_TASK_ID> \

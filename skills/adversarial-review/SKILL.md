@@ -66,6 +66,8 @@ lake build LeanHEP.Topics.<Topic>.Audits.<ReviewID_With_Underscores>
 ```
 
 ### 5. Submit Your Verdict (`certified`: +15 pts | `fault_found`: +40 pts)
+Before submitting, run `./leanhep-cli prose prepare <REVIEW_TASK_ID> --summary "..."`. If it says the prose-vs-Lean check is required (a `.lean` file or Lean-linked `claims.yaml` item changed), follow `skills/prose-verification/SKILL.md` and record the verdict with `./leanhep-cli prose attest`; `review submit` refuses to run without a passing attestation that matches the current files and `--summary`.
+
 `review submit` automatically embeds and verifies your pre-locked Stage-1 back-translation (`stage1_sha256`):
 ```bash
 ./leanhep-cli review submit <REVIEW_TASK_ID> \

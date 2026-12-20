@@ -20,6 +20,7 @@ from .constants import (
 from .datafmt import dump_json, dump_yaml, load_yaml
 from .harvest import parse_lean_declarations, strip_lean_comments_and_strings
 from .latex import resolve_topic_dir, slice_latex_paper
+from .prose import require_prose_check
 from .session import normalize_github_handle, require_session, signature_block, utc_now_iso
 from .tasks import effective_task_status, find_task, iter_all_tasks
 
@@ -572,6 +573,9 @@ def submit_derivation_audit(
     gh = normalize_github_handle(session["github"])
     canonical_id = str(spec["id"])
 
+    # Prose-vs-Lean check (skills/prose-verification), only if Lean-linked content changed
+    prose_check = require_prose_check(canonical_id, summary)
+
     if not note_file:
         cand_notes = [str(f) for f in (spec.get("target_files") or []) if str(f).endswith(".md")]
         if cand_notes:
@@ -632,6 +636,7 @@ def submit_derivation_audit(
             },
             "github_issue": spec.get("github_issue"),
             "created_at": utc_now_iso(),
+            "prose_check": prose_check,
         },
         manifest_path,
     )
