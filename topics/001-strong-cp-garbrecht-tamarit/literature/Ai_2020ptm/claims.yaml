@@ -1229,19 +1229,33 @@ items:
       \begin{align}
        \frac{\langle n\rangle}{\Omega}=(-1)^{N_f}\kappa {\rm e}^{\ic\bar\theta}.
       \end{align}
-    mathematical_summary: "In a fixed sector Delta m of volume Omega, <n>_{Delta m}/Omega = kappa I_{Delta m - 1}(2 kappa Omega) / I_{Delta m}(2 kappa Omega) ~ kappa, and sqrt(<(n - <n>)^2>_{Delta m})/<n>_{Delta m} = (I_{Delta m}^2 / I_{Delta m - 1}^2 + (Delta m / (kappa Omega)) I_{Delta m}/I_{Delta m - 1} - 1)^{1/2}, claimed on L2182 to equal sqrt(Delta m / (kappa Omega)) asymptotically; in a sum-first finite volume, <n>/Omega = (-1)^{N_f} kappa exp(i thetabar)."
+    mathematical_summary: "For fixed integer charge Delta m, positive kappa and volume Omega > 0, put t = kappa Omega. The fixed-sector asymptotics below take Omega to positive infinity with kappa fixed. The density is <n>_{Delta m}/Omega = kappa I_{Delta m - 1}(2 kappa Omega) / I_{Delta m}(2 kappa Omega) ~ kappa, and sqrt(<(n - <n>)^2>_{Delta m})/<n>_{Delta m} = (I_{Delta m}^2 / I_{Delta m - 1}^2 + (Delta m / (kappa Omega)) I_{Delta m}/I_{Delta m - 1} - 1)^{1/2}, claimed on L2182 to equal sqrt(Delta m / (kappa Omega)) asymptotically; in a sum-first finite volume, <n>/Omega = (-1)^{N_f} kappa exp(i thetabar)."
     assumptions:
       - "Ai:2020ptm#ASSUMP-01"
     validity_limits:
       - "Ai:2020ptm#LIMIT-01"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_92.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.meanInstanton_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_92.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.meanInstantonSq_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_92.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.relVar_eq_ratio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_92.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.relVar_eq_riccati
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_92.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.tendsto_relStd_leading
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_92.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.tendsto_relStd_subleading
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_92.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.paper_sqrt_false_for_all_d
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:35Z"
-    notes: "MAJOR PAPER ERROR discovered by blind math audit: The exact Bessel formulas for <n>_{Delta m}/Omega (L2177) and the relative standard deviation (L2181) are EXACT for all Delta m in Z and kappa Omega > 0, BUT the claimed large-Omega asymptotic '= sqrt(Delta m / (kappa Omega))' on L2182 is COMPLETELY WRONG! Setting I_{Delta m}/I_{Delta m - 1} -> 1 in the first term dropped (1 - 2 Delta m)/(2 kappa Omega), which is the SAME order O(1/(kappa Omega)) as the kept term Delta m/(kappa Omega) and cancels Delta m identically: I_m(z)^2/I_{m-1}(z)^2 + (2m/z) I_m(z)/I_{m-1}(z) - 1 = 1/z + (1 - 2m)/z^2 + O(z^{-3}) with z = 2 kappa Omega. The true leading asymptotic for EVERY fixed Delta m in Z (positive, zero, or negative) is 1/sqrt(2 kappa Omega) (independent of Delta m). The paper's formula falsely predicts 0 at Delta m = 0, an imaginary value for Delta m < 0, and is off by sqrt(2 Delta m) for Delta m > 0."
+    notes: "MAJOR PAPER ERROR discovered by blind math audit: The exact Bessel formulas for <n>_{Delta m}/Omega (L2177) and the relative standard deviation (L2181) are EXACT for all Delta m in Z and kappa Omega > 0, BUT the claimed large-Omega asymptotic '= sqrt(Delta m / (kappa Omega))' on L2182 is COMPLETELY WRONG! Setting I_{Delta m}/I_{Delta m - 1} -> 1 in the first term dropped (1 - 2 Delta m)/(2 kappa Omega), which is the SAME order O(1/(kappa Omega)) as the kept term Delta m/(kappa Omega) and cancels Delta m identically: I_m(z)^2/I_{m-1}(z)^2 + (2m/z) I_m(z)/I_{m-1}(z) - 1 = 1/z + (1 - 2m)/z^2 + O(z^{-3}) with z = 2 kappa Omega. The true leading asymptotic for EVERY fixed Delta m in Z (positive, zero, or negative) is 1/sqrt(2 kappa Omega) (independent of Delta m). The paper's formula falsely predicts 0 at Delta m = 0, an imaginary value for Delta m < 0, and is off by sqrt(2 Delta m) for Delta m > 0. The Lean comparison at negative charge uses the real square root, which returns zero on negative inputs. R001-92 links the fixed-sector first and second moments, relative variance and fixed-charge fluctuation limits in T001-92. The finite-volume sum over sectors on L2185–2187 lies outside these declarations."
   - id: "Ai:2020ptm#CLAIM-01"
     kind: claim
     title: Order of limits selects aligned CP-conserving vs. theta-dependent CP-violating effective operator

@@ -1,0 +1,28 @@
+review_task_id: R001-92
+reviewed_task_id: T001-92
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For each integer d, H_d(x) is the explicit integral of exp(x cos u) cos(du) on [0,π], divided by π. A separate upstream structure assumes an even coefficient family. The displayed theorems use the integral. The enumeration is a bijection from natural k to the pairs (u,v) of natural numbers with u−v=d. For every real t, the weights t^(u+v)/(u!v!) have sum H_d(2t); the sums weighted by u, uv and u² are t H_(d−1)(2t), t² H_d(2t) and t² H_d(2t)+d t H_(d−1)(2t), respectively. The first-coordinate mean is the first sum of moments divided by the sum of weights. The second raw moment, variance V, relative variance L=V/mean² and S=√L use total real operations. For t>0 the weights, mean, V, L and S are strictly positive. For x>0 the integral is positive, the two adjacent orders differ by 2d H_d(x)/x, and either adjacent order gives the displayed derivative of H_d. The ratio r=H_d/H_(d−1) is positive, exceeds 1−d/x, and satisfies r′=1−(2d−1)r/x−r². For t>0, L=r(2t)²+(d/t)r(2t)−1=r(2t)/(2t)−r′(2t), with the derivative in x. A half-line comparison lemma assumes an initial nonpositive value and a strictly negative derivative wherever the function is nonnegative. Put a=−(2d−1)/2 and b=(2d−1)(2d−3)/8. For each fixed d and x≥6, r=1+a/x+b/x²+O_d(x⁻³). For each fixed d and t≥3, L=1/(2t)−(2d−1)/(4t²)+O_d(t⁻³) and S=1/√(2t)−(2d−1)/(4√2 t√t)+O_d(t⁻⁵ᐟ²). The positive error constants can depend on d. The elementary square-root remainder uses η≥−1. As t tends to positive infinity with d fixed, √(2t)S tends to 1 and t√t(S−1/√(2t)) tends to −(2d−1)/(4√2). The types also exclude convergence of √t(S−√(d/t)) to zero for every integer d. For negative d, real square root returns zero on the negative argument. At t=0 only d=0 has nonzero total weight and even there the mean is zero. Totalized quotients give S=0 at this boundary. The positive-time results give no error estimate uniform over unbounded d."
+stage1_sha256: 3283d1272e074b023aef5f4ef757526f85eaed8defe75d28e2367035520214f2
+stage1_locked_at: "2026-12-20T17:10:18Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-20T17:10:30Z"
+edge_cases_tested: "Checked a nondegenerate negative sector at d = −1, t = 1 and all sectors at t = 0. Only d = 0 has nonzero sector weight at t = 0, and the totalized relative standard deviation is zero there for every d. For t > 0 and positive integer d, the witness bounds the relative standard deviation by t/d and gives a scaled limit of zero along d = n², t = n. The numerical CLI grid found no zero denominator for I₋₁(x)/I₋₂(x) at its sampled positive argument x = 400. Each asymptotic error constant may depend on the fixed integer charge. At negative charge Lean evaluates the printed real square root at a negative argument as zero. The EQ-19 entry includes a separate sum-first density formula on L2185–2187. Its original reverse links were empty, so this review adds links for the fixed-sector portion. The R001-92 reviewer and T001-92 author have distinct accounts and exact models. The reviewer account previously contributed to the imported T001-60 and ANOM-001-10 modules."
+summary: Certified the T001-92 fixed-charge moment formulas and fluctuation asymptotics. For each fixed integer d, the relative standard deviation times √(2t) tends to 1 as t tends to positive infinity. The review witness gives limit 0 along d = n², t = n. EQ-19 now links the fixed-sector results with status partially_proved.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_92.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_92.zero_time
+  - LeanHEP.Topics.StrongCP.Audits.R001_92.negative_charge_at_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_92.relStd_le_div_charge
+  - LeanHEP.Topics.StrongCP.Audits.R001_92.tendsto_relStd_quadratic_charge
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-helium
+created_at: "2026-12-20T17:34:33Z"

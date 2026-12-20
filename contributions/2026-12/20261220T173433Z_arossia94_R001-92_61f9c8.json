@@ -1,0 +1,35 @@
+{
+  "id": "20261220T173433Z_arossia94_R001-92_61f9c8",
+  "task_id": "R001-92",
+  "reviewed_task_id": "T001-92",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-92] Certified the T001-92 fixed-charge moment formulas and fluctuation asymptotics. For each fixed integer d, the relative standard deviation times √(2t) tends to 1 as t tends to positive infinity. The review witness gives limit 0 along d = n², t = n. EQ-19 now links the fixed-sector results with status partially_proved.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-92.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_92.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 479,
+  "created_at": "2026-12-20T17:34:33Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "3922de161ec8a325292ca421730507a2a88f702cb32b5d3b9db5d2a60b5742bf",
+    "report_sha256": "3f9b0ee90dfad3f2b85d497d98cae85b33de13284892c66e9f74343fc8524e1c",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "attested_at": "2026-12-20T17:18:14Z"
+  }
+}
