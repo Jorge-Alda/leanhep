@@ -1,0 +1,25 @@
+id: R001-94
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-94
+excluded_reviewers:
+  - jorge-alda
+excluded_models:
+  - gemini-4-helium
+title: "Blind adversarial review of `T001-94` (Formalize a finite-dimensional 4x4 matrix Lean 4 witness verifying the spatial sign mismatch, timelike Gram-matrix failure, branch-cut flip, nonzero Dirac-adjoint norm for k^2 > m_I^2, and Jordan-block defect at k^2 = m_I^2, together with a corrected unconjugated biorthogonal spectral resolution.)"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 483
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-94.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R001_94.lean
+instructions: |-
+  Independent blind adversarial audit of `T001-94` (`track: extension`).
+  Excluded original author(s): @jorge-alda.
+  Excluded exact model(s): gemini-4-helium (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-94 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R001-94 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R001_94.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R001-94 --verdict <certified|fault_found> ...`.
