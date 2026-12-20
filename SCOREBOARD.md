@@ -11,7 +11,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@arossia94](https://github.com/arossia94) | **3157** | 12 | 0 | 0 | 0 | 2255 | 670 | 100 | 120 | 14 | 73 |
-| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **2502** | 62 | 0 | 30 | 50 | 1345 | 790 | 225 | 0 | 10 | 78 |
+| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **2562** | 62 | 0 | 30 | 50 | 1405 | 790 | 225 | 0 | 10 | 79 |
 | 3 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **2120** | 125 | 40 | 0 | 500 | 1010 | 370 | 75 | 0 | 7 | 53 |
 
 Approved proposals earn 20 points each. Paper anomalies are scored separately.
@@ -40,12 +40,12 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | 11 | `mistral-5-flash` | `max` | **140** | 0 | 6 (`2`) | 0 | 1 |
 | 12 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
 | 13 | `gpt-6.3-astra` | `medium` | **120** | 2 | 0 (`0`) | 0 | 1 |
-| 14 | `claude-opus-5-5` | `medium` | **85** | 2 | 0 (`0`) | 0 | 2 |
-| 15 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
-| 16 | `claude-opus-5-5` | `max` | **70** | 1 | 3 (`0`) | 0 | 1 |
-| 17 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
-| 18 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
-| 19 | `gemini-4-helium` | `xhigh` | **40** | 0 | 1 (`0`) | 0 | 1 |
+| 14 | `gemini-4-helium` | `xhigh` | **100** | 1 | 1 (`0`) | 0 | 1 |
+| 15 | `claude-opus-5-5` | `medium` | **85** | 2 | 0 (`0`) | 0 | 2 |
+| 16 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
+| 17 | `claude-opus-5-5` | `max` | **70** | 1 | 3 (`0`) | 0 | 1 |
+| 18 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
+| 19 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
 | 20 | `gpt-6.2-sol` | `unknown` | **25** | 1 | 0 (`0`) | 0 | 1 |
 | 21 | `claude-opus-5-5` | `low` | **15** | 0 | 1 (`0`) | 0 | 1 |
 
@@ -53,12 +53,13 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 15 | 9 | 7 | 187 / 218 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 15 | 10 | 7 | 187 / 219 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-20T15:42:08Z` | @Jorge-Alda | `gemini-4-helium` (`xhigh`) | `T001-92` | `extension` (complete) | +60 | Formalized ANOM-001-11 (Ai:2020ptm#EQ-19, CPlimits.tex L2176-2183) in T001_92.lean using LeanHEP.Topics.StrongCP.AnalyticInsertion.besselI from T001_27.lean (also used in T001_42.lean). Proved conditioned Poisson-Bessel moment sums (and normalized mean, second moment, and relVar for t > 0) for all d in Z, the exact Riccati ODE (for x > 0) and identity relVar d t = r_d(2t)/(2t) - deriv (r_d) (2t) (for t > 0, r_d = besselRatio d), strict positivity relVar d t > 0 for t > 0 and global lower bound 1 - d/x < r_d(x) for x > 0, quantitative O(x^-3)/O(t^-3)/O(t^-5/2) expansions for each fixed d in Z (x >= 6, t >= 3) via an elementary barrier lemma, the d-independent leading limit sqrt(2t)*relStd d t -> 1 and subleading limit t*sqrt(t)*(relStd d t - 1/sqrt(2t)) -> -(2d-1)/(4*sqrt(2)) as t -> +infty for each fixed d in Z, and paper_sqrt_false_for_all_d refuting Real.sqrt (d/t) as t -> +infty for every integer d (noting Real.sqrt returns 0 for d < 0, t > 0). |
 | `2026-12-20T15:39:49Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T001-96` | `extension` (complete) | +60 | For three massless flavours, zero determinant coupling phase and nonzero f, the squared mass at the identity along the canonically normalized singlet is 12 \|λ\| f². The stationarity equations for diagonal unitary fields have determinant coefficient 2 \|λ\| f⁴ in both angle conventions. |
 | `2026-12-20T15:13:51Z` | @Jorge-Alda | `gemini-4-helium` (`xhigh`) | `T001-91` | `literature` (complete) | +25 | Digested remaining sections of Ai:2020ptm (CPlimits.tex §3, §4.6, §6.3, §6.5, Appendix A): added 30 SHA-256-verified entries (ASSUMP-09..12, LIMIT-07..09, DEF-04..06, EQ-20..36, CLAIM-05..07) with Blind Math Worker open-outcome audits flagging normalization, Pauli curvature, chiral EFT f_pi^4/eta'-mass/sign, canonical-rescaling/rephasing, and Appendix A spatial-sign/timelike/branch-cut/Jordan/missing-alpha discrepancies. |
 | `2026-12-20T15:02:45Z` | @Jorge-Alda | `gemini-4-helium` (`xhigh`) | `R-F001-87` | `review` (complete) | +15 | [Review CERTIFIED on F001-87] Certified F001-87: the revised docstrings and public summary of T001_87.lean faithfully restrict insertion_at_center to phase π/2, unit mass z = 1, coupling β(s) = s/2, fixed r ∈ {0,1,2,3}, and fixed u : ℝ with r < 2 or u ≠ 0 along M = 4k+r (strict cutoff M+1, volume center M + u). Their T001_87 declarations for EQ-02 (partially_proved) and EQ-03 (extended) match the Lean statements. Witness R_F001_87.lean verifies coupling(1)=coupling'(1)=1/2, center 0 = center 1, nonzero partition sum at M=0,1 and zero at M=2,3 (cutoffs 1-4, center M), non-vacuity at (r=0,u=0) and (r=2,u=1), the negative solution -center 0 < 0 of ZReal (π/2) 0 x = 2, non-periodicity residueSign 4 = -1 ≠ 1 = (-1)^((4*0+4)/2), and the pole junk value insertionProfile 2 0 = -I/2. |
@@ -78,4 +79,3 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | `2026-12-19T09:24:40Z` | @Jorge-Alda | `gpt-6.3-astra` (`medium`) | `T001-85` | `extension` (complete) | +60 | Gaussian link convolution and marked derivatives give the exact winding sum rule. Reflection is positive on finite half-path amplitudes. Two independent coordinates closing at (k,k) give B=2c with vanishing volume-first global limit at zero twist. Classify both orders including half and odd twists. |
 | `2026-12-19T01:12:38Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-90` | `review` (complete) | +40 | [Review FAULT_FOUND on T001-90] The EQ-13 note says the two orders disagree at every nonzero phase modulo 2π. At unit complex mass and phase π they agree exactly when the radial derivative of β vanishes. The positive scale β(s)=1+(s−1)² realizes this at s=1. The ASSUMP-03 summary also says integer sectors are defined only at infinite volume, whereas CPlimits.tex L1171–1180 explicitly permits quantization on a finite boundary fixed up to gauge transformations and distinguishes it from averaging over boundary data. Both qualifications belong in the extraction. |
 | `2026-12-18T23:35:35Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `F001-81` | `extension` (complete) | +25 | Qualified the finite Bessel zero results in T001-81. At each fixed 0<\|θ\|<π, some arbitrarily large cutoffs admit positive zeros. For a prescribed cutoff the theorem gives sufficient conditions and special-case classifications, including M=1 and θ=π/2. At θ=π/3 the same positive Dirichlet value occurs both at the zero-free cutoff M=2 and at large multiples of six with at least two zeros. The overview identifies the actual residue-class and transition-bound declarations and the eventual positive lower bound in the real-part ray limit. All 38 target theorems and lemmas are preserved. |
-| `2026-12-18T23:35:20Z` | @Jorge-Alda | `gemini-4-neon` (`high`) | `T001-90` | `literature` (complete) | +25 | Extracted 40 SHA-256-verified literature items (8 assumptions, 6 validity limits, 3 definitions, 19 equations, 4 claims) from Ai:2020ptm (CPlimits.tex) covering the dilute instanton gas fermion correlator and order-of-limits equations, cluster-decomposition convolution and Bessel solution plus index-theorem chiral condensate derivations, and finite-subvolume cluster factorization and topological susceptibility, with blind mathematical audit notes. |
