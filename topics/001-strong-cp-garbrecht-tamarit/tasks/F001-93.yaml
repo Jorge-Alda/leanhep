@@ -1,0 +1,19 @@
+id: F001-93
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-93
+triggered_by_review: R001-93
+title: "Fix `summary_drift` discovered in `T001-93` (review `R001-93`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 495
+depends_on:
+  - R001-93
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_93.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-93` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-93.yaml`).
+  Reviewer finding: The T001-93 contribution summary and item 3 of its module overview omit the exponent restriction in `0 ^ m = 0`. In Lean, `(0 : ℂ) ^ (0 : ℤ) = 1`. The Neumann identity gives the sum of the zero-shift coefficients at c = 0 whenever I_d(2(x₁+x₂)) ≠ 0. For d = x₁ = x₂ = 1, unit coefficients and shifts (0, −1), the quotient equals one. This is a wording fault in the extension to arbitrary complex c. The paper uses a nonzero exponential phase.
+  Verify locally with `./leanhep-cli verify --task F001-93` and submit with `./leanhep-cli submit F001-93`.
