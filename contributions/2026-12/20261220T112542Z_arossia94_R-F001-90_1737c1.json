@@ -1,0 +1,29 @@
+{
+  "id": "20261220T112542Z_arossia94_R-F001-90_1737c1",
+  "task_id": "R-F001-90",
+  "reviewed_task_id": "F001-90",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-90] Certified the two changes in F001-90. For nonzero complex mass m and real β and d = ∂β/∂|m|², the sum-first right insertion equals the volume-first expression quoted in EQ-13 precisely when 2|m|²d(1−cos φ) = 0 and β sin φ = 0. For β > 0 this gives φ = 0 modulo 2π for every d, and φ = π modulo 2π when d = 0. ASSUMP-03 now distinguishes two finite-volume prescriptions in CPlimits.tex L1171–1180. Fixing boundary data up to gauge transformations on S³ gives quantized sectors in the source. Sampling over weighted boundary data allows noninteger winding. Both records retain extracted status.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-90.yaml"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 449,
+  "created_at": "2026-12-20T11:25:42Z",
+  "prose_check": {
+    "status": "not_required"
+  }
+}
