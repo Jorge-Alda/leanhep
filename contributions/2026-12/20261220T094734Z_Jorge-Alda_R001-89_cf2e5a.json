@@ -1,0 +1,27 @@
+{
+  "id": "20261220T094734Z_Jorge-Alda_R001-89_cf2e5a",
+  "task_id": "R001-89",
+  "reviewed_task_id": "T001-89",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-89] Certified. Each sentence of the public summary matches a Lean statement. zakUnitary is a surjective linear isometry from L²(ℝ) onto L² of the angle circle (Haar probability measure) with values in L²(0,L], for L > 0. zakUnitary_mulPotential intertwines multiplication by an essentially bounded v that is L-periodic at every point on all of L²(ℝ). For f C² with compact support and v essentially bounded and L-periodic at every point, zakUnitary_fiberGraph places the transformed pair (zakUnitary f, zakUnitary(−f″+vf)) in the θ fiber graph for almost every angle and every real lift θ. fiberGraph_eq_closure_modeSpan identifies each fiber graph with the closure of the span of the Bloch mode pairs. For every U ∈ U(2) and any C¹ representative, weakDomain_iff_intervalH2_trace gives the domain of weak U as IntervalH2 plus the endpoint relation. weak_iff_weak_second_derivative_trace gives the graph of weak U as the L² weak negative second derivative plus the endpoint relation. weakDomain_classical_endpoints gives Dirichlet (U = −1), Neumann (U = 1), the Robin case U = i (f′(0) = f(0), f′(L) = −f(L)) and left-Dirichlet/right-Neumann. The cited claims.yaml items remain extracted. The witness shows that the endpoint characterizations are not vacuous and do not collapse. The constant state 1 is in the Neumann domain and in none of the Dirichlet, U = i Robin and mixed domains. The state x(L − x) is Dirichlet but not Neumann. One docstring is loose: weak_iff_weak_second_derivative_trace speaks of \"every self-adjoint extension\". The theorem ranges over U ∈ U(2), and T001-76 weak_self_adjoint makes each weak U self-adjoint. That every self-adjoint extension has this form is not formalized.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-89.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_89.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 446,
+  "created_at": "2026-12-20T09:47:34Z"
+}
