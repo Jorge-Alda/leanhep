@@ -1,0 +1,33 @@
+review_task_id: R-F001-87
+reviewed_task_id: F001-87
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Assuming the 32 unshown upstream theorems UpstreamThm_1-UpstreamThm_11 and UpstreamThm_13-UpstreamThm_33 (with UpstreamThm_12 and UpstreamFn_21 unused, and Fn_4 chosen via Classical.choose from UpstreamThm_15 with only 0 < Fn_4 and UpstreamFn_22 0 Fn_4 = 0 exposed, plus Mathlib's Stirling limit), BlindModule_1.lean establishes without sorry or extra axioms that: (1) for every M : Nat, Fn_2 M x = (-1)^(M/2) * (UpstreamFn_31 (pi/2) M x - 1) satisfies Fn_2 M 0 = 0, has derivative UpstreamFn_5 (2*(M/2)+1) x everywhere, is strictly increasing on [0, inf), and takes the value 1 at a unique positive real Fn_3 M (so on x >= 0, UpstreamFn_31 (pi/2) M x = 2 iff x = Fn_3 M for M % 4 in {0, 1}, and UpstreamFn_23 (pi/2) M x = 0 iff x = Fn_3 M for M % 4 in {2, 3}, while UpstreamFn_10 UpstreamFn_13 (pi/2) (M+1) (Fn_3 M) 1 = 0 iff M % 4 in {2, 3} for all M : Nat, including M = 0); (2) for any filter l, sequence N -> inf, and u -> v in R, the single term UpstreamFn_5 (N i) (Fn_4 * N i + log (N i) / (2 * Fn_5) + u i) converges to Fn_7 * exp (Fn_5 * v); (3) for each fixed r in {0, 1, 2, 3}, y > 0, B in R, and x_k / (4*k+r) -> y with UpstreamFn_5 (4*k+r) (x_k) -> B, UpstreamFn_23 (pi/2) (4*k+r) (x_k) -> Fn_11 r (UpstreamFn_14 y) B, and whenever Fn_11 r (UpstreamFn_14 y) B != 0, UpstreamFn_10 UpstreamFn_13 (pi/2) (4*k+r+1) (x_k) 1 is eventually nonzero and UpstreamFn_11 UpstreamFn_13 (pi/2) 1 (4*k+r+1) (x_k) converges to -I/2 - Fn_8 r * Fn_10 r (UpstreamFn_14 y) * B / Fn_11 r (UpstreamFn_14 y) B; and (4) as k -> inf for each fixed r in {0, 1, 2, 3}, Fn_3 (4*k+r) - (Fn_4 * (4*k+r) + log (4*k+r) / (2 * Fn_5)) -> Fn_12 r (with Fn_12 0 = Fn_12 2 and Fn_12 1 = Fn_12 3), and for every fixed u in R with r < 2 or u != 0, eventually 0 < Fn_3 (4*k+r) + u and UpstreamFn_10 UpstreamFn_13 (pi/2) (4*k+r+1) (Fn_3 (4*k+r) + u) 1 != 0, while UpstreamFn_11 UpstreamFn_13 (pi/2) 1 (4*k+r+1) (Fn_3 (4*k+r) + u) -> Fn_13 r u (pointwise in u, with the r in {2, 3}, u = 0 pole excluded). All claims involving Fn_3 uniqueness are restricted to x >= 0 (since Fn_2 M is even in x), all asymptotic limits of Thm_41 and Thm_44 use k -> inf at fixed r < 4 and fixed u, and UpstreamFn_10/UpstreamFn_11 carry the cutoff offset M + 1 relative to Fn_3 M and UpstreamFn_23. Junk-value note: UpstreamFn_11 returns 0 at Omega = 0 or zero denominator (including M % 4 in {2,3} at Omega = Fn_3 M, and N = 0); Fn_13 r 0 evaluates to -I/2 for r >= 2 (excluded by hu); Fn_8 r is not mod-4 periodic for r >= 4 (excluded by hr); UpstreamFn_14/15/22/19 apply log to non-positive inputs when y <= 0 or nu <= 0."
+stage1_sha256: 8ce377001596cd56ece4a4991752071a8f9a8c447e6eece93bcd0aea5bbe15ce
+stage1_locked_at: "2026-12-20T14:52:37Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-20T14:52:45Z"
+edge_cases_tested: "Locked Stage-1 anonymized back-translation via a fresh Blind Math Worker subagent before unlocking Stage 2. Checked M=0 boundary (center 0 = center 1, nonzero partition sum at cutoff 1), mod-4 residue classes M=0,1,2,3 (nonzero at M=0,1; zero at M=2,3), non-vacuity at (r=0,u=0) and (r=2,u=1), evenness negative level-2 solution -center 0 < 0 of ZReal (pi/2) 0 x = 2 (confirming 0 <= x is essential), non-periodicity residueSign 4 = -1 != 1 = (-1)^((4*0+4)/2) (confirming r < 4 is essential), and pole junk value insertionProfile 2 0 = -I/2 (confirming r < 2 or u != 0 excludes the pole). Ran audit fuzz on roots of unity and Bessel sums at theta=pi/2, confirming mod-4 sign pattern. #print axioms on all 8 witness theorems shows only [propext, Classical.choice, Quot.sound]. Minor note: T001_87.lean docstring for def insertionProfile omits r < 4, though insertion_at_center carries hr : r < 4."
+summary: "Certified F001-87: the revised docstrings and public summary of T001_87.lean faithfully restrict insertion_at_center to phase π/2, unit mass z = 1, coupling β(s) = s/2, fixed r ∈ {0,1,2,3}, and fixed u : ℝ with r < 2 or u ≠ 0 along M = 4k+r (strict cutoff M+1, volume center M + u). Their T001_87 declarations for EQ-02 (partially_proved) and EQ-03 (extended) match the Lean statements. Witness R_F001_87.lean verifies coupling(1)=coupling'(1)=1/2, center 0 = center 1, nonzero partition sum at M=0,1 and zero at M=2,3 (cutoffs 1-4, center M), non-vacuity at (r=0,u=0) and (r=2,u=1), the negative solution -center 0 < 0 of ZReal (π/2) 0 x = 2, non-periodicity residueSign 4 = -1 ≠ 1 = (-1)^((4*0+4)/2), and the pole junk value insertionProfile 2 0 = -I/2."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_87.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_87.coupling_at_one
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_87.center_zero_eq_center_one
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_87.partition_at_center_mod4_witness
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_87.insertion_at_center_r0_zero_u_nonvacuous
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_87.insertion_at_center_r2_unit_u_nonvacuous
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_87.besselI_zero_neg
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_87.evenness_negative_root_witness
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_87.residueSign_four_ne_sign
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_87.insertionProfile_r2_zero_junk
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-helium
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-20T15:02:45Z"
