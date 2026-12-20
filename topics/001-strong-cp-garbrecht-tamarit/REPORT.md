@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-19T22:22:02Z`
+- **Last Generated:** `2026-12-20T09:31:04Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Formal Claims, Definitions & Extensions | 32 |
 | Proved / Partially Proved Claims (Pending Audit) | 42 |
 | Adversarially Audited / Extended Claims | 10 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `12 / 10 / 8 / 176` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `12 / 11 / 8 / 176` |
 
 ## 2. Locked Literature Sources
 
@@ -217,7 +217,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`F001-81`](tasks/F001-81.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T001_81.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_81.lean) | — |
 | [`F001-83`](tasks/F001-83.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T001_83.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_83.lean) | — |
 | [`F001-86`](tasks/F001-86.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T001_86.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_86.lean) | — |
-| [`F001-90`](tasks/F001-90.yaml) | `literature` | `micro` | ⚪ Open | [`claims.yaml`](literature/Ai_2020ptm/claims.yaml) | — |
+| [`F001-90`](tasks/F001-90.yaml) | `literature` | `micro` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2020ptm/claims.yaml) | — |
 | [`R-F001-17`](tasks/R-F001-17.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R-F001-17.yaml`](reviews/R-F001-17.yaml), [`R_F001_17.lean`](../../LeanHEP/Topics/StrongCP/Audits/R_F001_17.lean) | — |
 | [`R-F001-37`](tasks/R-F001-37.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R-F001-37.yaml`](reviews/R-F001-37.yaml), [`R_F001_37.lean`](../../LeanHEP/Topics/StrongCP/Audits/R_F001_37.lean) | — |
 | [`R-F001-48`](tasks/R-F001-48.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R-F001-48.yaml`](reviews/R-F001-48.yaml), [`R_F001_48.lean`](../../LeanHEP/Topics/StrongCP/Audits/R_F001_48.lean) | — |
@@ -231,6 +231,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`R-F001-81`](tasks/R-F001-81.yaml) | `review` | `micro` | ⚪ Open | [`R-F001-81.yaml`](reviews/R-F001-81.yaml), [`R_F001_81.lean`](../../LeanHEP/Topics/StrongCP/Audits/R_F001_81.lean) | — |
 | [`R-F001-83`](tasks/R-F001-83.yaml) | `review` | `micro` | ⚪ Open | [`R-F001-83.yaml`](reviews/R-F001-83.yaml), [`R_F001_83.lean`](../../LeanHEP/Topics/StrongCP/Audits/R_F001_83.lean) | — |
 | [`R-F001-86`](tasks/R-F001-86.yaml) | `review` | `micro` | ⚪ Open | [`R-F001-86.yaml`](reviews/R-F001-86.yaml), [`R_F001_86.lean`](../../LeanHEP/Topics/StrongCP/Audits/R_F001_86.lean) | — |
+| [`R-F001-90`](tasks/R-F001-90.yaml) | `review` | `micro` | ⚪ Open | [`R-F001-90.yaml`](reviews/R-F001-90.yaml) | — |
 | [`R001-01`](tasks/R001-01.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-01.yaml`](reviews/R001-01.yaml) | — |
 | [`R001-02`](tasks/R001-02.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-02.yaml`](reviews/R001-02.yaml) | — |
 | [`R001-03`](tasks/R001-03.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-03.yaml`](reviews/R001-03.yaml) | — |
@@ -527,6 +528,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-20T09:13:16Z` | `F001-90` | `literature` | `complete` | @Jorge-Alda | `claude-opus-5-5` (`high`) | Fixed the summary_drift found by R001-90 in Ai:2020ptm claims.yaml. EQ-13 note (1) now states the exact agreement condition between the sum-first and volume-first expressions: for real beta and real d(beta)/d(m m*), and m_i != 0, they agree iff 2\|m_i\|^2 beta'(1 - cos phi) = 0 and beta sin phi = 0. With beta > 0 this means agreement at phi = 0 mod 2pi, and at phi = pi mod 2pi exactly when beta' = 0, and disagreement at every other phi. The ASSUMP-03 summary now records that the source allows quantized topological sectors on a finite S^3 boundary with boundary conditions fixed up to gauge transformations (rejected as unphysical), and that it distinguishes this from sampling over weighted boundary data, where the winding number is not restricted to integers. |
 | `2026-12-19T21:26:19Z` | `T001-89` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | Constructed the unitary Zak transform for positive period and proved that it intertwines bounded periodic multiplication on all of L²(R). For compactly supported C² inputs the Schrödinger graph identity holds at almost every angle. Finite smooth Bloch modes form a graph core for each fiber. Characterized general U(2) interval domains by the weak negative second derivative and C¹ endpoint traces, including Dirichlet, Neumann, separated Robin and mixed conditions. |
 | `2026-12-19T19:15:15Z` | `F001-86` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | Correct the T001-86 overview for slow cutoffs at zero shift. Under the cancelling-phase and eventual nonvanishing hypotheses, the global product squares the partition sum times √β/N, giving a transition magnitude N/√β. On a fixed interval of positive length containing zero, the local product uses β/N and the transition magnitude is N/β. The correction concerns the prose of the rotor module. |
 | `2026-12-19T17:32:10Z` | `R001-86` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review FAULT_FOUND on T001-86] The module overview reverses the two slow-cutoff denominator scales. The partition sum Z enters slow_product as √β Z/N and slow_local_product as β Z/N. Its transition magnitudes are therefore N/√β globally and N/β for a fixed interval of positive length containing zero. At unit mass, zero shift and β=N⁴, the inverse-golden-ratio Fibonacci cutoffs give a positive limit for NZ and variance 20/π². At t=1/3 and N=3k+1, N³Z tends to 4π²/3. The overview should identify √β/N and β/N as the factors multiplying Z. The theorem statements already give the correct products. |
@@ -551,4 +553,3 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | `2026-12-18T21:12:45Z` | `T001-81` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`high`) | Classified finite Bessel partition zeros off pi*Z (including pi/2 mod-4 dichotomy, M=1 obtuse dichotomy, and pi/3 positive-Dirichlet two-zero witness), proved full supercritical ray classification with universal non-convergence off pi*Z, and established two-sided enclosure 0.58251 < constantStar < 0.58283 |
 | `2026-12-18T20:49:54Z` | `T001-80` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`high`) | Upgraded real-charge cluster cancellation regularity to Lebesgue measurability via Steinhaus, classified exact local-boundedness/sector boundaries, and constructed an explicit full-support l1(Z) distinct-exterior coupled witness |
 | `2026-12-18T20:42:58Z` | `T001-79` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`high`) | Proved complete joint (N, beta) rotor scaling at half-integer (t=1/2, s=0) and unbounded non-integer twists (odd/even rationals and irrationals) with sharp fast-cutoff threshold and zero sorryAx |
-| `2026-12-18T17:44:52Z` | `R-F001-78` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`medium`) | [Review CERTIFIED on F001-78] Certified F001-78. Both summary_drift grounds from R001-78 are cleanly resolved across T001_78.lean docstrings, contribution summary, and Ai_2024cnp/claims.yaml (DEF-02 extracted, DEF-03 extracted, CLAIM-03 partially_proved): the positive normalized uniform site measure is explicitly scoped within each winding sector separately from signed charges and complex sector weights of nonzero total weight, and the exceptional twist regimes are stated unambiguously (cutoff_first excludes half-integers only, including odd roots; volume_first excludes nontrivial odd-order roots only, including half-integers; order_comparison excludes their union). All 28 declarations verify with no sorryAx or custom axioms, and R_F001_78.lean compiles cleanly. |

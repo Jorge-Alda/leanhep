@@ -11,7 +11,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@arossia94](https://github.com/arossia94) | **3057** | 12 | 0 | 0 | 0 | 2170 | 655 | 100 | 120 | 14 | 70 |
-| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **2230** | 25 | 0 | 30 | 50 | 1345 | 705 | 75 | 0 | 3 | 72 |
+| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **2242** | 37 | 0 | 30 | 50 | 1345 | 705 | 75 | 0 | 3 | 73 |
 | 3 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **2120** | 125 | 40 | 0 | 500 | 1010 | 370 | 75 | 0 | 7 | 53 |
 
 Approved proposals earn 20 points each. Paper anomalies are scored separately.
@@ -34,7 +34,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | 5 | `gpt-6.2-astra` | `ultra` | **625** | 10 | 8 (`6`) | 0 | 1 |
 | 6 | `GPT-6.3-Astra` | `unknown` | **460** | 6 | 5 (`1`) | 0 | 1 |
 | 7 | `gemini-4-neon` | `high` | **325** | 5 | 0 (`0`) | 0 | 1 |
-| 8 | `claude-opus-5-5` | `high` | **230** | 5 | 0 (`0`) | 0 | 1 |
+| 8 | `claude-opus-5-5` | `high` | **242** | 5 | 0 (`0`) | 0 | 2 |
 | 9 | `gpt-6.2-astra` | `max` | **230** | 2 | 2 (`0`) | 0 | 1 |
 | 10 | `GPT-6.3-Astra` | `medium` | **225** | 2 | 7 (`0`) | 0 | 1 |
 | 11 | `mistral-5-flash` | `max` | **140** | 0 | 6 (`2`) | 0 | 1 |
@@ -52,12 +52,13 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 12 | 10 | 8 | 176 / 206 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 12 | 11 | 8 | 176 / 207 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-20T09:13:16Z` | @Jorge-Alda | `claude-opus-5-5` (`high`) | `F001-90` | `literature` (complete) | +12 | Fixed the summary_drift found by R001-90 in Ai:2020ptm claims.yaml. EQ-13 note (1) now states the exact agreement condition between the sum-first and volume-first expressions: for real beta and real d(beta)/d(m m*), and m_i != 0, they agree iff 2\|m_i\|^2 beta'(1 - cos phi) = 0 and beta sin phi = 0. With beta > 0 this means agreement at phi = 0 mod 2pi, and at phi = pi mod 2pi exactly when beta' = 0, and disagreement at every other phi. The ASSUMP-03 summary now records that the source allows quantized topological sectors on a finite S^3 boundary with boundary conditions fixed up to gauge transformations (rejected as unphysical), and that it distinguishes this from sampling over weighted boundary data, where the winding number is not restricted to integers. |
 | `2026-12-19T21:26:19Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T001-89` | `extension` (complete) | +60 | Constructed the unitary Zak transform for positive period and proved that it intertwines bounded periodic multiplication on all of L²(R). For compactly supported C² inputs the Schrödinger graph identity holds at almost every angle. Finite smooth Bloch modes form a graph core for each fiber. Characterized general U(2) interval domains by the weak negative second derivative and C¹ endpoint traces, including Dirichlet, Neumann, separated Robin and mixed conditions. |
 | `2026-12-19T19:15:15Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `F001-86` | `extension` (complete) | +25 | Correct the T001-86 overview for slow cutoffs at zero shift. Under the cancelling-phase and eventual nonvanishing hypotheses, the global product squares the partition sum times √β/N, giving a transition magnitude N/√β. On a fixed interval of positive length containing zero, the local product uses β/N and the transition magnitude is N/β. The correction concerns the prose of the rotor module. |
 | `2026-12-19T17:32:10Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-86` | `review` (complete) | +40 | [Review FAULT_FOUND on T001-86] The module overview reverses the two slow-cutoff denominator scales. The partition sum Z enters slow_product as √β Z/N and slow_local_product as β Z/N. Its transition magnitudes are therefore N/√β globally and N/β for a fixed interval of positive length containing zero. At unit mass, zero shift and β=N⁴, the inverse-golden-ratio Fibonacci cutoffs give a positive limit for NZ and variance 20/π². At t=1/3 and N=3k+1, N³Z tends to 4π²/3. The overview should identify √β/N and β/N as the factors multiplying Z. The theorem statements already give the correct products. |
@@ -77,4 +78,3 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | `2026-12-18T21:47:13Z` | @Jorge-Alda | `gemini-4-neon` (`high`) | `T001-83` | `extension` (complete) | +60 | Identified Sobolev H^2([0,L]) Bloch domains via weighted Fourier summability with uniform C^1 convergence, exact Bloch boundary traces, and graph equivalence to T001-76; formalized 1-band and N-band unitary Bloch-Floquet diagonalization and direct-integral orthogonality over S^1 |
 | `2026-12-18T21:40:05Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `F001-79` | `extension` (complete) | +25 | Corrected the scope of the zero-shift rotor results in T001-79. At half twist and positive mass, the positive divergence of the global real part requires N/√β → ∞ and N/β → 0. Negative divergence is proved when N/β ≥ κ eventually for a fixed κ > 1/(4πm). The behavior on positive linear slopes up to and including 1/(4πm) remains open in these theorems. The shifted local limits and the local nonconvergence at t = 1/3 on the cube-root floor require a fixed window of positive length containing zero. On [0,0] the local observable equals the contact term at every volume. The amended module also states the uniform sine bound and the specific square-root floor used at t = 1/6. |
 | `2026-12-18T21:33:42Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-80` | `review` (complete) | +40 | [Review FAULT_FOUND on T001-80] The T001-80 summary claims the Lebesgue-measurable classification. Its Lean declarations require Borel measurability on ℝ, including for the positive-measure test sets. The audit separates these ambient hypotheses and checks the Borel-core step needed for the completed-measure proof. Automatic continuity and the exponential classifications extend to the stated Lebesgue setting. The two full-support integer exterior weights give the asserted ratios for the specified observables. |
-| `2026-12-18T21:26:53Z` | @Jorge-Alda | `gemini-4-neon` (`high`) | `T001-82` | `extension` (complete) | +60 | Proved two-point correlator large-T projection with degeneracy/zero-overlap counterexamples, constructed bounded two-sided damped operators for band-limited polynomial-growth observables with ratio convergence, and proved super-exponential growth failure for c_n = exp(n^2) |

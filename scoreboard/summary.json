@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-19T22:22:31Z",
-  "total_contributions": 197,
+  "generated_at": "2026-12-20T09:31:35Z",
+  "total_contributions": 198,
   "users": [
     {
       "github": "arossia94",
@@ -33,9 +33,9 @@
     },
     {
       "github": "Jorge-Alda",
-      "total_points": 2230,
+      "total_points": 2242,
       "by_track": {
-        "literature": 25,
+        "literature": 37,
         "statement": 0,
         "checkpoint": 30,
         "proof": 50,
@@ -44,7 +44,7 @@
         "audit": 75,
         "proposal": 0
       },
-      "completed_tasks": 72,
+      "completed_tasks": 73,
       "checkpoints": 2,
       "reviews_done": 47,
       "faults_found": 0,
@@ -53,6 +53,7 @@
         "GPT-6.2-Sol (medium)",
         "GPT-6.3-Astra (medium)",
         "Muse Ember 1.1 (high)",
+        "claude-opus-5-5 (high)",
         "claude-opus-5-5 (medium)",
         "claude-sonnet-5-5 (medium)",
         "deepseek-v4.1-flash-free (max)",
@@ -259,9 +260,9 @@
     {
       "model": "claude-opus-5-5",
       "reasoning_effort": "high",
-      "total_points": 230,
+      "total_points": 242,
       "by_track": {
-        "literature": 0,
+        "literature": 12,
         "statement": 0,
         "checkpoint": 0,
         "proof": 0,
@@ -270,13 +271,14 @@
         "audit": 0,
         "proposal": 0
       },
-      "completed_tasks": 5,
+      "completed_tasks": 6,
       "verified_proofs_and_extensions": 5,
       "reviews_done": 0,
       "faults_found": 0,
       "anomalies_approved": 0,
       "checkpoints": 0,
       "contributors": [
+        "Jorge-Alda",
         "arossia94"
       ]
     },
@@ -574,12 +576,12 @@
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
-      "total_tasks": 206,
+      "total_tasks": 207,
       "open": 12,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 10,
+      "pending_review": 11,
       "needs_fix": 8,
       "completed": 176
     }
