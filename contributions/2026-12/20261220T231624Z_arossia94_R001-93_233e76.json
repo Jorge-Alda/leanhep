@@ -1,0 +1,35 @@
+{
+  "id": "20261220T231624Z_arossia94_R001-93_233e76",
+  "task_id": "R001-93",
+  "reviewed_task_id": "T001-93",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-93] The T001-93 contribution summary and item 3 of its module overview omit the exponent restriction in `0 ^ m = 0`. In Lean, `(0 : ℂ) ^ (0 : ℤ) = 1`. The Neumann identity gives the sum of the zero-shift coefficients at c = 0 whenever I_d(2(x₁+x₂)) ≠ 0. For d = x₁ = x₂ = 1, unit coefficients and shifts (0, −1), the quotient equals one. This is a wording fault in the extension to arbitrary complex c. The paper uses a nonzero exponential phase.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-93.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_93.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 481,
+  "created_at": "2026-12-20T23:16:24Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "58f31891d76ef9108111f5582bbfeaae72c82d46d0e2b07857ddc96a5dc9e5d6",
+    "report_sha256": "bf59b8f6857626a5aa797a0ffc004f61be41672b7b5aa7cc0d5939ce10b5e842",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "attested_at": "2026-12-20T23:16:06Z"
+  }
+}

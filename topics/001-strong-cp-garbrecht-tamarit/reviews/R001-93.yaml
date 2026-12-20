@@ -1,0 +1,26 @@
+review_task_id: R001-93
+reviewed_task_id: T001-93
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: "Write J_d(t) = π⁻¹∫₀^π exp(t cos u) cos(du) du. For t>0 every integer mode is positive and J_{d−1}−J_{d+1}=2dJ_d/t. J_0 is positive for every real t. The normalization, phase, integer interval and series weights are definitions. The proposition about the fixed-order first correction is not a theorem merely by being defined. The factorial-product reindexing sends (p,q) to (p−q,min(p,q)). Its absolutely summable double series groups into rows with sums exp(sk) J_k(2x), giving the bilateral sum exp(2x cosh s) for all real x,s. The generic grouping lemma assumes the total, absolute summability and row sums. For x>0 and M natural including zero the one-sided tail starting at M is strictly less than exp(x F(M/x)), where F(A)=sqrt(A²+4)−A arsinh(A/2). This is an upper bound only. G(A)=A(1−log A)<F(A) for A>0. F decreases strictly on [0,∞) and has a unique positive root a with e<a and 3<a<3.05. On e<A<a one has G<0<F. For arbitrary real splits with X=x₁+x₂ and fixed signed d,m, the absolutely summable convolution equals J_{d+m}(2X). The finite weighted quotient equals the sum of B_r c^{m_r} J_{d+m_r}(2X)/J_d(2X) for all complex weights and c, with total division. At X=0 and d≠0 the denominator vanishes and the totalized quotient is zero. At c=0 only zero shifts retain a weight. For d=0,c=1 and (B,m)=(1,1),(−1,0) the scalar coefficient sum is zero but the finite-argument quotient is J_1(2X)/J_0(2X)−1, strictly in (−1,0) for X>0, with 4X times this difference tending to −1 at +∞. For t>0 the adjacent ratio lies strictly between t/(t+2max(d+1,0)) and 1+2max(−d,0)/t. For a signed shift m the ratio is between C^{−|m|} and C^{|m|} inclusive with C=1+2(|d|+|m|)/t. For arbitrary natural-indexed X_n>0 and d_n integer, convergence of J_{d_n+m}(2X_n)/J_{d_n}(2X_n) to one for every fixed integer m is equivalent to X_n→+∞ and |d_n|/X_n→0. No shift uniformity is asserted. For a fixed finite set, fixed B_r,c,m_r, these conditions on X_n=x₁,n+x₂,n imply convergence of the normalized weighted quotient to Σ B_r c^{m_r}. The individual splits need not be positive. The implication for one weighted observable gives neither a converse nor a rate."
+stage1_sha256: 9ceb0b680f8b00b080b81db959314947b145b7f0f0038dc5709b9a2ebd0e17f6
+stage1_locked_at: "2026-12-20T23:11:08Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-20T23:11:09Z"
+edge_cases_tested: "Evaluated the zero base with zero and negative integer shifts in the same finite sum. At d = x₁ = x₂ = 1 the Bessel denominator is positive and the two unit coefficients give Q = 1. At X = x₁+x₂ = 0 with d = 1, I₁(0) = 0 and Lean totalizes the quotient to zero. The CLI grid flagged this denominator at every sampled angle and cutoff; at X = 400 it gave I₁(2X)/I₀(2X) − 1 ≈ −0.00063 with no denominator flag. Compared the one-sided Chernoff upper bound for natural M and x > 0, the positive root bracket (3, 3.05), and the all-fixed-shifts equivalence for positive X_n with the sufficiency of the same scaling conditions for a fixed finite sum. Stage 2 lists no Lean-linked claims.yaml items."
+summary: "The T001-93 contribution summary and item 3 of its module overview omit the exponent restriction in `0 ^ m = 0`. In Lean, `(0 : ℂ) ^ (0 : ℤ) = 1`. The Neumann identity gives the sum of the zero-shift coefficients at c = 0 whenever I_d(2(x₁+x₂)) ≠ 0. For d = x₁ = x₂ = 1, unit coefficients and shifts (0, −1), the quotient equals one. This is a wording fault in the extension to arbitrary complex c. The paper uses a nonzero exponential phase."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_93.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_93.localRatio_zero_base
+  - LeanHEP.Topics.StrongCP.Audits.R001_93.zero_base_mixed_shifts
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-helium
+created_at: "2026-12-20T23:16:24Z"
