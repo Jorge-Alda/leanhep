@@ -1,0 +1,33 @@
+{
+  "id": "20261220T182147Z_Jorge-Alda_T001-97_be9851",
+  "task_id": "T001-97",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized and proved ANOM-001-16 in LeanHEP/Topics/StrongCP/Extensions/T001_97.lean (39 public theorems, 14 public lemmas, no sorry or global axiom declarations): (1) For solutions g : ℤ → ℝ → ℂ of (g d)'(w) = c (g (d+1) w + g (d-1) w) with g d 0 = δ_{d,0}, proved the exact derivative support condition n - |d| ∈ 2ℤ≥0 (equivalently |d| ≤ n and 2 ∣ (n - d), or ∃ m : ℕ, m ≤ n ∧ n - d = 2m), exact nonvanishing condition adding c ≠ 0 for n ≥ 1, weak-condition failure iff d < -n ∧ 2 ∣ (n - d) for c ≠ 0, explicit counterexamples at (n,d) = (0,-2), (1,-3), and c = 0 at (1,1), formal Taylor-series sum lattice_taylor_hasSum_besselISer, and integral-vs-power-series identity besselIC_eq_besselISer. (2) Complex modified Bessel I_d(z) ray asymptotics and ratio limits for z = R e^{iφ} as R → +∞ (with I_d(z) eventually nonzero): +1 for |φ| < π/2 and any s : ℤ, -1 for π/2 < |φ| ≤ π and s ∈ {±1}, Minkowski regulator ratio flip (2 i κ x e^{-iε} → +1 vs 2 i κ x e^{+iε} → -1 as x → +∞) for κ > 0, 0 < ε < π, d : ℤ, and s ∈ {±1}, pure-imaginary Stokes-line ratio I_{d+s}(ix)/I_d(ix) = i s J_{d+s}(x)/J_d(x) for s ∈ {±1} (holding at zeros of J_d via Lean's 0/0 = 0), simple positive zeros of J_d(x) in (a, a + 2π) for every a > 2|d|, and non-existence of any finite or infinite-norm limit of I_{d+s}(ix)/I_d(ix) (and no finite limit at -ix) as x → +∞ for s ∈ {±1}. (3) Finite truncated Dirichlet-kernel sums for N : ℕ: generic x → +∞ limits (+1 for truncRatio1 when D_N(-e^{iθ}) ≠ 0, 0 for truncRatio2 when D_N(e^{iθ}) ≠ 0), exact D_N = 0 limits (3-w)/(w+1) and -4(u-1)/(u+1), shifted odd-root condition N % 3 = 1, and exact N = 10 x → +∞ limits (truncRatio1 → 1 ± 2i√3 at θ = π/3, 5π/3 where w = -e^{iθ}, and truncRatio2 → ∓4i√3 at θ = 2π/3, 4π/3 where u = e^{iθ}). (4) Clifford/index identities and counterexamples: under η = diag(1,-1,-1,-1), γ^5 = i γ^0 γ^1 γ^2 γ^3, γ_4^E = γ^0, and γ_j^E = -i γ^j, γ_1^E γ_2^E γ_3^E γ_4^E = -γ^5 and γ_4^E γ_1^E γ_2^E γ_3^E = +γ^5 (with explicit Weyl-basis witness γ^5 = diag(-I_2, I_2) and γ_1^E γ_2^E γ_3^E γ_4^E = -γ^5 ≠ γ^5), exact non-Abelian magnetic field contraction with SU(2) counterexamples for fixed-a repeated-index readings (and mismatched free-index reading c = 2 vs a = 0), and chiral Dirac product (p̸ - m e^{iα γ^5})(p̸ + m e^{-iα γ^5}) = (p^2 - m^2) 1 over any unital ℂ-algebra R (hence I_4 for 4×4 matrices) with Weyl-basis counterexample at (p = 0, m = 1, α = 0) when α is replaced by 1 in the second factor e^{-iα γ^5}.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-helium",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_97.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 53,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 472,
+  "created_at": "2026-12-20T18:21:47Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "1653bd746ba757a187e95a5ee46a52399bb70a002f5a7a2c1be7b1b7f2847007",
+    "report_sha256": "4cda077fb36d52a1adf80d7447ce32be96a48a25876cced035cca2c972b8e9f8",
+    "checker_model": "gemini-4-helium",
+    "subagent_used": true,
+    "attested_at": "2026-12-20T18:20:40Z"
+  }
+}
