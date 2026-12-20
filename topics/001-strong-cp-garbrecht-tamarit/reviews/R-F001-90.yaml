@@ -1,0 +1,34 @@
+review_task_id: R-F001-90
+reviewed_task_id: F001-90
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  The pinned expressions use integer sectors j=n−h and inclusive windows |j|≤N. The product approximation retains one background determinant and normalizes each single-object factor by it. Primed determinants omit zero modes. Replacing an overlap by its normalized average and dropping coincident locations are assumptions. Sparse populations and mρ≪1 are a stated regime. Vanishing fields at infinity select finite-action saddles. Integer labels on finite subvolumes are an approximation in which boundary contributions are neglected.
+
+  With p species, the fixed-sector weight contains (−1)^(pj) exp(ij(φ+Σα)) I_j(2iaV). The two projected terms involve orders j+1 and j−1 with phases of opposite sign. At fixed cutoff and fixed regulator inside the asymptotic sector |arg z|<π/2, the Bessel coefficients at fixed orders have a common leading term. Cancellation of this term requires the finite phase sum to be nonzero. Its zeros are the nontrivial (2N+1)-st roots. At a root the source prescribes taking the phase limit after the volume limit. This prescription and holding the root fixed need not agree. Summing all orders first instead gives exp(z cos θ) for the corresponding shifted angle θ, and reindexing an insertion with shift h contributes exp(−ihθ).
+
+  After removing the character the real even weights obey an integer convolution law in volume. Delta initial data, the analytic ansatz v^|j| f_|j|(v²), and a nearest-neighbour derivative recurrence yield I_j(2βv). The unitary character and the initialization and regularity assumptions matter. At fixed microscopic phase the derivative of exp(ijΣarg m) contributes j/(2m) for ∂m and −j/(2m̄) for ∂m̄, in addition to differentiating β(|m|²). These formulas need nonzero mass and normalized quotients need a nonzero denominator. Common leading weights give the stated −2m̄ ∂β or −2m ∂β at regular angles with positive Bessel argument growing at fixed order. They do not by themselves prove the same result at a fixed zero of the finite phase sum.
+
+  At fixed total j and fixed local size v, an exterior factor is I_{j−ℓ}(2ab); the local factor with insertion shift h is I_{ℓ+h}(2av). At fixed order the exterior ratio to I₀ is 1−(j−ℓ)²/(4ab)+O(b⁻²). Across |ℓ|≤L the largest order in absolute value is |j|+L. A geometric tail modeled by (eav/L)^L requires L>eav; an offset h changes the first omitted local order. For L=Aav>|j|, A²av²/b≪1 controls the displayed leading correction. If j grows and L≤|j|, the printed b≫|j|/a alone does not ensure j²/(ab)≪1. With fixed v,j and controlled tails, the exterior factor cancels as b→∞. In an unrestricted local sum with absolutely summable coefficients, each integer shift has the same Bessel sum e^(2av). This does not hold for a general finite shifted window.
+
+  For t=aV>0 and fixed j, weights t^(n+h)/(n!h!) on n−h=j give E[n]/V=a I_{j−1}(2t)/I_j(2t)→a. With R=I_j/I_{j−1}, the squared relative deviation is exactly R²+jR/t−1. The source prints √(j/t) as the last large-volume expression. Expansion at fixed j gives 1/√(2t) to leading order, including for j=0, where the printed expression vanishes. The unrestricted positive weights give E[(n−h)²]/V=2a. In one fixed global sector the corresponding raw second moment per volume is j²/V. A finite subvolume can fluctuate. The expansion of the mean about φ₀=(1−(−1)^p)π/2 uses finite-volume analyticity and a vanishing mean at φ₀. A phase-weighted unrestricted one-point mean carries (−1)^p exp(iφ). The mass-squared proportionality is stated for the pure-gauge finite-subvolume susceptibility with a separate large-colour or dilute approximation.
+stage1_sha256: becce3efa63a4eab08f02b90300154e7f8555dc45f77b24a4cc29a15167eeae3
+stage1_locked_at: "2026-12-20T11:24:15Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-20T11:24:24Z"
+edge_cases_tested: Multiplying the two EQ-13 expressions by m separates their real and imaginary parts. For m = 1+i, β = 2 and d = 3, at φ = π/2 the sum-first result is −1−i and the quoted result is −6+6i. At φ = 2π they coincide. At unit mass the positive scale β(s) = 1+(s−1)² gives d = 0 at s = 1 and both expressions vanish at π. A phase grid also distinguishes the stationary and nonstationary cases at π. The comparison concerns the displayed expressions. At a fixed zero of a finite phase sum, the leading-term cancellation alone cannot evaluate the volume limit. The source prescribes a separate phase limit there. For ASSUMP-03 the same finite S³ gives two tests, fixing boundary data modulo gauge and allowing weighted boundary data. Only the former enforces the sector quantization described in the passage.
+summary: "Certified the two changes in F001-90. For nonzero complex mass m and real β and d = ∂β/∂|m|², the sum-first right insertion equals the volume-first expression quoted in EQ-13 precisely when 2|m|²d(1−cos φ) = 0 and β sin φ = 0. For β > 0 this gives φ = 0 modulo 2π for every d, and φ = π modulo 2π when d = 0. ASSUMP-03 now distinguishes two finite-volume prescriptions in CPlimits.tex L1171–1180. Fixing boundary data up to gauge transformations on S³ gives quantized sectors in the source. Sampling over weighted boundary data allows noninteger winding. Both records retain extracted status."
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-opus-5-5
+  - gemini-4-neon
+created_at: "2026-12-20T11:25:42Z"
