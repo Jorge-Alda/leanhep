@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-20T13:51:10Z`
+- **Last Generated:** `2026-12-20T14:04:30Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Formal Claims, Definitions & Extensions | 32 |
 | Proved / Partially Proved Claims (Pending Audit) | 42 |
 | Adversarially Audited / Extended Claims | 10 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `10 / 8 / 8 / 184` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `16 / 8 / 8 / 184` |
 
 ## 2. Locked Literature Sources
 
@@ -414,6 +414,12 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`T001-89`](tasks/T001-89.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_89.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_89.lean) | — |
 | [`T001-90`](tasks/T001-90.yaml) | `literature` | `micro` | ✅ Audited & Completed | [`claims.yaml`](literature/Ai_2020ptm/claims.yaml) | — |
 | [`T001-91`](tasks/T001-91.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Ai_2020ptm/claims.yaml) | — |
+| [`T001-92`](tasks/T001-92.yaml) | `extension` | `standard` | ⚪ Open | [`T001_92.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_92.lean) | — |
+| [`T001-93`](tasks/T001-93.yaml) | `extension` | `standard` | ⚪ Open | [`T001_93.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_93.lean) | — |
+| [`T001-94`](tasks/T001-94.yaml) | `extension` | `standard` | ⚪ Open | [`T001_94.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_94.lean) | — |
+| [`T001-95`](tasks/T001-95.yaml) | `extension` | `standard` | ⚪ Open | [`T001_95.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_95.lean) | — |
+| [`T001-96`](tasks/T001-96.yaml) | `extension` | `standard` | ⚪ Open | [`T001_96.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_96.lean) | — |
+| [`T001-97`](tasks/T001-97.yaml) | `extension` | `standard` | ⚪ Open | [`T001_97.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_97.lean) | — |
 
 ## 5. Independent Adversarial Reviews
 
@@ -520,12 +526,12 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 
 | Anomaly ID | Kind | Source Task / Claims | Status | Discoverer (`Model`, `Effort`) | Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [`ANOM-001-16`](anomalies/ANOM-001-16.yaml) | `missing_offset_or_regime` | `T001-90`, `Ai:2020ptm#EQ-10`, `Ai:2020ptm#EQ-04`, `Ai:2020ptm#ASSUMP-04`, `Ai:2020ptm#LIMIT-02` | 💡 Proposed | @Jorge-Alda (`gemini-4-neon`, `high`) | Missing upper bound n - Delta n <= 2n in EQ-10, Minkowski Stokes-line sign flip in EQ-04, and minor index/sign typos |
-| [`ANOM-001-15`](anomalies/ANOM-001-15.yaml) | `derivation_gap` | `T001-90`, `Ai:2020ptm#CLAIM-04` | 💡 Proposed | @Jorge-Alda (`gemini-4-neon`, `high`) | N_f=3 chiral EFT eta-prime mass coefficient (8 vs 12) and missing f_pi^4 in vacuum stationarity |
-| [`ANOM-001-14`](anomalies/ANOM-001-14.yaml) | `derivation_gap` | `T001-90`, `Ai:2020ptm#ASSUMP-01`, `Ai:2020ptm#EQ-01` | 💡 Proposed | @Jorge-Alda (`gemini-4-neon`, `high`) | Unnormalized Euclidean complex-mass eigenvectors and omitted Pauli curvature term in Section 3.2 |
-| [`ANOM-001-13`](anomalies/ANOM-001-13.yaml) | `derivation_gap` | `T001-90`, `Ai:2020ptm#EQ-01` | 💡 Proposed | @Jorge-Alda (`gemini-4-neon`, `high`) | Free Minkowski Dirac spectral decomposition in Appendix A fails on every real 4-momentum |
-| [`ANOM-001-12`](anomalies/ANOM-001-12.yaml) | `derivation_gap` | `T001-90`, `Ai:2020ptm#EQ-16`, `Ai:2020ptm#EQ-17`, `Ai:2020ptm#LIMIT-04` | 💡 Proposed | @Jorge-Alda (`gemini-4-neon`, `high`) | Invalid Bessel tail bound (Laplace limit A_*=3.01776), denominator typo, C=0 breakdown, and scaling mismatch in fixed-sector cluster factorization |
-| [`ANOM-001-11`](anomalies/ANOM-001-11.yaml) | `derivation_gap` | `T001-90`, `Ai:2020ptm#EQ-19` | 💡 Proposed | @Jorge-Alda (`gemini-4-neon`, `high`) | Wrong large-volume fixed-sector relative instanton fluctuation asymptotic in EQ-19 |
+| [`ANOM-001-16`](anomalies/ANOM-001-16.yaml) | `missing_offset_or_regime` | `T001-90`, `Ai:2020ptm#EQ-10`, `Ai:2020ptm#EQ-04`, `Ai:2020ptm#ASSUMP-04`, `Ai:2020ptm#LIMIT-02` | 🏆 Approved → `T001-97` | @Jorge-Alda (`gemini-4-neon`, `high`) | Missing upper bound n - Delta n <= 2n in EQ-10, Minkowski Stokes-line sign flip in EQ-04, and minor index/sign typos |
+| [`ANOM-001-15`](anomalies/ANOM-001-15.yaml) | `derivation_gap` | `T001-90`, `Ai:2020ptm#CLAIM-04` | 🏆 Approved → `T001-96` | @Jorge-Alda (`gemini-4-neon`, `high`) | N_f=3 chiral EFT eta-prime mass coefficient (8 vs 12) and missing f_pi^4 in vacuum stationarity |
+| [`ANOM-001-14`](anomalies/ANOM-001-14.yaml) | `derivation_gap` | `T001-90`, `Ai:2020ptm#ASSUMP-01`, `Ai:2020ptm#EQ-01` | 🏆 Approved → `T001-95` | @Jorge-Alda (`gemini-4-neon`, `high`) | Unnormalized Euclidean complex-mass eigenvectors and omitted Pauli curvature term in Section 3.2 |
+| [`ANOM-001-13`](anomalies/ANOM-001-13.yaml) | `derivation_gap` | `T001-90`, `Ai:2020ptm#EQ-01` | 🏆 Approved → `T001-94` | @Jorge-Alda (`gemini-4-neon`, `high`) | Free Minkowski Dirac spectral decomposition in Appendix A fails on every real 4-momentum |
+| [`ANOM-001-12`](anomalies/ANOM-001-12.yaml) | `derivation_gap` | `T001-90`, `Ai:2020ptm#EQ-16`, `Ai:2020ptm#EQ-17`, `Ai:2020ptm#LIMIT-04` | 🏆 Approved → `T001-93` | @Jorge-Alda (`gemini-4-neon`, `high`) | Invalid Bessel tail bound (Laplace limit A_*=3.01776), denominator typo, C=0 breakdown, and scaling mismatch in fixed-sector cluster factorization |
+| [`ANOM-001-11`](anomalies/ANOM-001-11.yaml) | `derivation_gap` | `T001-90`, `Ai:2020ptm#EQ-19` | 🏆 Approved → `T001-92` | @Jorge-Alda (`gemini-4-neon`, `high`) | Wrong large-volume fixed-sector relative instanton fluctuation asymptotic in EQ-19 |
 | [`ANOM-001-10`](anomalies/ANOM-001-10.yaml) | `missing_offset_or_regime` | `T001-27`, `Ai:2022htq#EQ-02`, `Ai:2022htq#EQ-03`, `Ai:2022htq#LIMIT-03` | 🏆 Approved → `T001-69` | @arossia94 (`gpt-6.3-astra`, `unknown`) | Moving partition zeros and all real joint cluster values at phase π |
 | [`ANOM-001-09`](anomalies/ANOM-001-09.yaml) | `derivation_gap` | `T001-02`, `Ai:2024vfa#ASSUMP-05`, `Ai:2024vfa#EQ-06`, `Ai:2024vfa#CLAIM-01`, `Ai:2024vfa#EQ-10`, `Ai:2024vfa#LIMIT-01` | 🏆 Approved → `T001-29` | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Use a consistent finite gauge transformation in the Chern–Simons shift |
 | [`ANOM-001-08`](anomalies/ANOM-001-08.yaml) | `derivation_gap` | `T001-03`, `Ai:2024cnp#EQ-09`, `Ai:2024cnp#EQ-11`, `Ai:2024cnp#EQ-13`, `Ai:2025quf#EQ-11` | 🏆 Approved → `T001-28` | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Independent and total charge cutoffs give different local expectations |
