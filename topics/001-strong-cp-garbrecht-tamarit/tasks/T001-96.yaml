@@ -1,0 +1,15 @@
+id: T001-96
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Formalize the exact N_f=3 singlet quadratic mass term m_{eta'}^2 = 4 N_f |lambda| f_pi^2 and the exact f_pi^4-weighted stationarity equations under both shifted and unshifted U_0 parametrizations in Lean 4."
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: 471
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_96.lean
+instructions: |-
+  Promoted from discovered paper anomaly `ANOM-001-15` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-15.yaml`).
+  1. Delegate an open-outcome mathematical analysis of the anomaly regime (In Ai:2020ptm (CPlimits.tex Section 4.6, L1630-1670), three algebraic and dimensional discrepancies occur in the N_f=3 chiral Lagrangian eq:LC (L1641): (1) For the canonically normalized singlet Phi = sqrt(2/3) eta' I_3 at M=0, U_0=I_3, xi=0, det U = exp(i sqrt(6) eta'/f_pi) gives L_det = 2|lambda| f_pi^4 cos(sqrt(6) eta'/f_pi) = 2|lambda| f_pi^4 - 6|lambda| f_pi^2 (eta')^2 + O(eta'^4), so m_{eta'}^2 = 12|lambda| f_pi^2 (= 4 N_f |lambda| f_pi^2), not 8|lambda| f_pi^2 as printed on L1655 (which is the N_f=2 value). (2) Differentiating V = -L|_{dU=0} yields B_0 f_pi^2 m_i sin(phi_i) - 2|lambda| f_pi^4 sin(xi + alpha_u + alpha_d + alpha_s - phi_u - phi_d - phi_s) = 0, and the large-|lambda| condition is |lambda| f_pi^2 >> B_0 m_i (i.e. |lambda| f_pi^4 >> B_0 f_pi^2 m_i), whereas L1668 omits f_pi^4 from -2|lambda| sin(...) and L1669 writes the dimensionally inconsistent |lambda| >> B_0 f_pi^2 m_i. (3) L1668 requires the shifted parametrization U_0 = diag(exp(i(phi_i - alpha_i))), inconsistent with the unshifted U_0 = diag(exp(i phi_i)) defined on L1664 (which leaves alpha_i inside sin(phi_i + alpha_i)).) to a fresh Blind Math Worker subagent.
+  2. Formalize and prove (`0 sorryAx`) the exact mathematical behavior across the affected parameter regime in `LeanHEP/Topics/StrongCP/Extensions/T001_96.lean`.

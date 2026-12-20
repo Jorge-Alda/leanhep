@@ -1,0 +1,15 @@
+id: T001-95
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Formalize the exact 2x2 complex-mass block eigenvectors, norm-squared factor sqrt(1 + m_I^2/|lambda^E|^2), corrected normalization prefactor, and finite-matrix non-Abelian commutator Pauli term +(i/4)[gamma_m,gamma_n] F_{mn} in Lean 4."
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: 470
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_95.lean
+instructions: |-
+  Promoted from discovered paper anomaly `ANOM-001-14` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-14.yaml`).
+  1. Delegate an open-outcome mathematical analysis of the anomaly regime (In Ai:2020ptm (CPlimits.tex Section 3.2, L679-695 and L768-775), two exact defects appear: (1) For anti-Hermitian Euclidean Dirac operator with purely imaginary eigenvalue lambda^E = i omega (omega > 0) and real m_R, m_I, the 2x2 block eigenvalues xi_+-^E = m_R +- i sqrt(omega^2+m_I^2) and orthogonality v_+^dagger v_- = 0 are exact, but the printed eigenvectors eq:eigenv (L685) use prefactor 1/sqrt(2 lambda^E) instead of 1/sqrt(2 sqrt(omega^2+m_I^2)). Their Hermitian norm squared is ||psi_{xi+-}^E||^2 = sqrt(omega^2+m_I^2)/omega = sqrt(1 + m_I^2/|lambda^E|^2) > 1 for every m_I != 0 (at lambda^E=3i, m_R=1, m_I=4: norm^2 = 5/3). Consequently, plugging eq:eigenv into spectralsum:complexmass (L693) multiplies each nonzero-mode block of the inverse operator by sqrt(1 + m_I^2/|lambda^E|^2) != 1. (2) On L769-774, the squared operator identity (Dslash^E + m exp(i alpha gamma^5))(-Dslash^E + m exp(-i alpha gamma^5)) omits the Pauli/chromomagnetic curvature term +(i/2) gamma_m^E gamma_n^E F_{mn}^E = +(i/4)[gamma_m^E, gamma_n^E] F_{mn}^E. While the asymptotic dispersion relation eq:Euclideancont (L784) still holds because F_{mn}^E -> 0 at infinity, the global differential equation L774 is false inside the instanton core.) to a fresh Blind Math Worker subagent.
+  2. Formalize and prove (`0 sorryAx`) the exact mathematical behavior across the affected parameter regime in `LeanHEP/Topics/StrongCP/Extensions/T001_95.lean`.

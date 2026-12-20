@@ -1,0 +1,15 @@
+id: T001-92
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Formalize the conditioned Poisson-Bessel moments, the exact Riccati identity R_d(t)^2 = r(2t)/(2t) - r'(2t), and the universal 1/sqrt(2 kappa Omega) leading asymptotic (with O(t^{-3/2}) correction) for all d in Z in Lean 4 using T001_42.besselI."
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: 467
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_92.lean
+instructions: |-
+  Promoted from discovered paper anomaly `ANOM-001-11` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-11.yaml`).
+  1. Delegate an open-outcome mathematical analysis of the anomaly regime (In Ai:2020ptm (CPlimits.tex L2176-2183), the exact Bessel formula R_d(t) = (I_d(2t)^2/I_{d-1}(2t)^2 + (d/t) I_d(2t)/I_{d-1}(2t) - 1)^{1/2} (d = Delta m, t = kappa Omega > 0) holds identically for all d in Z and t > 0, but the printed large-t asymptotic sqrt(d/t) on L2182 is false for every integer d. Setting r(x) = I_d(x)/I_{d-1}(x) (x = 2t), the Bessel derivative identities give the exact Riccati ODE r' + r^2 + ((2d-1)/x) r = 1, hence R_d(t)^2 = r(x)/x - r'(x) = 1/(2t) - (2d-1)/(4t^2) + O(t^{-3}) and R_d(t) = 1/sqrt(2t) - (2d-1)/(4 sqrt(2) t^{3/2}) + O(t^{-5/2}). Setting I_d/I_{d-1} -> 1 dropped -(2d-1)/(2t), which cancels +d/t at O(1/t). At t=100: d=-2 gives exact 0.07160064 vs paper 0.14142136i; d=0 gives 0.07088823 vs 0; d=1 gives 0.07053335 vs 0.10000000; d=5 gives 0.06912288 vs 0.22360680.) to a fresh Blind Math Worker subagent.
+  2. Formalize and prove (`0 sorryAx`) the exact mathematical behavior across the affected parameter regime in `LeanHEP/Topics/StrongCP/Extensions/T001_92.lean`.
