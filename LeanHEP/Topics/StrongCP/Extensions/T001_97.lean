@@ -38,7 +38,7 @@ Formalizes the mathematical content of `ANOM-001-16` (`Ai:2020ptm`, arXiv:2001.0
 2. **Part 2 — Complex modified Bessel function `besselIC`, Stokes line `Re z = 0`, and
    truncated phase sums (`Ai:2020ptm#EQ-04`, `#ASSUMP-04`, `#LIMIT-02`, `#EQ-13`):**
    Defining `besselIC d z = π⁻¹ ∫_0^π exp(z cos t) cos(d t) dt`, we prove agreement with
-   `T001_27.besselI` on `ℝ`, agreement with `besselISer` on all of `ℂ`, parity
+   `AnalyticInsertion.besselI` on `ℝ`, agreement with `besselISer` on all of `ℂ`, parity
    `besselIC (-d) z = besselIC d z` and `besselIC d (-z) = (-1)^|d| besselIC d z`, hence
    oddness of `r_{d,s}(z) = besselIC (d + s) z / besselIC d z` for `s = ±1`. Using dominated
    convergence after rescaling `t = u / √R`, we prove that as `R → +∞`, `besselIC d (R e^{iφ})`
@@ -49,10 +49,14 @@ Formalizes the mathematical content of `ANOM-001-16` (`Ai:2020ptm`, arXiv:2001.0
    in the paper multiplies the instanton term). On the Stokes line `Re z = 0` (`z = ±i x`), we
    prove `besselIC d (i x) = i^d besselJ d x`, prove `besselJ d` has infinitely many simple
    positive zeros via Bessel's ODE and Sturm comparison, show `r_{d,s}(i x) = i s J_{d+s}(x) / J_d(x)`
-   has `Re = 0` for `s ∈ {±1}` (at zeros of `J_d`, where the mathematical ratio has poles, Lean's
-   totalized `0 / 0 = 0` also gives `0`; `-i x` follows by `besselIC_ratio_neg`), and prove
-   that as `x → +∞`, `r_{d,s}(i x)` has neither a finite limit nor an infinite limit in norm
-   (and `r_{d,s}(-i x)` has no finite limit). Finally, reusing `T001_27.all_corrections`, we prove
+   has `Re = 0` for `s ∈ {±1}`, and obtain the identity at `-i x` by `besselIC_ratio_neg`.
+   At a denominator zero, Lean assigns the quotient the value zero for any numerator.
+   The witnesses in `Audits/R001_97.lean` give two examples. At the origin both `I₂` and `I₁`
+   vanish, and as nonzero real `x → 0`, `I₁(i x)` is eventually nonzero and `I₂(i x) / I₁(i x) → 0`.
+   For every integer `d`, each fixed `s ∈ {±1}` and every `a > 2|d|`, there is an `x ∈ (a, a + 2π)`
+   where `I_d(i x) = 0` and `I_{d+s}(i x) ≠ 0`.
+   As `x → +∞`, we prove that `r_{d,s}(i x)` has neither a finite limit nor an infinite limit in norm
+   (and `r_{d,s}(-i x)` has no finite limit). Finally, reusing `AnalyticInsertion.all_corrections`, we prove
    exact `x → +∞` limits of the finite truncated ratios `truncRatio1` (with `w = -e^{iθ}`) and
    `truncRatio2` (with `u = e^{iθ}`) both away from and at roots of the Dirichlet kernel
    `D_N(w) = 0` (for `truncRatio1`) and `D_N(u) = 0` (for `truncRatio2`), where
@@ -450,7 +454,7 @@ def besselIC (d : ℤ) (z : ℂ) : ℂ :=
   (Real.pi : ℂ)⁻¹ * ∫ t in (0 : ℝ)..Real.pi,
     Complex.exp (z * (Real.cos t : ℂ)) * (Real.cos ((d : ℝ) * t) : ℂ)
 
-/-- On the real axis, `besselIC` coincides with `T001_27.besselI`. -/
+/-- On the real axis, `besselIC` coincides with `AnalyticInsertion.besselI`. -/
 theorem besselIC_ofReal (d : ℤ) (x : ℝ) : besselIC d (x : ℂ) = (besselI d x : ℂ) := by
   unfold besselIC besselI coeff kernel
   rw [Complex.ofReal_div, div_eq_inv_mul]
@@ -503,7 +507,8 @@ theorem besselIC_neg_arg (d : ℤ) (z : ℂ) :
   ring
 
 /-- Oddness of the nearest-neighbor Bessel ratio `I_{d+s}(-z) / I_d(-z) = -I_{d+s}(z) / I_d(z)`
-for `s ∈ {1, -1}` (valid even at zeros of `I_d` under Lean's totalized `0 / 0 = 0`). -/
+for `s ∈ {1, -1}`. If `I_d(z) = 0`, parity gives `I_d(-z) = 0` and both quotients equal zero
+by Lean's convention `w / 0 = 0` for every complex `w`. -/
 theorem besselIC_ratio_neg (d : ℤ) {s : ℤ} (hs : s = 1 ∨ s = -1) (z : ℂ) :
     besselIC (d + s) (-z) / besselIC d (-z) = -(besselIC (d + s) z / besselIC d z) := by
   rw [besselIC_neg_arg (d + s) z, besselIC_neg_arg d z]
@@ -1605,8 +1610,8 @@ theorem besselIC_pure_imag (d : ℤ) (x : ℝ) :
 
 /-- On the Stokes line `z = i x`, the nearest-neighbor ratio equals
 `i * s * (J_{d+s}(x) / J_d(x))` and is purely imaginary (`Re = 0`) for every `d : ℤ`,
-`s ∈ {1, -1}`, and `x : ℝ`. (At zeros of `besselJ d x`, where the mathematical ratio has poles,
-the identity and `Re = 0` hold under Lean's totalized `0 / 0 = 0`.) -/
+`s ∈ {1, -1}`, and `x : ℝ`. If `J_d(x) = 0`, then `I_d(i x) = i^d J_d(x) = 0`.
+Both quotients in the identity take the value zero by totalized division. -/
 theorem besselIC_ratio_pure_imag (d : ℤ) {s : ℤ} (hs : s = 1 ∨ s = -1) (x : ℝ) :
     besselIC (d + s) (Complex.I * (x : ℂ)) / besselIC d (Complex.I * (x : ℂ)) =
       Complex.I * (s : ℂ) * ((besselJ (d + s) x / besselJ d x : ℝ) : ℂ) ∧
@@ -3129,7 +3134,7 @@ theorem MinkowskiGamma.g5_sq_and_anticomm {R : Type*} [Ring R] [Algebra ℂ R] (
             have : G.g 0 * G.g 3 = -(G.g 3 * G.g 0) := hanti (by decide : (0 : Fin 4) ≠ 3)
             rw [this]; simp [mul_assoc]
 
-/-- Explicit Weyl `4×4` matrix representation matching `CPlimits.tex` `L478–485` and `L540`. -/
+/-- The three `2×2` Pauli matrices used to construct `weylMat`. -/
 def pauliMat : Fin 3 → Matrix (Fin 2) (Fin 2) ℂ
   | 0 => ![![0, 1], ![1, 0]]
   | 1 => ![![0, -Complex.I], ![Complex.I, 0]]
@@ -3141,6 +3146,7 @@ def weylMat : Fin 4 → Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ
   | 2 => Matrix.fromBlocks 0 (-Complex.I • pauliMat 1) (-Complex.I • pauliMat 1) 0
   | 3 => Matrix.fromBlocks 0 (-Complex.I • pauliMat 2) (-Complex.I • pauliMat 2) 0
 
+/-- Explicit Weyl `4×4` matrix representation matching `CPlimits.tex` `L478–485` and `L540`. -/
 def weylGamma : MinkowskiGamma (Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ) where
   g := weylMat
   anticomm := by
@@ -3404,9 +3410,9 @@ theorem dirac_chiral_product_and_typo {R : Type*} [Ring R] [Algebra ℂ R] (G : 
     rw [sub_mul, one_mul, mul_smul_comm, hexp_mul, show α - 1 + 1 = α by ring]
   rw [mul_add, ← mul_assoc, hfac, mul_smul_comm, mul_one]
 
-/-- Concrete Weyl-basis counterexample for `L2458` at `(p = 0, m = 1, α = 0)`:
-true product is `-I₄`, erroneous product (replacing `α` by `1` in the second factor
-`e^{-iα γ⁵}`, which reduces to `-e^{-i γ⁵}`) satisfies `≠ -I₄`. -/
+/-- In the Weyl basis at `(p, m, α) = (0, 1, 0)`, the product with matched angles equals `-I₄`.
+Replacing `α` by `1` in the second exponential as in `L2458` gives the product
+`-e^{-i γ⁵}`, which differs from `-I₄`. -/
 theorem weyl_dirac_typo_counterexample :
     (weylGamma.slash 0 - (1 : ℂ) • weylGamma.expIG5 0) *
       (weylGamma.slash 0 + (1 : ℂ) • weylGamma.expIG5 (-0)) = -(1 : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ) ∧

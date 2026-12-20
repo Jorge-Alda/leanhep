@@ -1,0 +1,33 @@
+{
+  "id": "20261220T212043Z_arossia94_F001-97_44b7ea",
+  "task_id": "F001-97",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Corrected the description of denominator zeros in the adjacent Bessel ratio. Lean assigns the quotient zero whenever its denominator vanishes. For nonzero real x tending to zero, I₂(ix)/I₁(ix) tends to zero with an eventually nonzero denominator. For each integer d, each fixed shift s = ±1 and each a > 2|d|, some x in (a, a + 2π) satisfies I_d(ix) = 0 and I_{d+s}(ix) ≠ 0. Both examples are proved in R001-97. Updated the Bessel declaration references and the descriptions of the Pauli matrices and Weyl product.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_97.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 53,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 491,
+  "created_at": "2026-12-20T21:20:43Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "c6f2c15ff28ad3c797eef7d7ef41fb86fb580c8a511b8ea96695e0bbcee3fb78",
+    "report_sha256": "71ad19aec3c2b40f4a792a5c357ce1e0d78c98cb591986afdea192927dd7c22a",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "attested_at": "2026-12-20T21:16:46Z"
+  }
+}
