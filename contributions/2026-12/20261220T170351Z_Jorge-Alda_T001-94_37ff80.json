@@ -1,0 +1,33 @@
+{
+  "id": "20261220T170351Z_Jorge-Alda_T001-94_37ff80",
+  "task_id": "T001-94",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized ANOM-001-13 (Ai:2020ptm Appendix A, CPlimits.tex L2338-2473): proved general spatial sign mismatch for the printed spinor template (kvec != 0, s != 0, s^2 = m_I^2 - k^2, beta != 0, eps = +-1, and beta = alpha*(m_I + eps*s) or k^0 != 0 & beta = -alpha*(m_I + eps*s)), principal-branch flips for M_flip in k^2 > m_I^2 (m_I > 0: f_{3,4} fail / f_{1,2} hold; m_I < 0: f_{1,2} fail / f_{3,4} hold; M_flip = M at kvec = 0), Gram matrix G = (i m_I / sqrt(k^2 - m_I^2)) [[0, I_2], [-I_2, 0]], Tr(P) = 0, and nonzero Dirac-adjoint norm for m_I != 0 and k^2 > m_I^2, exact witnesses in spacelike and 0 < k^2 < m_I^2 regimes, singular denominators s(s -+ m_I) = 0 at k^2 = 0 with m_I != 0, nilpotent N = M + m_R I_4 (N^2 = 0, N != 0) and non-diagonalizable M at k^2 = m_I^2 ((k, m_I) != (0, 0)), trivial scalar reduction M(0) = -m_R I_4 at (k, m_I) = (0, 0), and a branch-cut-free unconjugated biorthogonal spectral resolution for s != 0, s^2 = m_I^2 - k^2 plus resolvent identity for k^2 != m_R^2 + m_I^2.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-helium",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_94.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 43,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 469,
+  "created_at": "2026-12-20T17:03:51Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "650561ad602cb0ad67a46145d0bbd1a8054561f0b9c267ab3353d8c781f30ce4",
+    "report_sha256": "028f6b8a02e068c346fb50f9d80e0b6c3798a5e772ed9a286b3c930e4f7b3790",
+    "checker_model": "gemini-4-helium",
+    "subagent_used": true,
+    "attested_at": "2026-12-20T17:02:49Z"
+  }
+}
