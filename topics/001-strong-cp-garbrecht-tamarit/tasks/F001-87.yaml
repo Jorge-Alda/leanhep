@@ -1,0 +1,19 @@
+id: F001-87
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-87
+triggered_by_review: R001-87
+title: "Fix `summary_drift` discovered in `T001-87` (review `R001-87`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 451
+depends_on:
+  - R001-87
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_87.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-87` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-87.yaml`).
+  Reviewer finding: The public summary states "We derive the complex right-insertion limit at every fixed offset u with a nonzero limiting denominator" without qualification. The module docstring says the same ("the complex insertion has a finite limit"). insertion_at_center proves this only for rightInsertion coupling (π/2) 1, i.e. at unit mass z = 1 and the scale coupling s = s/2, which fixes β(1) = 1/2 and β'(1) = 1/2. The partition sum at z = 1 depends only on β(1). The Wirtinger derivative also carries a term proportional to β'(1). The witness proves that every scale with β(1) = 1/2 and slope b' at 1 shifts the insertion by exactly −(2b' − 1)·A/F, where A = Σ phaseⁿ (I_{n−1}+I_{n+1})/2. This holds at every angle, strict cutoff and nonzero Ω; with Lean's x/0 = 0 both sides are 0 when F = 0, so it has content only where F ≠ 0. At strict cutoff 1 and Ω > 0 the shift is nonzero whenever b' ≠ 1/2. The witness does not show that the shift survives along the T001-87 scaling window. The summary and docstrings should restrict the insertion result to z = 1 and β(s) = s/2. The zero-set, monotonicity, center-uniqueness and center-expansion statements match the Lean.
+  Verify locally with `./leanhep-cli verify --task F001-87` and submit with `./leanhep-cli submit F001-87`.
