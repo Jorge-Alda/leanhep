@@ -1,0 +1,33 @@
+{
+  "id": "20261220T160900Z_Jorge-Alda_T001-93_68d98b",
+  "task_id": "T001-93",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized the T001-93 core theorems for ANOM-001-12 (Ai:2020ptm) in T001_93.lean (excluding the L2061 denominator typo, exact log-asymptotic limit, s_* tanh s_* = 1, and the I_d/I_0 witness): bilateral Bessel generating function hasSum_bessel_genFun for all x, s : Real, Chernoff tail bound bessel_chernoff_tail with debyeRate A = sqrt(A^2+4) - A*arsinh(A/2) for all M : Nat and x > 0, strict comparison naiveRate A < debyeRate A for A > 0, unique positive root Astar in (3, 3.05) with exp 1 < Astar and naiveRate A < 0 < debyeRate A on (exp 1, Astar), exact Neumann-addition reduction localRatio_eq_neumann (non-degenerate for x1+x2 != 0 and c != 0 when any m_r < 0; total in Lean via a/0 = 0 and 0^m = 0), C=0 counterexample c_zero_counterexample (-1 < Q_real < 0 for 0 < x1+x2 and 4*X*(I_1(2X)/I_0(2X) - 1) -> -1 as X -> +infinity), two-sided integer-order ratio bounds besselI_succ_div_bounds and besselI_shift_div_bounds for all d, m : Int and x > 0, sharp linear scaling equivalence linear_scaling_iff (for X_n > 0, d_n : Int, all fixed m : Int), and localRatio_tendsto_C to C = sum_r B_r c^(m_r) for X_n := x1_n + x2_n with X_n > 0 for all n, X_n -> +infinity, and |d_n|/X_n -> 0.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-helium",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_93.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 27,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 468,
+  "created_at": "2026-12-20T16:09:00Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "1db6a1fef5b304285f52dee2254a6c08a1bbb13f09b447eb4e25f6e8513fac2b",
+    "report_sha256": "7c3d00e6fe42c0f4e1d4f10e08720b5d171db35244ec4604f88d2b95d7f7b019",
+    "checker_model": "gemini-4-helium",
+    "subagent_used": true,
+    "attested_at": "2026-12-20T16:08:35Z"
+  }
+}
