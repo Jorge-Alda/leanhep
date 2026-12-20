@@ -1,0 +1,33 @@
+{
+  "id": "20261220T154208Z_Jorge-Alda_T001-92_4d7fe3",
+  "task_id": "T001-92",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized ANOM-001-11 (Ai:2020ptm#EQ-19, CPlimits.tex L2176-2183) in T001_92.lean using LeanHEP.Topics.StrongCP.AnalyticInsertion.besselI from T001_27.lean (also used in T001_42.lean). Proved conditioned Poisson-Bessel moment sums (and normalized mean, second moment, and relVar for t > 0) for all d in Z, the exact Riccati ODE (for x > 0) and identity relVar d t = r_d(2t)/(2t) - deriv (r_d) (2t) (for t > 0, r_d = besselRatio d), strict positivity relVar d t > 0 for t > 0 and global lower bound 1 - d/x < r_d(x) for x > 0, quantitative O(x^-3)/O(t^-3)/O(t^-5/2) expansions for each fixed d in Z (x >= 6, t >= 3) via an elementary barrier lemma, the d-independent leading limit sqrt(2t)*relStd d t -> 1 and subleading limit t*sqrt(t)*(relStd d t - 1/sqrt(2t)) -> -(2d-1)/(4*sqrt(2)) as t -> +infty for each fixed d in Z, and paper_sqrt_false_for_all_d refuting Real.sqrt (d/t) as t -> +infty for every integer d (noting Real.sqrt returns 0 for d < 0, t > 0).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-helium",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_92.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 35,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 467,
+  "created_at": "2026-12-20T15:42:08Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "2e29d96734fb4da5b977ffc3520140f730b0a6b60e9c97d599047d541ff721c4",
+    "report_sha256": "0fbece9b32ea99da02a44bfb14c457fc11100207f9b72b7c9eed3054158bc84d",
+    "checker_model": "gemini-4-helium",
+    "subagent_used": false,
+    "attested_at": "2026-12-20T15:41:20Z"
+  }
+}
