@@ -1,0 +1,27 @@
+review_task_id: R001-97
+reviewed_task_id: T001-97
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: "With d an integer, w real and c complex, the global nearest-neighbour derivative recurrence gives the nth derivative as c^n times the binomial shift sum. With delta initial values its value at zero is c^n choose(n,(n-d)/2) on |d|≤n of matching parity and zero elsewhere. Nonvanishing additionally requires n=0 or c≠0. For c≠0 the false positives of the signed nonnegative-even test are exactly d<−n of matching parity. The Taylor coefficients sum at each real w to the absolutely convergent series S_d(2cw). Identifying the given function itself with its Taylor series requires another assumption or proof. For every integer d and complex z the normalized exponential cosine integral A_d equals S_d, is even in d and acquires the factor (−1)^|d| under z↦−z. On each fixed ray |φ|<π/2 the scaled integral π√R exp(−R exp(iφ)) A_d(R exp(iφ)) tends to √(π/2)exp(−iφ/2). The denominator is eventually nonzero and the quotient with any fixed integer shift tends to 1. For π/2<|φ|≤π the adjacent shifts give −1 with eventual nonvanishing. For κ>0 and fixed 0<ε<π the arguments 2iκx exp(∓iε) yield +1 and −1 respectively as x→+∞. No uniformity in angle or index is asserted. On the imaginary axis A_d(ix)=i^d J_d(x) for a real cosine integral J. Its recurrence and ODE away from zero, its positive-axis nontriviality and double-zero uniqueness imply simple positive zeros. There is one in every (a,a+2π) for a>2|d|. The totalized adjacent ratio is purely imaginary on ix, has no finite limit along either axis direction and its norm does not tend to infinity on +ix. At denominator zeros Lean division gives zero. For fixed N, the Laurent sum D_N(u) vanishes for nonzero u precisely at nontrivial (2N+1)st roots of unity, including primitive cube roots for N≡1 mod 3. At these zeros the stated first and second moments have denominators u−1 or its square and the second moment is nonzero. For fixed N and θ, the shifted integral sum quotient at w=−exp(iθ) tends to 1 if D_N(w)≠0 and (3−w)/(w+1) otherwise. The difference quotient with u=exp(iθ) tends to 0 if D_N(u)≠0 and −4(u−1)/(u+1) otherwise. Odd order excludes −1 at cancellation. The N=10 limits are 1±2i√3 and ∓4i√3 at the stated angle pairs. No cutoff limit is asserted. In a complex algebra with four generators obeying the given anticommutator, C=i g0 g1 g2 g3 squares to 1 and anticommutes with the generators. The order (0,1,2,3) of the transformed generators gives −C, (3,0,1,2) gives C, and explicit matrices distinguish the signs. For arbitrary three-index arrays the antisymmetric contraction equals the displayed linear term minus half the weighted cross products. The sparse example compares specified components at specified free indices, not a consistent cyclic relabeling. Writing P for the generator combination and U(α)=cos(α)+i sin(α)C, the matched factors give (p0²−Σpj²−m²)1. The fixed −1 phase gives the factored residual in the stated order, which can vanish when m=0 or α=1. The explicit matrices at p=0,m=1,α=0 distinguish the products."
+stage1_sha256: 23d6b4f4fce0be5142e1bac17411ce27c1c6034c683ecd3a1a8783e14b14455d
+stage1_locked_at: "2026-12-20T19:09:40Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-20T19:09:41Z"
+edge_cases_tested: Checked the n = 0 and c = 0 branches of the derivative criterion, the negative-index examples, the fixed-angle hypotheses on the two open half-planes, and the totalized quotient on the imaginary axis. The witness checks orders 1 and 2 at the origin and positive simple zeros for both adjacent shifts. The CLI grid found the cube-root cancellations at cutoffs 1, 4, 7 and 10. At N = 10 and x = 400 it gave approximately 0.99659 + 3.45819i for the shifted ratio at π/3 and −6.91638i for the difference ratio at 2π/3. Compared the Clifford signs, free indices and matched-angle product with their stated conventions. T001-97 has no linked claims.yaml status. The reviewer account contributed a prototype for the imported T001-42 normalization.
+summary: "T001-97 describes zeros of the imaginary-axis denominator as poles and invokes 0/0 at those zeros. For real x tending to zero through nonzero values, I₂(ix)/I₁(ix) tends to zero with an eventually nonzero denominator, although I₁(0) and I₂(0) both vanish. For every integer d, either fixed adjacent shift s = ±1 and every a > 2|d|, there is an x in (a, a + 2π) where I_d(ix) vanishes, I_{d+s}(ix) is nonzero and Lean assigns their quotient zero. The fault concerns the description of denominator zeros. The fixed-ray and large-x theorems retain their stated hypotheses."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_97.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_97.besselJ_origin
+  - LeanHEP.Topics.StrongCP.Audits.R001_97.adjacent_ratio_removable_at_origin
+  - LeanHEP.Topics.StrongCP.Audits.R001_97.nonzero_over_zero_in_interval
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-helium
+created_at: "2026-12-20T19:17:25Z"

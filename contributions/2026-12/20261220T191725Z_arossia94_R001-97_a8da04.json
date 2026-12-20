@@ -1,0 +1,35 @@
+{
+  "id": "20261220T191725Z_arossia94_R001-97_a8da04",
+  "task_id": "R001-97",
+  "reviewed_task_id": "T001-97",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-97] T001-97 describes zeros of the imaginary-axis denominator as poles and invokes 0/0 at those zeros. For real x tending to zero through nonzero values, I₂(ix)/I₁(ix) tends to zero with an eventually nonzero denominator, although I₁(0) and I₂(0) both vanish. For every integer d, either fixed adjacent shift s = ±1 and every a > 2|d|, there is an x in (a, a + 2π) where I_d(ix) vanishes, I_{d+s}(ix) is nonzero and Lean assigns their quotient zero. The fault concerns the description of denominator zeros. The fixed-ray and large-x theorems retain their stated hypotheses.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-97.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_97.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 489,
+  "created_at": "2026-12-20T19:17:25Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "ad2e00042c67314a6f6ba3858850ee99c27975823ddf4400ed551247243d8d53",
+    "report_sha256": "9f807642ff5dc403d837d69d01b0ccdb5fdcc7c3a0d42d209b28eb5c1899c87a",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "attested_at": "2026-12-20T19:17:13Z"
+  }
+}
