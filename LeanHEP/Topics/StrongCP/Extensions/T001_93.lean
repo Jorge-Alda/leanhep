@@ -40,8 +40,11 @@ and `T001_81.besselI_succ_lt` (plus `ANOM_001_10.order_positive`,
 3. **Exact Neumann-addition evaluation & `C = 0` counterexample:**
    For any finite sum of operator terms `(B_r, m_r)` and `c : ℂ`,
    `localRatio s B m c d x1 x2 = ∑ r ∈ s, B_r c^(m_r) I_{d + m_r}(2(x1 + x2)) / I_d(2(x1 + x2))`
-   (non-degenerate for `x1 + x2 ≠ 0` and `c ≠ 0` when any `m_r < 0`; in Lean the equality
-   holds for all `x1, x2 : ℝ` and `c : ℂ` via total division `a / 0 = 0` and `0 ^ m = 0`).
+   for all real `x1, x2` and integer `d`. At `c = 0`, the weight `c^(m_r)` is one for
+   `m_r = 0` and zero for every nonzero integer shift. If `I_d(2(x1 + x2)) ≠ 0`, the
+   quotient at `c = 0` therefore equals the sum of the coefficients `B_r` with `m_r = 0`
+   (`Audits.R001_93.localRatio_zero_base`). If the denominator vanishes, Lean's division
+   convention gives a quotient of zero for every `c`.
    For `B = ![1, -1]`, `m = ![1, 0]`, `c = 1`, `d = 0`, we have `C = 0`, the real value
    `Q_real = I_1(2(x1 + x2)) / I_0(2(x1 + x2)) - 1` satisfies `-1 < Q_real < 0` for all
    `x1, x2 : ℝ` with `0 < x1 + x2`, and `4 * X * (I_1(2X) / I_0(2X) - 1) → -1` as `X → +∞`.
@@ -628,10 +631,11 @@ lemma summable_bessel_conv_complex (d m : ℤ) (x1 x2 : ℝ) :
   rw [norm_mul, Complex.norm_real, Complex.norm_real]
   exact mul_le_mul_of_nonneg_right (hB k) (norm_nonneg _)
 
-/-- Exact Neumann-addition reduction of `localRatio`: depends on `(x1, x2)` solely through
-`x1 + x2` (non-degenerate for `x1 + x2 ≠ 0`, where `I_d(2(x1+x2)) ≠ 0`, and `c ≠ 0` when any
-`m r < 0`; at `x1 + x2 = 0` with `d ≠ 0` both sides evaluate to `0` via Lean's `a / 0 = 0`
-convention, and at `c = 0` with `m r < 0` both use `0 ^ m = 0`). -/
+/-- The Neumann addition formula reduces `localRatio` to a finite sum that depends on
+`x1` and `x2` only through `x1 + x2`. At `c = 0`, the zero-shift terms each contribute
+`B r` when the denominator is nonzero, since `0 ^ (0 : ℤ) = 1`. Every nonzero shift
+contributes zero, including negative shifts under Lean's convention `0⁻¹ = 0`.
+If the Bessel denominator vanishes, both sides equal zero for every `c`. -/
 theorem localRatio_eq_neumann {ι : Type*} (s : Finset ι) (B : ι → ℂ) (m : ι → ℤ) (c : ℂ)
     (d : ℤ) (x1 x2 : ℝ) :
     localRatio s B m c d x1 x2 =
