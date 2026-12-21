@@ -1704,17 +1704,23 @@ items:
       D^\E_m\psi^\E_i=\partial_m\psi^\E_i-\ic A_m^{\E a}[T^a,\psi^\E_i]
       \end{align}
       when $\psi^\E_i$ lives in the adjoint representation. Here $T^a\equiv \tau^a/2$ are the generators of the gauge group and satisfy $[T^a,T^b]= \ic f^{abc}T^c$ and ${\rm tr} T^a T^b=\delta^{ab}/2$. {When restricting to the subgroup ${\rm SU}(2)$, the structure constants are $f^{abc}\equiv \varepsilon^{abc}$.}  The subscript $i$ on the fermions is the flavor index, to be distinguished from the spatial vector index.
-    mathematical_summary: "Defines F^E a_{mn} = partial_m A^E a_n - partial_n A^E a_m + f^{abc} A^E b_m A^E c_n, Hodge dual tilde F^E_{mn}, Weyl-basis Euclidean Dirac matrices gamma^E_m with {gamma^E_m, gamma^E_n} = 2 delta_{mn} and gamma^5 = diag(-1_2, 1_2), sigma^E_m = (tau, i 1_2), bar sigma^E_m = (tau, -i 1_2), and fundamental/adjoint covariant derivatives D^E_m = partial_m - i A^E a_m T^a."
+    mathematical_summary: "Lines 475–496 define the field strength, its Hodge dual, the Euclidean Weyl matrices and the covariant derivatives in the fundamental and adjoint representations. The Lean definition covers the Weyl matrices at lines 478–487. The spatial blocks are [[0, −i τ_j], [i τ_j, 0]], the fourth matrix has identity off-diagonal blocks, and γ⁵ = diag(−I₂, I₂)."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: defined
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_97.sourceWeylE
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_97.sourceWeylE_rephase_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_97.sourceWeylE_products
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:25Z"
-    notes: "Note: D_m = partial_m - i A_m^a T^a with [T^a, T^b] = i f^{abc} T^c yields [D_m, D_n] = -i (partial_m A_n - partial_n A_m + f^{abc} A_m^b A_n^c T^a) when matching signs (with +f^{abc} in L475)."
+    notes: "The status defined applies only to the matrix component. The Lean indices 0 through 3 follow the paper’s order 1 through 4. For U = diag(I₂, z I₂), the products U γ_m^E U† agree with the Euclidean matrices of weylGamma for all four m exactly when z = i. In either basis the order 1,2,3,4 gives −γ⁵ and 4,1,2,3 gives γ⁵. In the fundamental representation with the SU(2) conventions at line 496, [D_m, D_n] = −i (∂_m A_n^a − ∂_n A_m^a + f^{abc} A_m^b A_n^c) T^a. This differential identity lies outside the linked Lean results."
   - id: "Ai:2020ptm#DEF-05"
     kind: definition
     title: Rotated-contour vartheta-adjoint spinor and bilinear inner product
