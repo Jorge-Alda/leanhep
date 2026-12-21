@@ -19,14 +19,14 @@ with `kslash = k^0 γ^0 - k^j γ^j = [[0, A_+], [A_-, 0]]` (`A_± = k^0 I_2 ∓ 
 `M(k) = kslash - m e^{i α γ^5} = kslash - m_R I_4 - i m_I γ^5` (where `m e^{i α} = m_R + i m_I`),
 we prove in Lean 4 using 4×4 complex matrices:
 
-1. **No simultaneous validity / spatial sign mismatch (`spatial_mismatch_general`, `Mflip_eq_M_at_zero_spatial`):**
-   The printed vectors `f_1..f_4` (`eq:fs` at L2362–2390 and the following unlabelled display at
-   L2391–2421) use `i A_- d_p` instead of `i A_+ d_p`. `spatial_mismatch_general` proves on an
+1. **Spatial sign mismatch for the column template (`spatial_mismatch_general`, `Mflip_eq_M_at_zero_spatial`):**
+   The printed vectors `f_1..f_4` (`eq:fs` at L2362–2388 and the following unlabelled display at
+   L2389–2421) use `i A_- d_p` instead of `i A_+ d_p`. `spatial_mismatch_general` proves on an
    abstract template `v = (α i A_- d_p, β d_p)` (not instantiated directly on `fVec`) that for
    `(k 1, k 2, k 3) ≠ (0, 0, 0)`, `β ≠ 0`, `ε ∈ {1, -1}`, `s ≠ 0`, `s^2 = m_I^2 - k^2`, and
    `β = α (m_I + ε s)` (or `k^0 ≠ 0 ∧ β = -α (m_I + ε s)`), `M(k) v ≠ (-m_R - ε i s) v`. (On
    the totalized definition `fVec`, Lean's `x / 0 = 0` yields `fVec = 0` at `k^2 = m_I^2` and at
-   the singular `k^2 = 0` pair.) At `k⃗ = 0`, `M(k) = Mflip(k)` (`Mflip_eq_M_at_zero_spatial`).
+   the singular pair at `k^2 = 0` for `m_I ≠ 0`.) At `k⃗ = 0`, `M(k) = Mflip(k)` (`Mflip_eq_M_at_zero_spatial`).
 2. **Principal-branch flip in `k^2 > m_I^2` (`branch_cut_flip_e_pos`, `branch_cut_flip_e_neg`):**
    Using the principal complex square root `csqrt z = z ^ (1/2 : ℂ)`, whenever `k^2 > m_I^2`:
    - for `m_I > 0`, `csqrt((s - m_I)/s) * csqrt(s*(s - m_I)) = -(s - m_I)`, so `f_3, f_4` fail
@@ -69,8 +69,14 @@ we prove in Lean 4 using 4×4 complex matrices:
    gives `-I_4`, whereas the inverse is `-(N + I_4)` with `N ≠ 0`
    (audit `R001_94.repeated_root_off_pole`).
 
+The numerator at L2458 requires `m exp(-i α γ^5) = m_R I_4 - i m_I γ^5`.
+The matrix identities here leave the position-space integral and the pole
+prescription open. The Appendix A correction in `reports/audit-Ai-2020ptm.md`
+gives replacement LaTeX for a working copy.
+
 Signed-By: @Jorge-Alda | model: gemini-4-helium | effort: xhigh
 F001-94 correction by @arossia94 | model: gpt-6.2-astra | effort: ultra
+R-F001-94 source annotations by @philip-soerensen-physics | model: GPT-6.3-Astra | effort: max
 -/
 
 namespace LeanHEP.Topics.StrongCP.Extensions.T001_94
@@ -412,8 +418,8 @@ def sVal (k : Fin 4 → ℝ) (mI : ℝ) : ℂ := csqrt ((mI ^ 2 - kSq k : ℝ) :
 def xiVal (k : Fin 4 → ℝ) (mR mI : ℝ) (i : Fin 4) : ℂ :=
   if i.val < 2 then -(mR : ℂ) - Complex.I * sVal k mI else -(mR : ℂ) + Complex.I * sVal k mI
 
-/-- Printed column vectors `f_1..f_4` from `CPlimits.tex` `eq:fs` (L2362–2390) and the
-following unlabelled display (L2391–2421). -/
+/-- Printed column vectors `f_1..f_4` from `CPlimits.tex` `eq:fs` (L2362–2388) and the
+following unlabelled display (L2389–2421). -/
 def fVec (k : Fin 4 → ℝ) (mI : ℝ) (i : Fin 4) : Fin 4 → ℂ :=
   let s := sVal k mI
   let r2 : ℂ := (Real.sqrt 2 : ℂ)
