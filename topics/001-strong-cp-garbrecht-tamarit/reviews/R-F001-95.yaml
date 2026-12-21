@@ -1,0 +1,41 @@
+review_task_id: R-F001-95
+reviewed_task_id: F001-95
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  T1–9. For the principal complex power C(z)=z^(1/2), C(0)=0, C²=z, |C(z)|²=|z| and z≠0 implies C(z)≠0. If w²=z and Re w>0 then C(z)=w. For real r≥0, C(r)=√r. For r>0, C(−r)=i√r. For ±y>0, C(iy)=(1±i)√(|y|/2).
+
+  T10–18. For real ω,a,b write A=[[a+iω,ib],[ib,a−iω]], R=√(ω²+b²), d=a²+ω²+b², λ=iω, μ=C(λ²−b²), ξ±=a±μ, w±=λ∓μ, v±=(b/C(w±),i C(w±)), x±=v±/C(2λ), y±=v±/C(2μ). Write Q(z)=∑ξ±⁻¹ z±z±†, S=Q(x). For s=−1 if b<0 and +1 otherwise, u+=(s√(R+ω),√(R−ω))/√(2R), u−=(−s√(R−ω),√(R+ω))/√(2R).
+  For ω²+b²>0 we have μ=iR, A†=conj A, A†A=AA†=dI and A†/d is a two-sided inverse. The u columns are orthonormal eigenvectors with eigenvalues ξ±, ∑uu†=I, ∑ξ uu†=A and Q(u)A=I. For b≠0, C(w+)C(w−)=|b|, |C(w±)|²=R∓ω and conj(C(w+))C(w−)=i|b|. For ω≠0 and b≠0, f=√(1+b²/|iω|²)=R/|ω|>1. A x±=ξ±x±, A†x±=conj(ξ±)x±, their Hermitian Gram matrix equals fI, ∑xx†=fI and SA=fI≠I. Transpose products are x±ᵀ x±=±R/ω and x+ᵀ x−=0. Under these same two nonzero conditions y±†y±=1, y+†y−=0 and Q(y)A=I. For b=0 and ω≠0 totalized division yields x+=0 if ω>0 and x−=0 if ω<0. Both signs give SA=diag(0,1)≠I. At (ω,a,b)=(3,1,4) both x squared Hermitian norms equal 5/3, x+†x−=0, SA=(5/3)I, u+=(2,1)/√5, u−=(−1,2)/√5.
+  On the ω=0 axis every x column vanishes under totalized division, even when b is nonzero and the matrix is invertible. At ω=b=0 the real-form columns also vanish and invertibility of aI for a≠0 does not recover them. For b=0 and ω≠0 only one of w± vanishes, hence the lost column changes sign with ω. These are domain checks of the definitions, outside the generic x and y theorems.
+
+  T19–30. For the concrete Hermitian matrices G0=[[0,−iI],[iI,0]], Gj=[[0,−σj],[−σj,0]] with Pauli σ, E=diag(−1,−1,1,1), GiGj+GjGi=2δij I, GiE+EGi=0,E²=I,G0G1G2G3=E. For any possibly noncommutative unital complex algebra, B(M,r)ij=Mij • r satisfies B(M,r)B(N,s)=B(MN,rs), preserves sums and differences in M, commutes with complex scalar multiplication in either argument and gives B(I,1)=1.
+
+  T31–38. For an arbitrary quadruple D in that algebra set L=∑B(Gj,Dj), Fjk=i[Dj,Dk], T(F)=(i/2)∑jk B(GjGk,Fjk), U(F)=(i/4)∑jk B([Gj,Gk],Fjk), X=L+B(m(cos α I+i sin α E),1), Y=−L+B(m(cos α I−i sin α E),1). For all complex m,α, XY=YX=−L²+m²I, −L²=B(I,−∑Dj²)+U(F)=B(I,−∑Dj²)+T(F). Given D=d−iA, [dj,dk]=0 and [dj,Ak]=dA_jk for all indices, Fjk=dA_jk−dA_kj−i[Aj,Ak]. For any antisymmetric F, U=T=i∑_{j<k}B(GjGk,Fjk) and T=0 iff all Fjk=0. For either ε=±1, F01=εF23,F02=−εF13,F03=εF12 imply B((I+εE)/2,1)T=0. With D0=[[0,−i],[−i,0]],D1=[[0,−1],[1,0]],D2=D3=0, F01=diag(2,−2), T≠0 and XY≠B(I,−∑Dj²)+m²I for all m,α. No analytic domain or differential regularity assertion follows.
+stage1_sha256: ac45556896872f7c5a27522512a6af5784331bf9fa176b7b4f81da4ffe72f9d4
+stage1_locked_at: "2026-12-21T18:43:34Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-21T18:43:35Z"
+edge_cases_tested: Checked the two printed singularities and the separate zero-mode denominator at CPlimits.tex L693. For nonzero frequency and zero imaginary mass the totalized product is diag(0,1). At zero frequency the printed sum vanishes. The signed test uses real mass 1. Verified the coordinate order (4,1,2,3) against L478–487 and the product sign at L542. Compared the two choices E₂₃ = ±1 with E₁₄ = 1 and other independent entries zero. The Pauli term enters L770 with a plus sign and the rearranged L774 with a minus sign.
+summary: |-
+  F001-95 correctly links the paired block to EQ-23 and the squared operator to EQ-25. At frequency −3 and imaginary mass −4 the plus column has squared Hermitian norm 5/3 and transpose pairing −5/3. I verified the basis change and the source-order sign of the gamma product. For E₁₄ = 1 and E₂₃ = −1 with the other independent components zero, the Pauli term is nonzero but annihilates the positive chiral subspace. I corrected the linked notes and audit table and supplied working-copy LaTeX. The continuum mode expansion remains outside the proof.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_95.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_95.signed_frequency
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_95.source_basis
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_95.opposite_duality
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-helium
+  - gpt-6-2-astra
+created_at: "2026-12-21T18:56:21Z"
