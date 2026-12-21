@@ -1935,7 +1935,7 @@ items:
       latex_label: "eq:eigenv"
       snippet_sha256: d70cfe67dd69e800b9e57f421e280396bdd443b41d27e4d0e70d0ec9cdb8eb19
     latex_verbatim: "\\begin{align}\n\t\\label{Dirac:pair}\n\t\\scriptstyle\n\t\\begin{pmatrix}\n\t\t\\slashed{D}^\\E+m_{\\rm R} + \\ic \\gamma^5 m_{\\rm I} & 0 \\\\\n\t\t0 & \\slashed{D}^\\E+m_{\\rm R} + \\ic \\gamma^5 m_{\\rm I}\n\t\\end{pmatrix}\n\t\\left(\\begin{array}{c}\\hat\\psi^\\E_\\lambda\\\\\\gamma^5\\hat\\psi^\\E_\\lambda\\end{array}\\right)\t= \\left(\\begin{array}{cc}\\lambda^\\E+m_{\\rm R} & \\ic  m_{\\rm I}\\\\ \\ic m_{\\rm I} & -\\lambda^\\E+m_{\\rm R} \\end{array}\\right) \\left(\\begin{array}{c}\\hat\\psi^\\E_\\lambda \\\\ \\gamma^5\\hat\\psi^\\E_\\lambda\\end{array}\\right)\\,.\n\\end{align}}\n\nThe eigenvalues of this matrix are\n\\begin{align}\\label{eq:xipm}\n\\xi^\\E_\\pm(\\lambda^\\E)=m_{\\rm R}\\pm\\sqrt{(\\lambda^\\E)^2-m_{\\rm I}^2}\\\n\\end{align}\nand the normalized eigenvectors are\n\\begin{align}\n\\label{eq:eigenv}\n\\psi^\\E_{\\xi\\pm}=\n\\frac{1}{\\sqrt{2\\lambda^\\E}}\\left(\\frac{m_{\\rm I}}{\\sqrt{\\lambda^\\E\\mp\\sqrt{(\\lambda^\\E)^2-m_{\\rm I}^2}}}\\hat\\psi^\\E_\\lambda+{\\rm i}\\sqrt{\\lambda^\\E\\mp\\sqrt{(\\lambda^\\E)^2-m_{\\rm I}^2}}\\gamma^5\\hat\\psi^\\E_\\lambda\\right)\\,.\n\\end{align}\nThe spinors $\\psi^\\E_{\\xi\\pm}$\nare pairwise orthogonal, which can be checked explicitly when making use of the fact that $\\slashed D^\\E$ is anti-Hermitian such that $\\lambda^\\E$ is purely imaginary. Since the zero mode  is chiral, it is still an eigenfunction $\\psi^\\E_0\\equiv\\hat\\psi^\\E_0$ for the Dirac operator when a complex mass is added.\nAltogether, we still have an orthonormal system such that the Green's function in the $\\eta=-1$ instanton background is given by\n\\begin{align}\n\\label{spectralsum:complexmass}\nS^\\E(x^\\E,x^{\\E \\prime})=\\frac{\\psi^\\E_0(x){\\psi^{\\E \\dagger}_0}(x^{\\E\\prime})}{m {\\rm e}^{-{\\rm i}\\alpha}}\n+\\SumInt\\limits_{\\lambda^\\E/{\\rm i}>0}\\sum\\limits_\\pm\\frac{\\psi^\\E_{\\xi\\pm}(x^\\E){\\psi^{\\E\\dagger}_{\\xi\\pm}}(x^{\\E \\prime})}{\\xi^\\E_{\\pm}}\\,.\n\\end{align}"
-    mathematical_summary: "Writes the complex-mass Euclidean Dirac operator in the (hat psi^E_lambda, gamma^5 hat psi^E_lambda) basis with eigenvalues xi^E_pm = m_R pm sqrt((lambda^E)^2 - m_I^2), eigenvectors psi^E_{xi pm} with prefactor 1/sqrt(2 lambda^E), and the eta = -1 spectral sum S^E(x,x'). For one paired block with nonzero frequency and nonzero imaginary mass, Lean proves the eigenvector equations and the squared norm factor. The full Green function includes a separate zero mode and a sum over positive frequencies."
+    mathematical_summary: "The paper gives a two-mode complex-mass block with eigenvalues m_R ± sqrt((lambda^E)^2 - m_I^2) and prints the prefactor 1/sqrt(2 lambda^E). For lambda^E = i omega with real nonzero omega and real m_I != 0 the columns satisfy the eigenvector equations. Their squared Hermitian norm is sqrt(omega^2 + m_I^2)/|omega|. Lean's totalized printed sum fails the left-inverse test for all real block parameters. The paper sums positive frequencies and includes a separate chiral zero mode."
     assumptions: []
     validity_limits: []
     formalization_status: partially_proved
@@ -1949,7 +1949,7 @@ items:
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:31Z"
-    notes: "Blind math audit finds eq:eigenv is NOT unit-normalized: for purely imaginary lambda^E = i r (r > 0) and real m_I != 0, ||psi^E_{xi pm}||^2 = sqrt(r^2 + m_I^2)/r = sqrt(1 + m_I^2/|lambda^E|^2) > 1. Unit normalization requires replacing 1/sqrt(2 lambda^E) with 1/sqrt(2 sqrt(r^2 + m_I^2)). Also singular at lambda^E = 0 and 0/0 for one sign at m_I = 0; L693 assumes single eta = -1 zero mode."
+    notes: "For omega m_I != 0 the squared norm exceeds one. A prefactor of modulus 1/sqrt(2 R), R = sqrt(omega^2 + m_I^2), normalizes each column. The real basis in corrected_u_orthonormal_spectral also covers m_I = 0 when omega != 0. With m_I = 0 and omega != 0 one printed column divides by zero. At omega = 0 the common totalized prefactor vanishes. The eta = -1 zero-mode denominator on L693 requires nonzero mass."
   - id: "Ai:2020ptm#EQ-24"
     kind: equation
     title: Chiral anomaly divergence identity and Euclidean determinant phase
@@ -2061,7 +2061,7 @@ items:
       \label{eq:Euccontinuum}
        \xi^\E_{\pm\{k^\E\}}=m_{\rm R}\pm\ic\sqrt{k_mk_m+m^2_{\rm I}}\,.
       \end{align}
-    mathematical_summary: "Applies (slashed D^E + m e^{i alpha gamma^5})(-slashed D^E + m e^{-i alpha gamma^5}) to psi^E_xi to write |xi^E|^2 psi^E_xi = (-(partial_m - i A^E_m)^2 + m^2) psi^E_xi, deduces |xi^E_{k^E}|^2 = m^2 + k_m k_m from plane-wave asymptotics at x_4 -> -infty, and states xi^E_{pm {k^E}} = m_R pm i sqrt(k_m k_m + m_I^2). The linked finite-matrix identities exhibit the curvature contribution to the squared operator. The continuum eigenvalue statement remains at the extraction stage."
+    mathematical_summary: "The paper drops the curvature term from the squared Euclidean Dirac operator at L770 and infers |xi|^2 = m^2 + k_m k_m from asymptotic plane waves. With constant mass and phase and F_mn = i[D_m,D_n], the finite algebraic product equals -sum_m D_m^2 + m^2 plus B = (i/4) sum_mn [gamma_m,gamma_n] F_mn. The continuum eigenvalue formula xi_pm = m_R ± i sqrt(k_m k_m + m_I^2) remains an extracted claim."
     assumptions: []
     validity_limits: []
     formalization_status: extracted
@@ -2077,7 +2077,7 @@ items:
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:45Z"
-    notes: "Blind math audit finds the Pauli curvature term +(i/4)[gamma^E_m, gamma^E_n] F^E_{mn} (equivalently +(1/2) sigma^E_{mn} F^E_{mn}) is missing from L770 and L774-775 (and -i (slashed partial alpha) m gamma^5 e^{-i alpha gamma^5} if alpha is non-constant). Thus L770/L775 hold only for flat/pure-gauge backgrounds F^E_{mn} = 0 or asymptotically as x_4 -> -infty where F^E_{mn} -> 0 and A^E_m -> 0."
+    notes: "Insert +B in the operator on L770 and -B in the rearranged equation on L774. For antisymmetric F, B vanishes as an entire matrix exactly when F vanishes. On a given spinor psi, only B psi = 0 is needed to omit the term. In particular a nonzero contraction can annihilate a whole chiral subspace. The finite identities do not establish an operator domain or asymptotic decay."
   - id: "Ai:2020ptm#EQ-26"
     kind: equation
     title: Arbitrary time-contour Dirac operator, rotated matrices, and continued modes
