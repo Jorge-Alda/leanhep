@@ -1,0 +1,19 @@
+id: F001-95
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-95
+triggered_by_review: R001-95
+title: "Fix `summary_drift` discovered in `T001-95` (review `R001-95`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 503
+depends_on:
+  - R001-95
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_95.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-95` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-95.yaml`).
+  Reviewer finding: T001-95 links its block theorem to EQ-01, the dilute-gas propagator. EQ-23 contains the printed block eigenvectors and EQ-25 contains the squared-operator passage. The review proves that the totalized printed spectral sum fails the left-inverse test for all real block parameters. For a two-form with E₁₄ = E₂₃ = 1 and all other independent components zero in the original order, the reordered Pauli contraction has a nonzero positive chiral block and a zero negative chiral block.
+  Verify locally with `./leanhep-cli verify --task F001-95` and submit with `./leanhep-cli submit F001-95`.

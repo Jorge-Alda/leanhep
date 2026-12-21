@@ -4,7 +4,7 @@ title: "Formalize a finite-dimensional 4x4 matrix Lean 4 witness verifying the s
 track: extension
 budget_tier: standard
 estimated_tokens: 8k-20k
-status: pending_review
+status: needs_fix
 github_issue: 469
 depends_on: []
 target_files:
@@ -13,3 +13,5 @@ instructions: |-
   Promoted from discovered paper anomaly `ANOM-001-13` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-13.yaml`).
   1. Delegate an open-outcome mathematical analysis of the anomaly regime (In Ai:2020ptm (CPlimits.tex Appendix A L2338-2473, with chiral conventions from L478-485 and L540-554), there is no real 4-momentum k in R^4 where M(k) = k^0 gamma^0 - k.gamma - m exp(i alpha gamma^5), eigenvectors f_1..f_4 (L2362-2421), and theta-adjoint duals ftilde_i(k) = f_i(k)^dagger|_{k^0 -> -k^0} (L2425-2436) simultaneously satisfy eigenvector, orthogonality, completeness, and propagator-sum identities: (1) f_1..f_4 use A_- = k^0 I_2 + k.tau instead of A_+ = k^0 I_2 - k.tau, failing M f_i = xi_i f_i for all spatial k != 0 (matching M_flip with +k.gamma instead). (2) Because ftilde_i applies Hermitian conjugation to the square roots, G_{ij} = ftilde_i f_j = delta_{ij} and sum f_i ftilde_i = I_4 hold only for spacelike k^2 < 0 (where k != 0 triggers (1)); for 0 < k^2 < m_I^2, G = diag(1,1,-1,-1) (m_I>0) and Tr(P)=0; for k^2 > m_I^2 (containing the mass shell), all diagonal entries of G vanish identically and G = (i m_I/sqrt(k^2-m_I^2)) [[0,I_2],[-I_2,0]], Tr(P)=0. (3) In k^2 > m_I^2, principal sqrt(s(s-m_I)) crosses the negative real cut for m_I>0, flipping the sign so f_3, f_4 fail even for M_flip (f_1, f_2 fail for m_I<0). (4) fbar_i f_i = 0 (L2468) fails everywhere in k^2 > m_I^2 because xi_i are real, giving fbar_{1,3} f_{1,3} = sgn(m_I)(k^0-k^3)/sqrt(k^2) != 0 and fbar_{2,4} f_{2,4} = sgn(m_I)(k^0+k^3)/sqrt(k^2) != 0. (5) At k^2 = m_I^2, M(k) has two 2x2 Jordan blocks (non-diagonalizable for (k,m_I)!=(0,0)); at k^2 = 0 (m_I!=0), f_{3,4} or f_{1,2} divide by zero.) to a fresh Blind Math Worker subagent.
   2. Formalize and prove (`0 sorryAx`) the exact mathematical behavior across the affected parameter regime in `LeanHEP/Topics/StrongCP/Extensions/T001_94.lean`.
+fix_tasks:
+  - F001-94

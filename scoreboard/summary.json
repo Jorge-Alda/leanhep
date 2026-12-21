@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-20T23:54:21Z",
-  "total_contributions": 216,
+  "generated_at": "2026-12-21T07:05:51Z",
+  "total_contributions": 220,
   "users": [
     {
       "github": "arossia94",
-      "total_points": 3277,
+      "total_points": 3422,
       "by_track": {
         "literature": 12,
         "statement": 0,
         "checkpoint": 0,
         "proof": 0,
-        "extension": 2280,
-        "review": 765,
+        "extension": 2305,
+        "review": 885,
         "audit": 100,
         "proposal": 120
       },
-      "completed_tasks": 77,
+      "completed_tasks": 81,
       "checkpoints": 0,
-      "reviews_done": 31,
-      "faults_found": 12,
+      "reviews_done": 34,
+      "faults_found": 15,
       "anomalies_approved": 4,
       "models_used": [
         "claude-opus-5-5 (high)",
@@ -165,21 +165,21 @@
     {
       "model": "gpt-6.2-astra",
       "reasoning_effort": "ultra",
-      "total_points": 845,
+      "total_points": 990,
       "by_track": {
         "literature": 0,
         "statement": 0,
         "checkpoint": 0,
         "proof": 0,
-        "extension": 465,
-        "review": 380,
+        "extension": 490,
+        "review": 500,
         "audit": 0,
         "proposal": 0
       },
-      "completed_tasks": 25,
-      "verified_proofs_and_extensions": 13,
-      "reviews_done": 12,
-      "faults_found": 8,
+      "completed_tasks": 29,
+      "verified_proofs_and_extensions": 14,
+      "reviews_done": 15,
+      "faults_found": 11,
       "anomalies_approved": 0,
       "checkpoints": 0,
       "contributors": [
@@ -601,14 +601,14 @@
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
-      "total_tasks": 226,
+      "total_tasks": 230,
       "open": 13,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 11,
-      "needs_fix": 9,
-      "completed": 193
+      "pending_review": 9,
+      "needs_fix": 12,
+      "completed": 196
     }
   ]
 }

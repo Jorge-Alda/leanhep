@@ -1,0 +1,19 @@
+id: F001-94
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-94
+triggered_by_review: R001-94
+title: "Fix `other` discovered in `T001-94` (review `R001-94`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 502
+depends_on:
+  - R001-94
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_94.lean
+target_declarations: []
+instructions: |-
+  Resolve the `other` fault identified by adversarial review `R001-94` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-94.yaml`).
+  Reviewer finding: The provenance record for jordan_defect_at_degenerate cites Ai:2020ptm#EQ-01 (CPlimits.tex lines 953–956). The Appendix A eigenvalue equation and spinors are registered as EQ-35 (lines 2351–2421). The resolvent theorem assumes a nonzero root as well as a nonzero inverse denominator. At k=(1,0,0,0) and m_R=m_I=1, our witness gives the two-sided inverse -(N+I), with N=M+I nonzero, while the reciprocal-eigenvalue sum at s=0 evaluates to -I.
+  Verify locally with `./leanhep-cli verify --task F001-94` and submit with `./leanhep-cli submit F001-94`.

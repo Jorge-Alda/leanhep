@@ -4,10 +4,12 @@ title: "Digest remaining unextracted sections of Ai:2020ptm (CPlimits.tex ยง3, ย
 track: literature
 budget_tier: standard
 estimated_tokens: 15k-30k
-status: pending_review
+status: needs_fix
 github_issue: 466
 depends_on:
   - T001-90
 target_files:
   - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml
 instructions: "1. Run ./leanhep-cli lit sync --topic 001 and ./leanhep-cli lit index Ai:2020ptm --topic 001, and inspect existing records in topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml (extracted in T001-90 / F001-90) so you do not duplicate existing IDs. 2. Digest the equations, definitions, explicit/hidden assumptions, and validity limits from the sections of CPlimits.tex not covered by T001-90: (a) Section 3 (L451-975: analytic continuation of instanton solutions and fermion zero modes, Euclidean complex-mass Dirac spectral decomposition, arbitrary time-contour rotation and theta-adjoint inner product, Minkowski Green's function and determinant continuation); (b) Section 4.6 (L1626-1698: three-flavour chiral Lagrangian, eta'-mass, vacuum stationarity, and CP-odd meson/nucleon operators); (c) Section 6.3 (L2082-2119: quantum-mechanical double-well comparison); (d) Section 6.5 (L2233-2293: Schroedinger picture, canonical momentum, Gauss law, large gauge transformations, and Chern-Simons rephasing); and (e) Appendix A (L2333-2482: spectral decomposition of the free Minkowski Dirac propagator via theta-adjoint and Dirac-adjoint inner products). 3. Record each item with exact 1-based LaTeX line numbers via ./leanhep-cli lit record --topic 001 --paper Ai:2020ptm ... and audit key algebraic steps with a fresh context-isolated Blind Math Worker subagent (open-outcome checks). 4. Verify hashes with ./leanhep-cli lit verify --topic 001 --require-source and submit (or ./leanhep-cli checkpoint T001-91 if out of tokens)."
+fix_tasks:
+  - F001-91

@@ -1,0 +1,19 @@
+id: F001-91
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-91
+triggered_by_review: R001-91
+title: "Fix `missing_hypothesis` discovered in `T001-91` (review `R001-91`)"
+track: literature
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 501
+depends_on:
+  - R001-91
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml
+target_declarations: []
+instructions: |-
+  Resolve the `missing_hypothesis` fault identified by adversarial review `R001-91` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-91.yaml`).
+  Reviewer finding: The 30 T001-91 source spans verify against arXiv:2001.07152v5. LIMIT-09 and EQ-35 need a nonzero-momentum or nonzero-pseudoscalar-mass condition for the two Jordan blocks. At their common origin the operator is scalar. ASSUMP-11 also makes positive anomaly cosine necessary for vacuum stability, although the three-flavour Hessian can remain positive at cosine −1.
+  Verify locally with `./leanhep-cli verify --task F001-91` and submit with `./leanhep-cli submit F001-91`.
