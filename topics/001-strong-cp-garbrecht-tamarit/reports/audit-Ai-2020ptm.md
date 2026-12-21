@@ -17,10 +17,98 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [`ANOM-001-11`](../anomalies/ANOM-001-11.yaml) | High | `L2176–2183` (§6.4) | `Ai:2020ptm#EQ-19` | `derivation_gap` | [ANOM-001-11.md](../notes/ANOM-001-11.md) | Printed large-$\Omega$ relative fluctuation $\sqrt{\Delta m/(\kappa\Omega)}$ is false for every $\Delta m \in \mathbb{Z}$; exact Riccati ODE gives universal $1/\sqrt{2\kappa\Omega} + O((\kappa\Omega)^{-3/2})$. |
 | [`ANOM-001-12`](../anomalies/ANOM-001-12.yaml) | High | `L1999–2079` (§6.2) | `Ai:2020ptm#EQ-16`, `#EQ-17`, `#LIMIT-04` | `derivation_gap` | [ANOM-001-12.md](../notes/ANOM-001-12.md) | Tail inequality `est:sum:Omega1` fails for all fixed $A>1$ and predicts decay while the true tail grows exponentially for $e < A < A_* \approx 3.01776$ (Laplace limit); denominator typo $(|\Delta n|-\overline{\Delta n_1})^2$; $C=0$ breakdown; intermediate scaling requires $\Omega_2 \gg |\Delta n|^2/\kappa$ whereas exact Neumann addition yields sharp linear $\kappa(\Omega_1+\Omega_2) \gg \max(1, |\Delta n|)$. |
-| [`ANOM-001-13`](../anomalies/ANOM-001-13.yaml) | High | `L2338–2473` (App. A) | `Ai:2020ptm#EQ-35`, `#LIMIT-09`, `#EQ-36` | `derivation_gap` | [ANOM-001-13.md](../notes/ANOM-001-13.md) | The printed spinors and duals never give all the stated identities together. At $k^2=m_I^2$ the formulas are singular. Two size-two Jordan blocks occur there for $(k,m_I)\ne(0,0)$. At the common origin the operator is $-m_R I_4$. |
-| [`ANOM-001-14`](../anomalies/ANOM-001-14.yaml) | High | `L679–695`, `L768–775` (§3.2) | `Ai:2020ptm#ASSUMP-01`, `#EQ-01` *(unextracted §3.2)* | `derivation_gap` | [ANOM-001-14.md](../notes/ANOM-001-14.md) | Euclidean complex-mass eigenvectors `eq:eigenv` have norm squared $\sqrt{1 + m_I^2/|\lambda^E|^2} > 1$ for all $m_I \neq 0$, distorting `spectralsum:complexmass` by that mode-dependent factor; `L769–774` omits the Pauli curvature term $+\frac{i}{2}\gamma_m^E\gamma_n^E F_{mn}^E$. |
+| [`ANOM-001-13`](../anomalies/ANOM-001-13.yaml) | High | `L2351–2475` (App. A) | `Ai:2020ptm#EQ-35`, `#LIMIT-09`, `#EQ-36` | `derivation_gap` | [Note](../notes/ANOM-001-13.md) and [correction](#appendix-a-correction-for-anom-001-13) | The printed spinors and duals never give all the stated identities together. For $k^2>m_I^2$ and $m_I\ne0$, the printed Gram matrix has zero diagonal and each Dirac norm is nonzero. At $k^2=m_I^2$ the formulas are singular, with two size-two Jordan blocks for $(k,m_I)\ne(0,0)$, while at the common origin the operator is $-m_R I_4$. The corrected projector formula requires a nonzero root. The rational inverse works everywhere off the pole. |
+| [`ANOM-001-14`](../anomalies/ANOM-001-14.yaml) | High | `L668–695`, `L768–775` (§3.2) | `Ai:2020ptm#EQ-23`, `#EQ-25` | `derivation_gap` | [Original note](../notes/ANOM-001-14.md) and [correction](#paired-modes-and-curvature-in-section-32) | For positive frequency and nonzero imaginary mass the printed squared norm exceeds one. The squared operator requires a curvature term that can annihilate individual modes. |
 | [`ANOM-001-15`](../anomalies/ANOM-001-15.yaml) | Medium | `L1630–1670` (§4.6) | `Ai:2020ptm#ASSUMP-11`, `#EQ-29`, `#EQ-30`, `#CLAIM-05` | `derivation_gap` | [ANOM-001-15.md](../notes/ANOM-001-15.md) | The three-flavour singlet mass coefficient is 12. Stationarity requires the determinant factor $f_\pi^4$ and consistent phase coordinates. Local stability depends on the total Hessian, which can be positive at $\cos\delta=-1$. |
 | [`ANOM-001-16`](../anomalies/ANOM-001-16.yaml) | Low/Med | `L542`, `L1193–1224`, `L1827`, `L2240`, `L2458` | `Ai:2020ptm#EQ-10`, `#EQ-04`, `#ASSUMP-04`, `#LIMIT-02` | `missing_offset_or_regime` | [ANOM-001-16.md](../notes/ANOM-001-16.md) | Missing upper bound $n - \Delta n \le 2n$ in `EQ-10`, Minkowski Stokes-line sign-flip sensitivity in `EQ-04`, and verified local typos (`L542`, `L2240`, `L2458`). |
+
+## Appendix A correction for ANOM-001-13
+
+The original anomaly filing predates the extraction of EQ-35 and EQ-36. The
+Jordan defect concerns the eigenvalue equation at line 2352. At the common
+origin of momentum and $m_I$, the matrix is scalar. Away from that origin
+on $k^2=m_I^2$, its nonzero shifted part squares to zero. The mass shell
+lies strictly above $m_I^2$ only for $m_R\ne0$.
+
+Two qualifications apply to the historical evidence note. The spatial sign
+in the printed columns matches the flipped slash, but this alone does not
+give eigenvectors. For $k^2>m_I^2$ the principal square roots leave only
+columns 1 and 2 satisfying the flipped equation for $m_I>0$, and only 3
+and 4 for $m_I<0$. The stated timelike Gram and signed norm formulas
+require $m_I\ne0$. At $k^2=0$ and $m_I\ne0$ the printed formulas divide
+by zero in one pair. This coordinate singularity leaves the matrix
+invertible, as the [null momentum test](../../../LeanHEP/Topics/StrongCP/Audits/R_F001_94.lean)
+illustrates.
+
+### Working-copy LaTeX for CPlimits.tex, Appendix A
+
+Use these substitutions to keep the cross-reference and introduction
+consistent with the momentum-space result. Lines 947–949 already specify
+the Feynman boundary condition as a separate choice.
+
+~~~latex
+% L423
+that we refer to as $\vartheta$-conjugation. For the separate algebraic
+problem of the free inverse see \ref{app:freeprop}.
+
+% L884
+In \ref{app:freeprop} we give the momentum-space projectors for the
+free Minkowski operator with a complex mass term at distinct eigenvalues.
+
+% L897, from "However, this is not the case" up to "Finally," (exclusive)
+The Dirac form is indefinite. In the free case a nonreal eigenvalue
+forces a zero Dirac norm, whereas for a real eigenvalue the adjoint
+identity alone leaves this norm undetermined. The projectors in
+\ref{app:freeprop} follow from the quadratic matrix identity.
+
+% L943
+is the free propagator in the trivial background. The momentum-space
+inverse away from its pole is given in \ref{app:freeprop}.
+
+% L2337
+We examine the momentum-space inverse entering Eq.~\eqref{S:0inst}
+away from its pole. In Minkowski spacetime the free operator is
+
+% L2341
+and we seek eigenfunctions of the form
+~~~
+
+Keep the eigenvalues at lines 2355–2358. In place of lines 2360–2459 use
+the following momentum-space statement. It drops the unsupported
+position-space argument, including the use of $f_j(k)$ in place of
+$f_j(k')$ before the delta function in line 2446. The numerator in line
+2458 needs the phase $\alpha$. A prescription at the pole requires a
+separate argument.
+
+~~~latex
+Write $m_R=m\cos\alpha$, $m_I=m\sin\alpha$,
+$N=\slashed k-i m_I\gamma^5$ and $M=N-m_R\mathbb I_4$.
+Since $N^2=(k^2-m_I^2)\mathbb I_4$, either nonzero root
+$s^2=m_I^2-k^2$ gives the complementary projectors
+\[
+ P_\pm=\tfrac12(\mathbb I_4\mp iN/s),\qquad
+ M=(-m_R-is)P_-+(-m_R+is)P_+ .
+\]
+For $k^2\ne m^2$ we have
+\[
+ M^{-1}=\frac{\slashed k+m e^{-i\alpha\gamma^5}}{k^2-m^2}.
+\]
+When also $s\ne0$, this equals
+$P_-/(-m_R-is)+P_+/(-m_R+is)$.
+~~~
+
+Replace the zero-norm argument at lines 2461–2475 with the following
+finite-dimensional implication. It applies to genuine eigenvectors.
+
+~~~latex
+For real momentum and real $m_R,m_I$, $M^\dagger\gamma^0=\gamma^0 M$.
+If $M u_j=\xi_j u_j$, then
+$(\xi_j-\xi_i^*)u_i^\dagger\gamma^0 u_j=0$.
+This forces a vanishing diagonal product for a nonreal eigenvalue.
+For a real eigenvalue the diagonal identity gives no such constraint.
+~~~
+
+R-F001-94 correction by @philip-soerensen-physics | model: GPT-6.3-Astra | effort: max
 
 ---
 
@@ -88,3 +176,102 @@ the angle Hessian has eigenvalues $2,8,8$ even though $\cos\delta=-1$.
 Signed-By: @Jorge-Alda | model: gemini-4-neon | effort: high
 
 F001-91 correction by @philip-soerensen-physics | model: GPT-6.3-Astra | effort: max
+## Paired modes and curvature in Section 3.2
+
+The [extension](../../../LeanHEP/Topics/StrongCP/Extensions/T001_95.lean)
+separates the paired block of EQ-23 from the zero mode. For nonzero real
+$\omega,b$ put $\lambda=i\omega$, $b=m_I$, $R=\sqrt{\omega^2+b^2}$ and
+$w_\pm=\lambda\mp iR$. In the transpose pairing of the printed columns
+the second component contributes $-w_\pm$. The computation in the
+original ANOM-001-14 note with $+w_\pm$ therefore needs the following
+correction.
+
+$$
+ v_\pm^T v_\pm=\frac{b^2/w_\pm-w_\pm}{2\lambda}=\pm\frac{R}{\omega},
+ \qquad v_\pm^\dagger v_\pm=\frac{R}{|\omega|}.
+$$
+
+The block multiplier in the **second** term of the Green function
+(line 694) is the squared Hermitian norm. Normalizing the columns fixes
+the paired block. The full Green function also needs the separate
+zero-mode term at line 693 and a justified mode expansion.
+
+In EQ-25 the Pauli term enters with opposite signs in the two displayed
+equations. It may kill a spinor even when the curvature is nonzero.
+For instance, take the two-form with only $F_{14}=1$ and $F_{23}=-1$
+as nonzero independent components in the paper's order. In the order
+$(4,1,2,3)$, its entries $F_{01}$ and $F_{23}$ are both $-1$. The
+[review witness](../../../LeanHEP/Topics/StrongCP/Audits/R_F001_95.lean)
+gives the upper block $2\tau_1$ and zero lower block. Reversing the
+sign of $F_{23}$ gives the [earlier witness](../../../LeanHEP/Topics/StrongCP/Audits/R001_95.lean)
+with zero upper block and lower block $-2\tau_1$. These are algebraic
+examples of two-forms.
+
+### Working-copy LaTeX for CPlimits.tex
+
+At line 542 use the following sign with the matrices at lines 478–487
+and the continuation at line 540.
+
+~~~latex
+The chiral matrix is
+$\gamma^5=i\gamma^0\gamma^1\gamma^2\gamma^3
+=-\gamma^\E_1\gamma^\E_2\gamma^\E_3\gamma^\E_4$.
+~~~
+
+Replace lines 682–687 with the following real basis. It keeps the label
+used later and avoids the singular column at $m_I=0$.
+
+~~~latex
+For $\lambda^\E=i\omega$ with $\omega>0$, set
+$R=\sqrt{\omega^2+m_{\rm I}^2}$ and take $s=-1$ for
+$m_{\rm I}<0$ and $s=1$ otherwise. In the orthonormal pair
+$(\hat\psi^\E_\lambda,\gamma^5\hat\psi^\E_\lambda)$
+the normalized spinors $\psi^\E_{\xi\pm}$ have coefficient columns
+\begin{equation}\label{eq:eigenv}
+ u_+=\frac{1}{\sqrt{2R}}\binom{s\sqrt{R+\omega}}{\sqrt{R-\omega}},
+ \qquad
+ u_-=\frac{1}{\sqrt{2R}}\binom{-s\sqrt{R-\omega}}{\sqrt{R+\omega}} .
+\end{equation}
+~~~
+
+At line 690 introduce the sum conditionally. Replace lines 697–699 by
+the second paragraph below.
+
+~~~latex
+Assuming completeness of the modes, one chiral zero mode for
+$\eta=-1$ and $m\ne0$, the spectral expansion reads
+
+The two real coefficient columns in Eq.~\eqref{eq:eigenv} are orthonormal
+and diagonalize the normal two-dimensional block.
+~~~
+
+Replace lines 768–775 by the following equations with the same
+eigenfunction and adjoint hypotheses as lines 762–766.
+
+~~~latex
+the following identities for constant real $m,\alpha$. Define
+\[
+ [D^\E_m,D^\E_n]=-iF^\E_{mn},\qquad
+ B=\frac{i}{4}\sum_{m,n}[\gamma^\E_m,\gamma^\E_n]F^\E_{mn}.
+\]
+On a common domain for the products we obtain
+\begin{align}
+ |\xi^\E|^2\psi^\E_\xi
+ &=\left(-\sum_j D^\E_j D^\E_j +m^2+B\right)\psi^\E_\xi,\\
+ 0&=\left(\sum_j D^\E_j D^\E_j-m^2+|\xi^\E|^2-B\right)\psi^\E_\xi .
+\end{align}
+~~~
+
+At line 781 state the additional asymptotic hypothesis. Replace the
+orthogonality argument starting at “As the solutions” on line 787
+through the end of that line by the second passage.
+
+~~~latex
+and provided the connection and curvature terms vanish asymptotically
+and derivatives have their plane-wave asymptotics, the eigenvalues satisfy
+
+Assuming a complete continuum mode expansion with orthogonalized
+degeneracies, we choose the following delta normalization
+~~~
+
+R-F001-95 correction by @philip-soerensen-physics | model: GPT-6.3-Astra | effort: max

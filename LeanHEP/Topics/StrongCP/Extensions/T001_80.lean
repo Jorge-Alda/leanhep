@@ -15,7 +15,32 @@ import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 /-!
 # T001-80: Measurability and local-boundedness regularity for real-charge cluster cancellation
 
-Source: `Ai:2024cnp` (`arXiv:2404.16026v2`), `cpconservation.tex:L606-L613` (`#EQ-10`, `#ASSUMP-05`).
+The integer approximation appears at `cpconservation.tex:606` in
+`Ai:2024cnp` (`arXiv:2404.16026v2`). Line 608 motivates exterior cancellation.
+The phase implication in lines 609–612 (`eq:ftheta`, `#EQ-10`) requires extra
+hypotheses. For example, the multiplicative weight f(x) = exp(x) has
+modulus greater than one at x = 1. Even a unit character on ℝ can be
+discontinuous, as shown by `Charges.discontinuous_example`.
+
+In a working copy, end line 608 after “from the fractions.” and replace
+lines 609–612 with the following sufficient conditions for the phase formula.
+
+```latex
+Let $G=\mathbb{Z}$ or $G=\mathbb{R}$ and let $f:G\to\mathbb{C}$
+satisfy $|f(x)|=1$ for every $x\in G$. For $G=\mathbb{R}$ assume
+also that $f$ is Lebesgue measurable. Then
+\begin{align}
+\label{eq:ftheta}
+  \bigl(\forall x,y\in G,\ f(x+y)=f(x)f(y)\bigr)
+  \Rightarrow \exists\theta\in\mathbb{R}\ \forall x\in G,\quad
+  f(x)=\mathrm{e}^{\mathrm{i}x\theta}.
+\end{align}
+```
+
+Multiplicativity and unit modulus give f(0) = 1. The finite cancellation
+test compares ratios only when both denominators are nonzero and permits
+an overall factor f(0). It leaves the order of limits in line 613 open.
+
 Extends `T001-73` (`ClusterCancellation.Charges`) and addresses the future work noted in `R001-73`.
 
 ## Summary of proved results
@@ -25,20 +50,21 @@ Extends `T001-73` (`ClusterCancellation.Charges`) and addresses the future work 
      `χ(x) = exp(z * x)` (`z : ℂ`).
    - `cancels_aemeasurable_classification`, `cancels_unit_aemeasurable_phase`: upgrades `T001-73`'s
      `ContinuousAt f 0` hypothesis to `AEMeasurable f volume`. Under `Cancels f`, one obtains
-     `f = 0` or `f(x) = f(0) exp(z x)` with complex `z`. Unit modulus (`ASSUMP-05`)
+     `f = 0` or `f(x) = f(0) exp(z x)` with complex `z`. The real-charge analogue of `ASSUMP-05`, namely `∀ x, ‖f x‖ = 1`,
      gives `f(x) = f(0) exp(i θ x)` with real `θ`.
 2. **Local boundedness and sufficient positive-measure conditions:**
    - `local_boundedness_insufficient_complex`: local (or even global) boundedness of `‖f‖` on
      nonempty intervals / positive-measure sets does NOT force continuity of complex `f : ℝ → ℂ`
-     (witnessed by `T001_73.discontinuous_example`, which has `‖f x‖ = 1` globally).
+     (witnessed by `Charges.discontinuous_example`, which has `‖f x‖ = 1` globally).
    - `cancels_locally_bounded_norm_exp`, `cancels_bounded_norm_exp_of_nullMeasurableSet`: for `Cancels f` with `f 0 ≠ 0`,
      an upper norm bound on a nonempty open interval or bounds `0 < m ≤ ‖f x‖ ≤ M` on a
      positive-measure Lebesgue-measurable set give the continuous exponential modulus `‖f x‖ = ‖f 0‖ * exp(α x)`.
-   - `cancels_real_locally_bounded_exp`: for real-valued characters (`(f x / f 0).im = 0`), local
-     boundedness on a nonempty open interval forces `f` itself to be continuous and `f 0 * exp(α x)`.
+   - `cancels_real_locally_bounded_exp`: assume `Cancels f`, `f 0 ≠ 0` and `(f x / f 0).im = 0`
+     for all x. An upper norm bound on a nonempty open interval gives continuous
+     `f(x) = f(0) exp(α x)` for real α.
    - `cancels_re_ge_pos_Ioo_exp`, `cancels_ball_exp_of_nullMeasurableSet`: for `Cancels f` with `f 0 ≠ 0`, a sector condition (`Re(f x / f 0) ≥ c₀ > 0` on a nonempty open interval, or `‖f x / f 0 - 1‖ ≤ c < 1/3`
      on a positive-measure Lebesgue-measurable set) gives full continuity and `f x = f 0 * exp(z * x)`
-     (and `f 0 * exp(i θ x)` under unit modulus).
+     for complex z. Under unit modulus, `Charges.unit_iff` then yields the phase form.
 3. **Explicit coupled `ℓ¹(ℤ)` infinite-support distinct-exterior witness:**
    - `coupled_infinite_support_witness`: for every scaled unit character `f(k) = c * r^k`
      (`c ≠ 0`, `‖r‖ = 1`), explicit strictly-positive full-support `ℓ¹(ℤ)` weights

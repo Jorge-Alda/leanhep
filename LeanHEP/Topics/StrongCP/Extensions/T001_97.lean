@@ -32,11 +32,17 @@ Formalizes the mathematical content of `ANOM-001-16` (`Ai:2020ptm`, arXiv:2001.0
    prove the exact nonvanishing condition `(n = 0 ∨ c ≠ 0) ∧ ∃ k : ℕ, (n : ℤ) - |d| = 2 * k`,
    for `c ≠ 0` classify every counterexample to the weaker condition `∃ k : ℕ, (n : ℤ) - d = 2 * k`
    as `d < -n ∧ 2 ∣ (n - d)` (with explicit counterexamples `(n, d) = (0, -2)` for all `c`,
-   `(1, -3)` for `n ≥ 1`, and `(1, 1)` for `c = 0`), and sum the formal Taylor series to
-   `besselISer d (2 * c * w)`.
+   `(1, -3)` for all `c`, and `(1, 1)` for `c = 0`), and sum the formal Taylor series to
+   `besselISer d (2 * c * w)`. Identifying this sum with `g d w` needs a separate
+   justification, such as the analyticity argument invoked at L1832.
 
 2. **Part 2 — Complex modified Bessel function `besselIC`, Stokes line `Re z = 0`, and
    truncated phase sums (`Ai:2020ptm#EQ-04`, `#ASSUMP-04`, `#LIMIT-02`, `#EQ-13`):**
+   In the cited L1193–1224 passage, EQ-04 is the display at L1193–1201 and
+   ASSUMP-04 is the regulator discussion at L1219–1224. LIMIT-02 refers to
+   the open-sector asymptotic at L1532–1535. The finite sums here test the
+   cancellation step in EQ-13 (L1908–1912) at fixed cutoff. They do not
+   evaluate the full correlator or condensates.
    Defining `besselIC d z = π⁻¹ ∫_0^π exp(z cos t) cos(d t) dt`, we prove agreement with
    `AnalyticInsertion.besselI` on `ℝ`, agreement with `besselISer` on all of `ℂ`, parity
    `besselIC (-d) z = besselIC d z` and `besselIC d (-z) = (-1)^|d| besselIC d z`, hence
@@ -55,6 +61,9 @@ Formalizes the mathematical content of `ANOM-001-16` (`Ai:2020ptm`, arXiv:2001.0
    vanish, and as nonzero real `x → 0`, `I₁(i x)` is eventually nonzero and `I₂(i x) / I₁(i x) → 0`.
    For every integer `d`, each fixed `s ∈ {±1}` and every `a > 2|d|`, there is an `x ∈ (a, a + 2π)`
    where `I_d(i x) = 0` and `I_{d+s}(i x) ≠ 0`.
+   The follow-up audit `R_F001_97.lean` checks the punctured limits. At any positive
+   zero `t` of `J_d`, the product `(x − t) r_{d,s}(i x)` tends to `−i` as real `x → t`
+   through `x ≠ t`. At the origin, `x I₀(i x) / I₁(i x)` tends to `−2i`.
    As `x → +∞`, we prove that `r_{d,s}(i x)` has neither a finite limit nor an infinite limit in norm
    (and `r_{d,s}(-i x)` has no finite limit). Finally, reusing `AnalyticInsertion.all_corrections`, we prove
    exact `x → +∞` limits of the finite truncated ratios `truncRatio1` (with `w = -e^{iθ}`) and
@@ -69,8 +78,9 @@ Formalizes the mathematical content of `ANOM-001-16` (`Ai:2020ptm`, arXiv:2001.0
    Under `η = diag(1, -1, -1, -1)`, `γ^5 = i γ^0 γ^1 γ^2 γ^3`, `γ_4^E = γ^0`, and
    `γ_j^E = -i γ^j` (`L478–485`, `L540`), we verify `γ_1^E γ_2^E γ_3^E γ_4^E = -γ^5` and
    `γ_4^E γ_1^E γ_2^E γ_3^E = +γ^5` (over any unital `ℂ`-algebra via `gammaE_prod_eq_neg_g5`,
-   including the explicit Weyl `4×4` matrix representation `weylGamma`), verify the non-Abelian
-   magnetic field index contraction
+   including the explicit Weyl `4×4` representation `weylGamma` in a rephased basis),
+   verify the non-Abelian
+   magnetic field index contraction with three color and three spatial components
    `(1/2) ε_{ijk} (∂_j A^a_k - ∂_k A^a_j - f^{abc} A^b_j A^c_k) = (∇ × A^a)_i - (1/2) f^{abc} (A^b × A^c)_i`
    with explicit `SU(2)` counterexamples comparing against readings of
    `-(1/2) f^{abc} (A^a × A^b)_i` (noting the `a = 0` vs `c = 2` index mismatch in `Tsum_ab`),
@@ -82,7 +92,19 @@ Formalizes the mathematical content of `ANOM-001-16` (`Ai:2020ptm`, arXiv:2001.0
 Note: `besselIC` uses the standard `AnalyticInsertion.besselI` cosine-integral normalization;
 no global `axiom`s or `sorry`s are used.
 
+Working-copy LaTeX for `CPlimits.tex` with the original spinor basis and index order.
+
+* At L542 the ordered product is
+  `\gamma^5=i\gamma^0\gamma^1\gamma^2\gamma^3=-\gamma^\E_1\gamma^\E_2\gamma^\E_3\gamma^\E_4`.
+* At L1827 use `n-|\Delta n|\in 2\mathbb{N}_0` for the allowed binomial indices.
+  Nonvanishing at positive order also requires `f_1(0)\ne0`.
+* At L2240 the last product in the magnetic field should read
+  `-\tfrac12 f^{abc}\vec A^b\times\vec A^c`.
+* At L2458 replace the numerator by `\slashed p+m e^{-i\alpha\gamma^5}`.
+  The product identity alone leaves the pole prescription open.
+
 Signed-By: @Jorge-Alda | model: gemini-4-helium | effort: xhigh
+R-F001-97 source comparison by @philip-soerensen-physics | model: GPT-6.3-Astra | effort: max
 -/
 
 namespace LeanHEP.Topics.StrongCP.Extensions.T001_97
@@ -1735,7 +1757,7 @@ lemma besselJ_ode (d : ℤ) {x : ℝ} (hx : x ≠ 0) :
   field_simp [hx] at h1 h2 ⊢
   linear_combination 2 * (d : ℝ) * hrec - x * h1 - x * h2
 
-/-- Non-vanishing of `J_d` at some positive point (proved from the power series near `0⁺`). -/
+/-- For every integer order, evaluating the power series at `x = 1` gives a positive argument where `J_d` is nonzero. -/
 lemma besselJ_exists_pos_ne_zero (d : ℤ) : ∃ x : ℝ, 0 < x ∧ besselJ d x ≠ 0 := by
   let n : ℕ := d.natAbs
   refine ⟨1, by norm_num, ?_⟩
@@ -3146,7 +3168,10 @@ def weylMat : Fin 4 → Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ
   | 2 => Matrix.fromBlocks 0 (-Complex.I • pauliMat 1) (-Complex.I • pauliMat 1) 0
   | 3 => Matrix.fromBlocks 0 (-Complex.I • pauliMat 2) (-Complex.I • pauliMat 2) 0
 
-/-- Explicit Weyl `4×4` matrix representation matching `CPlimits.tex` `L478–485` and `L540`. -/
+/-- Conjugating the Minkowski matrices from `CPlimits.tex` L478–487 and L540
+by `U = diag(I₂, i I₂)` gives `weylMat j = U γ_source^j U†`.
+The upper-right block of the time matrix changes from `I₂` to `−i I₂`.
+See `weyl_phase` in the follow-up audit `R_F001_97.lean`. -/
 def weylGamma : MinkowskiGamma (Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ) where
   g := weylMat
   anticomm := by
@@ -3207,7 +3232,7 @@ def weylGamma : MinkowskiGamma (Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ) 
     · have h := hsm 2 1; simp only [Fin.reduceEq, ↓reduceIte, zero_smul] at h; rw [h]; exact Matrix.fromBlocks_zero
     · have h := hsm 2 2; simp only [↓reduceIte] at h; rw [h]
 
-/-- In the explicit Weyl basis (`L478–485`, `L540`), `γ⁵ = diag(-I₂, I₂)` and
+/-- In the rephased Weyl basis of `weylGamma`, `γ⁵ = diag(-I₂, I₂)` and
 `γ_1^E γ_2^E γ_3^E γ_4^E = -γ⁵ ≠ γ⁵` (while `γ_4^E γ_1^E γ_2^E γ_3^E = +γ⁵` follows from
 `gammaE_prod_eq_neg_g5 weylGamma`). -/
 theorem weyl_gammaE_sign_witness :
@@ -3256,7 +3281,7 @@ def levicivita3 (i j k : Fin 3) : ℝ :=
 def cross3 (u v : Fin 3 → ℝ) (i : Fin 3) : ℝ :=
   ∑ j : Fin 3, ∑ k : Fin 3, levicivita3 i j k * u j * v k
 
-/-- Exact non-Abelian magnetic field index contraction (`CPlimits.tex` `L2240` corrected):
+/-- Exact non-Abelian magnetic field index contraction with three color and three spatial components (`CPlimits.tex` `L2240` corrected):
 `(1/2) ε_{ijk} (∂_j A^a_k - ∂_k A^a_j - f^{abc} A^b_j A^c_k) = (∇ × A^a)_i - (1/2) f^{abc} (A^b × A^c)_i`. -/
 theorem magField_eq_curl_sub_cross (f : Fin 3 → Fin 3 → Fin 3 → ℝ)
     (dA : Fin 3 → Fin 3 → Fin 3 → ℝ) (A : Fin 3 → Fin 3 → ℝ) (a i : Fin 3) :

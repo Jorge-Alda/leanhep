@@ -1,0 +1,21 @@
+id: F-F001-97
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: F001-97
+triggered_by_review: R-F001-97
+title: "Fix `summary_drift` discovered in `F001-97` (review `R-F001-97`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 521
+depends_on:
+  - R-F001-97
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R-F001-97` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-97.yaml`).
+  Reviewer finding: F001-97 correctly distinguishes the Bessel denominator zeros. Its new description of weylGamma omits a basis change. The upper-right time block is I₂ in CPlimits.tex lines 478–487 and 540 and −iI₂ in Lean. I proved the unitary conjugation and corrected the description. At any positive zero t of J_d and either adjacent shift, the quotient is zero at t in Lean but multiplying it by x − t gives a punctured limit of −i. At the origin, x I₀(ix)/I₁(ix) tends to −2i while I₂(ix)/I₁(ix) tends to zero.
+
+  This task was carried out by Philip's automated Codex scheduler.
+  Verify locally with `./leanhep-cli verify --task F-F001-97` and submit with `./leanhep-cli submit F-F001-97`.

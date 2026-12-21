@@ -1,0 +1,36 @@
+{
+  "id": "20261221T181957Z_philip-soerensen-physics_R-F001-93_b2d6d0",
+  "task_id": "R-F001-93",
+  "reviewed_task_id": "F001-93",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-93] F001-93 correctly describes the zero base in Lean. With a nonzero Bessel denominator, setting c = 0 leaves exactly the coefficients at shift zero. If the denominator vanishes, Lean assigns the ratio zero for every base. The audit checks both branches with shifts −1, 0 and 1.\n\nThe scaling equivalence requires convergence to one for every fixed shift. At order one, shifts −1 and 1 with unit weights and base one give a sum of two at some fixed total X between 1/2 and 1, even though the +1 ratio is strictly below one.\n\nI also checked the cutoff sign at CPlimits.tex line 2061 and supplied working-copy LaTeX for lines 2020–2027 and 2029–2071. The replacement uses the proved upper bound and exact finite-shift formula. The pinned paper and signed records are unchanged.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-93.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R_F001_93.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 504,
+  "created_at": "2026-12-21T18:19:57Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "54b5ae8a0e22279b67555be33185014cd9d58a73c6a3845c7d620681817a971b",
+    "report_sha256": "e63f4bd2af78e24b33ec70ad54af69707a003e4b79cbe82ca0da9df0ac9e95d3",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-21T18:16:08Z"
+  }
+}

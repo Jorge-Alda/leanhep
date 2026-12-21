@@ -9,51 +9,62 @@ import Mathlib.Analysis.Calculus.MeanValue
 /-!
 # T001-79: Joint `(N, β)` rotor scaling at non-integer twists beyond sub-cubic and constant cutoffs
 
-Source: `Ai:2024cnp` (`arXiv:2404.16026v2`), `reply_to_recents.tex:L84-L92` (`#DEF-02`, `#DEF-03`,
-`#CLAIM-03`). Extends `T001-72` (`RotorJointScaling`) in the cutoff regimes described below.
+The signed records cite lines 84–92 of `reply_to_recents.tex` in `Ai:2024cnp`
+(`arXiv:2404.16026v2`). The local and global definitions occupy lines 85–87 (`#DEF-02`)
+and 89–91 (`#DEF-03`). Line 92 discusses the order of limits (`#CLAIM-03`).
+This extends `T001-72` (`RotorJointScaling`) in the cutoff regimes described below.
 
-All theorems below concern the 1D quantum-rotor topological-charge model at `s = 0`, `m > 0`,
+The susceptibility limits below take `β → +∞` in the 1D quantum rotor at `s = 0`, `m > 0`,
 with window integral `χ_loc` on `[a, b]` (`a ≤ 0 ≤ b`). Four-dimensional Yang–Mills correlators
 and renormalization remain separate. On the singleton window `[0, 0]`, the local integral
-equals the contact term `c(m)` at every volume.
+equals the contact term `c(m)` at every volume. At a zero of the finite denominator,
+Lean assigns zero to both moment ratios by total division. In the limit statements,
+eventual nonvanishing allows zeros at individual positive volumes.
 
 ## Summary of proved results
 1. **Half-integer twist (`t = 1/2, s = 0`):**
    - `halfInt_even_denominator_pos`, `halfInt_odd_exists_denominator_zero`: even `N = 2M` has
-     `M₀ > 0` for all `β > 0`; odd `N = 2M + 1` has an exact finite-`β` zero `M₀ = 0`.
+     `Re M₀ > 0` for all `β > 0`. For each odd `N = 2M + 1` some `β > 0` gives `M₀ = 0`.
    - `halfInt_joint_slow_and_intermediate`, `halfInt_slow_nonSubcubic_witness`: removes
      `T001-72`'s sub-cubic hypothesis `(N³ + 1)/β → 0` for all `N(β)/√β → lam ∈ [0, ∞)`
      (`χ_glob → lam²`, `χ_loc → c(m)`, with witness `N(β) = ⌊β^{1/3}⌋`).
-   - For `N/√β → ∞` and `N/β → 0`, `halfInt_joint_fast_subthreshold` gives
+   - Under the sufficient conditions `N/√β → ∞` and `N/β → 0`,
+     `halfInt_joint_fast_subthreshold` gives
      `Re χ_glob → +∞` and `χ_loc → c(m)`.
    - If `N/β ≥ κ` eventually for some `κ > 1/(4πm)`, `halfInt_joint_fast_superthreshold`
      gives `cutoffVar/β → halfCoefficient m 0` and `Re χ_glob → -∞`. On a fixed window
      of positive length containing zero, `χ_loc → c(m) + (b - a) * halfCoefficient m 0 ≠ c(m)`.
-     The sharpness of this sufficient bound remains open. For example, when
+     These two theorems do not determine the sharp threshold. For example, when
      `N(β) = ⌊ρβ⌋` and `0 < ρ ≤ 1/(4πm)`, both fast theorems leave the susceptibilities
      undetermined. The cutoff has `N/√β → ∞` and `N/β → ρ` (see `R001_79`).
-2. **Unbounded non-integer cutoffs (`sin(πt) ≠ 0`, `N(β) → ∞`):**
+     For these linear floor paths and positive-length windows containing zero, see the
+     later result `LinearCut.linear_orders` in `T001_86.lean`.
+2. **Non-integer twists (`sin(πt) ≠ 0`)**
    - `joint_nonint_bounded_away_asymp`, `joint_nonint_slow_bounded_away`: unified bounded-away
      asymptotic `cutoffVar - lam² / sin²(πt(2N(β)+1)) → 0` for `N(β)/√β → lam`
      when `|sin(πt(2N(β)+1))| ≥ δ` eventually for some fixed `δ > 0`.
    - `cancelling_unbounded_joint`, `oddRat_cancelling_unbounded_joint`, `rat_nonCancelling_residue_joint`,
      `oddRat_third_unbounded_oscillation`: for odd-denominator rationals `t = p/q` (`q ≥ 3`),
-     unbounded cancelling cutoffs `N ≡ (q-1)/2 (mod q)` with `N/√β → lam` satisfy
+     cutoffs tending to infinity with `N ≡ (q-1)/2 (mod q)` eventually and
+     `N/√β → lam` finite satisfy
      `cutoffVar/β → zeroCoefficient m 0 t ≠ 0`, `‖χ_glob‖ → ∞`, and
      `χ_loc → c(m) + (b - a) * zeroCoefficient m 0 t ≠ c(m)` on windows of positive length
-     containing zero. On a fixed non-cancelling residue `r`, the respective limits are
+     containing zero. If instead `N ≡ r (mod q)` eventually, `sin(πt(2r+1)) ≠ 0` and
+     `N/√β → lam` finite, the limits of `χ_glob` and `χ_loc` are
      `lam² / sin²(πt(2r+1))` and `c(m)`. Along `N(β) = ⌊β^{1/3}⌋` at `t = 1/3`, `χ_glob`
      has no finite limit. The same holds for `χ_loc` on each fixed window with `a ≤ 0 ≤ b` and `a < b`.
-   - `evenRat_slow_unconditional`, `evenRat_quarter_vs_sixth_contrast`: even-denominator rationals
-     converge unconditionally in the slow regime `N/√β → 0`; on intermediate rays `lam > 0`,
+   - `evenRat_slow_unconditional`, `evenRat_quarter_vs_sixth_contrast`: rationals with even denominator
+     in lowest terms give `χ_glob → 0` and `χ_loc → c(m)` in the slow regime `N/√β → 0`.
+     On intermediate rays `lam > 0`,
      `t = 1/4` gives unconditional `χ_glob → 2 lam²`. At `t = 1/6` on the path
      `N(β) = ⌊lam √β⌋`, the global observable has subsequential limits `lam²` and `4 lam²`,
      and `χ_loc → c(m)`.
    - `irrational_slow_bounded_away`, `irrational_intermediate_oscillation`: irrational `t`
-     converges in slow bounded-away regimes and fails to converge for `χ_glob` along
+     gives `χ_glob → 0` and `χ_loc → c(m)` when `N/√β → 0` with the eventual uniform
+     sine bound above. The global observable has no finite limit along
      `N(β) = ⌊lam √β⌋` (`lam > 0`).
    - `nonHalfInt_fast_superthreshold`: for every non-half-integer twist (`|t - r| < 1/2`),
-     super-threshold fast cutoffs `N/β ≥ κ > |r - t|/(2πm)` recover `χ_glob → c(m)` and
+     an eventual bound `N/β ≥ κ` with `κ > |r - t|/(2πm)` gives `χ_glob → c(m)` and
      `χ_loc → c(m)`.
 
 - **Signed-By:** `@Jorge-Alda` | `model: gemini-4-neon` | `effort: high`
@@ -93,23 +104,24 @@ lemma abel_sum_range (u c : ℕ → ℝ) (B : ℤ → ℝ)
     rw [show (m : ℤ) + 1 - 1 = (m : ℤ) by ring] at hm
     rw [← hm]; ring
 
-/-- Real Dirichlet kernel `D_n(t) = sin(π t (2n + 1)) / sin(π t)`. -/
+/-- For `sin(π t) ≠ 0` this quotient is the Dirichlet kernel at natural cutoffs.
+At integer `t` the quotient is zero by total division, while the phase sum is `2N + 1`. -/
 def dirichletK (t : ℝ) (n : ℤ) : ℝ :=
   Real.sin (Real.pi * t * (2 * (n : ℝ) + 1)) / Real.sin (Real.pi * t)
 
-/-- Shifted Fejér antiderivative `Q_n(t) = -cos(2π t (n + 1)) / (2 sin²(π t))`. -/
+/-- For `sin(π t) ≠ 0`, shifted Fejér antiderivative `Q_n(t) = -cos(2π t (n + 1)) / (2 sin²(π t))`. -/
 def fejerQ (t : ℝ) (n : ℤ) : ℝ :=
   -Real.cos (2 * Real.pi * t * ((n : ℝ) + 1)) / (2 * Real.sin (Real.pi * t) ^ 2)
 
-/-- Second antiderivative `T_n(t) = -sin(π t (2n + 3)) / (4 sin³(π t))` for `Q_n(t)`. -/
+/-- For `sin(π t) ≠ 0`, second antiderivative `T_n(t) = -sin(π t (2n + 3)) / (4 sin³(π t))` for `Q_n(t)`. -/
 def fejerT (t : ℝ) (n : ℤ) : ℝ :=
   -Real.sin (Real.pi * t * (2 * (n : ℝ) + 3)) / (4 * Real.sin (Real.pi * t) ^ 3)
 
-/-- Antiderivative `B_n(t) = -cos(π t (2n + 1)) / (2 sin(π t))` for `sin(2π t n)`. -/
+/-- For `sin(π t) ≠ 0`, antiderivative `B_n(t) = -cos(π t (2n + 1)) / (2 sin(π t))` for `sin(2π t n)`. -/
 def sinKernelB (t : ℝ) (n : ℤ) : ℝ :=
   -Real.cos (Real.pi * t * (2 * (n : ℝ) + 1)) / (2 * Real.sin (Real.pi * t))
 
-/-- Antiderivative `R_n(t) = -sin(2π t (n + 1)) / (4 sin²(π t))` for `B_n(t)`. -/
+/-- For `sin(π t) ≠ 0`, antiderivative `R_n(t) = -sin(2π t (n + 1)) / (4 sin²(π t))` for `B_n(t)`. -/
 def sinKernelR (t : ℝ) (n : ℤ) : ℝ :=
   -Real.sin (2 * Real.pi * t * ((n : ℝ) + 1)) / (4 * Real.sin (Real.pi * t) ^ 2)
 
@@ -301,7 +313,7 @@ lemma cutoffMoment_s0_1_eq (N : ℕ) (m β t : ℝ) :
         rw [exp_sub_exp_neg_eq_two_I_sin]
     _ = _ := by push_cast; ring
 
-/-- First Abel summation for any real even sum `g(0) + ∑_{k=1}^N 2 g(k) cos(2π t k)`. -/
+/-- For `sin(π t) ≠ 0`, first Abel summation for any real even sum `g(0) + ∑_{k=1}^N 2 g(k) cos(2π t k)`. -/
 lemma even_cos_abel1 (t : ℝ) (ht : Real.sin (Real.pi * t) ≠ 0) (g : ℕ → ℝ) (N : ℕ) :
     g 0 + ∑ k ∈ Finset.range N, g (k + 1) * (2 * Real.cos (2 * Real.pi * t * ((k + 1 : ℕ) : ℝ))) =
       g N * dirichletK t (N : ℤ) +
@@ -335,7 +347,7 @@ lemma phaseWindowSum_eq_dirichletK (t : ℝ) (ht : Real.sin (Real.pi * t) ≠ 0)
   simp_rw [hg]
   simpa using even_cos_abel1 t ht (fun _ => 1) N
 
-/-- First Abel summation for the real sine sum `∑_{k=1}^N h(k) sin(2π t k)`. -/
+/-- For `sin(π t) ≠ 0`, first Abel summation for the real sine sum `∑_{k=1}^N h(k) sin(2π t k)`. -/
 lemma odd_sin_abel1 (t : ℝ) (ht : Real.sin (Real.pi * t) ≠ 0) (h : ℕ → ℝ) (N : ℕ) :
     ∑ k ∈ Finset.range N, h (k + 1) * Real.sin (2 * Real.pi * t * ((k + 1 : ℕ) : ℝ)) =
       (if N = 0 then 0 else
@@ -472,7 +484,7 @@ lemma hasDerivAt_g2_d1 (a x : ℝ) :
 lemma exp_neg_sq_le_one {a : ℝ} (ha : 0 ≤ a) (x : ℝ) : Real.exp (-a * x ^ 2) ≤ 1 :=
   Real.exp_le_one_iff.mpr (by nlinarith [sq_nonneg x])
 
-/-- Double Abel remainder bound for `g0`. -/
+/-- Double Abel remainder bound for `g0` when `sin(π t) ≠ 0` and `a ≥ 0`. -/
 lemma g0_abel_rem_bound (t : ℝ) (ht : Real.sin (Real.pi * t) ≠ 0) {a : ℝ} (ha : 0 ≤ a) (N : ℕ) :
     |∑ k ∈ Finset.range N, (g0 a k - g0 a (k + 1 : ℕ)) * dirichletK t (k : ℤ)| ≤
       (1 / (2 * Real.sin (Real.pi * t) ^ 2)) *
@@ -569,7 +581,7 @@ lemma g0_abel_rem_bound (t : ℝ) (ht : Real.sin (Real.pi * t) ≠ 0) {a : ℝ} 
             ((g0 a ((0 : ℕ) : ℝ) - g0 a ((0 + 1 : ℕ) : ℝ)) * fejerQ t (-1))]
       _ ≤ _ := by linarith
 
-/-- Double Abel remainder bound for `g2`. -/
+/-- Double Abel remainder bound for `g2` when `sin(π t) ≠ 0` and `a ≥ 0`. -/
 lemma g2_abel_rem_bound (t : ℝ) (ht : Real.sin (Real.pi * t) ≠ 0) {a : ℝ} (ha : 0 ≤ a) (N : ℕ) :
     |∑ k ∈ Finset.range N, (g2 a k - g2 a ((k + 1 : ℕ) : ℝ)) * dirichletK t (k : ℤ)| ≤
       (1 / (2 * Real.sin (Real.pi * t) ^ 2)) *
@@ -684,7 +696,7 @@ lemma g2_abel_rem_bound (t : ℝ) (ht : Real.sin (Real.pi * t) ≠ 0) {a : ℝ} 
             ((g2 a ((0 : ℕ) : ℝ) - g2 a ((0 + 1 : ℕ) : ℝ)) * fejerQ t (-1))]
       _ ≤ _ := by linarith
 
-/-- Double Abel remainder bound for `g1`. -/
+/-- Double Abel remainder bound for `g1` when `sin(π t) ≠ 0` and `a ≥ 0`. -/
 lemma g1_sin_abel_rem_bound (t : ℝ) (ht : Real.sin (Real.pi * t) ≠ 0) {a : ℝ} (ha : 0 ≤ a) (N : ℕ) :
     |∑ k ∈ Finset.range N, g1 a ((k + 1 : ℕ) : ℝ) * Real.sin (2 * Real.pi * t * ((k + 1 : ℕ) : ℝ)) -
       g1 a N * sinKernelB t (N : ℤ)| ≤
@@ -848,7 +860,7 @@ lemma g1_sin_abel_rem_bound (t : ℝ) (ht : Real.sin (Real.pi * t) ≠ 0) {a : �
             sinKernelB t ((k + 1 : ℕ) : ℤ)| := abs_add_le _ _
       _ ≤ _ := by linarith
 
-/-- **Leading `M₀^N` asymptotic at any non-integer twist (`sin(πt) ≠ 0`) along `N(β)/√β → lam ∈ [0, ∞)`.** -/
+/-- **Leading `M₀^N` asymptotic at `m > 0`, `sin(πt) ≠ 0` and `N(β)/√β → lam ∈ [0, ∞)`.** -/
 theorem moment0_asymp_nonint {m t lam : ℝ} (hm : 0 < m) (ht : Real.sin (Real.pi * t) ≠ 0)
     (N : ℝ → ℕ) (hN : Tendsto (fun β => (N β : ℝ) / Real.sqrt β) atTop (𝓝 lam)) :
     Tendsto (fun β => cutoffMoment (sectorWindow (N β)) 0 (2 * Real.pi * m / β) 0 t -
@@ -916,7 +928,7 @@ theorem moment0_asymp_nonint {m t lam : ℝ} (hm : 0 < m) (ht : Real.sin (Real.p
     mul_le_mul hNle (by nlinarith [sq_nonneg (α / β)]) (by positivity) (by positivity)
   linarith
 
-/-- **Leading `M₂^N / β` asymptotic at any non-integer twist (`sin(πt) ≠ 0`) along `N(β)/√β → lam ∈ [0, ∞)`.** -/
+/-- **Leading `M₂^N / β` asymptotic at `m > 0`, `sin(πt) ≠ 0` and `N(β)/√β → lam ∈ [0, ∞)`.** -/
 theorem moment2_asymp_nonint {m t lam : ℝ} (hm : 0 < m) (ht : Real.sin (Real.pi * t) ≠ 0)
     (N : ℝ → ℕ) (hN : Tendsto (fun β => (N β : ℝ) / Real.sqrt β) atTop (𝓝 lam)) :
     Tendsto (fun β => cutoffMoment (sectorWindow (N β)) 2 (2 * Real.pi * m / β) 0 t / (β : ℂ) -
@@ -1014,7 +1026,7 @@ theorem moment2_asymp_nonint {m t lam : ℝ} (hm : 0 < m) (ht : Real.sin (Real.p
     linarith
   linarith
 
-/-- **Leading `M₁^N / √β` asymptotic at any non-integer twist (`sin(πt) ≠ 0`) along `N(β)/√β → lam ∈ [0, ∞)`.** -/
+/-- **Leading `M₁^N / √β` asymptotic at `m > 0`, `sin(πt) ≠ 0` and `N(β)/√β → lam ∈ [0, ∞)`.** -/
 theorem moment1_asymp_nonint {m t lam : ℝ} (hm : 0 < m) (ht : Real.sin (Real.pi * t) ≠ 0)
     (N : ℝ → ℕ) (hN : Tendsto (fun β => (N β : ℝ) / Real.sqrt β) atTop (𝓝 lam)) :
     Tendsto (fun β => cutoffMoment (sectorWindow (N β)) 1 (2 * Real.pi * m / β) 0 t /
@@ -1098,7 +1110,8 @@ theorem moment1_asymp_nonint {m t lam : ℝ} (hm : 0 < m) (ht : Real.sin (Real.p
   have hC2 : 0 ≤ C2 := by positivity
   nlinarith
 
-/-- Helper: lower bound on `‖M₀^N‖` when `|sin(πt(2N(β)+1))| ≥ δ > 0`. -/
+/-- For `m > 0`, `sin(πt) ≠ 0` and a finite limit of `N/√β`, an eventual bound
+`|sin(πt(2N+1))| ≥ δ > 0` gives an eventual positive lower bound on `‖M₀^N‖`. -/
 lemma moment0_norm_ge_of_sin_ge {m t lam δ : ℝ} (hm : 0 < m)
     (ht : Real.sin (Real.pi * t) ≠ 0) (hδ : 0 < δ)
     (N : ℝ → ℕ) (hN : Tendsto (fun β => (N β : ℝ) / Real.sqrt β) atTop (𝓝 lam))
@@ -1132,7 +1145,7 @@ lemma moment0_norm_ge_of_sin_ge {m t lam δ : ℝ} (hm : 0 < m)
   linarith
 
 /-- **Unified bounded-away-from-zero joint asymptotic (`sin(πt) ≠ 0`, `N(β)/√β → lam ∈ [0, ∞)`):**
-Whenever `|sin(πt(2N(β)+1))| ≥ δ > 0` eventually, `M₀^N` is eventually nonzero and
+For `m > 0`, if `|sin(πt(2N(β)+1))| ≥ δ > 0` eventually, `M₀^N` is eventually nonzero and
 `cutoffVar (sectorWindow (N β)) m 0 t β - (lam² / sin²(πt(2N(β)+1)) : ℂ) → 0`. -/
 theorem joint_nonint_bounded_away_asymp {m t lam δ : ℝ} (hm : 0 < m)
     (ht : Real.sin (Real.pi * t) ≠ 0) (hδ : 0 < δ)
@@ -1332,7 +1345,8 @@ theorem joint_nonint_bounded_away_asymp {m t lam δ : ℝ} (hm : 0 < m)
     · field_simp [hβC, hsC, hM]; rw [hsq]; ring
   rw [hvar, ← htrig]; push_cast; ring
 
-/-- Corollary: slow regime `N(β)/√β → 0` with `|sin(πt(2N(β)+1))| ≥ δ > 0`. -/
+/-- For `m > 0`, `sin(πt) ≠ 0` and `a ≤ 0 ≤ b`, take `N/√β → 0` with
+`|sin(πt(2N+1))| ≥ δ > 0` eventually. Then `M₀^N ≠ 0` eventually, `χ_glob → 0` and `χ_loc → c(m)`. -/
 theorem joint_nonint_slow_bounded_away {m t δ : ℝ} (hm : 0 < m)
     (ht : Real.sin (Real.pi * t) ≠ 0) (hδ : 0 < δ)
     (N : ℝ → ℕ) (hN : Tendsto (fun β => (N β : ℝ) / Real.sqrt β) atTop (𝓝 0))
@@ -1444,7 +1458,7 @@ lemma full_moment0_s0_pos {m β : ℝ} (hm : 0 < m) (hβ : 0 < β) (t : ℝ) (r 
     nlinarith
   exact hsum.le_tsum r (fun _ _ => (Real.exp_pos _).le)
 
-/-- Alternating positive decreasing series bounds: `0 ≤ ∑' n, (-1)^n u n ≤ u 0`. -/
+/-- For summable, nonnegative, nonincreasing `u`, we have `0 ≤ ∑' n, (-1)^n u n ≤ u 0`. -/
 lemma tsum_alternating_nonneg_le {u : ℕ → ℝ} (hu_pos : ∀ n, 0 ≤ u n)
     (hu_anti : Antitone u) (hsum : Summable u) :
     0 ≤ (∑' n : ℕ, (-1 : ℝ) ^ n * u n) ∧ (∑' n : ℕ, (-1 : ℝ) ^ n * u n) ≤ u 0 := by
@@ -1582,7 +1596,8 @@ theorem halfInt_even_denominator_pos (M : ℕ) {m β : ℝ} (hm : 0 < m) (hβ : 
     linarith
   exact ⟨hpos, fun hz => by rw [hz, Complex.zero_re] at hpos; linarith⟩
 
-/-- **Exact denominator zeros at every odd cutoff `N = 2M + 1` for `t = 1/2, s = 0`.** -/
+/-- For `m > 0` and each odd cutoff at `t = 1/2, s = 0`, some `β > 0` gives a zero
+denominator. The variance at that volume is zero by total division. -/
 theorem halfInt_odd_exists_denominator_zero (M : ℕ) {m : ℝ} (hm : 0 < m) :
     ∃ β_star : ℝ, 0 < β_star ∧
       cutoffMoment (sectorWindow (2 * M + 1)) 0 (2 * Real.pi * m / β_star) 0 (1 / 2) = 0 ∧
@@ -1677,7 +1692,8 @@ theorem halfInt_odd_exists_denominator_zero (M : ℕ) {m : ℝ} (hm : 0 < m) :
   unfold cutoffVar normVar
   rw [hM0]; simp
 
-/-- **All slow and intermediate rays (`N(β)/√β → lam ∈ [0, ∞)`) at `t = 1/2, s = 0`.** -/
+/-- At `t = 1/2, s = 0`, fix `m > 0` and `a ≤ 0 ≤ b`. If `N/√β → lam` is finite, the
+denominator is eventually nonzero, `χ_glob → lam²` and `χ_loc → c(m)`. -/
 theorem halfInt_joint_slow_and_intermediate {m lam : ℝ} (hm : 0 < m)
     (N : ℝ → ℕ) (hN : Tendsto (fun β => (N β : ℝ) / Real.sqrt β) atTop (𝓝 lam))
     {a b : ℝ} (ha : a ≤ 0) (hb : 0 ≤ b) :
@@ -1708,7 +1724,8 @@ theorem halfInt_joint_slow_and_intermediate {m lam : ℝ} (hm : 0 < m)
     exact h2.congr fun β => sub_add_cancel _ _
   exact ⟨hne, globalSusc_tendsto _ hv, localWindow_tendsto _ (scaled_tendsto_zero hv) ha hb⟩
 
-/-- **Concrete slow-but-not-subcubic witness at `t = 1/2, s = 0` (`N(β) = ⌊β^{1/3}⌋`).** -/
+/-- At `m > 0, t = 1/2, s = 0` with `a ≤ 0 ≤ b`, the cutoff `N = ⌊β^{1/3}⌋` gives
+`N/√β → 0` and `(N³+1)/β → 1`. -/
 theorem halfInt_slow_nonSubcubic_witness {m : ℝ} (hm : 0 < m)
     {a b : ℝ} (ha : a ≤ 0) (hb : 0 ≤ b) :
     let N : ℝ → ℕ := fun β => Nat.floor (β ^ ((1 : ℝ) / 3))
@@ -1851,7 +1868,7 @@ lemma halfInt_m0_eq_image {m β : ℝ} (hm : 0 < m) (hβ : 0 < β) :
         exact tsum_congr hterm
     _ = _ := by rw [Complex.ofReal_mul, ← mul_assoc]
 
-/-- Helper: upper bound on full `moment 0` and `moment 2` at `t = 1/2, s = 0`. -/
+/-- Eventual norm bounds for full moments zero and two at `m > 0, t = 1/2, s = 0`. -/
 lemma halfInt_full_moments_ub {m : ℝ} (hm : 0 < m) :
     (∀ᶠ β in atTop,
       ‖moment 0 m β 0 (1 / 2)‖ ≤ 4 * Real.sqrt (β / (2 * Real.pi * m)) * Real.exp (-β / (8 * m))) ∧
@@ -1915,7 +1932,8 @@ lemma halfInt_full_moments_ub {m : ℝ} (hm : 0 < m) :
     rw [div_lt_iff₀ hden_pos] at hle
     linarith
 
-/-- Helper: alternating tail inequalities for `t = 1/2` when `N ≥ 5`, `a (2N+3) ≤ 1`, and `a N² ≥ 4`. -/
+/-- For `m > 0` and `β > 0`, put `a = 2π²m/β`. The alternating tails at half twist
+satisfy these bounds under `N ≥ 9`, `a (2N+3) ≤ 1` and `a N² ≥ 4`. -/
 lemma halfInt_subthreshold_tail_ineqs {m β : ℝ} {N : ℕ} (hm : 0 < m) (hβ : 0 < β)
     (hN9 : 9 ≤ N) (hsm : (2 * Real.pi ^ 2 * m / β) * (2 * (N : ℝ) + 3) ≤ 1)
     (hfb : 4 ≤ (2 * Real.pi ^ 2 * m / β) * (N : ℝ) ^ 2) :
@@ -2087,9 +2105,8 @@ lemma halfInt_subthreshold_tail_ineqs {m β : ℝ} {N : ℕ} (hm : 0 < m) (hβ :
   · rw [hT2_eq]; simpa only [Nat.add_zero, Nat.cast_add, Nat.cast_one] using hT2_b.2
 
 set_option maxHeartbeats 400000 in
-/-- **Sub-threshold fast cutoffs at `t = 1/2, s = 0` (`N(β)/√β → +∞` and `N(β)/β → 0`):**
-The cutoff boundary tail dominates the Poisson-dual full sum: `M₀^N` is eventually nonzero,
-`Re χ_glob → +∞` (opposite in sign to the full-sum `-∞` divergence!), while `χ_loc([a, b]) → c(m)`. -/
+/-- At `t = 1/2, s = 0`, fix `m > 0` and `a ≤ 0 ≤ b`. If `N/√β → +∞` and `N/β → 0`,
+the denominator is eventually nonzero, `Re χ_glob → +∞` and `χ_loc → c(m)`. -/
 theorem halfInt_joint_fast_subthreshold {m : ℝ} (hm : 0 < m) (N : ℝ → ℕ)
     (hfast : Tendsto (fun β => (N β : ℝ) / Real.sqrt β) atTop atTop)
     (hsub : Tendsto (fun β => (N β : ℝ) / β) atTop (𝓝 0))
@@ -2365,7 +2382,7 @@ theorem halfInt_joint_fast_subthreshold {m : ℝ} (hm : 0 < m) (N : ℝ → ℕ)
 
 /-! ## Section 4: Super-Threshold Fast Cutoffs (`N(β)/β ≥ κ > |r - t| / (2πm)`) -/
 
-/-- Norm bound on the cutoff tail `‖moment j - cutoffMoment (sectorWindow N) j‖` at `s = 0`. -/
+/-- Norm bound on the moment tail beyond the symmetric cutoff for `s = 0, m > 0, β > 0`. -/
 lemma cutoff_tail_norm_le (j N : ℕ) {m β : ℝ} (hm : 0 < m) (hβ : 0 < β) (t : ℝ) :
     ‖moment j m β 0 t - cutoffMoment (sectorWindow N) j (2 * Real.pi * m / β) 0 t‖ ≤
       2 * ∑' n : ℕ, ((N + 1 + n : ℕ) : ℝ) ^ j * gaussW m β ((N + 1 + n : ℕ) : ℤ) := by
@@ -2417,7 +2434,7 @@ lemma cutoff_tail_norm_le (j N : ℕ) {m β : ℝ} (hm : 0 < m) (hβ : 0 < β) (
   rw [hcast, Int.cast_natCast, abs_of_nonneg (Nat.cast_nonneg _)]
   ring_nf; exact le_rfl
 
-/-- Geometric majorant for Gaussian tails when `c_step ≤ 2 a N`. -/
+/-- Geometric majorant for Gaussian tails when `a > 0` and `0 < c_step ≤ 2 a N`. -/
 lemma geom_tail_bound (j N : ℕ) {a c_step : ℝ} (ha : 0 < a) (hc : 0 < c_step)
     (hstep : c_step ≤ 2 * a * (N : ℝ)) :
     ∑' n : ℕ, ((N + 1 + n : ℕ) : ℝ) ^ j * Real.exp (-a * ((N + 1 + n : ℕ) : ℝ) ^ 2) ≤
@@ -2628,10 +2645,9 @@ theorem superthreshold_tail_ratio_tendsto_zero {m t κ : ℝ} {r : ℤ} (hm : 0 
           (by positivity)) hC_nn
         nlinarith
 
-/-- **Super-threshold fast cutoffs at `t = 1/2, s = 0` (`N(β)/β ≥ κ > 1/(4πm)`):**
-The Poisson-dual full sum dominates the cutoff tail, recovering the sectors-first divergence
-`Re χ_glob → -∞`. For `a ≤ 0 ≤ b` and `a < b`,
-`χ_loc([a, b]) → c(m) + (b - a) * halfCoefficient m 0 ≠ c(m)`. -/
+/-- At `t = 1/2, s = 0` fix `m > 0` and `a ≤ 0 ≤ b` with `a < b`. If `N/β ≥ κ` eventually
+for a fixed `κ > 1/(4πm)`, the denominator is eventually nonzero, `cutoffVar/β → halfCoefficient m 0`,
+`Re χ_glob → -∞` and `χ_loc → c(m) + (b - a) * halfCoefficient m 0 ≠ c(m)`. -/
 theorem halfInt_joint_fast_superthreshold {m κ : ℝ} (hm : 0 < m)
     (hκ : 1 / (4 * Real.pi * m) < κ) (N : ℝ → ℕ)
     (hN : ∀ᶠ β in atTop, κ ≤ (N β : ℝ) / β)
@@ -2752,8 +2768,8 @@ theorem halfInt_joint_fast_superthreshold {m κ : ℝ} (hm : 0 < m)
     · exact sumFirst_half_coefficient_ne_zero m 0 hm (by norm_num) hhc
   exact ⟨hM0_ne, hscaled, hglob_bot, hloc, hne⟩
 
-/-- Linear growth bound `‖moment 1 m β 0 t / moment 0 m β 0 t‖ ≤ C * β` off half-integers,
-derived by differentiating `theta_transform_centered` once at `z = t`. -/
+/-- For `m > 0` and `|t - r| < 1/2` with integer `r`, some `C > 0` gives the eventual bound
+`‖moment 1 m β 0 t / moment 0 m β 0 t‖ ≤ C * β`. -/
 lemma moment1_div_moment0_bound {m t : ℝ} {r : ℤ} (hm : 0 < m) (ht : |t - (r : ℝ)| < 1 / 2) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ β in atTop,
       ‖moment 1 m β 0 t / moment 0 m β 0 t‖ ≤ C * β := by
@@ -2862,10 +2878,9 @@ lemma moment1_div_moment0_bound {m t : ℝ} {r : ℤ} (hm : 0 < m) (ht : |t - (r
       ≤ 1 / a * (|(r : ℝ) - t| + 1) := mul_le_mul_of_nonneg_left hsum_le (by positivity)
     _ = (|(r : ℝ) - t| + 1) / (2 * Real.pi * m) * β := by dsimp only [a]; field_simp [hβ.ne']
 
-/-- **Universal super-threshold fast cutoffs off half-integers (`|t - r| < 1/2`, `N(β)/β ≥ κ > |r-t|/(2πm)`):**
-Applies to ALL odd-denominator rationals, ALL even-denominator rationals with `q ≥ 4`, AND ALL
-irrational twists! Every residue-class oscillation and cancelling-cutoff divergence is erased,
-recovering `χ_glob → c(m)` and `χ_loc([a, b]) → c(m)`. -/
+/-- Fix `m > 0`, `a ≤ 0 ≤ b` and an integer `r` with `|t - r| < 1/2`. If `N/β ≥ κ`
+eventually for a fixed `κ > |r-t|/(2πm)` at zero shift, the denominator is eventually
+nonzero and both susceptibilities tend to `c(m)`. -/
 theorem nonHalfInt_fast_superthreshold {m t κ : ℝ} {r : ℤ} (hm : 0 < m)
     (ht : |t - (r : ℝ)| < 1 / 2) (hκ : |(r : ℝ) - t| / (2 * Real.pi * m) < κ)
     (N : ℝ → ℕ) (hN : ∀ᶠ β in atTop, κ ≤ (N β : ℝ) / β)
@@ -3157,7 +3172,7 @@ lemma cos_pi_mul_ne_zero_of_sin_odd_eq_zero {t : ℝ} {N : ℕ}
   have hpow_ne : (-1 : ℝ) ^ N ≠ 0 := pow_ne_zero N (by norm_num)
   exact (mul_ne_zero hpow_ne hs_ne) hN.symm
 
-/-- Triple Abel summation bound for the `g0` remainder when `N = m + 2 ≥ 2`. -/
+/-- Triple Abel summation bound for the `g0` remainder when `N = m + 2 ≥ 2`, `a ≥ 0` and `sin(π t) ≠ 0`. -/
 lemma g0_abel_rem_triple_bound (t : ℝ) (ht : Real.sin (Real.pi * t) ≠ 0) {a : ℝ} (ha : 0 ≤ a)
     (m : ℕ) :
     |∑ k ∈ Finset.range (m + 2),
@@ -3283,7 +3298,8 @@ lemma g0_abel_rem_triple_bound (t : ℝ) (ht : Real.sin (Real.pi * t) ≠ 0) {a 
   have h3 := abs_sub (d2 m * fejerT t (m : ℤ)) (d2 0 * fejerT t (-1))
   linarith
 
-/-- Leading `M₁^N / N` asymptotic whenever `N(β) → ∞` and `N(β)/√β → lam ∈ [0, ∞)` (works for `lam = 0`!). -/
+/-- Leading term of `M₁^N / N` for `m > 0`, `sin(πt) ≠ 0`, `N → ∞`
+and a finite limit of `N/√β`, including zero. -/
 lemma moment1_div_N_asymp_nonint {m t lam : ℝ} (hm : 0 < m) (ht : Real.sin (Real.pi * t) ≠ 0)
     (N : ℝ → ℕ) (hN_inf : Tendsto N atTop atTop)
     (hN : Tendsto (fun β => (N β : ℝ) / Real.sqrt β) atTop (𝓝 lam)) :
@@ -3408,12 +3424,10 @@ lemma moment1_div_N_asymp_nonint {m t lam : ℝ} (hm : 0 < m) (ht : Real.sin (Re
   field_simp [hNpos.ne']
 
 set_option maxHeartbeats 400000 in
-/-- **Cancelling-residue unbounded joint scaling (`sin(πt(2N(β)+1)) = 0`, `N(β) → ∞`, `N(β)/√β → lam`):**
-For ANY non-integer twist (`sin(πt) ≠ 0`) and ANY unbounded cutoff sequence staying in the
-cancelling Dirichlet-kernel locus (`sin(πt(2N(β)+1)) = 0`) with `N(β)/√β → lam ∈ [0, ∞)`:
-1. `M₀^N ≠ 0` eventually (triple Abel summation yields a strictly nonzero `O(N/β)` denominator);
-2. `cutoffVar / β → zeroCoefficient m 0 t = tan²(πt) / (4π⁴m²) ≠ 0` (independent of `lam`!);
-3. `‖χ_glob‖ → ∞` and `χ_loc([a, b]) → c(m) + (b - a) * zeroCoefficient m 0 t ≠ c(m)` for `a ≠ b`. -/
+/-- Fix `m > 0`, `sin(πt) ≠ 0` and `a ≤ 0 ≤ b` with `a < b`. Suppose `N → ∞`, `N/√β`
+has a finite limit and `sin(πt(2N+1)) = 0` eventually. Then `M₀^N ≠ 0` eventually,
+`cutoffVar / β → zeroCoefficient m 0 t = tan²(πt) / (4π⁴m²) ≠ 0`, `‖χ_glob‖ → ∞`
+and `χ_loc → c(m) + (b - a) * zeroCoefficient m 0 t ≠ c(m)`. -/
 theorem cancelling_unbounded_joint {m t lam : ℝ} (hm : 0 < m)
     (ht : Real.sin (Real.pi * t) ≠ 0)
     (N : ℝ → ℕ) (hN_inf : Tendsto N atTop atTop)
@@ -3855,8 +3869,8 @@ theorem cancelling_unbounded_joint {m t lam : ℝ} (hm : 0 < m)
   exact ⟨hM0_ne, hscaled, hzc_ne, hglob_inf, hloc, hne⟩
 
 /-- **Odd-denominator rational cancelling residue class (`N(β) % q = (q - 1) / 2`, `N(β) → ∞`):**
-For any odd `q ≥ 3`, `t = p / q` with `sin(π t) ≠ 0`, and any unbounded cutoff `N(β) → ∞`
-with `N(β)/√β → lam ∈ [0, ∞)` staying in the cancelling class `N(β) % q = (q - 1) / 2`,
+For `m > 0`, odd `q ≥ 3`, `t = p / q` with `sin(π t) ≠ 0`, and any unbounded cutoff `N(β) → ∞`
+with `N(β)/√β → lam ∈ [0, ∞)` eventually in the cancelling class `N(β) % q = (q - 1) / 2`,
 `cutoffVar / β → zeroCoefficient m 0 t ≠ 0`, `‖χ_glob‖ → ∞`, and, for `a ≤ 0 ≤ b` and `a < b`,
 `χ_loc → c(m) + (b - a) * zeroCoefficient m 0 t ≠ c(m)`. -/
 theorem oddRat_cancelling_unbounded_joint {m lam : ℝ} {p : ℤ} {q : ℕ} (hm : 0 < m)
@@ -3898,9 +3912,9 @@ theorem oddRat_cancelling_unbounded_joint {m lam : ℝ} {p : ℤ} {q : ℕ} (hm 
     exact Real.sin_int_mul_pi j
   exact cancelling_unbounded_joint hm ht N hN_inf hN hcancel ha hb hab
 
-/-- **Rational non-cancelling residue class (`N(β) % q = r` with `sin(πt(2r+1)) ≠ 0`):**
-Along any fixed non-cancelling residue class `r mod q` with `N(β)/√β → lam ∈ [0, ∞)`,
-`M₀^N ≠ 0`, `χ_glob → lam² / sin²(πt(2r + 1))`, and `χ_loc([a, b]) → c(m)`. -/
+/-- Fix `m > 0`, `a ≤ 0 ≤ b` and `t = p/q` with `q > 0`, `sin(πt) ≠ 0` and
+`sin(πt(2r+1)) ≠ 0`. If `N % q = r` eventually and `N/√β → lam` is finite,
+`M₀^N ≠ 0` eventually, `χ_glob → lam² / sin²(πt(2r + 1))` and `χ_loc → c(m)`. -/
 theorem rat_nonCancelling_residue_joint {m lam : ℝ} {p : ℤ} {q r : ℕ} (hm : 0 < m)
     (hq : 0 < q) (ht : Real.sin (Real.pi * ((p : ℝ) / q)) ≠ 0)
     (hr : Real.sin (Real.pi * ((p : ℝ) / q) * (2 * (r : ℝ) + 1)) ≠ 0)
@@ -3943,10 +3957,9 @@ theorem rat_nonCancelling_residue_joint {m lam : ℝ} {p : ℤ} {q r : ℕ} (hm 
     filter_upwards [hsin_eq] with β h; rw [h, sub_add_cancel]
   exact ⟨hne, globalSusc_tendsto _ hvar, localWindow_tendsto _ (scaled_tendsto_zero hvar) ha hb⟩
 
-/-- **Unbounded oscillation at `t = 1/3` along `N(β) = ⌊β^{1/3}⌋`:**
-Along the smooth unbounded slow cutoff `N(β) = ⌊β^{1/3}⌋` (with `N(β) → ∞` and `N(β)/√β → 0`),
-switching between `N ≡ 0 mod 3` and `N ≡ 1 mod 3` causes BOTH `χ_glob` AND `χ_loc([a, b])` (for `a < b`)
-to fail to converge as `β → ∞`. -/
+/-- At `m > 0, t = 1/3` and `a ≤ 0 ≤ b` with `a < b`, take the step function
+`N(β) = ⌊β^{1/3}⌋`. Then `N → ∞` and `N/√β → 0`. The residues 0 and 1 modulo 3
+preclude a finite limit for either susceptibility. -/
 theorem oddRat_third_unbounded_oscillation {m a b : ℝ} (hm : 0 < m)
     (ha : a ≤ 0) (hb : 0 ≤ b) (hab : a < b) :
     let N : ℝ → ℕ := fun β => Nat.floor (β ^ (1 / 3 : ℝ))
@@ -4052,8 +4065,8 @@ theorem oddRat_third_unbounded_oscillation {m a b : ℝ} (hm : 0 < m)
     have h2 := tendsto_nhds_unique (hL.comp hv_inf) hv_loc
     exact hne (h2.symm.trans h1)
 
-/-- For any even `q ≥ 2` and coprime `p`, `sin(π (p/q) (2n + 1))` never vanishes and is
-uniformly bounded below across all `n : ℕ`. -/
+/-- For even `q ≥ 2` and coprime `p`, some `δ > 0` satisfies
+`|sin(π (p/q) (2n + 1))| ≥ δ` for every `n : ℕ`. In particular, `sin(π (p/q)) ≠ 0`. -/
 lemma evenRat_sin_odd_uniform_lower {p : ℤ} {q : ℕ} (hq_even : Even q) (hq2 : 2 ≤ q)
     (hcop : Nat.Coprime p.natAbs q) :
     Real.sin (Real.pi * ((p : ℝ) / q)) ≠ 0 ∧
@@ -4118,10 +4131,8 @@ lemma evenRat_sin_odd_uniform_lower {p : ℤ} {q : ℕ} (hq_even : Even q) (hq2 
   rw [hmod_eq]
   exact hr0_min (n % q) (Finset.mem_range.mpr (Nat.mod_lt n hq_pos))
 
-/-- **Even-denominator rational unconditional slow convergence (`q ≥ 2` even, `gcd(|p|, q) = 1`):**
-Because no residue class `N mod q` annihilates `sin(π (p/q) (2N + 1))`, ANY cutoff `N(β)`
-(even unbounded and jumping arbitrarily across residue classes) with `N(β)/√β → 0` satisfies
-`M₀^N ≠ 0`, `χ_glob → 0`, and `χ_loc([a, b]) → c(m)`. -/
+/-- For `m > 0`, `a ≤ 0 ≤ b` and `t = p/q` in lowest terms with even `q ≥ 2`, every
+cutoff with `N/√β → 0` gives eventual `M₀^N ≠ 0`, `χ_glob → 0` and `χ_loc → c(m)`. -/
 theorem evenRat_slow_unconditional {m : ℝ} {p : ℤ} {q : ℕ} (hm : 0 < m)
     (hq_even : Even q) (hq2 : 2 ≤ q) (hcop : Nat.Coprime p.natAbs q)
     (N : ℝ → ℕ) (hN : Tendsto (fun β => (N β : ℝ) / Real.sqrt β) atTop (𝓝 0))
@@ -4135,11 +4146,10 @@ theorem evenRat_slow_unconditional {m : ℝ} {p : ℤ} {q : ℕ} (hm : 0 < m)
   obtain ⟨ht, δ, hδ, hge⟩ := evenRat_sin_odd_uniform_lower hq_even hq2 hcop
   exact joint_nonint_slow_bounded_away hm ht hδ N hN (Eventually.of_forall fun β => hge (N β)) ha hb
 
-/-- **Even-denominator intermediate-ray contrast (`t = 1/4` vs `t = 1/6`, `lam > 0`):**
-1. At `t = 1/4`, `sin²(π (1/4) (2N + 1)) = 1/2` for EVERY `N : ℕ`, so along ANY cutoff with
-   `N(β)/√β → lam`, `χ_glob → 2 lam²` unconditionally (independent of `N mod 4`) and `χ_loc → c(m)`.
-2. At `t = 1/6`, along `N(β) = ⌊lam √β⌋`, `χ_loc → c(m)` while `χ_glob` oscillates between
-   `4 lam²` (`N ≡ 0 mod 3`) and `lam²` (`N ≡ 1 mod 3`) and therefore fails to converge. -/
+/-- Fix `m > 0`, `lam > 0` and `a ≤ 0 ≤ b`. At `t = 1/4`, every cutoff with
+`N/√β → lam` gives eventual nonvanishing, `χ_glob → 2 lam²` and `χ_loc → c(m)`.
+At `t = 1/6` and `N(β) = ⌊lam √β⌋`, the local limit is `c(m)` while the global observable
+has no finite limit. The proof uses subsequences with `N = 6k` and `N = 6k+1`. -/
 theorem evenRat_quarter_vs_sixth_contrast {m lam a b : ℝ} (hm : 0 < m) (hlam : 0 < lam)
     (ha : a ≤ 0) (hb : 0 ≤ b) :
     (∀ N : ℝ → ℕ, Tendsto (fun β => (N β : ℝ) / Real.sqrt β) atTop (𝓝 lam) →
@@ -4322,9 +4332,8 @@ lemma irrational_sin_nat_mul_pi_ne_zero {t : ℝ} (ht : Irrational t) {k : ℕ} 
     exact (eq_div_iff hk_ne).mpr (by linarith)
   exact ht ⟨(j : ℚ) / (k : ℚ), ht_eq.symm⟩
 
-/-- **Irrational twist slow bounded-away regime:**
-For any `Irrational t`, any cutoff with `N(β)/√β → 0` staying bounded away from Dirichlet zeros
-(`|sin(π t (2N(β)+1))| ≥ δ > 0`) satisfies `M₀^N ≠ 0`, `χ_glob → 0`, and `χ_loc([a, b]) → c(m)`. -/
+/-- Fix irrational `t`, `m > 0` and `a ≤ 0 ≤ b`. With `N/√β → 0` and
+`|sin(πt(2N+1))| ≥ δ > 0` eventually, `M₀^N ≠ 0` eventually, `χ_glob → 0` and `χ_loc → c(m)`. -/
 theorem irrational_slow_bounded_away {m t δ : ℝ} (hm : 0 < m) (ht : Irrational t) (hδ : 0 < δ)
     (N : ℝ → ℕ) (hN : Tendsto (fun β => (N β : ℝ) / Real.sqrt β) atTop (𝓝 0))
     (hsin : ∀ᶠ β in atTop, δ ≤ |Real.sin (Real.pi * t * (2 * (N β : ℝ) + 1))|)
@@ -4340,9 +4349,8 @@ theorem irrational_slow_bounded_away {m t δ : ℝ} (hm : 0 < m) (ht : Irrationa
   exact joint_nonint_slow_bounded_away hm hs hδ N hN hsin ha hb
 
 set_option maxHeartbeats 400000 in
-/-- **Irrational twist intermediate-ray non-convergence (`N(β) = ⌊lam √β⌋`, `lam > 0`):**
-For EVERY `Irrational t` and EVERY `lam > 0`, along `N(β) = ⌊lam √β⌋` (`N(β) → ∞`, `N(β)/√β → lam`),
-the global susceptibility `χ_glob` does NOT converge to any finite limit `L : ℂ` as `β → ∞`. -/
+/-- For irrational `t`, `m > 0` and `lam > 0`, the cutoff `N = ⌊lam √β⌋` tends to
+infinity with `N/√β → lam`. The global observable has no finite complex limit. -/
 theorem irrational_intermediate_oscillation {m t lam : ℝ} (hm : 0 < m)
     (ht : Irrational t) (hlam : 0 < lam) :
     let N : ℝ → ℕ := fun β => Nat.floor (lam * Real.sqrt β)

@@ -1,0 +1,36 @@
+{
+  "id": "20261221T171739Z_philip-soerensen-physics_R-F001-80_f82d58",
+  "task_id": "R-F001-80",
+  "reviewed_task_id": "F001-80",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-80] F001-80 resolves the measurability gap. Under finite real-charge cancellation, a Lebesgue-measurable f is zero or continuous with f(x) = f(0) exp(z x) for complex z. Unit modulus gives a real phase angle and retains f(0). For f(0) ≠ 0, two-sided positive norm bounds on a Lebesgue-measurable set of positive volume give an exponential modulus. A uniform bound |f(x)/f(0) − 1| ≤ c < 1/3 there gives the full continuous complex exponential. Neither set test assumes measurability of f.\n\nThe audit separates these tests with a discontinuous unit weight and checks the alternating phase on the integers. I clarified the assumptions in the overview and supplied working-copy LaTeX for eq:ftheta in cpconservation.tex, lines 609–612. The pinned source and signed records are unchanged.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-80.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R_F001_80.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 406,
+  "created_at": "2026-12-21T17:17:39Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "f2e9468af75cd98c34e0f8ee9c4d4964e1b21c040eee0df3ba87fc3751c4acc6",
+    "report_sha256": "ec5043c1c487d3fd82bf1e0d5d88742f6591cb2cec67a770b9d0893c0981e050",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-21T17:07:50Z"
+  }
+}
