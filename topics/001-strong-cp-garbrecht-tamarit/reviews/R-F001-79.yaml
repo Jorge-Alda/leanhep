@@ -1,0 +1,40 @@
+review_task_id: R-F001-79
+reviewed_task_id: F001-79
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Let W(k)=exp(−2π²mk²/β+2πitk), M_j=∑_{−N..N} k^j W(k) and U_j the corresponding tsum. Put V=(M₂/M₀−(M₁/M₀)²)/β, c=1/(4π²m), A=2π²m. For positive β the centered double integral normalized by β gives F=V and the fixed closed window a≤0≤b gives L=c+(b−a)(V−c)/β, including the atom at an endpoint. Zero width gives L=c. At M₀=0 both ratios and V are zero by total division, without an ordinary normalization. A nonsummable tsum also returns zero. For m,β>0, U₀ is real and at least √(β/(2πm)) exp(−β(r−t)²/(2m)) for any integer r.
+  Take β→+∞, fixed m>0,t, N:ℝ→ℕ, x=N/√β, S=sin(πt), y=πt(2N+1). Write E for eventual M₀≠0 and d=b−a. With S≠0 and x→λ finite, (M₀,M₂/β,M₁/√β)−exp(−Ax²)(sin y,x² sin y,−i x cos y)/S→0. If eventually |sin y|≥δ>0, ‖M₀‖ is eventually bounded below by a positive constant, E holds and V−λ²/sin² y→0. The comparison can move. At λ=0 under this gap, (F,L)→(0,c).
+  At t=1/2 every even cutoff gives Re M₀>0 for all β>0. For each odd cutoff some β*>0 gives M₀=V=0. A finite x→λ gives E and (F,L)→(λ²,c). For N=⌊β^(1/3)⌋, x→0 and (N³+1)/β→1, E and (F,L)→(0,c). If x→∞ and N/β→0 then E, Re F→+∞ and L→c.
+  For κ>|r−t|/(2πm) with r an integer and N/β≥κ eventually, β^p ‖U_j−M_j‖/‖U₀‖→0 for each natural j,p. If also |t−r|<1/2, E and (F,L)→(c,c). At t=1/2 with N/β≥κ>1/(4πm) eventually and a≠b, E, V/β→H=−1/(16π²m²), Re F→−∞ and L→c+dH≠c.
+  With S≠0, finite x→λ and N→∞, M₁/N+i cos(y)exp(−Ax²)/S→0. If also sin y=0 eventually and a≠b then E, V/β→D=tan²(πt)/(4π⁴m²)≠0, ‖F‖→∞ and L→c+dD≠c. This includes t=p/q, integer p, odd q≥3 with S≠0 and eventually N mod q=(q−1)/2. Separately for q>0, S≠0, eventual N mod q=r, sin(πt(2r+1))≠0 and x→λ finite, E and (F,L)→(λ²/sin²(πt(2r+1)),c). At t=1/3,a<b,N=⌊β^(1/3)⌋, N→∞ and x→0 yet neither F nor L has a complex limit.
+  For coprime |p| and even q≥2, t=p/q and x→0 give E and (F,L)→(0,c). For λ>0, t=1/4 gives E and (F,L)→(2λ²,c) on every path x→λ. For N=⌊λ√β⌋ with λ>0, N→∞, x→λ. At t=1/6 this gives L→c and no complex limit of F. Irrational t on that floor path gives no complex limit of F, with no L conclusion stated. At irrational t with x→0 and eventual |sin y|≥δ>0 one has E and (F,L)→(0,c).
+  Helpers use bounded derivatives on closed intervals, Gaussian and trigonometric identities, finite differences and nonnegative antitone summable sequences. The scale limits, gaps, residue restrictions and strict inequalities enter as hypotheses except where proved for particular cutoffs. Lack of a finite complex limit need not mean norm divergence. There is no general classification of the threshold equality or of all approaches to cancellation.
+stage1_sha256: fd4831367cfda975500dd56130e75472637b209bf4ca4ea38c8b9e2c7c8aecdd
+stage1_locked_at: "2026-12-21T16:37:36Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-21T16:37:36Z"
+edge_cases_tested: "All probes use zero endpoint shift. At half twist and m = 1, N = 1 gives denominator 1 − 2 exp(−2π²/β) for β > 0, with a zero at 2π²/log 2. At that zero Lean assigns the variance zero by total division. N = ⌊β⌋ satisfies N/β ≥ 1/2 eventually. For the alternating tails, N = 10 and β = 48π² at m = 1 give 2π²m/β = 1/24 and meet both bounds. At t = 1/3 the unweighted grid cancels for N = 1, 4, 7, 10. For m > 0, t = 1/6 and N = ⌊λ√β⌋ with λ > 0, N = 6k and 6k+1 give global limits 4λ² and λ² respectively as k → ∞. A window [1,2] misses the contact term."
+summary: |-
+  F001-79 correctly separates the two fast cutoff theorems at zero shift, half twist and m > 0. As β → +∞, N/√β → ∞ together with N/β → 0 gives Re χ_glob → +∞. An eventual lower bound N/β ≥ κ with fixed κ > 1/(4πm) gives Re χ_glob → −∞. These are sufficient conditions in T001-79. The later linear cutoff theorem in T001-86 addresses the gap.
+
+  I corrected inherited statements about eventual nonvanishing and the alternating-tail hypotheses. At m = 1 and N = 1, some positive volume gives a zero denominator even though the denominator is eventually nonzero. For m = 1 and N = ⌊β⌋ the global real part tends to −∞. The local limit on [0,1] differs from c(1), while [0,0] gives c(1) at every volume.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_79.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_79.finite_zero_and_eventual_nonzero
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_79.linear_cutoff_windows
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+  - gpt-6-2-astra
+created_at: "2026-12-21T16:53:00Z"
