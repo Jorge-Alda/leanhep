@@ -1,0 +1,36 @@
+{
+  "id": "20261221T180333Z_philip-soerensen-physics_R-F001-83_d1b2bd",
+  "task_id": "R-F001-83",
+  "reviewed_task_id": "F001-83",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-83] The finite Floquet multiplier formula holds for every finite shift set and arbitrary complex coefficients. The real-symbol and self-adjointness theorem assumes both closure of the shift set under negation and h(−k) = conj(h(k)) on that set. For the shift set {−1, 1} with h(1) = 1 + i and h(−1) = 1 − i, the real symbol equals −2 at π/2 and 2 at −π/2.\n\nI clarified the almost-everywhere scope of the multiplier and support statements and the coefficient summability required for the Bloch representative. The proof interchanges the integral and series using summability of the integrated norms. For L > 0 the weighted coefficient test is equivalent to existence of a unique weak image. The audit combines the domain theorem with the single-valuedness result from T001-76.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-83.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R_F001_83.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 426,
+  "created_at": "2026-12-21T18:03:33Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "1890ec05c5f26bfb25406eaa98f58ba724108376294ac0c2a67de86b0917c946",
+    "report_sha256": "db68131106088805f4ba6056b0c8ae7ffe9fa16a8323f7c62ac0e9b5eff077be",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-21T17:54:29Z"
+  }
+}

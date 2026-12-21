@@ -1,0 +1,40 @@
+review_task_id: R-F001-81
+reviewed_task_id: F001-81
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Let w=exp(iθ), I_n(x)=π⁻¹∫₀^π exp(x cos t) cos(nt)dt, S_M=∑_{−M≤n≤M}w^n I_n(x), F_M=I₀+2∑_{n=1..M}cos(nθ)I_n and D_M=1+2∑_{n=1..M}cos(nθ).
+  1–13. w^n±w^(−n) give 2cos(nθ) and 2i sin(nθ). F₀=I₀, F_{M+1} adds the next paired term and S_M is the complex embedding of F_M. I_n(0)=δ_{n0} for nonnegative n and F_M(0)=1. Each integer-order I_n and each F_M is continuous in x. For x>0 the I_n decrease strictly in nonnegative order. θ=0 gives F_M>0 and S_M≠0 throughout x≥0. For fixed θ,M, F_M/I₀ tends to D_M as x→+∞.
+  14–18,25. S₁ has exactly one positive zero if cos θ<−1/2. For cos θ≥−1/2 it is strictly positive in its real form for all x≥0. At π/2 and M mod 4 in {0,1}, F_M>1 and S_M≠0 for x>0. Residues 2,3 admit a positive zero. D_M sin(θ/2)=sin((M+1/2)θ). D_M<0 suffices for a positive zero. For 0<|θ|<π and each N, some M≥N has both D_M<0 and a positive zero. At π/3, D_{6k}=1 for every k yet all sufficiently large k admit at least two distinct positive zeros x₁<x₂.
+  19–24,28. Let C_M=cos((M+1)θ)−q cos(Mθ), H_M=sin((M+1)θ)−q sin(Mθ), L=1−2q cosθ+q². For 0≤q<1, L>0 and T_M=w^M wq/(1−wq)+w^(−M)w⁻¹q/(1−w⁻¹q)=2qC_M/L. The boundary and bulk coefficients are B_M=−C_M−i(sin((M+1)θ)+q sin(Mθ))/2 and A=cosθ+i sinθ/2. H_M C_{M+1}−H_{M+1} C_M=−sinθ L for all real q. For y>0, s=√(1+y²), q=y/(1+s), (1+q²)/(2q)=s/y and (1−q²)/(2q)=1/y. When C_M≠0, −A+B_M/T_M=−s/y−iH_M/(2yC_M).
+  26–31. Write Z_N=∑_{|n|<N}(wz/|z|)^n I_n(|z|²Ω) and P_M=−∂_z Z_{M+1}/(Ω Z_{M+1}) at Ω=yM,z=1 using the two real coordinate derivatives (Dx−iDy)/2. Assume y>0 and s−y cosθ+log q>0. Along any M(n)→∞ with |C_{M(n)}|≥d eventually for fixed d>0, Z≠0 eventually and Re P→−s/y. At π, Z≠0 eventually and P→−s/y in ℂ. If sin θ≠0 the full sequence has no finite complex limit. For θ=2πa/p with a integer, p positive natural and M=pk+r with r any natural, C_r≠0 gives eventual Z≠0 and limit −s/y−iH_r/(2yC_r). If C_r=0 then T_M=0 for every k and for each real R eventually S_M(yM)=0 or ‖P_M‖>R. This allows denominator zeros. At π/2 all T_M are nonzero and the distinct even and odd limits are −s/y+i/(2yq) and −s/y−iq/(2y).
+  32–38. For 0<u<1, 6u/(3−u²)<log((1+u)/(1−u))<2u(3−2u²)/(3(1−u²)). For 0<r<1, y=2r/(1−r²)>0 gives s=(1+r²)/(1−r²), q=r, y+s+log q=(1+r)/(1−r)+log r and 1+s/y=(1+r)²/(2r). q increases strictly for y>0. At the chosen Y write r=q(Y), λ=1+√(1+Y²)/Y, K=λ√(2π)/((1+r)exp(−log(√(1+Y²))/2)), c=log(K)/λ. Then λ=(1+r)²/(2r), K²=((1+r)/r)²π(1+r²)/(2(1−r²)), and strict intervals are r∈(.2136,.2137), Y∈(.44762,.44786), λ∈(3.44657,3.44763), K∈(7.4506,7.4539), c∈(.58251,.58283).
+stage1_sha256: 5d7f8e89b2a89f2fff7c82198e4dcae8242894a173752da5658a3313971db7dc
+stage1_locked_at: "2026-12-21T17:21:15Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-21T17:21:16Z"
+edge_cases_tested: "The finite sum is one at x = 0. For a primitive cube root the Dirichlet sum vanishes at M = 1, 4, 7 and 10. At M = 1 the threshold cos θ = −1/2 is on the zero-free side. At θ = π/3 and M = 3 the Dirichlet sum is −1. With y = 4/3 the rate is 1 − log 2 > 0 and q = 1/2. The order recurrence gives I₁(4) − I₃(4) = I₂(4), so the vanishing tail coefficient coexists with ZReal(π/3,3,4) > 0. On a cancelling rational residue the theorem retains the alternative of an actual zero or norm exceeding any prescribed bound eventually. The real-part limit uses a fixed positive lower bound on the absolute cosine difference eventually. The strict bounds on constantStar are 0.58251 and 0.58283."
+summary: |-
+  F001-81 correctly states that for each fixed 0 < |θ| < π, arbitrarily large cutoffs admit a positive zero. For a prescribed cutoff, a negative Dirichlet sum suffices. At θ = π/3 the value one occurs both at the zero-free cutoff M = 2 and at sufficiently large multiples of six with at least two distinct positive zeros.
+
+  At θ = π/3, M = 3 and slope y = 4/3 the leading tail coefficient vanishes, yet the finite Bessel sum is positive at x = 4 and has a positive root elsewhere. At θ = π/2 and the same slope, the right insertion with z = 1 and β(u) = u/2 tends to −5/4 + 3i/4 along even M and −5/4 − 3i/16 along odd M. I clarified the strict cutoff N = M + 1 and the distinction between these rays and the volume-first limit. I also restored the log r term in the description of Φ, specified 0 ≤ q < 1 for the tail formula and explained the variance argument for strict increase of I₁/I₀.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_81.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_81.slope_four_thirds
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_81.tail_zero_at_positive_sum
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_81.parity_limits
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+  - gpt-6-2-astra
+created_at: "2026-12-21T17:41:54Z"

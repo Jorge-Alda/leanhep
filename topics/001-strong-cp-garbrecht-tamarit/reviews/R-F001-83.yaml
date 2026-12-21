@@ -1,0 +1,41 @@
+review_task_id: R-F001-83
+reviewed_task_id: F001-83
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For real θ let Q(c) denote summability of (1+(2πn+θ)^4)|c_n|² over n∈ℤ and let k_n=(2πn+θ)/L, e_n(x)=exp(i k_n x)/√L.
+  1–4. The sequences 1/(1+n²) and 1/(1+(2πn+θ)²) are summable. Q(c) implies ∑|c_n|<∞. For L>0 it also implies ∑|k_n||c_n|<∞.
+  5–12. For L>0 every |e_n(x)|=1/√L. Under Q(c), finite partial sums directed by inclusion converge uniformly on all ℝ to u=∑ c_n e_n and v=∑ c_n i k_n e_n respectively. Both are continuous, with real-variable derivative u′(x)=v(x) everywhere. At L both u and v equal their value at zero multiplied by exp(iθ). If f∈L²((0,L],ℂ) and its basis coefficients c_n=⟨basis_n,f⟩ satisfy Q, the representative u equals f almost everywhere on (0,L].
+  13. For every L>0, θ and such an L² vector f, Q of its coefficients holds iff some single g∈L² satisfies ⟨φ,g⟩−⟨−φ″,f⟩=0 for all test triples φ,φ′,φ″ continuous on [0,L] with the derivative identities on (0,L) and traces a=φ(0), b=φ′(0), c=φ(L), d=φ′(L) obeying (a+ib,c−id)=(exp(−iθ)(c+id),exp(iθ)(a−ib)). Equivalently c=exp(iθ)a and d=exp(iθ)b. This is a weak domain characterization. It does not assert an everywhere classical second derivative.
+  14–19. The unitary shift S_k a(n)=a(n−k) sends δ_m z to δ_{m+k} z and ⟨S_k a,b⟩=⟨a,S_{−k}b⟩. Every continuous complex circle function m defines bounded multiplication M_m on Haar L² of ℝ/2πℤ agreeing with the pointwise product almost everywhere. Unitary Fourier synthesis F sends S_k a to M_{fourier k} Fa with index +k.
+  20–21. For every finite s⊂ℤ and any h:ℤ→ℂ let H=∑_{k∈s}h(k)S_k and m=∑_{k∈s}h(k)fourier k. Then FHa=M_m Fa in L² and FHa(t)=m(t)Fa(t) almost everywhere. If −k∈s and h(−k)=conj(h(k)) for every k∈s, then m is real at every circle point and ⟨Ha,b⟩=⟨a,Hb⟩ for all a,b.
+  22. For every natural N, even zero, use unitary coordinatewise F_N, arbitrary complex h(k,i,j) and (H_N ψ)_i=∑_j H_{h(·,i,j)} ψ_j on N copies. For each i, (F_N(H_N ψ))_i(t)=∑_j m_{ij}(t)(F_N ψ)_j(t) almost everywhere, with m_{ij} the corresponding finite symbol. No Hermitian premise is required.
+  23. For disjoint circle sets A,B with Fa and Fb zero almost everywhere off A and B respectively, ⟨a,b⟩=0 and ⟨a,Hb⟩=0 for every finite s and arbitrary h. This concerns finite shift sums.
+stage1_sha256: 3200a4ca61e29df22a53b71c2ea2515fee600679d92a9412e80e15879183bfa5
+stage1_locked_at: "2026-12-21T17:44:27Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-21T17:44:28Z"
+edge_cases_tested: "The shift a(n−k) sends a point mass at m to m+k. On {−1,1} the coefficients h(k) = 1 + ik give 2 cos θ − 2 sin θ. The self-adjoint operator therefore has a real symbol that is neither even nor nonnegative. On {1} with constant coefficient one, the forward and reverse matrix elements between the unit vectors at 0 and 1 are 1 and 0 as in R001-83. A symmetric phase sum at a primitive cube root vanishes at cutoffs 1, 4, 7 and 10. The Floquet identities use multiplication and require no division by the symbol. Vanishing outside disjoint frequency sets almost everywhere suffices for both orthogonality conclusions. In the interval problem the weight is one at a zero mode, and L > 0 protects the mode normalization."
+summary: |-
+  The finite Floquet multiplier formula holds for every finite shift set and arbitrary complex coefficients. The real-symbol and self-adjointness theorem assumes both closure of the shift set under negation and h(−k) = conj(h(k)) on that set. For the shift set {−1, 1} with h(1) = 1 + i and h(−1) = 1 − i, the real symbol equals −2 at π/2 and 2 at −π/2.
+
+  I clarified the almost-everywhere scope of the multiplier and support statements and the coefficient summability required for the Bloch representative. The proof interchanges the integral and series using summability of the integrated norms. For L > 0 the weighted coefficient test is equivalent to existence of a unique weak image. The audit combines the domain theorem with the single-valuedness result from T001-76.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_83.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_83.unique_weak_image
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_83.complex_hopping
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+  - gpt-6-2-astra
+created_at: "2026-12-21T18:03:33Z"

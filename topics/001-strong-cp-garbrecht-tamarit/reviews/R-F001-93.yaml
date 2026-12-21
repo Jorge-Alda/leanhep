@@ -1,0 +1,41 @@
+review_task_id: R-F001-93
+reviewed_task_id: F001-93
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Let I_d(x)=π⁻¹∫₀^π exp(x cos t)cos(dt)dt for integer d.
+  1–13. For every integer d and x>0, I_d(x)>0 and I_{d−1}(x)−I_{d+1}(x)=2d I_d(x)/x. I₀(x)>0 for every real x. For all real x,s put B(a,b)=(xe^s)^a(xe^(−s))^b/(a!b!). The bijection (a,b)↦(a−b,min(a,b)) from ℕ² to ℤ×ℕ has inverse J(k,j)=(j+max(k,0),j+max(−k,0)). The two families B and B∘J sum absolutely to exp(2x cosh s), the k-th row sums to exp(sk)I_k(2x), and the sum over all integer k of exp(sk)I_k(2x) is exp(2x cosh s). Supporting lemmas include the real exponential series, absolute summability of products on pairs for two absolutely summable sequences, and passage from an absolutely summable family with known total and row sums to its sum by rows.
+  14–19. Set F(A)=√(A²+4)−A asinh(A/2), G(A)=A(1−log A). For all M∈ℕ and x>0, ∑_{k≥0} I_{M+k}(2x)<exp(x F(M/x)). This supplies an upper bound. For A>0, G(A)<F(A). F decreases strictly on [0,∞) and has a unique positive root A* with e<A* and 3<A*<3.05. If e<A<A* then G(A)<0<F(A).
+  20–23. For all integer d,m and real x₁,x₂ set X=x₁+x₂, P_m(k)=I_{d−k}(2x₂)I_{k+m}(2x₁). The complex series ∑_{k∈ℤ} P_m(k) is summable with value I_{d+m}(2X). For any finite s, integer shifts m_r and complex B_r,c, R=(∑_k∑_{r∈s}B_r c^{m_r} P_{m_r}(k))/(∑_k P_0(k))=∑_{r∈s} B_r c^{m_r} I_{d+m_r}(2X)/I_d(2X). This equality uses Lean’s totalized division and integer powers without nonzero assumptions. For B=(1,−1), m=(1,0), c=1 and d=0 the coefficient sum vanishes. R equals I₁(2X)/I₀(2X)−1 for all x₁,x₂. The real expression lies in (−1,0) for X>0 and its product with 4X tends to −1 as X→+∞.
+  24–27. For every d,m∈ℤ and x>0, x/(x+2max(d+1,0)) < I_{d+1}(x)/I_d(x) < 1+2max(−d,0)/x and Q⁻¹≤I_{d+m}(x)/I_d(x)≤Q for Q=(1+2(|d|+|m|)/x)^|m|. For sequences X_n>0 at every index and integer d_n, convergence I_{d_n+m}(2X_n)/I_{d_n}(2X_n)→1 for every fixed m∈ℤ is equivalent to X_n→+∞ and |d_n|/X_n→0. No uniformity in moving shifts is asserted. For fixed finite data and X_n=x₁,n+x₂,n positive at every index, those two asymptotic conditions imply R_n→∑_{r∈s}B_r c^{m_r}. The individual summands x₁,n and x₂,n need no sign conditions. There is no converse here for a single combination.
+stage1_sha256: 5cafa2616b327063cb72ca90589283e63a397fa2250cd61524d2e1c27f2f7044
+stage1_locked_at: "2026-12-21T18:06:51Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-21T18:06:52Z"
+edge_cases_tested: "With d = 1, shifts −1, 0, 1 and coefficients 3, 2, 5, the ratio at x₁ = x₂ = 1 and c = 0 is 2. At x₁ = x₂ = 0 the denominator is zero. In the two-shift test both subvolumes are X/2 > 0. Continuity and the order recurrence give a crossing of the target sum between X = 1/2 and X = 1. For |k| ≤ M, (d − k)² ≤ (|d| + M)². With d = M = 1, k = −1, the square is 4 and the printed minus-sign expression is zero. At A = 3 the printed exponent is negative and the Chernoff exponent is positive. The upper bound alone gives no growth conclusion. The symmetric phase sum at a primitive cube root vanishes at cutoffs 1, 4, 7 and 10. That separate cancellation does not affect positivity of I_d(2X) at X > 0."
+summary: |-
+  F001-93 correctly describes the zero base in Lean. With a nonzero Bessel denominator, setting c = 0 leaves exactly the coefficients at shift zero. If the denominator vanishes, Lean assigns the ratio zero for every base. The audit checks both branches with shifts −1, 0 and 1.
+
+  The scaling equivalence requires convergence to one for every fixed shift. At order one, shifts −1 and 1 with unit weights and base one give a sum of two at some fixed total X between 1/2 and 1, even though the +1 ratio is strictly below one.
+
+  I also checked the cutoff sign at CPlimits.tex line 2061 and supplied working-copy LaTeX for lines 2020–2027 and 2029–2071. The replacement uses the proved upper bound and exact finite-shift formula. The pinned paper and signed records are unchanged.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_93.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_93.three_shifts
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_93.finite_two_shift_match
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_93.cutoff_distance
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-helium
+  - gpt-6-2-astra
+created_at: "2026-12-21T18:19:57Z"

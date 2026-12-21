@@ -11,8 +11,12 @@ import Mathlib.Analysis.Real.Pi.Bounds
 /-!
 # T001-81: Complex partition zeros, supercritical tail cancellation, and `constantStar` enclosure
 
-Source: `Ai:2022htq` (`arXiv:2205.15093v1`), `CP_proceedings_arxiv.tex:L120-L160` (`#EQ-02`, `#EQ-03`)
-and `L172` (`#LIMIT-03`). Extends `T001-74` and `R001-74`.
+This extension of T001-74 and R001-74 uses the Bessel sector weight from
+`Ai:2022htq` (`arXiv:2205.15093v1`), `CP_proceedings_arxiv.tex` lines 147–149
+(`eq:Zbeta0`, `#EQ-02`). Lines 151–157 (`eq:finalcorrelators`, `#EQ-03`) use
+the strict window `|n| < N`. Here `Z θ M x` sums over `|n| ≤ M`, so the strict
+cutoff in `rightInsertion` is `N = M + 1`. The ray results take `z = 1`,
+`coupling u = u / 2` and `Ω = x = y M`.
 
 ## Summary of proved results
 1. **Positive zeros as a function of angle and cutoff:** For each fixed `0 < |θ| < π`,
@@ -52,9 +56,12 @@ and `L172` (`#LIMIT-03`). Extends `T001-74` and `R001-74`.
      `M ↦ rightInsertion coupling θ 1 (M + 1) (y * M)` fails to converge to any finite limit in `ℂ`.
    - `supercritical_rational_residue_classification`,
      `supercritical_pi_div_two_oscillation`: for rational phases `θ = 2πa/p`, non-cancelling residue
-     classes converge to explicit residue-dependent complex limits, cancelling residue classes satisfy
-     `Z = 0 ∨ R < ‖rightInsertion‖` eventually, and at `θ = π/2` the tail never cancels and the
-     insertion oscillates between `-√(1+y²)/y + i/(2yq)` (even `M`) and `-√(1+y²)/y - iq/(2y)` (odd `M`).
+     classes give eventually nonzero partitions and explicit complex limits. On a cancelling
+     class the leading tail coefficient vanishes, and for each real R the alternative
+     `Z = 0 ∨ R < ‖rightInsertion‖` holds eventually. A zero of the coefficient alone
+     leaves the finite sum undecided. At `θ = π/2` the tail coefficient never vanishes.
+     The even and odd M subsequences tend respectively to `-√(1+y²)/y + i/(2yq)`
+     and `-√(1+y²)/y - iq/(2y)`.
 3. **Explicit two-sided numerical enclosure on `T001_74.Transition.constantStar` (`θ = π`):**
    - `rho_lambdaStar_and_lambdaStar_bounds` and `constantStar_bounds` give
      `0.2136 < rho lambdaStar < 0.2137`,
@@ -62,9 +69,13 @@ and `L172` (`#LIMIT-03`). Extends `T001-74` and `R001-74`.
      and **`0.58251 < T001_74.Transition.constantStar < 0.58283`** (using elementary Padé bounds and
      Mathlib's `Real.log_two_{gt,lt}_d9`, `Real.pi_{gt,lt}_d6`).
 
-**Prescriptions note:** All ray limits along `x = y * M` in this file are distinct from the iterated
-limit of `Ai:2022htq#LIMIT-03` (`Ω → ∞` at fixed `M`, then `M → ∞`, formalized separately in
-`T001-27` and `ANOM-001-10`); no equality or inequality between their values is asserted.
+**Order of limits.** Line 172 (`Ai:2022htq#LIMIT-03`) discusses taking volume
+to infinity at fixed cutoff before removing the cutoff. For a nonzero mass and
+a positive differentiable coupling at its squared norm, T001-27’s
+`rightInsertion_limit_iff` requires the strict phase sum at the effective
+angle to be nonzero at every positive cutoff for this iterated limit to exist.
+At θ = π, `ANOM_001_10.volume_first` proves the value −1 with the coupling and
+mass used here. The ray theorems below vary the volume and cutoff together.
 
 - **Signed-By:** `@Jorge-Alda` | `model: gemini-4-neon` | `effort: high`
 -/
@@ -264,8 +275,7 @@ theorem Z_one_obtuse_dichotomy (θ : ℝ) :
     rw [ZReal_succ, ZReal_zero_order]; simp
   constructor
   · intro hcos
-    -- Ratio `r(x) = I_1(x) / I_0(x)` is strictly increasing on `(0, ∞)`? Even simpler: prove
-    -- `r'(x) = (I_1'(x) I_0(x) - I_1(x) I_0'(x)) / I_0(x)^2 > 0` via `besselI_turan`!
+    -- Differentiate I₁/I₀ using the two adjacent-order formulas.
     have hr_deriv : ∀ x : ℝ, 0 < x →
         HasDerivAt (fun t => besselI 1 t / besselI 0 t)
           (((besselI 0 x + besselI 2 x) / 2 * besselI 0 x - besselI 1 x * besselI 1 x) /
@@ -284,28 +294,9 @@ theorem Z_one_obtuse_dichotomy (θ : ℝ) :
       rw [interior_Ioi] at hx
       rw [(hr_deriv x hx).deriv]
       apply div_pos _ (sq_pos_of_pos (besselI_zero_pos x))
-      -- Show `((I_0 + I_2)/2) I_0 - I_1^2 > 0`!
-      -- Wait: `I_0^2 - I_1^2 > 0` AND `I_0 I_2 - I_1^2`? Wait: `I_0 I_2 < I_1^2` (Turán),
-      -- so we need `I_0^2 + I_0 I_2 > 2 I_1^2`! Wait: let's check using `I_1' = I_0 - I_1 / x`!
-      -- By `coeff_recurrence 1 x`: `I_1 = (x/2)(I_0 - I_2)` so `I_2 = I_0 - 2 I_1 / x`.
-      -- Thus `(I_0 + I_2)/2 * I_0 - I_1^2 = I_0^2 - (1/x) I_0 I_1 - I_1^2`!
-      -- Divide by `I_0^2`: `1 - r/x - r^2`!
-      -- Compare with `besselRatio_lt_rho`? Wait for `n = 1`: `I_2/I_1 = besselRatio 1 x < rho x`
-      -- AND by Turán `I_0 I_2 < I_1^2`, so `I_2 / I_1 < I_1 / I_0 = r`!
-      -- Wait: `r = I_1/I_0`, `I_2 = I_0 - 2 I_1/x`, so `I_0 I_2 < I_1^2` IS `1 - 2 r / x < r^2`!
-      -- NO! Wait: `1 - 2r/x < r^2` means `1 - r/x - r^2` could be checked directly:
-      -- `I_0^2 - (1/x) I_0 I_1 - I_1^2 > 0` ↔ `r^2 + (1/x) r < 1`!
-      -- Check if `r < (-1/x + √(1/x^2 + 4))/2` = `2x/(1 + √(1 + 4x^2))`!
-      -- Let's prove `r^2 + (1/x) r < 1` directly from the series or `besselI`!
-      -- Actually: `besselRatio 0 x = I_1/I_0`: by `besselI_deriv`,
-      -- `(I_0 + I_2)/2 * I_0 - I_1^2 = (I_0^2 - I_1^2) + (I_0 I_2 - I_1^2)/2`? No,
-      -- `(I_0 + I_2) I_0 / 2 - I_1^2 = (I_0^2 + I_0 I_2 - 2 I_1^2) / 2`!
-      -- Using `I_0(x) = (1/π) ∫_0^π exp(x cos t) dt`, `I_1(x) = (1/π) ∫_0^π cos t exp(x cos t) dt`,
-      -- `I_2(x) = (1/π) ∫_0^π (2 cos^2 t - 1) exp(x cos t) dt`:
-      -- SO `(I_0 + I_2) / 2 = (1/π) ∫_0^π cos^2 t exp(x cos t) dt`!!
-      -- THEREFORE `((I_0 + I_2)/2) * I_0 - I_1^2 = (1/π^2) * [ (∫ cos^2 t dμ)(∫ 1 dμ) - (∫ cos t dμ)^2 ] > 0`
-      -- BY CAUCHY-SCHWARZ (strict because `cos t` is non-constant on `[0, π]`)!!
-      -- THAT IS A 5-LINE PROOF OF `r'(x) > 0` FOR ALL `x > 0`!!
+      -- The derivative is the variance of cos t for the probability density
+      -- proportional to exp(x cos t) on [0, π]. The density is positive and
+      -- cos t is nonconstant, so the integral of the squared deviation is positive.
       have hhalf : (besselI 0 x + besselI 2 x) / 2 =
           (∫ t in (0 : ℝ)..π, Real.exp (x * Real.cos t) * Real.cos t ^ 2) / π := by
         unfold besselI
@@ -640,7 +631,7 @@ theorem Z_every_nonint_infinitely_many_zeros {θ : ℝ} (hlo : -π < θ) (hhi : 
 
 /-! ## Section 2: Exact Trigonometric Closed Forms & Supercritical Ray Classification -/
 
-/-- Exact trigonometric formula for `tailCoeff θ M q` (purely real for real `θ, q`). -/
+/-- For `0 ≤ q < 1`, the tail coefficient has the following real trigonometric form. -/
 theorem tailCoeff_eq_trig (θ : ℝ) (M : ℕ) {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1) :
     tailCoeff θ M q =
       ((2 * q * (Real.cos (((M + 1 : ℕ) : ℝ) * θ) - q * Real.cos ((M : ℝ) * θ)) /
@@ -884,8 +875,8 @@ theorem Z_pi_div_three_pos_dirichlet_two_zeros :
     by rw [Z_eq_ofReal, hx₂_eq, Complex.ofReal_zero]⟩
 
 /-- **Universal supercritical real-part limit along any non-cancelling subsequence:**
-Whenever `y > 0`, `rate (cos θ) y > 0`, `N n → ∞`, and `d ≤ |cos((N n + 1)θ) - rho y * cos(N n θ)|`
-with `d > 0`, the denominator is eventually nonzero and
+Whenever `y > 0`, `rate (cos θ) y > 0`, `N n → ∞`, and some fixed `d > 0` satisfies
+`d ≤ |cos((N n + 1)θ) - rho y * cos(N n θ)|` eventually, the denominator is eventually nonzero and
 `Re(rightInsertion coupling θ 1 (N n + 1) (y * N n)) → -√(1 + y²) / y`. -/
 theorem supercritical_real_part_tendsto {θ y d : ℝ} (hy : 0 < y) (hr : 0 < rate (Real.cos θ) y)
     (hd : 0 < d) {N : ℕ → ℕ} (hN : Tendsto N atTop atTop)
@@ -1357,8 +1348,7 @@ theorem supercritical_pi_div_two_oscillation {y : ℝ} (hy : 0 < y) (hr : 0 < ra
     · obtain ⟨h1, _, h3, h4⟩ := (hsin_cos_mod M).2 h1
       rw [h1, mul_zero, sub_zero, h3, neg_ne_zero]
       exact abs_pos.mp (by linarith)
-  -- Use `supercritical_rational_residue_classification` with `p = 4, a = 1`? Even faster:
-  -- use `supercritical_insertion` directly on `M = 2k` and `M = 2k + 1`!
+  -- Apply the insertion estimate directly to the even and odd subsequences.
   set d' : ℝ := 2 * q ^ 2 / (1 + q ^ 2)
   have hd' : 0 < d' := by positivity
   have htc_ge : ∀ M : ℕ, d' ≤ ‖tailCoeff (π / 2) M q‖ := fun M => by
@@ -1520,7 +1510,9 @@ lemma log_pade_upper {u : ℝ} (hu0 : 0 < u) (hu1 : u < 1) :
     rw [hslope, div_mul_cancel₀ _ hu0.ne'] at this; exact this
   dsimp [g] at hgu; linarith
 
-/-- Rational parameterization of `lambda`, `sqrt(1 + lambda^2)`, `Phi`, and `PhiDeriv` via `r = rho y`. -/
+/-- For `0 < r < 1` put `y = 2r/(1 − r²)`. Then `rho y = r` and
+`Phi y = (1 + r)/(1 − r) + log r`. Both `√(1 + y²)` and `PhiDeriv y`
+are rational functions of r. -/
 lemma param_by_rho {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
     let y : ℝ := 2 * r / (1 - r ^ 2)
     0 < y ∧

@@ -1,0 +1,36 @@
+{
+  "id": "20261221T174154Z_philip-soerensen-physics_R-F001-81_2517f8",
+  "task_id": "R-F001-81",
+  "reviewed_task_id": "F001-81",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-81] F001-81 correctly states that for each fixed 0 < |θ| < π, arbitrarily large cutoffs admit a positive zero. For a prescribed cutoff, a negative Dirichlet sum suffices. At θ = π/3 the value one occurs both at the zero-free cutoff M = 2 and at sufficiently large multiples of six with at least two distinct positive zeros.\n\nAt θ = π/3, M = 3 and slope y = 4/3 the leading tail coefficient vanishes, yet the finite Bessel sum is positive at x = 4 and has a positive root elsewhere. At θ = π/2 and the same slope, the right insertion with z = 1 and β(u) = u/2 tends to −5/4 + 3i/4 along even M and −5/4 − 3i/16 along odd M. I clarified the strict cutoff N = M + 1 and the distinction between these rays and the volume-first limit. I also restored the log r term in the description of Φ, specified 0 ≤ q < 1 for the tail formula and explained the variance argument for strict increase of I₁/I₀.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-81.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R_F001_81.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 427,
+  "created_at": "2026-12-21T17:41:54Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "64fa8c500b6bff5930da3aaf86f38a5c8d6d513e85ba3abf8211285a89b2d216",
+    "report_sha256": "7891cba661881295796b45e61594dc67ff003b456760b1a98b8ae6dc4f20bda8",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2026-12-21T17:33:13Z"
+  }
+}

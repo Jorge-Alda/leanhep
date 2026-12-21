@@ -10,8 +10,11 @@ import Mathlib.Analysis.PSeries
 /-!
 # T001-71: Higher-order denominator cancellations and `ℓ¹` local data on `besselKernel`
 
-Source: `Ai:2024cnp` (`arXiv:2404.16026v2`), `cpconservation.tex:L622-L638` (`#EQ-12`, `#EQ-13`),
-and `Ai:2025quf` (`arXiv:2511.04216v1`), `clearingcomment.tex:L257-L261` (`#EQ-11`).
+The exterior model uses `Ai:2024cnp` (`arXiv:2404.16026v2`), `cpconservation.tex`,
+lines 622–627 (`#EQ-12`, label `eq:O1Omega:Bessel`). The local ratio appears on
+lines 634–638 (`#EQ-13`) and in `Ai:2025quf` (`arXiv:2511.04216v1`),
+`clearingcomment.tex` lines 257–261 (`#EQ-11`). Both local equations use the label
+`exp:val:local`.
 
 ## Results
 
@@ -41,9 +44,10 @@ and `Ai:2025quf` (`arXiv:2511.04216v1`), `clearingcomment.tex:L257-L261` (`#EQ-1
      `Z_diff4` has a regular window, `C0 = C1 = 0`, `C2 = 3(2N+1)` and an eventually nonzero
      `eq12Sum`. The ratio tends to `1` for `O = Z_diff4`, `ratio / x → -1/3` for `O_diff2`, and
      `ratio / x² → 1/3` for `delta0` (`regular_double_zero_witness`).
-   - Exact denominator zero contrast: `Z_odd = delta1 - delta(-1)` at `ψ = 0` has
-     `eq12Sum = 0` identically for all `x : ℝ` (`exact_zero_denominator_contrast`), distinguishing
-     Mathlib's `a / 0 = 0` totalization from genuine finite limits.
+   - For `m = θ = α = 0`, `M = 1` and every `N`, the odd weight `Z_odd = delta1 - delta(-1)`
+     gives `eq12Sum = 0` for every real `x` (`exact_zero_denominator_contrast`). The quotient
+     with `delta0` is zero by totalized division. The condition `ψ = 0` alone leaves the local
+     phase free and does not guarantee this cancellation.
 4. **Infinite-support `ℓ¹` local data (`HasMoment1`)**:
    - Under finite first moments `∑_j (1 + |j|) ‖u j‖ < ∞` (`HasMoment1`) for `O` and `Z`, with
      `M0∞(Z) ≠ 0` and `D∞(ψ, Z) ≠ 0`, at an odd root (`phaseWindowSum ψ N₀ = 0` for some `N₀`)
@@ -153,7 +157,8 @@ lemma uMoment_nonneg (k : ℕ) (x : ℝ) : 0 ≤ uMoment k x := by
   have h0 : 0 ≤ 1 - Real.cos t := by linarith [Real.cos_le_one t]
   positivity
 
-/-- Exact integration-by-parts identities for `uMoment 1`, `uMoment 2`, `uMoment 3`. -/
+/-- Integration by parts gives two identities and an upper bound on
+`(2 * x - 4) * uMoment 3 x`. -/
 lemma uMoment_identities (x : ℝ) :
     (2 * x + 1) * uMoment 1 x - coeff 0 x = x * uMoment 2 x ∧
     (2 * x + 2) * uMoment 2 x = 3 * uMoment 1 x + x * uMoment 3 x ∧
@@ -744,7 +749,8 @@ lemma coeff1_eq_zero_iff_corrected {m M N : ℕ} {θ α : ℝ} {u : ℤ → ℂ}
 
 /-! ## Part 3: Concrete witnesses on `besselKernel` and exact-zero contrast -/
 
-/-- `R001-62` denominator on `sectorWindow 1` at `ψ = 2π/3`: `M₀ = 1`, `corrected = 0`, `coeff2 = 3/8`. -/
+/-- The `R001-62` denominator at `m = α = 0`, `θ = 2π/3` and `M = N = 1` has
+`M₀ = 1`, `corrected = 0` and `coeff2 = 3/8`. -/
 def Z_cancel (j : ℤ) : ℂ :=
   if j = 0 then 1
   else if j = 1 then -(2 * Moments.correction (2 * Real.pi / 3))⁻¹
@@ -866,14 +872,16 @@ theorem cancelling_double_zero_witness :
     rw [hc1O, hc2Z, show (1 / 2 : ℂ) / (3 / 8 : ℂ) = 4 / 3 by norm_num] at hlin
     exact hlin
 
-/-- Fourth-difference weight on `sectorWindow 2`: `M₀ = M₁ = M₂ = M₃ = 0, M₄ = 24`. -/
+/-- On `sectorWindow 2` the fourth difference has unweighted moments
+`M₀ = M₁ = M₂ = M₃ = 0` and `M₄ = 24`. -/
 def Z_diff4 (j : ℤ) : ℂ :=
   if j = 0 then 6
   else if j = 1 ∨ j = -1 then -4
   else if j = 2 ∨ j = -2 then 1
   else 0
 
-/-- Second-difference weight on `sectorWindow 2`: `M₀ = M₁ = 0, M₂ = 2`. -/
+/-- On `sectorWindow 2` the second difference has unweighted moments
+`M₀ = M₁ = 0` and `M₂ = 2`. -/
 def O_diff2 (j : ℤ) : ℂ :=
   if j = 0 then -2
   else if j = 1 ∨ j = -1 then 1
@@ -998,9 +1006,9 @@ lemma besselI_neg_aux (m : ℤ) (x : ℝ) : besselI (-m) x = besselI m x := by
   unfold besselI coeff kernel
   simp
 
-/-- **Exact denominator zero contrast:** At `m = 0, θ = 0, α = 0`, `eq12Sum` with `Z_odd`
+/-- **Exact denominator zero contrast:** At `m = θ = α = 0` and `M = 1`, `eq12Sum` with `Z_odd`
 vanishes identically for ALL `x : ℝ` and all `N : ℕ` (by `k ↦ -k` symmetry of `I_n(x)`),
-so `eq12Sum O / eq12Sum Z_odd = 0` is a Mathlib `a / 0 = 0` totalization artifact, in contrast
+so `eq12Sum delta0 / eq12Sum Z_odd = 0` is a Mathlib `a / 0 = 0` totalization artifact, in contrast
 to the eventually nonzero denominators in `cancelling_double_zero_witness` and
 `regular_double_zero_witness`. -/
 theorem exact_zero_denominator_contrast (N : ℕ) (x : ℝ) :
@@ -1342,8 +1350,9 @@ theorem l1_without_first_moment_diverges :
 
 /-! ## Part 5: Provenance -/
 
-/-- Provenance: second-order fixed-index Bessel asymptotics and double-zero classification for
-`Ai:2024cnp#EQ-12`, `#EQ-13`. -/
+/-- The recorded passage covers the exterior sum in `Ai:2024cnp#EQ-12` and its
+reduction to `#EQ-13`. The extension `eq12_order_two` expands the normalized exterior
+sum at fixed cutoffs. -/
 def t001_71_higher_order_provenance : ProvenanceRecord where
   registryId := "Ai:2024cnp#EQ-12"
   leanDecl := "LeanHEP.Topics.StrongCP.BesselHigherOrder.eq12_order_two"
@@ -1363,8 +1372,8 @@ def t001_71_higher_order_provenance : ProvenanceRecord where
     reasoningEffort := .medium
   }
 
-/-- Provenance: infinite-support `ℓ¹` first-moment extension for `Ai:2024cnp#EQ-13` and
-`Ai:2025quf#EQ-11`. -/
+/-- The odd-root criterion `infinite_odd_root_iff` extends the local phase model of
+`Ai:2024cnp#EQ-13` and `Ai:2025quf#EQ-11` under the stated moment and nonvanishing hypotheses. -/
 def t001_71_infinite_moment_provenance : ProvenanceRecord where
   registryId := "Ai:2025quf#EQ-11"
   leanDecl := "LeanHEP.Topics.StrongCP.BesselHigherOrder.infinite_odd_root_iff"

@@ -1,0 +1,38 @@
+review_task_id: R-F001-71
+reviewed_task_id: F001-71
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For fixed integer n, the normalized cosine integral B_n = (1/π) ∫₀^π exp(x cos t) cos(nt) dt satisfies B_n/B₀ = 1 − n²/(2x) + n²(n²−2)/(8x²) + o(x⁻²) as real x tends to +∞. The moment argument bounds πB₀ below by π exp(x/2)/3 for x ≥ 0 and obtains x²H₂/(πB₀) → 3/4 with weight (1−cos t)². A recurrence uses the first-order limit at n and the second-order limit at n−1 to advance to n+1.
+  Fix m,M,N natural, θ,α real, ψ = θ+α+mπ and any complex sequence u. Set v_j = ((−1)^m exp(iα))^(−j)u_j. Sum exp(ikψ)v_j times B_{k−j}, 1, −d²/2 and d²(d²−2)/8 respectively over |k|≤N, |j|≤M with d=k−j to form F_u,A_u,C_u,D_u. Then F_u/B₀ = A_u+C_u/x+D_u/x²+o(x⁻²). A_u=S_N Σv_j for S_N=Σ exp(ikψ). When S_N=0, C_u=0 iff Σv_j+2i tan(ψ/2)Σjv_j=0.
+  If A_Z=C_Z=0 and D_Z≠0, F_Z is eventually nonzero. For Q=F_O/F_Z, Q/x²→A_O/D_Z, Q/x→C_O/D_Z if A_O=0, and Q→D_O/D_Z if A_O=C_O=0. The first two scaled limits are nonzero exactly when their numerator coefficients are. At m=α=0 the cubic-root example with M=N=1 has D_Z=3/8 and unit-mass quotient divided by x tending to 4/3. At θ=0, M=2 the fourth difference has D_Z=3(2N+1) for every fixed N, with scaled second-difference and unit-mass limits −1/3 and 1/3. Both self-quotients tend to one. An odd pair at M=1 gives identically zero denominator and totalized quotient at zero phase. Vanishing of all three coefficients alone gives no classification here.
+  For M=N assume Σ(1+|j|)|u_j|<∞ for O and Z. Write T,U for their infinite twisted zeroth and first moments. If S vanishes at some cutoff, T_Z≠0 and T_Z+2i tan(ψ/2)U_Z≠0, existence of a finite iterated limit (x first for eventually all N, then N) is equivalent to U_O T_Z=T_O U_Z. This makes no uniformity assertion. At θ=2π/3, m=α=0, one-sided 1/j² against unit mass is absolutely but not first-moment summable and has no such limit.
+stage1_sha256: 1b032b5eab6dcff920a14d93121e8dce12d0ea8df1a0ab5b379cd0093457127b
+stage1_locked_at: "2026-12-21T15:06:09Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-21T15:06:10Z"
+edge_cases_tested: At m = α = 0, θ = 2π/3 and M = N = 1, the point insertion over Z_cancel has linear rate 4/3 and no nonzero quadratic rate. The self-quotient has neither nonzero rate. The grid through N = 12 found zero phase sums at N = 1, 4, 7, 10 at this angle. With the odd weight at m = θ = α = 0 and M = 1, the zero quotient for delta0 comes from division by zero. At m = 0, θ = −π/2 and α = π/2, the two phase-weighted entries of the odd weight at j = ±1 both equal −i. The source retains this separate local phase.
+summary: |-
+  F001-71 resolves the rate error. Fix both cutoffs and take x to +∞ with C0(Z) = C1(Z) = 0 and C2(Z) ≠ 0. The quotient divided by x² has a nonzero limit exactly when C0(O) ≠ 0. If C0(O) = 0, the quotient divided by x has a nonzero limit exactly when C1(O) ≠ 0.
+
+  I corrected an inherited overstatement about the odd denominator. It vanishes for m = θ = α = 0 and M = 1 at every N. Zero effective angle alone is insufficient. At m = 0, θ = −π/2, α = π/2 and M = N = 1 the leading coefficient is −6i, so the denominator is eventually nonzero. I also clarified the moment bound, the example parameters and the source locations.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_71.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_71.odd_leading_term
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_71.zero_angle_contrast
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_71.cancelling_rates
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - claude-opus-5-5
+  - gemini-4-neon
+created_at: "2026-12-21T15:55:55Z"

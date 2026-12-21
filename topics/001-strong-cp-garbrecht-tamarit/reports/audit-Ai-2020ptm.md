@@ -22,6 +22,94 @@
 | [`ANOM-001-15`](../anomalies/ANOM-001-15.yaml) | Medium | `L1630–1670` (§4.6) | `Ai:2020ptm#CLAIM-04` *(unextracted §4.6)* | `derivation_gap` | [ANOM-001-15.md](../notes/ANOM-001-15.md) | $N_f = 3$ chiral EFT prints $m_{\eta'}^2 = 8|\lambda|f_\pi^2$ instead of $12|\lambda|f_\pi^2$, omits $f_\pi^4$ in vacuum stationarity (`L1668`) and large-$|\lambda|$ condition (`L1669`), and uses unshifted `L1664` inconsistently with shifted `L1668`. |
 | [`ANOM-001-16`](../anomalies/ANOM-001-16.yaml) | Low/Med | `L542`, `L1193–1224`, `L1827`, `L2240`, `L2458` | `Ai:2020ptm#EQ-10`, `#EQ-04`, `#ASSUMP-04`, `#LIMIT-02` | `missing_offset_or_regime` | [ANOM-001-16.md](../notes/ANOM-001-16.md) | Missing upper bound $n - \Delta n \le 2n$ in `EQ-10`, Minkowski Stokes-line sign-flip sensitivity in `EQ-04`, and verified local typos (`L542`, `L2240`, `L2458`). |
 
+## Appendix A correction for ANOM-001-13
+
+The original anomaly filing predates the extraction of EQ-35 and EQ-36. The
+Jordan defect concerns the eigenvalue equation at line 2352. At the common
+origin of momentum and $m_I$, the matrix is scalar. Away from that origin
+on $k^2=m_I^2$, its nonzero shifted part squares to zero. The mass shell
+lies strictly above $m_I^2$ only for $m_R\ne0$.
+
+Two qualifications apply to the historical evidence note. The spatial sign
+in the printed columns matches the flipped slash, but this alone does not
+give eigenvectors. For $k^2>m_I^2$ the principal square roots leave only
+columns 1 and 2 satisfying the flipped equation for $m_I>0$, and only 3
+and 4 for $m_I<0$. The stated timelike Gram and signed norm formulas
+require $m_I\ne0$. At $k^2=0$ and $m_I\ne0$ the printed formulas divide
+by zero in one pair. This coordinate singularity leaves the matrix
+invertible, as the [null momentum test](../../../LeanHEP/Topics/StrongCP/Audits/R_F001_94.lean)
+illustrates.
+
+### Working-copy LaTeX for CPlimits.tex, Appendix A
+
+Use these substitutions to keep the cross-reference and introduction
+consistent with the momentum-space result. Lines 947–949 already specify
+the Feynman boundary condition as a separate choice.
+
+~~~latex
+% L423
+that we refer to as $\vartheta$-conjugation. For the separate algebraic
+problem of the free inverse see \ref{app:freeprop}.
+
+% L884
+In \ref{app:freeprop} we give the momentum-space projectors for the
+free Minkowski operator with a complex mass term at distinct eigenvalues.
+
+% L897, from "However, this is not the case" up to "Finally," (exclusive)
+The Dirac form is indefinite. In the free case a nonreal eigenvalue
+forces a zero Dirac norm, whereas for a real eigenvalue the adjoint
+identity alone leaves this norm undetermined. The projectors in
+\ref{app:freeprop} follow from the quadratic matrix identity.
+
+% L943
+is the free propagator in the trivial background. The momentum-space
+inverse away from its pole is given in \ref{app:freeprop}.
+
+% L2337
+We examine the momentum-space inverse entering Eq.~\eqref{S:0inst}
+away from its pole. In Minkowski spacetime the free operator is
+
+% L2341
+and we seek eigenfunctions of the form
+~~~
+
+Keep the eigenvalues at lines 2355–2358. In place of lines 2360–2459 use
+the following momentum-space statement. It drops the unsupported
+position-space argument, including the use of $f_j(k)$ in place of
+$f_j(k')$ before the delta function in line 2446. The numerator in line
+2458 needs the phase $\alpha$. A prescription at the pole requires a
+separate argument.
+
+~~~latex
+Write $m_R=m\cos\alpha$, $m_I=m\sin\alpha$,
+$N=\slashed k-i m_I\gamma^5$ and $M=N-m_R\mathbb I_4$.
+Since $N^2=(k^2-m_I^2)\mathbb I_4$, either nonzero root
+$s^2=m_I^2-k^2$ gives the complementary projectors
+\[
+ P_\pm=\tfrac12(\mathbb I_4\mp iN/s),\qquad
+ M=(-m_R-is)P_-+(-m_R+is)P_+ .
+\]
+For $k^2\ne m^2$ we have
+\[
+ M^{-1}=\frac{\slashed k+m e^{-i\alpha\gamma^5}}{k^2-m^2}.
+\]
+When also $s\ne0$, this equals
+$P_-/(-m_R-is)+P_+/(-m_R+is)$.
+~~~
+
+Replace the zero-norm argument at lines 2461–2475 with the following
+finite-dimensional implication. It applies to genuine eigenvectors.
+
+~~~latex
+For real momentum and real $m_R,m_I$, $M^\dagger\gamma^0=\gamma^0 M$.
+If $M u_j=\xi_j u_j$, then
+$(\xi_j-\xi_i^*)u_i^\dagger\gamma^0 u_j=0$.
+This forces a vanishing diagonal product for a nonreal eigenvalue.
+For a real eigenvalue the diagonal identity gives no such constraint.
+~~~
+
+R-F001-94 correction by @philip-soerensen-physics | model: GPT-6.3-Astra | effort: max
+
 ---
 
 ## Verified-Exact Derivations in `Ai:2020ptm` (No Anomaly Filed)

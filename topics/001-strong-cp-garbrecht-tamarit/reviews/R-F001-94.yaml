@@ -1,0 +1,40 @@
+review_task_id: R-F001-94
+reviewed_task_id: F001-94
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Blind translation of the anonymized statements. Write R(z) for the principal complex power z^(1/2). T1–15 give R²=z, nonvanishing away from zero, uniqueness for a candidate square root of positive real part, i³=−i and i⁴=1. R(r)=√r for r≥0 and R(−r)=i√r for r>0. Away from zero the components are exp(log|z|/2) times the cosine and sine of arg(z)/2. |R|²=|z| everywhere. Re z>0 or Im z≠0 gives Re R>0 and conjugation compatibility. Strict imaginary signs persist. For s=iσ with σ,c real positive, R((s−c)/s)R(s(s−c))=−(s−c), whereas the product with +c equals s+c.
+
+  T16–23. For real k=(t,x,y,z), a,b and K=t²−x²−y²−z², G0 has off-diagonal identity blocks and the spatial Gj have Pauli upper and negative Pauli lower blocks. D=iG0G1G2G3=diag(−1,−1,1,1). A=tG0−xG1−yG2−zG3−ibD satisfies A²=(K−b²)I. M=A−aI agrees at zero spatial momentum with M' using plus spatial signs. A mass phase gives a=m cos θ, b=m sin θ. With s=R(b²−K), ε=+1 for j=0,1 and −1 for j=2,3, ξ=−a−εis, α=ε/(√2 R(s(s+εb))), β=R((s+εb)/s)/√2, v_j has entries (α(y+ix),iα(t−z),0,β) for even j or (iα(t+z),α(−y+ix),β,0) for odd j. Replacing t by −t preserves K and s. Using r_j=v_j(−t,x,y,z)†, G_ij=r_i v_j and C=Σv_j r_j have equal traces. Put H_j=v_j†G0 v_j.
+
+  T24. Both forms of v fail Mv=ξv for nonzero spatial momentum, any nonzero s with s²=b²−K, ε=±1 and complex coefficients with β≠0 and either β=α(b+εs) or t≠0 and β=−α(b+εs). T25–29. For K>b² the principal s=iσ, σ=√(K−b²). Also assuming b≠0, G has zero diagonal blocks and upper/lower blocks ±(ib/σ)I₂, tr C=0, H_j=sgn(b)(t∓z)/√K for even/odd j and all are nonzero. M'v_j=ξ_j v_j holds exactly for the first pair for b>0 and last pair for b<0. T30–33. At K=0 the products s(s−b) for b>0 or s(s+b) for b<0 vanish. K=b² with k≠0 or b≠0 gives A²=0, A≠0 and no invertible complex change of basis diagonalizes M. k=0,b=0 gives M=−aI.
+
+  T34–41. For either nonzero root s²=b²−K the two P±=(I±iA/s)/2 sum to I, are idempotent of trace two, P+P−=0 and M=(−a−is)P++(−a+is)P−. K≠a²+b² alone gives the two-sided inverse (A+aI)/(K−a²−b²). With both conditions it equals the sum of projectors weighted by reciprocal eigenvalues. The replacement columns u_j and rows ℓ_j use cases s+b≠0 and s+b=0 with row denominators 2s(s+b) and 2s(s−b) respectively. The right and left eigenrelations hold for the root equation in each case even without s≠0, which alone cannot ensure nonzero vectors. Adding s≠0 gives ℓ_i u_j=δij, sums of u_jℓ_j over first and last pairs equal P+ and P− respectively, total I and eigenvalue-weighted sum M.
+
+  T42–44. At k=(1,2,0,0),b=1, G=C=I and tr C=4. At k=(2,1,0,0),b=2, G=diag(1,1,−1,−1), tr C=0. In both tests all H_j vanish and for a=3 all columns satisfy the M' equation and fail the M equation. The latter k with b=−2 gives G=diag(−1,−1,1,1), tr C=0. These examples do not classify all K<b².
+stage1_sha256: 767b6ababe5636afe1644300551b2aeb0fcdd344cf1fa8fad729a88bd31a1841
+stage1_locked_at: "2026-12-21T18:24:26Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-21T18:24:27Z"
+edge_cases_tested: Compared the corrected provenance with CPlimits.tex lines 2351–2421 and 2441–2474. For s=1 and m_I=−1 the factor s+m_I vanishes, the second dual formula has denominator 4, and the inverse denominator is −5. The rest-energy grid hits the pole at 5 for masses 4 and 3. There s=4i is nonzero and the first eigenvalue vanishes. Checked the repeated-root case in R001_94 and the scalar origin separately. No angular cutoff limit enters the matrix identities.
+summary: |-
+  F001-94 correctly cites EQ-35 and proves the rational Dirac inverse off the pole. Its spectral sum also requires a nonzero root. At null momentum (1,0,0,1) and masses (2,−1), the first printed column evaluates to zero in Lean while the corrected basis still gives the inverse. At rest energy 5 and masses (4,3), a trace-two projector rules out a right inverse. I corrected the EQ-36 summary, source spans and audit table and supplied working-copy LaTeX for Appendix A. The position-space prescription remains outside the proof.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_94.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_94.null_momentum_inverse
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_94.pole_no_right_inverse
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-helium
+  - gpt-6-2-astra
+created_at: "2026-12-21T18:40:27Z"
