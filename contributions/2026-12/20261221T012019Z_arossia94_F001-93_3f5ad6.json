@@ -1,0 +1,33 @@
+{
+  "id": "20261221T012019Z_arossia94_F001-93_3f5ad6",
+  "task_id": "F001-93",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Corrected the zero-base case in the T001-93 Neumann reduction. At c = 0, the factor c^m equals one for m = 0 and zero for every nonzero integer m. If I_d(2(x₁+x₂)) is nonzero, the quotient therefore equals the sum of the coefficients with zero shift. If the denominator vanishes, Lean assigns the quotient zero for every complex c.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_93.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 27,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 495,
+  "created_at": "2026-12-21T01:20:19Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "713456c2982977a51ecad5a21ad5ca7c458e53c426f291c65a7c01894b6d02b1",
+    "report_sha256": "15eb7aef206ff822bc98487c553d91ce79a24a11c4f18a11a5d5eb55a8c38b4a",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "attested_at": "2026-12-21T01:14:06Z"
+  }
+}
