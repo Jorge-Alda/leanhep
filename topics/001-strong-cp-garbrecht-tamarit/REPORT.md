@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-21T07:20:52Z`
+- **Last Generated:** `2026-12-21T10:26:43Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -15,9 +15,9 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Explicit Physical Assumptions (`ASSUMP`) | 40 |
 | Validity Limits (`LIMIT`) | 28 |
 | Formal Claims, Definitions & Extensions | 39 |
-| Proved / Partially Proved Claims (Pending Audit) | 44 |
+| Proved / Partially Proved Claims (Pending Audit) | 45 |
 | Adversarially Audited / Extended Claims | 10 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `13 / 9 / 12 / 196` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `13 / 10 / 12 / 196` |
 
 ## 2. Locked Literature Sources
 
@@ -87,9 +87,9 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | `Ai:2020ptm#EQ-20` | `equation` | [Ai:2020ptm (`CPlimits.tex:L500-L510`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
 | `Ai:2020ptm#EQ-21` | `equation` | [Ai:2020ptm (`CPlimits.tex:L545-L562`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-09` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
 | `Ai:2020ptm#EQ-22` | `equation` | [Ai:2020ptm (`CPlimits.tex:L593-L629`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-09` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
-| `Ai:2020ptm#EQ-23` | `equation` | [Ai:2020ptm (`CPlimits.tex:L668-L695`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-23` | `equation` | [Ai:2020ptm (`CPlimits.tex:L668-L695`)](literature/Ai_2020ptm/claims.yaml) | — | [`printed_v_properties`](../../LeanHEP/Topics/StrongCP/Extensions/T001_95.lean#L340)<br>[`printed_sum_ne_left_inverse`](../../LeanHEP/Topics/StrongCP/Audits/R001_95.lean#L26) | 🌗 Partially Proved | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
 | `Ai:2020ptm#EQ-24` | `equation` | [Ai:2020ptm (`CPlimits.tex:L719-L755`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
-| `Ai:2020ptm#EQ-25` | `equation` | [Ai:2020ptm (`CPlimits.tex:L762-L800`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
+| `Ai:2020ptm#EQ-25` | `equation` | [Ai:2020ptm (`CPlimits.tex:L762-L800`)](literature/Ai_2020ptm/claims.yaml) | — | [`dirac_pauli_identity`](../../LeanHEP/Topics/StrongCP/Extensions/T001_95.lean#L1218)<br>[`pauli_witness_k2`](../../LeanHEP/Topics/StrongCP/Extensions/T001_95.lean#L1525)<br>[`reordered_pauli_blocks`](../../LeanHEP/Topics/StrongCP/Audits/R001_95.lean#L42) | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
 | `Ai:2020ptm#EQ-26` | `equation` | [Ai:2020ptm (`CPlimits.tex:L812-L835`)](literature/Ai_2020ptm/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
 | `Ai:2020ptm#EQ-27` | `equation` | [Ai:2020ptm (`CPlimits.tex:L868-L882`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-10` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
 | `Ai:2020ptm#EQ-28` | `equation` | [Ai:2020ptm (`CPlimits.tex:L959-L973`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-09` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-helium`, `xhigh`) |
@@ -253,7 +253,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`F001-91`](tasks/F001-91.yaml) | `literature` | `micro` | ⚪ Open | [`claims.yaml`](literature/Ai_2020ptm/claims.yaml) | — |
 | [`F001-93`](tasks/F001-93.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T001_93.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_93.lean) | — |
 | [`F001-94`](tasks/F001-94.yaml) | `extension` | `micro` | ⚪ Open | [`T001_94.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_94.lean) | — |
-| [`F001-95`](tasks/F001-95.yaml) | `extension` | `micro` | ⚪ Open | [`T001_95.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_95.lean) | — |
+| [`F001-95`](tasks/F001-95.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T001_95.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_95.lean) | — |
 | [`F001-97`](tasks/F001-97.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T001_97.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_97.lean) | — |
 | [`R-F001-17`](tasks/R-F001-17.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R-F001-17.yaml`](reviews/R-F001-17.yaml), [`R_F001_17.lean`](../../LeanHEP/Topics/StrongCP/Audits/R_F001_17.lean) | — |
 | [`R-F001-37`](tasks/R-F001-37.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R-F001-37.yaml`](reviews/R-F001-37.yaml), [`R_F001_37.lean`](../../LeanHEP/Topics/StrongCP/Audits/R_F001_37.lean) | — |
@@ -271,6 +271,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`R-F001-87`](tasks/R-F001-87.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R-F001-87.yaml`](reviews/R-F001-87.yaml), [`R_F001_87.lean`](../../LeanHEP/Topics/StrongCP/Audits/R_F001_87.lean) | — |
 | [`R-F001-90`](tasks/R-F001-90.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R-F001-90.yaml`](reviews/R-F001-90.yaml) | — |
 | [`R-F001-93`](tasks/R-F001-93.yaml) | `review` | `micro` | ⚪ Open | [`R-F001-93.yaml`](reviews/R-F001-93.yaml), [`R_F001_93.lean`](../../LeanHEP/Topics/StrongCP/Audits/R_F001_93.lean) | — |
+| [`R-F001-95`](tasks/R-F001-95.yaml) | `review` | `micro` | ⚪ Open | [`R-F001-95.yaml`](reviews/R-F001-95.yaml), [`R_F001_95.lean`](../../LeanHEP/Topics/StrongCP/Audits/R_F001_95.lean) | — |
 | [`R-F001-97`](tasks/R-F001-97.yaml) | `review` | `micro` | ⚪ Open | [`R-F001-97.yaml`](reviews/R-F001-97.yaml), [`R_F001_97.lean`](../../LeanHEP/Topics/StrongCP/Audits/R_F001_97.lean) | — |
 | [`R001-01`](tasks/R001-01.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-01.yaml`](reviews/R001-01.yaml) | — |
 | [`R001-02`](tasks/R001-02.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-02.yaml`](reviews/R001-02.yaml) | — |
@@ -600,6 +601,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-21T09:43:59Z` | `F001-95` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | Correct the provenance for the paired block in EQ-23 and the finite-matrix squaring step in EQ-25. The totalized printed block sum fails the left-inverse test for all real parameters. For the source two-form with E₁₄ = E₂₃ = 1 and all other independent components zero, the reordered Pauli term has positive chiral block −2τ₁ and zero negative chiral block. |
 | `2026-12-21T05:32:11Z` | `R001-91` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review FAULT_FOUND on T001-91] The 30 T001-91 source spans verify against arXiv:2001.07152v5. LIMIT-09 and EQ-35 need a nonzero-momentum or nonzero-pseudoscalar-mass condition for the two Jordan blocks. At their common origin the operator is scalar. ASSUMP-11 also makes positive anomaly cosine necessary for vacuum stability, although the three-flavour Hessian can remain positive at cosine −1. |
 | `2026-12-21T05:18:00Z` | `R001-95` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review FAULT_FOUND on T001-95] T001-95 links its block theorem to EQ-01, the dilute-gas propagator. EQ-23 contains the printed block eigenvectors and EQ-25 contains the squared-operator passage. The review proves that the totalized printed spectral sum fails the left-inverse test for all real block parameters. For a two-form with E₁₄ = E₂₃ = 1 and all other independent components zero in the original order, the reordered Pauli contraction has a nonzero positive chiral block and a zero negative chiral block. |
 | `2026-12-21T03:18:05Z` | `R001-94` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review FAULT_FOUND on T001-94] The provenance record for jordan_defect_at_degenerate cites Ai:2020ptm#EQ-01 (CPlimits.tex lines 953–956). The Appendix A eigenvalue equation and spinors are registered as EQ-35 (lines 2351–2421). The resolvent theorem assumes a nonzero root as well as a nonzero inverse denominator. At k=(1,0,0,0) and m_R=m_I=1, our witness gives the two-sided inverse -(N+I), with N=M+I nonzero, while the reciprocal-eigenvalue sum at s=0 evaluates to -I. |
@@ -624,4 +626,3 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | `2026-12-20T09:25:20Z` | `R001-87` | `review` | `complete` | @Jorge-Alda | `claude-opus-5-5` (`high`) | [Review FAULT_FOUND on T001-87] The public summary states "We derive the complex right-insertion limit at every fixed offset u with a nonzero limiting denominator" without qualification. The module docstring says the same ("the complex insertion has a finite limit"). insertion_at_center proves this only for rightInsertion coupling (π/2) 1, i.e. at unit mass z = 1 and the scale coupling s = s/2, which fixes β(1) = 1/2 and β'(1) = 1/2. The partition sum at z = 1 depends only on β(1). The Wirtinger derivative also carries a term proportional to β'(1). The witness proves that every scale with β(1) = 1/2 and slope b' at 1 shifts the insertion by exactly −(2b' − 1)·A/F, where A = Σ phaseⁿ (I_{n−1}+I_{n+1})/2. This holds at every angle, strict cutoff and nonzero Ω; with Lean's x/0 = 0 both sides are 0 when F = 0, so it has content only where F ≠ 0. At strict cutoff 1 and Ω > 0 the shift is nonzero whenever b' ≠ 1/2. The witness does not show that the shift survives along the T001-87 scaling window. The summary and docstrings should restrict the insertion result to z = 1 and β(s) = s/2. The zero-set, monotonicity, center-uniqueness and center-expansion statements match the Lean. |
 | `2026-12-20T09:13:16Z` | `F001-90` | `literature` | `complete` | @Jorge-Alda | `claude-opus-5-5` (`high`) | Fixed the summary_drift found by R001-90 in Ai:2020ptm claims.yaml. EQ-13 note (1) now states the exact agreement condition between the sum-first and volume-first expressions: for real beta and real d(beta)/d(m m*), and m_i != 0, they agree iff 2\|m_i\|^2 beta'(1 - cos phi) = 0 and beta sin phi = 0. With beta > 0 this means agreement at phi = 0 mod 2pi, and at phi = pi mod 2pi exactly when beta' = 0, and disagreement at every other phi. The ASSUMP-03 summary now records that the source allows quantized topological sectors on a finite S^3 boundary with boundary conditions fixed up to gauge transformations (rejected as unphysical), and that it distinguishes this from sampling over weighted boundary data, where the winding number is not restricted to integers. |
 | `2026-12-19T21:26:19Z` | `T001-89` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | Constructed the unitary Zak transform for positive period and proved that it intertwines bounded periodic multiplication on all of L²(R). For compactly supported C² inputs the Schrödinger graph identity holds at almost every angle. Finite smooth Bloch modes form a graph core for each fiber. Characterized general U(2) interval domains by the weak negative second derivative and C¹ endpoint traces, including Dirichlet, Neumann, separated Robin and mixed conditions. |
-| `2026-12-19T19:15:15Z` | `F001-86` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | Correct the T001-86 overview for slow cutoffs at zero shift. Under the cancelling-phase and eventual nonvanishing hypotheses, the global product squares the partition sum times √β/N, giving a transition magnitude N/√β. On a fixed interval of positive length containing zero, the local product uses β/N and the transition magnitude is N/β. The correction concerns the prose of the rotor module. |
