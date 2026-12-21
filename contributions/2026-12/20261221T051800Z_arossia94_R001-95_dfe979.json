@@ -1,0 +1,35 @@
+{
+  "id": "20261221T051800Z_arossia94_R001-95_dfe979",
+  "task_id": "R001-95",
+  "reviewed_task_id": "T001-95",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-95] T001-95 links its block theorem to EQ-01, the dilute-gas propagator. EQ-23 contains the printed block eigenvectors and EQ-25 contains the squared-operator passage. The review proves that the totalized printed spectral sum fails the left-inverse test for all real block parameters. For a two-form with E₁₄ = E₂₃ = 1 and all other independent components zero in the original order, the reordered Pauli contraction has a nonzero positive chiral block and a zero negative chiral block.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-95.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_95.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 486,
+  "created_at": "2026-12-21T05:18:00Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "fa9543f7027c65d0577619f56c2fd37862f22179a2e5a87ca1a8875460e940ac",
+    "report_sha256": "2a4af0b6ea8d4494e93452b67a3c46f4ba52c8a36a23ddbe824ede53b8be9fff",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "attested_at": "2026-12-21T05:17:26Z"
+  }
+}
