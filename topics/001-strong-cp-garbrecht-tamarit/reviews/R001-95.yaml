@@ -1,0 +1,27 @@
+review_task_id: R001-95
+reviewed_task_id: T001-95
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: "For real a, ω, b put r=√(ω²+b²) and A=aI+i[[ω,b],[b,−ω]]. Principal square roots fix μ=ir for r>0. If b≠0 the roots of i(ω∓r) have product |b| and conjugate-first product i|b|. For r>0 both adjoint products of A equal (a²+r²)I, yielding a two-sided inverse. For ωb≠0 the original pair diagonalizes A and its adjoint, with eigenvalues a±ir and their conjugates. Its Hermitian Gram matrix is fI with f=r/|ω|>1 (squared norm). Bilinear self-pairings are ±r/ω and the cross term is zero. Its projectors sum to fI and the reciprocal-weight sum times A is fI. At b=0, ω≠0 the sign-selected column vanishes and this product is diag(0,1). At ω=0 the original prefactor evaluates to zero, even when A is invertible. A separate real orthonormal basis resolves A, I and a left inverse throughout r>0. The corrected complex prefactor gives unit Gram entries and a left inverse under ωb≠0. At (ω,a,b)=(3,1,4) the factor is 5/3 and the real columns are (2,1) and (−1,2) divided by √5. Four fixed Hermitian anticommuting square-one matrices G_j multiply in order to an involution H anticommuting with each. In a unital complex algebra the entrywise scalar lift respects ordered multiplication. L=Σ G_j⊗D_j and the two explicitly sign-reversed factors with complex m,α give −L²+m²I in either order. The second factor has no general adjoint interpretation under these hypotheses. For F_jk=i[D_j,D_k], −L²=I⊗(−ΣD_j²)+C(F), with C=(i/4)Σ[G_j,G_k]⊗F_jk. For antisymmetric F this equals (i/2)ΣG_jG_k⊗F_jk, and vanishes iff every F_jk vanishes. For D=d−iA the component expansion assumes [d_j,d_k]=0 and [d_j,A_k]=dA_jk. With (F01,F02,F03)=(F23,−F13,F12) or its negative, respectively the left (1+H)/2 or (1−H)/2 projection vanishes. A concrete two-dimensional coefficient example gives F01=diag(2,−2) and a nonzero correction at every m,α. All statements are finite matrix or algebra identities."
+stage1_sha256: c8efbd58745177992536f72fd208ee7d207e741f7b286df26f9d1ab1f147a3d0
+stage1_locked_at: "2026-12-21T05:11:07Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-21T05:11:08Z"
+edge_cases_tested: "The source includes only positive nonzero frequencies in the paired mode sum (CPlimits.tex L693–694). For ωb ≠ 0, the squared Hermitian norm and the multiplier in S A are √(ω²+b²)/|ω| > 1, equal to 5/3 at (ω,a,b)=(3,1,4). At b=0 and ω≠0 the product is diag(0,1). At ω=0 the common totalized prefactor vanishes and S=0 for every real a,b. The real corrected basis has domain ω²+b²>0. With F=i[D_m,D_n] the algebraic Pauli term has coefficient +i/4 in commutator form. For original components E₁₄=E₂₃=1, relabeling (4,1,2,3) to (0,1,2,3) gives F₀₁=−1 and F₂₃=1. With the other independent components zero the witness gives P₊B=B≠0 and P₋B=0. The source-order orientation ε₁₂₃₄=+1 would become ε₀₁₂₃=−1 under this permutation. The Lean projection implications use explicit component patterns. Neither a spacetime operator domain nor the full instanton Green function appears in these finite identities. The target record acknowledges its EQ-01 link (L953–956) and lists ASSUMP-01, a determinant-factorization assumption absent from the block theorem. EQ-23 (L668–695) and EQ-25 (L762–800) both have extracted status and empty Lean references."
+summary: T001-95 links its block theorem to EQ-01, the dilute-gas propagator. EQ-23 contains the printed block eigenvectors and EQ-25 contains the squared-operator passage. The review proves that the totalized printed spectral sum fails the left-inverse test for all real block parameters. For a two-form with E₁₄ = E₂₃ = 1 and all other independent components zero in the original order, the reordered Pauli contraction has a nonzero positive chiral block and a zero negative chiral block.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_95.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_95.printed_sum_zero_frequency
+  - LeanHEP.Topics.StrongCP.Audits.R001_95.printed_sum_ne_left_inverse
+  - LeanHEP.Topics.StrongCP.Audits.R001_95.reordered_pauli_blocks
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-helium
+created_at: "2026-12-21T05:18:00Z"
