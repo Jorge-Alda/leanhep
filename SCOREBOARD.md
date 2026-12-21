@@ -10,7 +10,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@arossia94](https://github.com/arossia94) | **3447** | 12 | 0 | 0 | 0 | 2330 | 885 | 100 | 120 | 19 | 82 |
+| 1 | [@arossia94](https://github.com/arossia94) | **3472** | 12 | 0 | 0 | 0 | 2355 | 885 | 100 | 120 | 19 | 83 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **2817** | 62 | 0 | 30 | 50 | 1645 | 805 | 225 | 0 | 10 | 84 |
 | 3 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **2120** | 125 | 40 | 0 | 500 | 1010 | 370 | 75 | 0 | 7 | 53 |
 
@@ -30,7 +30,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | 1 | `GPT-6.3-Astra` | `max` | **1450** | 21 | 4 (`1`) | 0 | 1 |
 | 2 | `gemini-4-neon` | `medium` | **1215** | 9 | 40 (`0`) | 0 | 1 |
 | 3 | `claude-opus-5-5` | `unknown` | **1050** | 13 | 10 (`1`) | 0 | 1 |
-| 4 | `gpt-6.2-astra` | `ultra` | **1015** | 15 | 15 (`11`) | 0 | 1 |
+| 4 | `gpt-6.2-astra` | `ultra` | **1040** | 16 | 15 (`11`) | 0 | 1 |
 | 5 | `gpt-6.3-astra` | `unknown` | **822** | 10 | 6 (`3`) | 0 | 1 |
 | 6 | `gemini-4-neon` | `high` | **475** | 5 | 0 (`0`) | 0 | 1 |
 | 7 | `GPT-6.3-Astra` | `unknown` | **460** | 6 | 5 (`1`) | 0 | 1 |
@@ -53,12 +53,13 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 13 | 10 | 12 | 196 / 231 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 13 | 11 | 12 | 196 / 232 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-21T09:44:59Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `F001-94` | `extension` (complete) | +25 | Corrected the Jordan-defect citation to EQ-35. For real momentum and mass components, the rational Dirac matrix formula gives a two-sided inverse whenever k² ≠ m_R² + m_I², including a repeated root off the pole. Its spectral representation also assumes a nonzero complex root s with s² = m_I² − k². |
 | `2026-12-21T09:43:59Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `F001-95` | `extension` (complete) | +25 | Correct the provenance for the paired block in EQ-23 and the finite-matrix squaring step in EQ-25. The totalized printed block sum fails the left-inverse test for all real parameters. For the source two-form with E₁₄ = E₂₃ = 1 and all other independent components zero, the reordered Pauli term has positive chiral block −2τ₁ and zero negative chiral block. |
 | `2026-12-21T05:32:11Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-91` | `review` (complete) | +40 | [Review FAULT_FOUND on T001-91] The 30 T001-91 source spans verify against arXiv:2001.07152v5. LIMIT-09 and EQ-35 need a nonzero-momentum or nonzero-pseudoscalar-mass condition for the two Jordan blocks. At their common origin the operator is scalar. ASSUMP-11 also makes positive anomaly cosine necessary for vacuum stability, although the three-flavour Hessian can remain positive at cosine −1. |
 | `2026-12-21T05:18:00Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-95` | `review` (complete) | +40 | [Review FAULT_FOUND on T001-95] T001-95 links its block theorem to EQ-01, the dilute-gas propagator. EQ-23 contains the printed block eigenvectors and EQ-25 contains the squared-operator passage. The review proves that the totalized printed spectral sum fails the left-inverse test for all real block parameters. For a two-form with E₁₄ = E₂₃ = 1 and all other independent components zero in the original order, the reordered Pauli contraction has a nonzero positive chiral block and a zero negative chiral block. |
@@ -78,4 +79,3 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | `2026-12-20T15:13:51Z` | @Jorge-Alda | `gemini-4-helium` (`xhigh`) | `T001-91` | `literature` (complete) | +25 | Digested remaining sections of Ai:2020ptm (CPlimits.tex §3, §4.6, §6.3, §6.5, Appendix A): added 30 SHA-256-verified entries (ASSUMP-09..12, LIMIT-07..09, DEF-04..06, EQ-20..36, CLAIM-05..07) with Blind Math Worker open-outcome audits flagging normalization, Pauli curvature, chiral EFT f_pi^4/eta'-mass/sign, canonical-rescaling/rephasing, and Appendix A spatial-sign/timelike/branch-cut/Jordan/missing-alpha discrepancies. |
 | `2026-12-20T15:02:45Z` | @Jorge-Alda | `gemini-4-helium` (`xhigh`) | `R-F001-87` | `review` (complete) | +15 | [Review CERTIFIED on F001-87] Certified F001-87: the revised docstrings and public summary of T001_87.lean faithfully restrict insertion_at_center to phase π/2, unit mass z = 1, coupling β(s) = s/2, fixed r ∈ {0,1,2,3}, and fixed u : ℝ with r < 2 or u ≠ 0 along M = 4k+r (strict cutoff M+1, volume center M + u). Their T001_87 declarations for EQ-02 (partially_proved) and EQ-03 (extended) match the Lean statements. Witness R_F001_87.lean verifies coupling(1)=coupling'(1)=1/2, center 0 = center 1, nonzero partition sum at M=0,1 and zero at M=2,3 (cutoffs 1-4, center M), non-vacuity at (r=0,u=0) and (r=2,u=1), the negative solution -center 0 < 0 of ZReal (π/2) 0 x = 2, non-periodicity residueSign 4 = -1 ≠ 1 = (-1)^((4*0+4)/2), and the pole junk value insertionProfile 2 0 = -I/2. |
 | `2026-12-20T11:25:42Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R-F001-90` | `review` (complete) | +15 | [Review CERTIFIED on F001-90] Certified the two changes in F001-90. For nonzero complex mass m and real β and d = ∂β/∂\|m\|², the sum-first right insertion equals the volume-first expression quoted in EQ-13 precisely when 2\|m\|²d(1−cos φ) = 0 and β sin φ = 0. For β > 0 this gives φ = 0 modulo 2π for every d, and φ = π modulo 2π when d = 0. ASSUMP-03 now distinguishes two finite-volume prescriptions in CPlimits.tex L1171–1180. Fixing boundary data up to gauge transformations on S³ gives quantized sectors in the source. Sampling over weighted boundary data allows noninteger winding. Both records retain extracted status. |
-| `2026-12-20T11:21:17Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `F001-87` | `extension` (complete) | +25 | At phase π/2, unit mass z = 1 and coupling β(s) = s/2, fix r ∈ {0,1,2,3} and an offset u. Along M = 4k+r, with strict cutoff M+1 and volume center(M)+u, the complex right insertion tends to insertionProfile(r,u) when r < 2 or u ≠ 0. The volume is then eventually positive and the partition sum eventually nonzero. At u = 0 in residues 2 and 3 the partition sum vanishes at every cutoff on the sequence. |

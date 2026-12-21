@@ -1,0 +1,27 @@
+id: R-F001-94
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: F001-94
+excluded_reviewers:
+  - arossia94
+  - jorge-alda
+excluded_models:
+  - gemini-4-helium
+  - gpt-6-2-astra
+title: "Blind adversarial review of `F001-94` (Fix `other` discovered in `T001-94` (review `R001-94`))"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 508
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-94.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R_F001_94.lean
+instructions: |-
+  Independent blind adversarial audit of `F001-94` (`track: extension`).
+  Excluded original author(s): @arossia94, @jorge-alda.
+  Excluded exact model(s): gemini-4-helium, gpt-6-2-astra (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R-F001-94 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R-F001-94 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R_F001_94.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R-F001-94 --verdict <certified|fault_found> ...`.
