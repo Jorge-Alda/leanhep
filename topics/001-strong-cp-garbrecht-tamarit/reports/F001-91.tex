@@ -1,0 +1,79 @@
+% F001-91, arXiv:2001.07152v5, CPlimits.tex, Appendix A.
+% In a working copy replace lines 2337--2475, between the heading and bibliography.
+% See audit-Ai-2020ptm.md for the related edits to sections 4.6 and 6.5.
+% @philip-soerensen-physics | model: GPT-6.3-Astra | effort: max
+Consider the free Minkowski operator
+\begin{equation}\label{eq:MinkowskiDirac}
+  i\slashed\partial-m{\rm e}^{i\alpha\gamma^5}.
+\end{equation}
+On a plane wave of real four-momentum $k$,
+\begin{equation}\label{eq:planewaves}
+  \psi_{\{k\}}(x)=(2\pi)^{-2} f(k)\,{\rm e}^{-i k\cdot x},
+\end{equation}
+it acts on the spinor through the matrix $M$ below. Write
+$m_{\rm R}=m\cos\alpha$, $m_{\rm I}=m\sin\alpha$ and
+$s=\sqrt{m_{\rm I}^2-k^2}$ for real $m,\alpha$. Set
+\[
+  M=\slashed k-m{\rm e}^{i\alpha\gamma^5},\qquad
+  N=M+m_{\rm R}I_4=\slashed k-i m_{\rm I}\gamma^5 .
+\]
+The Clifford relations give $N^2=-s^2 I_4$ and $\mathrm{tr}\,N=0$.
+The two eigenvalue branches agree with the continuum rotation
+in Eq.~\eqref{eq:continuum} applied to Eq.~\eqref{eq:Euccontinuum}.
+Each occurs twice in the characteristic polynomial,
+\begin{equation}\label{eq:xiM}
+  \xi_\pm=-m_{\rm R}\pm i s .
+\end{equation}
+For $s\ne0$ the spectral projectors have trace and rank two,
+\begin{equation}\label{eq:fs}
+  P_\pm=\frac12\left(I_4\pm\frac{N}{i s}\right).
+\end{equation}
+Indeed $P_\pm^2=P_\pm$, $P_+P_-=P_-P_+=0$, $P_++P_-=I_4$,
+and $M P_\pm=\xi_\pm P_\pm$. Choose bases $f_1,f_2$ of the
+range of $P_-$ and $f_3,f_4$ of the range of $P_+$. Define the
+dual rows algebraically by
+\begin{equation}\label{eq:tildef}
+  F=(f_1\ f_2\ f_3\ f_4),\qquad
+  \widetilde f_i=e_i^T F^{-1},
+\end{equation}
+where $e_i$ is the $i$th standard basis vector. This gives
+\begin{equation}\label{eq:completenessk}
+  \widetilde f_i f_j=\delta_{ij},\qquad
+  \sum_{i=1}^{4} f_i\widetilde f_i=I_4 .
+\end{equation}
+The construction works also at $k^2=0$ with $m_{\rm I}\ne0$.
+Identifying these rows with time-reflected Hermitian adjoints
+would require a separate check.
+
+At $s=0$ diagonalize $\vec k\cdot\vec\tau$ with eigenvalues
+$r=\pm|\vec k|$. For each of its two modes the corresponding block of
+$N$ is
+\[
+  \begin{pmatrix} i m_{\rm I}&k^0-r\\ k^0+r&-i m_{\rm I}\end{pmatrix}.
+\]
+It squares to zero. If $(k,m_{\rm I})\ne(0,0)$ then
+$(k^0)^2=|\vec k|^2+m_{\rm I}^2>0$, so each block has rank one.
+Thus $M$ has two Jordan blocks of size two at $-m_{\rm R}$.
+At $k=0$ and $m_{\rm I}=0$, $M=-m_{\rm R}I_4$ and
+any basis consists of eigenvectors.
+
+Away from $k^2=m^2=m_{\rm R}^2+m_{\rm I}^2$, direct multiplication gives
+\[
+ M^{-1}=\frac{\slashed k+m{\rm e}^{-i\alpha\gamma^5}}{k^2-m^2}.
+\]
+For $s\ne0$ this equals $P_-/\xi_-+P_+/\xi_+$.
+At $s=0$ with $m_{\rm R}\ne0$ the inverse is
+$-I_4/m_{\rm R}-N/m_{\rm R}^2$. Imposing the Feynman boundary
+condition separately gives the Fourier representation
+\[
+ S_0(x,x')=\lim_{\epsilon\downarrow0}\int\frac{{\rm d}^4p}{(2\pi)^4}
+ {\rm e}^{-ip\cdot(x-x')}
+ \frac{\slashed p+m{\rm e}^{-i\alpha\gamma^5}}{p^2-m^2+i\epsilon}
+\]
+in the distributional sense, with the normalization of this appendix.
+
+Finally, $M^\dagger\gamma^0=\gamma^0 M$ implies
+$(\xi_i^*-\xi_j)f_i^\dagger\gamma^0 f_j=0$ for eigenvectors at
+the same real momentum. This forces a vanishing diagonal Dirac
+pairing for a nonreal eigenvalue. For real eigenvalues the identity
+imposes no such condition.
