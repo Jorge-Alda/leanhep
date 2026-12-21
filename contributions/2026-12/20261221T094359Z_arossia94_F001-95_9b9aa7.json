@@ -1,0 +1,33 @@
+{
+  "id": "20261221T094359Z_arossia94_F001-95_9b9aa7",
+  "task_id": "F001-95",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Correct the provenance for the paired block in EQ-23 and the finite-matrix squaring step in EQ-25. The totalized printed block sum fails the left-inverse test for all real parameters. For the source two-form with E₁₄ = E₂₃ = 1 and all other independent components zero, the reordered Pauli term has positive chiral block −2τ₁ and zero negative chiral block.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_95.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 38,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 503,
+  "created_at": "2026-12-21T09:43:59Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "2095b726a38fc8b8624884b5bb5e98d94cc1f562d88ff754e383faa25a87004a",
+    "report_sha256": "e7f5c1cd4482628be58feeabf3692d8ce1b9b6a55d470a40858182c4ae2b1d2b",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": false,
+    "attested_at": "2026-12-21T09:29:20Z"
+  }
+}
