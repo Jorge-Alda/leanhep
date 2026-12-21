@@ -9,8 +9,9 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 # Free Minkowski Dirac spectral decomposition defects & biorthogonal resolution (T001-94)
 
 Addresses `ANOM-001-13` for Ai:2020ptm (arXiv:2001.07152v5, `CPlimits.tex` Appendix A,
-L2338–2473, with chiral conventions from L478–486 and L540–557; linked in `ANOM-001-13.yaml`
-to `Ai:2020ptm#EQ-01`, noting that `#EQ-01` in `claims.yaml` records `eq:proptotal` at L953–956).
+with chiral conventions from L478–486 and L540–557). The eigenvalue equation and the printed
+spinors are registered as `Ai:2020ptm#EQ-35` (L2351–2421), and the propagator sum as
+`Ai:2020ptm#EQ-36` (L2441–2474).
 
 In the paper's chiral representation
 `γ^0 = [[0, I_2], [I_2, 0]]`, `γ^j = [[0, τ^j], [-τ^j, 0]]`, `γ^5 = [[-I_2, 0], [0, I_2]]`,
@@ -54,15 +55,22 @@ we prove in Lean 4 using 4×4 complex matrices:
    `M(0) = -m_R I_4`.
 6. **Corrected branch-cut-free unconjugated biorthogonal spectral resolution (`projector_properties`, `biorth_resolution`, `resolvent_eq_inv`):**
    For all `k : Fin 4 → ℝ`, `m_R, m_I : ℝ`, and any `s : ℂ` with `s ≠ 0` and `s^2 = m_I^2 - k^2`,
-   the spectral projectors `P_± = (1/2)(I_4 ∓ (i/s) N)`, polynomial right eigenvectors `u_i`, and
-   rational left dual vectors `v_i` (piecewise on `s + m_I ≠ 0`, carrying `(2 s (s ± m_I))⁻¹`)
-   satisfy `v_i^T u_j = δ_{ij}`, `u_0 v_0^T + u_1 v_1^T = P_-`, `u_2 v_2^T + u_3 v_3^T = P_+`,
+   the spectral projectors are `P_± = (1/2)(I_4 ∓ (i/s) N)`. Both the right columns `u_i`
+   and the left rows `v_i` use the `s + m_I` formula when this sum is nonzero and the
+   `s - m_I` formula otherwise. On each branch the columns are polynomial, and the rows
+   contain the factor `(2 s (s ± m_I))⁻¹`. They satisfy `v_i^T u_j = δ_{ij}`, `u_0 v_0^T + u_1 v_1^T = P_-`, `u_2 v_2^T + u_3 v_3^T = P_+`,
    `∑_i u_i v_i^T = I_4`, `M u_i = ξ_i u_i`, `v_i^T M = ξ_i v_i^T`, and `∑_i ξ_i u_i v_i^T = M`.
    Whenever additionally `k^2 ≠ m_R^2 + m_I^2`, `resolvent_eq_inv` proves
    `(-m_R - i s)⁻¹ P_- + (-m_R + i s)⁻¹ P_+ = (kslash + m_R I_4 - i m_I γ^5) / (k^2 - m_R^2 - m_I^2) = M(k)⁻¹`
    (which equals `∑_i ξ_i⁻¹ u_i v_i^T` by combining with `biorth_resolution`).
+   The rational matrix itself is a two-sided inverse for every `k^2 ≠ m_R^2 + m_I^2`,
+   including the repeated root `k^2 = m_I^2` when `m_R ≠ 0` (`dirac_inverse_off_pole`).
+   At unit rest momentum with `m_R = m_I = 1`, the totalized projector sum at `s = 0`
+   gives `-I_4`, whereas the inverse is `-(N + I_4)` with `N ≠ 0`
+   (audit `R001_94.repeated_root_off_pole`).
 
 Signed-By: @Jorge-Alda | model: gemini-4-helium | effort: xhigh
+F001-94 correction by @arossia94 | model: gpt-6.2-astra | effort: ultra
 -/
 
 namespace LeanHEP.Topics.StrongCP.Extensions.T001_94
@@ -1091,8 +1099,7 @@ theorem singular_kSq_zero_neg {k : Fin 4 → ℝ} {mI : ℝ} (hmI : mI < 0) (hk0
 
 /-- At `k^2 = m_I^2` with `(k, m_I) ≠ (0, 0)`, `N = M(k) + m_R I_4` satisfies `N^2 = 0` and
 `N ≠ 0`, so `M(k)` is **not diagonalizable** over `ℂ` (no invertible `S` makes `S⁻¹ M S`
-diagonal; mathematically `M(k)` has two size-2 Jordan blocks at `-m_R`, while this theorem
-proves `N^2 = 0`, `N ≠ 0`, and non-diagonalizability). -/
+diagonal). -/
 theorem jordan_defect_at_degenerate {k : Fin 4 → ℝ} {mR mI : ℝ}
     (hdeg : kSq k = mI ^ 2) (hne : k ≠ 0 ∨ mI ≠ 0) :
     diracN k mI * diracN k mI = 0 ∧
@@ -1159,11 +1166,13 @@ theorem degenerate_trivial (mR : ℝ) :
 
 /-! ## Corrected branch-cut-free unconjugated biorthogonal spectral resolution (`k^2 ≠ m_I^2`) -/
 
-/-- Spectral projector `P_- = (1/2)(I_4 + (i/s) N)` for eigenvalue `-m_R - i s`. -/
+/-- For a nonzero root `s^2 = m_I^2 - k^2`, the matrix `P_- = (1/2)(I_4 + (i/s) N)`
+is the spectral projector for eigenvalue `-m_R - i s`. -/
 def Pminus (k : Fin 4 → ℝ) (mI : ℝ) (s : ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
   ((1 : ℂ) / 2) • ((1 : Matrix (Fin 4) (Fin 4) ℂ) + (Complex.I / s) • diracN k mI)
 
-/-- Spectral projector `P_+ = (1/2)(I_4 - (i/s) N)` for eigenvalue `-m_R + i s`. -/
+/-- For a nonzero root `s^2 = m_I^2 - k^2`, the matrix `P_+ = (1/2)(I_4 - (i/s) N)`
+is the spectral projector for eigenvalue `-m_R + i s`. -/
 def Pplus (k : Fin 4 → ℝ) (mI : ℝ) (s : ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
   ((1 : ℂ) / 2) • ((1 : Matrix (Fin 4) (Fin 4) ℂ) - (Complex.I / s) • diracN k mI)
 
@@ -1209,29 +1218,17 @@ theorem projector_properties (k : Fin 4 → ℝ) (mR mI : ℝ) {s : ℂ}
     ext i j; simp [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply]
     field_simp [hs]; ring_nf; simp only [Complex.I_sq]; ring
 
-/-- Closed-form inverse and spectral resolvent identity valid for all `k^2 ≠ m_R^2 + m_I^2`
-(and `k^2 ≠ m_I^2` for the spectral sum). -/
-theorem resolvent_eq_inv (k : Fin 4 → ℝ) (mR mI : ℝ) {s : ℂ}
-    (hs : s ≠ 0) (hs2 : s ^ 2 = ((mI ^ 2 - kSq k : ℝ) : ℂ))
+/-- Off the pole `k^2 = m_R^2 + m_I^2`, the rational matrix is a two-sided inverse.
+The result includes the repeated root `k^2 = m_I^2` whenever `m_R ≠ 0`. -/
+theorem dirac_inverse_off_pole (k : Fin 4 → ℝ) (mR mI : ℝ)
     (hns : kSq k ≠ mR ^ 2 + mI ^ 2) :
     let invM : Matrix (Fin 4) (Fin 4) ℂ :=
       ((kSq k - mR ^ 2 - mI ^ 2 : ℝ) : ℂ)⁻¹ •
         (kslash k + (mR : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ) - (Complex.I * (mI : ℂ)) • gamma5)
-    (-(mR : ℂ) - Complex.I * s)⁻¹ • Pminus k mI s +
-      (-(mR : ℂ) + Complex.I * s)⁻¹ • Pplus k mI s = invM ∧
-    diracM k mR mI * invM = 1 ∧
-    invM * diracM k mR mI = 1 := by
+    diracM k mR mI * invM = 1 ∧ invM * diracM k mR mI = 1 := by
   intro invM
   have hden_ne : ((kSq k - mR ^ 2 - mI ^ 2 : ℝ) : ℂ) ≠ 0 :=
     Complex.ofReal_ne_zero.mpr (fun h => hns (by linarith))
-  have hprod : (-(mR : ℂ) - Complex.I * s) * (-(mR : ℂ) + Complex.I * s) =
-      -((kSq k - mR ^ 2 - mI ^ 2 : ℝ) : ℂ) := by
-    push_cast at hs2 ⊢
-    linear_combination (-s ^ 2) * (by simp [Complex.I_sq] : Complex.I ^ 2 + 1 = 0) + hs2
-  have hxm : (-(mR : ℂ) - Complex.I * s) ≠ 0 := fun h => hden_ne (by
-    rw [h, zero_mul] at hprod; exact neg_eq_zero.mp hprod.symm)
-  have hxp : (-(mR : ℂ) + Complex.I * s) ≠ 0 := fun h => hden_ne (by
-    rw [h, mul_zero] at hprod; exact neg_eq_zero.mp hprod.symm)
   have hanticomm : kslash k * gamma5 = -(gamma5 * kslash k) := by
     ext i j; fin_cases i <;> fin_cases j <;>
       simp [kslash, gamma0, gamma1, gamma2, gamma3, gamma5, Matrix.mul_apply, Fin.sum_univ_four] <;>
@@ -1243,17 +1240,7 @@ theorem resolvent_eq_inv (k : Fin 4 → ℝ) (mR mI : ℝ) {s : ℂ}
     ext i j; fin_cases i <;> fin_cases j <;>
       simp [kslash, kSq, gamma0, gamma1, gamma2, gamma3, Matrix.mul_apply, Fin.sum_univ_four] <;>
       ring_nf <;> simp only [Complex.I_sq] <;> ring
-  refine ⟨?_, ?_, ?_⟩
-  · unfold Pminus Pplus invM diracN
-    ext i j
-    simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
-    field_simp [hxm, hxp, hs, hden_ne]
-    have hmul_eq : (-(mR : ℂ) - Complex.I * s) * (-(mR : ℂ) + Complex.I * s) =
-        -((kSq k : ℂ) - (mR : ℂ) ^ 2 - (mI : ℂ) ^ 2) := by
-      push_cast at hprod; exact hprod
-    rw [show s * (-(mR : ℂ) - Complex.I * s) * 2 * (-(mR : ℂ) + Complex.I * s) =
-        2 * s * ((-(mR : ℂ) - Complex.I * s) * (-(mR : ℂ) + Complex.I * s)) by ring, hmul_eq]
-    push_cast; ring_nf; simp only [Complex.I_sq, I_cube, I_four]; ring
+  constructor
   · have hprod_m : diracM k mR mI * (kslash k + (mR : ℂ) • 1 - (Complex.I * (mI : ℂ)) • gamma5) =
         ((kSq k - mR ^ 2 - mI ^ 2 : ℝ) : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
       unfold diracM
@@ -1295,8 +1282,44 @@ theorem resolvent_eq_inv (k : Fin 4 → ℝ) (mR mI : ℝ) {s : ℂ}
     unfold invM
     rw [Matrix.smul_mul, hprod_m, smul_smul, inv_mul_cancel₀ hden_ne, one_smul]
 
-/-- Corrected unconjugated right eigenvectors `u_0..u_3` (polynomial in `A_+, A_-, s`; zero
-square roots of `s ± m_I` and zero branch cuts). -/
+/-- For either nonzero root `s^2 = m_I^2 - k^2`, the reciprocal-eigenvalue sum
+agrees with the two-sided inverse whenever `k^2 ≠ m_R^2 + m_I^2`. -/
+theorem resolvent_eq_inv (k : Fin 4 → ℝ) (mR mI : ℝ) {s : ℂ}
+    (hs : s ≠ 0) (hs2 : s ^ 2 = ((mI ^ 2 - kSq k : ℝ) : ℂ))
+    (hns : kSq k ≠ mR ^ 2 + mI ^ 2) :
+    let invM : Matrix (Fin 4) (Fin 4) ℂ :=
+      ((kSq k - mR ^ 2 - mI ^ 2 : ℝ) : ℂ)⁻¹ •
+        (kslash k + (mR : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ) - (Complex.I * (mI : ℂ)) • gamma5)
+    (-(mR : ℂ) - Complex.I * s)⁻¹ • Pminus k mI s +
+      (-(mR : ℂ) + Complex.I * s)⁻¹ • Pplus k mI s = invM ∧
+    diracM k mR mI * invM = 1 ∧
+    invM * diracM k mR mI = 1 := by
+  intro invM
+  have hden_ne : ((kSq k - mR ^ 2 - mI ^ 2 : ℝ) : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.mpr (fun h => hns (by linarith))
+  have hprod : (-(mR : ℂ) - Complex.I * s) * (-(mR : ℂ) + Complex.I * s) =
+      -((kSq k - mR ^ 2 - mI ^ 2 : ℝ) : ℂ) := by
+    push_cast at hs2 ⊢
+    linear_combination (-s ^ 2) * (by simp [Complex.I_sq] : Complex.I ^ 2 + 1 = 0) + hs2
+  have hxm : (-(mR : ℂ) - Complex.I * s) ≠ 0 := fun h => hden_ne (by
+    rw [h, zero_mul] at hprod; exact neg_eq_zero.mp hprod.symm)
+  have hxp : (-(mR : ℂ) + Complex.I * s) ≠ 0 := fun h => hden_ne (by
+    rw [h, mul_zero] at hprod; exact neg_eq_zero.mp hprod.symm)
+  refine ⟨?_, dirac_inverse_off_pole k mR mI hns⟩
+  unfold Pminus Pplus invM diracN
+  ext i j
+  simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]
+  field_simp [hxm, hxp, hs, hden_ne]
+  have hmul_eq : (-(mR : ℂ) - Complex.I * s) * (-(mR : ℂ) + Complex.I * s) =
+      -((kSq k : ℂ) - (mR : ℂ) ^ 2 - (mI : ℂ) ^ 2) := by
+    push_cast at hprod; exact hprod
+  rw [show s * (-(mR : ℂ) - Complex.I * s) * 2 * (-(mR : ℂ) + Complex.I * s) =
+      2 * s * ((-(mR : ℂ) - Complex.I * s) * (-(mR : ℂ) + Complex.I * s)) by ring, hmul_eq]
+  push_cast; ring_nf; simp only [Complex.I_sq, I_cube, I_four]; ring
+
+/-- For either nonzero root `s^2 = m_I^2 - k^2`, these columns form the right eigenvectors
+in `biorth_resolution`. Their entries are polynomial on each of the two branches selected
+by `s + m_I ≠ 0`. -/
 def uVec (k : Fin 4 → ℝ) (mI : ℝ) (s : ℂ) (i : Fin 4) : Fin 4 → ℂ :=
   if s + (mI : ℂ) ≠ 0 then
     match i with
@@ -1819,17 +1842,16 @@ theorem witness_timelike_c_neg :
 /-! ## Provenance record -/
 
 def dirac_spectral_anomaly_provenance : ProvenanceRecord where
-  -- Mirrors ANOM-001-13.yaml; claims.yaml has no Appendix A entry (#EQ-01 is eq:proptotal at L953–956).
-  registryId := "Ai:2020ptm#EQ-01"
+  registryId := "Ai:2020ptm#EQ-35"
   leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_94.jordan_defect_at_degenerate"
   kind := .extension
   source := {
     inspireKey := "Ai:2020ptm"
     arxivEprint := "2001.07152v5"
     file := "CPlimits.tex"
-    -- L2351 begins the momentum-space eigenvalue equation inside Appendix A (L2338–2473).
     lineStart := 2351
-    lineEnd := 2473
+    lineEnd := 2421
+    latexLabel := some "eq:fs"
   }
   assumptions := []
   validityLimits := []
@@ -1838,6 +1860,19 @@ def dirac_spectral_anomaly_provenance : ProvenanceRecord where
     model := "gemini-4-helium"
     reasoningEffort := .xhigh
   }
+
+def dirac_inverse_off_pole_provenance : ProvenanceRecord where
+  registryId := "Ai:2020ptm#EQ-36"
+  leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_94.dirac_inverse_off_pole"
+  kind := .extension
+  source := {
+    inspireKey := "Ai:2020ptm"
+    arxivEprint := "2001.07152v5"
+    file := "CPlimits.tex"
+    lineStart := 2441
+    lineEnd := 2474
+  }
+  signedBy := { github := "arossia94", model := "gpt-6.2-astra", reasoningEffort := .ultra }
 
 end
 

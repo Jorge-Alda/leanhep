@@ -1,0 +1,33 @@
+{
+  "id": "20261221T094459Z_arossia94_F001-94_7ec026",
+  "task_id": "F001-94",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Corrected the Jordan-defect citation to EQ-35. For real momentum and mass components, the rational Dirac matrix formula gives a two-sided inverse whenever k² ≠ m_R² + m_I², including a repeated root off the pole. Its spectral representation also assumes a nonzero complex root s with s² = m_I² − k².",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_94.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 44,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 502,
+  "created_at": "2026-12-21T09:44:59Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "dcb4819184a82e9cbb9385cac974b5b70f0c39cc9ffc4426cb0f0d6e4c536110",
+    "report_sha256": "6d94e231b80893aaf939a6135c26788aef9d03eb5be0e58e3bf13055cc7e2e64",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "attested_at": "2026-12-21T09:28:02Z"
+  }
+}
