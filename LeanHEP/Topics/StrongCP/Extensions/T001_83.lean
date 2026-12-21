@@ -16,13 +16,16 @@ Sources:
 - `Ai:2024vfa` (`arXiv:2403.00747v1`), `torus.tex:L462-L466` (`#CLAIM-02`) and `L398-L405` (`#EQ-11`)
 - `Ai:2024cnp` (`arXiv:2404.16026v2`), `reply_to_recents.tex:L135` (`#CLAIM-06`)
 
-Extends `T001-76` (`BlochBoundary.Extensions`), closing its explicit Sobolev domain gap and
-formalizing unitary Bloch-Floquet fiber decomposition.
+The interval problem fixes a common twist θ and a length L > 0. T001-76
+identifies the weak operator graph. Here the H² domain is defined by a
+weighted Fourier coefficient condition. The weak image is in L², while
+the pointwise conclusions concern the representative and its first derivative.
 
 ## Summary of proved results
-1. **Sobolev `H²([0, L])` Bloch domain identification for `H = -d²/dx²` on `[0, L]`:**
-   - `InH2BlochCoeff`, `InH2Bloch`: characterizes the Bloch `H²` Fourier-series space
-     `∑' n : ℤ, (1 + (2πn + θ)⁴) * ‖c n‖² < ∞`.
+1. **Bloch domain of the negative second derivative on [0,L]**
+   - `InH2BlochCoeff` and `InH2Bloch` require summability over n ∈ ℤ of
+     `(1 + (2πn + θ)⁴) * ‖c n‖²`. A finite value of Lean’s totalized
+     `tsum` alone would give no convergence test.
    - `inH2BlochCoeff_summable_norm`, `inH2BlochCoeff_summable_freq_norm`: proves `ℓ¹` summability
      of `‖c n‖` and `|k_n| * ‖c n‖` (`k_n = (2πn + θ)/L`) via AM-GM and `∑ (1 + n²)⁻¹ < ∞`.
    - `h2Rep_tendstoUniformly`, `h2RepDeriv_tendstoUniformly`, `h2Rep_hasDerivAt`,
@@ -30,26 +33,34 @@ formalizing unitary Bloch-Floquet fiber decomposition.
      `ℝ` (hence on `[0, L]`), `C¹` regularity, and termwise differentiation `HasDerivAt ψ (ψ' x) x`.
    - `h2Rep_bloch_traces`: proves exact Bloch boundary-trace matching
      `ψ(L) = phase θ * ψ(0)` and `ψ'(L) = phase θ * ψ'(0)`.
-   - `h2Rep_ae_eq`, `inH2Bloch_iff_exists_weak`: proves that `h2Rep` represents `f` a.e. in
-     `IntervalL2 L` and that `InH2Bloch hL θ f` is equivalent to the Hilbert-graph domain
-     `∃ g, weak (twist θ) (f, g)` of `T001-76` (with unique image `g`).
+   - For `f` satisfying `InH2Bloch hL θ f`, `h2Rep_ae_eq` gives a representative
+     equal to `f` almost everywhere on (0,L]. By `inH2Bloch_iff_exists_weak`,
+     the same coefficient condition is equivalent to membership in the weak domain
+     `∃ g, weak (twist θ) (f, g)`. Uniqueness of g follows separately from
+     T001-76, theorem weak_single_valued.
 2. **Unitary Bloch-Floquet decomposition of periodic lattice Hamiltonians over `S¹`:**
    - `shiftL2`, `floquet_shiftL2`: unitary lattice shift on `ℓ²(ℤ, ℂ)` intertwined by `floquet`
-     into fiberwise multiplication by `fourier k θ` on `Angular = L²(AddCircle (2π))`.
+     into multiplication by `fourier k θ` on `Angular = L²(AddCircle (2π))`.
+     The convention is `(shiftL2 k a) n = a (n - k)`.
    - `bloch_floquet_diagonalization`: for a finite set of shifts `s`, the Floquet transform
      takes `H = periodicLatticeOp s h` to multiplication by `dispersion s h`, the function
-     `E(θ) = ∑_{k ∈ s} h k * fourier k θ`.
+     `E(θ) = ∑_{k ∈ s} h k * fourier k θ`. This holds for arbitrary complex h.
+     Equality of representatives holds almost everywhere for Haar measure.
    - `periodicLatticeOp_selfAdjoint`: if every `k ∈ s` satisfies both `-k ∈ s` and
      `h (-k) = conj (h k)`, then `E(θ)` is real for every `θ` and
      `⟪H a, b⟫ = ⟪a, H b⟫` for all lattice vectors `a, b`.
    - `floquetMulti`, `periodicMultiBandOp`, `bloch_floquet_multiband_diagonalization`: `N`-band
-     unitary Bloch-Floquet decomposition into `N × N` fiber matrices `H_θ(i, j)` over `S¹`.
+     unitary Bloch-Floquet transform with matrix action almost everywhere in each
+     coordinate. No Hermitian symmetry is required for this identity.
    - `direct_integral_orthogonality`: exact
      orthogonality `⟪a, b⟫ = 0` and vanishing Hamiltonian coupling `⟪a, H b⟫ = 0` between wave
-     packets supported on disjoint measurable `θ`-subsets of `S¹`.
+     packets whose transforms vanish almost everywhere outside respective disjoint
+     subsets of the circle. This holds for every finite shift sum.
 
-4D gauge-field functional integration and distributional `2π δ(θⁱ - θʲ)` overlaps
-(`Ai:2024vfa#LIMIT-03`) remain outside this 1D/lattice Hilbert-space formalization.
+The overlap in `torus.tex` lines 398–405 is distributional. Line 424
+(`Ai:2024vfa#LIMIT-03`) discusses the failure of individual states to be
+normalizable. The theorems below concern interval and lattice Hilbert spaces.
+They leave the four-dimensional gauge-field integral and the delta distribution open.
 
 - **Signed-By:** `@Jorge-Alda` | `model: gemini-4-neon` | `effort: high`
 -/
@@ -65,7 +76,7 @@ noncomputable section
 
 /-! ## Section 1: Sobolev `H²([0, L])` Bloch Space and Boundary Traces -/
 
-/-- The `H²` weighted Fourier-coefficient predicate `∑' n : ℤ, (1 + (2πn + θ)⁴) ‖c n‖² < ∞`. -/
+/-- The nonnegative terms `(1 + (2πn + θ)⁴) ‖c n‖²` must be summable over ℤ. -/
 def InH2BlochCoeff (θ : ℝ) (c : ℤ → ℂ) : Prop :=
   Summable fun n : ℤ => (1 + (2 * π * (n : ℝ) + θ) ^ 4) * ‖c n‖ ^ 2
 
@@ -74,11 +85,11 @@ coefficients satisfy `InH2BlochCoeff`. -/
 def InH2Bloch {L : ℝ} (hL : 0 < L) (θ : ℝ) (f : IntervalL2 L) : Prop :=
   InH2BlochCoeff θ (fun n => ⟪intervalBasis hL θ n, f⟫_ℂ)
 
-/-- Canonical pointwise `C¹` representative `ψ(x) = ∑' n : ℤ, c n * mode L θ n x`. -/
+/-- For L > 0 and coefficients satisfying `InH2BlochCoeff`, the pointwise `C¹` representative `ψ(x) = ∑' n : ℤ, c n * mode L θ n x`. -/
 def h2Rep (L θ : ℝ) (c : ℤ → ℂ) (x : ℝ) : ℂ :=
   ∑' n : ℤ, c n * mode L θ n x
 
-/-- Canonical pointwise derivative `ψ'(x) = ∑' n : ℤ, c n * (i * k_n) * mode L θ n x`. -/
+/-- For L > 0 and coefficients satisfying `InH2BlochCoeff`, the pointwise derivative `ψ'(x) = ∑' n : ℤ, c n * (i * k_n) * mode L θ n x`. -/
 def h2RepDeriv (L θ : ℝ) (c : ℤ → ℂ) (x : ℝ) : ℂ :=
   ∑' n : ℤ, c n * ((frequency L θ n : ℂ) * Complex.I) * mode L θ n x
 
@@ -293,7 +304,7 @@ theorem h2Rep_ae_eq {L : ℝ} (hL : 0 < L) {θ : ℝ} {f : IntervalL2 L} (hf : I
   let g : IntervalL2 L := (continuous_mem hcont.continuousOn).toLp _
   have hg_ae : g =ᵐ[volume.restrict (Ioc 0 L)] h2Rep L θ c := (continuous_mem hcont.continuousOn).coeFn_toLp
   have hcoeff : ∀ m : ℤ, ⟪intervalBasis hL θ m, g⟫_ℂ = c m := fun m => by
-    -- Compute `⟪e_m, g⟫` by swapping integral and `tsum` via uniform convergence on `[0, L]`!
+    -- The integrated norms sum to ∑ ‖c n‖, so integration commutes with the series.
     have hpair := pairing_eq_inner hL (basis_ae hL θ m) hg_ae
     rw [← hpair, pairing, intervalIntegral.integral_of_le hL.le]
     have hint_eq : (∫ x in Ioc 0 L, conj (mode L θ m x) * h2Rep L θ c x) =
