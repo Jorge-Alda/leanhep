@@ -12,12 +12,55 @@ import Mathlib.Analysis.SpecialFunctions.Arsinh
 /-!
 # Chernoff Bessel tail bound, `C = 0` counterexample, and exact Neumann scaling (T001-93)
 
-Addresses the `T001-93` formalization targets from `ANOM-001-12` for Ai:2020ptm
-(arXiv:2001.07152v5, `CPlimits.tex` L1999–2079, `Ai:2020ptm#EQ-16`, `#EQ-17`, `#LIMIT-04`):
-Chernoff tail upper bound and rate comparison, `C = 0` counterexample, and exact
-Neumann-addition linear scaling reconciliation. (The L2061 denominator typo `(|Δn|−M)²` vs
-`(|Δn|+M)²`, the exact log-asymptotic rate limit, `s_* tanh s_* = 1`, and the
-`I_d(2 d^{3/2})/I_0(2 d^{3/2}) → 0` witness are not formalized here.)
+This file treats the Bessel sums in ANOM-001-12. In `Ai:2020ptm`
+(`arXiv:2001.07152v5`, `CPlimits.tex`), see lines 1999–2026 (`#EQ-16`),
+2050–2079 (`#EQ-17`) and 2069–2070 (`#LIMIT-04`). The registry labels
+`eq:approx0` and `eq:Ocluster_fixed_sector` appear at lines 2008 and 2072.
+The fixed-argument asymptotic at line 2016 alone gives no uniform estimate
+as the argument and order grow together. The theorem here supplies an upper bound.
+A matching asymptotic for the logarithm of the tail lies outside its scope.
+
+## Working-copy corrections
+
+In `CPlimits.tex` replace lines 2020–2027 with the following estimate
+for the unshifted tail. For an integer shift m one can reindex first,
+using the new lower index M+m when it is nonnegative.
+
+```latex
+For $x=\kappa\Omega_1>0$, any integer $M\geq 0$ and $A=M/x$,
+the exponential generating sum gives
+\begin{align}
+  \sum_{k=M}^{\infty} I_k(2x)
+  &< \exp\!\left[x\left(\sqrt{A^2+4}
+             - A\operatorname{arsinh}(A/2)\right)\right].
+  \label{est:sum:Omega1}
+\end{align}
+```
+
+Lines 2029–2045 and 2048–2069 use a split at |k| ≤ M. At line 2061 the
+minus sign fails even at d = M = 1, k = −1. The uniform estimate comes
+from |d − k| ≤ |d| + M. The leading coefficient sum can vanish, so
+a relative estimate for each summand need not give a relative estimate
+for their sum. For finitely many fixed shifts, replace lines 2029–2071
+with the exact evaluation below. It uses the two Bessel expansions at
+lines 1982–1995 and also avoids the separate scaling argument at line 2069.
+
+```latex
+Put $d=\Delta n$, $X=\kappa(\Omega_1+\Omega_2)>0$ and
+$c=\exp(\mathrm{i}\bar\alpha)$. For a finite family of fixed
+coefficients $B_r$ and integer shifts $m_r$, the Bessel addition
+formula applied to the full inner sector sums gives
+\begin{align}
+ \langle{\cal O}_1\rangle_{\Delta n\,\Omega}
+ &=\sum_r B_r c^{m_r}\frac{I_{d+m_r}(2X)}{I_d(2X)}.
+ \label{eq:O1Omega:cutoff}
+\end{align}
+The denominator is positive. Along sequences with $X\to\infty$
+and $|d|/X\to0$, every fixed-shift ratio tends to one.
+Thus the local ratio tends to $\sum_r B_r c^{m_r}$, including
+when this sum is zero. In the next display $\approx$ means that
+the difference is $o(1)$ in this regime.
+```
 
 Using `LeanHEP.Topics.StrongCP.AnalyticInsertion.besselI` (from `T001_27.lean`),
 `R001_42.besselI_add`, `SmallVolumeConverse.besselI_natCast_eq_tsum` (from `T001_60.lean`),
@@ -34,8 +77,7 @@ and `T001_81.besselI_succ_lt` (plus `ANOM_001_10.order_positive`,
 2. **Comparison with the printed rate `naiveRate A = A (1 - log A)`:**
    `naiveRate A < debyeRate A` strictly for every `A > 0`, and `debyeRate` has a unique
    positive root `Astar` satisfying `exp 1 < Astar`, `3 < Astar`, and `Astar < 3.05`
-   (numerically `Astar = 2 / λ ≈ 3.017759`, where `λ = √(s_*² - 1) ≈ 0.662743` is the Laplace
-   limit and `s_* tanh s_* = 1`); hence for every `A ∈ (exp 1, Astar)`,
+   by `debyeRate_root_bracket`. For every `A ∈ (exp 1, Astar)` we have
    `naiveRate A < 0 < debyeRate A`.
 3. **Exact Neumann-addition evaluation & `C = 0` counterexample:**
    For any finite sum of operator terms `(B_r, m_r)` and `c : ℂ`,
@@ -54,7 +96,8 @@ and `T001_81.besselI_succ_lt` (plus `ANOM_001_10.order_positive`,
    `(∀ m : ℤ, I_{d_n + m}(2 X_n) / I_{d_n}(2 X_n) → 1) ↔ (X_n → ∞ ∧ |d_n| / X_n → 0)`,
    and consequently `localRatio s B m c (d_n) (x1_n) (x2_n) → ∑ r ∈ s, B_r c^(m_r)` for
    sequences with `X_n := x1_n + x2_n` satisfying `∀ n, 0 < X_n`, `X_n → +∞`, and
-   `|d_n| / X_n → 0`.
+   `|d_n| / X_n → 0`. The equivalence quantifies over every fixed shift.
+   Convergence of one finite combination alone need not imply these conditions.
 
 Signed-By: @Jorge-Alda | model: gemini-4-helium | effort: xhigh
 -/
@@ -309,7 +352,7 @@ theorem hasSum_bessel_genFun (x s : ℝ) :
     (summable_norm_besselProdTerm_intNat x s)
     (hasSum_bessel_fiber_term x s)
 
-/-- True Debye exponential rate `ψ(A) = √(A² + 4) - A arsinh(A / 2)`. -/
+/-- Debye exponent in the Chernoff upper bound `ψ(A) = √(A² + 4) - A arsinh(A / 2)`. -/
 def debyeRate (A : ℝ) : ℝ := √(A ^ 2 + 4) - A * Real.arsinh (A / 2)
 
 /-- Naive large-order exponential rate `A (1 - log A)` from `Ai:2020ptm#EQ-16` (`est:sum:Omega1`). -/
@@ -459,10 +502,8 @@ theorem debyeRate_strictAntiOn : StrictAntiOn debyeRate (Ici 0) := by
   rw [(hd A).deriv]
   exact neg_neg_of_pos (Real.arsinh_pos_iff.mpr (by linarith))
 
-/-- Existence and uniqueness of the positive root `Astar` of `debyeRate A = 0`
-(see `debyeRate_root_bracket` for the bounds `exp 1 < Astar`, `3 < Astar`, and `Astar < 3.05`;
-numerically `Astar = 2 / λ ≈ 3.017759`, where `λ = √(s_*² - 1) ≈ 0.662743` is the Laplace limit
-and `s_* tanh s_* = 1`). -/
+/-- The positive zero of `debyeRate` is unique. The separate theorem
+`debyeRate_root_bracket` places it strictly between 3 and 3.05 and above exp 1. -/
 theorem debyeRate_existsUnique_zero :
     ∃! A : ℝ, 0 < A ∧ debyeRate A = 0 := by
   have hcont : Continuous debyeRate := by
@@ -507,7 +548,7 @@ theorem debyeRate_existsUnique_zero :
     debyeRate_strictAntiOn.injOn hy.1.le hA.1.le (hy.2.trans hAeq.symm)⟩
 
 /-- For every `A ∈ (exp 1, Astar)`, the printed rate `naiveRate A` is strictly negative while the
-true Debye rate `debyeRate A` is strictly positive. -/
+Debye exponent `debyeRate A` in the upper bound is strictly positive. -/
 theorem naiveRate_neg_debyeRate_pos {Astar A : ℝ}
     (hstar : 0 < Astar ∧ debyeRate Astar = 0)
     (hlo : Real.exp 1 < A) (hhi : A < Astar) :
@@ -595,7 +636,7 @@ theorem debyeRate_root_bracket {Astar : ℝ} (hpos : 0 < Astar) (hzero : debyeRa
 /-! ## Exact Neumann-addition evaluation and `C = 0` counterexample -/
 
 /-- Exact fixed-sector local expectation ratio `Q(d; x1, x2)` across a finite set of operator
-terms `(B_r, m_r)` with phase `c : ℂ`. -/
+terms `(B_r, m_r)` with any complex base c. This definition uses totalized division. -/
 def localRatio {ι : Type*} (s : Finset ι) (B : ι → ℂ) (m : ι → ℤ) (c : ℂ)
     (d : ℤ) (x1 x2 : ℝ) : ℂ :=
   (∑' k : ℤ, ∑ r ∈ s, B r * c ^ m r * (besselI (d - k) (2 * x2) : ℂ) *
@@ -1006,9 +1047,9 @@ theorem linear_scaling_iff {X : ℕ → ℝ} {d : ℕ → ℤ} (hX : ∀ n, 0 < 
       (Eventually.of_forall fun n => (besselI_shift_div_bounds (d n) m (by linarith [hX n])).2)
 
 /-- For sequences with `∀ n, 0 < x1 n + x2 n`, `x1 n + x2 n → +∞`, and
-`|d n| / (x1 n + x2 n) → 0`, `localRatio` converges to `C = ∑ r ∈ s, B r * c ^ m r` for every
-finite operator sum (using the universal condition from `linear_scaling_iff`; physically
-`c ≠ 0` when any `m r < 0`). -/
+`|d n| / (x1 n + x2 n) → 0`, `localRatio` converges to `C = ∑ r ∈ s, B r * c ^ m r` for each
+fixed finite operator sum by `linear_scaling_iff`. A physical phase is nonzero. The
+Lean theorem also permits zero as a base, using totalized negative powers. -/
 theorem localRatio_tendsto_C {ι : Type*} (s : Finset ι) (B : ι → ℂ) (m : ι → ℤ) (c : ℂ)
     {x1 x2 : ℕ → ℝ} {d : ℕ → ℤ}
     (hXpos : ∀ n, 0 < x1 n + x2 n)
