@@ -1,0 +1,35 @@
+{
+  "id": "20261221T031805Z_arossia94_R001-94_4f22c0",
+  "task_id": "R001-94",
+  "reviewed_task_id": "T001-94",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-94] The provenance record for jordan_defect_at_degenerate cites Ai:2020ptm#EQ-01 (CPlimits.tex lines 953–956). The Appendix A eigenvalue equation and spinors are registered as EQ-35 (lines 2351–2421). The resolvent theorem assumes a nonzero root as well as a nonzero inverse denominator. At k=(1,0,0,0) and m_R=m_I=1, our witness gives the two-sided inverse -(N+I), with N=M+I nonzero, while the reciprocal-eigenvalue sum at s=0 evaluates to -I.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-94.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_94.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "other",
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 483,
+  "created_at": "2026-12-21T03:18:05Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "94c8ddaf8f91026a3b7d90dc96600b1e82a11e335c0cbd323dfa731ea0357c55",
+    "report_sha256": "72f79eafbd5987cd819584628e8ff9abe70317ff507dfdd43ed6aa3c5de4f89b",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "attested_at": "2026-12-21T03:17:53Z"
+  }
+}

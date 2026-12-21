@@ -1,0 +1,26 @@
+review_task_id: R001-94
+reviewed_task_id: T001-94
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: other
+blind_backtranslation: "Write q=k₀²−∑ⱼ₌₁³kⱼ² and B=k₀A₀−∑ⱼ₌₁³kⱼAⱼ−ibH, where H=iA₀A₁A₂A₃ for the explicit complex 4×4 matrices. k,a,b are real. M=B−aI and the comparison matrix reverses all three spatial signs. B²=(q−b²)I. The matrices agree at zero spatial components. For nonzero spatial part, ε=±1, s≠0 with s²=b²−q, β≠0 and either β=α(b+εs) or (k₀≠0 and β=−α(b+εs)), the two displayed column templates fail the M equation at −a−εis. For the separate family U of four principal-root columns, s=i√(q−b²) at q>b². The comparison matrix satisfies the assigned eigen-equations only for columns 0,1 if b>0 and only for 2,3 if b<0. Writing L for the rows conjugated after k₀ reversal, G=LU, P=UL, and tr(P)=tr(G) generally. For q>b² and b≠0, G has upper-right block γI₂, lower-left −γI₂, zero diagonal blocks, γ=ib/√(q−b²), and tr(P)=0. All four same-k forms Uⱼ†A₀Uⱼ are nonzero with values sgn(b)(k₀∓k₃)/√q alternating by column. At q=0 a normalization denominator vanishes for each sign of nonzero b, in the pair involving s−b for positive b and s+b for negative b. At q=b² away from (k,b)=(0,0), B²=0, B≠0 and M admits no similarity to a diagonal matrix. At the origin M=−aI. Two fixed examples, (k,b)=((1,2,0,0),1) and ((2,1,0,0),2), give G=I or diag(1,1,−1,−1), tr(P)=4 or 0 and four vanishing same-k forms. At a=3 all four assigned equations hold for the comparison matrix and fail for M in each example. At the second k with b=−2 only the reversed diagonal signs and zero trace are asserted. For either nonzero root s²=b²−q, P±=(I±iB/s)/2 sum to I, are idempotent with trace two and P+P−=0; the corresponding eigenvalues are −a∓is. Explicit rows and columns choose the s+b chart when nonzero and the s−b chart otherwise. Their unconjugated pairings are δᵢⱼ, the two pairs of outer products sum to the respective projectors, their total is I, and the eigenvalue-weighted sum is M; both left and right eigen-equations hold. With the additional q≠a²+b² the reciprocal-weight sum equals (B+aI)/(q−a²−b²), a two-sided inverse. The separate chart eigen-equations can hold at s=0 without giving a basis. All divisions are totalized in the underlying definitions."
+stage1_sha256: 8f8ad60533c6689335a0f55f1cfd7239586f0a74edbc29521df5f4fb0b1f5d0d
+stage1_locked_at: "2026-12-21T03:12:49Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-21T03:12:50Z"
+edge_cases_tested: Compared the two fixed momentum witnesses, the signs of m_I in the principal-root eigen-equations for Mflip, the condition s≠0 in the biorthogonal resolution, and the extra condition k²≠m_R²+m_I² in resolvent_eq_inv. The audit evaluates the totalized projectors at s=0 and the two-sided inverse at unit rest momentum with m_R=m_I=1. The source check compared the EQ-01 and EQ-35 registry intervals with the target provenance record.
+summary: "The provenance record for jordan_defect_at_degenerate cites Ai:2020ptm#EQ-01 (CPlimits.tex lines 953–956). The Appendix A eigenvalue equation and spinors are registered as EQ-35 (lines 2351–2421). The resolvent theorem assumes a nonzero root as well as a nonzero inverse denominator. At k=(1,0,0,0) and m_R=m_I=1, our witness gives the two-sided inverse -(N+I), with N=M+I nonzero, while the reciprocal-eigenvalue sum at s=0 evaluates to -I."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_94.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_94.projectors_at_zero_root
+  - LeanHEP.Topics.StrongCP.Audits.R001_94.repeated_root_off_pole
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-helium
+created_at: "2026-12-21T03:18:05Z"
