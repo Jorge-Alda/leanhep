@@ -10,22 +10,26 @@ import Mathlib.Analysis.Calculus.MeanValue
 /-!
 # T001-72: Joint `(N, β)` scaling and degenerate half-shift regimes for rotor susceptibilities
 
-Source: `Ai:2024cnp` (`arXiv:2404.16026v2`), `reply_to_recents.tex:L84-L92` (`#DEF-02`, `#DEF-03`,
-`#CLAIM-03`). Extends `T001-63` (`LocalGlobalLimits`) and `R001-63` beyond iterated limits.
+The signed records cite the discussion in `Ai:2024cnp` (`arXiv:2404.16026v2`),
+`reply_to_recents.tex` lines 84–92. The local definition is on lines 85–87 (`#DEF-02`),
+the global definition on lines 89–91 (`#DEF-03`) and the order-of-limits claim on line 92
+(`#CLAIM-03`). This rotor analysis extends `T001-63` (`LocalGlobalLimits`) and `R001-63`
+beyond iterated limits.
 
 ## Results
 
 **Conventions.** `χ_loc` is the window integral on `[a, b]`, and `a ≤ 0 ≤ b` is a hypothesis of
 every theorem below that concerns `χ_loc`. The theorems of items 2 and 3 also assume `m > 0`
 (item 2's intermediate ray also `0 < lam`). Those of item 1 hold for every real `m`, and its
-volume-first limits are taken at a fixed cutoff `N`.
+volume-first limits are taken at a fixed cutoff `N`. At `m = 0`, Lean assigns `c(0) = 0`
+by total division. The full-sum identity alone does not assert summability.
 
 1. **Degenerate endpoint-shift locus `s ∈ ℤ + 1/2` at half-integer twist `t ∈ ℤ + 1/2`**:
    - Reflection antisymmetry `weight a (p + 1/2) (r + 1/2) (-(k + 2p + 1)) = -weight a (p + 1/2) (r + 1/2) k`
      forces the full-sum denominator `moment 0 m β (p + 1/2) (r + 1/2) = 0` identically for all
      `m > 0, β > 0`, so `connected m β (p + 1/2) (r + 1/2) = 0` is purely a Mathlib `a / 0 = 0`
      totalization artifact (`moment_zero_halfShift_eq_zero`).
-   - On the reflection-invariant finite window `Icc (-N - 2p - 1) N`, `cutoffMoment` also vanishes
+   - On the reflection-invariant finite window `Icc (-N - 2p - 1) N`, the zeroth cutoff moment vanishes
      identically (`shiftedWindow_cutoff_zero`).
    - By contrast, on the standard symmetric window `sectorWindow N = [-N, N]` at `s = 1/2`, all
      terms in `[-N, N - 1]` cancel in pairs leaving the single nonzero boundary term
@@ -133,8 +137,8 @@ theorem moment_zero_halfShift_eq_zero (m β : ℝ) (p r : ℤ) :
     exact (mul_eq_zero.mp h3).resolve_left two_ne_zero
   exact ⟨hm0, by rw [connected, hm0]; simp⟩
 
-/-- **Exact finite-cutoff denominator zero:** On the reflection-invariant window
-`Icc (-N - 2p - 1) N`, `cutoffMoment` vanishes identically for all `N, m, β`. -/
+/-- At `s = p + 1/2` and `t = r + 1/2` for integers `p, r`, the zeroth cutoff moment
+vanishes on the reflection-invariant window `Icc (-N - 2p - 1) N` for all `N, m, β`. -/
 theorem shiftedWindow_cutoff_zero (N : ℕ) (m β : ℝ) (p r : ℤ) :
     cutoffMoment (Finset.Icc (-(N : ℤ) - 2 * p - 1) (N : ℤ)) 0
       (2 * Real.pi * m / β) ((p : ℝ) + 1 / 2) ((r : ℝ) + 1 / 2) = 0 := by
@@ -206,8 +210,8 @@ theorem symmetricWindow_halfShift_eq (N : ℕ) (a : ℝ) (r : ℤ) :
   unfold weight
   exact Complex.exp_ne_zero _
 
-/-- At `s = 1/2, t = r + 1/2`, despite the full-sum denominator vanishing identically, the
-symmetric-window volume-first limits are genuine finite limits (`χ_glob → 0`, `χ_loc → c(m)`). -/
+/-- Fix `N`, real `m`, integer `r` and `a ≤ 0 ≤ b`. At `s = 1/2, t = r + 1/2` the symmetric
+window has nonzero denominator, and as `β → +∞` we get `χ_glob → 0` and `χ_loc → c(m)`. -/
 theorem symmetricWindow_halfShift_volumeFirst (N : ℕ) (m : ℝ) (r : ℤ)
     {a b : ℝ} (ha : a ≤ 0) (hb : 0 ≤ b) :
     Tendsto (fun β => globalSusc (rotorContactSusceptibility m)
@@ -283,7 +287,8 @@ lemma cutoffVar_zero_eq (N : ℕ) (m β : ℝ) :
   rw [hm0, hm2, Complex.ofReal_div, Complex.ofReal_mul, div_div, mul_comm (β : ℂ)]
 
 /-- **Slow joint scaling (`N(β) / √β → 0`) at integer twist `t = 0, s = 0`:**
-The denominator is strictly positive for all `β > 0`, `χ_glob → 0`, and `χ_loc → c(m)`. -/
+For `m > 0` and `a ≤ 0 ≤ b`, the denominator is nonzero for every real `β`, and as
+`β → +∞` we have `χ_glob → 0` and `χ_loc → c(m)`. -/
 theorem joint_slow_integer_twist {m : ℝ} (_hm : 0 < m) (N : ℝ → ℕ)
     (hN : Tendsto (fun β => (N β : ℝ) / Real.sqrt β) atTop (𝓝 0))
     {a b : ℝ} (ha : a ≤ 0) (hb : 0 ≤ b) :
@@ -332,12 +337,13 @@ theorem joint_slow_integer_twist {m : ℝ} (_hm : 0 < m) (N : ℝ → ℕ)
   exact ⟨hden, globalSusc_tendsto _ hv, localWindow_tendsto _ (scaled_tendsto_zero hv) ha hb⟩
 
 /-- Truncated Gaussian susceptibility `∫_{-lam}^lam u² e^{-2π²mu²} du / ∫_{-lam}^lam e^{-2π²mu²} du`
-characterizing the intermediate ray `N(β) / √β → lam ∈ (0, ∞)`. -/
+for the intermediate ray `N(β) / √β → lam ∈ (0, ∞)` with `m > 0` and `s = t = 0`. -/
 def truncSusc (m lam : ℝ) : ℝ :=
   (∫ u in (-lam)..lam, u ^ 2 * Real.exp (-(2 * Real.pi ^ 2 * m) * u ^ 2)) /
     (∫ u in (-lam)..lam, Real.exp (-(2 * Real.pi ^ 2 * m) * u ^ 2))
 
-/-- The intermediate-ray limit `truncSusc m lam` lies strictly in `(0, rotorContactSusceptibility m)`. -/
+/-- For `m > 0` and `lam > 0`, the intermediate-ray limit `truncSusc m lam` lies strictly
+between zero and `rotorContactSusceptibility m`. -/
 theorem truncSusc_bounds {m lam : ℝ} (hm : 0 < m) (hlam : 0 < lam) :
     0 < truncSusc m lam ∧ truncSusc m lam < rotorContactSusceptibility m := by
   set α := 2 * Real.pi ^ 2 * m
@@ -383,7 +389,8 @@ theorem truncSusc_bounds {m lam : ℝ} (hm : 0 < m) (hlam : 0 < lam) :
     have hpos_rhs : 0 < 2 * lam * Real.exp (-α * lam ^ 2) := mul_pos (by positivity) (Real.exp_pos _)
     linarith
 
-/-- Helper: Riemann sum of a `C¹` function on `[0, R]` along `k / √β` for `k = 0, ..., N(β)`. -/
+/-- For a `C¹` function on ℝ and `N(β) / √β → lam > 0`, the left Riemann sum with
+mesh `1 / √β` and indices `0 ≤ k < N(β)` tends to the integral over `[0, lam]`. -/
 lemma riemann_sum_sqrt_tendsto {f f' : ℝ → ℝ} {lam : ℝ} (hlam : 0 < lam)
     (hf : ∀ x, HasDerivAt f (f' x) x) (hf' : Continuous f')
     {N : ℝ → ℕ} (hN : Tendsto (fun β => (N β : ℝ) / Real.sqrt β) atTop (𝓝 lam)) :
@@ -495,7 +502,8 @@ lemma riemann_sum_sqrt_tendsto {f f' : ℝ → ℝ} {lam : ℝ} (hlam : 0 < lam)
   simpa using herr.add hint_lim
 
 /-- **Intermediate ray (`N(β) / √β → lam ∈ (0, ∞)`) at integer twist `t = 0, s = 0`:**
-`χ_glob → truncSusc m lam ∈ (0, c(m))` and `χ_loc → c(m)`. -/
+For fixed `m > 0` and `a ≤ 0 ≤ b`, we have `χ_glob → truncSusc m lam ∈ (0, c(m))`
+and `χ_loc → c(m)` as `β → +∞`. -/
 theorem joint_intermediate_integer_twist {m lam : ℝ} (hm : 0 < m) (hlam : 0 < lam) (N : ℝ → ℕ)
     (hN : Tendsto (fun β => (N β : ℝ) / Real.sqrt β) atTop (𝓝 lam))
     {a b : ℝ} (ha : a ≤ 0) (hb : 0 ≤ b) :
@@ -691,7 +699,8 @@ lemma gaussW_var_mono (m β : ℝ) {n₁ n₂ : ℕ} (hle : n₁ ≤ n₂) :
     Finset.sum_nonneg fun _ _ => (Real.exp_pos _).le
   nlinarith
 
-/-- Upper bound of any finite-cutoff Gaussian variance by the full-sum variance. -/
+/-- For `m > 0` and `β > 0`, the Gaussian second moment divided by β on any symmetric
+window `[-n, n]` is at most the corresponding normalized quantity on all integers. -/
 lemma gaussW_var_le_tsum {m β : ℝ} (hm : 0 < m) (hβ : 0 < β) (n : ℕ) :
     (∑ k ∈ sectorWindow n, (k : ℝ) ^ 2 * gaussW m β k) / (β * ∑ k ∈ sectorWindow n, gaussW m β k) ≤
     (∑' k : ℤ, (k : ℝ) ^ 2 * gaussW m β k) / (β * ∑' k : ℤ, gaussW m β k) := by
@@ -724,7 +733,7 @@ lemma gaussW_var_le_tsum {m β : ℝ} (hm : 0 < m) (hβ : 0 < β) (n : ℕ) :
     rw [mul_comm β, mul_comm β, div_mul_eq_div_div, div_mul_eq_div_div]
     exact div_le_div_of_nonneg_right (gaussW_var_mono m β hK) hβ.le)
 
-/-- For any `ε > 0`, there exists `lam0 > 0` with `c(m) - truncSusc m lam0 < ε`. -/
+/-- For `m > 0` and any `ε > 0`, there exists `lam0 > 0` with `c(m) - truncSusc m lam0 < ε`. -/
 lemma exists_truncSusc_close {m ε : ℝ} (hm : 0 < m) (hε : 0 < ε) :
     ∃ lam0 : ℝ, 0 < lam0 ∧ rotorContactSusceptibility m - truncSusc m lam0 < ε := by
   set α := 2 * Real.pi ^ 2 * m
@@ -814,7 +823,7 @@ lemma exists_truncSusc_close {m ε : ℝ} (hm : 0 < m) (hε : 0 < ε) :
     _ < ε := hlam0_gap
 
 /-- **Fast joint scaling (`N(β) / √β → +∞`) at integer twist `t = 0, s = 0`:**
-Gaussian tail decay recovers the cutoff-first limit `χ_glob → c(m)` and `χ_loc → c(m)`. -/
+For fixed `m > 0` and `a ≤ 0 ≤ b`, both `χ_glob` and `χ_loc` tend to `c(m)` as `β → +∞`. -/
 theorem joint_fast_integer_twist {m : ℝ} (hm : 0 < m) (N : ℝ → ℕ)
     (hN : Tendsto (fun β => (N β : ℝ) / Real.sqrt β) atTop atTop)
     {a b : ℝ} (ha : a ≤ 0) (hb : 0 ≤ b) :
@@ -1095,8 +1104,9 @@ theorem joint_slow_half_integer {m : ℝ} (hm : 0 < m) (N : ℝ → ℕ)
   exact ⟨hden_ne, globalSusc_tendsto _ hv, localWindow_tendsto _ (scaled_tendsto_zero hv) ha hb⟩
 
 /-- **Odd-denominator rational (`t = 1/3, s = 0`) contrast in the `lam = 0` regime:**
-Along constant cancelling cutoff `N(β) = 1` (which satisfies `N(β) / √β → 0`), `‖χ_glob‖ → ∞`
-and `χ_loc → c(m) + (b - a) * zeroCoefficient m 0 (1/3) ≠ c(m)` for `a < b`, whereas along
+Fix `m > 0` and `a ≤ 0 ≤ b` with `a ≠ b`. For the constant cutoff `N(β) = 1`, the limiting phase
+sum cancels. We have `N(β) / √β → 0`, `‖χ_glob‖ → ∞` and
+`χ_loc → c(m) + (b - a) * zeroCoefficient m 0 (1/3) ≠ c(m)`, whereas along
 constant regular cutoff `N(β) = 0` (`N(β) / √β → 0`), `χ_glob → 0` and `χ_loc → c(m)`. -/
 theorem joint_odd_root_slow_contrast {m : ℝ} (hm : 0 < m) {a b : ℝ} (ha : a ≤ 0) (hb : 0 ≤ b)
     (hab : a ≠ b) :
@@ -1155,7 +1165,8 @@ theorem joint_odd_root_slow_contrast {m : ℝ} (hm : 0 < m) {a b : ℝ} (ha : a 
 
 /-! ## Part 4: Provenance -/
 
-/-- Provenance: joint `(N, β)` scaling and the intermediate-ray limit for `Ai:2024cnp#CLAIM-03`. -/
+/-- The intermediate ray extends the rotor discussion of limit order in `Ai:2024cnp#CLAIM-03`
+(line 92 of the cited passage). -/
 def t001_72_joint_provenance : ProvenanceRecord where
   registryId := "Ai:2024cnp#CLAIM-03"
   leanDecl := "LeanHEP.Topics.StrongCP.RotorJointScaling.joint_intermediate_integer_twist"
@@ -1175,8 +1186,9 @@ def t001_72_joint_provenance : ProvenanceRecord where
     reasoningEffort := .medium
   }
 
-/-- Provenance: degenerate half-shift / half-integer denominator vanishing vs. symmetric-window
-non-vanishing for `Ai:2024cnp#DEF-02`, `#DEF-03`. -/
+/-- The rotor extension of the global definition `Ai:2024cnp#DEF-03` (lines 89–91)
+has zero full-sum denominator at half-integer shift and twist. The surrounding passage
+also gives the local definition `#DEF-02` (lines 85–87). -/
 def t001_72_halfShift_provenance : ProvenanceRecord where
   registryId := "Ai:2024cnp#DEF-03"
   leanDecl := "LeanHEP.Topics.StrongCP.RotorJointScaling.moment_zero_halfShift_eq_zero"
