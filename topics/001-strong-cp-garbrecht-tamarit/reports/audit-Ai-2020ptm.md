@@ -209,8 +209,16 @@ examples of two-forms.
 
 ### Working-copy LaTeX for CPlimits.tex
 
-At line 542 use the following sign with the matrices at lines 478–487
-and the continuation at line 540.
+The upper-right block of $\gamma^\E_4$ at lines 478–487 is $I_2$.
+In the [Lean extension](../../../LeanHEP/Topics/StrongCP/Extensions/T001_97.lean),
+the corresponding block of `weylGamma` is $-iI_2$. With the upper spinor
+fixed, `sourceWeylE_rephase_iff` singles out $z=i$ among
+$U=\operatorname{diag}(I_2,zI_2)$ by comparing $U\gamma^\E_m U^\dagger$
+with the four continued matrices. This unitary preserves $\gamma^5$.
+The theorem `sourceWeylE_products` gives $-\gamma^5$ in the paper’s order
+$(1,2,3,4)$ and $+\gamma^5$ in order $(4,1,2,3)$.
+
+At line 542 use the following sign with the continuation at line 540.
 
 ~~~latex
 The chiral matrix is

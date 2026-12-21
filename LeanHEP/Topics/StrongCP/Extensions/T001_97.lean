@@ -76,10 +76,14 @@ Formalizes the mathematical content of `ANOM-001-16` (`Ai:2020ptm`, arXiv:2001.0
 
 3. **Part 3 — Convention and index checks (`L542`, `L2240`, `L2458`):**
    Under `η = diag(1, -1, -1, -1)`, `γ^5 = i γ^0 γ^1 γ^2 γ^3`, `γ_4^E = γ^0`, and
-   `γ_j^E = -i γ^j` (`L478–485`, `L540`), we verify `γ_1^E γ_2^E γ_3^E γ_4^E = -γ^5` and
-   `γ_4^E γ_1^E γ_2^E γ_3^E = +γ^5` (over any unital `ℂ`-algebra via `gammaE_prod_eq_neg_g5`,
-   including the explicit Weyl `4×4` representation `weylGamma` in a rephased basis),
-   verify the non-Abelian
+   `γ_j^E = -i γ^j` (`L478–487`, `L540`), we verify `γ_1^E γ_2^E γ_3^E γ_4^E = -γ^5` and
+   `γ_4^E γ_1^E γ_2^E γ_3^E = +γ^5` for any Minkowski Clifford family in a unital
+   `ℂ`-algebra (`gammaE_prod_eq_neg_g5`). For the paper's Euclidean blocks
+   (`sourceWeylE`), `sourceWeylE_rephase_iff` shows that among `U = diag(I₂, z I₂)`,
+   exactly `z = i` gives the Euclidean matrices of `weylGamma` by conjugation with
+   `U` and its adjoint. This unitary fixes `γ⁵ = diag(−I₂, I₂)`. Thus the order of
+   the factors accounts for the sign at L542 in both bases (`sourceWeylE_products`).
+   We also verify the non-Abelian
    magnetic field index contraction with three color and three spatial components
    `(1/2) ε_{ijk} (∂_j A^a_k - ∂_k A^a_j - f^{abc} A^b_j A^c_k) = (∇ × A^a)_i - (1/2) f^{abc} (A^b × A^c)_i`
    with explicit `SU(2)` counterexamples comparing against readings of
@@ -105,6 +109,7 @@ Working-copy LaTeX for `CPlimits.tex` with the original spinor basis and index o
 
 Signed-By: @Jorge-Alda | model: gemini-4-helium | effort: xhigh
 R-F001-97 source comparison by @philip-soerensen-physics | model: GPT-6.3-Astra | effort: max
+F-F001-97 Euclidean basis comparison by @philip-soerensen-physics | model: GPT-6.3-Astra | effort: max
 -/
 
 namespace LeanHEP.Topics.StrongCP.Extensions.T001_97
@@ -3271,6 +3276,66 @@ theorem weyl_gammaE_sign_witness :
   simp [Matrix.fromBlocks_apply₁₁, Matrix.neg_apply, Matrix.one_apply_eq] at h00
   norm_num at h00
 
+/-- Euclidean Weyl matrices of `Ai:2020ptm#DEF-04` (`CPlimits.tex` L478–487).
+Indices 0, 1, 2, 3 here correspond to 1, 2, 3, 4 in the paper. In the last
+matrix the factors `−i(i I₂)` and `i(−i I₂)` both reduce to `I₂`. -/
+def sourceWeylE : Fin 4 → Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ
+  | 0 => Matrix.fromBlocks 0 (-Complex.I • pauliMat 0) (Complex.I • pauliMat 0) 0
+  | 1 => Matrix.fromBlocks 0 (-Complex.I • pauliMat 1) (Complex.I • pauliMat 1) 0
+  | 2 => Matrix.fromBlocks 0 (-Complex.I • pauliMat 2) (Complex.I • pauliMat 2) 0
+  | 3 => Matrix.fromBlocks 0 1 1 0
+
+/-- Keep the upper two components fixed and scale the lower two by `z`. -/
+def weylBlockDiag (z : ℂ) : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ :=
+  Matrix.fromBlocks 1 0 0 (z • (1 : Matrix (Fin 2) (Fin 2) ℂ))
+
+/-- The lower-left time block determines the only `z` in this family
+that carries all four source matrices to the continuation of `weylGamma`
+at `CPlimits.tex` L540. No condition on the modulus of `z` is needed. -/
+theorem sourceWeylE_rephase_iff (z : ℂ) :
+    (∀ j, weylBlockDiag z * sourceWeylE j * (weylBlockDiag z)ᴴ = weylGamma.gE j) ↔
+      z = Complex.I := by
+  constructor
+  · intro h
+    have he := congrArg (fun M => M (Sum.inr 0) (Sum.inl 0)) (h 3)
+    simpa [weylBlockDiag, sourceWeylE, weylGamma, MinkowskiGamma.gE, weylMat,
+      Matrix.fromBlocks_conjTranspose, Matrix.fromBlocks_multiply] using he
+  · rintro rfl j
+    fin_cases j <;> simp [weylBlockDiag, sourceWeylE, weylGamma, MinkowskiGamma.gE,
+      weylMat, Matrix.fromBlocks_conjTranspose, Matrix.fromBlocks_multiply,
+      Matrix.fromBlocks_smul, Matrix.fromBlocks_neg, smul_smul, Complex.I_mul_I]
+
+/-- In the source basis (`Ai:2020ptm`, `CPlimits.tex` L478–487), the ordered
+product at L542 is minus the displayed chiral matrix. Moving the fourth
+factor to the front restores the plus sign. The rephasing fixes `γ⁵`. -/
+theorem sourceWeylE_products :
+    sourceWeylE 0 * sourceWeylE 1 * sourceWeylE 2 * sourceWeylE 3 = -weylGamma.g5 ∧
+    sourceWeylE 3 * sourceWeylE 0 * sourceWeylE 1 * sourceWeylE 2 = weylGamma.g5 := by
+  let U := weylBlockDiag Complex.I
+  have hU : Uᴴ * U = 1 := by
+    simp [U, weylBlockDiag, Matrix.fromBlocks_conjTranspose, Matrix.fromBlocks_multiply,
+      smul_smul, Complex.I_mul_I, Matrix.fromBlocks_one]
+  have cancel (A : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ) : Uᴴ * (U * A) = A := by
+    rw [← mul_assoc, hU, one_mul]
+  have transport (a b c d : Fin 4) :
+      U * (sourceWeylE a * sourceWeylE b * sourceWeylE c * sourceWeylE d) * Uᴴ =
+        weylGamma.gE a * weylGamma.gE b * weylGamma.gE c * weylGamma.gE d := by
+    have h (j : Fin 4) : weylGamma.gE j = U * sourceWeylE j * Uᴴ :=
+      ((sourceWeylE_rephase_iff Complex.I).2 rfl j).symm
+    simp only [h, mul_assoc, cancel]
+  have h5 : Uᴴ * weylGamma.g5 * U = weylGamma.g5 := by
+    rw [weyl_gammaE_sign_witness.1]
+    simp [U, weylBlockDiag, Matrix.fromBlocks_conjTranspose, Matrix.fromBlocks_multiply,
+      smul_smul, Complex.I_mul_I]
+  obtain ⟨h₁, h₄⟩ := gammaE_prod_eq_neg_g5 weylGamma
+  rw [← transport] at h₁ h₄
+  have undo (A : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ) :
+      Uᴴ * (U * A * Uᴴ) * U = A := by
+    rw [mul_assoc U A, cancel, mul_assoc, hU, mul_one]
+  constructor
+  · simpa only [undo, mul_neg, neg_mul, h5] using congrArg (fun A => Uᴴ * A * U) h₁
+  · simpa only [undo, h5] using congrArg (fun A => Uᴴ * A * U) h₄
+
 /-- 3D Levi-Civita tensor `ε_{ijk}`. -/
 def levicivita3 (i j k : Fin 3) : ℝ :=
   if (i, j, k) = (0, 1, 2) ∨ (i, j, k) = (1, 2, 0) ∨ (i, j, k) = (2, 0, 1) then 1
@@ -3474,6 +3539,21 @@ theorem weyl_dirac_typo_counterexample :
   linarith
 
 /-! ## Provenance records (`ANOM-001-16`) -/
+
+/-- The matrix part of `Ai:2020ptm#DEF-04`. The two products also use the
+continuation at L540 to compare the bases in the sign check at L542. -/
+def sourceWeylE_provenance : ProvenanceRecord where
+  registryId := "Ai:2020ptm#DEF-04"
+  leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_97.sourceWeylE_products"
+  kind := .extension
+  source := {
+    inspireKey := "Ai:2020ptm"
+    arxivEprint := "2001.07152v5"
+    file := "CPlimits.tex"
+    lineStart := 478
+    lineEnd := 487
+  }
+  signedBy := ⟨"philip-soerensen-physics", "GPT-6.3-Astra", .max⟩
 
 def eq10_index_provenance : ProvenanceRecord where
   registryId := "Ai:2020ptm#EQ-10"
