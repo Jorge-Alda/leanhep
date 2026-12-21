@@ -1529,7 +1529,7 @@ items:
       \end{align}
       where the relation to the quark fields of the ultraviolet theory is given by $\arg U=\arg\langle \bar\psi(x) P_{\rm R} \psi(x)\rangle$.
       The effective Lagrangian~(\ref{eq:LC}) is thus constructed in such a way that its properties under chiral transformations are determined by the quark mass terms and the `t~Hooft operator from Eq.~(\ref{digest:eff:operator}).
-    mathematical_summary: "Approximates octet/singlet mesons eta_8, eta_1 by physical eta, eta', retains only lowest-order kinetic, quark-mass (real B_0, diagonal M), and determinant ('t Hooft) operators in the chiral Lagrangian, and matches the anomalous phase xi to the UV chiral transformation rule (xi = theta or xi = -bar_alpha)."
+    mathematical_summary: "The three-flavour model neglects eta_8–eta_1 mixing and keeps the leading kinetic, mass and determinant terms with real B_0 and diagonal M. Under U -> exp(2 i beta) U the determinant term is invariant if xi shifts by 2 N_f beta. Both xi = theta and xi = -bar_alpha transform this way. Local stability depends on the combined mass and determinant curvature."
     assumptions: []
     validity_limits: []
     formalization_status: extracted
@@ -1539,7 +1539,18 @@ items:
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:06Z"
-    notes: "Parametrization U = U_0 exp(i Phi / f_pi) yields canonical kinetic terms since Tr(Phi^2) = 2(pi^0)^2 + 2 eta^2 + 2 (eta')^2 + 4 pi^+ pi^- + ...; requires |lambda| > 0, B_0 m_i > 0, and cos delta > 0, cos varphi_i > 0 for positive vacuum curvature."
+    notes: >-
+      For f_pi > 0 and constant U_0, U = U_0 exp(i Phi/f_pi) gives the quadratic kinetic term
+      Tr(d_mu Phi d^mu Phi)/4.
+      Use shifted angles U_0 = diag(exp(i(varphi_i - alpha_i))) as in the correction to EQ-30.
+      Put delta = xi + sum_i alpha_i - sum_i varphi_i, d_i = B_0 f_pi^2 m_i cos(varphi_i)
+      and h = 2 |lambda| f_pi^4 cos(delta). At a stationary point the angle Hessian from L1641 is
+      H = diag(d_i) + h u u^T with u = (1,1,1)^T. Off-diagonal Hermitian variations have coefficients
+      d_i + d_j. Positive d_i and positive h are sufficient for positive curvature.
+      A local minimum requires a positive semidefinite Hessian. Positive definiteness suffices for
+      a strict local minimum even with cos(delta) = -1. For f_pi = B_0 = |lambda| = 1, all m_i = 8,
+      alpha_i = varphi_i = 0 and xi = pi, the gradient vanishes, H = 8 I_3 - 2 u u^T has eigenvalues
+      2, 8, 8, and each off-diagonal coefficient is 16.
   - id: "Ai:2020ptm#ASSUMP-12"
     kind: assumption
     title: Hybrid gauge-field rescaling and canonical momentum shift freedom alpha
@@ -1659,7 +1670,7 @@ items:
       \label{eq:completenessk}
        \sum_{i=1}^4 f_i(k)\tilde f_i(k) =\mathbb{I}_4\,.
       \end{align}
-    mathematical_summary: "In Appendix A, literal orthogonality tilde f_i(k) f_j(k) = delta_{ij} (with tilde f_i = f_i^dag|_{k_0 -> -k_0}) and completeness sum_i f_i tilde f_i = I_4 are stated without momentum-regime restriction across all k in R^4."
+    mathematical_summary: "Appendix A states tilde f_i f_j = delta_{ij} and sum_i f_i tilde f_i = I_4 with tilde f_i(k) = f_i(-k^0, vec k)^dagger. For the printed columns these identities hold only for spacelike k^2 < 0. Their singularity at k^2 = m_I^2 persists even at k = 0, m_I = 0, where the operator is scalar."
     assumptions: []
     validity_limits: []
     formalization_status: extracted
@@ -1669,7 +1680,15 @@ items:
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:10Z"
-    notes: "Blind math audit (matching spatial sign convention) proves literal orthogonality and completeness hold strictly for spacelike k^2 < 0: at k^2 = 0 denominators vanish; for 0 < k^2 < m_I^2, tilde f_i f_j = diag(+1,+1,-1,-1) (m_I > 0) or diag(-1,-1,+1,+1) (m_I < 0); at k^2 = m_I^2, all f_i divide by zero and the matrix has two 2x2 Jordan blocks; for k^2 > m_I^2, principal sqrt flips signs in f_3,f_4 (m_I > 0) or f_1,f_2 (m_I < 0), and even with consistent factorized branches tilde f_i f_j swaps (1,2) <-> (3,4) (tilde f_i f_i = 0)."
+    notes: >-
+      With principal square roots, G_ij = tilde f_i f_j equals I_4 for k^2 < 0 and
+      sgn(m_I) diag(1,1,-1,-1) for 0 < k^2 < m_I^2. For k^2 > m_I^2 the diagonal of G vanishes.
+      For m_I = 0 and k^2 > 0, G exchanges the two column pairs. The completeness sum has
+      the same trace as G, hence cannot equal I_4 in either timelike regime.
+      For k^2 = 0 and m_I != 0 one pair of columns is undefined despite distinct eigenvalue branches.
+      At k^2 = m_I^2 all four formulas are singular. Two size-two Jordan blocks occur exactly when
+      k != 0 or m_I != 0 on this locus, including nonzero null k at m_I = 0. At their common origin
+      the operator is -m_R I_4 with a four-dimensional eigenspace. See EQ-35.
   - id: "Ai:2020ptm#DEF-04"
     kind: definition
     title: Euclidean QCD Weyl-basis Dirac matrices, covariant derivatives, and field strength
@@ -2114,7 +2133,7 @@ items:
       \label{eq:continuum}
        \psi^{\vartheta}_{\{k\}}(x)= \psi^{\vartheta}_{\{k^0,\vec{k}\}}(x^0,\vec{x})=\,\psi^\E_{\{\vec{k},-{\rm i}{\rm e}^{{\rm i}\vartheta}k_0\}}(\vec{x},x_4={\rm i}{\rm e}^{-{\rm i}\vartheta}x^0)\,, \quad \xi^{\vartheta}_{\{k^0,\vec{k}\}}=-\xi^\E_{\{\vec{k},-{\rm i}{\rm e}^{{\rm i}\vartheta}k_0\}}\quad\text{continuum spectrum}.
       \end{align}
-    mathematical_summary: "Continues -slashed D^E - m e^{i alpha gamma^5} to i slashed D^vartheta - m e^{i alpha gamma^5} with gamma^{vartheta 0} = e^{i vartheta} gamma^0, gamma^{vartheta i} = gamma^i, A^{vartheta 0} = i e^{-i vartheta} A^E_4, A^{vartheta i} = A^E_i at x_4 = i e^{-i vartheta} x^0, and defines rotated discrete and continuum eigenfunctions with eigenvalues xi^vartheta = -xi^E."
+    mathematical_summary: "Continues -slashed D^E - m e^{i alpha gamma^5} to i slashed D^vartheta - m e^{i alpha gamma^5} with gamma^{vartheta 0} = e^{i vartheta} gamma^0, gamma^{vartheta i} = gamma^i, A^{vartheta 0} = i e^{-i vartheta} A^E_4, A^{vartheta i} = A^E_i at x_4 = i e^{-i vartheta} x^0. The discrete mode acquires the factor sqrt(i exp(-i vartheta)) and has eigenvalue xi_n^vartheta = -xi_n^E. In the continuum xi^vartheta(k^0, vec k) = -xi^E(vec k, k_4 = -i exp(i vartheta) k_0), so the momentum argument rotates as well."
     assumptions: []
     validity_limits: []
     formalization_status: extracted
@@ -2439,7 +2458,7 @@ items:
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:19Z"
-    notes: "Blind math audit: substituting Psi = e^{+i theta' W} Psi' into eq:Hthetaalpha yields shift +(g^2/(8 pi^2))(theta' - theta + alpha) B, so L2282 holds only when alpha = theta (dropped -(theta - alpha) term); also requires (G_n Psi)(A) = Psi(G_n^{-1} A) with W(G_n A) = W(A) + n."
+    notes: "L2271 sets alpha = theta before rephasing. Substituting Psi = exp(i theta' W) Psi' into L2261 shifts the coefficient of g^2 B/(8 pi^2) from alpha - theta to alpha - theta + theta', giving +theta' in L2282. With (G_n Psi)(A) = Psi(G_n^{-1} A) and W(G_n A) = W(A) + n, the phase cancels the character of Psi."
   - id: "Ai:2020ptm#EQ-35"
     kind: equation
     title: Free Minkowski complex-mass Dirac eigenvalues and explicit spinor eigenvectors
@@ -2523,7 +2542,7 @@ items:
        \end{array}
        \right]\,.
       \end{aligned}\end{align}
-    mathematical_summary: "Gives eigenvalues xi_{k,i} = {-m_R - i sqrt(m_I^2 - k^2) (twice), -m_R + i sqrt(m_I^2 - k^2) (twice)} and explicit 4-component spinors f_1(k)..f_4(k) for (kslash - m e^{i alpha gamma^5}) f(k) = xi_k f(k)."
+    mathematical_summary: "For M(k) = kslash - m exp(i alpha gamma^5), Appendix A lists two branches -m_R +/- i sqrt(m_I^2 - k^2), each of multiplicity two away from coincidence, and candidate spinors f_1 through f_4. At k^2 = m_I^2 the eigenvalue -m_R has multiplicity four. Its eigenspace has dimension two if k != 0 or m_I != 0, and dimension four if k = 0 and m_I = 0."
     assumptions: []
     validity_limits:
       - "Ai:2020ptm#LIMIT-09"
@@ -2534,7 +2553,17 @@ items:
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:20Z"
-    notes: "Blind math audit: (1) Under gamma^0 = gamma^E_4, gamma^j = +i gamma^E_j and kslash = k^0 gamma^0 - k^j gamma^j, f_1..f_4 are NOT eigenvectors; they match kslash = [[0, k^0 + k.tau], [k^0 - k.tau, 0]] (opposite spatial sign); (2) at k^2 = 0 and k^2 = m_I^2 denominators vanish (at k^2 = m_I^2 matrix has two 2x2 Jordan blocks); (3) for k^2 > m_I^2, principal sqrt breaks eigenvalue eq on f_3,f_4 (m_I>0) or f_1,f_2 (m_I<0), requiring consistent factorized branches."
+    notes: >-
+      For real momenta set s = sqrt(m_I^2 - k^2). At s = 0 the printed columns divide by zero.
+      Diagonalizing vec k dot tau splits M + m_R I_4 into two blocks with diagonal entries i m_I, -i m_I
+      and off-diagonal entries k^0 +/- |vec k| in opposite orders. Each squares to (k^2 - m_I^2) I_2.
+      On k^2 = m_I^2 with (k,m_I) != (0,0), each is nonzero of rank one, giving two 2x2 Jordan blocks.
+      At k = 0 and m_I = 0 both vanish and M = -m_R I_4. At k^2 = 0 with m_I != 0, s = |m_I|
+      makes f_3,f_4 singular for m_I > 0 or f_1,f_2 for m_I < 0.
+      The printed upper components use k^0 I_2 + vec k dot tau where kslash = k^0 gamma^0 - k^j gamma^j
+      calls for k^0 I_2 - vec k dot tau. Even with the spatial sign matched, for k^2 > m_I^2 independent
+      principal roots give the wrong relative sign for f_3,f_4 if m_I > 0 or f_1,f_2 if m_I < 0.
+      Coordinating sqrt(s(s +/- m_I)) = s sqrt((s +/- m_I)/s) restores that sign.
   - id: "Ai:2020ptm#EQ-36"
     kind: equation
     title: Free Minkowski propagator spectral sum and Dirac-adjoint zero-norm/pseudo-Hermiticity
@@ -2690,7 +2719,7 @@ items:
 
 
       As a final remark, we note that the freedom of choosing $\alpha$ in Eq.~\eqref{E:canonicalmomentum}  can be understood in terms of quantum canonical transformations that preserve the commutation relations and do not affect the physics. Different choices of $\alpha$ lead to different sets of eigenfunctions which are related by unitary transformations that preserve the spectrum and the inner product. Equation~\eqref{theta:rephasing} for example corresponds to the mapping between eigenstates of Hamiltonians related by a canonical transformation corresponding to $\delta\alpha=-\theta'$.
-    mathematical_summary: "Claims that under alpha = theta, H on states with G_n Psi = e^{-i n theta'} Psi has the same spectrum and observable predictions (including interacting E-field observables) as H' = H|_{alpha = theta - theta'} on G_n-invariant states Psi', interpreting the rephasing as a quantum canonical transformation delta alpha = -theta'."
+    mathematical_summary: "The paper relates H at alpha = theta on G_n Psi = exp(-i n theta') Psi to H' on invariant states Psi' = exp(-i theta' W) Psi. It asserts equivalent spectra and observables, including electric-field interactions. The printed identification alpha = theta - theta' (L2284) and shift delta alpha = -theta' (L2291) reverse the sign for this direction of the map."
     assumptions:
       - "Ai:2020ptm#ASSUMP-12"
     validity_limits: []
@@ -2701,4 +2730,4 @@ items:
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:24Z"
-    notes: "Requires matching identification of the physical electric field E = -i g delta/delta A + (g^2/(8 pi^2)) theta' B in the rephased representation; spectrum equality across different theta' sectors itself is asserted to rest on the saddle-point expansion (L2271)."
+    notes: "In L2261 the coefficient of g^2 B/(8 pi^2) is alpha - theta. Matching +theta' in L2282 gives alpha = theta + theta', hence delta alpha = +theta' from the starting value in L2271. Unitary equivalence requires transporting the operator domain and observables by the same rephasing, including the electric-field shift in L2286. Equality of spectra between different theta' sectors at fixed alpha is a separate assertion in L2271."
