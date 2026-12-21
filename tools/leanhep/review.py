@@ -899,8 +899,17 @@ def submit_adversarial_review(
         if len(val.strip()) < 25:
             raise ValueError(f"{field_label} must be substantive (>= 25 characters).")
 
-    # 2b. Prose-vs-Lean check (skills/prose-verification), only if Lean-linked content changed
-    prose_check = require_prose_check(canonical_rev_id, summary)
+    # 2b. Prose-vs-Lean check (skills/prose-verification), only if Lean-linked or strong-claim prose changed
+    prose_check = require_prose_check(
+        canonical_rev_id,
+        summary,
+        extra_prose={
+            "edge_cases_tested": edge_cases_tested,
+            "anomaly_title": anomaly_title,
+            "anomaly_summary": anomaly_summary,
+            "proposed_extension": proposed_extension,
+        },
+    )
 
     # 3. Verify literature provenance still passes
     ok_lit, lit_errs = verify_topic_literature(tdir.name, require_source=False)

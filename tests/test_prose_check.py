@@ -165,6 +165,141 @@ class ProseGateTests(unittest.TestCase):
         self.write(LEAN, "-- edit\n")
         self.assertEqual(self.gate(), {"status": "skipped", "reason": f"{prose.SKIP_ENV}=1"})
 
+    # enhanced deterministic checks ---------------------------------------
+    def test_totalized_power_finding_and_exemption(self) -> None:
+        self.write(LEAN, "/-!\nUses `0 ^ m = 0`.\n-/\ntheorem bound (K : Real) : True := trivial\n")
+        info = prose.prepare_prose_check("T999-01", summary="Handles 0^m = 0 and 0^2 = 0.", root=self.root)
+        cats = [f["category"] for f in info["findings"]]
+        self.assertEqual(cats, ["totalized_power", "totalized_power"])
+        self.assertEqual([f["id"] for f in info["findings"]], ["P-01", "P-02"])
+
+        # Explicitly qualifying `m ≠ 0` or `0 ^ 0 = 1` clears the warning.
+        self.write(
+            LEAN,
+            "/-!\nFor m ≠ 0, `0 ^ m = 0` (while `0 ^ 0 = 1`).\n-/\ntheorem bound (K : Real) : True := trivial\n",
+        )
+        info2 = prose.prepare_prose_check("T999-01", summary="For m ≠ 0, 0^m = 0.", root=self.root)
+        self.assertEqual(info2["findings"], [])
+
+    def test_pole_vs_zero_finding_only_when_code_divides(self) -> None:
+        self.write(LEAN, "/-!\nDenominator zeros are poles.\n-/\ntheorem f (x : Real) : Real := x / 2\n")
+        info = prose.prepare_prose_check("T999-01", summary="Describes poles and 0 / 0.", root=self.root)
+        self.assertEqual([f["category"] for f in info["findings"]], ["pole_vs_zero", "pole_vs_zero"])
+
+        # Without division in Lean code, no pole_vs_zero finding is emitted.
+        self.write(LEAN, "/-!\nDenominator zeros are poles.\n-/\ntheorem f (x : Real) : Real := x + 2\n")
+        info2 = prose.prepare_prose_check("T999-01", summary="No div here.", root=self.root)
+        self.assertEqual(info2["findings"], [])
+
+    def test_provenance_record_span_label_and_decl_checks(self) -> None:
+        self.write(
+            CLAIMS,
+            """inspire_key: "Paper:2026"
+items:
+  - id: "Paper:2026#EQ-01"
+    kind: equation
+    source_ref:
+      file: paper.tex
+      line_start: 10
+      line_end: 20
+      latex_label: "eq:alpha"
+    mathematical_summary: "A"
+    formalization_status: proved
+    lean_refs: []
+  - id: "Paper:2026#EQ-02"
+    kind: equation
+    source_ref:
+      file: paper.tex
+      line_start: 100
+      line_end: 120
+      latex_label: "eq:beta"
+    mathematical_summary: "B"
+    formalization_status: extracted
+    lean_refs: []
+""",
+        )
+        self.write(
+            LEAN,
+            """namespace LeanHEP.Topics.X
+theorem real_thm : True := trivial
+
+def provBase : ProvenanceRecord where
+  registryId := "Paper:2026#EQ-01"
+  leanDecl := "LeanHEP.Topics.X.real_thm"
+  kind := .extension
+  source := {
+    inspireKey := "Paper:2026"
+    file := "paper.tex"
+    lineStart := 105
+    lineEnd := 115
+    latexLabel := some "eq:wrong"
+  }
+
+def provUpd : ProvenanceRecord :=
+  { provBase with
+    leanDecl := "LeanHEP.Topics.X.missing_thm" }
+end LeanHEP.Topics.X
+""",
+        )
+        info = prose.prepare_prose_check("T999-01", summary="check", root=self.root)
+        msgs = "\n".join(f["message"] for f in info["findings"])
+        self.assertIn("does not overlap", msgs)
+        self.assertIn("Paper:2026#EQ-02", msgs)
+        self.assertIn("eq:wrong", msgs)
+        self.assertIn("missing_thm", msgs)
+
+    def test_missing_decl_ref_in_module_doc_and_summary(self) -> None:
+        self.write(
+            LEAN,
+            "/-!\nProves `renamed_helper_lemma` and `real_helper_lemma`.\n-/\n"
+            "theorem real_helper_lemma : True := trivial\n",
+        )
+        info = prose.prepare_prose_check("T999-01", summary="Covers `also_missing_thm`.", root=self.root)
+        refs = [f["excerpt"] for f in info["findings"] if f["category"] == "missing_decl_ref"]
+        self.assertEqual(refs, ["renamed_helper_lemma", "also_missing_thm"])
+
+    def test_strong_extracted_literature_claim_enters_scope(self) -> None:
+        self.write(
+            CLAIMS,
+            CLAIMS_BASE
+            + '  - id: "Paper:2026#EQ-03"\n    kind: equation\n'
+            '    mathematical_summary: "Two Jordan blocks appear on k^2 = m_I^2."\n'
+            '    notes: "Positive cosine is necessary for stability."\n'
+            "    formalization_status: extracted\n    lean_refs: []\n",
+        )
+        info = prose.prepare_prose_check("T999-01", summary="Added EQ-03.", root=self.root)
+        self.assertTrue(info["required"])
+        self.assertEqual(info["literature_notes_items"], {CLAIMS: ["Paper:2026#EQ-03"]})
+        self.assertEqual([f["category"] for f in info["findings"]], ["literature_strong_claim"])
+
+    def test_attest_pass_requires_every_finding_id(self) -> None:
+        self.write(LEAN, "/-!\nUses `0 ^ m = 0`.\n-/\ntheorem bound : True := trivial\n")
+        with self.assertRaisesRegex(ValueError, "P-01"):
+            self.attest("pass", summary=SUMMARY, line="VERDICT: PASS")
+
+        rep = self.tmp / "report_with_id.md"
+        rep.write_text(
+            "| P-01 | `0^m = 0` | clarified `m != 0` and `0^0 = 1` | OK | - |\n\nVERDICT: PASS\n",
+            encoding="utf-8",
+        )
+        rec = prose.attest_prose_check("T999-01", "pass", str(rep), summary=SUMMARY, root=self.root)
+        self.assertEqual(rec["findings_ids"], ["P-01"])
+        self.assertEqual(rec["findings_count"], 1)
+        self.assertEqual(self.gate()["findings_count"], 1)
+
+    def test_extra_prose_is_fingerprinted(self) -> None:
+        self.write(LEAN, "theorem bound (K : Real) : True := by trivial\n")
+        extra1 = {"edge_cases_tested": "Tested f = 0 and s = 0."}
+        extra2 = {"edge_cases_tested": "Changed edge case prose after attest."}
+        prose.attest_prose_check(
+            "T999-01", "pass", self.report(), summary=SUMMARY, root=self.root, extra_prose=extra1
+        )
+        self.assertEqual(
+            prose.require_prose_check("T999-01", SUMMARY, root=self.root, extra_prose=extra1)["status"], "pass"
+        )
+        with self.assertRaisesRegex(RuntimeError, "changed after"):
+            prose.require_prose_check("T999-01", SUMMARY, root=self.root, extra_prose=extra2)
+
 
 if __name__ == "__main__":
     unittest.main()
