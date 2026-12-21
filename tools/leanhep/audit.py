@@ -573,8 +573,18 @@ def submit_derivation_audit(
     gh = normalize_github_handle(session["github"])
     canonical_id = str(spec["id"])
 
-    # Prose-vs-Lean check (skills/prose-verification), only if Lean-linked content changed
-    prose_check = require_prose_check(canonical_id, summary)
+    # Prose-vs-Lean check (skills/prose-verification), only if Lean-linked or strong-claim prose changed
+    prose_check = require_prose_check(
+        canonical_id,
+        summary,
+        extra_prose={
+            "regime_classification": regime_classification,
+            "fuzz_summary": fuzz_summary,
+            "anomaly_title": anomaly_title,
+            "anomaly_summary": anomaly_summary,
+            "proposed_extension": proposed_extension,
+        },
+    )
 
     if not note_file:
         cand_notes = [str(f) for f in (spec.get("target_files") or []) if str(f).endswith(".md")]

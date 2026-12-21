@@ -195,9 +195,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="Prose-vs-Lean check required before submit / review submit / audit submit (not checkpoint).",
     )
     prose_sub = p_prose.add_subparsers(dest="prose_cmd", required=True)
-    p_pprep = prose_sub.add_parser("prepare", help="Show whether a check is needed and which files it must cover.")
+    def _add_extra_prose_args(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--edge-cases-tested", help="Draft --edge-cases-tested (review submit)")
+        p.add_argument("--regime-classification", help="Draft --regime-classification (audit submit)")
+        p.add_argument("--fuzz-summary", help="Draft --fuzz-summary (audit submit)")
+        p.add_argument("--anomaly-title", help="Draft --anomaly-title (review/audit submit)")
+        p.add_argument("--anomaly-summary", help="Draft --anomaly-summary (review/audit submit)")
+        p.add_argument("--proposed-extension", help="Draft --proposed-extension (review/audit submit)")
+
+    p_pprep = prose_sub.add_parser("prepare", help="Show whether a check is needed, which files it covers, and P-xx findings.")
     p_pprep.add_argument("task_id")
     p_pprep.add_argument("--summary", help="Draft --summary you intend to submit")
+    _add_extra_prose_args(p_pprep)
     p_pprep.add_argument("--json", action="store_true", dest="as_json")
     p_patt = prose_sub.add_parser(
         "attest", help="Record the check's verdict against the current Lean/claims content and summary."
@@ -206,6 +215,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_patt.add_argument("--verdict", required=True, choices=PROSE_VERDICTS)
     p_patt.add_argument("--report", required=True, help="Report file ending in `VERDICT: PASS` or `VERDICT: FAIL (<n> issues)`")
     p_patt.add_argument("--summary", help="Exactly the --summary you will submit")
+    _add_extra_prose_args(p_patt)
     p_patt.add_argument("--subagent-used", action="store_true", help="The check ran in a fresh subagent on the session's model")
 
     p_rev = sub.add_parser("review", help="Two-stage epistemically isolated blind review packets, locks, and submissions.")
@@ -564,16 +574,33 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
 
         if args.cmd == "prose":
+            extra_prose = {
+                "edge_cases_tested": args.edge_cases_tested,
+                "regime_classification": args.regime_classification,
+                "fuzz_summary": args.fuzz_summary,
+                "anomaly_title": args.anomaly_title,
+                "anomaly_summary": args.anomaly_summary,
+                "proposed_extension": args.proposed_extension,
+            }
             if args.prose_cmd == "prepare":
-                info = prepare_prose_check(args.task_id, summary=args.summary)
+                info = prepare_prose_check(args.task_id, summary=args.summary, extra_prose=extra_prose)
                 if args.as_json:
                     print(json.dumps(info, indent=2))
                     return 0
                 print(f"Prose-vs-Lean check for {info['task_id']}: {'REQUIRED' if info['required'] else 'not required'}")
                 for f in info["lean_files"]:
                     print(f"  lean:   {f}")
+                lit_only = {k: set(v) for k, v in (info.get("literature_notes_items") or {}).items()}
                 for f, ids in info["claims_items"].items():
-                    print(f"  claims: {f} ({', '.join(ids)})")
+                    tag = " [incl. extracted strong-claim notes]" if lit_only.get(f) else ""
+                    print(f"  claims: {f} ({', '.join(ids)}){tag}")
+                findings = info.get("findings") or []
+                if findings:
+                    print(f"Deterministic findings ({len(findings)} — address each ID in your report):")
+                    for fd in findings:
+                        print(f"  [{fd['id']}] ({fd['category']}) {fd['location']}: {fd['message']}")
+                        if fd.get("excerpt"):
+                            print(f"         excerpt: {fd['excerpt']}")
                 print(info["next"])
                 return 0
             if args.prose_cmd == "attest":
@@ -583,6 +610,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     report_file=args.report,
                     summary=args.summary,
                     subagent_used=args.subagent_used,
+                    extra_prose=extra_prose,
                 )
                 print(json.dumps(rec, indent=2))
                 return 0 if rec["verdict"] == "pass" else 1
