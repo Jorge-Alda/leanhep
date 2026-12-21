@@ -2571,18 +2571,20 @@ items:
        \langle\psi_{\{k\}i},(\ic\slashed \partial-m{\rm e}^{\ic\alpha\gamma^5})\psi_{\{k\}j}\rangle=\xi_{\{k\},j}\langle\psi_{\{k\}i},\psi_{\{k\}j}\rangle=\langle(\ic\slashed \partial-m{\rm e}^{\ic\alpha\gamma^5})\psi_{\{k\}i},\psi_{\{k\}j}\rangle=\xi^*_{\{k\},i}\langle\psi_{\{k\}i},\psi_{\{k\}j}\rangle\,,
       \end{align}
       which allows nonzero mixed products $\langle\psi_{\{k\}i},\psi_{\{k\}j}\rangle$ as long as $\xi^*_{\{k\},i}=\xi_{\{k\},j}$.
-    mathematical_summary: "Derives position-space orthogonality/completeness of plane waves psi_{k,i}(x) under the vartheta=0 adjoint, evaluates S_0(x,x') = sum_i int d^4p xi_{p,i}^{-1} psi_{p,i}(x) tilde psi_{p,i}(x') to recover the free Feynman propagator, and shows bar f_i(k) f_i(k) = 0 with Dirac-adjoint Hermiticity allowing nonzero off-diagonal products only when xi^*_{k,i} = xi_{k,j}."
+    mathematical_summary: "The paper derives position-space orthogonality/completeness of plane waves psi_{k,i}(x) under the vartheta=0 adjoint, evaluates S_0(x,x') = sum_i int d^4p xi_{p,i}^{-1} psi_{p,i}(x) tilde psi_{p,i}(x') to recover the free Feynman propagator, and states that bar f_i(k) f_i(k) = 0 with Dirac-adjoint Hermiticity allowing nonzero off-diagonal products only when xi^*_{k,i} = xi_{k,j}. The linked Lean extension proves the two-sided matrix inverse for real momentum and mass components when k^2 differs from m_R^2 + m_I^2. The position-space integral and its pole prescription remain outside this result."
     assumptions: []
     validity_limits:
       - "Ai:2020ptm#LIMIT-09"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_94.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_94.dirac_inverse_off_pole
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:21Z"
-    notes: "Blind math audit: (1) L2458 omits alpha in the numerator (m e^{-i gamma^5} should be m e^{-i alpha gamma^5}); (2) L2446 writes f_j(k) instead of f_j(k') prior to delta^4(k-k'); (3) +i epsilon in L2458 is inserted by hand while L2454 has unregularized poles at p^2 = m^2; (4) for k^2 > m_I^2, eigenvalues are real so bar f_i f_i = pm (k^0 mp k^3)/sqrt(k^2) != 0 (fails L2468), and L2472 requires real m, alpha and wavepacket boundary terms."
+    notes: "Blind math audit: (1) L2458 omits alpha in the numerator (m e^{-i gamma^5} should be m e^{-i alpha gamma^5}); (2) L2446 writes f_j(k) instead of f_j(k') prior to delta^4(k-k'); (3) +i epsilon in L2458 is inserted by hand while L2454 has unregularized poles at p^2 = m^2; (4) for m_I != 0 and k^2 > m_I^2, the formalized Dirac-adjoint norms are sgn(m_I)(k^0 - k^3)/sqrt(k^2) for columns 1 and 3, and sgn(m_I)(k^0 + k^3)/sqrt(k^2) for columns 2 and 4. All four are nonzero, contrary to L2468, and L2472 requires real m, alpha and wavepacket boundary terms."
   - id: "Ai:2020ptm#CLAIM-05"
     kind: claim
     title: "Nonzero eta' mass and absence of neutron EDM when xi = -bar_alpha"
