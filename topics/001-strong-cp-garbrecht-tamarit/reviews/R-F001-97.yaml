@@ -1,0 +1,48 @@
+review_task_id: R-F001-97
+reviewed_task_id: F001-97
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: |-
+  T1–10. Let f:ℤ→ℝ→ℂ and c:ℂ. Assume for every d,w the derivative f'_d(w)=c(f_{d+1}(w)+f_{d−1}(w)) exists. For all n:ℕ,d:ℤ,w:ℝ, f_d^(n)(w)=c^n Σ_{m=0}^n choose(n,m) f_{d−n+2m}(w). P means |d|≤n and 2∣n−d. Equivalently n−|d|=2k for k:ℕ, or n−d=2m for m:ℕ with m≤n, or n=|d|+2k. Differences are signed. Assuming also f_d(0)=δd0 for all d, the nth derivative at zero is c^n choose(n,(n−d)/2) under P and zero otherwise. It is nonzero iff (n=0 or c≠0) and P. When c≠0, n−d=2k for some k:ℕ and a zero derivative occur together iff d<−n and 2∣n−d. Examples (n,d)=(0,−2),(1,−3) work for every c. With c=0 even P(1,1) occurs with a zero derivative.
+
+  T11–19. H_d(z)=Σ_{k≥0}(z/2)^(|d|+2k)/(k!(|d|+k)!) converges for every d:ℤ,z:ℂ. With both f hypotheses, Σ f_d^(n)(0) w^n/n! converges to H_d(2cw) at each real w. Equality to f_d(w) is not asserted. B_d(z)=π⁻¹∫₀^π exp(z cos t)cos(dt)dt agrees with its real version on reals, is even in d, and B_d(−z)=(−1)^|d| B_d(z). Q_s=B_{d+s}/B_d is odd in z for s=±1 with totalized division. The integral of exp(ikt) over [−π,π] is 2πδk0 for integers k. The analogous [0,π] cosine moment with cos^n t in place of the exponential equals 2^−n choose(n,(n−d)/2) under P and zero otherwise. B_d(z)=H_d(z) everywhere.
+
+  T20–27. 2t²/π²≤1−cos t on [0,π] and (cos t−1)/t²→−1/2 at punctured zero. For fixed |φ|<π/2, G=∫_{u>0}exp(−exp(iφ)u²/2)du=√(π/2)exp(−iφ/2)≠0. With z=Rexp(iφ), real R→+∞, π√R exp(−z)B_d(z)→G, B_d is eventually nonzero and Q_s→1 for all fixed d,s:ℤ. For π/2<|φ|≤π the denominator is eventually nonzero and Q_s→−1 for s=±1. For fixed κ>0, 0<ε<π and s=±1, Q_s(2iκx exp(−iε))→1, Q_s(2iκx exp(iε))→−1 as x→+∞. No angle-uniform limit is stated.
+
+  T28–37. J_d(x)=π⁻¹∫₀^π cos(x sin t−dt)dt. For real x, B_d(ix)=i^d J_d(x) and Q_s(ix)=is J_{d+s}(x)/J_d(x) with real part zero for s=±1. J'_d=(J_{d−1}−J_{d+1})/2 and 2dJ_d=x(J_{d−1}+J_{d+1}). Away from zero J_{d+s}=dJ_d/x−sJ'_d and J''_d=(d²/x²−1)J_d−J'_d/x. J_d is nonzero at some positive x and a positive double zero would force it to vanish on the positive half-line. Each a>2|d| has a simple zero in (a,a+2π). Neither Q_s(ix) nor Q_s(−ix) has a finite complex limit as x→+∞, and |Q_s(ix)| does not tend to infinity. These statements include totalized zeros and imply no boundedness.
+
+  T38–46. For N:ℕ put D_N(u)=Σ_{−N≤d≤N}u^d and M_j=Σd^j u^d. For u≠0, (u−1)D_N=u^−N(u^(2N+1)−1), so D_N=0 iff u^(2N+1)=1 and u≠1. There M1=(2N+1)u^−N/(u−1) and M2=−(2N+1)u^−N(u+1)/(u−1)^2≠0. D_N(−exp(iθ))=D_N(exp(i(θ+π))). At exp(±2πi/3), D_N=0 iff N%3=1. Fixed finite sums preserve limits at +∞. For each fixed N:ℕ and θ:ℝ, w=−exp(iθ),u=exp(iθ) and the real integral B at x→+∞, A=Σw^d B_{d+1}/Σw^d B_d tends to 1 if D_N(w)≠0 and (3−w)/(w+1) otherwise. C=Σu^d(B_{d+1}−B_{d−1})/Σu^d B_d tends to 0 if D_N(u)≠0 and −4(u−1)/(u+1) otherwise. N=10 gives A at π/3,5π/3 limits 1+2i√3,1−2i√3 and C at 2π/3,4π/3 limits −4i√3,4i√3. No growing cutoff assertion.
+
+  T47–49. In any unital complex algebra assume GjGk+GkGj=2 diag(1,−1,−1,−1)jk • 1. Put E=iG0G1G2G3, C=(−iG1,−iG2,−iG3,G0). Then C0C1C2C3=−E,C3C0C1C2=E, E²=1 and E Ga=−Ga E. Explicit G0=[[0,−iI],[iI,0]], Gj=[[0,−iσj],[−iσj,0]] with Pauli matrices gives E=diag(−I,I), C0C1C2C3=−E≠E.
+
+  T50–51. For arbitrary real f,dA,A, indices 0..2, alternating symbol ε and usual cross product, each fixed a,i gives 1/2 Σjk εijk(dA_ajk−dA_akj−Σbc f_abc A_bj A_ck)=Σεijk dA_ajk−1/2 Σbc f_abc(A_b×A_c)_i. No symmetry of f or differential assumption. A0=e0,A1=e1,A2=0, f=ε gives the last term B02=0,B22=−1. For T_abci=−1/2 εabc(A_a×A_b)_i with no implied sums, Σab T_ab22=−1, Σb T_0b22=−1/2, Σbc T_0bc2=−1/2, all unequal to B02.
+
+  T52–53. Under the Clifford hypotheses let H(α)=cos α I+i sin α E, L=Σp_a G_a, K=p0²−p1²−p2²−p3². All p∈ℂ⁴,m,α∈ℂ give (L−mH(α))(L+mH(−α))=(K−m²)I. Replacing −α by −1 makes the difference from (K−m²)I equal (1−H(α−1))(mH(1)L+m²I). The explicit matrices with p=0,m=1,α=0 give −I for the first product and a different second product.
+stage1_sha256: f638598edde9686604c300a328c2abd3db9c995780434f47326f3ebf66128490
+stage1_locked_at: "2026-12-21T18:59:45Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-21T18:59:45Z"
+edge_cases_tested: For all integer orders and either fixed shift ±1, tested the real coordinate x at positive zeros of J_d and proved eventual nonvanishing of the denominator in a punctured neighborhood. Compared the two neighbors of order one at zero. Checked all four Weyl matrices using U = diag(I₂,iI₂) and proved the time matrices differ. For 0 ≤ N ≤ 12 the geometric sum at a primitive cube root vanishes exactly at N = 1, 4, 7, 10. The two weighted Bessel sums were tested separately at fixed cutoff. Working-copy replacements identify the source signs, index range and mass phase.
+summary: |-
+  F001-97 correctly distinguishes the Bessel denominator zeros. Its new description of weylGamma omits a basis change. The upper-right time block is I₂ in CPlimits.tex lines 478–487 and 540 and −iI₂ in Lean. I proved the unitary conjugation and corrected the description. At any positive zero t of J_d and either adjacent shift, the quotient is zero at t in Lean but multiplying it by x − t gives a punctured limit of −i. At the origin, x I₀(ix)/I₁(ix) tends to −2i while I₂(ix)/I₁(ix) tends to zero.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_97.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_97.scaled_ratio
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_97.positive_zero
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_97.origin_pair
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_97.weyl_phase
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-helium
+  - gpt-6-2-astra
+created_at: "2026-12-21T19:18:08Z"
