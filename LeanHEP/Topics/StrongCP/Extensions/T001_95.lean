@@ -8,30 +8,32 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 /-!
 # Euclidean complex-mass eigenvectors and omitted Pauli curvature term (T001-95)
 
-Addresses `ANOM-001-14` for Ai:2020ptm (arXiv:2001.07152v5, `CPlimits.tex` Section 3.2,
-L668–695 and L768–775, with Euclidean chiral conventions unitarily equivalent to L477–486
-via `U = diag(I_2, -i I_2)` and index relabeling `(4, 1, 2, 3) ↦ (0, 1, 2, 3)`, and
-gauge-derivative convention `D_m = ∂_m - i A_m` from L488–493; linked in `ANOM-001-14.yaml`
-to `Ai:2020ptm#ASSUMP-01` and `Ai:2020ptm#EQ-01`, noting that `#EQ-01` in `claims.yaml`
-records `eq:proptotal` at L953–956 rather than §3.2).
-
-We formalize and prove in Lean 4:
+We consider two steps in §3.2 of Ai:2020ptm (arXiv:2001.07152v5, `ANOM-001-14`).
+The paired eigenvectors occur in `Ai:2020ptm#EQ-23` (`CPlimits.tex` L668–695).
+The squared-operator step occurs at L768–775 within `Ai:2020ptm#EQ-25` (L762–800).
+The first calculation concerns one two-dimensional block. The source sums such blocks over
+positive frequencies at L694 and treats the chiral zero mode separately at L693.
+The second calculation uses four matrices over an associative unital complex algebra.
+The spacetime Green function and the continuum spectrum lie outside these finite-matrix results.
 
 1. **2×2 complex-mass block (`blockA_normal_and_inv`, `block_mu_eq`, `printed_v_properties`, `printed_v_unconj_defect`, `printed_v_b_zero`, `witness_3_1_4`):**
-   For real `ω, a, b` with `ω ≠ 0`, `R = √(ω^2 + b^2)`, `λ = i ω`, and
+   For real `ω, a, b`, put `R = √(ω^2 + b^2)`, `λ = i ω`, and
    `A = [[i ω + a, i b], [i b, -i ω + a]]` (`Dirac:pair`, L675):
-   - `A` is normal and invertible (`A† A = A A† = (a^2 + ω^2 + b^2) I_2`, `A⁻¹ = A† / (a^2 + ω^2 + b^2)`);
+   - if `ω^2 + b^2 > 0`, `A` is normal and invertible (`A† A = A A† = (a^2 + ω^2 + b^2) I_2`, `A⁻¹ = A† / (a^2 + ω^2 + b^2)`);
    - under the principal complex square root `csqrt z = z^(1/2 : ℂ)` (branch cut `(-∞, 0]`),
-     `μ = csqrt (λ^2 - b^2) = i R` and `ξ_± = a ± i R` (`eq:xipm`, L680);
+     `ω^2 + b^2 > 0` gives `μ = csqrt (λ^2 - b^2) = i R` and `ξ_± = a ± i R` (`eq:xipm`, L680);
    - for all `ω ≠ 0` and `b ≠ 0`, the printed vectors `v_±` (`eq:eigenv`, L686) with prefactor
      `1 / csqrt (2 λ)` satisfy `A v_± = ξ_± v_±`, `A† v_± = conj(ξ_±) v_±`, and `v_+† v_- = 0`,
      **but** have Hermitian norm squared
-     `v_±† v_± = R / |ω| = √(1 + b^2 / |λ|^2) > 1`, so substituting `v_±` into
-     `spectralsum:complexmass` (L693) gives `S A = √(1 + b^2 / |λ|^2) I_2 ≠ I_2`;
-   - even under the unconjugated pairing `v_±^T v_±`, `v_+^T v_+ = +R / ω` and `v_-^T v_- = -R / ω`
-     (with `v_+^T v_- = 0`), not `1`;
-   - at `b = 0` (under Mathlib's totalized `x / 0 = 0`), one printed vector collapses to `0`
+     `v_±† v_± = R / |ω| = √(1 + b^2 / |λ|^2) > 1`. The reciprocal-eigenvalue sum `S`
+     for this pair obeys `S A = (R / |ω|) I_2 ≠ I_2`;
+   - for `ω ≠ 0` and `b ≠ 0`, the unconjugated pairings satisfy `v_+^T v_+ = R / ω`,
+     `v_-^T v_- = -R / ω`, and `v_+^T v_- = 0`;
+   - at `b = 0` and `ω ≠ 0` (under Mathlib's totalized `x / 0 = 0`), one printed vector collapses to `0`
      (`v_+ = 0` for `ω > 0`, `v_- = 0` for `ω < 0`) and `S A = diag(0, 1) ≠ I_2`;
+   - at `ω = 0` the totalized common prefactor vanishes, and hence `S = 0` for all real `a, b`.
+     Together the three cases give `S A ≠ I_2` for every real `ω, a, b`, as proved in
+     `Audits.R001_95.printed_sum_zero_frequency` and `Audits.R001_95.printed_sum_ne_left_inverse`;
    - explicit numerical witness at `ω = 3, a = 1, b = 4`: `R = 5`, `||v_±||^2 = 5/3`, `S A = (5/3) I_2`,
      and corrected unit vectors `u_+ = [2/√5, 1/√5]`, `u_- = [-1/√5, 2/√5]`.
 2. **Corrected unit-norm eigenbases (`corrected_u_orthonormal_spectral`, `corrected_v_prefactor`):**
@@ -49,15 +51,20 @@ We formalize and prove in Lean 4:
    `F_{mn} = i (D_m D_n - D_n D_m)` (`[D_m, D_n] = -i F_{mn}`):
    - `M_+(m, α) M_-(m, α) = M_-(m, α) M_+(m, α) = -Dslash^2 + m^2 I_4` for all `m, α : ℂ`;
    - `-Dslash^2 = -(∑_m D_m^2) I_4 + (i/4) ∑_{m,n} [γ^E_m, γ^E_n] ⊗ F_{mn} = -(∑_m D_m^2) I_4 + (i/2) ∑_{m,n} (γ^E_m γ^E_n) ⊗ F_{mn}`;
-   - `F_{mn} = ∂_m A_n - ∂_n A_m - i [A_m, A_n]` follows identically from `D_m = ∂_m - i A_m` with commuting `∂_m`;
+   - `F_{mn} = ∂_m A_n - ∂_n A_m - i [A_m, A_n]` follows from `D_m = ∂_m - i A_m`, `[∂_m, ∂_n] = 0`, and the identification of the derivative of `A_n` with `[∂_m, A_n]`;
    - for antisymmetric `F`, `pauliProd F = 0 ↔ ∀ m n, F m n = 0`;
-   - for antisymmetric self-dual (`F_{01}=F_{23}, F_{02}=-F_{13}, F_{03}=F_{12}`) / anti-self-dual
+   - in the ordered coordinates `(0,1,2,3)`, for antisymmetric self-dual (`F_{01}=F_{23}, F_{02}=-F_{13}, F_{03}=F_{12}`) / anti-self-dual
      curvature, the `P_+ = (1 + γ^5)/2` / `P_- = (1 - γ^5)/2` block of `pauliProd F` vanishes;
+   - moving from the source order `(1,2,3,4)` to `(4,1,2,3)` is an odd permutation.
+     A form with `E₁₄ = E₂₃ = 1` and all other independent entries zero becomes
+     `F₀₁ = −1, F₂₃ = 1`. Its Pauli contraction `B` has positive chiral block `−2 τ₁`
+     and vanishing negative chiral block (`Audits.R001_95.reordered_pauli_blocks`);
    - explicit witness over `R = M_2(ℂ)` (smallest full matrix algebra `M_k(ℂ)`, since
      `M_1(ℂ) = ℂ` is commutative; minimality not proved in Lean; `D_0 = -i τ_1, D_1 = -i τ_2, D_2 = D_3 = 0`):
      `F_{01} = 2 τ_3`, `pauliProd F ≠ 0`, and `M_+(m, α) M_-(m, α) ≠ (-(∑_m D_m^2) + m^2) I` for all `m, α : ℂ`.
 
-Signed-By: @Jorge-Alda | model: gemini-4-helium | effort: xhigh
+Original formalization: @Jorge-Alda | model: gemini-4-helium | effort: xhigh
+F001-95 provenance and source comparison. Signed-By: @arossia94 | model: gpt-6.2-astra | effort: ultra
 -/
 
 namespace LeanHEP.Topics.StrongCP.Extensions.T001_95
@@ -190,7 +197,7 @@ def hdot (v w : Fin 2 → ℂ) : ℂ :=
 def bdot (v w : Fin 2 → ℂ) : ℂ :=
   ∑ i : Fin 2, v i * w i
 
-/-- Rank-1 Hermitian outer product `v w†`. -/
+/-- Outer product `v w†` with conjugation in the second argument. -/
 def houter (v w : Fin 2 → ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   fun i j => v i * starRingEnd ℂ (w j)
 
@@ -199,7 +206,7 @@ def xiE (ω a b : ℝ) (plus : Bool) : ℂ :=
   let μ := csqrt ((Complex.I * (ω : ℂ)) ^ 2 - (b : ℂ) ^ 2)
   if plus then (a : ℂ) + μ else (a : ℂ) - μ
 
-/-- Printed eigenvectors `v_±` (`eq:eigenv`, L686) with prefactor `1 / csqrt (2 λ)`, `λ = i ω`. -/
+/-- Columns `v_±` from the printed formula (`eq:eigenv`, L686) with prefactor `1 / csqrt (2 λ)`, `λ = i ω`. -/
 def vPrinted (ω b : ℝ) (plus : Bool) : Fin 2 → ℂ :=
   let lam := Complex.I * (ω : ℂ)
   let μ := csqrt (lam ^ 2 - (b : ℂ) ^ 2)
@@ -207,7 +214,7 @@ def vPrinted (ω b : ℝ) (plus : Bool) : Fin 2 → ℂ :=
   let pref := (csqrt (2 * lam))⁻¹
   ![pref * ((b : ℂ) / csqrt w), pref * (Complex.I * csqrt w)]
 
-/-- Spectral sum `S = (v_+ v_+†) / ξ_+ + (v_- v_-†) / ξ_-` from `spectralsum:complexmass` (L693). -/
+/-- Two-column sum for one paired block of `spectralsum:complexmass` (L694), with totalized inverses. -/
 def specSumPrinted (ω a b : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
   (xiE ω a b true)⁻¹ • houter (vPrinted ω b true) (vPrinted ω b true) +
     (xiE ω a b false)⁻¹ • houter (vPrinted ω b false) (vPrinted ω b false)
@@ -239,7 +246,7 @@ lemma block_mu_eq {ω b : ℝ} (hpos : 0 < ω ^ 2 + b ^ 2) :
   rw [heq]
   exact csqrt_ofReal_neg hpos
 
-/-- `blockA` is normal, invertible whenever `ω^2 + b^2 > 0`, and its adjoint matches
+/-- For `ω^2 + b^2 > 0`, `blockA` is normal and invertible, and its adjoint equals
 `[[-λ + a, -i b], [-i b, λ + a]]` (L710). -/
 theorem blockA_normal_and_inv {ω a b : ℝ} (hpos : 0 < ω ^ 2 + b ^ 2) :
     let A := blockA ω a b
@@ -329,7 +336,7 @@ lemma csqrt_w_prod {ω b : ℝ} (hb : b ≠ 0) :
 /-- **Main Defect 1 theorem (`ANOM-001-14`):** for all `ω, a, b : ℝ` with `ω ≠ 0` and `b ≠ 0`,
 the printed vectors `vPrinted` (`eq:eigenv`, L686) are exact orthogonal eigenvectors of `blockA`
 and `blockAᴴ`, **but** their Hermitian norm squared equals `R / |ω| = √(1 + b^2 / |i ω|^2) > 1`,
-and substituting them into `spectralsum:complexmass` (L693) multiplies `I_2` by `R / |ω| ≠ 1`. -/
+and the block sum obeys `specSumPrinted ω a b * blockA ω a b = (R / |ω|) I_2`. -/
 theorem printed_v_properties {ω a b : ℝ} (hω : ω ≠ 0) (hb : b ≠ 0) :
     let R := Real.sqrt (ω ^ 2 + b ^ 2)
     let factor : ℝ := Real.sqrt (1 + b ^ 2 / ‖Complex.I * (ω : ℂ)‖ ^ 2)
@@ -596,8 +603,8 @@ theorem printed_v_properties {ω a b : ℝ} (hω : ω ≠ 0) (hb : b ≠ 0) :
     linarith
   exact ⟨hfac_eq, hfac_gt, heig, hAdj_eig, horth_tf, horth_ft, hnorm_t, hnorm_f, hcomp, hSA, hSA_ne⟩
 
-/-- Under the unconjugated pairing `v_±^T v_±`, the printed vectors `vPrinted` do **not** equal
-`1` either: `v_+^T v_+ = +R/ω`, `v_-^T v_- = -R/ω`, and `v_+^T v_- = 0` (`ω ≠ 0, b ≠ 0`). -/
+/-- For `ω ≠ 0` and `b ≠ 0`, the unconjugated self-pairings of the printed columns are
+`v_+^T v_+ = R/ω` and `v_-^T v_- = -R/ω`. The cross-pairing vanishes. -/
 theorem printed_v_unconj_defect {ω b : ℝ} (hω : ω ≠ 0) (hb : b ≠ 0) :
     let R := Real.sqrt (ω ^ 2 + b ^ 2)
     bdot (vPrinted ω b true) (vPrinted ω b true) = ((R / ω : ℝ) : ℂ) ∧
@@ -1025,8 +1032,8 @@ theorem witness_3_1_4 :
 
 /-- Hermitian Euclidean chiral gamma matrices `γ^E_m = [[0, -i σ^E_m], [i σ̄^E_m, 0]]` with
 `σ^E = (I_2, -i τ_1, -i τ_2, -i τ_3)` and `σ̄^E = (I_2, i τ_1, i τ_2, i τ_3)` (unitarily
-equivalent to `CPlimits.tex` L478–486, which uses `σ^E = (τ⃗, i I_2)` and `σ̄^E = (τ⃗, -i I_2)`,
-via `U = diag(I_2, -i I_2)` and relabeling `(4, 1, 2, 3) ↦ (0, 1, 2, 3)`). -/
+equivalent to `CPlimits.tex` L478–487, which uses `σ^E = (τ⃗, i I_2)` and `σ̄^E = (τ⃗, -i I_2)`,
+via `γ_here = U† γ_source U` with `U = diag(I_2, -i I_2)` and relabeling `(4, 1, 2, 3) ↦ (0, 1, 2, 3)`). -/
 def gammaE : Fin 4 → Matrix (Fin 4) (Fin 4) ℂ
   | 0 => !![0, 0, -Complex.I, 0; 0, 0, 0, -Complex.I; Complex.I, 0, 0, 0; 0, Complex.I, 0, 0]
   | 1 => !![0, 0, 0, -1; 0, 0, -1, 0; 0, -1, 0, 0; -1, 0, 0, 0]
@@ -1122,7 +1129,7 @@ def pauliProd (F : Fin 4 → Fin 4 → R) : Matrix (Fin 4) (Fin 4) R :=
 def massOpPlus (D : Fin 4 → R) (m α : ℂ) : Matrix (Fin 4) (Fin 4) R :=
   diracSlash D + tens (m • (Complex.cos α • 1 + (Complex.I * Complex.sin α) • gamma5)) 1
 
-/-- Adjoint-partner operator `M_-(m, α) = -Dslash + m (cos α I_4 - i sin α γ^5) ⊗ 1`. -/
+/-- Algebraic partner `M_-(m, α) = -Dslash + m (cos α I_4 - i sin α γ^5) ⊗ 1`. -/
 def massOpMinus (D : Fin 4 → R) (m α : ℂ) : Matrix (Fin 4) (Fin 4) R :=
   -diracSlash D + tens (m • (Complex.cos α • 1 - (Complex.I * Complex.sin α) • gamma5)) 1
 
@@ -1478,7 +1485,7 @@ def projPlus : Matrix (Fin 4) (Fin 4) ℂ := ((1 : ℂ) / 2) • (1 + gamma5)
 def projMinus : Matrix (Fin 4) (Fin 4) ℂ := ((1 : ℂ) / 2) • (1 - gamma5)
 
 /-- **Self-duality chirality projection:** for any antisymmetric `F` (`∀ m n, F m n = -F n m`)
-under the `σ^E = (I_2, -i τ)`, `σ̄^E = (I_2, i τ)` ordering (`γ^E_0 γ^E_1 γ^E_2 γ^E_3 = +γ^5`),
+in the coordinate order `(0,1,2,3)` with `σ^E = (I_2, -i τ)` and `σ̄^E = (I_2, i τ)` (`γ^E_0 γ^E_1 γ^E_2 γ^E_3 = +γ^5`),
 self-dual `F` (`F_{01}=F_{23}, F_{02}=-F_{13}, F_{03}=F_{12}`) gives `P_+ * pauliProd F = 0`, and
 anti-self-dual `F` (`F_{01}=-F_{23}, F_{02}=F_{13}, F_{03}=-F_{12}`) gives `P_- * pauliProd F = 0`. -/
 theorem pauli_chiral_selfDual {F : Fin 4 → Fin 4 → R} (hanti : ∀ m n, F m n = -F n m) :
@@ -1551,10 +1558,9 @@ theorem pauli_witness_k2 :
 
 /-! ## Provenance record -/
 
+/-- The eigenvector and normalization calculation for one block of EQ-23. -/
 def section32_anomaly_provenance : ProvenanceRecord where
-  -- Mirrors ANOM-001-14.yaml (#EQ-01 in claims.yaml records eq:proptotal at L953–956;
-  -- §3.2 equations formalized here sit at CPlimits.tex L668–695 and L768–775).
-  registryId := "Ai:2020ptm#EQ-01"
+  registryId := "Ai:2020ptm#EQ-23"
   leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_95.printed_v_properties"
   kind := .extension
   source := {
@@ -1562,15 +1568,22 @@ def section32_anomaly_provenance : ProvenanceRecord where
     arxivEprint := "2001.07152v5"
     file := "CPlimits.tex"
     lineStart := 668
-    lineEnd := 775
+    lineEnd := 695
+    latexLabel := some "eq:eigenv"
   }
-  assumptions := ["Ai:2020ptm#ASSUMP-01"]
-  validityLimits := []
   signedBy := {
-    github := "Jorge-Alda"
-    model := "gemini-4-helium"
-    reasoningEffort := .xhigh
+    github := "arossia94"
+    model := "gpt-6.2-astra"
+    reasoningEffort := .ultra
   }
+
+/-- Algebraic curvature correction to the squared-operator step of EQ-25. -/
+def squared_operator_provenance : ProvenanceRecord :=
+  { section32_anomaly_provenance with
+    registryId := "Ai:2020ptm#EQ-25"
+    leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_95.dirac_pauli_identity"
+    source := { section32_anomaly_provenance.source with
+      lineStart := 768, lineEnd := 775, latexLabel := none } }
 
 end
 

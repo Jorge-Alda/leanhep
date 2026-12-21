@@ -1935,11 +1935,15 @@ items:
       latex_label: "eq:eigenv"
       snippet_sha256: d70cfe67dd69e800b9e57f421e280396bdd443b41d27e4d0e70d0ec9cdb8eb19
     latex_verbatim: "\\begin{align}\n\t\\label{Dirac:pair}\n\t\\scriptstyle\n\t\\begin{pmatrix}\n\t\t\\slashed{D}^\\E+m_{\\rm R} + \\ic \\gamma^5 m_{\\rm I} & 0 \\\\\n\t\t0 & \\slashed{D}^\\E+m_{\\rm R} + \\ic \\gamma^5 m_{\\rm I}\n\t\\end{pmatrix}\n\t\\left(\\begin{array}{c}\\hat\\psi^\\E_\\lambda\\\\\\gamma^5\\hat\\psi^\\E_\\lambda\\end{array}\\right)\t= \\left(\\begin{array}{cc}\\lambda^\\E+m_{\\rm R} & \\ic  m_{\\rm I}\\\\ \\ic m_{\\rm I} & -\\lambda^\\E+m_{\\rm R} \\end{array}\\right) \\left(\\begin{array}{c}\\hat\\psi^\\E_\\lambda \\\\ \\gamma^5\\hat\\psi^\\E_\\lambda\\end{array}\\right)\\,.\n\\end{align}}\n\nThe eigenvalues of this matrix are\n\\begin{align}\\label{eq:xipm}\n\\xi^\\E_\\pm(\\lambda^\\E)=m_{\\rm R}\\pm\\sqrt{(\\lambda^\\E)^2-m_{\\rm I}^2}\\\n\\end{align}\nand the normalized eigenvectors are\n\\begin{align}\n\\label{eq:eigenv}\n\\psi^\\E_{\\xi\\pm}=\n\\frac{1}{\\sqrt{2\\lambda^\\E}}\\left(\\frac{m_{\\rm I}}{\\sqrt{\\lambda^\\E\\mp\\sqrt{(\\lambda^\\E)^2-m_{\\rm I}^2}}}\\hat\\psi^\\E_\\lambda+{\\rm i}\\sqrt{\\lambda^\\E\\mp\\sqrt{(\\lambda^\\E)^2-m_{\\rm I}^2}}\\gamma^5\\hat\\psi^\\E_\\lambda\\right)\\,.\n\\end{align}\nThe spinors $\\psi^\\E_{\\xi\\pm}$\nare pairwise orthogonal, which can be checked explicitly when making use of the fact that $\\slashed D^\\E$ is anti-Hermitian such that $\\lambda^\\E$ is purely imaginary. Since the zero mode  is chiral, it is still an eigenfunction $\\psi^\\E_0\\equiv\\hat\\psi^\\E_0$ for the Dirac operator when a complex mass is added.\nAltogether, we still have an orthonormal system such that the Green's function in the $\\eta=-1$ instanton background is given by\n\\begin{align}\n\\label{spectralsum:complexmass}\nS^\\E(x^\\E,x^{\\E \\prime})=\\frac{\\psi^\\E_0(x){\\psi^{\\E \\dagger}_0}(x^{\\E\\prime})}{m {\\rm e}^{-{\\rm i}\\alpha}}\n+\\SumInt\\limits_{\\lambda^\\E/{\\rm i}>0}\\sum\\limits_\\pm\\frac{\\psi^\\E_{\\xi\\pm}(x^\\E){\\psi^{\\E\\dagger}_{\\xi\\pm}}(x^{\\E \\prime})}{\\xi^\\E_{\\pm}}\\,.\n\\end{align}"
-    mathematical_summary: "Writes the complex-mass Euclidean Dirac operator in the (hat psi^E_lambda, gamma^5 hat psi^E_lambda) basis with eigenvalues xi^E_pm = m_R pm sqrt((lambda^E)^2 - m_I^2), eigenvectors psi^E_{xi pm} with prefactor 1/sqrt(2 lambda^E), and the eta = -1 spectral sum S^E(x,x')."
+    mathematical_summary: "Writes the complex-mass Euclidean Dirac operator in the (hat psi^E_lambda, gamma^5 hat psi^E_lambda) basis with eigenvalues xi^E_pm = m_R pm sqrt((lambda^E)^2 - m_I^2), eigenvectors psi^E_{xi pm} with prefactor 1/sqrt(2 lambda^E), and the eta = -1 spectral sum S^E(x,x'). For one paired block with nonzero frequency and nonzero imaginary mass, Lean proves the eigenvector equations and the squared norm factor. The full Green function includes a separate zero mode and a sum over positive frequencies."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_95.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_95.printed_v_properties
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_95.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_95.printed_sum_ne_left_inverse
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
@@ -2057,11 +2061,17 @@ items:
       \label{eq:Euccontinuum}
        \xi^\E_{\pm\{k^\E\}}=m_{\rm R}\pm\ic\sqrt{k_mk_m+m^2_{\rm I}}\,.
       \end{align}
-    mathematical_summary: "Applies (slashed D^E + m e^{i alpha gamma^5})(-slashed D^E + m e^{-i alpha gamma^5}) to psi^E_xi to write |xi^E|^2 psi^E_xi = (-(partial_m - i A^E_m)^2 + m^2) psi^E_xi, deduces |xi^E_{k^E}|^2 = m^2 + k_m k_m from plane-wave asymptotics at x_4 -> -infty, and states xi^E_{pm {k^E}} = m_R pm i sqrt(k_m k_m + m_I^2)."
+    mathematical_summary: "Applies (slashed D^E + m e^{i alpha gamma^5})(-slashed D^E + m e^{-i alpha gamma^5}) to psi^E_xi to write |xi^E|^2 psi^E_xi = (-(partial_m - i A^E_m)^2 + m^2) psi^E_xi, deduces |xi^E_{k^E}|^2 = m^2 + k_m k_m from plane-wave asymptotics at x_4 -> -infty, and states xi^E_{pm {k^E}} = m_R pm i sqrt(k_m k_m + m_I^2). The linked finite-matrix identities exhibit the curvature contribution to the squared operator. The continuum eigenvalue statement remains at the extraction stage."
     assumptions: []
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_95.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_95.dirac_pauli_identity
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_95.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_95.pauli_witness_k2
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_95.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_95.reordered_pauli_blocks
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
