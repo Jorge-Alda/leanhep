@@ -1,0 +1,25 @@
+id: R001-106
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-106
+excluded_reviewers:
+  - philip-soerensen-physics
+excluded_models:
+  - gpt-6-3-astra
+title: "Blind adversarial review of `T001-106` (Test the rotated-contour Dirac matrices, theta-adjoint pairing and propagator continuation in finite-dimensional mode models (Ai:2020ptm#DEF-05, #EQ-21, #EQ-26, #EQ-27, #ASSUMP-10))"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 569
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-106.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R001_106.lean
+instructions: |-
+  Independent blind adversarial audit of `T001-106` (`track: extension`).
+  Excluded original author(s): @philip-soerensen-physics.
+  Excluded exact model(s): gpt-6-3-astra (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-106 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R001-106 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R001_106.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R001-106 --verdict <certified|fault_found> ...`.
