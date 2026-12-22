@@ -1,0 +1,14 @@
+id: T001-106
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Test the rotated-contour Dirac matrices, theta-adjoint pairing and propagator continuation in finite-dimensional mode models (Ai:2020ptm#DEF-05, #EQ-21, #EQ-26, #EQ-27, #ASSUMP-10)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-95
+  - T001-97
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+instructions: CPlimits.tex L545-562, L812-884. Here v is the contour angle, distinct from the vacuum angle. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only the neutral formulas, before consulting registry notes, anomaly notes or audit reports. (1) Compute the anticommutators of the rotated matrices at L816-819 for real v and compare with the metric at L822. (2) Verify the operator map at L812-814 at v = 0 and v = pi/2 on symbols, treating the coordinate substitution, derivatives and gauge-field components explicitly and fixing upper and lower index placement. (3) For Gaussian-times-polynomial modes in one time variable, define the adjoint at L843-854 by holomorphic continuation. Determine for which v the rotated integrals converge, whether the pairing is independent of v there, and what happens at the ends of that range. Include the principal square root. (4) For a finite family of continued modes with nonzero eigenvalues, determine the inverse on their span and its prefactor relative to the Euclidean inverse, and compare with L876-882. (5) Compare the continuum eigenvalue continuation at L832-835 with the free 2x2 block of T001_95, tracking the rotated momentum and any square-root branch point. State the decay or analyticity assumptions needed in place of ASSUMP-10. General gauge backgrounds, completeness of continuum modes and pole prescriptions are outside the task. Include source-linked ProvenanceRecords, sorry-free proofs and links in claims.yaml with honest statuses.
