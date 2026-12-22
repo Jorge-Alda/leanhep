@@ -66,7 +66,7 @@ items:
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:07Z"
-    notes: "Exact factorization requires h(x,x') independent of scale rho and gauge orientation; averaging discards correlations between h(x,x') and the collective-coordinate weight J*Theta*varpi*exp(-S_E)."
+    notes: "The average is a model input. With finite nonzero integration volume and integrable products, replacing h by its unweighted mean hbar in the integral of h W is exact precisely if the integral of (h - hbar) W vanishes, entry by entry. Constant h suffices, as does a constant weight W even for nonconstant h. A general collective-coordinate weight can correlate with h. T001-102 assumes the sums after this approximation."
   - id: "Ai:2020ptm#ASSUMP-03"
     kind: assumption
     title: "Boundary conditions at infinity dictate taking VT -> infty before summing Delta n"
@@ -128,7 +128,7 @@ items:
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:08Z"
-    notes: "Blind math audit findings: (1) Without the regulator on the pure imaginary axis z = ix, I_{Delta n +/- 1}(ix)/I_{Delta n}(ix) oscillates with infinitely many poles and does not converge; (2) reversing the Stokes-line regulator to exp(+i0^+) (Re z < 0) flips I_{Delta n +/- 1}/I_{Delta n} -> -1 and reverses the sign of the instanton correction in Eq. (correlation:effective); (3) the exact zero locus of S_N(phi) = sum_{|k|<=N} (-1)^k exp(i k phi) is phi/pi = p/q in lowest terms with BOTH p and q odd and q >= 3 (occurring at every N with q | (2N+1)), where taking VT -> infty directly yields an O(1/z) jump +(2 kappa hbar / m) cot(phi/2) gamma^5 exp(-i alpha gamma^5) and causes lim_{N->infty} to diverge."
+    notes: "At fixed N the paper takes the volume limit at a generic angle and then approaches the exceptional angle. In the scalar model let s = alpha + theta, q = -exp(i s), D_N(q) = sum_{d=-N}^N q^d and z = 2 i kappa x exp(-i eps), with kappa > 0, m != 0, fixed 0 < eps < pi and x -> +infinity. For s/pi = p/r in lowest terms with r positive, D_N(q) vanishes exactly when p and r are odd, r >= 3 and r divides 2N+1. Irrational s/pi gives no zeros. At such a zero the order 1/z terms in both normalized Bessel sums give a finite change of the ratio, +(2 kappa h/m) cot(s/2) gamma^5 exp(-i alpha gamma^5). With h != 0 the fixed-angle outer limit then fails in the nontrivial Hausdorff model. With h = 0 every inner limit is S. Reversing the regulator changes the effective twist to -q. For h != 0 in this nontrivial model, a simple sign reversal of the h term relative to the regular formula requires D_N(-q) != 0. See EQ-04 and R001-102. No massless limit or simultaneous removal of the regulator follows."
   - id: "Ai:2020ptm#ASSUMP-05"
     kind: assumption
     title: Subvolume path-integral factorization and additive integer winding numbers
@@ -315,7 +315,7 @@ items:
       I_n(x)\sim\frac{{\rm e}^{x}}{\sqrt{2\pi x}}\quad\text{for}\quad|x|\to\infty\quad\text{and}\quad |{\rm arg}(x)|<\frac{\pi}{2}\,,
       \end{align}
       and we can apply the same arguments as in Section~\ref{sec:fermi:corr}. (Recall that the time interval is to be understood as $Te^{-\ic 0^+}$, so that we can apply the asymptotic expansion of Eq.~\eqref{eq:In_asymp}.)
-    mathematical_summary: "I_n(x) ~ exp(x)/sqrt(2 pi x) holds for fixed integer n as |x| -> infty strictly inside the open right half-plane |arg(x)| < pi/2, enforced in Minkowski space by T -> T exp(-i0^+)."
+    mathematical_summary: "For fixed integer n and x tending to infinity along a fixed ray |arg(x)| < pi/2, L1532-1535 uses I_n(x) ~ exp(x)/sqrt(2 pi x) with the principal square root. In the regulated application the rotation angle is fixed during the volume limit."
     assumptions: []
     validity_limits: []
     formalization_status: extracted
@@ -327,7 +327,7 @@ items:
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:29Z"
-    notes: "Blind audit confirms that on the Stokes line arg(x) = +/- pi/2 (real Minkowski T without regulator), I_n(ix) = i^n J_n(x) oscillates and has infinitely many zeros; the asymptotic is also NOT uniform in n (breaks down for |n| >= sqrt(|x|)). T001-101: besselIC_ratio_stokes_no_limit concerns the excluded boundary. For every integer d and s = 1 or -1, I_{d+s}(i x)/I_d(i x) has no finite limit as x -> +infinity and its modulus does not tend to infinity. At -i x there is no finite limit. The sector |arg(x)| < pi/2 is not a hypothesis of this declaration, so the status stays extracted."
+    notes: "The approximation is for fixed order and an interior ray. It supplies no estimate uniform up to the imaginary axis or over growing orders. T001-97 besselIC_ratio_stokes_no_limit treats the excluded boundary. For integer d and s = 1 or -1, I_{d+s}(i x)/I_d(i x) has no finite limit as x -> +infinity and its modulus does not tend to infinity. At -i x there is no finite limit either. This boundary result does not assume the printed interior asymptotic, which remains extracted."
   - id: "Ai:2020ptm#LIMIT-03"
     kind: validity_limit
     title: Large finite subvolume approximation neglecting boundary-straddling fluctuations
@@ -684,7 +684,7 @@ items:
       \bar h(x,x^\prime) m^{-1} {\rm e}^{-{\rm i}\alpha\gamma^5}\,.
       \label{correlation:effective}
       \end{aligned}\end{align}
-    mathematical_summary: "lim_{N->infty} lim_{VT->infty} (sum_{Delta n=-N}^{N} <psi(x) psibar(x')>_{Delta n}) / (sum_{Delta n=-N}^{N} Z_{Delta n}) = i S_{0inst}(x,x') + i kappa hbar(x,x') m^{-1} exp(-i alpha gamma^5)."
+    mathematical_summary: "With m != 0, kappa > 0 and fixed 0 < eps < pi, rotate VT to X exp(-i eps) in both sums, keeping i kappa fixed. At each cutoff take X -> +infinity at generic theta, then approach the desired theta at fixed alpha as prescribed at L1221-1223. The subsequent N -> infinity limit gives i S_0inst(x,x') + i kappa hbar(x,x') m^{-1} exp(-i alpha gamma^5). For nonzero h in the scalar model, holding an exceptional angle fixed throughout can prevent the outer limit."
     assumptions:
       - "Ai:2020ptm#ASSUMP-01"
       - "Ai:2020ptm#ASSUMP-02"
@@ -713,12 +713,22 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.generic_angle_prescription
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_97.besselIC_ratio_minkowski_regulator
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_102.third_root
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_102.neighboring_cutoffs
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_102.no_outer_limit
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_102.reversed_sum
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_102.reversed_example
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:56Z"
-    notes: "Blind math audit confirms: requires projector convention gamma^5 = P_R - P_L (so exp(-i alpha gamma^5) = exp(i alpha) P_L + exp(-i alpha) P_R), requires z = 2 i kappa VT exp(-i epsilon) with kappa > 0 and sin(epsilon) > 0 (reversing to exp(+i epsilon) flips the +i kappa term to -i kappa at cutoffs where sum_{|d|<=N} exp(i d (alpha+theta)) != 0), and, for hbar != 0, requires alpha + theta not of the form pi p/q with p, q odd and q not dividing p (otherwise S_N(alpha+theta) = sum_{|d|<=N} (-1)^d exp(i d (alpha+theta)) = 0 for every N with q | (2N+1); at these cutoffs the O(1/z) Bessel corrections shift the infinite-volume limit by the finite amount +(2 kappa hbar / m) cot((alpha+theta)/2) gamma^5 exp(-i alpha gamma^5), and lim_{N->infty} does not exist). T001-102 (Lean, complex coefficients h and S for hbar and i S_0inst, m != 0 where the limits are compared): for V = x exp(-i eps) in numerator and denominator with fixed 0 < eps < pi, kappa > 0 and x -> infinity, the denominator is eventually nonzero at every cutoff N and every angle, and the ratio has a finite limit. The limit is the stated value if sum_{|d|<=N} (-1)^d exp(i d (alpha+theta)) != 0. If the sum vanishes, the P_L and P_R coefficients of the h term are multiplied by 1 + 2c and 1 - 2c with c = i cot((alpha+theta)/2), and the limit differs from the stated value when h != 0. For h != 0 the limit N -> infinity exists exactly when alpha + theta is not pi p/r with p, r odd and r not dividing p. For h = 0 every fixed-cutoff limit is S. The prescription at L1219-1224 (at fixed cutoff, volume limit at general angle, then theta' -> theta at fixed alpha) gives the stated value at every angle. The same holds for real positive argument, with i kappa replaced by kappa. T001-101: besselIC_ratio_minkowski_regulator covers one step. For kappa > 0, fixed 0 < eps < pi, integer d and s = 1 or -1, the ratio I_{d+s}/I_d at 2 i kappa x exp(-i eps) tends to 1 as x -> +infinity, and at 2 i kappa x exp(+i eps) it tends to -1. It contains no sector sum, correlator or limit in N."
+    notes: "T001-102 takes h and S as complex coefficients for hbar and i S_0inst. Write y = i kappa, s = alpha + theta and q = -exp(i s). In a nontrivial Hausdorff complex algebra with continuous addition and scalar multiplication, take g5 squared equal to one, P_L = (1-g5)/2 and P_R = (1+g5)/2. At every fixed N and angle, the exact denominator is eventually nonzero on the regulated ray. If D_N = sum_{d=-N}^N q^d is nonzero, the limit is S + (h y/m) exp(-i alpha g5). At D_N = 0 the P_L and P_R coefficients of the h term acquire factors 1 + 2c and 1 - 2c with c = (1-q)/(1+q) = i cot(s/2). The shift in these factors survives division and changes the limit when h and m are nonzero. For h != 0 and m != 0, the outer limit exists exactly when s is outside the set pi p/r with p and r odd, r positive and r not dividing p. For h = 0 every fixed-cutoff limit is S. The same classification holds for y = kappa > 0 and V = x real. T001-97 besselIC_ratio_minkowski_regulator gives limits +1 and -1 for adjacent single-order ratios on opposite regulated rays. R001-102 reversed_sum shows why a weighted window on the reversed ray needs a new cancellation test with -q. At s = -2pi/3 and N = 1 that test gives zero, and the shifted ratio for shift +1 does not tend to -1. The punctured angle prescription and the fixed-angle test are distinct."
   - id: "Ai:2020ptm#EQ-05"
     kind: equation
     title: Exchanged-limit (sum-first) fermion correlator and partition function
@@ -752,7 +762,7 @@ items:
       \rm e}^{-\ic (\bar n-n)(\alpha+\theta)}={
       \rm e}^{-2\ic\kappa VT \cos(\alpha+\theta)}.
       \end{align}
-    mathematical_summary: "Summing freely over all n, nbar >= 0 before VT -> infty yields numerator [ -(exp(-i theta) P_L + exp(i theta) P_R) (i kappa / m) hbar(x,x') + i S_{0inst}(x,x') ] exp(-2 i kappa VT cos(alpha + theta)) and Z = exp(-2 i kappa VT cos(alpha + theta)), giving normalized ratio i S_{0inst}(x,x') - (i kappa / m) hbar(x,x') exp(i theta gamma^5)."
+    mathematical_summary: "For m != 0 and VT != 0, summing freely over all n, nbar >= 0 before VT -> infty yields numerator [ -(exp(-i theta) P_L + exp(i theta) P_R) (i kappa / m) hbar(x,x') + i S_{0inst}(x,x') ] exp(-2 i kappa VT cos(alpha + theta)) and Z = exp(-2 i kappa VT cos(alpha + theta)), giving normalized ratio i S_{0inst}(x,x') - (i kappa / m) hbar(x,x') exp(i theta gamma^5)."
     assumptions:
       - "Ai:2020ptm#ASSUMP-01"
       - "Ai:2020ptm#ASSUMP-02"
@@ -772,12 +782,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.tendsto_normCorr_cutoff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.orders_agree_iff
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_102.orders_at_zero
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:56Z"
-    notes: "Blind math audit verifies all signs and factors exactly; unlike EQ-04, the normalized ratio is independent of VT > 0 and needs no regulator. The sign flip relative to EQ-04 arises because shifting Delta n -> Delta n +/- 1 in the unrestricted sum pulls out (-exp(i(alpha+theta)))^{-/+ 1}. T001-102 (Lean, complex coefficients h and S for hbar and i S_0inst): both displayed double sums are proved for complex i kappa -> y and VT -> V, the correlator sum for V != 0 and m != 0. At fixed y and V the normalized correlator with cutoff N tends to S - (h y/m) exp(i theta gamma^5) as N -> infinity. For h, y, m != 0 this equals the EQ-04 value exactly when exp(i(alpha+theta)) = -1. The Dirac structure of i S_0inst is not modelled."
+    notes: "T001-102 assumes the instanton-gas sums with complex h and S for hbar and i S_0inst. For complex y and V the partition sum is exp(-2 y V cos(alpha+theta)), which never vanishes. The double correlator sum requires V != 0 and m != 0. Summing over all sectors first gives S - (h y/m) exp(i theta g5), independent of V. Shifting order by +1 or -1 contributes q^{-1} or q respectively, q = -exp(i(alpha+theta)). In a nontrivial complex algebra with g5 squared equal to one and h, y, m nonzero, this agrees with the regular volume-first value exactly when exp(i(alpha+theta)) = -1. At alpha = theta = 0, h = y = m = 1 and S = 0, R001-102 gives opposite signs for the two orders. The full Dirac structure of i S_0inst is outside this model."
   - id: "Ai:2020ptm#EQ-06"
     kind: equation
     title: "Multi-flavour fixed-sector partition function Z_{Delta n}"
@@ -1543,7 +1555,7 @@ items:
       Here, the difference between the phase $-\theta$ and the phase $\alpha$ from
       a perturbative insertion of the mass $m$ in a fermion line would indicate
       a $CP$-odd phase that cannot be removed by a field redefinition.
-    mathematical_summary: "Taking VT -> infty before summing over topological sectors aligns the effective instanton operator L -> L - psibar Gamma exp(i alpha gamma^5) psi with the Dirac mass phase alpha (removable by a chiral rotation, hence no strong CP violation), whereas summing first gives L -> L + psibar Gamma exp(-i theta gamma^5) psi with an unremovable CP-odd phase alpha + theta."
+    mathematical_summary: "The paper associates the generic-angle volume-first prescription with L -> L - psibar Gamma exp(i alpha gamma^5) psi and infers absence of CP violation from phase alignment. For the sum-first result it proposes L -> L + psibar Gamma exp(-i theta gamma^5) psi. In the conditional two-channel model a common rotation removes the latter relative phase precisely for alpha + theta in pi Z when both coefficients are nonzero. The physical inference is the paper's."
     assumptions:
       - "Ai:2020ptm#ASSUMP-01"
       - "Ai:2020ptm#ASSUMP-02"
@@ -1564,12 +1576,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.common_rotation_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.effective_mass_common_rotation_iff
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_102.exceptional_phase
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:49Z"
-    notes: "T001-102 (Lean, complex coefficients, both chiral projectors nonzero): here a rotation removes a phase if the rotated element is a complex multiple of the identity. With the volume limit first, at cutoffs where the leading phase sum is nonzero, one rotation removes the phases of the inverse mass and of the h term at every angle. For h, y, m != 0 (y for i kappa) no rotation removes both at cutoffs where that sum vanishes, and with all sectors summed first a common rotation exists exactly when alpha + theta is an integer multiple of pi. So the relative phase in the sum-first case is unremovable only for alpha + theta outside pi Z. The matching to an effective operator is a hypothesis (EffectiveOperatorMatching), and no statement about CP violation or observables is proved."
+    notes: "T001-102 assumes a complex algebra with g5 squared equal to one and both projectors nonzero. Removal means that each rotated element is a complex multiple of the identity. Take m != 0. At regular cutoffs the inverse mass and the volume-first h term have a common rotation for every angle. For h and y nonzero they have none at exceptional cutoffs. With all sectors first and h and y nonzero, they have a common rotation exactly when alpha + theta is an integer multiple of pi. For the mass-type operator the matching Meff = Gamma exp(i b g5) with complex Gamma != 0 is an explicit hypothesis. The common rotation criterion is alpha - b in pi Z. The paper discusses a real leading Gamma. The matching, CP violation and observable predictions are outside the proved results."
   - id: "Ai:2020ptm#CLAIM-02"
     kind: claim
     title: Cluster-decomposition and index-theorem derivation implies theta-independent chiral condensates

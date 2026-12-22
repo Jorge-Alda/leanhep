@@ -1,0 +1,89 @@
+review_task_id: R001-102
+reviewed_task_id: T001-102
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For \(d,\sigma\in\mathbb Z\), \(z,q\in\mathbb C\) and \(j,N\in\mathbb N\) including zero, write
+  \[
+   I_d(z)=\pi^{-1}\int_0^\pi e^{z\cos t}\cos(dt)\,dt,\quad
+   F_\sigma=\sum_{d=-N}^N q^d I_{d+\sigma}(z),\quad
+   M_j=\sum_{d=-N}^N d^j q^d,\quad D_N=M_0.
+  \]
+  Inverses at zero are zero and zeroth powers are one. We have \(I_d(-z)=(-1)^d I_d(z)\) and \(z(I_{d-1}-I_{d+1})=2dI_d\). Replacing \(\cos(dt)\) by \((1-\cos t)^2\) defines \(J\), with \(I_0-I_1=(I_0-I_2)/4+J/2\) and \(|J|\le16e^a/a^2\) for \(a=\Re z>0\).
+
+  Along \(z=Re^{i\phi}\), with fixed \(|\phi|<\pi/2\) and real \(R\to+\infty\), all indices and \(q\) fixed,
+  \[
+   z(I_d/I_0-1)\to-d^2/2,\qquad F_\sigma/I_0\to D_N.
+  \]
+  The case \(d=0\) forces \(I_0\ne0\) eventually. If \(D_N=0\), then \(zF_\sigma/I_0\to-(M_2+2\sigma M_1)/2\). For \(q\ne0\) in this case, \(q\ne-1\), \(M_2\ne0\) and \(M_1/M_2=t_q=(1-q)/(1+q)\). For every \(q\ne0\), eventually \(F_0\ne0\), and \(F_\sigma/F_0\) tends to \(1+2\sigma t_q\) when \(D_N=0\), otherwise to \(1\). Both \(D_0\) and \(D_N(0)\) equal one. For nonzero \(q\), the geometric sum vanishes precisely when \(q^{2N+1}=1\) and \(q\ne1\).
+
+  For complex \(w\), enumerate \(n,\ell\ge0\) integral with \(n-\ell=d\) by \(k=\min(n,\ell)\). The weights
+  \[
+   W_{n\ell}=\frac{w^{n+\ell}}{n!\ell!}=\frac{w^{|d|+2k}}{k!(|d|+k)!}
+  \]
+  sum to \(I_d(2w)\), including the complex embedding of real weights. Multiplying by \(\ell\) or \(n\) gives sums \(wI_{d+1}(2w)\) or \(wI_{d-1}(2w)\), respectively. For \(q\ne0\), \(\sum_{d\in\mathbb Z}q^dI_d(2w)=e^{w(q+q^{-1})}\).
+
+  The auxiliary series \(\sum_{n\ge0}u^n/n!\) and \(\sum_{n\ge0}nu^n/n!\) sum to \(e^u\) and \(ue^u\) for complex \(u\). Two summable complex families indexed by the naturals have a summable family of pairwise products with sum equal to the product of their sums.
+
+  Henceforth take \(h,S,y,V\in\mathbb C\), \(m,\alpha,\theta\in\mathbb R\), \(s=\alpha+\theta\), \(q=-e^{is}\), \(w=yV\), \(z=2w\), \(K=(h/m)y\). Thus \(q^d=(-1)^de^{ids}\), \(e^{i\alpha}/q=-e^{-i\theta}\) and \(e^{-i\alpha}q=-e^{i\theta}\). Put \(j=n+\ell\), \(A_{n\ell}=(-y)^j e^{i(n-\ell)s}/(n!\ell!)\). Then \(V^j A_{n\ell}=(wq)^n(w/q)^\ell/(n!\ell!)\) sums at fixed difference to \(Z_d=q^dI_d(z)\). Both the full double family and the integer family \(Z_d\) sum to \(E=e^{-2w\cos s}\ne0\). For real \(y,V\), \(Z_d\) is the even real kernel \(I_d(2yV)\) multiplied by \(e^{id(s+\pi)}\).
+
+  In any unital complex algebra choose \(g\), put \(P_\pm=(1\pm g)/2\), and write
+  \[
+   B(a,b)=aP_-+bP_+,\qquad U(b)=B(e^{ib},e^{-ib})=\cos b\,1-i\sin b\,g
+  \]
+  where the arguments of \(B\) are complex and the angle in \(U\) is real. \(B\) is linear, respects finite sums and sends \((a,a)\) to \(a\mathbf{1}\). For algebra-valued sums and limits below assume continuous addition and complex scalar multiplication unless otherwise specified. Define
+  \[
+   H_{n\ell}=A_{n\ell}\big[hV^{\max(j-1,0)}B(\ell e^{i\alpha}/m,n e^{-i\alpha}/m)+SV^j\mathbf{1}\big],
+  \]
+  \[
+   C_d=q^d\big[K B(e^{i\alpha}I_{d+1},e^{-i\alpha}I_{d-1})+SI_d\mathbf{1}\big].
+  \]
+  For \(V,m\ne0\), \(H\) sums at fixed difference to \(C_d\) and over all pairs to \(ET\), where \(T=S\mathbf{1}-KU(-\theta)\). The integer family \(C_d\) sums to \(ET\) for arbitrary \(V,m\). These sums use convergence over finite subsets.
+
+  Put \(Z_N^*=\sum_{|d|\le N}Z_d=F_0\) and \(X_N=(Z_N^*)^{-1}\sum_{|d|\le N} C_d\). When \(F_0\ne0\),
+  \[
+   X_N=S\mathbf{1}+K B(e^{i\alpha}F_1/F_0,e^{-i\alpha}F_{-1}/F_0).
+  \]
+  At a finite zero of \(F_0\) the definition returns zero. At fixed \(V\), \(X_N\to T\) as \(N\to\infty\), with eventual nonvanishing of the denominator following from \(Z_N^*\to E\ne0\). The resulting \(T\) is independent of \(V\).
+
+  For the other order of limits fix \(N,h,S,y,m,\alpha,\theta,g\) and let real \(x\to+\infty\) with \(2yV(x)=\rho(x)e^{i\phi}\) for every \(x\), real \(\rho(x)\to+\infty\) and fixed \(|\phi|<\pi/2\). This forces \(y\ne0\). Eventually \(Z_N^*\ne0\) and \(X_N\to L_N\), where
+  \[
+   A=S\mathbf{1}+KU(\alpha),\qquad
+   B_*=S\mathbf{1}+KB((1+2t_q)e^{i\alpha},(1-2t_q)e^{-i\alpha}).
+  \]
+  Here \(L_N=B_*\) if \(D_N=0\) and \(L_N=A\) otherwise. Explicit specializations are \(y=\kappa,V=x\) and \(y=i\kappa,V=xe^{-i\varepsilon}\) for \(\kappa>0\) and fixed \(0<\varepsilon<\pi\). The boundary rays and simultaneous limits are outside these statements. For fixed \(N\), in any topology, as \(\theta'\to\theta\) through distinct angles, eventually \(D_N\ne0\) and \(L_N\to A\). If any of \(h,y,m\) vanishes, \(K=0\) and all three expressions \(A,B_*,T\) equal \(S\mathbf{1}\).
+
+  Assume \(g^2=1\). The complementary idempotents \(P_-,P_+\) annihilate each other in both orders, and \(B\) multiplies coordinatewise. In a nontrivial algebra changing both coordinates changes its value. Thus for \(h,y,m\ne0\), \(T=A\) exactly when \(e^{is}=-1\), and \(B_*\ne A\) whenever some \(D_N=0\). For any nonzero \(q\), a zero of \(D_N(q)\) recurs at \(N+k(2N+1)\) for every natural \(k\), followed immediately by a nonzero value. For \(q=-e^{is}\) such a zero exists exactly for \(s=\pi p/r\) with odd integer \(p\), odd natural \(r\) and \(r\nmid p\), including \(s=\pi/3\). Consequently in any Hausdorff topology under these nondegeneracy assumptions the sequence \(L_N\) converges exactly when every \(D_N\ne0\), necessarily to \(A\).
+
+  For \(g^2=1\) and \(m\ne0\), \(mU(-\alpha)\) times \(m^{-1}U(\alpha)\) equals one. For the following scalar criteria retain \(g^2=1\) and require both idempotents nonzero, realized by \(g=(-1,1)\) in \(\mathbb C^2\). Then \(B\) is injective and scalar exactly on equal coordinates. The map \(X\mapsto U(u)XU(u)\) multiplies coordinates by \(e^{2iu},e^{-2iu}\). Some common real \(u\) makes \(cU(\alpha)\), \(c\ne0\), and \(B(a,b)\) scalar exactly when \(ae^{-i\alpha}=be^{i\alpha}\). Scalar means a complex multiple of the identity, with separate multipliers allowed. Since \(e^{2iu}=1\) exactly for \(u\in\pi\mathbb Z\), for two nonzero multiples of \(U(b_1),U(b_2)\) this means \(b_1-b_2\in\pi\mathbb Z\). Equal angles allow arbitrary multipliers.
+
+  With \(m,h,y\ne0\), \(m^{-1}U(\alpha)\) admits a common such transformation with \(T-S\mathbf{1}\) exactly when \(s\in\pi\mathbb Z\), and never with \(B_*-S\mathbf{1}\) if some \(D_N=0\). For arbitrary real \(b\) and complex \(\Gamma\ne0\), impose the separate hypothesis \(M=\Gamma U(-b)\). Then for \(m\ne0\), independently of \(h,y\), \(mU(-\alpha)\) and \(M\) admit one exactly when \(\alpha-b\in\pi\mathbb Z\).
+stage1_sha256: d1525c3d5a81847fc9f9d0010985b329ad6db699456d79214e7322e800ae7565
+stage1_locked_at: "2026-12-22T13:12:25Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T13:12:26Z"
+edge_cases_tested: I checked the shifted orders d+1 and d−1, their opposite phases and the shared volume regulator. For g5 = (−1,1) both projectors are nonzero. On the N = 1 to 12 grid the leading phase sum at π/3 vanishes at 1, 4, 7 and 10. The scaled finite sums at argument 400 give shifted ratios near 0.9966 ± 3.4582 i at N = 10. I checked both signs at higher precision and distinguished eventual nonvanishing from finite zeros. At N = 1 and angle zero the real denominator I_0(z) − 2 I_1(z) has a numerical root near z = 1.15932. The reversed-ray test uses N = 1 and α+θ = −2π/3. At h = 0 the volume limits reduce to S. The double correlator derivation requires nonzero mass and volume. The fixed-ray proof excludes the imaginary axis and supplies no simultaneous limit.
+summary: I certify T001-102 within its scalar model. With h = m = κ = 1, S = α = θ = 0 and positive real volume, the volume-first and sum-first limits are +1 and −1 even though a common chiral rotation exists. At α = 0, θ = π/3 on the fixed regulated ray the leading phase sum vanishes at 3k+1, the exact denominator is eventually nonzero, and the next cutoff has a different volume limit. For these nonzero coefficients the fixed-angle outer limit fails. The generic-angle prescription is a separate limit. I corrected inherited wording about averaging, the finite jump from first-order terms, fixed rays and the modulo-π condition. The new witness shows why reversing the regulator requires testing the opposite twist. All five claims remain partially proved. Operator matching is assumed and no conclusion about CP observables follows from this test. The report supplies working-copy LaTeX while preserving the pinned source and signed records.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_102.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_102.channels
+  - LeanHEP.Topics.StrongCP.Audits.R001_102.regular_value
+  - LeanHEP.Topics.StrongCP.Audits.R001_102.regular_at_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_102.orders_at_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_102.third_root
+  - LeanHEP.Topics.StrongCP.Audits.R001_102.neighboring_cutoffs
+  - LeanHEP.Topics.StrongCP.Audits.R001_102.no_outer_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_102.exceptional_phase
+  - LeanHEP.Topics.StrongCP.Audits.R001_102.reversed_sum
+  - LeanHEP.Topics.StrongCP.Audits.R001_102.reversed_example
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-opus-5-6
+created_at: "2026-12-22T13:23:00Z"
