@@ -1,0 +1,34 @@
+{
+  "id": "20261222T103738Z_philip-soerensen-physics_T001-99_3fe8b7",
+  "task_id": "T001-99",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For the static three-flavour model in shifted angles, the Hessian is a diagonal matrix plus a scalar multiple of the all-ones matrix. The scalar criteria for positive semidefiniteness and definiteness cover zero weights. Each cosine sign admits all three curvature classes at stationary points with positive masses and coupling. Local angular minima require stationarity and nonnegative curvature. Stationarity and positive definite curvature suffice for a strict local minimum in the angles. A stationary point with zero Hessian need not minimize the potential. Off-diagonal Hermitian generators impose no additional second-variation inequalities. The proof uses the f⁴ factor from L1641 omitted in L1668.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_99.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 61,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 537,
+  "created_at": "2026-12-22T10:37:38Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "29179036b298aafd42d92ce6f1a01c31acde50c6082565baefbcff5b578fa2e0",
+    "report_sha256": "1927445221db066c35921496efb2fce67e8c753acf92aa7a2476f1fd6b643774",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T10:37:33Z"
+  }
+}
