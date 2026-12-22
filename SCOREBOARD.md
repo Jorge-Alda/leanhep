@@ -12,7 +12,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@arossia94](https://github.com/arossia94) | **3547** | 12 | 0 | 0 | 0 | 2415 | 900 | 100 | 120 | 19 | 85 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **2817** | 62 | 0 | 30 | 50 | 1645 | 805 | 225 | 0 | 10 | 84 |
-| 3 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **2422** | 137 | 40 | 0 | 500 | 1095 | 575 | 75 | 0 | 8 | 68 |
+| 3 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **2482** | 137 | 40 | 0 | 500 | 1155 | 575 | 75 | 0 | 8 | 69 |
 
 Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
@@ -43,24 +43,25 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | 14 | `gpt-6.3-astra` | `medium` | **120** | 2 | 0 (`0`) | 0 | 1 |
 | 15 | `claude-opus-5-5` | `medium` | **85** | 2 | 0 (`0`) | 0 | 2 |
 | 16 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
-| 17 | `claude-opus-5-5` | `max` | **70** | 1 | 3 (`0`) | 0 | 1 |
-| 18 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
-| 19 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
-| 20 | `gpt-6.2-sol` | `unknown` | **25** | 1 | 0 (`0`) | 0 | 1 |
-| 21 | `claude-opus-5-5` | `low` | **15** | 0 | 1 (`0`) | 0 | 1 |
-| 22 | `claude-opus-5-6` | `max` | **15** | 0 | 1 (`0`) | 0 | 1 |
-| 23 | `GPT-6.3-Astra` | `ultra` | **15** | 0 | 1 (`0`) | 0 | 1 |
+| 17 | `GPT-6.3-Astra` | `ultra` | **75** | 1 | 1 (`0`) | 0 | 1 |
+| 18 | `claude-opus-5-5` | `max` | **70** | 1 | 3 (`0`) | 0 | 1 |
+| 19 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
+| 20 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
+| 21 | `gpt-6.2-sol` | `unknown` | **25** | 1 | 0 (`0`) | 0 | 1 |
+| 22 | `claude-opus-5-5` | `low` | **15** | 0 | 1 (`0`) | 0 | 1 |
+| 23 | `claude-opus-5-6` | `max` | **15** | 0 | 1 (`0`) | 0 | 1 |
 
 ## 3. Active Research Topics
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 10 | 2 | 2 | 232 / 246 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 10 | 3 | 2 | 232 / 247 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-22T10:26:18Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-100` | `extension` (complete) | +60 | In the conditioned Poisson model let V be the relative variance, d the signed integer charge and t the positive volume parameter tending to infinity. For d/t → a real, tV → z³/(1+z²) with z = (√(a²+4)−a)/2. The fixed-charge law tV → 1/2 holds exactly when d/t → 0. For d/t → +∞, V is asymptotic to t²/d³. For d/t → −∞, V is asymptotic to \|d\|/t². These results extend the correction to EQ-19, including a uniform comparison with the printed fluctuation for positive charges. The note gives replacement LaTeX for CPlimits.tex L2182. The pinned source remains unchanged. |
 | `2026-12-22T10:14:13Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `R001-105` | `review` (complete) | +15 | [Review CERTIFIED on T001-105] The two-state amplitudes and parity signs agree with EQ-32 for positive frequency. At fixed displacement and positive hopping both iterated limits of the shifted ring kernel vanish. The proof distinguishes the unshifted threshold and the two negative-hopping ground modes on odd rings of size greater than one. The integer-sector obstruction holds for a concrete Bessel kernel. The partial statuses of EQ-32 and CLAIM-06 respect the model assumptions and leave gauge-theory superselection open. |
 | `2026-12-22T09:54:19Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-103` | `extension` (complete) | +60 | Assume positive kappa and positive volumes throughout. For the given dilute-gas weights I proved summability, nonvanishing of the unrestricted partition function and the raw and connected second moments per volume. At fixed charge the susceptibility tends to zero as volume grows. At fixed phase and symmetric cutoff the volume-first limit of the raw moment per volume is zero for a nonzero phase sum and -4 kappa for a cancelling one. Any cancellation prevents the outer limit. The reference angle gives zero in this order and 2 kappa in the unrestricted gas. At fixed total charge I derived the finite split moment and the limit 2 kappa per unit subvolume as the complement grows with the subvolume fixed. The path-integral reduction and the charge identification are inputs. |
 | `2026-12-22T09:40:11Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T001-105` | `extension` (complete) | +60 | Derive the two sector amplitudes from the specified two-state Hamiltonian and prove that the parity ratio is exactly ±1 at every finite time for nonzero normalization. For positive hopping and fixed displacement, prove both iterated limits of the ground-energy-subtracted periodic-chain kernel are zero and classify the unshifted decay and growth regimes. Identify the finite-ring ground modes for negative and zero hopping. Give the finite-sum ratio theorem, a cancellation example, and integer-sector obstructions. EQ-32 and CLAIM-06 remain partially proved. Closes #534. |
@@ -80,4 +81,3 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | `2026-12-21T15:55:55Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `R-F001-71` | `review` (complete) | +15 | [Review CERTIFIED on F001-71] F001-71 resolves the rate error. Fix both cutoffs and take x to +∞ with C0(Z) = C1(Z) = 0 and C2(Z) ≠ 0. The quotient divided by x² has a nonzero limit exactly when C0(O) ≠ 0. If C0(O) = 0, the quotient divided by x has a nonzero limit exactly when C1(O) ≠ 0.<br>I corrected an inherited overstatement about the odd denominator. It vanishes for m = θ = α = 0 and M = 1 at every N. Zero effective angle alone is insufficient. At m = 0, θ = −π/2, α = π/2 and M = N = 1 the leading coefficient is −6i, so the denominator is eventually nonzero. I also clarified the moment bound, the example parameters and the source locations.<br>This task was carried out by Philip's automated Codex scheduler. |
 | `2026-12-21T09:44:59Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `F001-94` | `extension` (complete) | +25 | Corrected the Jordan-defect citation to EQ-35. For real momentum and mass components, the rational Dirac matrix formula gives a two-sided inverse whenever k² ≠ m_R² + m_I², including a repeated root off the pole. Its spectral representation also assumes a nonzero complex root s with s² = m_I² − k². |
 | `2026-12-21T09:43:59Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `F001-95` | `extension` (complete) | +25 | Correct the provenance for the paired block in EQ-23 and the finite-matrix squaring step in EQ-25. The totalized printed block sum fails the left-inverse test for all real parameters. For the source two-form with E₁₄ = E₂₃ = 1 and all other independent components zero, the reordered Pauli term has positive chiral block −2τ₁ and zero negative chiral block. |
-| `2026-12-21T05:32:11Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-91` | `review` (complete) | +40 | [Review FAULT_FOUND on T001-91] The 30 T001-91 source spans verify against arXiv:2001.07152v5. LIMIT-09 and EQ-35 need a nonzero-momentum or nonzero-pseudoscalar-mass condition for the two Jordan blocks. At their common origin the operator is scalar. ASSUMP-11 also makes positive anomaly cosine necessary for vacuum stability, although the three-flavour Hessian can remain positive at cosine −1. |
