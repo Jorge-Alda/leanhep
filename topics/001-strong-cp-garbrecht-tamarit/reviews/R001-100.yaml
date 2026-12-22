@@ -1,0 +1,31 @@
+review_task_id: R001-100
+reviewed_task_id: T001-100
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "No unproved structure fields or axioms enter the stripped interface; all theorems depend only on the 12 upstream series/integral definitions (UpstreamFn_1..12) and standard Mathlib primitives. For all integer d and t > 0, Fn_1(d,t) > 0, 0 < Fn_2(d,t) < 1, Fn_2(d,t) < Fn_1(d,t)^2, exact shift and derivative laws hold (Thm_1..12), and t * UpstreamFn_10(d,t) = Fn_2(d,t) * Fn_1(d,t); for all integer d and t >= 1, |Fn_3(d,t)| <= 1/t (Thm_13..14). As t_n -> +infinity, t_n * UpstreamFn_10(d_n, t_n) -> Fn_5(a) whenever d_n/t_n -> a in R (Thm_23), with exact biconditionals t_n * UpstreamFn_10(d_n,t_n) -> 1/2 <-> sqrt(2 t_n) * UpstreamFn_11(d_n,t_n) -> 1 <-> d_n/t_n -> 0 (Thm_24, Thm_32), and asymmetric divergence laws (d_n^3 / t_n^2) * UpstreamFn_10(d_n,t_n) -> 1 for d_n/t_n -> +infinity (plus n^2 * UpstreamFn_11(n^2,n) -> 1, Thm_25, Thm_27) versus (t_n^2 / (-d_n)) * UpstreamFn_10(d_n,t_n) -> 1 for d_n/t_n -> -infinity (Thm_26). For d > 0 and t >= 4, t * UpstreamFn_10(d,t) <= 5/8 and UpstreamFn_11(d,t) <= sqrt(5/8) * sqrt(d/t) (Thm_28..29), and UpstreamFn_11(d_n,t_n)/sqrt(d_n/t_n) -> 0 whenever both t_n -> +infinity and d_n -> +infinity (Thm_31); for d <= 0 and t > 0, sqrt(d/t) = 0 < UpstreamFn_11(d,t) (Thm_30). Degenerate t <= 0 (where UpstreamFn_10 and Fn_1 collapse via a/0 = 0 or sign flips), 0 < t < 1 (for Fn_3), 0 < t < 4 (for the 5/8 bounds), fixed-t large-|d| limits, oscillating d_n/t_n ratios, and a != 0 converses are not covered."
+stage1_sha256: c2baf2c72e4e0a56653a28537344683a935c283bca908693bdb41106ccde956f
+stage1_locked_at: "2026-12-22T13:49:46Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T13:50:18Z"
+edge_cases_tested: "Tested exact rational finite slopes a = 3/2 (z = 1/2, profile = 1/10) and a = -3/2 (z = 2, profile = 8/5 > 5/8) along d = ±3n, t = 2n; negative quadratic superlinear scaling d = -n^2, t = n giving relStd(-n^2, n) -> 1; bounded positive charge d = 1, t = n giving relStd(1, n)/sqrt(1/n) -> 1/sqrt(2) != 0; threshold d = 1, t = 4 for printed_separation; nonpositive charge d <= 0 with t > 0 where Real.sqrt(d/t) = 0 < relStd d t; degenerate zero volume d = 0, t = 0 where meanInstanton 0 0 = 0 and relVar 0 0 = 0 via Lean's a/0 = 0; and prose/claims/ANOM-001-11 back-reconstruction against CPlimits.tex L2176–2183."
+summary: "T001-100 is certified for the conditioned Poisson model of EQ-19 (CPlimits.tex L2176–2183). With t = kappa Omega > 0 and signed integer charge d, the uniform relative error bound |err d t| <= 1/t for t >= 1, uniform positive-charge bounds for d > 0 and t >= 4, nonpositive-charge real-sqrt comparison for d <= 0 and t > 0, and (as t -> +infinity) the finite-slope limit t * relVar(d, t) -> z^3/(1 + z^2) with z = (sqrt(a^2 + 4) - a)/2 for d/t -> a in R, fixed-law biconditionals (t * relVar -> 1/2 and sqrt(2*t) * relStd -> 1 iff d/t -> 0), superlinear scalings (d^3/t^2 * relVar -> 1 for d/t -> +infinity; t^2/(-d) * relVar -> 1 for d/t -> -infinity), and quadratic-charge limit n^2 * relStd(n^2, n) -> 1 match their docstrings, claims.yaml (status partially_proved, noting L2185–2187 lies outside), and ANOM-001-11.md. The witness file R001_100.lean checks profile(3/2) = 1/10 and profile(-3/2) = 8/5 via d = ±3n, t = 2n (showing t * relVar eventually exceeds 5/8 along d = -3n, t = 2n, so 0 < d is required in printed_bound), verifies relStd(-n^2, n) -> 1, proves relStd(1, n)/sqrt(1/n) -> 1/sqrt(2) (showing d -> +infinity is required in printed_ratio_zero), checks d = 1, t = 4 non-vacuity, and confirms relVar 0 0 = 0 via Lean's a/0 = 0."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_100.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_100.profile_three_halves
+  - LeanHEP.Topics.StrongCP.Audits.R001_100.profile_neg_three_halves
+  - LeanHEP.Topics.StrongCP.Audits.R001_100.witness_positive_slope
+  - LeanHEP.Topics.StrongCP.Audits.R001_100.witness_negative_slope
+  - LeanHEP.Topics.StrongCP.Audits.R001_100.witness_neg_quadratic_charge
+  - LeanHEP.Topics.StrongCP.Audits.R001_100.witness_bounded_charge_printed_ratio
+  - LeanHEP.Topics.StrongCP.Audits.R001_100.witness_boundary_and_zero_volume
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: high
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-22T14:02:26Z"
