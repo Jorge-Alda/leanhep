@@ -721,19 +721,36 @@ items:
         declaration: LeanHEP.Topics.StrongCP.LatticeParity.reversal_forces_angle
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_77.lean
         declaration: LeanHEP.Topics.StrongCP.LatticeParity.independent_angles
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorBand.no_shift_sector
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorBand.hopping_eq_hopL
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorBand.hopping_selfAdjoint
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorBand.hopping_spectrum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorBand.no_eigenvector
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorBand.continuous_band
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorBand.flat_band
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorBand.ring_vs_line
     notes: >-
-      T001-66 computes the boundary term for the interval operator −d²/dx². Full Bloch
+      T001-66 computes the boundary term for −d²/dx² on [0,L] with L > 0. Full Bloch
       domains are mutually symmetric iff their phases agree, since cubic interpolation realizes
       arbitrary initial values and slopes. Distinct phases can coexist on restricted families
       with zero mixed trace pairing. This criterion tests symmetry only.
       T001-59 (LeanHEP/Topics/StrongCP/Extensions/T001_59.lean) studies a discrete analogue. A self-adjoint H
       and an inner-product-preserving U with HU = UH do not force a common phase. On ℂ², U = diag(1, −1)
       and H = diag(0, 1), where H has simple spectrum, give energy eigenstates with Bloch angles 0 and π, and
-      U is not scalar (distinct_bloch_angles). A common phase follows if a spanning family of U-eigenvectors
-      has a connected Hamiltonian graph (edge iff ⟪e i, H e j⟫ ≠ 0) (eq_smul_of_connected). It also follows
-      under irreducibility or restriction to one sector. Status stays extracted: the claim's functional
-      setting (gauge slice, ASSUMP-06/07, partial integration on 𝒜) is not formalized, and the result shows
-      that the inference needs a hypothesis beyond Hermiticity rather than proving it.
+      U is not scalar (distinct_bloch_angles). If U preserves inner products and HU = UH,
+      a common phase follows when a spanning family of U-eigenvectors has a connected
+      Hamiltonian graph (edge i → j iff ⟪e i, H e j⟫ ≠ 0, with a path between each
+      ordered pair), by eq_smul_of_connected. Restriction to one U-eigenspace fixes
+      the phase by definition. Status stays extracted because the discrete model
+      leaves the gauge slice, ASSUMP-06/07 and partial integration on 𝒜 open.
 
       T001-77 adds a second commuting unitary. A vector fixed by U₂ = e^{−iγ}U₁ lies in the
       U₁-sector γ (twisted_fixed_iff). If U₂ = cU₁ and a nonzero vector has eigenphases
@@ -743,6 +760,15 @@ items:
       diag(e^{iα}, e^{−iα}) and diag(e^{iβ}, e^{−iβ}) commute, both are reversed by the swap, and
       both commute with H = 1 and with H = diag(0, 1). Their joint eigenvector e₀ has angles
       (α, β) for arbitrary real α and β (independent_angles).
+
+      T001-84 restricts the winding line of T001-77 to ℓ²(ℤ). The condition
+      shiftL f = exp(ib) f then forces f = 0 for every real b. The bounded
+      self-adjoint realization of hopL has spectrum [ε − 2|t|, ε + 2|t|] for
+      any real Peierls phase. For t ≠ 0 each point of the band gives a shifted
+      operator with trivial kernel and dense, proper range, even at the edges.
+      At t = 0 every nonzero vector has energy ε. The finite-ring plane waves
+      remain genuine eigenvectors on the ring. This discrete domain test leaves
+      the common-phase claim on the gauge slice open.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra

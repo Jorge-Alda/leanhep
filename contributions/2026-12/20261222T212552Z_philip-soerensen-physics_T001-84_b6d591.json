@@ -1,0 +1,34 @@
+{
+  "id": "20261222T212552Z_philip-soerensen-physics_T001-84_b6d591",
+  "task_id": "T001-84",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "T001-84 proves the exact crossing in a rotor truncated to modes 0 and 1. At θ = π the free ground space is two-dimensional. Parity still commutes with the Hamiltonian when the potential V cos φ opens a gap |V|. The lower line is even for V < 0 and odd for V > 0. Parity alone therefore permits a splitting. This finite model does not establish spontaneous symmetry breaking.\n\nOn ℓ²(ℤ), the operator agrees with T001-77's hopL for every real Peierls phase. It is bounded and self-adjoint with spectrum [ε − 2|t|, ε + 2|t|]. For t ≠ 0 every point of the band, including both edges, has an injective shifted operator with dense, proper range. At t = 0 the operator is ε times the identity. The proofs compare the finite-ring eigenvectors with the line and leave the continuum gauge-orbit argument open.\n\nThe linked notes now state the positive interval length for the Bloch test, the commutation and inner-product assumptions for the graph argument, and both intertwining conditions for transporting parity.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_84.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 34,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 389,
+  "created_at": "2026-12-22T21:25:52Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "e9004dc9faaaa0ba0aaf1e981e18c7599f3e89bc34e5143f65585608c92d1436",
+    "report_sha256": "46aea91bf73232c0dff1cfb8f388d21deb79ddb1d374e31230d4d6a4e2096189",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T21:21:45Z"
+  }
+}
