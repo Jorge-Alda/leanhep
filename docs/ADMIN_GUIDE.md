@@ -87,6 +87,17 @@ Adding a new `hep-ph` research topic takes one command:
   --instructions "Encode ASSUMP-01..03 from Ai:2022htq as an explicit Lean 4 structure with ProvenanceRecord."
 ```
 
+### Score history
+
+Run `./leanhep-cli scoreboard` in a full checkout to rebuild the page, step chart and CSV.
+Each change to the totals in `scoreboard/summary.json` on the first-parent history is
+plotted at its UTC commit time. This includes corrections and bonuses. Awards published
+together share a step. Rebuilds with unchanged scores add no steps.
+
+Until the bot publishes a new summary, changed totals use the checked-out commit's time.
+The workflow already fetches full history and stages both files under `scoreboard/`.
+With fewer than two observations the page omits the chart.
+
 ### Publishing Micro-Tasks & Automatic `sorry` Harvesting
 When a `statement` PR or a multi-lemma `checkpoint` PR is merged to `main`, `.github/workflows/update-scoreboard.yml` automatically runs:
 ```bash

@@ -9,6 +9,7 @@ from typing import Any
 from .constants import CONTRIBUTIONS_DIR, SCOREBOARD_JSON, SCOREBOARD_MD, SCORING_FILE, TRACKS
 from .datafmt import dump_json, load_json, load_yaml, sanitize_md_table_cell
 from .latex import list_topic_dirs
+from .score_history import write_history
 from .session import normalize_github_handle, utc_now_iso
 from .tasks import effective_task_status, find_task, iter_all_tasks
 
@@ -366,6 +367,16 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
                 f"{bt['review']} | {bt['audit']} | {bt['proposal']} | {u['faults_found'] + u['anomalies_approved']} | {u['completed_tasks']} |"
             )
     md.append("")
+
+    history_root = output_md.parent
+    if output_json == history_root / "scoreboard" / "summary.json" and write_history(history_root, ranked_users):
+        md.append("![Contributor score history, one step per score change](scoreboard/history.svg)")
+        md.append("")
+        md.append(
+            "Each step marks a score change. Awards published together share a step. "
+            "[Score history (CSV)](scoreboard/history.csv)"
+        )
+        md.append("")
 
     if proposals:
         md.append(f"Approved proposals earn {proposal_pts} points each. Paper anomalies are scored separately.")
