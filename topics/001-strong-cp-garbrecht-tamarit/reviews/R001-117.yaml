@@ -1,0 +1,29 @@
+review_task_id: R001-117
+reviewed_task_id: T001-117
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  The iterated predicate needs inner convergence only eventually along the outer filter. For each integer n, n/Ω tends to zero as Ω tends to +∞, hence the outer limit is zero along any integer filter. For fixed Ω>0 the two integer tails tend to the respective signed infinities. Taking Ω to infinity second gives these extended limits and no finite ones. Along sequences with Ω→+∞, finite L is equivalent to n−LΩ=o(Ω), attainable exactly for L≥0 on the positive tail and L≤0 on the negative tail. Both signed infinities occur, characterized by eventual n≥AΩ or n≤AΩ respectively for every real A. Neither product filter has an extended-real limit.
+  For w=exp(iφ), symmetric integer window [-N,N], the first moment divided by Ω times the zeroth moment with weights w^j I_j(2κΩ)/I_0(2κΩ) equals the quotient with unnormalized factorial-series weights for all real inputs under totalized division. The normalized numerator tends to Σ j w^j at fixed cutoff as its argument grows. For κ>0 and each fixed φ,N, the series denominator is eventually nonzero as Ω→∞. The quotient tends to zero if D=Σ w^j is nonzero and to 4iκ tan(φ/2) otherwise. Taking Ω first yields an iterated limit iff w is not a nontrivial odd-order root of unity, in which case it is zero. At excluded phases the two inner limits recur. N=0 has D=1. Both w=1 and w=−1 are allowed. The bilateral series sums to exp(2t cos φ) for all real t and its first moment to 2it sin φ times that sum for t>0. For fixed Ω>0 and real κ,φ the series denominator is eventually nonzero in N. For κ>0 the N-first limit is 2iκ sin φ, unchanged by Ω→∞. At π/2 this gives 2iκ≠0 versus zero. Neither uniformity nor nonvanishing at every finite input follows. Ω=0 totalizes the quotient to zero.
+stage1_sha256: fc13365b9daacc93e60c229c0598cf29bc4dfb8bc1bb3b19c6c845cb17f7ba83
+stage1_locked_at: "2026-12-22T20:10:41Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T20:10:41Z"
+edge_cases_tested: Checked both signed tails and joint paths, the zero-volume totalization, and the positive-scale restriction. For κ=1 and φ=2π/3 the leading sum vanishes at N=3k+1, yet the weighted denominator is eventually nonzero for each such cutoff. The volume limits at 3k+1 and 3k are 4i tan(π/3) and zero. Compared the rational-angle grid through N=12 with the exact cutoff classification and checked L198 and L257 against the partial status.
+summary: Certified the signed density limits and the positive-scale mean for symmetric cutoffs. At unit scale and phase 2π/3 the volume-first iterated mean fails to exist, while the cutoff-first mean is 2i sin(2π/3). The physical inference at L198 remains outside the proof.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_117.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_117.cancellation
+  - LeanHEP.Topics.StrongCP.Audits.R001_117.residue_limits
+  - LeanHEP.Topics.StrongCP.Audits.R001_117.order_contrast
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-22T20:18:14Z"
