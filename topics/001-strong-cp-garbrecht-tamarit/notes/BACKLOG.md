@@ -84,8 +84,8 @@ Three gaps have no dedicated task. For `#EQ-07`, [ANOM-001-17](https://github.co
 - **Proposed open-outcome formalization:** For $\Delta m/(\kappa\Omega) \to a$, determine whether the rescaled relative variance converges and identify the sequences for which the fixed-charge behaviour persists.
 
 #### 1S. Fermion Correlator Under Both Limit Orders ([`T001-102`](../tasks/T001-102.yaml)) *(gap from `T001-92` / `T001-97`)*
-- **Claims (`extracted`):** `Ai:2020ptm#EQ-02`, `#EQ-03`, `#EQ-04`, `#EQ-05`, `#CLAIM-01`
-- **Proposed open-outcome formalization:** With the instanton-gas sector sums as input, evaluate the correlator with its chiral projectors for both limit orders, determine for which angles each limit exists, and compare the phase of the instanton term with the mass phase. The matching to an effective operator stays a hypothesis.
+- `Ai:2020ptm#EQ-02`, `#EQ-03`, `#EQ-04`, `#EQ-05` and `#CLAIM-01` are `partially_proved`.
+- [The correlator calculation](../../../LeanHEP/Topics/StrongCP/Extensions/T001_102.lean) assumes the instanton-gas sums and scalar coefficients. It treats both orders of limits, including cancellation at exceptional angles, and tests for a common chiral rotation. Effective-operator matching remains a hypothesis.
 
 #### 1T. Subvolume, Fixed-Sector and Global Susceptibility ([`T001-103`](../tasks/T001-103.yaml)) *(gap from `T001-61` / `T001-92`)*
 - `Ai:2020ptm#EQ-18` is `partially_proved`, `#DEF-03` is `defined` and `#LIMIT-05` is `encoded_as_hypothesis`.

@@ -1,0 +1,36 @@
+{
+  "id": "20261222T132300Z_philip-soerensen-physics_R001-102_5bd328",
+  "task_id": "R001-102",
+  "reviewed_task_id": "T001-102",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-102] I certify T001-102 within its scalar model. With h = m = κ = 1, S = α = θ = 0 and positive real volume, the volume-first and sum-first limits are +1 and −1 even though a common chiral rotation exists. At α = 0, θ = π/3 on the fixed regulated ray the leading phase sum vanishes at 3k+1, the exact denominator is eventually nonzero, and the next cutoff has a different volume limit. For these nonzero coefficients the fixed-angle outer limit fails. The generic-angle prescription is a separate limit. I corrected inherited wording about averaging, the finite jump from first-order terms, fixed rays and the modulo-π condition. The new witness shows why reversing the regulator requires testing the opposite twist. All five claims remain partially proved. Operator matching is assumed and no conclusion about CP observables follows from this test. The report supplies working-copy LaTeX while preserving the pinned source and signed records.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-102.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_102.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 10,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 560,
+  "created_at": "2026-12-22T13:23:00Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "beff56700744e5ffd33e1bf9b5e2bb678b384525ffeeaf4644b6cf0caa602d9d",
+    "report_sha256": "e2242b3b90104587fb859a4e6588ba86821795bc34c607984d7af45516168cfe",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T13:22:31Z"
+  }
+}
