@@ -2368,17 +2368,25 @@ items:
       \langle P \rangle_{\rm even/odd}
       =\frac{ \pm Z_{\scalebox{0.8}[0.56]{$=$}} + Z_{\scalebox{0.8}[0.56]{${\times}$}}}{Z_{\scalebox{0.8}[0.56]{$=$}}\pm Z_{\scalebox{0.8}[0.56]{${\times}$}}}=\pm 1\,.
       \end{align}
-    mathematical_summary: "Gives Z_{=/x} = (1/2) sqrt(omega/pi) e^{-omega T/2} (e^{kappa exp(-S_E) T} pm e^{-kappa exp(-S_E) T}) and the parity expectation value <P>_{even/odd} = (pm Z_= + Z_x) / (Z_= pm Z_x) = pm 1."
+    mathematical_summary: "Gives Z_{=/x} = (1/2) sqrt(omega/pi) e^{-omega T/2} (e^{kappa exp(-S_E) T} pm e^{-kappa exp(-S_E) T}) and the parity expectation value <P>_{even/odd} = (pm Z_= + Z_x) / (Z_= pm Z_x) = pm 1. The ordinary parity quotient requires ω > 0."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_105.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_105.doubleWell_source_amplitudes
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_105.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_105.source_parityDen_ne_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_105.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_105.parity_ratio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_105.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_105.parity_ratio_limit
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:16Z"
-    notes: "Only two boundary-condition sectors exist (finite sum), so no order-of-limits ambiguity arises as T -> infty."
+    notes: "For the two-state Hamiltonian with equal diagonal entries ω/2 and off-diagonal entries −κ exp(−S), the matrix exponential gives the two displayed amplitudes after multiplication by √(ω/π). For ω > 0 the parity denominators are nonzero at every finite time and the expectations are exactly +1 and −1. The Hamiltonian and the semiclassical prefactor are inputs."
   - id: "Ai:2020ptm#EQ-33"
     kind: equation
     title: Canonical momentum, commutation relations, and theta-alpha Hamiltonian density
@@ -2697,14 +2705,24 @@ items:
     mathematical_summary: "Claims fixed-sector evolution in gauge theory does not project |theta != 0> onto |theta = 0> (unlike finite-size periodic potentials where crystal momentum theta_I decays), and that finite-minimum systems like the double well have only finitely many sectors so the order of limits does not arise."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_105.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_105.finite_ratio_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_105.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_105.cancelling_weights
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_105.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_105.ring_limits_commute
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_105.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_105.integer_window_orders
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_105.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_105.integer_odd_twist
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:23Z"
-    notes: Grounded in the exact two-sector double-well result EQ-32.
+    notes: "For a fixed finite set of sectors, termwise convergence and a nonzero limiting sum of denominator weights imply convergence of the normalized ratio. Two cancelling leading weights can give any finite ratio. On a periodic chain with positive hopping the ground-energy-subtracted kernel tends to zero at fixed displacement in both iterated limits. Integer sectors admit an escaping unit mass and, under the kernel hypotheses of T001-28, a total-charge regulator with no outer limit at angle 2π/3 for positive a and b and charge-one weight K.w a 1 ≠ 0. These results concern the quantum-mechanical models and the specified regulators. The gauge-theory superselection claim remains open here."
   - id: "Ai:2020ptm#CLAIM-07"
     kind: claim
     title: "Equivalence of H on theta'-eigenstates and H' on invariant states via canonical transformation"
