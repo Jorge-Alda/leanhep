@@ -1,0 +1,13 @@
+id: T001-99
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Classify local stability of stationary vacua of the three-flavour chiral potential with nonzero quark masses (Ai:2020ptm#ASSUMP-11, #EQ-29, #EQ-30)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-91
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+instructions: Follow-up to T001-91 and T001-96. CPlimits.tex L1630-1670. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only the neutral formulas, before consulting anomaly notes, registry notes or audit reports. Use matrixPotential and shiftedPotential from T001_96.lean with real f, b, lam, xi, masses m_i and phases alpha_i. (1) Compute the second derivative matrix of the shifted potential in the three diagonal angles at an arbitrary point, then at a stationary point. (2) Determine necessary conditions and sufficient conditions for it to be positive semidefinite and positive definite. State how they depend on the sign of the cosine of xi + sum alpha_i - sum phi_i, and give explicit witnesses for every combination that occurs. (3) Compute the second variation along off-diagonal Hermitian directions and decide whether it adds constraints. (4) Relate semidefiniteness and definiteness to local minimality without assuming either converse. Include zero masses and f = 0 as separate cases. Link the results in claims.yaml with honest statuses.

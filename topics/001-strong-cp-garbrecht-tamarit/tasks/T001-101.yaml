@@ -1,0 +1,18 @@
+id: T001-101
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Complete the Lean links and statuses for Ai:2020ptm after T001-92 to T001-97, and reconcile the Appendix A corrections"
+track: literature
+budget_tier: micro
+estimated_tokens: 6k-12k
+status: open
+github_issue: null
+depends_on:
+  - T001-92
+  - T001-93
+  - T001-94
+  - T001-95
+  - T001-96
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml
+  - topics/001-strong-cp-garbrecht-tamarit/reports/audit-Ai-2020ptm.md
+instructions: "Bookkeeping only. Do not change Lean code. (1) In claims.yaml add lean_refs for the declarations whose provenance records cite these items: EQ-16 T001_93.bessel_chernoff_tail; EQ-17 T001_93.c_zero_counterexample; LIMIT-04 T001_93.linear_scaling_iff; EQ-35 T001_94.jordan_defect_at_degenerate; EQ-04 T001_97.besselIC_ratio_minkowski_regulator; EQ-10 T001_97.lattice_iteratedDeriv_zero_ne_zero_iff; EQ-13 T001_97.truncRatio_N10_cube_roots; LIMIT-02 T001_97.besselIC_ratio_stokes_no_limit. (2) Link EQ-30 to T001_96.unshiftedPotential_stationary_iff and shiftedPotential_stationary_iff. (3) Set each formalization_status by the Status Honesty Rule in skills/lean-formalization/SKILL.md, reading the theorem statement against the whole source item. Reconsider EQ-25 and EQ-36, which have Lean links but status extracted, next to EQ-19 and EQ-23. A LIMIT item may be marked encoded_as_hypothesis only if it enters Lean as a hypothesis. (4) In the notes of EQ-10 and ASSUMP-07 point to T001-37 (genFun_exp_form, genFun_exp_form_cos) for the argument from the convolution law, listing its hypotheses. (5) In audit-Ai-2020ptm.md the block starting at line 43 and the instruction at line 159 both replace parts of Appendix A. Compare them, keep one as the current replacement and mark the other as superseded without deleting its signature. (6) Run ./leanhep-cli lit verify --topic 001 --require-source."

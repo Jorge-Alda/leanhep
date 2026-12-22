@@ -1,0 +1,13 @@
+id: T001-98
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Determine the exponential rate of modified Bessel tails when the lower cutoff grows with the argument, and the validity range of the printed estimate (Ai:2020ptm#EQ-16, #EQ-17, #LIMIT-04)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-93
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_98.lean
+instructions: "Follow-up to T001-93, which proves an upper bound on the tail (bessel_chernoff_tail). CPlimits.tex L2015-2025, L2050-2071. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only the neutral formulas, before consulting anomaly notes, registry notes or audit reports. (1) For real x > 0 and natural M with M/x -> A > 0, determine whether (1/x) log sum_{k >= M} I_k(2x) has a limit as x -> infinity and compute it. State what follows for the growth or decay of the tail for each A, including any threshold. (2) Compare the tail with the right-hand side printed at L2020-2025 on its domain e x / M < 1. Classify the pairs (x, M), or the ratios A for large x, for which it is an upper bound, and give explicit numerical witnesses in Lean for each outcome that occurs. (3) At L2050-2066, determine the largest index error |d - k| over |k| <= M and check both printed error terms against it. Reuse T001_93 and T001_92.hasSum_bessel_series. Keep pointwise, asymptotic and uniform statements separate. Link the results in claims.yaml with honest statuses."
