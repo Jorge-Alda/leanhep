@@ -1,0 +1,26 @@
+review_task_id: R-F001-91
+reviewed_task_id: F001-91
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "The six altered source spans give formulas and assumptions, with no Lean theorem in the packet. For U diagonal at a stationary point, mass curvatures d_j and determinant curvature c give a phase Hessian diag(d_j)+c11ᵀ. A negative c can leave it positive definite; d_j=4 and c=−1 give eigenvalues 4,4,1. The determinant phase advances by six times the rotation parameter for three flavours. If s²=b²−q, the shifted four-dimensional matrix squares to −s²I. At s=0 it has rank two except at zero momentum and b=0, where it vanishes. The column chart also divides by s±b. The reflected conjugate rows need an independent check even when every denominator is finite: with b=0, momentum (2,0,0,0) and principal roots, the two lower/upper pairs are (e,e)/√2 and (−e,e)/√2; the reflected Gram matrix exchanges the pairs and each diagonal entry is zero. With real s>0 the diagonal pairings have signs of s+b and s−b. For c=i exp(−iφ), discrete modes carry √c and continuum modes instead carry the dual label p/c, preserving (p/c)(ct)=pt, with a sign reversal on the continued eigenvalue. For S=exp(−iηW), conjugation sends P to P+η∂W and matches the coefficient in gP−g²(θ−α)Y/(8π²) at α=θ+η starting at α=θ. Inverse pullback cancels the character for W shifted forward by n. Spectral equivalence transports the operator domain with S."
+stage1_sha256: 09d8d27e31362c34af6c79127c49100c56cde8551d1e4c3c17b002beaa685e30
+stage1_locked_at: "2026-12-22T01:12:45Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T01:12:46Z"
+edge_cases_tested: I tested the shifted operator at the scalar origin, at nonzero null momentum with m_I = 0, and at k = (5,3,0,0), m_I = 4. Their ranks are 0, 2 and 2. With principal roots the reflected Gram matrix is I₄ at k = (0,1,0,0), m_I = 1. At k = (2,1,0,0), m_I = ±2, the two diagonal pairs have opposite signs. At rest with k⁰ = 2 and m_I = 0 the pairs are exchanged. At rest with k⁰ = 5 and m_I = 3 the off-diagonal blocks are ±3iI₂/4. The example H = 8I₃ − 2uuᵀ, u = (1,1,1)ᵀ, has eigenvalues 2, 8 and 8. A local Lean calculation verified the lower bound vᵀHv ≥ 2‖v‖². At ϑ = π/6 and k₀ = 2 the continued label is 1 − i√3. For P = −i d/dA, W = A and θ′ = 2/5 the rephased mode exp(8iA/5) has eigenvalue 2 under P + 2/5. Matching the printed coefficient α − θ gives α = θ + θ′.
+summary: I verified the six literature records amended by F001-91. At k² = m_I² the shifted operator has rank two away from (k, m_I) = (0, 0) and rank zero at the origin. The printed spinors remain singular there. The three-flavour Hessian can be positive definite at anomaly cosine −1. The continuum label rotates to −i exp(iϑ) k₀, and the forward rephasing shifts α by +θ′ on the transported domain. All six records retain extracted status.
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gemini-4-helium
+  - gpt-6-3-astra
+created_at: "2026-12-22T01:16:06Z"
