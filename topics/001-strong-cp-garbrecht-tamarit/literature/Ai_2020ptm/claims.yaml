@@ -1666,7 +1666,7 @@ items:
       \end{align}
       This extends the fully nonperturbative results of Refs.~\cite{Witten:1979vv,Veneziano:1979ec} for large $N_c$
       to arbitrary $N_c$ in the dilute instanton gas approximation. By Eq.~\eqref{eq:Ocluster_fixed_sector}, the result~\eqref{eq:chi_omega_1} for the topological susceptibility in a subvolume holds for a fixed topological sector just as well. This implies that also in a finite volume---large enough to suppress artefacts---with periodic boundary conditions and fixed topology of the gauge field, there is a massive $\eta^\prime$ meson according to relation~\eqref{etaprime:mass}.
-    mathematical_summary: "Matching the 't Hooft vertex to the chiral Lagrangian gives m_{eta'}^2 propto chi_{Omega_1}^{gauge} for arbitrary N_c in the dilute instanton gas, implying a massive eta' meson even when global chi_Omega = 0 or in a large finite volume with fixed topology."
+    mathematical_summary: "The paper argues that matching the 't Hooft vertex to the chiral Lagrangian gives m_{eta'}^2 propto chi_{Omega_1}^{gauge} for arbitrary N_c in the dilute instanton gas, implying a massive eta' meson even when global chi_Omega = 0 or in a large finite volume with fixed topology."
     assumptions:
       - "Ai:2020ptm#ASSUMP-01"
       - "Ai:2020ptm#ASSUMP-05"
@@ -1675,13 +1675,19 @@ items:
       - "Ai:2020ptm#LIMIT-03"
       - "Ai:2020ptm#LIMIT-05"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_110.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_110.frozen_curvature
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_110.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_110.singlet_to_frozen
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_110.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_110.susceptibility_lt_frozen
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:50Z"
-    notes: "Additionally relies on approximating Theta_i approx m_i (L2154) and chiral-Lagrangian matching m_{eta'}^2 = 8 |lambda| f_pi^2 (L2165)."
+    notes: "T001-110 uses T001-96 at f_pi > 0. For the aligned singlet in the massless-quark limit the mass squared is (2 N_f / f_pi²) times the frozen curvature 2 |λ| f_pi⁴, giving 12 |λ| f_pi² for three flavours. The printed 8 at L2165 repeats the error at L1655. See reports/audit-Ai-2020ptm.md for working-copy corrections at L2162 and L2165 and for the density and matching inputs. The pure-gauge identification is outside the static model."
   - id: "Ai:2020ptm#EXT-01"
     kind: extension
     title: Three-flavour singlet curvature and diagonal vacuum stationarity
@@ -2639,6 +2645,24 @@ items:
     validity_limits: []
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_110.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_110.shifted_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_110.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_110.branch_exists
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_110.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_110.stationary_min
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_110.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_110.aligned_branch
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_110.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_110.envelope
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_110.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_110.relaxed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_110.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_110.strong_coupling
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_110.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_110.vanishing_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_110.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_110.susceptibility_bounds
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.offDiag_first_deriv
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
@@ -2652,7 +2676,7 @@ items:
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:49Z"
-    notes: "T001-99 uses the static potential with the sign opposite to the non-kinetic terms of L1641. At a diagonal field with angles φ−α, along U exp(i t H) for a Hermitian H with zero diagonal, the determinant is constant. The first variation vanishes and the second is the sum over i<j of (a_i+a_j)|H_ij|², with a_i=B_0 f_pi² m_i cos φ_i. Angular differences already test these coefficients. This covers the static model only. For f_pi ≠ 0, the singlet mass squared at the massless aligned vacuum is 12 |λ| f_pi² (T001-96). See ANOM-001-15 for the L1655 correction."
+    notes: "T001-99 uses the static potential with the sign opposite to the non-kinetic terms of L1641. At a diagonal field with angles φ−α, along U exp(i t H) for a Hermitian H with zero diagonal, the determinant is constant. The first variation vanishes and the second is the sum over i<j of (a_i+a_j)|H_ij|², with a_i=B_0 f_pi² m_i cos φ_i. Angular differences already test these coefficients. This covers the static model only. For f_pi ≠ 0, the singlet mass squared at the massless aligned vacuum is 12 |λ| f_pi² (T001-96). See ANOM-001-15 for the L1655 correction. T001-110 takes f_pi, B_0 and all three masses positive. Write A_i = B_0 f_pi² m_i, C = 2 |λ| f_pi⁴ and q = ξ + Σα. The stationary branch through alignment gives strict local angular minima near zero. Its energy has slope zero and curvature C/(1+C Σ 1/A_i) at zero, including C = 0. This curvature tends to the reciprocal of Σ 1/A_i at strong coupling and to zero when one mass tends to zero from above at fixed coupling."
   - id: "Ai:2020ptm#EQ-30"
     kind: equation
     title: Chiral EFT vacuum parametrization, stationarity equations, and N_f=2,3 solutions

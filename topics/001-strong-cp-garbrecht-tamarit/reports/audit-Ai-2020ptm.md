@@ -560,3 +560,46 @@ cutoff to $\sqrt{A^2+4}-A\operatorname{arsinh}(A/2)<2$.
 Under either set of conditions this gives the following limiting
 approximation for the Bessel model.
 ~~~
+
+## Three-flavour curvature and the density argument in T001-110
+
+For the normalization of L1641 and $f_\pi>0$, the aligned singlet in the massless-quark limit has curvature
+$12|\lambda| f_\pi^2$. The frozen-angle curvature in $q$ is
+$C=2|\lambda| f_\pi^4$, so the conversion factor is $2N_f/f_\pi^2$
+at $N_f=3$. At positive masses, $f_\pi,B_0>0$ and $C>0$, relaxation
+strictly reduces the curvature. This is a local statement at alignment.
+Freezing the angles is a model comparison. Identifying that curvature with
+a pure-gauge observable would require a separate matching argument.
+
+The following inputs enter the comparison with CPlimits.tex L2140–2171.
+
+1. The dilute gas and the prescription for local charge fluctuations supply
+   the finite-subvolume susceptibility. Identifying it with the result from
+   a particular sector summation and controlling boundary and fixed-topology
+   effects require assumptions beyond the potential.
+2. The density integral uses the collective-coordinate measure, Euclidean
+   Jacobian, gauge fluctuation factor, action and fermion determinant ratios.
+   The continuation uses equality of the ratios and $J=iJ^{\rm E}$.
+3. Replacing each $\Theta_i$ by $m_i$ requires the single discrete zero mode,
+   continuum matching to the free spectrum as assumed at L2152, and an
+   appropriate normalization. Factoring these masses out assumes that the
+   remaining measure and gauge factors can be identified with the pure-gauge
+   density. The relation $\chi^{\rm gauge}_{\Omega_1}=2\kappa^{\rm gauge}$
+   is an additional gas-model input.
+4. Saturating the correlator with the specified zero modes supplies the
+   inverse mass factors. Reading off the vertex coefficient $\Gamma$ and
+   matching it to the determinant operator require choices of normalization,
+   scale and proportionality constants. Dividing by the product of masses
+   requires nonzero masses or a separately justified limiting procedure.
+   No statement at arbitrary colour number follows from the static calculation.
+
+For a working copy of arXiv:2001.07152v5, replace the contents of L2162 by
+
+```tex
+|\lambda|\propto\Gamma\propto\frac{\kappa}{\prod_j m_j}
+ \approx\kappa^{\rm gauge}=\frac12\chi^{\rm gauge}_{\Omega_1}\,,
+```
+
+The approximation follows the estimate at L2154. At L2165 replace the
+repeated mass formula by $m_{\eta'}^2=12|\lambda| f_\pi^2$ in the massless
+aligned three-flavour normalization, as at L1655.

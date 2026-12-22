@@ -370,6 +370,10 @@ items:
     validity_limits: []
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_110.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_110.theta_choice
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_110.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_110.cancelling_choice
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
         declaration: LeanHEP.Topics.StrongCP.SpurionPhases.rotated_mass_basis
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
@@ -397,6 +401,7 @@ items:
       T001-44: if xi only keeps e^{-i xi} det U invariant (det U != 0), the rotated-mass value xi(0, theta_bar) equals
       xi(theta, alpha_bar) - theta only up to 2 pi m. For the lift -alpha_bar + 2 pi floor(alpha_bar) at (theta, alpha_bar) = (1, 0)
       the integer is 1. With continuity along orbits the value is exact.
+      T001-110 evaluates the aligned local energy E in the original basis. With ξ = θ it is E(θ + ᾱ), with its q-curvature at θ = −ᾱ. With ξ = −ᾱ it is E(0) for all θ and the second θ derivative vanishes. The comparison keeps the masses and their phases fixed.
   - id: "Ai:2025quf#EQ-06"
     kind: equation
     title: Approximate two-flavour stationarity conditions

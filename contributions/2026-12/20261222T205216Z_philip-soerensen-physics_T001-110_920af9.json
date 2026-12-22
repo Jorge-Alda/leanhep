@@ -1,0 +1,34 @@
+{
+  "id": "20261222T205216Z_philip-soerensen-physics_T001-110_920af9",
+  "task_id": "T001-110",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For fπ, B₀ and all three masses positive, constructed a branch of strict local angular minima near alignment and computed the relaxed and frozen curvatures. Compared both phase assignments and corrected the repeated singlet factor and density approximation in the working-copy notes. Gauge matching remains an input.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_110.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 15,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 580,
+  "created_at": "2026-12-22T20:52:16Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "0203a08b0dc379bc877f913591abca2fd0a302e040726992a5940b991c856862",
+    "report_sha256": "1419eec98732a7e733fa801b51d3020bb3790eb68ea14a0119b6f897d999cfaa",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T20:52:05Z"
+  }
+}
