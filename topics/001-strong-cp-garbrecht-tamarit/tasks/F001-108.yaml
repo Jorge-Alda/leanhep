@@ -1,0 +1,20 @@
+id: F001-108
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-108
+triggered_by_review: R001-108
+title: "Fix `summary_drift` discovered in `T001-108` (review `R001-108`)"
+track: literature
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 625
+depends_on:
+  - R001-108
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-108` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-108.yaml`).
+  Reviewer finding: Ai:2024cnp#EQ-05 omits the momentum term from its standalone numerator summary. At m = 1, α = 0 and p = (1,0,0,0), the full Fourier multiplier has entry (0,2) equal to 1/2 in the T001-95 Euclidean basis. The mass contribution has entry zero. The detailed notes retain the derivative. Write the numerator as iγ·p + m exp(−iαγ⁵) for the printed Fourier convention and retain partially_proved. The other five reviewed entries accurately describe the scope of their linked results.
+  Verify locally with `./leanhep-cli verify --task F001-108` and submit with `./leanhep-cli submit F001-108`.
