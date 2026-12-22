@@ -1746,17 +1746,35 @@ items:
       latex_label: null
       snippet_sha256: 6cbb575659e4995b29b5e0a33ec6c3625aad383b1c3df6d6942cd65990de0d33
     latex_verbatim: "We refer to this operation indicated by a tilde and to the associated inner product in Eq.~\\eqref{eq:tildeproduct} as {\\it $\\vartheta$-adjoint} and {\\it $\\vartheta$-adjoint inner product}, respectively.\nIn Eq.~\\eqref{eq:modes}, the dagger operation is to be understood assuming that the corresponding coordinates and asymptotic parameters are treated as real, i.e. $\\psi^\\E_{\\{\\vec{k},k_4\\}}(\\vec{x},x_4)^\\dagger$ should be calculated assuming $k_m,x_m$ are real, and the same goes for $k^0,\\vec{k},x^0,\\vec{x}$ when evaluating $\\psi^{\\vartheta}_{n}(x)^\\dagger$. The last equalities in both lines of Eq.~\\eqref{eq:modes} follow from the fact that the transformations $x_0\\rightarrow-{\\rm e}^{-2{\\rm i}\\vartheta}x^0,\\ k_0\\rightarrow{-}{\\rm e}^{2{\\rm i}\\vartheta}k^0$ undo the complex conjugation of the combinations $\\ic {\\rm e}^{-\\ic \\theta} x^0,- \\ic {\\rm e}^{\\ic \\theta} k^0$ corresponding to the Euclidean variables $x_4,k_4$. A consequence of the above definition  is that both $\\psi^{\\vartheta}$ and $\\tilde\\psi^{\\vartheta}$ are holomorphic functions of $x^0$ and $k^0$. Then one can prove orthogonality and completeness of the $\\vartheta$ eigenfunctions constructed as above by relating all integrals over the parameters $x^0,k^0$ to their Euclidean counterparts  $x_4,k_4$ using the Cauchy theorem \\cite{Ai:2019fri}. In particular, the discrete modes have the normalization\n\\begin{align}\n (\\psi^\\vartheta_m,\\psi^\\vartheta_n)_\\vartheta= \\delta_{mn}\\, ,\n\\end{align}\nwhere as advertised earlier the prefactors $\\sqrt{{\\rm i}{\\rm e}^{-{\\rm i}\\vartheta}}$  in Eqs.~\\eqref{eq:discrete} and Eq.~\\eqref{eq:modes} cancel the Jacobian from the rotation of the contour to the Euclidean time. On the other hand, for the eigenfunctions in the continuum one has\n\\begin{align}\n (\\psi^\\vartheta_{\\{k\\}},\\psi^\\vartheta_{\\{{k'}\\}})_\\vartheta=\\delta^{4}(k-k')\\,,\n\\end{align}\nwhere in this case the Jacobian from the rotation to Euclidean time is cancelled by the the one arising from the analytic continuation of the Euclidean delta function of the asymptotic momenta.\n"
-    mathematical_summary: "Assumes discrete and continuum eigenfunctions psi^vartheta and their vartheta-adjoints tilde psi^vartheta are holomorphic in x^0 and k^0 so that Cauchy's theorem rotates orthogonality and completeness integrals from x_4 = i e^{-i vartheta} x^0 and k_4 = -i e^{i vartheta} k^0 back to Euclidean space."
+    mathematical_summary: "L856 assumes holomorphy in the complexified coordinates and Fourier parameters and uses contour rotation to transport orthogonality and completeness. Holomorphy alone does not justify this step. One needs convergence, no crossed singularities and control of the closing contours in each variable."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.analytic_transport
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.packet_dual
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.packet_domain
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.ordinary_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.absolute_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.oriented_integral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.ray_boundary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.boundary_pos
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.continued_pairing
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:06Z"
-    notes: "Requires analyticity with no crossed singularities/branch cuts and vanishing arc contributions at infinity during contour rotation from vartheta = pi/2 to vartheta -> 0^+."
+    notes: "T001-106 encodes one-variable holomorphy of a mode and its reflection in analytic_transport. For polynomial Gaussian packets, packet_dual uses positive widths, π/4<v≤π/2 and Euclidean orthonormality. Holomorphy alone does not ensure convergence. For positive widths and a nonzero product polynomial the pairing is absolutely convergent exactly where Re(c²)>0 with c=i exp(−iv). When Re(c²)=0 only a constant product gives an ordinary improper integral. When Re(c²)<0 even the constant nonzero case diverges. General modes require control of singularities, closing contours and decay. Continuum completeness is outside this model. See reports/T001-106.md, L856 correction."
   - id: "Ai:2020ptm#ASSUMP-11"
     kind: assumption
     title: Three-flavour chiral EFT matching and neglected eta_8-eta_1 mixing
@@ -1994,7 +2012,7 @@ items:
     notes: "The status defined applies only to the matrix component. The Lean indices 0 through 3 follow the paper’s order 1 through 4. For U = diag(I₂, z I₂), the products U γ_m^E U† agree with the Euclidean matrices of weylGamma for all four m exactly when z = i. In either basis the order 1,2,3,4 gives −γ⁵ and 4,1,2,3 gives γ⁵. In the fundamental representation with the SU(2) conventions at line 496, [D_m, D_n] = −i (∂_m A_n^a − ∂_n A_m^a + f^{abc} A_m^b A_n^c) T^a. This differential identity lies outside the linked Lean results."
   - id: "Ai:2020ptm#DEF-05"
     kind: definition
-    title: Rotated-contour vartheta-adjoint spinor and bilinear inner product
+    title: Rotated-contour vartheta-adjoint spinor and mode pairing
     inspire_key: "Ai:2020ptm"
     arxiv_eprint: 2001.07152v5
     source_ref:
@@ -2026,13 +2044,34 @@ items:
     assumptions:
       - "Ai:2020ptm#ASSUMP-10"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: defined
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.reflectMode
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.reflectTwo
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.packet
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.reflect_packet
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.packet_entire
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.transport
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.adjoint_discrete
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.adjoint_continuum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.pair_formula
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.pairingIntegrand
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:26Z"
+    notes: "T001-106 implements the one-time-variable scalar convention with reflection f*(z)=conj(f(conj z)), applied entrywise with transposition for the spinor interpretation. Transport uses the principal root of c=i exp(−iv) for each discrete mode. The reflected function is evaluated at c²t, with momentum c⁻²k also substituted in the continuum convention, which has no discrete prefactor. The pairing integrand is conjugate-linear in the original left mode and linear in the second. Its integral is tested on polynomial Gaussians."
   - id: "Ai:2020ptm#DEF-06"
     kind: definition
     title: Chern-Simons functional W(A) and rephased Schrodinger wave functional
@@ -2132,13 +2171,24 @@ items:
     assumptions:
       - "Ai:2020ptm#ASSUMP-09"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.sourceGamma_basis
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.time_derivative
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.pullLower_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.symbol_scale
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.operator_zero
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:29Z"
+    notes: "T001-106 checks the symbol in time-first order after the T001-97 basis rephasing. At v=0 the coordinate is x₄=it and the time derivative and lower gauge component acquire the factor i. The symbol identity retains the same chiral mass term on both sides. No operator-domain or gauge-background continuation is asserted."
   - id: "Ai:2020ptm#EQ-22"
     kind: equation
     title: BPST left-handed zero mode, perturbatively regulated Euclidean propagator, and Minkowski continuation
@@ -2393,17 +2443,49 @@ items:
       \label{eq:continuum}
        \psi^{\vartheta}_{\{k\}}(x)= \psi^{\vartheta}_{\{k^0,\vec{k}\}}(x^0,\vec{x})=\,\psi^\E_{\{\vec{k},-{\rm i}{\rm e}^{{\rm i}\vartheta}k_0\}}(\vec{x},x_4={\rm i}{\rm e}^{-{\rm i}\vartheta}x^0)\,, \quad \xi^{\vartheta}_{\{k^0,\vec{k}\}}=-\xi^\E_{\{\vec{k},-{\rm i}{\rm e}^{{\rm i}\vartheta}k_0\}}\quad\text{continuum spectrum}.
       \end{align}
-    mathematical_summary: "At x_4 = c x^0 with c = i exp(-i vartheta), the operator map uses gamma^{vartheta 0} = exp(i vartheta) gamma^0, gamma^{vartheta i} = gamma^i and covariant components A^vartheta_0 = c A^E_4, A^vartheta_i = A^E_i. The discrete mode acquires sqrt(c) and xi_n^vartheta = -xi_n^E. In the continuum xi^vartheta(k^0, vec k) = -xi^E(vec k, k_4 = k_0/c)."
+    mathematical_summary: "At x_4 = c x^0 with c = i exp(-i vartheta), the operator map uses gamma^{vartheta 0} = exp(i vartheta) gamma^0, gamma^{vartheta i} = gamma^i and covariant components A^vartheta_0 = c A^E_4, A^vartheta_i = A^E_i. The discrete mode acquires sqrt(c) and xi_n^vartheta = -xi_n^E. For the real Fourier label k conjugate to t, the continuum relation is xi^vartheta(k, vec k) = -xi^E(vec k, k_4 = k/c)."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.rotated_clifford
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.printed_clifford_fails
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.raised_components
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.operator_map
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.operator_pi_div_two
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.momentum_phase
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.real_block
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.continued_radicand
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.continued_block_roots
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.collision_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.threshold_example
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.threshold_branch_point
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.continuous_principal_arc
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.principal_from_upper
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.above_threshold
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.below_threshold
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:46Z"
-    notes: "The right sides of L819 supply both lower components in L814, as at L530. Reading them as upper components and lowering with the rotated metric would introduce an extra exp(-2i vartheta) in the time component and reverse the spatial signs. With the convention at L475 the anticommutator at L822 is 2 g^{vartheta mu nu} times the identity."
+    notes: "The right sides of L819 supply lower components for L814. Raising them gives i exp(iv) A₄ᴱ and −Aⱼᴱ. The ordinary anticommutator at L822 is 2g times the identity. T001-106 verifies symbols and the free T001-95 paired block with k₄=k/c. For 0≤v≤π/2 its continued discriminant divided by four is D=exp(2iv)k²−(r²+b²). At v=0 a nonzero threshold k²=r²+b² is a square-root branch point in momentum. At v=r=0 and k=b=1 the shifted block is nonzero and square-zero, even when the repeated eigenvalue −a is nonzero. Above threshold pointwise i√(−D) at v=0 reverses the labels relative to continuation from v>0. See reports/T001-106.md. No general spectral theorem is inferred."
   - id: "Ai:2020ptm#EQ-27"
     kind: equation
     title: Spectral resolution and analytic continuation of the rotated-contour propagator
@@ -2435,14 +2517,32 @@ items:
     assumptions:
       - "Ai:2020ptm#ASSUMP-10"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.modeDual_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.modeSum_inverse_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.modeInverse_exists
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.modeSum_gram_inverse
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.nonorthonormal_mode_test
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.modeKernel_action
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.modeKernel_integral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.modeKernel_pullback
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_106.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_106.modeKernel_momentum_weight
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:46Z"
-    notes: "At vartheta = pi/2 recovers -S^E; at vartheta = 0^+ recovers i S(x,x') = S^E|_{x_4 = i x^0} (eq:analyCon;Greens). Minkowski zero-mode continuation is given at L913-936."
+    notes: "For finite independent eigenmodes with nonzero eigenvalues, the uncorrected inverse works on their span exactly when the pairing matrix is the identity. An invertible Gram matrix gives corrected dual rows. Relative to the inverse of D̸ᴱ + m exp(iαγ⁵), the eigenvalue sign and two principal roots give −c with real time measure, c=i exp(−iv). At v=π/2 this gives −1. L882 needs i before the rotated slashed derivative as in L814. The continuum Jacobian here is a weight identity only. See reports/T001-106.md."
   - id: "Ai:2020ptm#EQ-28"
     kind: equation
     title: Minkowski fermion determinant ratio continuation
