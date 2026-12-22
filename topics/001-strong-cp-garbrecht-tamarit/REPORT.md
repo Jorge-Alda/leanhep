@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-22T09:45:13Z`
+- **Last Generated:** `2026-12-22T09:49:43Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -15,7 +15,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Explicit Physical Assumptions (`ASSUMP`) | 40 |
 | Validity Limits (`LIMIT`) | 28 |
 | Formal Claims, Definitions & Extensions | 39 |
-| Proved / Partially Proved Claims (Pending Audit) | 45 |
+| Proved / Partially Proved Claims (Pending Audit) | 46 |
 | Adversarially Audited / Extended Claims | 10 |
 | Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `12 / 2 / 3 / 227` |
 
@@ -56,7 +56,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | `Ai:2020ptm#EQ-04` | `equation` | [Ai:2020ptm (`CPlimits.tex:L1193-L1201`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-01`, `Ai:2020ptm#ASSUMP-02`, `Ai:2020ptm#ASSUMP-03`, `Ai:2020ptm#ASSUMP-04`, `Ai:2020ptm#LIMIT-01`, `Ai:2020ptm#LIMIT-02` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `high`) |
 | `Ai:2020ptm#EQ-05` | `equation` | [Ai:2020ptm (`CPlimits.tex:L1234-L1254`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-01`, `Ai:2020ptm#ASSUMP-02`, `Ai:2020ptm#LIMIT-01` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `high`) |
 | `Ai:2020ptm#EQ-06` | `equation` | [Ai:2020ptm (`CPlimits.tex:L1385-L1393`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-01`, `Ai:2020ptm#LIMIT-01` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `high`) |
-| `Ai:2020ptm#EQ-07` | `equation` | [Ai:2020ptm (`CPlimits.tex:L1441-L1451`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-01`, `Ai:2020ptm#ASSUMP-03`, `Ai:2020ptm#ASSUMP-04`, `Ai:2020ptm#LIMIT-01`, `Ai:2020ptm#LIMIT-02` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `high`) |
+| `Ai:2020ptm#EQ-07` | `equation` | [Ai:2020ptm (`CPlimits.tex:L1441-L1451`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-01`, `Ai:2020ptm#ASSUMP-03`, `Ai:2020ptm#ASSUMP-04`, `Ai:2020ptm#LIMIT-01`, `Ai:2020ptm#LIMIT-02` | [`no_pointwise_limit`](../../LeanHEP/Topics/StrongCP/Audits/ANOM_001_17.lean#L43)<br>[`no_normalized_volume_first`](../../LeanHEP/Topics/StrongCP/Audits/ANOM_001_17.lean#L65) | 🌗 Partially Proved | @Jorge-Alda (`gemini-4-neon`, `high`) |
 | `Ai:2020ptm#EQ-08` | `equation` | [Ai:2020ptm (`CPlimits.tex:L1763-L1769`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-05` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `high`) |
 | `Ai:2020ptm#EQ-09` | `equation` | [Ai:2020ptm (`CPlimits.tex:L1782-L1784`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-05`, `Ai:2020ptm#ASSUMP-06` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `high`) |
 | `Ai:2020ptm#EQ-10` | `equation` | [Ai:2020ptm (`CPlimits.tex:L1817-L1831`)](literature/Ai_2020ptm/claims.yaml) | `Ai:2020ptm#ASSUMP-05`, `Ai:2020ptm#ASSUMP-06`, `Ai:2020ptm#ASSUMP-07` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `high`) |
@@ -604,6 +604,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 
 | Anomaly ID | Kind | Source Task / Claims | Status | Discoverer (`Model`, `Effort`) | Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`ANOM-001-17`](anomalies/ANOM-001-17.yaml) | `paper_ambiguity` | `T001-90`, `Ai:2020ptm#EQ-07` | 💡 Proposed | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Specify normalization and the sense of convergence for the periodic delta in EQ-07 |
 | [`ANOM-001-16`](anomalies/ANOM-001-16.yaml) | `missing_offset_or_regime` | `T001-90`, `Ai:2020ptm#EQ-10`, `Ai:2020ptm#EQ-04`, `Ai:2020ptm#ASSUMP-04`, `Ai:2020ptm#LIMIT-02` | 🏆 Approved → `T001-97` | @Jorge-Alda (`gemini-4-neon`, `high`) | Missing upper bound n - Delta n <= 2n in EQ-10, Minkowski Stokes-line sign flip in EQ-04, and minor index/sign typos |
 | [`ANOM-001-15`](anomalies/ANOM-001-15.yaml) | `derivation_gap` | `T001-90`, `Ai:2020ptm#CLAIM-04` | 🏆 Approved → `T001-96` | @Jorge-Alda (`gemini-4-neon`, `high`) | N_f=3 chiral EFT eta-prime mass coefficient (8 vs 12) and missing f_pi^4 in vacuum stationarity |
 | [`ANOM-001-14`](anomalies/ANOM-001-14.yaml) | `derivation_gap` | `T001-90`, `Ai:2020ptm#ASSUMP-01`, `Ai:2020ptm#EQ-01` | 🏆 Approved → `T001-95` | @Jorge-Alda (`gemini-4-neon`, `high`) | Unnormalized Euclidean complex-mass eigenvectors and omitted Pauli curvature term in Section 3.2 |
