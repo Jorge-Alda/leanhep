@@ -1,0 +1,26 @@
+review_task_id: R001-119
+reviewed_task_id: T001-119
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Write I_j(z) for the cosine coefficient of exp(z cos t), p_a(j)=I_j(2a)/exp(2a), S_m for the sum of p_a(k+m) over |k|≤M, and W_m for this sum optionally weighted by I_{d-k}(2b)/I_0(2b). Set E_m=(4a+2m²)/(M+1)² plus (|d|+M)²/b only when retaining the weight. Let C=ΣB_r c^{m_r}, T=ΣB_r c^{m_r} W_{m_r}/W_0 and F be the exact ratio of bilateral convolution sums. For x>0 the adjacent-order error is bounded by D_m=(1+(|d|+|m|)/x)^|m|−1. For |c|=1 the exact absolute error from C is at most Σ|B_r|D_{m_r} with x=a+b>0. The shifted p_a sum is one for real a, and for a>0 its unshifted second moment is 2a and every term is positive. For a,b>0, 1−E_m≤W_m≤1 and W_0>0 for either weight and all M,d. If E_0<1 and |c|=1, |T−C|≤Σ|B_r|(E_{m_r}+E_0)/(1−E_0). The bound on |T−F| adds the exact error bound. Division by |C| bounds relative error only for C≠0. The absolute estimates permit empty or cancelling sums. With fixed finite data, arbitrary fixed complex c, positive scales, M→∞, a/(M+1)²→0 and (|d|+M)²/b→0, T−F→0. At fixed M, S_1<S_0 for a>0; at a=1 the one-shift error tends to the positive 1−S_1/S_0. S_{−m}=S_m for all real a. For positive scales the signed shifts −1,+1 and c=1 yield zero unweighted truncated contrast versus exact d/(a+b), coinciding at d=0. For b>0 and natural m, m² I_{2m}(2b)≤2b I_0(2b). For d=2(n+1)²,b=(n+1)³, any fixed M is eventually ≤d and b/d→∞ although I_d(2b)/I_0(2b)→0. This last assertion concerns one factor."
+stage1_sha256: 28ac32a3153ce26f1073435a88312c892add83198b281486b19146e307afdaee
+stage1_locked_at: "2026-12-22T23:08:56Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T23:08:58Z"
+edge_cases_tested: "At a = 1, b = 64, d = 1 and M = 1 the flattened denominator is positive although its certified lower bound is zero. At M = 3 the opposite shifts cancel for the flattened quotient at unit phase c = 1. The phase grid also detects zeros of c⁻¹ − c at c = ±1. The positive-scale denominator has no phase dependence. With fixed finite shift data, M → ∞, a/(M+1)² → 0 and (|d|+M)²/b → 0 suffice for convergence of the truncation error for positive scales. The growing-order example in the submission concerns the exterior factor at k = 0."
+summary: For positive scales, finite shifts and unit phase, the submission bounds the additive error of both truncated ratios when the denominator error estimate satisfies e₀ < 1. A relative estimate about the leading sum additionally requires that sum to be nonzero. At a = 1, b = 64, M = 3 and d = 1, the normalized retained denominator is at least 1/2. With phase 1, coefficients (1, −1) and shifts (−1, 1), the flattened quotient is zero and the exact quotient is 1/65.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_119.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_119.finite_window_example
+  - LeanHEP.Topics.StrongCP.Audits.R001_119.threshold_example
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-22T23:21:23Z"
