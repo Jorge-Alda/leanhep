@@ -612,14 +612,18 @@ items:
       - "Ai:2020ptm#ASSUMP-02"
     validity_limits:
       - "Ai:2020ptm#LIMIT-01"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_sectorCorr
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_real_weights
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:55Z"
-    notes: "Blind math audit verifies all algebraic steps, index shifts, and signs exactly (using (-1)^{n+nbar} = (-1)^{Delta n} and sum_{n-nbar=d} w^{n+nbar}/(n! nbar!) = I_d(2w)) for m != 0 and VT > 0."
+    notes: "Blind math audit verifies all algebraic steps, index shifts, and signs exactly (using (-1)^{n+nbar} = (-1)^{Delta n} and sum_{n-nbar=d} w^{n+nbar}/(n! nbar!) = I_d(2w)) for m != 0 and VT > 0. T001-102 (Lean): with hbar and i S_0inst replaced by complex coefficients h and S, i kappa by a complex y and VT by a complex V, the double sum at fixed n - nbar = Delta n resums to the stated Bessel form for V != 0 and m != 0. The instanton-gas double sum is an input, and the Dirac structure of i S_0inst is not modelled."
   - id: "Ai:2020ptm#EQ-03"
     kind: equation
     title: "Fixed-sector single-flavour partition function Z_{Delta n}"
@@ -641,13 +645,18 @@ items:
       - "Ai:2020ptm#ASSUMP-01"
     validity_limits:
       - "Ai:2020ptm#LIMIT-01"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_sectorZ
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.sectorZ_eq_realSectorModel
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:56Z"
+    notes: "T001-102 (Lean): the instanton-gas double sum at fixed n - nbar = Delta n equals (-1)^{Delta n} exp(i Delta n (alpha + theta)) I_{Delta n}(2 y V) for all complex y (for i kappa) and V (for VT). The double sum is an input."
   - id: "Ai:2020ptm#EQ-04"
     kind: equation
     title: "Infinite-volume-first fermion correlator (lim_{N->infty} lim_{VT->infty})"
@@ -678,14 +687,30 @@ items:
     validity_limits:
       - "Ai:2020ptm#LIMIT-01"
       - "Ai:2020ptm#LIMIT-02"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.tendsto_normCorr_minkowski
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.tendsto_normCorr_euclidean
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.tendsto_normCorr_of_ray
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.exceptionalLimit_ne_regularLimit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.exists_exceptional_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.outer_limit_exists_iff_angle
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.volumeLimit_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.generic_angle_prescription
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:56Z"
-    notes: "Blind math audit confirms: requires projector convention gamma^5 = P_R - P_L (so exp(-i alpha gamma^5) = exp(i alpha) P_L + exp(-i alpha) P_R), requires z = 2 i kappa VT exp(-i epsilon) with kappa > 0 and sin(epsilon) > 0 (reversing to exp(+i epsilon) flips the +i kappa term to -i kappa), and requires (alpha + theta)/pi not of the form p/q with both p, q odd and q >= 3 (otherwise S_N(alpha+theta) = 0 for every N with q | (2N+1), causing an O(1/z) jump +(2 kappa hbar / m) cot((alpha+theta)/2) gamma^5 exp(-i alpha gamma^5) and divergence of lim_{N->infty})."
+    notes: "Blind math audit confirms: requires projector convention gamma^5 = P_R - P_L (so exp(-i alpha gamma^5) = exp(i alpha) P_L + exp(-i alpha) P_R), requires z = 2 i kappa VT exp(-i epsilon) with kappa > 0 and sin(epsilon) > 0 (reversing to exp(+i epsilon) flips the +i kappa term to -i kappa at cutoffs where sum_{|d|<=N} exp(i d (alpha+theta)) != 0), and, for hbar != 0, requires alpha + theta not of the form pi p/q with p, q odd and q not dividing p (otherwise S_N(alpha+theta) = sum_{|d|<=N} (-1)^d exp(i d (alpha+theta)) = 0 for every N with q | (2N+1); at these cutoffs the O(1/z) Bessel corrections shift the infinite-volume limit by the finite amount +(2 kappa hbar / m) cot((alpha+theta)/2) gamma^5 exp(-i alpha gamma^5), and lim_{N->infty} does not exist). T001-102 (Lean, complex coefficients h and S for hbar and i S_0inst, m != 0 where the limits are compared): for V = x exp(-i eps) in numerator and denominator with fixed 0 < eps < pi, kappa > 0 and x -> infinity, the denominator is eventually nonzero at every cutoff N and every angle, and the ratio has a finite limit. The limit is the stated value if sum_{|d|<=N} (-1)^d exp(i d (alpha+theta)) != 0. If the sum vanishes, the P_L and P_R coefficients of the h term are multiplied by 1 + 2c and 1 - 2c with c = i cot((alpha+theta)/2), and the limit differs from the stated value when h != 0. For h != 0 the limit N -> infinity exists exactly when alpha + theta is not pi p/r with p, r odd and r not dividing p. For h = 0 every fixed-cutoff limit is S. The prescription at L1219-1224 (at fixed cutoff, volume limit at general angle, then theta' -> theta at fixed alpha) gives the stated value at every angle. The same holds for real positive argument, with i kappa replaced by kappa."
   - id: "Ai:2020ptm#EQ-05"
     kind: equation
     title: Exchanged-limit (sum-first) fermion correlator and partition function
@@ -725,14 +750,26 @@ items:
       - "Ai:2020ptm#ASSUMP-02"
     validity_limits:
       - "Ai:2020ptm#LIMIT-01"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_double_corr
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_double_Z
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_all_corr
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_all_Z
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.tendsto_normCorr_cutoff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.orders_agree_iff
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:56Z"
-    notes: "Blind math audit verifies all signs and factors exactly; unlike EQ-04, the normalized ratio is independent of VT > 0 and needs no regulator. The sign flip relative to EQ-04 arises because shifting Delta n -> Delta n +/- 1 in the unrestricted sum pulls out (-exp(i(alpha+theta)))^{-/+ 1}."
+    notes: "Blind math audit verifies all signs and factors exactly; unlike EQ-04, the normalized ratio is independent of VT > 0 and needs no regulator. The sign flip relative to EQ-04 arises because shifting Delta n -> Delta n +/- 1 in the unrestricted sum pulls out (-exp(i(alpha+theta)))^{-/+ 1}. T001-102 (Lean, complex coefficients h and S for hbar and i S_0inst): both displayed double sums are proved for complex i kappa -> y and VT -> V, the correlator sum for V != 0 and m != 0. At fixed y and V the normalized correlator with cutoff N tends to S - (h y/m) exp(i theta gamma^5) as N -> infinity. For h, y, m != 0 this equals the EQ-04 value exactly when exp(i(alpha+theta)) = -1. The Dirac structure of i S_0inst is not modelled."
   - id: "Ai:2020ptm#EQ-06"
     kind: equation
     title: "Multi-flavour fixed-sector partition function Z_{Delta n}"
@@ -1426,13 +1463,24 @@ items:
     validity_limits:
       - "Ai:2020ptm#LIMIT-01"
       - "Ai:2020ptm#LIMIT-02"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.volume_first_common_rotation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.exceptional_no_common_rotation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.sum_first_common_rotation_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.common_rotation_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.effective_mass_common_rotation_iff
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:49Z"
+    notes: "T001-102 (Lean, complex coefficients, both chiral projectors nonzero): here a rotation removes a phase if the rotated element is a complex multiple of the identity. With the volume limit first, at cutoffs where the leading phase sum is nonzero, one rotation removes the phases of the inverse mass and of the h term at every angle. For h, y, m != 0 (y for i kappa) no rotation removes both at cutoffs where that sum vanishes, and with all sectors summed first a common rotation exists exactly when alpha + theta is an integer multiple of pi. So the relative phase in the sum-first case is unremovable only for alpha + theta outside pi Z. The matching to an effective operator is a hypothesis (EffectiveOperatorMatching), and no statement about CP violation or observables is proved."
   - id: "Ai:2020ptm#CLAIM-02"
     kind: claim
     title: Cluster-decomposition and index-theorem derivation implies theta-independent chiral condensates
