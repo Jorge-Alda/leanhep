@@ -2395,14 +2395,50 @@ items:
       - "Ai:2020ptm#ASSUMP-11"
     validity_limits:
       - "Ai:2020ptm#LIMIT-08"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.massLine_expansion
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.mesons_hermitian
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.pionCubic_full
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.pionCubic_stationary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.printed_phase_mismatch
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.exact_stationarity
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.linear_solution
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.linear_error
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.finite_correction
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.constrained_error
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.linear_couplings
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.nucleon_vacuum_chart
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.nucleon_vacuum_rotation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.nucleon_vacuum_bilinears
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.nucleon_half_spec
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.nucleon_scalar_normalization
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.nucleon_scalar_linear
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.nucleon_direct_root_test
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:51Z"
-    notes: "The cubic Lagrangian term is B_0 Im Tr(M U_0 Phi^3)/(6 f_pi). The same expansion gives an eta term with coefficient B_0 C/(sqrt(3) f_pi). The static potential has the opposite sign. For the nucleon comparison specify the field basis, including the symmetric U = u_0 exp(i Phi/f_pi) u_0 convention of T001-35 and any corresponding rephasing of charged fields. See LIMIT-08 for the finite-coupling correction."
+    notes: "For f_pi,B_0>0, T001-104 expands the EQ-29 mass Lagrangian about U_0 with angles φ−α. The static potential has the opposite sign. With q=ξ+∑α and k=2|λ|f_pi²/B_0, EQ-30 stationarity gives C=m_i sin φ_i=k sin(q−∑φ). The full two-pion factor is (B_0 C/f_pi)(η/√3+√(2/3)η′), real with the sign shown. L1685 has an extra −i. For positive masses the linear system gives kq/(1+k∑1/m_i), with a cubic error bound in the angles and residual. For k∑1/m_i ≫ 1 the constrained coefficient approximates this linear response. In U=W exp(iP/f_pi) W, W is the diagonal unitary half-angle matrix with W²=U_0 and P=W Φ W†. Two successive chiral rotations give c_+ C/(2 f_pi) multiplying P for the scalar part of the two T001-35 spurions, with c_+=2(c₁+c₂) free. A direct square root of the whole field can change this comparison. See the T001-104 working-copy edits in reports/audit-Ai-2020ptm.md. No decay rate or EDM is derived."
   - id: "Ai:2020ptm#EQ-32"
     kind: equation
     title: Double-well sector partition functions and parity expectation value
@@ -2716,14 +2752,40 @@ items:
       - "Ai:2020ptm#ASSUMP-11"
     validity_limits:
       - "Ai:2020ptm#LIMIT-05"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.common_at_min
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.massless
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.input_sine_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.odd_mass_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.minimum_pion_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.aligned_pion_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.aligned_stationary_nonzero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.pi_globalMin_counterexample
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.pi_quarter_min
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.pi_nonzero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.couplings_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.nucleon_coefficient_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_96.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_96.singlet_mass_sq
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:22Z"
-    notes: "Blind math audit: for N_f = 3 with canonical kinetic term, the anomalous quadratic term in eq:LC gives m_{eta'}^2 = 12 |lambda| f_pi^2 (generally 4 N_f |lambda| f_pi^2), NOT 8 |lambda| f_pi^2 as printed at L1655 (which corresponds to N_f = 2)."
+    notes: "For f_pi,B_0>0 the displayed T001-104 couplings vanish together exactly when the stationary common weight C is zero. The scalar nucleon coefficient alone also vanishes for c_+=0. With nonnegative masses, ξ+∑α in 2πℤ suffices at every global diagonal minimum. Stationarity alone does not suffice there. A zero mass forces C=0 at any stationary point. For nonzero masses and anomaly coupling, C=0 requires sin(ξ+∑α)=0. At total phase π and unit masses, f_pi=B_0=1, all global diagonal minima have C=0 for |λ|=1/10 and C≠0 for |λ|=1/2. These operator tests do not establish the neutron EDM or full CP and susceptibility claims. T001-96 gives the massless aligned singlet curvature 12 |λ| f_pi² for f_pi≠0, correcting 8 at L1655 (see ANOM-001-15)."
   - id: "Ai:2020ptm#CLAIM-06"
     kind: claim
     title: Gauge-theory theta superselection vs. quantum-mechanical periodic and double-well potentials
