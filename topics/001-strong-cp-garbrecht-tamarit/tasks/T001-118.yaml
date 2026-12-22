@@ -1,0 +1,13 @@
+id: T001-118
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Test the linear-response relation for the mean topological charge under both orders of limits (Ai:2020ptm#LIMIT-06)"
+track: extension
+budget_tier: micro
+estimated_tokens: 8k-15k
+status: open
+github_issue: null
+depends_on:
+  - T001-103
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_118.lean
+instructions: CPlimits.tex L2224-2228. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes or audit reports. Use the partition function, mean and susceptibility of T001_103.lean at the reference angle theta0. (1) At finite positive volume with all sectors summed, expand mean/Omega about theta0. Give the first-order coefficient and an explicit remainder bound, and compare the order of the remainder with the printed one. (2) Determine whether the bound is uniform in the volume. (3) Repeat at a fixed symmetric cutoff and finite volume, stating where the finite partition sum is nonzero. (4) Take the volume to infinity at fixed cutoff, for the mean density and the susceptibility separately, then remove the cutoff. Compare the two sides of the relation in this order. (5) Examine angles that approach theta0 as the cutoff grows, and determine whether the fixed-cutoff expansion is uniform there. (6) Decide which step fails when the limits are exchanged, and compare with the explanation by loss of analyticity in the source. Include source-linked ProvenanceRecords, sorry-free proofs and links in claims.yaml with honest statuses.

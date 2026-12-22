@@ -1,0 +1,14 @@
+id: T001-117
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Determine the winding-density limits for both signs of the charge, in reversed order and jointly (Ai:2024cnp#CLAIM-01)"
+track: extension
+budget_tier: micro
+estimated_tokens: 8k-15k
+status: open
+github_issue: null
+depends_on:
+  - T001-09
+  - T001-103
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_117.lean
+instructions: "cpconservation.tex L190-201 and L257. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes or audit reports. Start from winding_density_iterated_limit_zero in Claims/OrderOfLimits.lean. (1) Compute the iterated limits of n/Omega for n -> +infinity and n -> -infinity after Omega -> +infinity. (2) Determine the reversed iterated limits in the real numbers and in the extended reals. (3) Characterize the joint sequences along which n/Omega converges, with its possible limits. (4) For the dilute-gas weights of T001-103, compute the normalized mean of n/Omega with a fixed symmetric cutoff, then take Omega and the cutoff to infinity in both orders. Include phases for which the finite denominator cancels in the limit. (5) State the relation, if any, between the limit of the individual ratio in (1) and the limits of the weighted mean in (4). The inference about CP violation at L198 is outside the result. Include source-linked ProvenanceRecords, sorry-free proofs and links in claims.yaml with honest statuses."

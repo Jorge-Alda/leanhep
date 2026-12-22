@@ -6,7 +6,7 @@ It is stored under `notes/` so it is never overwritten when `./leanhep-cli repor
 
 ---
 
-## Tier 1 — Completed / Submitted (`T001-34`–`T001-64`, `T001-69`–`T001-74`, `T001-79`–`T001-81`, `T001-92`–`T001-97`) & Newly Seeded (`T001-86`–`T001-87`, `T001-98`–`T001-104`)
+## Tier 1 — Completed / Submitted (`T001-34`–`T001-64`, `T001-69`–`T001-74`, `T001-79`–`T001-81`, `T001-92`–`T001-97`) & Newly Seeded (`T001-86`–`T001-87`, `T001-98`–`T001-104`, `T001-108`, `T001-110`, `T001-114`–`T001-119`)
 
 Directly formalizable algebraic, analytic, and operator-theoretic targets:
 
@@ -95,9 +95,45 @@ The distributional argument in [ANOM-001-17](ANOM-001-17.md) for `#EQ-07` is now
 - **Claims (`extracted`):** `Ai:2020ptm#EQ-29`, `#EQ-30`, `#EQ-31`, `#LIMIT-08`, `#CLAIM-05`
 - **Proposed open-outcome formalization:** Expand the mass term to third order about a diagonal vacuum. Compare finite anomaly coupling with the large-coupling approximation. Determine the meson and nucleon coefficients and when the CP-odd terms in this expansion vanish. The step to an electric dipole moment stays outside.
 
+### Newly Seeded Tier 1 Formalization Gaps (Wave 11 — `T001-108`, `T001-110`, `T001-114`–`T001-119`)
+
+These come from the registry audit of 2026-12-22.
+
+#### 1V. Lean Links Missing After Wave 10 ([`T001-108`](../tasks/T001-108.yaml)) *(uses `T001-27` / `T001-94` / `T001-95` / `T001-102`)*
+- **Claims:** `Ai:2024cnp#EQ-05`, `#EQ-06`, `#ASSUMP-02`, `Ai:2020ptm#LIMIT-02`, `#EQ-35`, `#EQ-36`
+- **Proposed work:** Bookkeeping only. Compare each item with the existing theorem that may cover part of it, record the differences in hypotheses and conventions, and reassess its status.
+
+#### 1W. Vacuum-Energy Curvature and the $\eta^\prime$ Mass in the Chiral Potential ([`T001-110`](../tasks/T001-110.yaml)) *(gap from `T001-96` / `T001-99` / `T001-104`)*
+- **Claims:** `Ai:2020ptm#CLAIM-04`, `#EQ-29`, `Ai:2025quf#EQ-05`
+- **Proposed open-outcome formalization:** Compute the second derivative of the minimized potential in $\xi$ at an aligned vacuum, with and without quark masses, and relate it to the singlet mass coefficient. Determine the $\theta$ dependence of the vacuum energy under each phase assignment. The step from the instanton gas to $|\lambda|$ stays an input.
+
+#### 1X. Phase Characters of Non-Abelian Groups ([`T001-114`](../tasks/T001-114.yaml)) *(gap from `T001-38` / `T001-50`)*
+- **Claims:** `Ai:2024vfa#ASSUMP-10`, `#LIMIT-04`
+- **Proposed open-outcome formalization:** Determine the homomorphisms into $U(1)$ for $SU(2)$, $U(2)$, a finite non-Abelian group and a group with a winding quotient. State which hypothesis is needed for the inference at `torus.tex` L531.
+
+#### 1Y. Left-Handed and Sectors-First Chiral Condensates ([`T001-115`](../tasks/T001-115.yaml)) *(gap from `T001-27`)*
+- **Claims:** `Ai:2020ptm#EQ-12`, `#EQ-13`, `#ASSUMP-08`, `#CLAIM-02`
+- **Proposed open-outcome formalization:** Extend the right-handed result of `T001-27` to the conjugate derivative, to the sum over all sectors at finite volume, and to $\beta\le 0$. Determine where the two orders of limits agree.
+
+#### 1Z. Error of the Two-Flavour Vacuum Formula at Finite $|\lambda|$ ([`T001-116`](../tasks/T001-116.yaml)) *(gap from `T001-17` / `T001-104`)*
+- **Claims:** `Ai:2025quf#EQ-06`, `#LIMIT-01`, `Ai:2020ptm#EQ-30`, `#LIMIT-08`
+- **Proposed open-outcome formalization:** Compare exact stationary points or global minima of the two-flavour potential with the printed sine formula at finite coupling. Determine where the error is uniform and how it behaves as the masses become equal near the exceptional angle.
+
+#### 1AA. Winding Density for Both Signs and the Reversed Limit ([`T001-117`](../tasks/T001-117.yaml)) *(gap from `T001-09` / `T001-103`)*
+- **Claims:** `Ai:2024cnp#CLAIM-01`
+- **Proposed open-outcome formalization:** Complete the positive-winding result of `T001-09` with negative winding, the reversed order and joint limits. Compare with the weighted mean winding density in the dilute-gas model.
+
+#### 1AB. Linear Response of the Mean Charge ([`T001-118`](../tasks/T001-118.yaml)) *(gap from `T001-103`)*
+- **Claims:** `Ai:2020ptm#LIMIT-06`
+- **Proposed open-outcome formalization:** Prove or bound the expansion of $\langle\Delta n\rangle/\Omega$ about the reference angle at finite volume, and determine what remains of it when the volume limit is taken at fixed cutoff.
+
+#### 1AC. Quotient Error for the Truncated Fixed-Sector Average ([`T001-119`](../tasks/T001-119.yaml)) *(gap from `T001-93` / `T001-98`)*
+- **Claims:** `Ai:2020ptm#EQ-17`, `#LIMIT-04`, `#CLAIM-03`
+- **Proposed open-outcome formalization:** Combine the single-factor and tail bounds of `T001-98` with the exact addition formula of `T001-93` into a bound for the full ratio. Determine when a relative error bound is possible.
+
 ---
 
-## Tier 2 — Completed / Submitted (`T001-56`–`T001-59`, `T001-65`–`T001-68`, `T001-75`–`T001-78`, `T001-82`–`T001-83`) & Open / Newly Seeded (`T001-84`–`T001-85`, `T001-88`–`T001-89`, `T001-105`–`T001-106`)
+## Tier 2 — Completed / Submitted (`T001-56`–`T001-59`, `T001-65`–`T001-68`, `T001-75`–`T001-78`, `T001-82`–`T001-83`) & Open / Newly Seeded (`T001-84`–`T001-85`, `T001-88`–`T001-89`, `T001-105`–`T001-106`, `T001-109`, `T001-111`–`T001-113`, `T001-120`)
 
 Formalizable with explicit finite-dimensional, separable-Hilbert, or discrete-lattice toy models:
 
@@ -187,6 +223,30 @@ Formalizable with explicit finite-dimensional, separable-Hilbert, or discrete-la
 - **Claims (`extracted`):** `Ai:2020ptm#DEF-05`, `#EQ-21`, `#EQ-26`, `#EQ-27`, `#ASSUMP-10`
 - **Proposed open-outcome formalization:** Check the rotated Clifford algebra and operator map, determine where the $\vartheta$-adjoint pairing of explicit Gaussian modes converges and is independent of the contour, and test the propagator prefactor on finite spans.
 
+### Newly Seeded Tier 2 Formalization Gaps (Wave 11 — `T001-109`, `T001-111`–`T001-113`, `T001-120`)
+
+These come from the registry audit of 2026-12-22. Each replaces a deferred continuum statement by a finite or one-dimensional model. The continuum statements stay in Tier 3.
+
+#### 2U. Determinant Phase in Finite Chiral Block Models ([`T001-109`](../tasks/T001-109.yaml)) *(gap from `T001-95`)*
+- **Claims:** `Ai:2020ptm#EQ-24`, `#EQ-28`, `#ASSUMP-06`, `#DEF-02`
+- **Proposed open-outcome formalization:** For an anti-Hermitian off-diagonal block matrix with block sizes $a$ and $b$ plus a chiral mass term, compute the determinant as a function of the mass phase, including several flavours and vanishing mass. Compare with the printed determinant phase. The continuum index theorem and regularization stay in Tier 3D.
+
+#### 2V. Instanton-Gas Sums from Integration over Independent Centres ([`T001-111`](../tasks/T001-111.yaml)) *(gap from `T001-102`)*
+- **Claims:** `Ai:2020ptm#ASSUMP-02`, `#EQ-02`, `#EQ-03`
+- **Proposed open-outcome formalization:** Integrate one-body insertions over independent centres and collective coordinates in a finite measure space, and compare with the double sums that `T001-102` takes as input. Determine when the overlap can be replaced by its average. Interactions between instantons and the determinants stay in Tier 3.
+
+#### 2W. Subvolume Susceptibility with Boundary-Straddling Charges ([`T001-112`](../tasks/T001-112.yaml)) *(gap from `T001-103`)*
+- **Claims:** `Ai:2020ptm#LIMIT-03`, `#EQ-18`, `Ai:2024cnp#LIMIT-05`
+- **Proposed open-outcome formalization:** Give each member of a Poisson gas an extended charge profile and compute the variance of the charge inside a finite window. Determine the correction to the point-charge result and its dependence on window and profile size.
+
+#### 2X. Gauge Projector and Temporal Links for a Finite Gauge Group ([`T001-113`](../tasks/T001-113.yaml)) *(gap from `T001-51`)*
+- **Claims:** `Ai:2024cnp#EQ-18`, `#EQ-19`, `#ASSUMP-09`, `#LIMIT-08`
+- **Proposed open-outcome formalization:** On a finite spatial graph with a finite gauge group, average over all gauge transformations or over those trivial on a boundary. Compare the resulting projectors, traces and temporal-link sums. The continuum path integral stays in Tier 3B.
+
+#### 2Y. Mode-Sum Origin of the Rotor Contact Term ([`T001-120`](../tasks/T001-120.yaml)) *(gap from `T001-32`)*
+- **Claims:** `Ai:2025quf#EQ-01`, `#EQ-02`
+- **Proposed open-outcome formalization:** Truncate the Gaussian fluctuation modes of the periodic rotor and determine the limit of the density correlator against test functions. Compare with the contact and constant terms assumed in `T001-11` and `T001-32`.
+
 ---
 
 ## Tier 3 — Deferred / Continuum QFT & Path-Integral Prose
@@ -212,6 +272,11 @@ These extracted items belong to infinite-dimensional continuum QFT, 4D path inte
 - `Ai:2020ptm#CLAIM-04` — Matching of the 't Hooft vertex to the chiral Lagrangian and proportionality of $m_{\eta'}^2$ to the subvolume susceptibility.
 - `Ai:2020ptm#DEF-06` — Chern–Simons functional and rephased wave functional on gauge fields. *(The functional-derivative operators and domains behind `#EQ-33`, `#EQ-34` and `#CLAIM-07` also remain here. `T001-38` covers only their algebra.)*
 - *(Also deferred: path-integral factorization behind `#EQ-08`, `#EQ-14` and `#EQ-15`; mode expansions, continuum spectrum and pole prescription behind `#EQ-23`, `#EQ-25`, `#EQ-27` and `#EQ-36`; $\theta$ superselection in `#CLAIM-06`; and the physical conclusions of `#CLAIM-01`, `#CLAIM-02`, `#CLAIM-03` and `#CLAIM-05` for QCD.)*
+
+### 3E. Explicit BPST Fields and Zero Modes (audit proposal of 2026-12-22, no task seeded)
+- **Claims:** `Ai:2020ptm#EQ-20`, `#EQ-22`, `Ai:2024cnp#EQ-03`
+- **Proposed open-outcome formalization:** For the explicit rational fields of `CPlimits.tex` L500–510 and L593–629, compute the field strength and its duality, apply the Dirac operator to the printed zero mode, and evaluate the zero-mode norm and the charge integral over $\mathbb{R}^4$ with the stated conventions.
+- **Route out of Tier 3:** Split into separate tasks for the 't Hooft symbol algebra and pointwise duality, the zero-mode equation, and the two radial integrals. The regulated propagator, the spectrum of nonzero modes and the single-zero-mode property stay deferred.
 
 ---
 

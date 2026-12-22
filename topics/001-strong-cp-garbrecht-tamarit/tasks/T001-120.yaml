@@ -1,0 +1,13 @@
+id: T001-120
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Derive the rotor density correlator from its Fourier mode sum as a periodic distribution (Ai:2025quf#EQ-01, #EQ-02)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-32
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+instructions: "clearingcomment.tex L114-164. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes or audit reports. For m, beta > 0 expand the fluctuation of a path with fixed total displacement in Fourier modes on a circle of length beta, each nonzero mode having the variance fixed by the action (m/2) times the integral of the squared velocity. The variances may be a stated input. (1) Compute the truncated correlators of the fluctuation and of its derivative, with normalization 1/(4 pi^2) as in the source, and add the contribution of the constant velocity. (2) Determine the pointwise behaviour of the derivative correlator as the truncation is removed, on and off coincident times. (3) Integrate it against a periodic continuously differentiable test function and determine the limit. Compare each term and sign with L150-153. (4) Integrate the truncated correlator over the full period and over a proper window. Determine for which windows the limits of truncation and integration commute, including windows with an endpoint at the insertion time, and compare with the atom convention of T001-32. (5) Express the undifferentiated truncated correlator in closed form in the limit, and check the jump of its derivative. (6) Compare fixed endpoints with free periodic boundary conditions and state which one the source formula describes. The functional measure itself is outside the result. Include source-linked ProvenanceRecords, sorry-free proofs and links in claims.yaml with honest statuses."
