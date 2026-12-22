@@ -1,0 +1,26 @@
+review_task_id: R001-113
+reviewed_task_id: T001-113
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For a finite group K and finite coordinate set X, U is a matrix representation, χ a scalar homomorphism, and Pχ=|K|⁻¹ Σχ(g)⁻¹U(g). The scalar character values have unit modulus. Pχ is idempotent and intertwines on either side by χ; its image is the possibly zero common χ-eigenspace. The adjoint-inverse condition on U implies Hermiticity. Distinct scalar sectors annihilate each other. When S commutes with every U(g), (PχS)^m=Pχ S^m for m≥1. For a subgroup H, its trivial-sector range contains the corresponding K range, with both products of averages equal to the full average. For positive powers the projected trace difference is tr((P_H−P_K) S^m), with no strictness asserted. An entrywise finite expansion for M yields path sums over Fin n→X×K and a closed-path trace including the identity at n=0. The abstract scalar-weighted specialization assumes the entry formula, with arbitrary functions and totalized inverses. The action of vertex functions on edge labels is g(s e)x(e)g(t e)⁻¹. Simultaneous kernel invariance is an input to the change-of-variables identity. Characters trivial on functions equal to 1 on B precisely depend only on restriction to B; B empty forces triviality, B=V imposes no extra restriction. For any finite group, the two-sided and right-only averages on a single group coordinate agree, both with entries 1/|G| and trace 1. In the two-element example the unrestricted identity matrix has trace 2. A permutation representation gives unitary matrices by inverse pullback. With finite K, scalar character and commuting S the weighted kernel formula is proved and yields the all-n path expansion. The trace of S^m for m≥1 splits into selected scalar sectors plus the explicit residual I−ΣPχ. Selected sectors annihilate the residual and its image has no nonzero vector in any selected joint eigenspace. Empty selection leaves I, and scalar completeness is not asserted. The final finite-family trace identity needs as input the pointwise resolution Σ_i d_i c_i(g⁻¹)=|K|δ_{g,1}, and then holds for arbitrary S. No irreducible family or character completeness is constructed. Finite groups are nonempty; an empty coordinate set has trace zero, and an empty index family cannot meet the resolution at identity."
+stage1_sha256: e6dccd2d3f4cfc5e84196eed7637537c9aa326066b77f0cdf5750314678335be
+stage1_locked_at: "2026-12-22T23:42:36Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T23:42:37Z"
+edge_cases_tested: Counting all S₃ transitions gives one admissible target transformation out of six with the source fixed and six endpoint pairs out of 36 with both free. Positive powers and the zeroth power are distinguished by a Lean witness. The finite-group cardinality and scalar character values are nonzero. The scalar-sector trace formula retains the complementary term, and the dimension-weighted formula assumes the pointwise regular-character identity.
+summary: For a finite permutation action and a transfer matrix commuting with that action, the trace of the projected transfer matrix to any natural power is a sum over closed configuration paths with a group label at each step. The projection uses a one-dimensional character. For one link with group S₃, each matrix entry is 1/6 both when averaging over both endpoints and when fixing the source. With identity transfer, the trace of the full average raised to n steps is six at n = 0 and one at every positive integer n.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_113.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_113.edge_entry
+  - LeanHEP.Topics.StrongCP.Audits.R001_113.trace_by_steps
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-22T23:49:05Z"
