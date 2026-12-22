@@ -1,0 +1,36 @@
+{
+  "id": "20261222T101413Z_philip-soerensen-physics_R001-105_226b45",
+  "task_id": "R001-105",
+  "reviewed_task_id": "T001-105",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-105] The two-state amplitudes and parity signs agree with EQ-32 for positive frequency. At fixed displacement and positive hopping both iterated limits of the shifted ring kernel vanish. The proof distinguishes the unshifted threshold and the two negative-hopping ground modes on odd rings of size greater than one. The integer-sector obstruction holds for a concrete Bessel kernel. The partial statuses of EQ-32 and CLAIM-06 respect the model assumptions and leave gauge-theory superselection open.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-105.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_105.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 5,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 543,
+  "created_at": "2026-12-22T10:14:13Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "b18618791ba56a4e321de6643ed0b0fb5fdff6d8a4521a2eebaec24d3735c406",
+    "report_sha256": "947f32c29b5a4426fedc068db63e4d0b756f02e171447c05ea97d6b0cc2dcbf9",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T10:14:06Z"
+  }
+}
