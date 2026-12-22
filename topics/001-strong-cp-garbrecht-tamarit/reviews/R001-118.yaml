@@ -1,0 +1,26 @@
+review_task_id: R001-118
+reviewed_task_id: T001-118
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Write D_N(h)=Σ_{j=-N}^N exp(ijh), F and G for the finite first and second normalized moments, a_j(t) for the integer weights, and H for the fixed-cutoff limit of F/h. The phase shift ((1−(−1)^n)/2+n)π preserves the unit phase, pair weights, F and G. For Ω>0 and any κ,h the full first ratio per Ω is 2κi sin h. For κ,Ω>0 the full second ratio at zero is 2κ and the linear error is bounded by κ|h|³/3. At fixed κ>0,N and Ω→+∞, G(0) tends to zero; F(h),G(h) tend to zero when D_N(h)≠0 and to 4κi tan(h/2), −4κ when D_N(h)=0. Taking Ω first then N at fixed h gives an iterated limit L of either moment iff every D_N(h) is nonzero and L=0. The iterated-limit predicate uses eventual inner convergence and a convergent outer function. At t>0 the full zero-phase second numerator sums to 2t exp(2t); for κ,Ω>0 the finite G(0) tends to 2κ as N grows. Taking N first then Ω gives 2κi sin h for F and 2κ for G(0). For t>0 the weights are positive and all absolute polynomial moments M_n are summable and bound their truncations. Reflection, Euler expansion and moment bounds give a real cosine denominator and imaginary sine numerator, with truncation-uniform denominator drift ≤M₂h²/2 and numerator remainder ≤M₄|h|³/6. A real quotient estimate assumes V,A>0, B≥A,C≥A/2 and the three explicit moment bounds. For each fixed κ,Ω>0, M₂h²≤a₀ suffices for a nonzero denominator and |F−ihG(0)|≤C(κ,Ω)|h|³ at every N, hence a single h-neighborhood works for all N. For every h_N→0 eventually nonzero, F(h_N,N,Ω)/h_N→2κi at this fixed volume. For κ>0 taking Ω first instead gives H=2κi tan(h/2)/(h/2) on D_N(h)=0 and zero elsewhere. At h=0 the division is totalized and D_N(0)=2N+1. For each N, H vanishes near zero; the neighborhood can depend on N. At s_N=2π/(2N+1) D_N(s_N)=0 for N>0. Both s_N and s_N/2 approach punctured zero. H tends to 2κi along s_N and equals zero along s_N/2 at every N. The corresponding Ω-first iterated limit along s_N is 2κi, and H admits no product-filter limit as (N,h)→(+∞,0 punctured) for κ>0. κ=0 collapses H, N=0 kills both moment numerators. Neither uniformity in Ω of the finite-volume bound nor a theorem on a simultaneous three-variable limit is asserted."
+stage1_sha256: 0f98f53944aa29f677ffab18fafb435d47da3efeccd8ddd706ee528207354a2f
+stage1_locked_at: "2026-12-22T23:08:46Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T23:08:55Z"
+edge_cases_tested: At unit scale the angle π/(2N+1) is positive and its leading phase sum is nonzero for every N, including N=0. The grid for the unweighted leading phase sum detected zeros at 2π/3 and 4π/3 for N=1,4,7,10 through cutoff 12. The full gas bound is independent of positive volume. The finite-window bound and its common angular neighborhood can depend on the fixed positive volume. The limit at angle zero in the volume-first slope uses Lean’s totalized quotient, while both shrinking sequences used to rule out joint convergence have nonzero increments. The analyticity claim remains extracted.
+summary: Certified the gas-model linear response in T001-118. At unit scale and angular increments π/(2N+1), the mean-density slope tends to 2i when the cutoff is removed first and to zero when the volume is taken first.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_118.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_118.regular_half_angle
+  - LeanHEP.Topics.StrongCP.Audits.R001_118.regular_half_angle_limits
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-22T23:24:55Z"
