@@ -1,0 +1,36 @@
+{
+  "id": "20261222T232123Z_arossia94_R001-119_a68068",
+  "task_id": "R001-119",
+  "reviewed_task_id": "T001-119",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-119] For positive scales, finite shifts and unit phase, the submission bounds the additive error of both truncated ratios when the denominator error estimate satisfies e₀ < 1. A relative estimate about the leading sum additionally requires that sum to be nonzero. At a = 1, b = 64, M = 3 and d = 1, the normalized retained denominator is at least 1/2. With phase 1, coefficients (1, −1) and shifts (−1, 1), the flattened quotient is zero and the exact quotient is 1/65.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-119.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_119.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 612,
+  "created_at": "2026-12-22T23:21:23Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "676deb162f905abef74646af07b99ff3f035f4256dbd1bf530864335e6f207ab",
+    "report_sha256": "52163ffa9ef1b46d3e177231f75edea533494d0abe6dae32d8047164f72a0972",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T23:21:02Z"
+  }
+}
