@@ -1,0 +1,36 @@
+{
+  "id": "20261222T140226Z_Jorge-Alda_R001-100_7fd798",
+  "task_id": "R001-100",
+  "reviewed_task_id": "T001-100",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-100] T001-100 is certified for the conditioned Poisson model of EQ-19 (CPlimits.tex L2176–2183). With t = kappa Omega > 0 and signed integer charge d, the uniform relative error bound |err d t| <= 1/t for t >= 1, uniform positive-charge bounds for d > 0 and t >= 4, nonpositive-charge real-sqrt comparison for d <= 0 and t > 0, and (as t -> +infinity) the finite-slope limit t * relVar(d, t) -> z^3/(1 + z^2) with z = (sqrt(a^2 + 4) - a)/2 for d/t -> a in R, fixed-law biconditionals (t * relVar -> 1/2 and sqrt(2*t) * relStd -> 1 iff d/t -> 0), superlinear scalings (d^3/t^2 * relVar -> 1 for d/t -> +infinity; t^2/(-d) * relVar -> 1 for d/t -> -infinity), and quadratic-charge limit n^2 * relStd(n^2, n) -> 1 match their docstrings, claims.yaml (status partially_proved, noting L2185–2187 lies outside), and ANOM-001-11.md. The witness file R001_100.lean checks profile(3/2) = 1/10 and profile(-3/2) = 8/5 via d = ±3n, t = 2n (showing t * relVar eventually exceeds 5/8 along d = -3n, t = 2n, so 0 < d is required in printed_bound), verifies relStd(-n^2, n) -> 1, proves relStd(1, n)/sqrt(1/n) -> 1/sqrt(2) (showing d -> +infinity is required in printed_ratio_zero), checks d = 1, t = 4 non-vacuity, and confirms relVar 0 0 = 0 via Lean's a/0 = 0.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-100.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_100.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 7,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 555,
+  "created_at": "2026-12-22T14:02:26Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "978114156d520be70ad74bc9025b69ce95a66cec412d66d6cef3cd62daa0da9b",
+    "report_sha256": "79cdfacc7096367f38447bc10773e2904a4b124d3a5b647dc549a205395c1771",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T14:01:30Z"
+  }
+}
