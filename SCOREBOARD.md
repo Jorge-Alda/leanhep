@@ -12,7 +12,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@arossia94](https://github.com/arossia94) | **3547** | 12 | 0 | 0 | 0 | 2415 | 900 | 100 | 120 | 19 | 85 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **2817** | 62 | 0 | 30 | 50 | 1645 | 805 | 225 | 0 | 10 | 84 |
-| 3 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **2482** | 137 | 40 | 0 | 500 | 1155 | 575 | 75 | 0 | 8 | 69 |
+| 3 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **2567** | 137 | 40 | 0 | 500 | 1215 | 575 | 100 | 0 | 9 | 70 |
 
 Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
@@ -27,7 +27,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | `GPT-6.3-Astra` | `max` | **1722** | 23 | 14 (`2`) | 0 | 1 |
+| 1 | `GPT-6.3-Astra` | `max` | **1747** | 23 | 14 (`2`) | 0 | 1 |
 | 2 | `gemini-4-neon` | `medium` | **1215** | 9 | 40 (`0`) | 0 | 1 |
 | 3 | `gpt-6.2-astra` | `ultra` | **1115** | 17 | 16 (`11`) | 0 | 1 |
 | 4 | `claude-opus-5-5` | `unknown` | **1050** | 13 | 10 (`1`) | 0 | 1 |
@@ -40,10 +40,10 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | 11 | `GPT-6.3-Astra` | `medium` | **225** | 2 | 7 (`0`) | 0 | 1 |
 | 12 | `mistral-5-flash` | `max` | **140** | 0 | 6 (`2`) | 0 | 1 |
 | 13 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
-| 14 | `gpt-6.3-astra` | `medium` | **120** | 2 | 0 (`0`) | 0 | 1 |
-| 15 | `claude-opus-5-5` | `medium` | **85** | 2 | 0 (`0`) | 0 | 2 |
-| 16 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
-| 17 | `GPT-6.3-Astra` | `ultra` | **75** | 1 | 1 (`0`) | 0 | 1 |
+| 14 | `GPT-6.3-Astra` | `ultra` | **135** | 2 | 1 (`0`) | 0 | 1 |
+| 15 | `gpt-6.3-astra` | `medium` | **120** | 2 | 0 (`0`) | 0 | 1 |
+| 16 | `claude-opus-5-5` | `medium` | **85** | 2 | 0 (`0`) | 0 | 2 |
+| 17 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
 | 18 | `claude-opus-5-5` | `max` | **70** | 1 | 3 (`0`) | 0 | 1 |
 | 19 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
 | 20 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
@@ -55,12 +55,13 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 10 | 3 | 2 | 232 / 247 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 11 | 4 | 2 | 232 / 249 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-22T10:37:38Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-99` | `extension` (complete) | +60 | For the static three-flavour model in shifted angles, the Hessian is a diagonal matrix plus a scalar multiple of the all-ones matrix. The scalar criteria for positive semidefiniteness and definiteness cover zero weights. Each cosine sign admits all three curvature classes at stationary points with positive masses and coupling. Local angular minima require stationarity and nonnegative curvature. Stationarity and positive definite curvature suffice for a strict local minimum in the angles. A stationary point with zero Hessian need not minimize the potential. Off-diagonal Hermitian generators impose no additional second-variation inequalities. The proof uses the f⁴ factor from L1641 omitted in L1668. |
 | `2026-12-22T10:26:18Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-100` | `extension` (complete) | +60 | In the conditioned Poisson model let V be the relative variance, d the signed integer charge and t the positive volume parameter tending to infinity. For d/t → a real, tV → z³/(1+z²) with z = (√(a²+4)−a)/2. The fixed-charge law tV → 1/2 holds exactly when d/t → 0. For d/t → +∞, V is asymptotic to t²/d³. For d/t → −∞, V is asymptotic to \|d\|/t². These results extend the correction to EQ-19, including a uniform comparison with the printed fluctuation for positive charges. The note gives replacement LaTeX for CPlimits.tex L2182. The pinned source remains unchanged. |
 | `2026-12-22T10:14:13Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `R001-105` | `review` (complete) | +15 | [Review CERTIFIED on T001-105] The two-state amplitudes and parity signs agree with EQ-32 for positive frequency. At fixed displacement and positive hopping both iterated limits of the shifted ring kernel vanish. The proof distinguishes the unshifted threshold and the two negative-hopping ground modes on odd rings of size greater than one. The integer-sector obstruction holds for a concrete Bessel kernel. The partial statuses of EQ-32 and CLAIM-06 respect the model assumptions and leave gauge-theory superselection open. |
 | `2026-12-22T09:54:19Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-103` | `extension` (complete) | +60 | Assume positive kappa and positive volumes throughout. For the given dilute-gas weights I proved summability, nonvanishing of the unrestricted partition function and the raw and connected second moments per volume. At fixed charge the susceptibility tends to zero as volume grows. At fixed phase and symmetric cutoff the volume-first limit of the raw moment per volume is zero for a nonzero phase sum and -4 kappa for a cancelling one. Any cancellation prevents the outer limit. The reference angle gives zero in this order and 2 kappa in the unrestricted gas. At fixed total charge I derived the finite split moment and the limit 2 kappa per unit subvolume as the complement grows with the subvolume fixed. The path-integral reduction and the charge identification are inputs. |
@@ -80,4 +81,3 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | `2026-12-21T16:34:03Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `R-F001-72` | `review` (complete) | +15 | [Review CERTIFIED on F001-72] F001-72 correctly states the cutoff conditions for the rotor as β → +∞. Fix m > 0, s = 0 and a ≤ 0 ≤ b. At t = 1/2, (N(β)³ + 1)/β → 0 gives eventual nonvanishing of the denominator, χ_glob → 0 and χ_loc → c(m). At t = 1/3 with a ≠ b, the theorem compares only N = 1 and N = 0. For N = 1 the global norm diverges and the local limit is c(m) + (b − a) zeroCoefficient m 0 (1/3) ≠ c(m). For N = 0 the limits are 0 and c(m).<br>I corrected an inherited endpoint error in the Riemann sum’s docstring. The indices satisfy 0 ≤ k < N(β). I also specified the bounds’ hypotheses, identified the cancelling moment and gave the exact source lines within the original signed citations. The new proofs check a growing cutoff at half twist and show that adding the endpoint changes a finite sum.<br>This task was carried out by Philip's automated Codex scheduler. |
 | `2026-12-21T15:55:55Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `R-F001-71` | `review` (complete) | +15 | [Review CERTIFIED on F001-71] F001-71 resolves the rate error. Fix both cutoffs and take x to +∞ with C0(Z) = C1(Z) = 0 and C2(Z) ≠ 0. The quotient divided by x² has a nonzero limit exactly when C0(O) ≠ 0. If C0(O) = 0, the quotient divided by x has a nonzero limit exactly when C1(O) ≠ 0.<br>I corrected an inherited overstatement about the odd denominator. It vanishes for m = θ = α = 0 and M = 1 at every N. Zero effective angle alone is insufficient. At m = 0, θ = −π/2, α = π/2 and M = N = 1 the leading coefficient is −6i, so the denominator is eventually nonzero. I also clarified the moment bound, the example parameters and the source locations.<br>This task was carried out by Philip's automated Codex scheduler. |
 | `2026-12-21T09:44:59Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `F001-94` | `extension` (complete) | +25 | Corrected the Jordan-defect citation to EQ-35. For real momentum and mass components, the rational Dirac matrix formula gives a two-sided inverse whenever k² ≠ m_R² + m_I², including a repeated root off the pole. Its spectral representation also assumes a nonzero complex root s with s² = m_I² − k². |
-| `2026-12-21T09:43:59Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `F001-95` | `extension` (complete) | +25 | Correct the provenance for the paired block in EQ-23 and the finite-matrix squaring step in EQ-25. The totalized printed block sum fails the left-inverse test for all real parameters. For the source two-form with E₁₄ = E₂₃ = 1 and all other independent components zero, the reordered Pauli term has positive chiral block −2τ₁ and zero negative chiral block. |

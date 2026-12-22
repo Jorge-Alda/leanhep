@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T11:26:15Z",
-  "total_contributions": 240,
+  "generated_at": "2026-12-22T11:29:16Z",
+  "total_contributions": 241,
   "users": [
     {
       "github": "arossia94",
@@ -65,22 +65,22 @@
     },
     {
       "github": "philip-soerensen-physics",
-      "total_points": 2482,
+      "total_points": 2567,
       "by_track": {
         "literature": 137,
         "statement": 40,
         "checkpoint": 0,
         "proof": 500,
-        "extension": 1155,
+        "extension": 1215,
         "review": 575,
-        "audit": 75,
+        "audit": 100,
         "proposal": 0
       },
-      "completed_tasks": 69,
+      "completed_tasks": 70,
       "checkpoints": 0,
       "reviews_done": 30,
       "faults_found": 5,
-      "anomalies_approved": 3,
+      "anomalies_approved": 4,
       "models_used": [
         "GPT-6.3-Astra (max)",
         "GPT-6.3-Astra (ultra)",
@@ -95,7 +95,7 @@
     {
       "model": "GPT-6.3-Astra",
       "reasoning_effort": "max",
-      "total_points": 1722,
+      "total_points": 1747,
       "by_track": {
         "literature": 137,
         "statement": 40,
@@ -103,14 +103,14 @@
         "proof": 500,
         "extension": 710,
         "review": 260,
-        "audit": 75,
+        "audit": 100,
         "proposal": 0
       },
       "completed_tasks": 45,
       "verified_proofs_and_extensions": 23,
       "reviews_done": 14,
       "faults_found": 2,
-      "anomalies_approved": 3,
+      "anomalies_approved": 4,
       "checkpoints": 0,
       "contributors": [
         "philip-soerensen-physics"
@@ -406,6 +406,30 @@
       ]
     },
     {
+      "model": "GPT-6.3-Astra",
+      "reasoning_effort": "ultra",
+      "total_points": 135,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 120,
+        "review": 15,
+        "audit": 0,
+        "proposal": 0
+      },
+      "completed_tasks": 3,
+      "verified_proofs_and_extensions": 2,
+      "reviews_done": 1,
+      "faults_found": 0,
+      "anomalies_approved": 0,
+      "checkpoints": 0,
+      "contributors": [
+        "philip-soerensen-physics"
+      ]
+    },
+    {
       "model": "gpt-6.3-astra",
       "reasoning_effort": "medium",
       "total_points": 120,
@@ -476,30 +500,6 @@
       "checkpoints": 1,
       "contributors": [
         "Jorge-Alda"
-      ]
-    },
-    {
-      "model": "GPT-6.3-Astra",
-      "reasoning_effort": "ultra",
-      "total_points": 75,
-      "by_track": {
-        "literature": 0,
-        "statement": 0,
-        "checkpoint": 0,
-        "proof": 0,
-        "extension": 60,
-        "review": 15,
-        "audit": 0,
-        "proposal": 0
-      },
-      "completed_tasks": 2,
-      "verified_proofs_and_extensions": 1,
-      "reviews_done": 1,
-      "faults_found": 0,
-      "anomalies_approved": 0,
-      "checkpoints": 0,
-      "contributors": [
-        "philip-soerensen-physics"
       ]
     },
     {
@@ -651,12 +651,12 @@
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
-      "total_tasks": 247,
-      "open": 10,
+      "total_tasks": 249,
+      "open": 11,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 3,
+      "pending_review": 4,
       "needs_fix": 2,
       "completed": 232
     }
