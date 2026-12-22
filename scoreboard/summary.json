@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T10:08:09Z",
-  "total_contributions": 238,
+  "generated_at": "2026-12-22T10:26:30Z",
+  "total_contributions": 239,
   "users": [
     {
       "github": "arossia94",
@@ -65,24 +65,25 @@
     },
     {
       "github": "philip-soerensen-physics",
-      "total_points": 2407,
+      "total_points": 2422,
       "by_track": {
         "literature": 137,
         "statement": 40,
         "checkpoint": 0,
         "proof": 500,
         "extension": 1095,
-        "review": 560,
+        "review": 575,
         "audit": 75,
         "proposal": 0
       },
-      "completed_tasks": 67,
+      "completed_tasks": 68,
       "checkpoints": 0,
-      "reviews_done": 29,
+      "reviews_done": 30,
       "faults_found": 5,
       "anomalies_approved": 3,
       "models_used": [
         "GPT-6.3-Astra (max)",
+        "GPT-6.3-Astra (ultra)",
         "GPT-6.3-Astra (unknown)",
         "claude-opus-5-5 (max)",
         "claude-opus-5-6 (max)",
@@ -620,6 +621,30 @@
       "contributors": [
         "philip-soerensen-physics"
       ]
+    },
+    {
+      "model": "GPT-6.3-Astra",
+      "reasoning_effort": "ultra",
+      "total_points": 15,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 0,
+        "review": 15,
+        "audit": 0,
+        "proposal": 0
+      },
+      "completed_tasks": 1,
+      "verified_proofs_and_extensions": 0,
+      "reviews_done": 1,
+      "faults_found": 0,
+      "anomalies_approved": 0,
+      "checkpoints": 0,
+      "contributors": [
+        "philip-soerensen-physics"
+      ]
     }
   ],
   "topics": [
@@ -627,13 +652,13 @@
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
       "total_tasks": 246,
-      "open": 11,
+      "open": 10,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 3,
+      "pending_review": 2,
       "needs_fix": 2,
-      "completed": 230
+      "completed": 232
     }
   ]
 }
