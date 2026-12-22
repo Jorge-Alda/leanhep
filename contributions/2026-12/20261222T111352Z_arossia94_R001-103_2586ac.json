@@ -1,0 +1,36 @@
+{
+  "id": "20261222T111352Z_arossia94_R001-103_2586ac",
+  "task_id": "R001-103",
+  "reviewed_task_id": "T001-103",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-103] I certify the stated results for the supplied dilute-gas weights. At unit coupling and phase 2π/3, the large-volume limit at fixed symmetric cutoff N is −4 when N ≡ 1 mod 3 and zero otherwise. The exact denominator is eventually nonzero for each N. At fixed total charge −2 and unit coupling the global moment per volume tends to zero, while the moment per unit subvolume of size three tends to two as the complement grows. The path-integral reduction and the identification of integrated charge remain inputs.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-103.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_103.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 545,
+  "created_at": "2026-12-22T11:13:52Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "d9cd75e82beeb1b4ab0814b402dfff28f3e96b5419295ff6c522536eddb7339c",
+    "report_sha256": "2d913c46f96858129ee32f3073fbb579ee8c20d84815c538010b3d6abfca3376",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T11:13:25Z"
+  }
+}
