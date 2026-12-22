@@ -1,0 +1,34 @@
+{
+  "id": "20261222T212220Z_arossia94_T001-116_f212f3",
+  "task_id": "T001-116",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For positive two-flavour masses a,b, set m = min(a,b), c = 2|λ|f²/B and s = ξ + θ̄. At a global minimum with c > m and cos(s) ≥ 0, the absolute error of the printed mass-weighted sine is at most 6m²/c. At s = π and c > 0, the exact current is nonzero iff |a−b| < ab/c < a+b. For every c ≥ 1 and every left neighborhood of π there are unequal masses with b = 1 and a global minimum whose absolute error exceeds 1/4. The comparison with the earlier source uses its two-flavour shifted-angle convention.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_116.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 51,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 586,
+  "created_at": "2026-12-22T21:22:20Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "9cbf1dcc5bff7dd3773b485f1b51a089448f3eb2f6f60c1a4d78bc0decf500af",
+    "report_sha256": "a54c0653a335630d4e7df4c6449df07b081dbccae40ab28fc20d3fe5f2dc62e5",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2026-12-22T21:21:51Z"
+  }
+}

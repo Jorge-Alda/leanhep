@@ -173,13 +173,18 @@ items:
     mathematical_summary: "The expansion uses |λ| much greater than B₀ m_d/f_π² with ξ + θ̄ in the first quadrant. The approximate relation for the phase sum selects a branch of the sine equation."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_116.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.min_near_even_period
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_116.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.physical_first_quadrant_error
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:44Z"
+    notes: For positive masses a and b let m = min(a,b) and c = 2 |λ| f²/B. T001-116 assumes c > m and cos(ξ+θ̄) ≥ 0 for its finite-coupling bound. The error at a global minimum is at most 6m²/c, so the ratio m/c controls the error in units of m. The hierarchy using b at L203 suffices for either ordering of the masses.
   - id: "Ai:2025quf#LIMIT-02"
     kind: validity_limit
     title: Nonzero masses in the inverse-mass expression
@@ -435,6 +440,7 @@ items:
       The two values of m sin(theta-bar/2 + varphi_u) are +/- m sqrt(1 - r^2) and tend to +/- m
       as |lambda| grows. For 4|lambda| f_pi^2 <= B_0 m, including equality and |lambda| = 0,
       the unique minimum modulo 2pi is aligned at varphi_u = varphi_d = -theta-bar/2.
+      T001-116 uses the normalized potential with masses a,b > 0 and anomaly strength c = 2 |λ| f²/B. At a global minimum the positive branch is exact at s−d, where s = ξ+θ̄ and d is the residual angle. For c > min(a,b) and cos s ≥ 0 the absolute error of evaluating the expression at s is at most 6 min(a,b)²/c. Outside the source quadrant, for each c ≥ 1 and every left neighborhood of π there are masses b = 1 and 0 < a < 1 with (1−a)c² < 2 and a global minimum with absolute error greater than 1/4.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.largeLambda_radicand_eq_zero_iff
@@ -444,6 +450,18 @@ items:
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.chiral_dashen_canted_sine_branches
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.chiral_dashen_sin_ne_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_116.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.regular_residual_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_116.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.min_printed_at_shifted_sum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_116.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.physical_first_quadrant_error
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_116.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.pi_global_min_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_116.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.pi_current_ne_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_116.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.punctured_unequal_mass_counterexample
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra

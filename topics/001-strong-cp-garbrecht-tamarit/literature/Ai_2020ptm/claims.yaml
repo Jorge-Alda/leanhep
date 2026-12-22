@@ -2285,13 +2285,17 @@ items:
     assumptions: []
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_116.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.min_error_of_radius_pos
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_116.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.punctured_unequal_mass_counterexample
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:09Z"
-    notes: "Blind math audit notes dimensionally the large-anomaly condition is |lambda| f_pi^2 >> B_0 m_i (with f_pi^4 restored in L1668); N_f=2 formula assumes m_u, m_d > 0 and is singular (0/0, Dashen point) at m_u = m_d and xi + alpha_u + alpha_d = pi mod 2 pi; N_f=3 linear formula assumes |varphi_i| << 1 for all i, m_u m_d + m_d m_s + m_s m_u != 0, B_0 m_i > 0, |lambda| > 0, and B_0 tilde_m << 2 |lambda| f_pi^2 (finite-|lambda| denominator is 1 + B_0 tilde_m / (2 |lambda| f_pi^2))."
+    notes: "Blind math audit notes dimensionally the large-anomaly condition is |lambda| f_pi^2 >> B_0 m_i (with f_pi^4 restored in L1668); N_f=2 formula assumes m_u, m_d > 0 and is singular (0/0, Dashen point) at m_u = m_d and xi + alpha_u + alpha_d = pi mod 2 pi; N_f=3 linear formula assumes |varphi_i| << 1 for all i, m_u m_d + m_d m_s + m_s m_u != 0, B_0 m_i > 0, |lambda| > 0, and B_0 tilde_m << 2 |lambda| f_pi^2 (finite-|lambda| denominator is 1 + B_0 tilde_m / (2 |lambda| f_pi^2)). T001-116 quantifies the large-coupling approximation within the two-flavour model. For positive masses a,b, c > min(a,b) and R(s) > 0, the absolute error at a global minimum is at most 6ab min(a,b)/(c R(s)), with R(s)² = a²+b²+2ab cos s. The three-flavour reduction and the separate small-angle approximation at L1674 remain assumptions of the source."
   - id: "Ai:2020ptm#LIMIT-09"
     kind: validity_limit
     title: Spacelike momentum restriction for free Minkowski vartheta=0 eigenbasis
@@ -3141,12 +3145,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_96.unshiftedPotential_stationary_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_96.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_96.shiftedPotential_stationary_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_116.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.quoted_two_flavour_branch
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_116.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.min_error_of_radius_pos
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:50Z"
-    notes: "The printed L1668 omits f_pi⁴. Use U_0 with angles φ−α, as in the replacements for L1664 and L1668 in reports/audit-Ai-2020ptm.md. With δ=ξ+∑α−∑φ the stationary equations read B_0 f_pi² m_i sin φ_i = 2 |λ| f_pi⁴ sin δ. T001-99 gives the exact angular Hessian with diagonal weights B_0 f_pi² m_i cos φ_i and common entry 2 |λ| f_pi⁴ cos δ. At a stationary point positive definiteness suffices for a strict local minimum in the angles, while positive semidefiniteness is necessary and can hold even at a nonminimum. The sign of cos δ alone does not classify the Hessian. The scalar tests include zero masses and f_pi=0. The quoted two-flavour and linearized solutions lie outside these tests. T001-101: for N_f = 3 and real parameters, shiftedPotential_stationary_iff proves that all three angular derivatives of the potential vanish exactly when B_0 f_pi^2 m_i sin(varphi_i) = 2 |lambda| f_pi^4 sin(xi + sum alpha_j - sum varphi_j) for each i. This is L1668 with the missing f_pi^4 and U_0 = diag(exp(i(varphi_i - alpha_i))). For U_0 = diag(exp(i theta_i)) as on L1664, unshiftedPotential_stationary_iff gives B_0 f_pi^2 m_i sin(theta_i + alpha_i) = 2 |lambda| f_pi^4 sin(xi - sum theta_j). These two declarations do not treat minimality, the two-flavour solution or the linearized solution."
+    notes: "The printed L1668 omits f_pi⁴. Use U_0 with angles φ−α, as in the replacements for L1664 and L1668 in reports/audit-Ai-2020ptm.md. With δ=ξ+∑α−∑φ the stationary equations read B_0 f_pi² m_i sin φ_i = 2 |λ| f_pi⁴ sin δ. T001-99 gives the exact angular Hessian with diagonal weights B_0 f_pi² m_i cos φ_i and common entry 2 |λ| f_pi⁴ cos δ. At a stationary point positive definiteness suffices for a strict local minimum in the angles, while positive semidefiniteness is necessary and can hold even at a nonminimum. The sign of cos δ alone does not classify the Hessian. The scalar tests include zero masses and f_pi=0. The quoted two-flavour and linearized solutions lie outside these tests. T001-101: for N_f = 3 and real parameters, shiftedPotential_stationary_iff proves that all three angular derivatives of the potential vanish exactly when B_0 f_pi^2 m_i sin(varphi_i) = 2 |lambda| f_pi^4 sin(xi + sum alpha_j - sum varphi_j) for each i. This is L1668 with the missing f_pi^4 and U_0 = diag(exp(i(varphi_i - alpha_i))). For U_0 = diag(exp(i theta_i)) as on L1664, unshiftedPotential_stationary_iff gives B_0 f_pi^2 m_i sin(theta_i + alpha_i) = 2 |lambda| f_pi^4 sin(xi - sum theta_j). These two declarations do not treat minimality, the two-flavour solution or the linearized solution. For the quoted two-flavour formula at L1672, T001-116 uses the shifted phases u = x+αᵤ and v = y+α_d. For positive masses at a global minimum the exact positive branch takes the argument u+v = (ξ+αᵤ+α_d)−(ξ−x−y). Neglecting the residual recovers the argument printed at L1672. The finite-coupling normalization follows from the potential including f⁴. The proof starts with two flavours."
   - id: "Ai:2020ptm#EQ-31"
     kind: equation
     title: "CP-odd eta'->2pi meson and meson-nucleon effective operators"
