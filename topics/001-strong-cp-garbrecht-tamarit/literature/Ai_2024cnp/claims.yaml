@@ -1803,6 +1803,20 @@ items:
         declaration: LeanHEP.Topics.StrongCP.LatticeParity.ring_partner
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_77.lean
         declaration: LeanHEP.Topics.StrongCP.LatticeParity.ring_even_mixture
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorBand.rotor_spectrum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorBand.crossing_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorBand.free_crossing
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorBand.parity_at_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorBand.free_doublet
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorBand.minimum_gap
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
+        declaration: LeanHEP.Topics.StrongCP.RotorBand.ground_parity
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1818,11 +1832,14 @@ items:
 
       T001-67 tests parity in a discrete model. Ordinary parity reverses the winding shift,
       so it exchanges θ and −θ. Outside πℤ a sector eigenvector cannot have definite ordinary
-      parity, and a commuting parity gives it an orthogonal partner at the same energy.
+      parity. For a joint energy and shift eigenvector in such a sector, parity gives
+      an orthogonal partner at the same energy if it commutes with H on that vector.
       A simple joint eigenline has definite parity iff θ belongs to πℤ and the parity
       commutator with H vanishes on the state. At θ in πℤ, when H commutes with parity,
-      a joint eigenspace contains a vector of indefinite parity iff both signs occur. Removing the
-      phase from the shift transports the symmetry. On a winding orbit the plane wave
+      a joint eigenspace contains a vector of indefinite parity iff both signs occur.
+      For a reference model (H₀, U₀, P), a unitary R satisfying HR = RH₀ and
+      UR = exp(iθ) RU₀ transports parity to RPR⁻¹ for H and exp(−iθ) U
+      (transport_model). On a winding orbit the plane wave
       exp(iθn) is even under exp(2iθn) times reflection at every θ. These results leave
       the continuum gauge-orbit separation and the identification θᵗʳ = θ open.
 
@@ -1843,6 +1860,13 @@ items:
       finite dimensional. On the winding line the operators act algebraically on all functions
       ℤ → ℂ. The identification with continuum operators is a modelling choice. Separation
       of continuum gauge-orbit derivatives lies outside this calculation.
+
+      T001-84 tests the parity inference in a rotor restricted to modes 0 and 1.
+      At θ = π the free ground space is all of ℂ². Reflection exchanges the two
+      coordinate states. At π the potential V cos φ preserves this reflection
+      and gives a gap |V|. The lower line is even for V < 0 and odd for V > 0.
+      Thus parity alone permits a splitting. The finite crossing does not establish
+      spontaneous symmetry breaking or settle the continuum argument.
   - id: "Ai:2024cnp#EQ-19"
     kind: equation
     title: Yang–Mills path integral from the unrestricted projector
