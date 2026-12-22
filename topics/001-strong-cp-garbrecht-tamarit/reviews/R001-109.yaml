@@ -1,0 +1,29 @@
+review_task_id: R001-109
+reviewed_task_id: T001-109
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Purely finite-dimensional complex linear-algebraic and elementary-calculus theory (zero global axioms, no continuum/infinite-dimensional limits) for the (a+b)x(a+b) block matrix Fn_1(W,z)=[[conj(z)I_a, W], [-W^H, z I_b]] and its Kronecker generalization Fn_10(W,M)=[[I_a x M^H, W x I_n], [-(W^H x I_n), I_b x M]] over fixed finite dimensions a,b,n in N, W in C^(a x b), M in C^(n x n). Establishes: (1) Schur-complement determinant factorizations into strictly positive/nonnegative real Hermitian determinants Fn_3(W,m)=m^2 I_a + W W^H and Fn_11(W,M)=(W^H W)xI_n + I_b x (M M^H) times powers of m, conj(det M), or det M, extended to singular M via GL_n(C) density (Thm_1-Thm_6, Thm_31-Thm_39); (2) exact phase and modulo-2pi Real.Angle argument formulas det(Fn_1(W, m e^(i alpha))) = |det| e^(i alpha (b-a)) (for m>0), sign flip (-1)^(a+b) under negation of matrix or m, specializations for b=a+1, b=a, a=b+1, ratio to square block V, finite products over shared W (Thm_7-Thm_13, Thm_26-Thm_27, Thm_29-Thm_30), and arg(det Fn_10(W,M)) = (b-a)*arg(det M) in Real.Angle for det M != 0 (Thm_40-Thm_41); (3) equality of logarithmic alpha-derivative, resolvent trace against Fn_4/Fn_5 (for invertible Fn_1), and kernel index dim ker W - dim ker W^H = b - a = tr(Fn_4|_{ker Fn_1(W,0)}) with invertibility at z=0 iff a=b and rank(W)=a (Thm_14-Thm_25, Thm_28). Notes: Fn_9 is unused; all divisions and matrix inverses are properly guarded by nonzero hypotheses; some hypotheses (m!=0 in Thm_11/14/29, m>0 in Thm_13/30) are slightly stronger than mathematically necessary; Thm_38 is vacuous at n=0."
+stage1_sha256: 435acd5bd6b6025d8b2db7b1f0da8c2d2e05a50453a848b0bc3f5bc0c2664b54
+stage1_locked_at: "2026-12-22T22:44:56Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T22:44:57Z"
+edge_cases_tested: "Tested unequal blocks a=1, b=2 with full-rank W=!![2,0] at m=3>0 and m=-3<0 (sign flip at odd a+b), zero W=0 with extra opposite-chirality zero-mode pair (dim ker W^H=1, dim ker W=2, kernelGrading_trace=1, log_deriv=i), massless m=0 boundary (unequal blocks, singular 2x2, invertible 2x2), balanced reference ratio V=!![1] (denominator 10!=0), non-normal invertible M=!![I,1;0,2] (Real.Angle phase pi/2), singular M=!![1,0;0,0] for unequal (det=0) vs matched (det=20!=0) blocks, manual inspection of zero-dimension edge cases (a=0, b=0, c=0, n=0) on T001_109.lean, and claims.yaml/summary back-reconstruction."
+summary: "Certified T001-109 via blind two-stage review and concrete witnesses in R001_109.lean: finite chiral block determinant phase, negative-mass sign flip at odd a+b, extra zero-mode pair phase/index invariance, massless invertibility boundary, determinant ratio, and non-normal/singular general flavour matrix behavior match claims.yaml statuses (extracted/defined/partially_proved) with no unguarded division by zero or scope overclaims."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_109.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_109.witness_unequal_block_and_neg_mass
+  - LeanHEP.Topics.StrongCP.Audits.R001_109.witness_extra_zero_mode_pair
+  - LeanHEP.Topics.StrongCP.Audits.R001_109.witness_massless_boundary
+  - LeanHEP.Topics.StrongCP.Audits.R001_109.witness_det_ratio
+  - LeanHEP.Topics.StrongCP.Audits.R001_109.witness_general_flavour
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: high
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-22T22:58:36Z"
