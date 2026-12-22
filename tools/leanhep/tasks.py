@@ -23,7 +23,14 @@ from .constants import (
 from .datafmt import dump_json, load_json, load_yaml
 from .latex import list_topic_dirs, resolve_topic_dir
 from .onboard import augmented_env
-from .session import load_session, normalize_github_handle, normalize_model_slug, require_session, utc_now_iso
+from .session import (
+    is_admin,
+    load_session,
+    normalize_github_handle,
+    normalize_model_slug,
+    require_session,
+    utc_now_iso,
+)
 
 CLAIM_COMMENT_RE = re.compile(
     r"^\s*/claim\s+@?([A-Za-z0-9-]+)(?:\s*\|\s*model:\s*([^|\n]+))?(?:\s*\|\s*effort:\s*([^|\n]+))?",
@@ -252,6 +259,39 @@ def collect_task_authors(topic_dir: Path, task_id: str) -> set[str]:
     return authors
 
 
+def _direct_task_authors(topic_dir: Path, task_id: str) -> set[str]:
+    """Return lowercase handles that submitted or checkpointed `task_id` itself (no lineage)."""
+    target = task_id.strip().lower()
+    records = [load_json(p) for p in CONTRIBUTIONS_DIR.rglob("*.json")] if CONTRIBUTIONS_DIR.exists() else []
+    records = [r for r in records if isinstance(r, dict) and str(r.get("task_id", "")).lower() == target]
+    records += load_task_checkpoints(topic_dir, task_id)
+    handles = (normalize_github_handle(str((r.get("signature") or {}).get("github", ""))).lower() for r in records)
+    return {h for h in handles if h}
+
+
+def review_exception_handle(topic_dir: Path, review_task_id: str, reviewed_task_id: str) -> str | None:
+    """Return the handle admitted by the `review_exception` block of one review task, if it is valid.
+
+    The block lives in the admin-only task YAML and never applies to another review. It lifts only the
+    lineage-based reviewer exclusion. Authors of the reviewed task itself and all excluded models stay barred.
+    """
+    if not review_task_id or not reviewed_task_id:
+        return None
+    spec = load_yaml(topic_dir / "tasks" / f"{review_task_id.strip()}.yaml", default={}) or {}
+    exc = spec.get("review_exception")
+    if not isinstance(exc, dict) or str(spec.get("reviews_task", "")).lower() != reviewed_task_id.strip().lower():
+        return None
+    handle = normalize_github_handle(str(exc.get("reviewer") or "")).lower()
+    approver = normalize_github_handle(str(exc.get("approved_by") or "")).lower()
+    if not handle or not str(exc.get("reason") or "").strip():
+        return None
+    if approver == handle or not is_admin(approver):
+        return None
+    if handle in _direct_task_authors(topic_dir, reviewed_task_id):
+        return None
+    return handle
+
+
 def collect_task_models(topic_dir: Path, task_id: str) -> set[str]:
     """Return normalized model slugs of all AI models that authored or checkpointed `task_id` (or its fix lineage)."""
     visited: set[str] = set()
@@ -447,6 +487,7 @@ def list_tasks(
             excluded_users = collect_task_authors(tdir, reviewed_tid) if reviewed_tid else set()
             for ex in spec.get("excluded_reviewers") or []:
                 excluded_users.add(normalize_github_handle(str(ex)).lower())
+            excluded_users.discard(review_exception_handle(tdir, str(spec["id"]), reviewed_tid) or "")
             if sess.get("github") and normalize_github_handle(str(sess["github"])).lower() in excluded_users:
                 continue
 
@@ -516,6 +557,7 @@ def claim_task(task_id: str, post_github_comment: bool = True) -> dict[str, Any]
         excluded = collect_task_authors(tdir, reviewed_tid) if reviewed_tid else set()
         for ex in spec.get("excluded_reviewers") or []:
             excluded.add(normalize_github_handle(str(ex)).lower())
+        excluded.discard(review_exception_handle(tdir, str(spec["id"]), reviewed_tid) or "")
         if session["github"].lower() in excluded:
             raise RuntimeError(
                 f"Blind-review independence rule: @{session['github']} contributed to `{reviewed_tid}` "

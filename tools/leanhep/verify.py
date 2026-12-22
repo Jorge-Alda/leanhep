@@ -27,7 +27,7 @@ from .datafmt import load_json, load_yaml
 from .latex import list_topic_dirs, verify_topic_literature
 from .onboard import augmented_env
 from .session import is_admin, normalize_github_handle, normalize_model_slug
-from .tasks import collect_task_authors, collect_task_models, find_task
+from .tasks import collect_task_authors, collect_task_models, find_task, review_exception_handle
 
 
 def get_changed_files(base_ref: str) -> list[str]:
@@ -116,6 +116,7 @@ def verify_contribution_records(
                     tdir = REPO_ROOT / "topics" / str(rec["topic"])
                     if tdir.is_dir():
                         excluded = collect_task_authors(tdir, reviewed_tid)
+                        excluded.discard(review_exception_handle(tdir, str(rec.get("task_id", "")), reviewed_tid) or "")
                         if gh.lower() in excluded:
                             errors.append(
                                 f"{rel}: blind-review violation — '@{gh}' contributed to `{reviewed_tid}` "
@@ -213,6 +214,9 @@ def verify_review_records(
                 reviewed_tid = str(rec.get("reviewed_task_id", ""))
                 if reviewed_tid:
                     excluded = collect_task_authors(tdir, reviewed_tid)
+                    excluded.discard(
+                        review_exception_handle(tdir, str(rec.get("review_task_id", "")), reviewed_tid) or ""
+                    )
                     if rev_gh.lower() in excluded:
                         errors.append(
                             f"{rel}: blind-review violation — '@{rev_gh}' authored/checkpointed `{reviewed_tid}` "

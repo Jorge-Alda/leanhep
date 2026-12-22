@@ -131,3 +131,16 @@ To approve a proposed anomaly, automatically spawn its official follow-up `T...`
   --budget standard
 ./leanhep-cli admin sync-issues --topic 001
 ```
+
+---
+
+## 5. One-Time Reviewer Exceptions
+Reviewer exclusions accumulate along a fix lineage (`T...` $\to$ `F...` $\to$ `F-F...`), so a long chain can exclude every contributor. Prefer a new reviewer. If none is available, an admin may add this block to that one `R...` task YAML:
+```yaml
+review_exception:
+  reviewer: some-handle
+  approved_by: another-admin
+  approved_at: "2026-12-22"
+  reason: "Why no eligible reviewer exists and what this reviewer did not author."
+```
+The exception covers only that review task and is honoured at claim, submission and CI. It is ignored if the reason is missing, if the approver is not an admin or is the reviewer, or if the reviewer submitted or checkpointed the reviewed task itself. Excluded models stay excluded. Commit the block separately from the review and before it starts.
