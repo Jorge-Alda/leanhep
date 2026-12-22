@@ -157,6 +157,7 @@ def verify_review_records(
 
     errors: list[str] = []
     changed_set = set(changed_files or [])
+    witness_checks: list[tuple[str, str]] = []
 
     for tdir in list_topic_dirs():
         rev_dir = tdir / "reviews"
@@ -253,21 +254,7 @@ def verify_review_records(
                     if not wpath.is_file():
                         errors.append(f"{rel}: witness_file '{wfile}' does not exist.")
                     else:
-                        ok_c, c_out = compile_lean_files([str(wfile)])
-                        if not ok_c:
-                            errors.append(f"{rel}: witness_file '{wfile}' failed compilation:\n{c_out}")
-                        else:
-                            wdecls = [
-                                d["full_name"]
-                                for d in parse_lean_declarations(str(wfile))
-                                if d["kind"] in ("theorem", "lemma")
-                            ]
-                            if not wdecls:
-                                errors.append(f"{rel}: witness_file '{wfile}' contains no `theorem` or `lemma`.")
-                            else:
-                                ok_ax, _, ax_errs = check_lean_axioms(str(wfile), wdecls, forbid_sorry=True)
-                                if not ok_ax:
-                                    errors.extend(ax_errs)
+                        witness_checks.append((rel, str(wfile)))
 
         # Ensure no `claims.yaml` item claims `formalization_status: audited` without a certified review
         lit_dir = tdir / "literature"
@@ -286,6 +273,32 @@ def verify_review_records(
                                 f"{it.get('id')}: cannot set `formalization_status: audited` before an "
                                 f"independent `certified` review exists in {tdir.name}/reviews/."
                             )
+
+    if witness_checks:
+        unique_witness_files = list(dict.fromkeys(wf for _, wf in witness_checks))
+        batch_ok, _ = compile_lean_files(unique_witness_files)
+        compiled_cache: dict[str, tuple[bool, str]] = {}
+        for rel, wfile in witness_checks:
+            if batch_ok:
+                ok_c, c_out = True, ""
+            else:
+                if wfile not in compiled_cache:
+                    compiled_cache[wfile] = compile_lean_files([wfile])
+                ok_c, c_out = compiled_cache[wfile]
+            if not ok_c:
+                errors.append(f"{rel}: witness_file '{wfile}' failed compilation:\n{c_out}")
+                continue
+            wdecls = [
+                d["full_name"]
+                for d in parse_lean_declarations(wfile)
+                if d["kind"] in ("theorem", "lemma")
+            ]
+            if not wdecls:
+                errors.append(f"{rel}: witness_file '{wfile}' contains no `theorem` or `lemma`.")
+            else:
+                ok_ax, _, ax_errs = check_lean_axioms(wfile, wdecls, forbid_sorry=True)
+                if not ok_ax:
+                    errors.extend(ax_errs)
 
     return len(errors) == 0, errors
 
@@ -338,7 +351,7 @@ def compile_lean_files(lean_files: list[str] | None = None) -> tuple[bool, str]:
     env = augmented_env()
     if not lean_files:
         proc = subprocess.run(
-            ["lake", "build"],
+            ["lake", "--log-level=error", "build"],
             cwd=REPO_ROOT,
             env=env,
             capture_output=True,
@@ -360,7 +373,7 @@ def compile_lean_files(lean_files: list[str] | None = None) -> tuple[bool, str]:
 
     if lake_mods:
         proc = subprocess.run(
-            ["lake", "build", *lake_mods],
+            ["lake", "--log-level=error", "build", *lake_mods],
             cwd=REPO_ROOT,
             env=env,
             capture_output=True,

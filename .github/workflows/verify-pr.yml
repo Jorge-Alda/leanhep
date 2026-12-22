@@ -58,10 +58,10 @@ jobs:
         uses: actions/cache@v5
         with:
           path: .lake/build
-          key: leanhep-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ hashFiles('lakefile.toml', 'LeanHEP.lean', 'LeanHEP/**/*.lean') }}
+          key: leanhep-build-v2-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ hashFiles('lakefile.toml', 'LeanHEP.lean', 'LeanHEP/**/*.lean') }}
           restore-keys: |
-            leanhep-build-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
-            leanhep-build-
+            leanhep-build-v2-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+            leanhep-build-v2-
 
       - name: Run LeanHEP Full Verification Suite
         run: |

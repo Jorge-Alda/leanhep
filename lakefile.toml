@@ -2,6 +2,7 @@ name = "leanhep"
 version = "0.1.0"
 keywords = ["math", "physics", "hep-ph", "citizen-science"]
 defaultTargets = ["LeanHEP"]
+allowNonModules = true
 
 [leanOptions]
 pp.unicode.fun = true
