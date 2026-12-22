@@ -6,7 +6,7 @@ It is stored under `notes/` so it is never overwritten when `./leanhep-cli repor
 
 ---
 
-## Tier 1 — Completed / Submitted (`T001-34`–`T001-64`, `T001-69`–`T001-74`, `T001-79`–`T001-81`) & Newly Seeded (`T001-86`–`T001-87`)
+## Tier 1 — Completed / Submitted (`T001-34`–`T001-64`, `T001-69`–`T001-74`, `T001-79`–`T001-81`, `T001-92`–`T001-97`) & Newly Seeded (`T001-86`–`T001-87`, `T001-98`–`T001-104`)
 
 Directly formalizable algebraic, analytic, and operator-theoretic targets:
 
@@ -36,6 +36,12 @@ Directly formalizable algebraic, analytic, and operator-theoretic targets:
 | [`T001-79`](../tasks/T001-79.yaml) / [`F001-79`](../tasks/F001-79.yaml) | `Ai:2024cnp#DEF-02`, `#DEF-03`, `#CLAIM-03` | Half-twist slow/intermediate/fast ($N/\beta \to 0$ vs $N/\beta \ge \kappa > \frac{1}{4\pi m}$) joint scaling and unbounded bounded-away/cancelling non-integer cutoff classification at $s = 0$ *(fix `F001-79` merged, `R-F001-79` open; remaining gaps moved to `1N`)*. |
 | [`T001-80`](../tasks/T001-80.yaml) / [`F001-80`](../tasks/F001-80.yaml) | `Ai:2024cnp#EQ-10`, `#ASSUMP-05` | Steinhaus measurability, local-boundedness/positive-measure sector regularity, and coupled $\ell^1(\mathbb{Z})$ distinct-exterior witness *(Borel-vs-Lebesgue fix `F001-80` open from `R001-80`; continuum cluster decomposition remains in Tier 3B)*. |
 | [`T001-81`](../tasks/T001-81.yaml) | `Ai:2022htq#EQ-02`, `#EQ-03`, `#LIMIT-03` | Exact partition zeros off $\pi\mathbb{Z}$ ($\pi/2$ mod-4, $M=1$ obtuse, $\pi/3$ two-zero witness), full supercritical ray non-convergence off $\pi\mathbb{Z}$, and `0.58251 < constantStar < 0.58283` *(merged, `R001-81` open; remaining gap moved to `1O`)*. |
+| [`T001-92`](../tasks/T001-92.yaml) | `Ai:2020ptm#EQ-19` | Conditioned Poisson–Bessel moments, exact relative variance and its fixed-charge asymptotics *(completed; growing charge moved to `1R`)*. |
+| [`T001-93`](../tasks/T001-93.yaml) / [`F001-93`](../tasks/F001-93.yaml) | `Ai:2020ptm#EQ-16`, `#EQ-17`, `#LIMIT-04` | Upper bound on the Bessel tail, exact addition formula and the condition for local ratios to converge *(completed via `F001-93`; tail rate moved to `1P`)*. |
+| [`T001-94`](../tasks/T001-94.yaml) / [`F001-94`](../tasks/F001-94.yaml) | `Ai:2020ptm#EQ-35`, `#EQ-36`, `#LIMIT-09` | $4\times4$ Dirac eigenvectors, Gram matrix, Jordan blocks and inverse away from the pole *(completed via `F001-94`; position-space propagator remains in Tier 3D)*. |
+| [`T001-95`](../tasks/T001-95.yaml) / [`F001-95`](../tasks/F001-95.yaml) | `Ai:2020ptm#EQ-23`, `#EQ-25` | Complex-mass $2\times2$ block, orthonormal basis and curvature term of the squared Dirac operator *(completed via `F001-95`; mode expansion and continuum spectrum remain in Tier 3D)*. |
+| [`T001-96`](../tasks/T001-96.yaml) | `Ai:2020ptm#EXT-01`, `#EQ-29`, `#EQ-30` | Three-flavour singlet curvature and stationarity equations for diagonal fields *(completed; stability moved to `1Q`, couplings to `1U`)*. |
+| [`T001-97`](../tasks/T001-97.yaml) / [`F001-97`](../tasks/F001-97.yaml) / [`F-F001-97`](../tasks/F-F001-97.yaml) | `Ai:2020ptm#EQ-04`, `#EQ-10`, `#EQ-13`, `#LIMIT-02`, `#DEF-04` | Index range of the Taylor coefficients, Bessel ratio limits in complex directions, truncated phase sums and sign checks *(fix `F-F001-97` merged, `R-F-F001-97` open; correlator moved to `1S`)*. |
 
 ### Newly Seeded Tier 1 Formalization Gaps (Wave 9 — `T001-86`–`T001-87`)
 
@@ -47,9 +53,51 @@ Directly formalizable algebraic, analytic, and operator-theoretic targets:
 - **Claims (`partially_proved` / `extended`):** `Ai:2022htq#EQ-02`, `#EQ-03`, `#LIMIT-03`
 - **Proposed open-outcome formalization:** Extend `T001-81` (which proved exact positive zeros of $Z_M(\pi/2, x)$ for $M \equiv 2, 3 \pmod 4$ and none for $M \equiv 0, 1 \pmod 4$) to determine the asymptotic location $a_M(\pi/2)$ of the zeros along the critical curve $x = \lambda_*(\pi/2) M$ (including leading slope, logarithmic correction, and uniqueness per cutoff), and classify the $O(1)$ transition profile of `rightInsertion` around $x = a_M(\pi/2) + u$ across residue classes $M \bmod 4$ (comparing with `T001-69`'s phase-$\pi$ parity transition).
 
+#### Results from companion papers that also cover `Ai:2020ptm`
+
+These items have no Lean link in the `Ai:2020ptm` registry yet. [`T001-101`](../tasks/T001-101.yaml) checks each candidate and records the differences in hypotheses and conventions.
+
+| Claim IDs | Lean result | What remains |
+| :--- | :--- | :--- |
+| `Ai:2020ptm#EQ-03`, `#EQ-06` | Bessel form of the fixed-charge instanton sums at real argument (`T001-92`) | Complex volume argument (`1S`); instanton derivation (Tier 3D) |
+| `Ai:2020ptm#EQ-07` | Full sector sum at real argument (`T001-61`) and zeros of the finite phase sum (`T001-15`) | Complex volume argument (`1S`) |
+| `Ai:2020ptm#EQ-08`, `#EQ-09`, `#EQ-11` | Convolution law, and Bessel weights derived from it under explicit regularity assumptions (`T001-05`, `T001-42`, `T001-55`, `T001-61`) | Path-integral origin of the law (Tier 3D) |
+| `Ai:2020ptm#EQ-12`, `#EQ-13`, `#CLAIM-02` | Mass derivative of the finite sum and exact criterion for the volume-first limit (`T001-27`) | Left-handed condensate, not stated separately |
+| `Ai:2020ptm#EQ-14` | Removal of the exterior volume for given sector data (`T001-28`, `T001-56`, `T001-61`, `T001-62`) | Path-integral factorization (Tier 3D) |
+| `Ai:2020ptm#EQ-15`, `#EQ-17`, `#CLAIM-03` | Convergence of fixed-sector local ratios for finitely many local terms (`T001-93`) | Error bound for infinitely many local sectors |
+| `Ai:2020ptm#EQ-33`, `#EQ-34`, `#CLAIM-07` | Momentum shift, rephasing and Bloch condition in an abstract algebra (`T001-38`, `T001-49`, `T001-50`) | Gauge-field operators and domains (Tier 3D) |
+
+Two of these gaps have no task: the left-handed condensate, which should follow `T001-27` by conjugation, and the full error bound of `#EQ-17`. The second should wait for `T001-98`.
+
+### Newly Seeded Tier 1 Formalization Gaps (Wave 10 — `T001-98`–`T001-100`, `T001-102`–`T001-104`)
+
+#### 1P. Bessel Tails at a Cutoff Growing with the Argument ([`T001-98`](../tasks/T001-98.yaml)) *(gap from `T001-93`)*
+- **Claims (`extracted`):** `Ai:2020ptm#EQ-16`, `#EQ-17`, `#LIMIT-04`
+- **Proposed open-outcome formalization:** For $M/x \to A$, determine the exponential rate of $\sum_{k \ge M} I_k(2x)$ and the values of $A$ for which the printed estimate bounds the tail. Check the index error in the finite-volume bound.
+
+#### 1Q. Stability of the Three-Flavour Vacuum with Quark Masses ([`T001-99`](../tasks/T001-99.yaml)) *(gap from `T001-91` / `T001-96`)*
+- **Claims (`extracted`):** `Ai:2020ptm#ASSUMP-11`, `#EQ-29`, `#EQ-30`
+- **Proposed open-outcome formalization:** Determine when a stationary point of the chiral potential has a positive Hessian, in diagonal and off-diagonal directions, and how this relates to local minimality.
+
+#### 1R. Instanton-Number Fluctuations at Growing Charge ([`T001-100`](../tasks/T001-100.yaml)) *(gap from `T001-92`)*
+- **Claims (`partially_proved`):** `Ai:2020ptm#EQ-19`
+- **Proposed open-outcome formalization:** For $\Delta m/(\kappa\Omega) \to a$, determine whether the rescaled relative variance converges and identify the sequences for which the fixed-charge behaviour persists.
+
+#### 1S. Fermion Correlator Under Both Limit Orders ([`T001-102`](../tasks/T001-102.yaml)) *(gap from `T001-92` / `T001-97`)*
+- **Claims (`extracted`):** `Ai:2020ptm#EQ-02`, `#EQ-03`, `#EQ-04`, `#EQ-05`, `#EQ-07`, `#CLAIM-01`
+- **Proposed open-outcome formalization:** With the instanton-gas sector sums as input, evaluate the correlator with its chiral projectors for both limit orders, determine for which angles each limit exists, and compare the phase of the instanton term with the mass phase. The matching to an effective operator stays a hypothesis.
+
+#### 1T. Subvolume, Fixed-Sector and Global Susceptibility ([`T001-103`](../tasks/T001-103.yaml)) *(gap from `T001-61` / `T001-92`)*
+- **Claims (`extracted`):** `Ai:2020ptm#EQ-18`, `#DEF-03`, `#LIMIT-05`
+- **Proposed open-outcome formalization:** Compute the second charge moment of the dilute-gas weights in a subvolume, in a fixed sector and in the full sum, and determine the limits under both orders.
+
+#### 1U. CP-Odd Meson and Nucleon Couplings ([`T001-104`](../tasks/T001-104.yaml)) *(gap from `T001-35` / `T001-96`)*
+- **Claims (`extracted`):** `Ai:2020ptm#EQ-29`, `#EQ-30`, `#EQ-31`, `#CLAIM-05`
+- **Proposed open-outcome formalization:** Expand the mass term to third order about a diagonal vacuum, determine the coefficients of the $\eta'\pi\pi$ and nucleon operators, and determine when all CP-odd terms vanish. The step to an electric dipole moment stays outside.
+
 ---
 
-## Tier 2 — Completed / Submitted (`T001-56`–`T001-59`, `T001-65`–`T001-68`, `T001-75`–`T001-78`, `T001-82`–`T001-83`) & Open / Newly Seeded (`T001-84`–`T001-85`, `T001-88`–`T001-89`)
+## Tier 2 — Completed / Submitted (`T001-56`–`T001-59`, `T001-65`–`T001-68`, `T001-75`–`T001-78`, `T001-82`–`T001-83`) & Open / Newly Seeded (`T001-84`–`T001-85`, `T001-88`–`T001-89`, `T001-105`–`T001-106`)
 
 Formalizable with explicit finite-dimensional, separable-Hilbert, or discrete-lattice toy models:
 
@@ -129,6 +177,16 @@ Formalizable with explicit finite-dimensional, separable-Hilbert, or discrete-la
 - **Claims (`extracted`):** `Ai:2024vfa#CLAIM-02`, `Ai:2024vfa#EQ-11`, `Ai:2024cnp#CLAIM-06`
 - **Proposed open-outcome formalization:** Extend `T001-83` from discrete lattice Hamiltonians and pure Bloch domains to (i) the continuous 1D periodic Schrödinger operator $H = -d^2/dx^2 + V(x)$ on $L^2(\mathbb{R})$ (with $L$-periodic bounded continuous $V$), formalizing the unitary Zak / Bloch–Floquet transform $L^2(\mathbb{R}) \to L^2(S^1; L^2([0, L]))$ and proving fiberwise intertwining with $H_\theta = -d^2/dx^2 + V(x)$ on the `InH2Bloch` domain of `T001-83`; and (ii) characterizing the $H^2([0, L])$ boundary-trace domains of general non-Bloch $U(2)$ self-adjoint extensions (Dirichlet, Neumann, Robin, and mixed) from `T001-76`.
 
+### Newly Seeded Tier 2 Formalization Gaps (Wave 10 — `T001-105`–`T001-106`)
+
+#### 2S. Finitely Many Sectors: Double Well and Ring of Minima ([`T001-105`](../tasks/T001-105.yaml)) *(gap from `T001-28`)*
+- **Claims (`extracted`):** `Ai:2020ptm#EQ-32`, `#CLAIM-06`
+- **Proposed open-outcome formalization:** Compute the sector sums and parity ratio of a two-state tunnelling model, determine when the large-time limit commutes with a finite sector sum, and compare with a ring of $M$ minima as $M \to \infty$. The gauge-theory superselection statement stays in Tier 3D.
+
+#### 2T. Rotated Time Contour in Finite Mode Models ([`T001-106`](../tasks/T001-106.yaml)) *(gap from `T001-95` / `T001-97`)*
+- **Claims (`extracted`):** `Ai:2020ptm#DEF-05`, `#EQ-21`, `#EQ-26`, `#EQ-27`, `#ASSUMP-10`
+- **Proposed open-outcome formalization:** Check the rotated Clifford algebra and operator map, determine where the $\vartheta$-adjoint pairing of explicit Gaussian modes converges and is independent of the contour, and test the propagator prefactor on finite spans.
+
 ---
 
 ## Tier 3 — Deferred / Continuum QFT & Path-Integral Prose
@@ -148,8 +206,17 @@ These extracted items belong to infinite-dimensional continuum QFT, 4D path inte
 - `Ai:2024vfa#DEF-03`, `#DEF-04`, `#DEF-05`, `#EQ-07` — Transition functions on opposite $T^4$ faces, temporal transition winding $\nu(U; S)$, 3D Chern–Simons functional $W[A]$, and $\frac{1}{16\pi^2}\int_{T^4} F\tilde F \in \mathbb{Z}$. *(Concrete finite-dimensional checks of the Chern–Simons shift and periodic face cancellation were already formalized in `T001-29`.)*
 - `Ai:2024vfa#EQ-09`, `#EQ-15`, `#EQ-16` — Functional-integral inner product restricted to the gauge slice, temporal-gauge Gauss law $(D\cdot E)^a\Psi = 0$, and smeared Gauss generator with surface flux. *(Finite-graph discrete IBP and boundary-vanishing kernel equivalence for `EQ-15`/`EQ-16` were partially formalized in `T001-51`; continuum functional operators, 4D gauge-orbit derivatives, physical Hamiltonian domains, gauge-fixing `#ASSUMP-06`/`#ASSUMP-07`, temporal-gauge physical inner products `#ASSUMP-08`/`#ASSUMP-09`, and non-normalizable gauge-field $\delta(\theta^{(i)} - \theta^{(j)})$ overlaps in `#EQ-11`/`#CLAIM-02`/`Ai:2024cnp#CLAIM-06`/`#CLAIM-07` from `T001-66`/`T001-67`/`T001-76`/`T001-77` remain deferred.)*
 
+### 3D. Instanton Backgrounds, Determinants & EFT Matching (`Ai:2020ptm`)
+- `Ai:2020ptm#EQ-20`, `#EQ-22`, `#DEF-01`, `#EQ-01` — BPST fields, their zero modes and regulated propagators, the collective-coordinate weight $\kappa$, and the dilute-gas fermion propagator. *(The instanton-gas sector sums enter `1S` and `1T` as inputs.)*
+- `Ai:2020ptm#EQ-24`, `#EQ-28`, `#DEF-02` — Chiral anomaly, determinant phases and their continuation to Minkowski space. *(`#DEF-02` supplies the total mass phase $\bar\alpha$ and determinant moduli, which enter Lean results as parameters.)*
+- `Ai:2020ptm#CLAIM-04` — Matching of the 't Hooft vertex to the chiral Lagrangian and proportionality of $m_{\eta'}^2$ to the subvolume susceptibility.
+- `Ai:2020ptm#DEF-06` — Chern–Simons functional and rephased wave functional on gauge fields. *(The functional-derivative operators and domains behind `#EQ-33`, `#EQ-34` and `#CLAIM-07` also remain here. `T001-38` covers only their algebra.)*
+- *(Also deferred: path-integral factorization behind `#EQ-08`, `#EQ-14` and `#EQ-15`; mode expansions, continuum spectrum and pole prescription behind `#EQ-23`, `#EQ-25`, `#EQ-27` and `#EQ-36`; $\theta$ superselection in `#CLAIM-06`; and the physical conclusions of `#CLAIM-01`, `#CLAIM-02`, `#CLAIM-03` and `#CLAIM-05` for QCD.)*
+
 ---
 
 ## Unformalized Assumptions & Validity Limits (Reference)
 
 In addition to the items above, **18 `ASSUMP-*`** and **18 `LIMIT-*`** entries remain `extracted` without Lean references. Under LeanHEP's protocol (`AGENTS.md` §1.6), assumptions and validity limits are never proved as standalone theorems; instead, they are promoted to `encoded_as_hypothesis` as they are incorporated into `structure` fields or theorem hypotheses in future Tier 1 / Tier 2 tasks.
+
+This count predates `Ai:2020ptm`, which adds **12 `ASSUMP-*`** and **9 `LIMIT-*`** entries. Three of these limits (`#LIMIT-02`, `#LIMIT-04`, `#LIMIT-09`) are discussed in the Lean files of `T001-93`, `T001-94` and `T001-97`, but no entry has a Lean link in the registry yet.

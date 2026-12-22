@@ -1,0 +1,14 @@
+id: T001-103
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Compute topological susceptibilities of the dilute-gas weights in a subvolume, in a fixed sector and in the full sector sum (Ai:2020ptm#EQ-18, #DEF-03, #LIMIT-05)"
+track: extension
+budget_tier: micro
+estimated_tokens: 10k-18k
+status: open
+github_issue: null
+depends_on:
+  - T001-61
+  - T001-92
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+instructions: "CPlimits.tex L2119-2146. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only the neutral formulas, before consulting registry notes, anomaly notes or audit reports. Take the weights (kappa Omega)^(n + nbar) / (n! nbar!) as given, with kappa, Omega > 0. (1) Prove summability and compute the normalized second moment of n - nbar divided by the volume. (2) Repeat with the phase exp(i phi (n - nbar)) for real phi. State where the denominator vanishes, if anywhere, and compare the moment with derivatives of the logarithm of the partition function. (3) For a fixed total charge d, compute the charge susceptibility d^2 / Omega and its limit. Then determine the volume-first limit of the second moment over |d| <= N divided by Omega, including cutoffs with a vanishing phase sum, and state whether an outer limit exists. (4) For Omega split into Omega_1 and Omega_2 at fixed total charge d, compute the second moment of the charge in Omega_1 at finite Omega_2 and its limit as Omega_2 -> infinity. Reuse T001_92 and T001_61.transform and split. The identification of n - nbar with the integrated charge density is an input. Include source-linked ProvenanceRecords, sorry-free proofs and links in claims.yaml with honest statuses."

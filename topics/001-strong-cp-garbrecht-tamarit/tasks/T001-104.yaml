@@ -1,0 +1,14 @@
+id: T001-104
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Expand the three-flavour mass term about a diagonal vacuum and determine its CP-odd meson and nucleon couplings (Ai:2020ptm#EQ-29, #EQ-30, #EQ-31, #CLAIM-05)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-35
+  - T001-96
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+instructions: CPlimits.tex L1626-1697. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only the neutral formulas, before consulting registry notes, anomaly notes or audit reports. Use matrixPotential from T001_96.lean and the meson matrix Phi printed at L1630-1637, with real coordinates for the neutral fields and conjugate pairs for the charged fields. (1) Expand the mass term with U = U_0 exp(i Phi / f) through third order in Phi for a diagonal unitary U_0, with an explicit remainder or as an exact third derivative at zero. (2) Determine every cubic term with one neutral isosinglet field and two pions, with coefficient, sign and reality, and compare with L1683-1686. (3) Solve the linearized stationarity equations at L1674-1679 for positive masses, state the smallness assumptions and express the couplings through the solution. Do not replace the exact stationarity condition by the linearized one without saying so. (4) Determine when all CP-odd terms vanish, treating xi + sum alpha_i in 2 pi Z and massless flavours separately. Decide whether the condition xi = - sum alpha_i is sufficient, and whether it is necessary. (5) For the nucleon operator at L1690-1693, state which field parametrization is needed and test it with the chiral-pair algebra of T001_35 and T001_47. Keep the low-energy constant as a parameter. The step to an electric dipole moment is outside the task. Include source-linked ProvenanceRecords, sorry-free proofs and links in claims.yaml with honest statuses.

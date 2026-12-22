@@ -1,0 +1,14 @@
+id: T001-102
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Evaluate the one-flavour fermion correlator and its chiral phases under both orders of the volume and sector limits (Ai:2020ptm#EQ-02, #EQ-03, #EQ-04, #EQ-05, #CLAIM-01)"
+track: extension
+budget_tier: standard
+estimated_tokens: 20k-35k
+status: open
+github_issue: null
+depends_on:
+  - T001-92
+  - T001-97
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+instructions: "CPlimits.tex L1132-1151, L1159-1162, L1193-1254, L1272-1307. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only the neutral formulas, before consulting registry notes, anomaly notes or audit reports. Model the correlator algebraically: complex coefficients h and S for hbar and i S_0inst, complementary chiral projectors P_L and P_R from an involution g5, and real m, kappa > 0, alpha, theta. The instanton-gas form of the sector sums is an input. (1) Starting from the double sum over n and nbar at L1135-1141, determine the fixed-sector correlator and partition function in terms of integer-order Bessel functions, for real and for complex volume argument. (2) At fixed cutoff N, determine the limit of the normalized ratio as the volume tends to infinity, on the positive real axis and along kappa V i exp(-i eps) with fixed 0 < eps < pi. Treat every cutoff at which the leading phase sum vanishes. (3) Determine for which alpha + theta the outer limit N -> infinity exists, and compare with the generic-angle prescription at L1219-1224. (4) Sum over all sectors first and compute the normalized correlator. (5) For both orders, compare the chiral phase of the h term with that of the mass term and determine when one chiral rotation of the fields removes both. Keep the effective-operator matching at L1272-1307 as a stated hypothesis. Do not claim a result about QCD observables. Reuse T001_92.hasSum_poissonWeight, besselIC in T001_97 and PhaseFactorizedSectorModel. Include source-linked ProvenanceRecords, sorry-free proofs and links in claims.yaml with honest statuses."
