@@ -453,11 +453,62 @@ items:
       \frac{ \langle \Delta n\rangle}{\Omega}=\ic \left(\theta-\theta_0\right) \left.\frac{\langle \Delta n^2\rangle}{\Omega}\right|_{\theta_0}+{\cal O}(\theta-\theta_0)^2
       \end{align}
       used in Ref.~\cite{Shifman:1979if}. This property can be derived by performing an expansion in $\theta$ within the path integral, which requires the $\theta$ dependence to remain analytic. While this is true for finite spacetimes (and thus provides a consistency check of the results in Table \ref{tab:summary}), as discussed in Section~\ref{sec:general:correlations} the analyticity is not retained when taking the infinite volume limit before the sum over topological sectors.  In Ref.~\cite{Shifman:1979if}, there is also a nonzero estimate for the topological susceptibility $\langle \Delta n^2\rangle/\Omega|_{\theta_0}$ based on current algebra theorems. As in Ref.~\cite{Witten:1979vv}, the topological susceptibility is defined there with an infrared regulator, and thus should correspond to a finite volume observable. It is in that sense in agreement with our result~(\ref{eq:chi_omega_1}) for $\chi_{\Omega_1}$ in finite subvolumes. Our argument deviates from the literature since in Ref.~\cite{Shifman:1979if}, the presence of $CP$ violation is concluded on the basis of relation~\eqref{eq:Deltan_chi}. As discussed before this is not valid for an infinite spacetime $\Omega$. When considering an infinite $\Omega$ and observables with support in a finite subvolume $\Omega_1\subset\Omega$, as in Section~\ref{sec:clustering:inf:vol}, one can obtain expectation values in terms of a path integral restricted to $\Omega_1$, according to Eq.~\eqref{exp:val:local}. From these observables, $\theta$ is absent, and thus there is no relation analogous to Eq.~\eqref{eq:Deltan_chi} and no $CP$ violation even though $\chi_{\Omega_1}\neq0$.
-    mathematical_summary: "The expansion <Delta n>/Omega = i(theta - theta_0) (<Delta n^2>/Omega)|_{theta_0} + O((theta - theta_0)^2) requires analyticity of the partition function in theta, which holds for finite-volume (sum-first) evaluation but breaks down when Omega -> infty is taken before summing over topological sectors."
+    mathematical_summary: >-
+      L2226 expands the mean charge density at θ₀ with linear term i(θ−θ₀)
+      times the global second moment per volume at θ₀ and quadratic error.
+      L2228 invokes analyticity and attributes the failure of this argument
+      in the opposite order to its loss.
     assumptions: []
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    notes: >-
+      In the T001-103 gas take κ > 0 and h = θ − θ₀. The flavour sign cancels
+      at θ₀. Summing all sectors at Ω > 0 gives 2iκ sin h and reference
+      susceptibility 2κ. The error is at most κ|h|³/3 independently of Ω.
+      At fixed Ω > 0 the symmetric sums over |j| ≤ N have a common neighborhood
+      with nonzero denominators and cubic error bounded independently of N,
+      using each window's reference moment. The slopes tend to 2iκ along
+      every nonzero h_N → 0 as N grows.
+      Taking Ω → +∞ first makes each reference moment zero. At fixed h
+      the outer limits of both density and raw second moment per volume
+      are zero when every leading phase sum is nonzero. Otherwise neither
+      outer limit exists. For N ≥ 1 the leading sum cancels at h_N = 2π/(2N+1).
+      The volume-first density divided by h_N tends to 2iκ as N grows,
+      whereas the slope at h_N/2 is zero. Thus the fixed-window expansion
+      after the volume limit lacks uniformity. This tests the source's
+      explanation in a specific model. Analyticity is neither assumed nor
+      established as necessary. The subvolume inference remains outside the proof.
+      For a working copy, qualify CPlimits.tex L2228 in this model with
+      \(h=\theta-\theta_0,\ \langle\Delta n\rangle/\Omega=2i\kappa\sin h\)
+      after summing first. After taking volume first, the shrinking exceptional
+      angles \(h_N=2\pi/(2N+1)\) preclude a uniform linear expansion.
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_118.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_118.reference_weights
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_118.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_118.full_density
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_118.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_118.full_response
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_118.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_118.finite_response
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_118.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_118.finite_response_uniform
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_118.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_118.finite_moving_slope
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_118.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_118.fixed_limits
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_118.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_118.cutoff_response
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_118.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_118.volume_response
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_118.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_118.fixed_window_slope
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_118.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_118.moving_window_slopes
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_118.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_118.moving_iterated_slope
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_118.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_118.slope_no_joint_limit
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
