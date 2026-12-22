@@ -1,0 +1,13 @@
+id: T001-100
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Determine the asymptotic relative variance of the instanton number when the topological charge grows with the volume (Ai:2020ptm#EQ-19)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-92
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_100.lean
+instructions: "Follow-up to T001-92, which treats each fixed integer charge d as t -> infinity. CPlimits.tex L2176-2183. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only the neutral formulas, before consulting anomaly notes, registry notes or audit reports. Use relVar and besselRatio from T001_92.lean. (1) For integers d_n and real t_n -> infinity with d_n / t_n -> a for real a, determine whether t_n * relVar(d_n, t_n) converges and compute any limit. Treat both signs of a. (2) Characterize the sequences d_n for which the fixed-charge leading behaviour of T001-92 persists. (3) Examine |d_n| / t_n -> infinity separately for each sign and find the appropriate normalization, if one exists. (4) Compare each regime with the asymptotic printed at L2182. Check consistency with Audits/R001_92.tendsto_relStd_quadratic_charge. Two-sided bounds on besselI ratios in T001_93 may help. Link the results in claims.yaml with honest statuses."
