@@ -11,7 +11,7 @@ Source: `Ai:2020ptm` (`arXiv:2001.07152v5`, `CPlimits.tex`), lines 2015-2025 (`#
 2050-2066 (`#EQ-17`) and 2069-2070 (`#LIMIT-04`). Put `x = κΩ₁ > 0`,
 `T(x, M) = ∑_{k ≥ M} I_k(2x)` (`besselTail`) and
 `R(x, M) = (2πM)^(-1/2) (ex/M)^M / (1 - ex/M)` (`printedBound`). The source uses `R` as an upper
-bound for `T` on `ex/M < 1`. `T001_93.bessel_chernoff_tail` gives `T < exp(x · debyeRate(M/x))`.
+bound for `T` on `M > ex`. `T001_93.bessel_chernoff_tail` gives `T < exp(x · debyeRate(M/x))`.
 
 ## Asymptotic statements
 
@@ -22,7 +22,8 @@ bound for `T` on `ex/M < 1`. `T001_93.bessel_chernoff_tail` gives `T < exp(x · 
   and this file does not determine the behaviour of `T` from the limiting ratio alone.
 * `printedBound_fixed_ratio`: if `x → ∞` and `M/x → A > e`, then
   `(1/x) log R → naiveRate A < 0`, `R → 0` and `T/R → ∞`.
-* `printedBound_eventually_fails`: `R < T` eventually if `x → ∞` with `ex/M ≤ q < 1`.
+* `printedBound_eventually_fails`: `R < T` eventually if `x → ∞` and eventually both
+  `M > 0` and `ex/M ≤ q` hold for a fixed `q < 1`.
 * `printedBound_eventually_fails_fixed_x`: at fixed `x > 0` with `x² - (e - 1)x > 1/12`, `R < T`
   for all large `M`.
 
@@ -512,7 +513,8 @@ theorem printedBound_lt_tail_of_region {x : ℝ} (hx : 0 < x) {M : ℕ} (hM : ex
   rw [hu] at hexp ⊢
   linarith
 
-/-- If `x → ∞` while `ex/M` stays below a fixed `q < 1`, the printed estimate eventually fails.
+/-- If `x → ∞` with `M > 0` and `ex/M ≤ q` eventually for a fixed `q < 1`, the printed estimate
+eventually fails.
 This covers every limiting ratio `M/x → A > e` and also `M/x → ∞`. -/
 theorem printedBound_eventually_fails {ι : Type*} {l : Filter ι} {x : ι → ℝ} {M : ι → ℕ} {q : ℝ}
     (hq : q < 1) (hx : Tendsto x l atTop) (hM : ∀ᶠ i in l, 0 < M i ∧ exp 1 * x i / M i ≤ q) :

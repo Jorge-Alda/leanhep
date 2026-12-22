@@ -16,7 +16,7 @@
 | Anomaly ID | Priority | `CPlimits.tex` Location | Linked Claims | Kind | Evidence Note | Core Finding |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | [`ANOM-001-11`](../anomalies/ANOM-001-11.yaml) | High | `L2176–2183` (§6.4) | `Ai:2020ptm#EQ-19` | `derivation_gap` | [ANOM-001-11.md](../notes/ANOM-001-11.md) | Printed large-$\Omega$ relative fluctuation $\sqrt{\Delta m/(\kappa\Omega)}$ is false for every $\Delta m \in \mathbb{Z}$; exact Riccati ODE gives universal $1/\sqrt{2\kappa\Omega} + O((\kappa\Omega)^{-3/2})$. |
-| [`ANOM-001-12`](../anomalies/ANOM-001-12.yaml) | High | `L1999–2079` (§6.2) | `Ai:2020ptm#EQ-16`, `#EQ-17`, `#LIMIT-04` | `derivation_gap` | [ANOM-001-12.md](../notes/ANOM-001-12.md) | Tail inequality `est:sum:Omega1` fails for all fixed $A>1$ and predicts decay while the true tail grows exponentially for $e < A < A_* \approx 3.01776$ (Laplace limit); denominator typo $(|\Delta n|-\overline{\Delta n_1})^2$; $C=0$ breakdown; intermediate scaling requires $\Omega_2 \gg |\Delta n|^2/\kappa$ whereas exact Neumann addition yields sharp linear $\kappa(\Omega_1+\Omega_2) \gg \max(1, |\Delta n|)$. |
+| [`ANOM-001-12`](../anomalies/ANOM-001-12.yaml) | High | `L1999–2079` (§6.2) | `Ai:2020ptm#EQ-16`, `#EQ-17`, `#LIMIT-04` | `derivation_gap` | [Original note](../notes/ANOM-001-12.md) and [correction](#moving-bessel-cutoffs-and-the-index-window) | For $x\to\infty$ and $M/x\to A>e$, the tail exceeds the printed estimate eventually. It grows for $e<A<A_*$. The plus square controls the index window. Cancellation calls for additive errors. |
 | [`ANOM-001-13`](../anomalies/ANOM-001-13.yaml) | High | `L2351–2475` (App. A) | `Ai:2020ptm#EQ-35`, `#LIMIT-09`, `#EQ-36` | `derivation_gap` | [Note](../notes/ANOM-001-13.md) and [correction](#appendix-a-correction-for-anom-001-13) | The printed spinors and duals never give all the stated identities together. For $k^2>m_I^2$ and $m_I\ne0$, the printed Gram matrix has zero diagonal and each Dirac norm is nonzero. At $k^2=m_I^2$ the formulas are singular, with two size-two Jordan blocks for $(k,m_I)\ne(0,0)$, while at the common origin the operator is $-m_R I_4$. The corrected projector formula requires a nonzero root. The rational inverse works everywhere off the pole. |
 | [`ANOM-001-14`](../anomalies/ANOM-001-14.yaml) | High | `L668–695`, `L768–775` (§3.2) | `Ai:2020ptm#EQ-23`, `#EQ-25` | `derivation_gap` | [Original note](../notes/ANOM-001-14.md) and [correction](#paired-modes-and-curvature-in-section-32) | For positive frequency and nonzero imaginary mass the printed squared norm exceeds one. The squared operator requires a curvature term that can annihilate individual modes. |
 | [`ANOM-001-15`](../anomalies/ANOM-001-15.yaml) | Medium | `L1630–1670` (§4.6) | `Ai:2020ptm#ASSUMP-11`, `#EQ-29`, `#EQ-30`, `#CLAIM-05` | `derivation_gap` | [ANOM-001-15.md](../notes/ANOM-001-15.md) | The three-flavour singlet mass coefficient is 12. Stationarity requires the determinant factor $f_\pi^4$ and consistent phase coordinates. Local stability depends on the total Hessian, which can be positive at $\cos\delta=-1$. |
@@ -444,3 +444,115 @@ global diagonal minimum has $C\ne0$. The scalar nucleon coefficient can also van
 independently when $c_+=0$.
 
 T001-104 by @philip-soerensen-physics | model: GPT-6.3-Astra | effort: ultra
+
+## Moving Bessel cutoffs and the index window
+
+R001-98, @philip-soerensen-physics | model GPT-6.3-Astra | effort ultra
+
+This corrects the interpretation of ANOM-001-12 in the project registry and
+the original signed note. Write $x=\kappa\Omega_1>0$, $y=2\kappa\Omega_2>0$,
+$d=\Delta n$ and $T(x,M)=\sum_{k\ge M} I_k(2x)$. Line 2022 uses an
+asymptotic substitution. The strict comparison on line 2023 applies to the
+surrogate series. Its geometric majorant
+$R=(ex/M)^M/(\sqrt{2\pi M}(1-ex/M))$ requires $M>ex$.
+For $1<A<e$ the geometric series diverges when $M/x\to A$, and the
+rational expression is eventually negative. At $M=ex$ the denominator
+vanishes. Lean returns zero there by convention. A limiting ratio
+$A=e$ alone gives no uniform separation from this singularity.
+
+For $x\to\infty$ and $M/x\to A>e$, T001-98 gives $T/R\to\infty$.
+The exponential rate of this ratio is
+$g(A)=f(A)-A(1-\log A)$, with
+$f(A)=\sqrt{A^2+4}-A\operatorname{arsinh}(A/2)$.
+The zero $A_*$ of $f$ lies strictly between 3 and 3.05.
+The decimal 3.01776 is rounded. At $A=A_*$ the logarithmic rate of
+$T$ vanishes. That statement alone leaves the limit of $T$ open.
+The pointwise inequality $T<1$ holds when $M\ge A_*x$.
+
+The R001-98 witness proves $0<g(A)<1/A$ for every $A>0$. Indeed,
+$w=\exp(-\operatorname{arsinh}(A/2))$ satisfies $(A+w)w=1$.
+Using $\log(Aw)\le Aw-1=-w^2$ gives
+$A g(A)\le 2Aw-A^2w^2=1-w^4<1$.
+Consequently $(T/R)e^{-x/A}\to0$ for $A>e$ in the limit above.
+Even for the first term, $I_M(2x)\le T$ and
+$1-ex/M\to1-e/A>0$, so the ratio of that term to its Stirling
+surrogate grows more slowly than $e^{x/A}$.
+At $x=n$, $M=3n$ the true tail grows without bound. At $M=4n$
+it tends to zero. The printed estimate tends to zero in both tests.
+
+For the individual Bessel factor, $d=M>0$ and $k=-M$ make the
+minus square in L2061 vanish while the error is positive for every $y>0$.
+This tests a single factor. The separate tail at L2065 still matters,
+and its printed cutoff is $\overline{\Delta m_1}$.
+With signed coefficients, cancellation of the leading term $C$ can
+invalidate a relative estimate. For $d=0$, unit phase and weights $(1,-1)$,
+shifts $(1,0)$ give a nonzero quotient asymptotic to
+$-1/(4\kappa(\Omega_1+\Omega_2))$ as the total argument grows.
+Shifts $(-1,1)$ give zero identically by symmetry. The exact criterion in
+T001-93 concerns convergence for **every** fixed shift. Some linear combinations converge under
+weaker conditions. A single shift $m=0$ gives a constant quotient.
+
+### Working-copy LaTeX for CPlimits.tex, Section 6.2
+
+The following replacement uses finite fixed shifts and the full integer
+sums displayed in the paper. The additive quotient estimate below is
+a mathematical deduction in this report. The R001-98 Lean file checks
+the two slopes, the singular endpoint, the window edge and the rate gap.
+
+Replace L2014–2027, retaining the two equation labels.
+
+~~~latex
+For fixed $z>0$ the large-order expansion gives
+\begin{align}\label{eq:Inas}
+ I_n(z)\sim\frac{1}{\sqrt{2\pi|n|}}
+ \left(\frac{\mathrm e z}{2|n|}\right)^{|n|}
+ \qquad (|n|\to\infty).
+\end{align}
+For a moving cutoff use $x=\kappa\Omega_1>0$, $M=\overline{\Delta n_1}$
+a nonnegative integer and $s=\operatorname{arsinh}(M/(2x))$.
+Weighting by $\exp(s(k-M))\ge1$ for $k\ge M$ and extending the
+positive sum to all integers gives, by the generating function,
+\begin{align}\label{est:sum:Omega1}
+ T(x,M):=\sum_{k\ge M}I_k(2x)
+ &< \exp(2x\cosh s-Ms).
+\end{align}
+~~~
+
+Replace L2029–2071. This uses a common cutoff for both sums and retains
+the reference to the fixed-sector expression immediately below.
+
+~~~latex
+Consider the Bessel sums over all integer sectors for finitely many
+fixed shifts $m_r$ and coefficients $b_r=B_r\exp(\mathrm i\bar\alpha m_r)$.
+Let $C=\sum_r b_r$, $d=\Delta n$, $y=2\kappa\Omega_2>0$ and
+$M\ge\max_r |m_r|$. Divide the numerator and denominator by
+$I_0(y)\exp(2x)$ and call the results $N$ and $D$.
+On $|k|\le M$ use
+\[
+ 0\le 1-\frac{I_{d-k}(y)}{I_0(y)}
+ \le \frac{2(|d|+M)^2}{y}=:\delta .
+\]
+Indeed for $j\ge0$, positivity and monotonicity in the integer order
+give $0\le I_j-I_{j+1}\le I_j-I_{j+2}=2(j+1)I_{j+1}/y$ at argument $y$.
+Summing up to $j=|d-k|-1$ and using $I_{-n}=I_n$ gives the bound.
+Outside this window the error is at most one. By order symmetry
+the omitted mass for shift $m$ is
+\[
+ H_m=\exp(-2x)\big[T(x,M+1+m)+T(x,M+1-m)\big].
+\]
+Since $\sum_{k\in\mathbb Z} I_{k+m}(2x)=\exp(2x)$,
+$0\le1-D\le\delta+H_0=:\eta$ and
+$|N-C|\le\sum_r|b_r|(\delta+H_{m_r})=:E$.
+Whenever $\eta<1$, the triangle inequality gives
+\begin{align}\label{eq:O1Omega:cutoff}
+ \left|\frac{N}{D}-C\right| &\le \frac{E+|C|\eta}{1-\eta}.
+\end{align}
+This remains valid for $C=0$. For fixed $x>0$, take $M\to\infty$
+with $(|d|+M)^2/y\to0$. Then $\delta$ and all the tails vanish.
+If $x\to\infty$ and $M/x\to A>0$, the same window condition
+suffices for the normalized sums. Indeed the exponent in
+Eq.~\eqref{est:sum:Omega1}, divided by $x$, tends at each shifted
+cutoff to $\sqrt{A^2+4}-A\operatorname{arsinh}(A/2)<2$.
+Under either set of conditions this gives the following limiting
+approximation for the Bessel model.
+~~~
