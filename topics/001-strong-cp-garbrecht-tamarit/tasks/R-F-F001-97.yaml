@@ -8,7 +8,7 @@ excluded_reviewers:
 review_exception:
   reviewer: arossia94
   approved_by: Jorge-Alda
-  approved_at: "2026-12-22"
+  approved_at: 2026-12-22
   reason: "One-time exception for this review only. The fix lineage of T001-97 excludes all three contributors. @arossia94 wrote F001-97, which changed comments only, and none of the declarations added in F-F001-97, the only new Lean content under review. The model exclusions still apply. Discussed in issue 524."
 excluded_models:
   - gemini-4-helium
@@ -18,7 +18,7 @@ title: "Blind adversarial review of `F-F001-97` (Fix `summary_drift` discovered 
 track: review
 budget_tier: micro
 estimated_tokens: 6k-15k
-status: open
+status: completed
 github_issue: 524
 depends_on: []
 target_files:
