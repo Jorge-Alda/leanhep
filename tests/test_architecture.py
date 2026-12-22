@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "tools"))
@@ -22,7 +24,7 @@ from leanhep.audit import (  # noqa: E402
     submit_derivation_audit,
 )
 from leanhep.checkpoint import create_checkpoint, submit_completed_task  # noqa: E402
-from leanhep.constants import ACTIVE_TASK_FILE, BLIND_REVIEWS_DIR, CONTRIBUTIONS_DIR, LEAN_DIR, SESSION_FILE, TOPICS_DIR  # noqa: E402
+from leanhep.constants import CONTRIBUTIONS_DIR, LEAN_DIR, LOCAL_STATE_DIR, SESSION_FILE, TOPICS_DIR  # noqa: E402
 from leanhep import datafmt  # noqa: E402
 from leanhep.datafmt import _fallback_yaml_dump, _fallback_yaml_load, load_yaml, sanitize_md_table_cell  # noqa: E402
 from leanhep.harvest import harvest_topic_sorrys, parse_lean_declarations  # noqa: E402
@@ -40,9 +42,29 @@ from leanhep.session import is_admin, save_session  # noqa: E402
 from leanhep.tasks import claim_task, resume_task  # noqa: E402
 from leanhep.verify import check_lean_axioms, parse_print_axioms_output, verify_admin_guardrails, verify_anomaly_records  # noqa: E402
 
+# Match the task ID field of `<timestamp>_<handle>_<task>_<hash>.json`, never the timestamp, handle or hash.
+_SMOKE_RECORD = re.compile(r"_(?:R-)?[A-Z]999-\d+[a-z]*_[0-9a-f]+\.json$")
+
 
 class LeanHEPArchitectureTests(unittest.TestCase):
     def setUp(self) -> None:
+        # Keep the developer's own session, claimed task and blind-review locks out of reach,
+        # even if the run is interrupted before tearDown.
+        LOCAL_STATE_DIR.mkdir(parents=True, exist_ok=True)
+        state = tempfile.TemporaryDirectory(prefix="arch-test-", dir=LOCAL_STATE_DIR)
+        self.addCleanup(state.cleanup)
+        isolated = {
+            "SESSION_FILE": Path(state.name) / "session.json",
+            "ACTIVE_TASK_FILE": Path(state.name) / "active_task.json",
+            "BLIND_REVIEWS_DIR": Path(state.name) / "blind_reviews",
+        }
+        for name, module in list(sys.modules.items()):
+            if name.startswith("leanhep."):
+                for attr, path in isolated.items():
+                    if hasattr(module, attr):
+                        patcher = patch.object(module, attr, path)
+                        patcher.start()
+                        self.addCleanup(patcher.stop)
         # The prose-vs-Lean gate has its own tests (test_prose_check.py); these smoke tests use the human opt-out.
         self._prev_skip = os.environ.get(SKIP_ENV)
         os.environ[SKIP_ENV] = "1"
@@ -55,16 +77,21 @@ class LeanHEPArchitectureTests(unittest.TestCase):
         # Clean up any temporary smoke-test topic/artifacts if created
         shutil.rmtree(TOPICS_DIR / "999-arch-smoke-test", ignore_errors=True)
         shutil.rmtree(LEAN_DIR / "Topics" / "ArchSmokeTest", ignore_errors=True)
-        for p in CONTRIBUTIONS_DIR.rglob("*999*.json"):
-            p.unlink(missing_ok=True)
+        for p in CONTRIBUTIONS_DIR.rglob("*.json"):
+            if _SMOKE_RECORD.search(p.name):
+                p.unlink(missing_ok=True)
         for sub in list(CONTRIBUTIONS_DIR.glob("*")):
             if sub.is_dir() and not any(sub.iterdir()):
                 sub.rmdir()
-        ACTIVE_TASK_FILE.unlink(missing_ok=True)
-        SESSION_FILE.unlink(missing_ok=True)
-        if BLIND_REVIEWS_DIR.is_dir():
-            for bp in BLIND_REVIEWS_DIR.glob("*999*"):
-                bp.unlink(missing_ok=True)
+
+    def test_cleanup_spares_real_records_and_local_session(self) -> None:
+        for name in ("20261222T011606Z_arossia94_R-F001-91_a96999.json", "20261222T099900Z_user999-1_T001-99_999abc.json"):
+            self.assertIsNone(_SMOKE_RECORD.search(name), name)
+        for task in ("T999-01", "T999-03a", "R999-03b", "F999-01", "R-F999-01", "D999-01"):
+            self.assertIsNotNone(_SMOKE_RECORD.search(f"20261222T201611Z_alice-hep_{task}_0a2b6f.json"), task)
+        before = SESSION_FILE.read_bytes() if SESSION_FILE.exists() else None
+        save_session(github="alice-hep", model="claude-sonnet-4-5", reasoning_effort="high")
+        self.assertEqual(SESSION_FILE.read_bytes() if SESSION_FILE.exists() else None, before)
 
     def test_stdlib_yaml_fallback_roundtrip(self) -> None:
         sample = {
