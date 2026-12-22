@@ -155,13 +155,30 @@ items:
     mathematical_summary: For fixed k,l the argument uses I_k(x)/I_l(x) → 1 as x → ∞. This is a fixed-index estimate. It gives no uniform bound as the cutoff grows. Even at fixed cutoff, a vanishing leading phase sum prevents cancellation by this estimate alone.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_28.lean
+        declaration: LeanHEP.Topics.StrongCP.ChargeCutoff.Kernel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_27.lean
+        declaration: LeanHEP.Topics.StrongCP.AnalyticInsertion.normalized_asymptotic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_97.besselIC_ratio_tendsto_one
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_97.besselIC_ofReal
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:07Z"
+    notes: >-
+      The abstract ChargeCutoff.Kernel used in T001-56 takes the normalized
+      fixed-index expansion as its expansion field. For the concrete real integral,
+      normalized_asymptotic proves I_n(x)/I_0(x) → 1 and x(I_n(x)/I_0(x) − 1) → −n²/2
+      for each fixed integer n as x → +∞. Its denominator index is zero. For any fixed
+      integers k,l the two normalized limits give the ratio by division, since the
+      normalized denominator tends to one. T001-97 proves eventual nonvanishing and
+      the pair limit directly with φ = 0, d = l and shift k − l, using besselIC_ofReal.
+      These estimates give no uniformity in the indices or conclusion about phase alignment.
   - id: "Ai:2024cnp#ASSUMP-03"
     kind: assumption
     title: Support and charge additivity
@@ -390,13 +407,25 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2024cnp#LIMIT-01"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_95.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_95.dirac_product_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_95.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_95.gammaE_anticomm
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:08Z"
+    notes: >-
+      For four elements of a complex algebra and complex m, α, dirac_product_eq
+      multiplies D̸ + m(cos α + iγ⁵ sin α) and −D̸ + m(cos α − iγ⁵ sin α) in either
+      order to obtain −D̸² + m². The Euclidean matrices obey {γμ,γν} = 2δμν I.
+      On the printed exp(−ip·(x−x′)), the x derivative has symbol −ipμ, giving
+      the partner numerator +iγ·p + m exp(−iαγ⁵) and scalar p² + m².
+      Division requires p² + m² ≠ 0. The links cover the algebra, leaving the
+      Fourier integral, Green function identity and spatial approximation open.
   - id: "Ai:2024cnp#CLAIM-02"
     kind: claim
     title: Mass-phase alignment before the sector sum
@@ -444,13 +473,26 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-01"
       - "Ai:2024cnp#LIMIT-03"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_sectorZ
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.twist_zpow
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.sectorZ_eq_realSectorModel
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:09Z"
+    notes: >-
+      For integer d = n − n̄ and real α, θ, hasSum_sectorZ sums the factorial weights
+      with complex y and V. The summand has sign (−1)^(n+n̄). At fixed difference
+      this is (−1)^d, including negative d. With y = κ and V = Ω real,
+      sectorZ_eq_realSectorModel gives the weight at angle α + θ + π, exactly
+      I_d(2κΩ)(−1)^d exp(i d(α + θ)) by twist_zpow. This proves the displayed
+      identity within the gas model. The derivation of the gas weights remains an input.
   - id: "Ai:2024cnp#EQ-07"
     kind: equation
     title: Normalized correlator with the volume limit first
