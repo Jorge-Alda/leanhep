@@ -1,0 +1,34 @@
+{
+  "id": "20261222T123445Z_Jorge-Alda_T001-107_9a29e7",
+  "task_id": "T001-107",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Determine in Lean the limits of the multi-flavour sector sum of Ai:2020ptm EQ-07, tested against C^1 functions f of period 2 pi. Let Z_N(w,t) be the sum over |d| <= N of exp(i d t) I_d(w), with w = R exp(i varphi), varphi fixed and R -> infinity. After division by I_0(w), the integral of f Z_N over one period tends to 2 pi f(0) for |varphi| < pi/2, which includes real positive w, and to 2 pi f(pi) for pi/2 < |varphi| <= pi. In each case the joint limit in (N,R), with no relation between N and R, and both iterated limits have this value. On the imaginary axis this normalized integral with f = exp(-i t) has no finite volume limit at any cutoff N >= 1. For |varphi| < pi/2 the integral without the division is unbounded in the joint limit if f(0) is nonzero. For f = 1 it equals 2 pi I_0(w) at every cutoff. For |varphi| < pi/2 the normalized sum has no finite limit at any fixed angle, volume first or jointly. With all sectors summed first it tends to 0 if cos t < 1 and is unbounded if cos t = 1. With w = 2 i kappa x exp(-i eps), kappa > 0, fixed 0 < eps < pi and x -> infinity, the integral over theta of f(theta) times the truncated sector sum, divided by I_0(w), tends to 2 pi f(-(alphabar + N_f pi)) in the same three limits, and the reversed damping exp(+i eps) shifts the argument of f by pi. Ratios of two sector sums are not covered. EQ-07 stays partially_proved.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "claude-opus-5-6",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_107.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 61,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 548,
+  "created_at": "2026-12-22T12:34:45Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "dd71dbe85d670ff947ec82e4b0d4209168d332ace2f890659e240424ff7afdab",
+    "report_sha256": "6d59febeec0f6b85d18c291148cafde43e2bbddfcc46186c6b80e52035d539eb",
+    "checker_model": "claude-opus-5-6",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T12:34:06Z"
+  }
+}

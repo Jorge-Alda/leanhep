@@ -853,12 +853,44 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Audits.ANOM_001_17.no_normalized_volume_first
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
         declaration: LeanHEP.Topics.StrongCP.BesselKernel.transform
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.joint_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.volume_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.sum_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.joint_limit_left
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.iterated_limits_left
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.imaginary_axis_no_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.raw_unbounded
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.pair_one_rawSum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.no_pointwise_volume_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.no_pointwise_joint
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.density_tendsto_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.density_tendsto_atTop
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.rawSum_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.partition_minkowski
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.partition_real
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.partition_minkowski_reversed
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:57Z"
-    notes: "With angular measure dphi, both orders for Z_N/I_0(2 z) give 2 pi delta_0 on smooth periodic tests along any fixed ray in the open right half-plane. The unnormalized constant Fourier coefficient grows in modulus. L1450 gives a finite-volume formula. The Lean witness covers pointwise divergence for real positive arguments. See notes/ANOM-001-17.md for the distributional argument and working-copy LaTeX. T001-101: BesselKernel.transform proves sum_{n in Z} exp(i n t) I_n(x) = exp(x cos t) for all real x and t. With x = 2 z and t = phi this is the sum-first formula at finite volume and real z. The imaginary argument of L1450 is not covered. The limit VT -> infinity on the left of L1450 has to be dropped, since the right side depends on VT. In the volume-first order L1441-1451 needs a division by I_0(2 z) before |z| -> infinity, and the remaining N limit exists as a periodic distribution but at no angle pointwise."
+    notes: "With angular measure dphi, both orders for Z_N/I_0(2 z) give 2 pi delta_0 on smooth periodic tests along any fixed ray in the open right half-plane. The unnormalized constant Fourier coefficient grows in modulus. L1450 gives a finite-volume formula. The Lean witness covers pointwise divergence for real positive arguments. See notes/ANOM-001-17.md for the distributional argument and working-copy LaTeX. T001-101: BesselKernel.transform proves sum_{n in Z} exp(i n t) I_n(x) = exp(x cos t) for all real x and t. With x = 2 z and t = phi this is the sum-first formula at finite volume and real z. BesselKernel.transform does not cover the imaginary argument of L1450 (see rawSum_tendsto below). The limit VT -> infinity on the left of L1450 has to be dropped, since the right side depends on VT. In the volume-first order L1441-1451 needs a division by I_0(2 z) before |z| -> infinity, and the remaining N limit exists as a periodic distribution but at no angle pointwise. T001-107 (Lean): let Z_N(w,t) = sum_{|d|<=N} exp(i d t) I_d(w), with w = 2 z = R exp(i varphi), varphi fixed and R -> infinity, and let f be a C^1 function of period 2 pi. For |varphi| < pi/2, which includes real positive w, the integral of f Z_N/I_0(w) over one period tends to 2 pi f(0) jointly in (N,R) and in both iterated orders. For pi/2 < |varphi| <= pi the same three limits equal 2 pi f(pi). On the imaginary axis this normalized integral with f = exp(-i t) has no finite volume limit at any cutoff N >= 1. For |varphi| < pi/2 the integral of f Z_N without the division is unbounded in the joint limit if f(0) != 0, and for f = 1 it is 2 pi I_0(w) at every N. For |varphi| < pi/2 and each fixed t, Z_N/I_0(w) has no finite limit volume first or jointly. In the same range, with all sectors summed first, exp(w cos t)/I_0(w) tends to 0 if cos t < 1 and is unbounded if cos t = 1. For z = i kappa x exp(-i eps), kappa > 0, fixed 0 < eps < pi and x -> infinity, the integral over theta of f(theta) times the sum of Z_{Delta n} over |Delta n| <= N, divided by I_0(2 z), tends to 2 pi f(-(alphabar + N_f pi)) in the same three limits, and exp(+i eps) moves the argument of f by pi. rawSum_tendsto proves the sum over all sectors for complex w. Ratios of two sector sums are not covered."
   - id: "Ai:2020ptm#EQ-08"
     kind: equation
     title: Cluster-decomposition convolution identity for sector partition functions
