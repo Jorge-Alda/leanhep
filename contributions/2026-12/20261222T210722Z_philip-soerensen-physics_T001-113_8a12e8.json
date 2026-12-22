@@ -1,0 +1,34 @@
+{
+  "id": "20261222T210722Z_philip-soerensen-physics_T001-113_8a12e8",
+  "task_id": "T001-113",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Proved finite character projections, the trace expansion over configurations and temporal links, and the effect of restricting boundary transformations. Separated the one-dimensional sectors from the remainder and gave the dimension-weighted trace formula assuming the regular-character identity.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_113.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 35,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 583,
+  "created_at": "2026-12-22T21:07:22Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "6a42ded1b1435d0feec621327f52314527192cf41aea1a759fa9395dca76ad96",
+    "report_sha256": "7c373b79b8896e2edafeed4ef9222ae3cfa875652a1832e0078e6a520d63fe02",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T21:07:11Z"
+  }
+}
