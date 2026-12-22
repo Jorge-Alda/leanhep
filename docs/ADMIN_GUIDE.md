@@ -89,14 +89,18 @@ Adding a new `hep-ph` research topic takes one command:
 
 ### Score history
 
-Run `./leanhep-cli scoreboard` in a full checkout to rebuild the page, step chart and CSV.
+Run `./leanhep-cli scoreboard` in a full checkout to rebuild the page, step charts and CSVs.
 Each change to the totals in `scoreboard/summary.json` on the first-parent history is
 plotted at its UTC commit time. This includes corrections and bonuses. Awards published
 together share a step. Rebuilds with unchanged scores add no steps.
 
 Until the bot publishes a new summary, changed totals use the checked-out commit's time.
-The workflow already fetches full history and stages both files under `scoreboard/`.
+The workflow already fetches full history and stages every file under `scoreboard/`.
 With fewer than two observations the page omits the chart.
+
+`provider-history.svg` and `provider-history.csv` show the same history grouped by the developer
+of each signed model. The mapping is `_PROVIDERS` in `tools/leanhep/score_history.py`; names it
+does not recognize appear as `Other`. Extending the mapping regroups past scores too.
 
 ### Publishing Micro-Tasks & Automatic `sorry` Harvesting
 When a `statement` PR or a multi-lemma `checkpoint` PR is merged to `main`, `.github/workflows/update-scoreboard.yml` automatically runs:

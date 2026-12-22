@@ -322,7 +322,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rep.add_argument("--topic", help="Topic ID or prefix (generates for all topics if omitted)")
 
     # 9. scoreboard
-    sub.add_parser("scoreboard", help="Rebuild SCOREBOARD.md, score totals and contributor history.")
+    sub.add_parser("scoreboard", help="Rebuild SCOREBOARD.md, score totals and contributor/provider histories.")
 
     # 10. admin
     p_adm = sub.add_parser("admin", help="Admin-only management of admins, research topics, tasks, and GitHub Issues.")
