@@ -343,3 +343,85 @@ This also recovers the spatial signs at line 530. Replace line 819 inside the al
 At line 822 replace the anticommutator by
 `$\{\gamma^{\vartheta\mu},\gamma^{\vartheta\nu}\}=2g^{\vartheta\mu\nu}\mathsf{1}_4$`
 using the normalization at line 475.
+
+## Field convention and vanishing of the couplings (T001-104)
+
+The following working-copy edits complete the cubic meson correction above
+for `CPlimits.tex` in arXiv:2001.07152v5. In the notation of that correction,
+$A=\xi+\sum_i\alpha_i$ and $a=2|\lambda| f_\pi^2/B_0$. With $B_0,f_\pi>0$,
+the exact common weight at angular stationarity is
+$C=m_i\sin\varphi_i=a\sin(A-\sum_i\varphi_i)$.
+For positive masses put $S=\sum_i 1/m_i$ and $\delta=A-\sum_i\varphi_i$.
+On a chosen real lift, `linear_error` and `constrained_error` give
+
+$$
+\left|C-\frac{aA}{1+aS}\right|
+\le \frac{a}{6(1+aS)}
+\left(|\delta|^3+\sum_i|\varphi_i|^3\right),\qquad
+\widetilde m A-\frac{aA}{1+aS}
+=\frac{\widetilde m A}{1+aS}.
+$$
+
+The registry links these EQ-29 mass derivatives and EQ-30 stationarity
+results under EQ-31 because they determine the two operator coefficients.
+
+At $A=0$ the two linear expressions agree for every $a\ge0$, including
+zero. Large $aS$ controls the relative correction to the slope.
+Thus one checks the sizes of the field angles and residual separately from
+the large-$aS$ assumption in LIMIT-08. Imposing $\delta=0$ in the exact
+finite-$a$ equation would force $C=0$.
+
+Replace the last sentence of line 1689 and lines 1690–1694 with the following
+description of the two scalar spurion contributions studied in T001-35.
+Here $T(X)$ denotes the chiral rotation with left block $X^\dagger$ and right block
+$X$ in the convention of T001-47.
+
+~~~latex
+Let $W$ be the diagonal unitary half-angle matrix with $W^2=U_0$.
+Put $P=W\Phi W^\dagger$ and $v=\exp({\rm i}P/(2f_\pi))$, so that
+$U=U_0\exp({\rm i}\Phi/f_\pi)=Wv^2W$.
+Define $T(X)=P_L\otimes X^\dagger+P_R\otimes X$ and use
+$N=T(W)T(v)\mathcal N$. Consider the two terms
+\[
+ -c_1\bar N(M^\dagger P_L+M P_R)N
+ -c_2\bar N(UMU P_L+U^\dagger M^\dagger U^\dagger P_R)N.
+\]
+With the free parameter $c_+=2(c_1+c_2)$, their scalar term
+linear in the meson fields at stationarity is
+\begin{align}
+\label{EFT:CPV:nucleons}
+ \frac{c_+ C}{2f_\pi}\overline{\mathcal N} P \mathcal N .
+\end{align}
+A constant vector rephasing of the nucleons by $W^\dagger$ writes the
+same bilinear with $\Phi$ in place of $P$.
+~~~
+
+The two chiral rotations matter. In the two-flavour test
+`nucleon_direct_root_test`, the one-step first-order formula of T001-35
+gives an off-diagonal scalar multiplier $-1/2$ before the low-energy
+constants, even though the aligned imaginary parts are both one and $f_\pi=1$.
+This tests a field convention without assuming a vacuum minimum.
+
+Replace line 1696 with the following limited conclusion.
+
+~~~latex
+Take $f_\pi,B_0>0$. For positive quark masses and $\xi=\theta$,
+the constrained small-angle approximation at $aS\gg1$ gives
+$C\simeq\widetilde m\bar\theta$ near the aligned branch.
+For nonnegative masses and $\xi+\sum_i\alpha_i\in2\pi\mathbb Z$,
+every global minimum among diagonal vacua has $C=0$.
+A massless flavour gives $C=0$ already at angular stationarity.
+The two displayed operators then vanish. These statements alone
+do not determine a neutron electric dipole moment.
+~~~
+
+For $f_\pi=B_0=m_i=1$ and $\alpha_i=0$, the examples in T001-104 show
+why the qualification matters. At $\xi=0$, $|\lambda|=1/2$, the angles
+$\varphi_i=\pi/2$ are stationary with $C=1$ and have higher energy than
+the origin. At $\xi=\pi$, $|\lambda|=1/10$, the origin minimizes the
+diagonal potential and every global diagonal minimum has $C=0$. At the same phase with
+$|\lambda|=1/2$, the angles $\varphi_i=\pi/4$ minimize it and every
+global diagonal minimum has $C\ne0$. The scalar nucleon coefficient can also vanish
+independently when $c_+=0$.
+
+T001-104 by @philip-soerensen-physics | model: GPT-6.3-Astra | effort: ultra
