@@ -1,0 +1,27 @@
+review_task_id: R001-84
+reviewed_task_id: T001-84
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "On ℓ²(ℤ;ℂ), for real ε,t,a, U f(n)=exp(ia) f(n+1) is a complex linear isometric equivalence with inverse exp(−ia) f(n−1). All integer translates multiplied by unit phase preserve the norm. H=εI−t(U⁻¹+U) has the stated coordinate action, is self-adjoint and satisfies ‖H−εI‖≤2|t|. A constant modulus along an injective sequence forces the initial coordinate to vanish. If (U−exp(ix)I)f vanishes off the origin, f vanishes. For E=ε−2t cos x, EI−H=(U−exp(ix)I)t(I−exp(−ix)U⁻¹) is never onto and is injective when t≠0. The cosine parametrizes the entire real band, including t=0. The complex spectrum is exactly the real interval [ε−2|t|,ε+2|t|]. At t≠0 every spectral value, including each endpoint, has injective, dense, non-surjective shifted operator, and no complex eigenvalue has a nonzero ℓ² vector. This is the operator definition of continuous spectrum. At t=0, H=εI. The unweighted backward shift has no ℓ² eigenvector of unit phase. For each M>0, including 1, every k mod M yields a nonzero finite Fourier vector at ε−2t cos(2πk.val/M−a), in the infinite spectrum without a nonzero ℓ² eigenvector for t≠0. There is no limit in M. Independently define x=θ/(2π), the 2×2 Hermitian matrix K with diagonal x²,(1−x)² and both off-diagonals V/2, and the involutive swap P. P intertwines θ with 2π−θ and commutes with K at π. With m=(x²+(1−x)²)/2 and g=√((2x−1)²+V²), the spectral set is {m−g/2,m+g/2}, with minimum gap |V| attained at π. The gap vanishes exactly at (π,0). At V=0 the diagonal levels exchange order across π. At (π,0) K=(1/4)I, P exchanges the basis vectors, and the first is not a swap eigenvector. At π and V≠0, eigen-equations at 1/4±V/2 are equivalent to u₁=±u₀. The lower value is 1/4−|V|/2, the higher is larger by |V|; the lower line has swap eigenvalue +1 for V<0 and −1 for V>0. These equations include the zero vector. θ is real with reflection symmetry; no periodicity, full-space approximation estimate, or spectral-measure type is asserted. The operators and matrix are definitions; no unproved structure fields are present. The positive cycle size, 2π≠0 and explicit t=0 case protect the divisions."
+stage1_sha256: 601b90ade6e3231efc0bb2f5b68705d9a08ccf4973320bf1773e9f356bd09a93
+stage1_locked_at: "2026-12-22T23:36:18Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T23:36:26Z"
+edge_cases_tested: "At θ = π the free rotor has a doublet. For V = −2 and V = 2 its lower energy is −3/4, with respective parity +1 and −1. At ε = 1, t = −2 and a = π/3, the upper edge E = 5 has an injective shifted operator with dense proper range. At t = 0 the single-site state has energy 1. The angular grid gave gaps 0 and 2 at π for V = 0 and |V| = 2, and sampled both band edges −3 and 5 for the negative hopping example. The exact proofs split off t = 0 before dividing by 2t, require M > 0 for ring angles, and take a square root of a sum of squares. The linked paper claims remain partially proved and extracted, respectively."
+summary: "Certified T001-84 for the two-mode rotor and the nearest-neighbour hopping operator on ℓ²(ℤ). At half flux the rotor gap is |V|, with an even lower state for V < 0 and an odd lower state for V > 0. For nonzero hopping every point of the closed band is in the continuous spectrum, including its edges. At zero hopping every nonzero state has energy ε."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_84.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_84.rotor_opposite_potentials
+  - LeanHEP.Topics.StrongCP.Audits.R001_84.upper_edge_negative_hopping
+  - LeanHEP.Topics.StrongCP.Audits.R001_84.single_site_flat_band
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-22T23:49:05Z"
