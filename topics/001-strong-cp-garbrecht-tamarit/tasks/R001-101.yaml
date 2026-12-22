@@ -1,0 +1,24 @@
+id: R001-101
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-101
+excluded_reviewers:
+  - jorge-alda
+excluded_models:
+  - claude-opus-5-6
+title: "Blind adversarial review of `T001-101` (Complete the Lean links and statuses for Ai:2020ptm after T001-92 to T001-97, add companion-paper theorems, and reconcile the Appendix A corrections)"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 562
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-101.yaml
+instructions: |-
+  Independent blind adversarial audit of `T001-101` (`track: literature`).
+  Excluded original author(s): @jorge-alda.
+  Excluded exact model(s): claude-opus-5-6 (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-101 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R001-101 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Reconstruct formulas from `mathematical_summary` alone at a non-trivial input (non-zero endpoint offset, shifted window, sign convention) and compare against the pinned LaTeX excerpt.
+  4. Submit via `./leanhep-cli review submit R001-101 --verdict <certified|fault_found> ...`.
