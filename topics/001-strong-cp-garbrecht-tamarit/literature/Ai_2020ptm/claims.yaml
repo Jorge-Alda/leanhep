@@ -2139,7 +2139,7 @@ items:
       \label{eq:continuum}
        \psi^{\vartheta}_{\{k\}}(x)= \psi^{\vartheta}_{\{k^0,\vec{k}\}}(x^0,\vec{x})=\,\psi^\E_{\{\vec{k},-{\rm i}{\rm e}^{{\rm i}\vartheta}k_0\}}(\vec{x},x_4={\rm i}{\rm e}^{-{\rm i}\vartheta}x^0)\,, \quad \xi^{\vartheta}_{\{k^0,\vec{k}\}}=-\xi^\E_{\{\vec{k},-{\rm i}{\rm e}^{{\rm i}\vartheta}k_0\}}\quad\text{continuum spectrum}.
       \end{align}
-    mathematical_summary: "Continues -slashed D^E - m e^{i alpha gamma^5} to i slashed D^vartheta - m e^{i alpha gamma^5} with gamma^{vartheta 0} = e^{i vartheta} gamma^0, gamma^{vartheta i} = gamma^i, A^{vartheta 0} = i e^{-i vartheta} A^E_4, A^{vartheta i} = A^E_i at x_4 = i e^{-i vartheta} x^0. The discrete mode acquires the factor sqrt(i exp(-i vartheta)) and has eigenvalue xi_n^vartheta = -xi_n^E. In the continuum xi^vartheta(k^0, vec k) = -xi^E(vec k, k_4 = -i exp(i vartheta) k_0), so the momentum argument rotates as well."
+    mathematical_summary: "At x_4 = c x^0 with c = i exp(-i vartheta), the operator map uses gamma^{vartheta 0} = exp(i vartheta) gamma^0, gamma^{vartheta i} = gamma^i and covariant components A^vartheta_0 = c A^E_4, A^vartheta_i = A^E_i. The discrete mode acquires sqrt(c) and xi_n^vartheta = -xi_n^E. In the continuum xi^vartheta(k^0, vec k) = -xi^E(vec k, k_4 = k_0/c)."
     assumptions: []
     validity_limits: []
     formalization_status: extracted
@@ -2149,7 +2149,7 @@ items:
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:46Z"
-    notes: "Minor typo in L822: Clifford algebra {gamma^{vartheta mu}, gamma^{vartheta nu}} = g^{vartheta mu nu} is missing a factor of 2 on the RHS (2 g^{vartheta mu nu}); also A^{vartheta 0} vs A^vartheta_0 index placement in L819."
+    notes: "The right sides of L819 supply both lower components in L814, as at L530. Reading them as upper components and lowering with the rotated metric would introduce an extra exp(-2i vartheta) in the time component and reverse the spatial signs. With the convention at L475 the anticommutator at L822 is 2 g^{vartheta mu nu} times the identity."
   - id: "Ai:2020ptm#EQ-27"
     kind: equation
     title: Spectral resolution and analytic continuation of the rotated-contour propagator
@@ -2335,7 +2335,7 @@ items:
       \label{EFT:CPV:nucleons}
       \frac{c_+\tilde m (\xi+\alpha_u+\alpha_d+\alpha_s)}{2 f_\pi}\bar N \Phi N\,,
       \end{align}
-    mathematical_summary: "Gives the CP-odd meson vertex -(i sqrt(2) B_0 / (sqrt(3) f_pi)) tilde m (xi + bar_alpha) eta' (pi^0 pi^0 + 2 pi^+ pi^-) and the CP-odd meson-nucleon coupling (c_+ tilde m (xi + bar_alpha) / (2 f_pi)) bar N Phi N, both vanishing when xi = -bar_alpha."
+    mathematical_summary: "L1685 prints a factor -i in the meson interaction. With U = U_0 exp(i Phi/f_pi) the Lagrangian coefficient of eta' (pi^0 pi^0 + 2 pi^+ pi^-) is real, +sqrt(2/3) B_0 C/f_pi, where C = m_i sin(varphi_i) at stationarity in shifted angles. In the small-angle, large-anomaly approximation C is approximately tilde m (xi + bar_alpha). L1692 gives the nucleon term (c_+ tilde m (xi + bar_alpha)/(2 f_pi)) bar N Phi N in that approximation."
     assumptions:
       - "Ai:2020ptm#ASSUMP-11"
     validity_limits:
@@ -2347,7 +2347,7 @@ items:
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:51Z"
-    notes: "Blind math audit finds a spurious -i in L1685 (EFT:CPV:mesons): expanding (f_pi^2 B_0/2) Tr(M U_0 e^{i Phi/f_pi} + h.c.) to O(Phi^3) yields +(sqrt(2) B_0 / (sqrt(3) f_pi)) tilde m (xi + bar_alpha) eta' (pi^0 pi^0 + 2 pi^+ pi^-) (Hermitian, no -i; Feynman rule i L has +i, not -i), plus an equally leading eta(pi^0 pi^0 + 2 pi^+ pi^-) term. In L1692, reducing off-diagonal Phi_{ij} to bar N Phi N uses the symmetric parametrization U = u_0 e^{i Phi/f_pi} u_0."
+    notes: "The cubic Lagrangian term is B_0 Im Tr(M U_0 Phi^3)/(6 f_pi). The same expansion gives an eta term with coefficient B_0 C/(sqrt(3) f_pi). The static potential has the opposite sign. For the nucleon comparison specify the field basis, including the symmetric U = u_0 exp(i Phi/f_pi) u_0 convention of T001-35 and any corresponding rephasing of charged fields. See LIMIT-08 for the finite-coupling correction."
   - id: "Ai:2020ptm#EQ-32"
     kind: equation
     title: Double-well sector partition functions and parity expectation value

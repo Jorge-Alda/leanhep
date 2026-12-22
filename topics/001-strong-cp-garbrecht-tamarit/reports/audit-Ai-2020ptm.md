@@ -283,3 +283,63 @@ degeneracies, we choose the following delta normalization
 ~~~
 
 R-F001-95 correction by @philip-soerensen-physics | model: GPT-6.3-Astra | effort: max
+
+---
+
+## Wave 10 checks against the pinned source
+
+The edits below refer to `CPlimits.tex` in arXiv:2001.07152v5. They apply to a working copy. They leave the source excerpts, hashes and Lean statuses unchanged.
+
+### Cubic meson term (`EQ-30`, `EQ-31`)
+
+Use the shifted coordinates and the correction to line 1668 above. Replace
+lines 1674–1678 and 1681–1686 respectively. The sign below is for the
+Lagrangian at line 1641. The static potential has the opposite sign.
+
+```latex
+For $m_i,B_0,f_\pi>0$ and small $A=\xi+\sum_j\alpha_j$,
+take the branch through $\varphi_i=0$ at $A=0$.
+With $a=2|\lambda| f_\pi^2/B_0$
+and $S=\sum_j 1/m_j$, the linearized equations give
+\begin{align}\label{mphi}
+ m_i\varphi_i = a\left(A-\sum_j\varphi_j\right)
+ = \frac{aA}{1+aS}.
+\end{align}
+Only for $aS\gg1$ does the leading expression reduce to
+$\widetilde m A$ with $\widetilde m=1/S$.
+```
+
+```latex
+The cubic mass term is
+$B_0\,\mathrm{Im}\,\mathrm{Tr}(M U_0\Phi^3)/(6f_\pi)$.
+At stationarity write $C=m_i\sin\varphi_i$, common to the three flavours.
+The part with one neutral isosinglet and two pions is
+\begin{align}\label{EFT:CPV:mesons}
+ \frac{B_0 C}{f_\pi}
+ \left(\frac{\eta}{\sqrt{3}}+\sqrt{\frac{2}{3}}\,\eta^\prime\right)
+ \left((\pi^0)^2+2\pi^+\pi^-\right).
+\end{align}
+```
+
+The traceless pion block squares to $((\pi^0)^2+2\pi^+\pi^-)I_2$,
+so there are three placements of the isosinglet factor in its cube.
+The use of $\widetilde m A$ at line 1692 likewise presupposes the
+small-angle and large-anomaly approximation. Matching the nucleon
+operator requires a field convention and a separate low-energy constant.
+
+### Rotated operator (`EQ-21`, `EQ-26`)
+
+At line 819 use the lower components that multiply the upper gamma matrices in line 814.
+With $c=i e^{-i\vartheta}$ the chain rule gives $\partial_4=c^{-1}\partial_0$.
+This also recovers the spatial signs at line 530. Replace line 819 inside the aligned display.
+
+```latex
+ A^\vartheta_0(x^0,\vec x)
+ &= i e^{-i\vartheta} A^{\mathrm E}_4(\vec x,i e^{-i\vartheta}x^0),
+ & A^\vartheta_j(x^0,\vec x)
+ &= A^{\mathrm E}_j(\vec x,i e^{-i\vartheta}x^0).
+```
+
+At line 822 replace the anticommutator by
+`$\{\gamma^{\vartheta\mu},\gamma^{\vartheta\nu}\}=2g^{\vartheta\mu\nu}\mathsf{1}_4$`
+using the normalization at line 475.
