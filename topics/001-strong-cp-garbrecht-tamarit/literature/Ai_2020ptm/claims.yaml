@@ -400,16 +400,33 @@ items:
       latex_label: null
       snippet_sha256: f4a14bc38b2688317c5a274a73b3839bccdc66ce044ca4399d2e5568d024f262
     latex_verbatim: "As a clarification, we recall that the justification of taking the limit of infinite $\\Omega_2$ before the sum over $\\Delta n$ is related to the fact that the classification into topological sectors labelled by integers is only necessarily enforced for infinite volume, in order for the action of the saddle points to remain finite. As it has been mentioned before, for the volume $\\Omega_1$ the quantity $\\Delta n_1$ is not enforced to be an integer, and the restriction to integer values  should be understood as an approximation in which one neglects contributions coming from particular fluctuations near the boundary of $\\Omega_1$ (e.g. instantons with centres close to the boundary of $\\Omega_1$). We expect the approximation to be accurate whenever $\\Omega_1$ is large but finite and embedded into a much larger volume, such that the region in which the additional fluctuations are ignored has a small relative weight."
-    mathematical_summary: "Restricting subvolume topological charge Delta n_1 to integers in a finite subvolume Omega_1 subset Omega neglects fluctuations near the boundary of Omega_1 and is only accurate when Omega_1 is large (small surface-to-volume weight) and embedded in a much larger volume Omega_2 >> Omega_1."
+    mathematical_summary: "Restricting finite-subvolume charge Δn₁ to integers neglects fluctuations near the boundary. The paper expects this approximation to be accurate when Ω₁ is large but finite and embedded in a much larger volume, with small relative boundary weight."
     assumptions: []
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.boxFraction_overlap
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.box_integral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.box_small
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.box_large
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.captured_integral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.captured_centres_deficit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.captured_centres_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.captured_limit
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:29Z"
+    notes: "T001-112 takes a probability law ρ of displacements on the line. In a window [0,L], L > 0, the captured fraction is p(x) = ρ([−x,L−x]). For any R ≥ 0 and centre interval containing [R,L−R], the relative deficit 1−∫p²/L is between zero and 1−(1−2R/L)ρ([−R,R])². It vanishes as L grows for centre intervals containing [0,L]. No finite moment or compact support is required. With uniform displacements on [0,w], w > 0, and all contributing centres, ∫p²/L is L/w−L²/(3w²) for L ≤ w and 1−w/(3L) for L ≥ w."
   - id: "Ai:2020ptm#LIMIT-04"
     kind: validity_limit
     title: Finite-volume fixed-sector cluster factorization scaling regime
@@ -1722,6 +1739,20 @@ items:
       - "Ai:2020ptm#LIMIT-05"
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.finite_product
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.phase_exponent
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.poisson_cf
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.phi_moments
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.gas_moments
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.point_comparison
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.phi_full
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.full_sum
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
@@ -1741,7 +1772,7 @@ items:
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:35Z"
-    notes: "T001-103 proves summability and the last equality at positive volume given the gas weights. At fixed total charge with a = kappa Omega_1 and b = kappa Omega_2 both positive, the finite split moment is a linear combination of shifted Bessel functions divided by the total sector weight. For fixed total charge and fixed positive kappa and Omega_1, the subvolume susceptibility tends to 2 kappa as Omega_2 grows. The path-integral reduction, determinant cancellation and identification of integrated density with integer charge are inputs."
+    notes: "T001-103 proves summability and the last equality at positive volume given the gas weights. At fixed total charge with a = kappa Omega_1 and b = kappa Omega_2 both positive, the finite split moment is a linear combination of shifted Bessel functions divided by the total sector weight. For fixed total charge and fixed positive kappa and Omega_1, the subvolume susceptibility tends to 2 kappa as Omega_2 grows. The path-integral reduction, determinant cancellation and identification of integrated density with integer charge are inputs. T001-112 uses a finite centre measure μ and equal independent intensities κ > 0. For a measurable captured fraction 0 ≤ p ≤ 1, the normalized factorial sum gives φ(t) = exp(2κ ∫(cos(tp)−1)dμ). A probability law with this characteristic function and finite second moment has mean zero and variance 2κ ∫p²dμ. The second moment condition is explicit in Lean. In the gas it follows from |Q| ≤ n+k and summability of polynomial moments with factorial weights. For ∫p = L > 0, the loss from the point value 2κ per unit length is 2κ ∫p(1−p)/L. On the full circle a normalized profile has p = 1, so the point result is recovered. No interacting or four-dimensional density is derived."
   - id: "Ai:2020ptm#EQ-19"
     kind: equation
     title: Fixed-sector instanton density and relative number fluctuation
