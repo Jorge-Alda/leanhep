@@ -167,14 +167,40 @@ items:
     mathematical_summary: The argument represents a pure gauge-direction phase as a one-dimensional character and requires that character to be trivial.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.orbitPhase
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.orbit_stabilizer
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.orbit_trivial
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.phase_commutator
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.phase_kernel_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.abstract_phase_iff_perfect
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.continuous_phase_of_dense
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.suTwo_trivial
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.s3_counterexample
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.s3Phase_continuous
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.u2_counterexample
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.detPhase_continuous
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.detPhase_surjective
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:50:28Z"
-    notes: The last inference requires excluding nontrivial continuous characters of the relevant gauge group. Noncommutativity alone does not imply this for a general group.
+    notes: "The last inference requires excluding the admissible nontrivial characters of the group under consideration. Noncommutativity alone does not imply this for a general group. T001-114 assumes only the L528 multiplicative law at a fixed base configuration. The circle phase must kill the stabilizer and every commutator. For all abstract circle characters to be trivial it is necessary and sufficient that the derived subgroup be the whole group. Density of the derived subgroup suffices for continuous characters. SU(2) has no nontrivial abstract phase character, whereas U(2) has the continuous determinant and S₃ has sign. See reports/T001-114.md for the correction at L530–531. No identification of a particular infinite-dimensional gauge group is made."
   - id: "Ai:2024vfa#LIMIT-01"
     kind: validity_limit
     title: Periodic potentials require a transition choice
@@ -259,16 +285,33 @@ items:
       latex_label: null
       snippet_sha256: 37609ba8343544f3d50aa2e219487ac35ac1f03b543e863fc4e41806aa48bb0c
     latex_verbatim: "In the diagonal basis of Eq.~\\eqref{Psi:prime}, this fixes the wave functional to be invariant under all gauge transformations that are continuously connected with the identity."
-    mathematical_summary: A zero derivative in every gauge direction gives invariance under the identity component. Disconnected transformations require a separate argument.
+    mathematical_summary: The paper concludes invariance under transformations connected to the identity. Vanishing derivatives imply constancy along admissible differentiable paths when the chain rule applies. Reaching the whole identity component by such paths and treating disconnected transformations require separate arguments.
     assumptions: []
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.detPhase_identity_component
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.u2_component_counterexample
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.winding_kernel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.factor_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.winding_unique
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.bloch_factor
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.shift_additive
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.orbit_bloch
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:50:29Z"
+    notes: "T001-114 shows the determinant on the identity component of U(2) takes every circle value. Under a surjective additive winding map n to the integers, the phase characters trivial on ker n are exactly z^n for a unique circle value z. They give the T001-38 multiplier exp(i n θ) for θ = arg z. Given W(gx) = W(x) + n(g), removing exp(i θ W) converts this transformation law to invariance. A continuous winding into discrete integers vanishes on the identity component, so the component alone cannot detect these characters."
   - id: "Ai:2024vfa#LIMIT-05"
     kind: validity_limit
     title: Boundary condition on the Gauss generator
