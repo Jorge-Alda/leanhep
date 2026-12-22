@@ -1,0 +1,36 @@
+{
+  "id": "20261222T231004Z_Jorge-Alda_R001-110_66ad22",
+  "task_id": "R001-110",
+  "reviewed_task_id": "T001-110",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-110] Certified T001-110 via blind two-stage review and concrete witnesses in R001_110.lean: for f, B, m_i > 0, local aligned-branch curvature susceptibility C/(1+C sum A_i^-1) at q=0, strong-coupling limit (lam->+inf) and punctured vanishing-mass limit (m_i->0+ with remaining m_j>0 at fixed lam), phase-assignment comparison at fixed masses/phases (xi=theta at theta=-bar_alpha vs xi=-bar_alpha for all theta), singlet-to-frozen factor 2*3/f^2 for f>0, and claims.yaml statuses (extracted/partially_proved) plus the T001-110 section of audit-Ai-2020ptm.md match the Lean proofs with no unguarded division by zero or scope overclaims.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-110.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_110.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 615,
+  "created_at": "2026-12-22T23:10:04Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "f1f70bcf2646aea0b424c8eadc86389a170e67ac9eb99206b8062e624f8c78f4",
+    "report_sha256": "4bad1d1a24c407fe423eb210765eae9b933e6eb68de0fc0b950ed65d76d7cbeb",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T23:09:20Z"
+  }
+}
