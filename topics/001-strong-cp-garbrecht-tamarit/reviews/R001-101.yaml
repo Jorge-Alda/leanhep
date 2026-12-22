@@ -1,0 +1,37 @@
+review_task_id: R001-101
+reviewed_task_id: T001-101
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Reading the anonymous excerpts as mathematical data, I separate the displayed formulas from what follows under additional assumptions.
+
+  S1–4, S9–11, S15–16, S18–24 and S37. The determinant product, averaged insertion, noninteracting counts and continuation are inputs. Write d = n − n̄, a = θ + ∑α_j + N_f π and z = 2iκ_{N_f}VT. The fixed-d factorial series gives exp(iad) I_d(z) since n+n̄ and d have the same parity. For one species the insertion replaces I_d by iS₀ I_d + (iκh̄/m)(exp(iα) P_L I_{d+1} + exp(−iα) P_R I_{d−1}) with m and volume nonzero. At finite volume the unrestricted sum has denominator exp(z cos a) and shifts +1,−1 contribute exp(−ia),exp(ia). In the other order hold each N and the interior right-half-plane ray fixed as the modulus grows. The two shifted ratios approach 1 if D_N = ∑_{d=−N}^N exp(iad) is nonzero. At a = 2π/3 and N = 3k+1, D_N vanishes. The order 1/z terms give 1−2is√3 for shift s = ±1. The other cutoffs give 1. Taking the generic angle limit after the radial limit can therefore give a different answer. A phase assignment to an effective operator is an additional matching assumption.
+
+  S5–8, S25–30. Multiplicativity alone allows zero or c^d for nonzero c, including c=2. A real angle needs unit modulus. Convolution on integer indices needs an initial condition, analytic and parity assumptions and control of differentiation to obtain the indicated Bessel solution. With initial delta and generator β times the two nearest shifts, derivative r at zero is β^r binom(r,(r−d)/2) for |d|≤r and matching parity and zero otherwise. At r=2, d=−2 it is β², whereas d=−4 gives zero. Complex mass differentiation requires nonzero mass and a branch or equivalent phase convention. A common leading sum cannot be cancelled at its zeros.
+
+  S11–14, S17, S31–36 and S38–40. Keep the two cutoff orders distinct from the fixed-d convolution. The fixed-index relative correction is −(d−j)²/(4κΩ₂) for positive κ and large Ω₂. On |j|≤M the maximum distance is |d|+M. At d=M=1 and j=−1 the minus square is zero and the actual squared distance is four. The geometric comparison needs M>eκΩ₁ and control of approximation errors and shifts. Independent local Poisson counts give second moment per volume 2κ at equal rates. For fixed d the proposed spread fails already at d=0 and κΩ=1, where the factorial weights give √((I₀(2)/I₁(2))²−1) ≈ 1.02657.
+
+  S41–42, S45, S47–49 and S51–59. Set c=i exp(−iϑ). Coordinates and momenta scale by c and 1/c respectively. Covariant time components scale by c and the ordinary Clifford anticommutator carries 2g. Reciprocal spectral weights require a dual basis and nonzero eigenvalues, with additional completeness and contour assumptions in the infinite case. In the paired block λᴱ=it with t>0, the eigenvalues are m_R±i√(t²+m_I²). At t=3 and m_I=4 the displayed columns in an orthonormal pair have squared norm 5/3. Squaring a covariant Dirac operator also produces a curvature commutator. Each nonzero pair contributes m²+t² to the determinant. Zero modes and continuation require separate treatment.
+
+  S43–44, S46, S50, S60–65 and S68–70. Opposite rephasings preserve MU. In shifted angles φ_i = arg(U₀)_{ii}+α_i and X=ξ+∑α_i, stationarity gives B₀ f² m_i sin φ_i = 2|λ|f⁴ sin(X−∑φ_j). Equal positive masses in the two-angle reduction at total phase π give a degenerate split. The stated three-component singlet normalization with trace √6 η′ gives determinant mass contribution 12|λ| f². The even and odd ratios are ±1 before taking separate limits. Momentum shifts by a functional gradient preserve the basic commutators under the appropriate boundary assumptions. Conjugation of −igδ/δA by exp(−iθ′W) adds gθ′δW/δA, so the sign depends on the specified conjugation order.
+
+  S66–67. With r² = m_I²−k·k the shifted Clifford block squares to −r² times the identity. At r=0 a nonzero shifted block is defective. Away from this collision the two double eigenvalues are −m_R±ir. Individual column formulas can still be singular or inconsistent across square-root branches. At k=(2,0,0,0), m=1, α=0 the first column (0,1,0,1)/√2 has Dirac norm one in the off-diagonal time convention. The algebraic inverse off shell has numerator slashed k + m exp(−iαγ⁵) and denominator k·k−m². No pole prescription follows from this identity.
+stage1_sha256: deea41184cefcb61cdcc9e1617ea6652b53d896b74eb2cfa6829d833196f18b9
+stage1_locked_at: "2026-12-22T13:26:43Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T13:26:43Z"
+edge_cases_tested: "Reconstructed the derivative at order 2 for sectors -2 and -4 (one path versus none), the shift -1 in sector 1 at zero Bessel arguments (1/0), and the rephasing at g = 1, D W = 1, theta' = 2 on the constant 1 (electric field -2). Tested z = -1 for the mass phase. At phase 2 pi/3 the grid finds strict-window zeros at N = 2, 5, 8, 11. At inclusive radius 10 and x = 400 the shifted difference quotient is about -6.9164i. Checked the separate exterior cutoffs with delta_1 versus delta_0 and the repeated-root inverse at k = (1,0,0,0), m_I = 1, m_R = 2."
+summary: "Certify T001-101's literature links, status changes and Appendix A reconciliation. Checked 77 distinct declarations in the affected entries and all six labels in the current replacement. Corrected inherited registry wording on local mass phases, phase-sum zeros, cutoff order and ordinary division. With the paper's momentum convention the operator inside the square is minus the transported electric field, which matters for linear couplings. R001-101.md supplies working-copy LaTeX and test cases. The pinned paper, existing Lean statements and signed records are unchanged."
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-opus-5-6
+created_at: "2026-12-22T13:40:26Z"

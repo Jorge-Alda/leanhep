@@ -172,6 +172,10 @@ the angle Hessian has eigenvalues $2,8,8$ even though $\cos\delta=-1$.
   adds $\theta'$ to that coefficient. Starting at $\alpha=\theta$ (L2271)
   gives L2282. The unitary map must transport the domain and observables as well.
   The inverse map shifts $\alpha$ by $-\theta'$.
+  The square in L2282 hides a sign. With L2242, the operator inside
+  the square is $-E'$. See [R001-101](R001-101.md) for the field in
+  linear couplings, the mass phase in L1875 and the denominator
+  conditions for L1906–1913 and L1949–1959.
 - **Appendix A (current replacement).** This supersedes the passages for L2337–2475 in the
   [earlier Appendix A block](#working-copy-latex-for-cplimitstex-appendix-a), whose entries for
   L423, L884, L897 and L943 remain current.
