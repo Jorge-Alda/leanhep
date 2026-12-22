@@ -2318,14 +2318,22 @@ items:
     assumptions:
       - "Ai:2020ptm#ASSUMP-11"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.offDiag_first_deriv
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.offDiag_second_deriv
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.offDiag_nonneg
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.offDiag_pos
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:49Z"
-    notes: "Blind math audit: for N_f = 3, Tr(Phi) = sqrt(6) eta', so det U = (det U_0) exp(i sqrt(6) eta'/f_pi) and the anomalous term yields -6 |lambda| f_pi^2 cos(delta) (eta')^2, giving anomalous mass contribution Delta m_{eta'}^2 = 12 |lambda| f_pi^2 cos(delta) (generally 4 N_f |lambda| f_pi^2 cos delta), NOT 8 |lambda| f_pi^2 as printed at L1655."
+    notes: "T001-99 uses the static potential with the sign opposite to the non-kinetic terms of L1641. At a diagonal field with angles φ−α, along U exp(i t H) for a Hermitian H with zero diagonal, the determinant is constant. The first variation vanishes and the second is the sum over i<j of (a_i+a_j)|H_ij|², with a_i=B_0 f_pi² m_i cos φ_i. Angular differences already test these coefficients. This covers the static model only. For f_pi ≠ 0, the singlet mass squared at the massless aligned vacuum is 12 |λ| f_pi² (T001-96). See ANOM-001-15 for the L1655 correction."
   - id: "Ai:2020ptm#EQ-30"
     kind: equation
     title: Chiral EFT vacuum parametrization, stationarity equations, and N_f=2,3 solutions
@@ -2359,14 +2367,46 @@ items:
       - "Ai:2020ptm#ASSUMP-11"
     validity_limits:
       - "Ai:2020ptm#LIMIT-08"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.stationary_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.hessian_entry
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.stationary_variation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.psd_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.pd_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.negative_shift
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.zero_weight_psd
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.zero_weight_pd
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.zero_scale
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.necessary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.sufficient
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.stationary_cos_pos
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.stationary_cos_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.stationary_cos_neg
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.flat_stationary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.flat_not_min
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:50Z"
-    notes: "Blind math audit detects two discrepancies: (1) L1668 omits f_pi^4 on 2|lambda| (exact: B_0 f_pi^2 m_i sin varphi_i - 2 |lambda| f_pi^4 sin(...) = 0, or divided by f_pi^2); (2) matching the angle combination in L1668 requires shifted U_0 = diag(e^{i(varphi_i - alpha_i)}), since unshifted U_0 = diag(e^{i varphi_i}) of L1664 yields cos(alpha_i + varphi_i) and cos(xi - sum varphi_j). Finite-|lambda| linearized N_f=3 denominator is 1 + B_0 tilde m / (2 |lambda| f_pi^2)."
+    notes: "The printed L1668 omits f_pi⁴. Use U_0 with angles φ−α, as in the replacements for L1664 and L1668 in reports/audit-Ai-2020ptm.md. With δ=ξ+∑α−∑φ the stationary equations read B_0 f_pi² m_i sin φ_i = 2 |λ| f_pi⁴ sin δ. T001-99 gives the exact angular Hessian with diagonal weights B_0 f_pi² m_i cos φ_i and common entry 2 |λ| f_pi⁴ cos δ. At a stationary point positive definiteness suffices for a strict local minimum in the angles, while positive semidefiniteness is necessary and can hold even at a nonminimum. The sign of cos δ alone does not classify the Hessian. The scalar tests include zero masses and f_pi=0. The quoted two-flavour and linearized solutions lie outside these tests."
   - id: "Ai:2020ptm#EQ-31"
     kind: equation
     title: "CP-odd eta'->2pi meson and meson-nucleon effective operators"
