@@ -1,0 +1,25 @@
+review_task_id: R001-108
+reviewed_task_id: T001-108
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: "For fixed integer n the displayed weight is I_n(2bt)(−1)^n exp(i n φ). At n=−1, φ=π/2 its phase is +i. For fixed integer orders p,q the common leading factor on the positive real axis, or on a fixed interior ray |arg z|<π/2, gives I_p/I_q→1. An order-independent normalization cancels in a ratio, so the ratio alone does not determine the absolute prefactor. No varying-order or boundary-ray uniformity follows. Under Euclidean anticommutation and the displayed negative Fourier phase, differentiating gives the multiplier iΓ·p + mE(−α), E(α)=cos α I+i sin α C. Multiplication by −iΓ·p + mE(α) gives (p_E²+m²)I. An off-shell algebraic inverse proves only a multiplier identity, not convergence of the Fourier integral. In the indefinite convention a traceless A with A²=(q−b²)I yields two complementary rank-two projectors when q≠b². An independent verification is needed to identify printed columns, nonvanishing normalizers, and dual rows. A complete eigenbasis with dual rows gives a finite identity resolution; distributional plane-wave completeness requires Fourier input. For M†H=HM the relation (λ_j−conj λ_i) v_i†H v_j=0 forces self-norm zero for nonreal eigenvalues and permits nonzero norms for real eigenvalues. Example b=1, p=(√2,0,0,0): the literal principal-root column norms are nonzero and the opposite printed pairs are not mutually H-orthogonal. At q=b² the projector denominators vanish. Zero scalar eigenvalues separately obstruct inverse weights. The two signatures and their mass phases must be tracked separately."
+stage1_sha256: ad2609660b0ffcd052290f4f6427c50a76d1ee5cd56d7865ae79a5d1c56db0c0
+stage1_locked_at: "2026-12-22T21:30:59Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T21:31:00Z"
+edge_cases_tested: "Evaluated EQ-05 at nonzero Euclidean momentum and denominator two. For EQ-06, d = −1 and α + θ = π/2 give phase factor +i. For ASSUMP-02, the finite-window grid at angle 2π/3 detected denominator cancellations at cutoffs 1, 4 and 7. For LIMIT-02, checked the fixed-index ratio correction and the separate absolute prefactor on fixed rays with |φ| < π/2. For EQ-35, checked the repeated root and the distinct-root condition for complementary projectors. For EQ-36, the four printed Dirac norms at k = (2,0,0,0) are +1 for m_I = 1 and −1 for m_I = −1."
+summary: "Ai:2024cnp#EQ-05 omits the momentum term from its standalone numerator summary. At m = 1, α = 0 and p = (1,0,0,0), the full Fourier multiplier has entry (0,2) equal to 1/2 in the T001-95 Euclidean basis. The mass contribution has entry zero. The detailed notes retain the derivative. Write the numerator as iγ·p + m exp(−iαγ⁵) for the printed Fourier convention and retain partially_proved. The other five reviewed entries accurately describe the scope of their linked results."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_108.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_108.unitMomentum_entry
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-22T21:42:39Z"
