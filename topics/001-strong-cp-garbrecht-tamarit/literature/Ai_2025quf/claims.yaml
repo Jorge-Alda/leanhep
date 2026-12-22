@@ -22,8 +22,28 @@ items:
     assumptions: []
     validity_limits: []
     formalization_status: partially_proved
-    notes: "T001-11 assumes the displayed contact and smooth terms. For fixed winding and fixed window length, the scalar expression with one contact contribution tends to a strictly positive constant when m > 0. T001-32 integrates the given contact term as a Dirac measure. A closed window counts the atom once exactly when it contains the insertion time, including either endpoint. At insertion time zero the rightmost quarter contains only the smooth contribution. Deriving the distributional identity remains separate."
+    notes: "T001-11 assumes the displayed contact and smooth terms. For fixed winding and fixed window length, the scalar expression with one contact contribution tends to a strictly positive constant when m > 0. T001-32 integrates the given contact term as a Dirac measure. A closed window counts the atom once exactly when it contains the insertion time, including either endpoint. At insertion time zero the rightmost quarter contains only the smooth contribution. T001-32 takes the contact term as an input. T001-120 uses m, β > 0 and independent centered real sine and cosine modes of variance 2/(mβω²). With R = 1/(4π²m), d = φ₊−φ₋ and x = (τ−τ′)/β, the truncated normalized velocity correlator is R D_N(x)/β plus the printed smooth term, with D_N the symmetric Dirichlet kernel. The Jacobian β is included in density. At contact the sharp cutoffs diverge to +∞. They have no finite pointwise limit anywhere, even where the kernel is bounded. Testing on a period centered at the insertion against a C¹ function gives R times its value at the insertion plus the integral of the smooth term against it. The normalized zero-mean position covariance tends to Rβ (x²−x+1/6)/2 on [0,1] with physical derivative jump −R. Pinning the fluctuation by subtracting its initial value gives the bridge covariance Rβ(min(x,y)−xy) for time fractions x,y in [0,1]. L148 specifies fixed endpoints. Removing a free constant mode and fixing the same displacement gives the same velocity correlator. No average over displacements or construction of the functional measure is included."
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_120.modeVariance
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_120.modePosition_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_120.modeVelocity_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_120.density_contact
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_120.density_no_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_120.kernel_bound
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_120.density_test
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_120.position_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_120.position_jump
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_120.position_bridge_limit
       - file: LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
         declaration: LeanHEP.Topics.StrongCP.rotor_correlator_limit_first_susceptibility_pos
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_32.lean
@@ -52,6 +72,18 @@ items:
     validity_limits: []
     formalization_status: extended
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_120.physical_window
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_120.full_period
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_120.physical_period
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_120.density_window_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_120.window_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_120.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_120.endpoint_half
       - file: LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
         declaration: LeanHEP.Topics.StrongCP.rotor_finite_beta_integral_eq_and_tendsto_zero
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_32.lean
@@ -66,7 +98,7 @@ items:
         declaration: LeanHEP.Topics.StrongCP.RotorPoisson.FixedCutoff.odd_rational_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_24.lean
         declaration: LeanHEP.Topics.StrongCP.RotorPoisson.FixedCutoff.odd_rational_linear
-    notes: "T001-24 extends the T001-16 model to fixed symmetric cutoffs, nonzero real m and arbitrary real shifts and twists. The exceptional phase zeros and complex linear growth concern this extension. At the periodic twist the phase sum is nonzero."
+    notes: "T001-24 extends the T001-16 model to fixed symmetric cutoffs, nonzero real m and arbitrary real shifts and twists. The exceptional phase zeros and complex linear growth concern this extension. At the periodic twist the phase sum is nonzero. T001-120 proves the exact centered full-period result d²/(4π²β) at every cutoff for m,β > 0. For insertion at zero and −β < a < b < β the symmetric cutoff limit gives the smooth integral plus the contact coefficient multiplied by one for interior insertion, one half for either endpoint and zero outside. Thus integration agrees with the closed-window measure of T001-32 exactly when neither endpoint is zero. This is a comparison with integration of the limiting measure. Ordinary pointwise passage under the integral is unavailable, including for windows away from contact."
     extracted_by:
       github: Jorge-Alda
       model: Gemini 4 Carbon
