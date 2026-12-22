@@ -1,0 +1,34 @@
+{
+  "id": "20261222T205718Z_philip-soerensen-physics_T001-111_f905fd",
+  "task_id": "T001-111",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Integrated independent lists with integrable complex weights and weighted insertions. Summed fixed differences and unrestricted counts, matched the volume factors, and tested averaging and pair exclusion. The physical weight remains an input.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_111.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 37,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 581,
+  "created_at": "2026-12-22T20:57:18Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "dd3f29246c1f1fa44bd8527e9887a93657fbefbddd3aa234b2373ba61ba69b01",
+    "report_sha256": "aada4f4e7a97088325fa5cf1795534ac1a6ee0d6a575824936eb784deb589026",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T20:57:07Z"
+  }
+}
