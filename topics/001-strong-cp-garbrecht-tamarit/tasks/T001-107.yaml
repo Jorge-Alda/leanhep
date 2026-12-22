@@ -1,0 +1,15 @@
+id: T001-107
+topic: 001-strong-cp-garbrecht-tamarit
+title: For the normalized multi-flavour sector sum, determine convergence on smooth periodic test functions in both orders and jointly, with real argument and on fixed damped rays. Compare with the raw constant Fourier mode.
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: 548
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+instructions: |-
+  Promoted from discovered paper anomaly `ANOM-001-17` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-17.yaml`).
+  1. Delegate an open-outcome mathematical analysis of the anomaly regime (At fixed cutoff, dividing the partition by I_0(2z) gives the Dirichlet kernel in the large-volume limit. No angle admits a finite pointwise outer limit. Without normalization even the constant test grows in modulus. After normalization both orders converge to the same periodic delta on smooth tests along each fixed ray in the open right half-plane. The Lean witness proves the pointwise obstruction for the real Bessel kernel. The note gives the distributional argument and working-copy LaTeX for CPlimits.tex L1440–1452.) to a fresh Blind Math Worker subagent.
+  2. Formalize and prove (`0 sorryAx`) the exact mathematical behavior across the affected parameter regime in `LeanHEP/Topics/StrongCP/Extensions/T001_107.lean`.
