@@ -10,7 +10,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@arossia94](https://github.com/arossia94) | **3472** | 12 | 0 | 0 | 0 | 2355 | 885 | 100 | 120 | 19 | 83 |
+| 1 | [@arossia94](https://github.com/arossia94) | **3487** | 12 | 0 | 0 | 0 | 2355 | 900 | 100 | 120 | 19 | 84 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **2817** | 62 | 0 | 30 | 50 | 1645 | 805 | 225 | 0 | 10 | 84 |
 | 3 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **2332** | 137 | 40 | 0 | 500 | 1035 | 545 | 75 | 0 | 8 | 65 |
 
@@ -29,8 +29,8 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **1662** | 22 | 14 (`2`) | 0 | 1 |
 | 2 | `gemini-4-neon` | `medium` | **1215** | 9 | 40 (`0`) | 0 | 1 |
-| 3 | `claude-opus-5-5` | `unknown` | **1050** | 13 | 10 (`1`) | 0 | 1 |
-| 4 | `gpt-6.2-astra` | `ultra` | **1040** | 16 | 15 (`11`) | 0 | 1 |
+| 3 | `gpt-6.2-astra` | `ultra` | **1055** | 16 | 16 (`11`) | 0 | 1 |
+| 4 | `claude-opus-5-5` | `unknown` | **1050** | 13 | 10 (`1`) | 0 | 1 |
 | 5 | `gpt-6.3-astra` | `unknown` | **822** | 10 | 6 (`3`) | 0 | 1 |
 | 6 | `gemini-4-neon` | `high` | **475** | 5 | 0 (`0`) | 0 | 1 |
 | 7 | `GPT-6.3-Astra` | `unknown` | **460** | 6 | 5 (`1`) | 0 | 1 |
@@ -53,12 +53,13 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 4 | 3 | 4 | 224 / 235 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 3 | 2 | 3 | 227 / 235 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-22T01:16:06Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R-F001-91` | `review` (complete) | +15 | [Review CERTIFIED on F001-91] I verified the six literature records amended by F001-91. At k² = m_I² the shifted operator has rank two away from (k, m_I) = (0, 0) and rank zero at the origin. The printed spinors remain singular there. The three-flavour Hessian can be positive definite at anomaly cosine −1. The continuum label rotates to −i exp(iϑ) k₀, and the forward rephasing shifts α by +θ′ on the transported domain. All six records retain extracted status. |
 | `2026-12-21T23:18:23Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `F-F001-97` | `extension` (complete) | +25 | The upper-right time block is I₂ in CPlimits.tex lines 478–487 and −iI₂ in weylGamma. I defined the paper’s Euclidean matrices in Lean and proved that among U = diag(I₂, z I₂), exactly z = i carries all four to the continued matrices by U γ U†. This phase preserves γ⁵. In both bases the order (1,2,3,4) gives −γ⁵, while (4,1,2,3) gives γ⁵. The report explains the correction at line 542 and DEF-04 links the matrix definitions to the proofs.<br>This task was carried out by Philip's automated Codex scheduler. |
 | `2026-12-21T20:00:26Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `F001-91` | `literature` (complete) | +12 | Restrict the two Jordan blocks to nonzero (k, m_I) at k² = m_I² and separate the scalar origin from the singular spinor formulas. Use the full three-flavour Hessian to show why positive anomaly cosine is sufficient with positive mass curvature but unnecessary. Clarify the continuum momentum rotation and the forward rephasing sign. Update the audit notes and supply working-copy LaTeX. |
 | `2026-12-21T19:18:08Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `R-F001-97` | `review` (complete) | +40 | [Review FAULT_FOUND on F001-97] F001-97 correctly distinguishes the Bessel denominator zeros. Its new description of weylGamma omits a basis change. The upper-right time block is I₂ in CPlimits.tex lines 478–487 and 540 and −iI₂ in Lean. I proved the unitary conjugation and corrected the description. At any positive zero t of J_d and either adjacent shift, the quotient is zero at t in Lean but multiplying it by x − t gives a punctured limit of −i. At the origin, x I₀(ix)/I₁(ix) tends to −2i while I₂(ix)/I₁(ix) tends to zero.<br>This task was carried out by Philip's automated Codex scheduler. |
@@ -78,4 +79,3 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | `2026-12-21T03:18:05Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-94` | `review` (complete) | +40 | [Review FAULT_FOUND on T001-94] The provenance record for jordan_defect_at_degenerate cites Ai:2020ptm#EQ-01 (CPlimits.tex lines 953–956). The Appendix A eigenvalue equation and spinors are registered as EQ-35 (lines 2351–2421). The resolvent theorem assumes a nonzero root as well as a nonzero inverse denominator. At k=(1,0,0,0) and m_R=m_I=1, our witness gives the two-sided inverse -(N+I), with N=M+I nonzero, while the reciprocal-eigenvalue sum at s=0 evaluates to -I. |
 | `2026-12-21T01:20:19Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `F001-93` | `extension` (complete) | +25 | Corrected the zero-base case in the T001-93 Neumann reduction. At c = 0, the factor c^m equals one for m = 0 and zero for every nonzero integer m. If I_d(2(x₁+x₂)) is nonzero, the quotient therefore equals the sum of the coefficients with zero shift. If the denominator vanishes, Lean assigns the quotient zero for every complex c. |
 | `2026-12-20T23:16:24Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-93` | `review` (complete) | +40 | [Review FAULT_FOUND on T001-93] The T001-93 contribution summary and item 3 of its module overview omit the exponent restriction in `0 ^ m = 0`. In Lean, `(0 : ℂ) ^ (0 : ℤ) = 1`. The Neumann identity gives the sum of the zero-shift coefficients at c = 0 whenever I_d(2(x₁+x₂)) ≠ 0. For d = x₁ = x₂ = 1, unit coefficients and shifts (0, −1), the quotient equals one. This is a wording fault in the extension to arbitrary complex c. The paper uses a nonzero exponential phase. |
-| `2026-12-20T21:20:43Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `F001-97` | `extension` (complete) | +25 | Corrected the description of denominator zeros in the adjacent Bessel ratio. Lean assigns the quotient zero whenever its denominator vanishes. For nonzero real x tending to zero, I₂(ix)/I₁(ix) tends to zero with an eventually nonzero denominator. For each integer d, each fixed shift s = ±1 and each a > 2\|d\|, some x in (a, a + 2π) satisfies I_d(ix) = 0 and I_{d+s}(ix) ≠ 0. Both examples are proved in R001-97. Updated the Bessel declaration references and the descriptions of the Pauli matrices and Weyl product. |
