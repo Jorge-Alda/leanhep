@@ -318,16 +318,31 @@ items:
     mathematical_summary: "For fixed integer n and x tending to infinity along a fixed ray |arg(x)| < pi/2, L1532-1535 uses I_n(x) ~ exp(x)/sqrt(2 pi x) with the principal square root. In the regulated application the rotation angle is fixed during the volume limit."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
+    formalization_status: encoded_as_hypothesis
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_97.besselIC_ratio_stokes_no_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.besselIC_correction
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_97.besselIC_asymp_ray
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_97.gaussRay_eq
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:29Z"
-    notes: "The approximation is for fixed order and an interior ray. It supplies no estimate uniform up to the imaginary axis or over growing orders. T001-97 besselIC_ratio_stokes_no_limit treats the excluded boundary. For integer d and s = 1 or -1, I_{d+s}(i x)/I_d(i x) has no finite limit as x -> +infinity and its modulus does not tend to infinity. At -i x there is no finite limit either. This boundary result does not assume the printed interior asymptotic, which remains extracted."
+    notes: >-
+      The encoded restriction is the explicit hypothesis |φ| < π/2 for a fixed ray
+      z = R exp(iφ), R → +∞. For each fixed integer d, besselIC_correction proves
+      z(I_d(z)/I_0(z) − 1) → −d²/2. The absolute prefactor needs a separate result.
+      In T001-97, besselIC_asymp_ray and gaussRay_eq give
+      π√R exp(−z) I_d(z) → √(π/2) exp(−iφ/2), the principal-root normalization
+      in L1533. Neither estimate supplies uniformity in d or up to the imaginary axis.
+      On the excluded rays, besselIC_ratio_stokes_no_limit rules out a finite limit
+      for I_{d+s}(±ix)/I_d(±ix) as x → +∞, s = ±1. On +ix the modulus also
+      fails to tend to infinity.
   - id: "Ai:2020ptm#LIMIT-03"
     kind: validity_limit
     title: Large finite subvolume approximation neglecting boundary-straddling fluctuations
@@ -3023,23 +3038,31 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_94.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_94.jordan_defect_at_degenerate
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_94.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_94.projector_properties
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_94.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_94.biorth_resolution
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:20Z"
     notes: >-
-      For real momenta set s = sqrt(m_I^2 - k^2). At s = 0 the printed columns divide by zero.
-      Diagonalizing vec k dot tau splits M + m_R I_4 into two blocks with diagonal entries i m_I, -i m_I
-      and off-diagonal entries k^0 +/- |vec k| in opposite orders. Each squares to (k^2 - m_I^2) I_2.
-      On k^2 = m_I^2 with (k,m_I) != (0,0), each is nonzero of rank one, giving two 2x2 Jordan blocks.
-      At k = 0 and m_I = 0 both vanish and M = -m_R I_4. At k^2 = 0 with m_I != 0, s = |m_I|
-      makes f_3,f_4 singular for m_I > 0 or f_1,f_2 for m_I < 0.
-      The printed upper components use k^0 I_2 + vec k dot tau where kslash = k^0 gamma^0 - k^j gamma^j
-      calls for k^0 I_2 - vec k dot tau. Even with the spatial sign matched, for k^2 > m_I^2 independent
-      principal roots give the wrong relative sign for f_3,f_4 if m_I > 0 or f_1,f_2 if m_I < 0.
-      Coordinating sqrt(s(s +/- m_I)) = s sqrt((s +/- m_I)/s) restores that sign.
-      T001-101: jordan_defect_at_degenerate covers the locus k^2 = m_I^2 with k != 0 or m_I != 0 for real k, m_R and m_I. There M + m_R I_4 is nonzero with square zero, and M is not diagonalizable over the complex numbers. The spinors f_1 to f_4 and the eigenvalues away from this locus are not covered by the linked declaration.
+      For real k, m_R, m_I use k² = (k⁰)² − |vec k|² and kslash = k⁰γ⁰ − kʲγʲ.
+      For either complex s with s² = m_I² − k² and s ≠ 0, projector_properties
+      gives complementary trace-two projectors. For CPlimits.tex L2360–2421 a
+      replacement spectral description is
+      \(N=M+m_R I,\ P_\pm=(I\mp iN/s)/2,\ M=\sum_{\sigma=\pm}(-m_R+\sigma i s)P_\sigma.\)
+      The columns uVec and unconjugated dual rows vVec of biorth_resolution give
+      two independent eigenvectors per sign. They use separate formulas when
+      s + m_I = 0 and do not validate the printed f_i. The latter use the opposite
+      spatial sign in their upper components and divide by zero at s = 0 or, for
+      one pair, at s = ±m_I. Independent principal roots can also change the
+      relative sign when k² > m_I². At s = 0 and (k,m_I) ≠ (0,0),
+      jordan_defect_at_degenerate gives a nonzero square-zero N. The rank-two
+      count follows by diagonalizing the spatial Pauli matrix combination.
+      Both resulting two-dimensional blocks are nonzero and square to zero.
+      At (k,m_I) = (0,0), M = −m_R I.
   - id: "Ai:2020ptm#EQ-36"
     kind: equation
     title: Free Minkowski propagator spectral sum and Dirac-adjoint zero-norm/pseudo-Hermiticity
@@ -3086,7 +3109,12 @@ items:
        \langle\psi_{\{k\}i},(\ic\slashed \partial-m{\rm e}^{\ic\alpha\gamma^5})\psi_{\{k\}j}\rangle=\xi_{\{k\},j}\langle\psi_{\{k\}i},\psi_{\{k\}j}\rangle=\langle(\ic\slashed \partial-m{\rm e}^{\ic\alpha\gamma^5})\psi_{\{k\}i},\psi_{\{k\}j}\rangle=\xi^*_{\{k\},i}\langle\psi_{\{k\}i},\psi_{\{k\}j}\rangle\,,
       \end{align}
       which allows nonzero mixed products $\langle\psi_{\{k\}i},\psi_{\{k\}j}\rangle$ as long as $\xi^*_{\{k\},i}=\xi_{\{k\},j}$.
-    mathematical_summary: "The paper proposes a plane-wave spectral sum with the vartheta=0 adjoint and asserts zero Dirac norms. The linked Lean result gives the two-sided matrix inverse (kslash + m_R I - i m_I gamma^5)/(k^2 - m_R^2 - m_I^2) for real momentum and real mass components off the pole k^2 = m_R^2 + m_I^2. The corrected projector sum also requires a nonzero root s with s^2 = m_I^2 - k^2. The position-space integral and pole prescription remain outside this result."
+    mathematical_summary: >-
+      The paper proposes a plane-wave spectral sum and asserts vanishing Dirac norms.
+      For real k, m_R, m_I with k² ≠ m_R² + m_I² the two-sided matrix inverse is
+      (kslash + m_R I − i m_I γ⁵)/(k² − m_R² − m_I²). The printed columns have
+      nonzero Dirac norms when m_I ≠ 0 and k² > m_I². The position-space integral
+      and pole prescription remain outside these results.
     assumptions: []
     validity_limits:
       - "Ai:2020ptm#LIMIT-09"
@@ -3094,12 +3122,26 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_94.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_94.dirac_inverse_off_pole
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_94.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_94.dirac_norm_e_general
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:21Z"
-    notes: "Blind math audit: (1) L2458 omits alpha in the numerator (m e^{-i gamma^5} should be m e^{-i alpha gamma^5}); (2) L2446 writes f_j(k) instead of f_j(k') prior to delta^4(k-k'); (3) +i epsilon in L2458 is inserted by hand while L2454 has unregularized poles at p^2 = m^2; (4) for m_I != 0 and k^2 > m_I^2, the formalized Dirac-adjoint norms are sgn(m_I)(k^0 - k^3)/sqrt(k^2) for columns 1 and 3, and sgn(m_I)(k^0 + k^3)/sqrt(k^2) for columns 2 and 4. All four are nonzero, contrary to L2468. For real m and alpha, the position-space integration by parts in L2472 needs a domain with vanishing boundary terms, such as rapidly decreasing wave packets. The fixed-momentum matrix identity does not require this step. T001-101: the status is partially_proved because the linked declaration proves the momentum-space inverse off the pole. The spectral sum in position space and the zero-norm assertion are not proved."
+    notes: >-
+      For real momenta with m_I ≠ 0 and k² > m_I², dirac_norm_e_general uses
+      the printed columns with independent principal roots and the Dirac adjoint
+      f†γ⁰. In CPlimits.tex L2465–2469 replace the blanket zero-norm assertion
+      in this region by
+      \(\bar f_i f_i=\operatorname{sgn}(m_I)(k^0+\epsilon_i k^3)/\sqrt{k^2}\ne0,\quad
+      (\epsilon_1,\epsilon_2,\epsilon_3,\epsilon_4)=(-1,1,-1,1).\)
+      The eigenvalues there are real. This calculation does not determine the norms
+      for m_I = 0 or k² ≤ m_I², identify the printed columns as eigenvectors,
+      or establish distributional orthogonality. At L2446 use \(f_j(k')\) before
+      applying the delta distribution. At L2458 use \(m e^{-i\alpha\gamma^5}\)
+      in the numerator. The off-pole inverse does not supply the pole prescription
+      or justify integration by parts at L2472 without boundary conditions.
   - id: "Ai:2020ptm#CLAIM-05"
     kind: claim
     title: "Nonzero eta' mass and absence of neutron EDM when xi = -bar_alpha"
