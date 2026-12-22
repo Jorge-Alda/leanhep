@@ -1,0 +1,34 @@
+{
+  "id": "20261222T210222Z_philip-soerensen-physics_T001-112_52c9ec",
+  "task_id": "T001-112",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Computed the finite Poisson characteristic function for measurable captured fractions in [0,1] and the first two moments of a matching square-integrable charge law. Tested integrality and 2π-periodicity at positive intensity, evaluated the box profile, and bounded the large-window correction for arbitrary fixed probability profiles on the line. Corrected the registry to describe the paper’s accuracy expectation without asserting necessity.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_112.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 33,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 582,
+  "created_at": "2026-12-22T21:02:22Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "dd01b094d6fd2213fd31af00d47c71849551997852a1d778faceae62af159a1b",
+    "report_sha256": "cf4dc0347cf39c666338800cd34cb24a363c4070bd5d4b671a02c0e8613fb23d",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T21:02:11Z"
+  }
+}

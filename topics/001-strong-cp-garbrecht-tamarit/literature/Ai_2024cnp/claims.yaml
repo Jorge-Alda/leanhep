@@ -112,12 +112,25 @@ items:
       - "Ai:2024cnp#LIMIT-01"
       - "Ai:2024cnp#LIMIT-04"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.phi_two_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.phi_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.phase_periodic_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.law_integer_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.proper_window_nonperiodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.phi_full
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:07Z"
+    notes: "T001-112 gives an exact criterion for a finite centre measure and equal independent intensities κ > 0. For measurable 0 ≤ p ≤ 1, the characteristic function equals one at 2π exactly when p is binary almost everywhere, equivalently when 2π is a period. A probability law with the indicated cosine transform then has integer charge almost surely exactly in that case. The phase for each charge is 2π-periodic precisely at integer charge. For continuous p on a connected Borel centre space with positive measure on nonempty open sets and 0 < ∫p < total volume, 2π is not a period. For an arc of length strictly between zero and the circumference and an integrable probability density on a circle, translation continuity in L¹ and integration in either order give these hypotheses. The geometric specialization is separate from the formal criterion."
   - id: "Ai:2024cnp#ASSUMP-01"
     kind: assumption
     title: One-loop fluctuations about the gas
