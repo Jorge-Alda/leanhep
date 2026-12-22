@@ -1,0 +1,34 @@
+{
+  "id": "20261222T104056Z_Jorge-Alda_T001-98_58ebeb",
+  "task_id": "T001-98",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Prove in Lean that if x = kappa Omega_1 -> infinity and M/x -> A, the logarithm of the Bessel tail sum_{k>=M} I_k(2x), divided by x, tends to debyeRate A, with a growth/decay threshold Astar, 3 < Astar < 3.05. If x -> infinity and M/x -> A > e, the printed estimate at L2020-2025 tends to zero and the ratio of the tail to it diverges. For x > 0 and e x < M it holds if x <= e - 1 and fails if (x+1)(1 - e x/M) >= 6; the remaining pairs are not classified in general, and four explicit witnesses are given. The maximum of |d - k| over |k| <= M is |d| + M. For y > 0 the relative error |I_{d-k}(y)/I_0(y) - 1| of a single Bessel factor is at most 2(|d|+M)^2/y in this window, which supports the numerator square at L2053 (y = 2 kappa Omega_2). No constant C makes C(|d|-M)^2/y, with the denominator square of L2061, a bound for all d, M and |k| <= M. The remainders of the full sums and the quotient are not derived. EQ-16 and EQ-17 are partially proved; LIMIT-04 stays extracted.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "claude-opus-5-6",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_98.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 39,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 536,
+  "created_at": "2026-12-22T10:40:56Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "1f51fc9d11b148c1fdc20f3b58a4602a1414b3d154e7ca0be0b94c588c42904b",
+    "report_sha256": "8fb5b911aa57451664cc610fbedd08777d580ac784f426df3b7bbf36de35a9ec",
+    "checker_model": "claude-opus-5-6",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T10:29:08Z"
+  }
+}
