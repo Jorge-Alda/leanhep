@@ -5,6 +5,11 @@ excluded_reviewers:
   - arossia94
   - jorge-alda
   - philip-soerensen-physics
+review_exception:
+  reviewer: arossia94
+  approved_by: Jorge-Alda
+  approved_at: "2026-12-22"
+  reason: "One-time exception for this review only. The fix lineage of T001-97 excludes all three contributors. @arossia94 wrote F001-97, which changed comments only, and none of the declarations added in F-F001-97, the only new Lean content under review. The model exclusions still apply. Discussed in issue 524."
 excluded_models:
   - gemini-4-helium
   - gpt-6-2-astra
@@ -22,6 +27,7 @@ target_files:
 instructions: |-
   Independent blind adversarial audit of `F-F001-97` (`track: extension`).
   Excluded original author(s): @arossia94, @jorge-alda, @philip-soerensen-physics.
+  One-time exception: @arossia94 may take this review (see `review_exception`).
   Excluded exact model(s): gemini-4-helium, gpt-6-2-astra, gpt-6-3-astra (other models in the same family are permitted).
   1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R-F-F001-97 --stage 1 --anonymize`.
   2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R-F-F001-97 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.

@@ -42,7 +42,13 @@ from .session import (
     signature_block,
     utc_now_iso,
 )
-from .tasks import collect_task_authors, collect_task_models, find_task, latest_completed_contribution
+from .tasks import (
+    collect_task_authors,
+    collect_task_models,
+    find_task,
+    latest_completed_contribution,
+    review_exception_handle,
+)
 from .verify import check_lean_axioms, compile_lean_files
 
 
@@ -490,6 +496,7 @@ def _enforce_dual_independence(
             excluded.add(normalize_github_handle(str(ex)).lower())
         for em in rev_spec.get("excluded_models") or []:
             excluded_models.add(normalize_model_slug(str(em)))
+        excluded.discard(review_exception_handle(tdir, str(rev_spec["id"]), target_tid) or "")
 
     sess = load_session()
     if sess and not allow_author_preview:
