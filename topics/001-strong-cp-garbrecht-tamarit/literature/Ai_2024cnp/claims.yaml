@@ -1052,10 +1052,37 @@ items:
     assumptions: []
     validity_limits: []
     formalization_status: partially_proved
-    notes: "The linked theorem takes Ω to positive infinity at fixed natural winding and then takes the winding to positive infinity. It leaves negative winding, the reversed order and the physical inference about CP outside its scope."
+    notes: >-
+      For integer winding, taking volume to infinity first gives zero on both charge tails.
+      Reversing the order gives the corresponding signed infinity in the extended reals.
+      Along a sequence with Ω → +∞, the density tends to a finite L exactly when n − LΩ = o(Ω).
+      For the dilute-gas weights with κ > 0, removing the symmetric cutoff first gives
+      2iκ sin φ. Taking volume first gives zero unless exp(iφ) is a nontrivial root of
+      unity of odd order, in which case the outer limit fails. These model results extend
+      the termwise argument at L257. The physical inference concerning CP at L198 lies outside these theorems.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
         declaration: LeanHEP.Topics.StrongCP.winding_density_iterated_limit_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_117.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_117.density_volume_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_117.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_117.density_charge_first_no_real
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_117.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_117.density_charge_first_extended
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_117.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_117.density_joint_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_117.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_117.density_joint_atTop_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_117.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_117.density_joint_atBot_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_117.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_117.mean_cancelling_window
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_117.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_117.mean_volume_first_phase_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_117.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_117.mean_cutoff_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_117.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_117.quarter_turn_contrast
     extracted_by:
       github: Jorge-Alda
       model: Gemini 4 Carbon

@@ -1,0 +1,34 @@
+{
+  "id": "20261222T191746Z_arossia94_T001-117_3e80fa",
+  "task_id": "T001-117",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Proved the signed and joint winding-density limits and classified both orders of the dilute-gas mean for positive scale and symmetric charge cutoffs.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_117.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 24,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 587,
+  "created_at": "2026-12-22T19:17:46Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "1029ed02fb92e9726c4b1a7aea24666dc065b7abd1ad0f269665c0e59fd31f21",
+    "report_sha256": "1d955e97d8be0eadeb8cde664e47d2ff21943817950ccd433a9f08eb0a9a1846",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T19:16:29Z"
+  }
+}
