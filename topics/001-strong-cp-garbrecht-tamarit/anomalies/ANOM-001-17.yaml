@@ -1,0 +1,19 @@
+id: ANOM-001-17
+topic: 001-strong-cp-garbrecht-tamarit
+status: proposed
+kind: paper_ambiguity
+title: Specify normalization and the sense of convergence for the periodic delta in EQ-07
+summary: At fixed cutoff, dividing the partition by I_0(2z) gives the Dirichlet kernel in the large-volume limit. No angle admits a finite pointwise outer limit. Without normalization even the constant test grows in modulus. After normalization both orders converge to the same periodic delta on smooth tests along each fixed ray in the open right half-plane. The Lean witness proves the pointwise obstruction for the real Bessel kernel. The note gives the distributional argument and working-copy LaTeX for CPlimits.tex L1440–1452.
+proposed_extension: For the normalized multi-flavour sector sum, determine convergence on smooth periodic test functions in both orders and jointly, with real argument and on fixed damped rays. Compare with the raw constant Fourier mode.
+source_task_id: T001-90
+claim_ids:
+  - "Ai:2020ptm#EQ-07"
+note_file: topics/001-strong-cp-garbrecht-tamarit/notes/ANOM-001-17.md
+witness_file: LeanHEP/Topics/StrongCP/Audits/ANOM_001_17.lean
+discovered_by:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+created_at: "2026-12-22T09:34:40Z"
+github_issue: null
+spawned_task_id: null

@@ -752,7 +752,7 @@ items:
       \begin{align}\label{eq:Zusual}
        \lim_{VT\to\infty} \lim_{N\to\infty \atop N\in \mathbbm N} \sum\limits_{\Delta n=-N}^N Z_{\Delta n}={\rm e}^{2\ic\kappa_{N_f} VT\cos(\bar\alpha+\theta+N_f\pi)}
       \end{align}
-    mathematical_summary: "Taking VT -> infty first yields Z = I_0(2 i kappa_{N_f} VT) lim_{N->infty} sum_{|Delta n|<=N} exp(i Delta n (alphabar + theta + N_f pi)) (periodic delta distribution in theta' = alphabar + theta + N_f pi), whereas summing N -> infty first yields the analytic form exp(2 i kappa_{N_f} VT cos(alphabar + theta + N_f pi))."
+    mathematical_summary: "Let phi = alphabar + theta + N_f pi and z = i kappa_{N_f} VT with the fixed damping rotation of ASSUMP-04, or take z real positive. At finite z the full sector sum is exp(2 z cos phi). At fixed N, dividing the truncated partition by I_0(2 z) and then taking |z| to infinity gives the Dirichlet kernel D_N(phi). Its N limit exists as a periodic distribution. No angle admits a finite pointwise limit."
     assumptions:
       - "Ai:2020ptm#ASSUMP-01"
       - "Ai:2020ptm#ASSUMP-03"
@@ -760,13 +760,18 @@ items:
     validity_limits:
       - "Ai:2020ptm#LIMIT-01"
       - "Ai:2020ptm#LIMIT-02"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Audits/ANOM_001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.ANOM_001_17.no_pointwise_limit
+      - file: LeanHEP/Topics/StrongCP/Audits/ANOM_001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.ANOM_001_17.no_normalized_volume_first
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:57Z"
+    notes: "With angular measure dphi, both orders for Z_N/I_0(2 z) give 2 pi delta_0 on smooth periodic tests along any fixed ray in the open right half-plane. The unnormalized constant Fourier coefficient grows in modulus. L1450 gives a finite-volume formula. The Lean witness covers pointwise divergence for real positive arguments. See notes/ANOM-001-17.md for the distributional argument and working-copy LaTeX."
   - id: "Ai:2020ptm#EQ-08"
     kind: equation
     title: Cluster-decomposition convolution identity for sector partition functions
