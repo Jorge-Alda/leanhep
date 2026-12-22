@@ -1,0 +1,34 @@
+{
+  "id": "20261222T203412Z_philip-soerensen-physics_T001-119_d74b52",
+  "task_id": "T001-119",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Bounded both truncated Bessel ratios against the exact finite-shift ratio for positive arguments and unit phase, with an explicit positive denominator threshold. Proved sufficient joint scaling and exhibited fixed-cutoff bias, cancellation and failure of the index replacement even when the exterior scale grows faster than the charge.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_119.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 20,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 589,
+  "created_at": "2026-12-22T20:34:12Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "273389671db8d38d47bd0d53836b5c6ae2f56a6f77e79f5e6b6043b4364033e4",
+    "report_sha256": "9d2c21d43e4e407fb5dcf0067d365bbeca0653c2440bbc7acc22f7fc8d450754",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T20:32:51Z"
+  }
+}

@@ -371,12 +371,41 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_98.besselTail_threshold
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_93.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_93.linear_scaling_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_119.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_119.approximations_converge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_119.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_119.fixed_cutoff_bias
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_119.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_119.growing_index_failure
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:29Z"
-    notes: "Let d = Delta n and x_i = kappa Omega_i > 0. For M <= |d| the single-factor bound (|d|+M)^2/x_2 lies between d^2/x_2 and 4 d^2/x_2. Thus d^2/x_2 -> 0 suffices to control the whole window. The linear condition |d|/x_2 -> 0 alone does not ensure this control. For example, take d -> +infinity, x_2 = d^(3/2) and k = 0. The generating function gives I_d(2x_2) <= exp(2x_2 cosh(s) - d s) at s = d/(2x_2). Relative to I_0(2x_2) this gives O(sqrt(x_2) exp(-sqrt(d)/4)) -> 0 by the fixed-order asymptotic and Taylor expansion. For x_1 -> infinity and M/x_1 -> A >= 0, T001-98 proves growth to infinity below the zero Astar of the tail rate and decay to zero above it. At Astar only the logarithmic rate follows from this classification. The strict comparison uses Astar itself, with 3 < Astar < 3.05. T001-93 linear_scaling_iff gives a separate criterion for all fixed shifts m. With X = x_1+x_2 > 0 along a sequence, I_{d+m}(2X)/I_d(2X) -> 1 for every fixed integer m exactly when X -> infinity and |d|/X -> 0. The printed scaling prescription remains extracted."
+    notes: >-
+      Let d = Delta n and x_i = kappa Omega_i > 0. For M <= |d| the single-factor bound (|d|+M)^2/x_2
+      lies between d^2/x_2 and 4 d^2/x_2. Thus d^2/x_2 -> 0 suffices to control the whole window. The
+      linear condition |d|/x_2 -> 0 alone does not ensure this control. For example, take d ->
+      +infinity, x_2 = d^(3/2) and k = 0. The generating function gives I_d(2x_2) <= exp(2x_2 cosh(s)
+      - d s) at s = d/(2x_2). Relative to I_0(2x_2) this gives O(sqrt(x_2) exp(-sqrt(d)/4)) -> 0 by
+      the fixed-order asymptotic and Taylor expansion. For x_1 -> infinity and M/x_1 -> A >= 0,
+      T001-98 proves growth to infinity below the zero Astar of the tail rate and decay to zero above
+      it. At Astar only the logarithmic rate follows from this classification. The strict comparison
+      uses Astar itself, with 3 < Astar < 3.05. T001-93 linear_scaling_iff gives a separate criterion
+      for all fixed shifts m. With X = x_1+x_2 > 0 along a sequence, I_{d+m}(2X)/I_d(2X) -> 1 for
+      every fixed integer m exactly when X -> infinity and |d|/X -> 0. The printed scaling
+      prescription remains extracted.
+      For positive a = x₁ and b = x₂ and fixed finite shifts, a sufficient replacement
+      for the scaling prescription at CPlimits.tex L2069 is
+      \(M\to\infty,\ a/(M+1)^2\to0,\ (|d|+M)^2/b\to0\).
+      For fixed a,d one may use M growing more slowly than √b. For a growing to
+      infinity and M/a approaching a positive constant, M > |d| reduces the
+      last condition to M²/b → 0, hence a²/b → 0. For M ≤ |d| use d²/b → 0.
+      At a = 1, d = 0 and shift 1 the exact ratio minus the flattened ratio has
+      a strictly positive limit as b grows through integers, for every fixed M.
+      For d = 2(n+1)² and b = (n+1)³ the condition b/|d| → ∞ holds, yet
+      I_d(2b)/I₀(2b) → 0 at k = 0. This failure concerns the individual
+      factor. The full ratio can still converge by the addition formula.
   - id: "Ai:2020ptm#LIMIT-05"
     kind: validity_limit
     title: Global topological susceptibility vs. IR-regulated finite-subvolume susceptibility
@@ -1381,12 +1410,54 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_93.c_zero_counterexample
       - file: LeanHEP/Topics/StrongCP/Audits/R001_98.lean
         declaration: LeanHEP.Topics.StrongCP.Audits.R001_98.opposite_edge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_119.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_119.window_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_119.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_119.retained_bounds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_119.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_119.denominator_pos
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_119.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_119.approxRatio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_119.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_119.approx_bound
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_119.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_119.error_to_exact
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_119.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_119.relative_bound
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_119.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_119.cancelling_shifts
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:34Z"
-    notes: "Put d = Delta n and y = 2 kappa Omega_2 > 0. T001-98 proves max_{|k|<=M}|d-k| = |d|+M and |I_{d-k}(y)/I_0(y) - 1| <= 2 (|d|+M)^2/y on the integer window. At d = M > 0 and k = -M the minus square vanishes while the error is positive for every y > 0 (R001-98). This rules out any uniform constant times (|d|-M)^2/y for a single factor. The separate tail and the quotient require further estimates. Termwise absolute bounds do not guarantee a small relative numerator error when the leading coefficient C cancels. Cancellation alone does not decide the error. For d = 0, c = 1, shifts (-1,1) and weights (1,-1), order symmetry gives zero exactly. For shifts (1,0) with the same weights, c_zero_counterexample gives C = 0 and a nonzero ratio asymptotic to -1/(4X), X = kappa (Omega_1+Omega_2) -> infinity. For finitely many fixed integer shifts m_r and coefficients B_r c^{m_r}, localRatio_eq_neumann evaluates the full Bessel quotient. With X > 0, X -> infinity and |d|/X -> 0 along a sequence, localRatio_tendsto_C gives the limit C = sum_r B_r c^{m_r}. These T001-93 results leave the printed quotient remainders unproved. See the R001-98 correction in reports/audit-Ai-2020ptm.md."
+    notes: >-
+      Put d = Delta n and y = 2 kappa Omega_2 > 0. T001-98 proves max_{|k|<=M}|d-k| = |d|+M and
+      |I_{d-k}(y)/I_0(y) - 1| <= 2 (|d|+M)^2/y on the integer window. At d = M > 0 and k = -M the
+      minus square vanishes while the error is positive for every y > 0 (R001-98). This rules out any
+      uniform constant times (|d|-M)^2/y for a single factor. The separate tail and the quotient
+      require further estimates. Termwise absolute bounds do not guarantee a small relative numerator
+      error when the leading coefficient C cancels. Cancellation alone does not decide the error. For
+      d = 0, c = 1, shifts (-1,1) and weights (1,-1), order symmetry gives zero exactly. For shifts
+      (1,0) with the same weights, c_zero_counterexample gives C = 0 and a nonzero ratio asymptotic to
+      -1/(4X), X = kappa (Omega_1+Omega_2) -> infinity. For finitely many fixed integer shifts m_r and
+      coefficients B_r c^{m_r}, localRatio_eq_neumann evaluates the full Bessel quotient. With X > 0,
+      X -> infinity and |d|/X -> 0 along a sequence, localRatio_tendsto_C gives the limit C = sum_r
+      B_r c^{m_r}. These T001-93 results leave the printed quotient remainders unproved. See the
+      R001-98 correction in reports/audit-Ai-2020ptm.md.
+      For a = κΩ₁ > 0, b = κΩ₂ > 0 and |c| = 1, use this additive replacement
+      for the relative estimates at CPlimits.tex L2053–2068. Normalize both sums
+      by exp(2a) I₀(2b) and put \(C=\sum_r B_r c^{m_r}\).
+      For the truncated ratio R retaining exterior indices use
+      \(e_m=(4a+2m^2)/(M+1)^2+(|d|+M)^2/b\). For the truncated ratio with
+      all exterior factors replaced by I₀ omit the last term. The normalized
+      denominator is positive and at least \(1-e_0\). For \(e_0<1\),
+      \(|R-C|\le\sum_r |B_r|(e_{m_r}+e_0)/(1-e_0)\).
+      To bound the distance to the exact ratio add the direct bound in CLAIM-03.
+      A relative bound about C requires C ≠ 0 and division by |C|.
+      At c = 1, shifts (−1,1) and coefficients (1,−1), the flattened quotient
+      is zero at every cutoff while the exact ratio is d/(a+b).
+      This precludes an error proportional to |C| alone for d ≠ 0.
   - id: "Ai:2020ptm#EQ-18"
     kind: equation
     title: "Finite-subvolume topological susceptibility chi_{Omega_1} = 2 kappa"
@@ -1642,12 +1713,26 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_93.localRatio_eq_neumann
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_93.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_93.localRatio_tendsto_C
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_119.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_119.direct_bound
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_119.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_119.shift_bound
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:49Z"
-    notes: "Although the paper's intermediate tail bound and scaling regime have quantitative flaws (see LIMIT-04, EQ-16, EQ-17), the exact Graf/Neumann addition identity confirms that the Bessel-modeled fixed-sector ratio converges to the local expectation value whenever Omega_1 + Omega_2 >> max(|m_r||Delta n|, m_r^2)/kappa. T001-101: in the Bessel model with finitely many operator shifts and a sum over all integer sectors Delta n_1, localRatio_tendsto_C proves that the fixed-sector ratio tends to C = sum_r B_r c^{m_r} when x = kappa (Omega_1 + Omega_2) > 0 tends to infinity and |Delta n|/x -> 0. This is a limit and not an equality at finite volume, where localRatio_eq_neumann gives the exact ratio. No statement about CP violation is proved."
+    notes: >-
+      For positive a = κΩ₁ and b = κΩ₂ set X = a+b. With finitely many fixed
+      integer shifts and |c| = 1, the exact Bessel quotient differs from
+      \(C=\sum_r B_r c^{m_r}\) by at most
+      \(\sum_r |B_r|[(1+(|d|+|m_r|)/X)^{|m_r|}-1]\).
+      This follows from the addition formula and the two-sided shift bound.
+      It needs no cutoff. As X → ∞ with |d|/X → 0 the bound tends to zero,
+      a weaker scaling condition than the sufficient window estimates in LIMIT-04.
+      For a working copy at CPlimits.tex L2080 restrict the conclusion to
+      \(R_{\rm exact}=C+o(1)\) in this regime. The model establishes neither
+      a finite-volume identity in general nor the physical inference about CP.
   - id: "Ai:2020ptm#CLAIM-04"
     kind: claim
     title: Nonzero eta-prime mass from finite-subvolume pure-gauge topological susceptibility
