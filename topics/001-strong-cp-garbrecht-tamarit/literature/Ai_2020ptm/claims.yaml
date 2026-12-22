@@ -248,7 +248,7 @@ items:
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:09Z"
-    notes: "Blind math audit uncovers three major gaps: (1) Idempotence c = c * c does NOT uniquely force c_k = delta_{k,0}: counterexamples include c == 0 and the uncountable l^2 family c_0 = a/pi, c_k = sin(k a)/(pi k) for 0 < a < pi (uniqueness requires e.g. c in l^1(Z) \\ {0}); (2) the complete l^1 continuous-in-Omega real even solution space to convolution with gtilde_k(0)=delta_{k,0} is the Fourier transform of exp(Omega (a_0 + 2 sum_{m>=1} a_m cos(m phi))), so Ansatz (eq:Ansatz) circularly excludes all exponential rescalings exp(a_0 Omega) I_k(2 beta Omega) and all higher harmonics a_m != 0 (m >= 2); (3) term-by-term differentiation of the infinite sum at Omega_1 = 0 requires a dominating bound, and passing from the Taylor series to gtilde_k = I_k requires real analyticity (vanishing Taylor remainder), not mere C^infty smoothness."
+    notes: "Blind math audit uncovers three major gaps: (1) Idempotence c = c * c does NOT uniquely force c_k = delta_{k,0}: counterexamples include c == 0 and the uncountable l^2 family c_0 = a/pi, c_k = sin(k a)/(pi k) for 0 < a < pi (uniqueness requires e.g. c in l^1(Z) \\ {0}); (2) the complete l^1 continuous-in-Omega real even solution space to convolution with gtilde_k(0)=delta_{k,0} is the Fourier transform of exp(Omega (a_0 + 2 sum_{m>=1} a_m cos(m phi))), so Ansatz (eq:Ansatz) circularly excludes all exponential rescalings exp(a_0 Omega) I_k(2 beta Omega) and all higher harmonics a_m != 0 (m >= 2); (3) term-by-term differentiation of the infinite sum at Omega_1 = 0 requires a dominating bound, and passing from the Taylor series to gtilde_k = I_k requires real analyticity (vanishing Taylor remainder), not mere C^infty smoothness. T001-101: T001-37 replaces the ansatz by other hypotheses. For real weights g_n, GenFun.genFun_exp_form assumes the convolution law for Omega >= 0 with summability, absolute summability of g_n(Omega) over n for each Omega >= 0, g_n(0) = delta_{n,0}, and, at the given phi, differentiability in Omega of G(phi,Omega) = sum_n g_n(Omega) exp(i n phi) within Omega >= 0. It proves G(phi,Omega) = exp(Omega h(phi)). GenFun.genFun_exp_form_cos assumes this for every phi, again with real g_n, together with g_{-n} = g_n and h(phi) = A exp(i phi) + B exp(-i phi), and gives G(phi,Omega) = exp(2 beta Omega cos phi) with beta real for Omega >= 0. The condition g_n(0) = delta_{n,0} is a hypothesis in both and is not inferred from idempotence."
   - id: "Ai:2020ptm#ASSUMP-08"
     kind: assumption
     title: "Dependence of Bessel scale beta solely on squared quark mass moduli m_k m_k^*"
@@ -319,13 +319,15 @@ items:
     assumptions: []
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_97.besselIC_ratio_stokes_no_limit
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:29Z"
-    notes: "Blind audit confirms that on the Stokes line arg(x) = +/- pi/2 (real Minkowski T without regulator), I_n(ix) = i^n J_n(x) oscillates and has infinitely many zeros; the asymptotic is also NOT uniform in n (breaks down for |n| >= sqrt(|x|))."
+    notes: "Blind audit confirms that on the Stokes line arg(x) = +/- pi/2 (real Minkowski T without regulator), I_n(ix) = i^n J_n(x) oscillates and has infinitely many zeros; the asymptotic is also NOT uniform in n (breaks down for |n| >= sqrt(|x|)). T001-101: besselIC_ratio_stokes_no_limit concerns the excluded boundary. For every integer d and s = 1 or -1, I_{d+s}(i x)/I_d(i x) has no finite limit as x -> +infinity and its modulus does not tend to infinity. At -i x there is no finite limit. The sector |arg(x)| < pi/2 is not a hypothesis of this declaration, so the status stays extracted."
   - id: "Ai:2020ptm#LIMIT-03"
     kind: validity_limit
     title: Large finite subvolume approximation neglecting boundary-straddling fluctuations
@@ -367,12 +369,14 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_98.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_98.besselTail_threshold
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_93.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_93.linear_scaling_iff
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:29Z"
-    notes: "Blind math audit detects two quantitative flaws: (1) When M <= |Delta n|, the Bessel-index error is O((|Delta n|+M)^2/(kappa Omega_2)) ~ |Delta n|^2/(kappa Omega_2), which requires Omega_2 >> |Delta n|^2/kappa, NOT |Delta n|/kappa (counterexample: kappa Omega_2 = |Delta n|^{3/2} satisfies Omega_2 >> |Delta n|/kappa yet I_{Delta n}(2 kappa Omega_2)/I_0(2 kappa Omega_2) ~ exp(-|Delta n|^{1/2}/4) -> 0); (2) for M = A kappa Omega_1, the simple large-order formula I_k(z) ~ (ez/(2k))^k/sqrt(2 pi k) is invalid (requires k >> z^2), and in e < A < 3.01776 the true tail grows exponentially to +infty while the paper's bound decays (exponential decay holds only for A > 2/x_0 ~ 3.01776 via Debye/Chernoff bounds). T001-98 (Lean): for M/(kappa Omega_1) -> A >= 0 and kappa Omega_1 -> infinity, the tail sum_{k>=M} I_k(2 kappa Omega_1) tends to zero if A > Astar and diverges if A < Astar, where 3 < Astar < 3.05. This makes the condition on A for a vanishing tail explicit. The limit is not used as a Lean hypothesis, so the status stays extracted."
+    notes: "Blind math audit detects two quantitative flaws: (1) When M <= |Delta n|, the Bessel-index error is O((|Delta n|+M)^2/(kappa Omega_2)) ~ |Delta n|^2/(kappa Omega_2), which requires Omega_2 >> |Delta n|^2/kappa, NOT |Delta n|/kappa (counterexample: kappa Omega_2 = |Delta n|^{3/2} satisfies Omega_2 >> |Delta n|/kappa yet I_{Delta n}(2 kappa Omega_2)/I_0(2 kappa Omega_2) ~ exp(-|Delta n|^{1/2}/4) -> 0); (2) for M = A kappa Omega_1, the simple large-order formula I_k(z) ~ (ez/(2k))^k/sqrt(2 pi k) is invalid (requires k >> z^2), and in e < A < 3.01776 the true tail grows exponentially to +infty while the paper's bound decays (exponential decay holds only for A > 2/x_0 ~ 3.01776 via Debye/Chernoff bounds). T001-98 (Lean): for M/(kappa Omega_1) -> A >= 0 and kappa Omega_1 -> infinity, the tail sum_{k>=M} I_k(2 kappa Omega_1) tends to zero if A > Astar and diverges if A < Astar, where 3 < Astar < 3.05. This makes the condition on A for a vanishing tail explicit. The limit is not used as a Lean hypothesis, so the status stays extracted. T001-101: linear_scaling_iff proves for sequences X_n > 0 and integers d_n that I_{d_n+m}(2 X_n)/I_{d_n}(2 X_n) -> 1 for every fixed integer m exactly when X_n -> infinity and |d_n|/X_n -> 0. With X = kappa (Omega_1 + Omega_2) this differs from the conditions on L2069-2070. For fixed A and with kappa (Omega_1 + Omega_2) -> infinity (L1926) it follows from them and is weaker. The printed regime does not enter Lean as a hypothesis, so the status stays extracted."
   - id: "Ai:2020ptm#LIMIT-05"
     kind: validity_limit
     title: Global topological susceptibility vs. IR-regulated finite-subvolume susceptibility
@@ -651,12 +655,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_sectorZ
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.sectorZ_eq_realSectorModel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_92.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.hasSum_poissonWeight
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:56Z"
-    notes: "T001-102 (Lean): the instanton-gas double sum at fixed n - nbar = Delta n equals (-1)^{Delta n} exp(i Delta n (alpha + theta)) I_{Delta n}(2 y V) for all complex y (for i kappa) and V (for VT). The double sum is an input."
+    notes: "T001-102 (Lean): the instanton-gas double sum at fixed n - nbar = Delta n equals (-1)^{Delta n} exp(i Delta n (alpha + theta)) I_{Delta n}(2 y V) for all complex y (for i kappa) and V (for VT). The double sum is an input. T001-101: hasSum_poissonWeight proves that, for every real t and integer d, the sum of t^{n+nbar}/(n! nbar!) over n - nbar = d is I_d(2t). The paper has t = i kappa VT, which this real-argument statement does not cover. The factor (-1)^d exp(i d (alpha+theta)) is constant on the sector and is not in this statement. The T001-102 theorem hasSum_sectorZ covers complex argument and includes the factor."
   - id: "Ai:2020ptm#EQ-04"
     kind: equation
     title: "Infinite-volume-first fermion correlator (lim_{N->infty} lim_{VT->infty})"
@@ -705,12 +711,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.volumeLimit_zero
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.generic_angle_prescription
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_97.besselIC_ratio_minkowski_regulator
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:56Z"
-    notes: "Blind math audit confirms: requires projector convention gamma^5 = P_R - P_L (so exp(-i alpha gamma^5) = exp(i alpha) P_L + exp(-i alpha) P_R), requires z = 2 i kappa VT exp(-i epsilon) with kappa > 0 and sin(epsilon) > 0 (reversing to exp(+i epsilon) flips the +i kappa term to -i kappa at cutoffs where sum_{|d|<=N} exp(i d (alpha+theta)) != 0), and, for hbar != 0, requires alpha + theta not of the form pi p/q with p, q odd and q not dividing p (otherwise S_N(alpha+theta) = sum_{|d|<=N} (-1)^d exp(i d (alpha+theta)) = 0 for every N with q | (2N+1); at these cutoffs the O(1/z) Bessel corrections shift the infinite-volume limit by the finite amount +(2 kappa hbar / m) cot((alpha+theta)/2) gamma^5 exp(-i alpha gamma^5), and lim_{N->infty} does not exist). T001-102 (Lean, complex coefficients h and S for hbar and i S_0inst, m != 0 where the limits are compared): for V = x exp(-i eps) in numerator and denominator with fixed 0 < eps < pi, kappa > 0 and x -> infinity, the denominator is eventually nonzero at every cutoff N and every angle, and the ratio has a finite limit. The limit is the stated value if sum_{|d|<=N} (-1)^d exp(i d (alpha+theta)) != 0. If the sum vanishes, the P_L and P_R coefficients of the h term are multiplied by 1 + 2c and 1 - 2c with c = i cot((alpha+theta)/2), and the limit differs from the stated value when h != 0. For h != 0 the limit N -> infinity exists exactly when alpha + theta is not pi p/r with p, r odd and r not dividing p. For h = 0 every fixed-cutoff limit is S. The prescription at L1219-1224 (at fixed cutoff, volume limit at general angle, then theta' -> theta at fixed alpha) gives the stated value at every angle. The same holds for real positive argument, with i kappa replaced by kappa."
+    notes: "Blind math audit confirms: requires projector convention gamma^5 = P_R - P_L (so exp(-i alpha gamma^5) = exp(i alpha) P_L + exp(-i alpha) P_R), requires z = 2 i kappa VT exp(-i epsilon) with kappa > 0 and sin(epsilon) > 0 (reversing to exp(+i epsilon) flips the +i kappa term to -i kappa at cutoffs where sum_{|d|<=N} exp(i d (alpha+theta)) != 0), and, for hbar != 0, requires alpha + theta not of the form pi p/q with p, q odd and q not dividing p (otherwise S_N(alpha+theta) = sum_{|d|<=N} (-1)^d exp(i d (alpha+theta)) = 0 for every N with q | (2N+1); at these cutoffs the O(1/z) Bessel corrections shift the infinite-volume limit by the finite amount +(2 kappa hbar / m) cot((alpha+theta)/2) gamma^5 exp(-i alpha gamma^5), and lim_{N->infty} does not exist). T001-102 (Lean, complex coefficients h and S for hbar and i S_0inst, m != 0 where the limits are compared): for V = x exp(-i eps) in numerator and denominator with fixed 0 < eps < pi, kappa > 0 and x -> infinity, the denominator is eventually nonzero at every cutoff N and every angle, and the ratio has a finite limit. The limit is the stated value if sum_{|d|<=N} (-1)^d exp(i d (alpha+theta)) != 0. If the sum vanishes, the P_L and P_R coefficients of the h term are multiplied by 1 + 2c and 1 - 2c with c = i cot((alpha+theta)/2), and the limit differs from the stated value when h != 0. For h != 0 the limit N -> infinity exists exactly when alpha + theta is not pi p/r with p, r odd and r not dividing p. For h = 0 every fixed-cutoff limit is S. The prescription at L1219-1224 (at fixed cutoff, volume limit at general angle, then theta' -> theta at fixed alpha) gives the stated value at every angle. The same holds for real positive argument, with i kappa replaced by kappa. T001-101: besselIC_ratio_minkowski_regulator covers one step. For kappa > 0, fixed 0 < eps < pi, integer d and s = 1 or -1, the ratio I_{d+s}/I_d at 2 i kappa x exp(-i eps) tends to 1 as x -> +infinity, and at 2 i kappa x exp(+i eps) it tends to -1. It contains no sector sum, correlator or limit in N."
   - id: "Ai:2020ptm#EQ-05"
     kind: equation
     title: Exchanged-limit (sum-first) fermion correlator and partition function
@@ -796,14 +804,16 @@ items:
       - "Ai:2020ptm#ASSUMP-01"
     validity_limits:
       - "Ai:2020ptm#LIMIT-01"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_92.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.hasSum_poissonWeight
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:57Z"
-    notes: "Uses (-1)^{N_f(n+nbar)} = (-1)^{N_f Delta n} since n + nbar = Delta n + 2 nbar."
+    notes: "Uses (-1)^{N_f(n+nbar)} = (-1)^{N_f Delta n} since n + nbar = Delta n + 2 nbar. T001-101: hasSum_poissonWeight gives the Bessel resummation at fixed n - nbar for a real argument t in place of i kappa_{N_f} VT. The factors (-1)^{N_f Delta n} and exp(i Delta n (alphabar + theta)) are not in the Lean statement."
   - id: "Ai:2020ptm#EQ-07"
     kind: equation
     title: Non-analytic volume-first vs. analytic sum-first multi-flavour partition function
@@ -841,12 +851,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Audits.ANOM_001_17.no_pointwise_limit
       - file: LeanHEP/Topics/StrongCP/Audits/ANOM_001_17.lean
         declaration: LeanHEP.Topics.StrongCP.Audits.ANOM_001_17.no_normalized_volume_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
+        declaration: LeanHEP.Topics.StrongCP.BesselKernel.transform
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:57Z"
-    notes: "With angular measure dphi, both orders for Z_N/I_0(2 z) give 2 pi delta_0 on smooth periodic tests along any fixed ray in the open right half-plane. The unnormalized constant Fourier coefficient grows in modulus. L1450 gives a finite-volume formula. The Lean witness covers pointwise divergence for real positive arguments. See notes/ANOM-001-17.md for the distributional argument and working-copy LaTeX."
+    notes: "With angular measure dphi, both orders for Z_N/I_0(2 z) give 2 pi delta_0 on smooth periodic tests along any fixed ray in the open right half-plane. The unnormalized constant Fourier coefficient grows in modulus. L1450 gives a finite-volume formula. The Lean witness covers pointwise divergence for real positive arguments. See notes/ANOM-001-17.md for the distributional argument and working-copy LaTeX. T001-101: BesselKernel.transform proves sum_{n in Z} exp(i n t) I_n(x) = exp(x cos t) for all real x and t. With x = 2 z and t = phi this is the sum-first formula at finite volume and real z. The imaginary argument of L1450 is not covered. The limit VT -> infinity on the left of L1450 has to be dropped, since the right side depends on VT. In the volume-first order L1441-1451 needs a division by I_0(2 z) before |z| -> infinity, and the remaining N limit exists as a periodic distribution but at no angle pointwise."
   - id: "Ai:2020ptm#EQ-08"
     kind: equation
     title: Cluster-decomposition convolution identity for sector partition functions
@@ -870,13 +882,16 @@ items:
     assumptions:
       - "Ai:2020ptm#ASSUMP-05"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Claims/SubvolumeConvolution.lean
+        declaration: LeanHEP.Topics.StrongCP.subvolume_convolution_iff
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:57Z"
+    notes: "T001-101: subvolume_convolution_iff proves, for weights Z_n(Omega) = exp(i n thetabar) g_n(Omega) with g real and even in n, that the convolution law for Z is equivalent to the law for g. Both laws are required for Omega_1, Omega_2 >= 0 and include summability. Neither law is proved from the path integral. The declaration uses thetabar = theta + alphabar and the even weights gtilde of L1778 and L1788."
   - id: "Ai:2020ptm#EQ-09"
     kind: equation
     title: Real sector-weight convolution equation
@@ -897,13 +912,16 @@ items:
       - "Ai:2020ptm#ASSUMP-05"
       - "Ai:2020ptm#ASSUMP-06"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Claims/SubvolumeConvolution.lean
+        declaration: LeanHEP.Topics.StrongCP.subvolume_convolution_iff
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:58Z"
+    notes: "T001-101: subvolume_convolution_iff proves the step from EQ-08 to EQ-09, as an equivalence of the two laws for Omega_1, Omega_2 >= 0 with summability included. It does not prove that either law holds."
   - id: "Ai:2020ptm#EQ-10"
     kind: equation
     title: "Differential recurrence and n-th derivatives of gtilde_{Delta n} at Omega = 0"
@@ -937,14 +955,16 @@ items:
       - "Ai:2020ptm#ASSUMP-06"
       - "Ai:2020ptm#ASSUMP-07"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_97.lattice_iteratedDeriv_zero_ne_zero_iff
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:58Z"
-    notes: "Blind math audit detects an index/range bug in Eq. (eq:derszero) (L1827): the stated condition 'n - Delta n = 0, 2, 4, ...' omits the upper bound m = (n - Delta n)/2 <= n, failing for negative Delta n (e.g., Delta n = -2, n = 0 gives n - Delta n = 2 and undefined binom(0, 1)). The exact condition is n - |Delta n| in {0, 2, 4, ...} (equivalently n - Delta n in {0, 2, ..., 2n}), which the paper silently restores when writing the Taylor series on L1836-L1838."
+    notes: "Blind math audit detects an index/range bug in Eq. (eq:derszero) (L1827): the stated condition 'n - Delta n = 0, 2, 4, ...' omits the upper bound m = (n - Delta n)/2 <= n, failing for negative Delta n (e.g., Delta n = -2, n = 0 gives n - Delta n = 2 and undefined binom(0, 1)). The exact condition is n - |Delta n| in {0, 2, 4, ...} (equivalently n - Delta n in {0, 2, ..., 2n}), which the paper silently restores when writing the Taylor series on L1836-L1838. T001-101: lattice_iteratedDeriv_zero_ne_zero_iff takes the recurrence g_d' = c (g_{d+1} + g_{d-1}) at every real argument and g_d(0) = delta_{d,0} as hypotheses, with c for f_1(0). It proves that the n-th derivative of g_d at 0 is nonzero exactly when (n = 0 or c != 0) and n - |d| is 0, 2, 4, ... The recurrence itself is not derived there. For an argument from the convolution law see T001-37. For real weights g_n, GenFun.genFun_exp_form assumes the convolution law for Omega >= 0 with summability, absolute summability of g_n(Omega) over n for each Omega >= 0, g_n(0) = delta_{n,0}, and, at the given phi, differentiability in Omega of G(phi,Omega) = sum_n g_n(Omega) exp(i n phi) within Omega >= 0. It proves G(phi,Omega) = exp(Omega h(phi)) with h the right derivative at 0. GenFun.genFun_exp_form_cos assumes this for every phi, again with real g_n, together with g_{-n} = g_n and h(phi) = A exp(i phi) + B exp(-i phi). It gives a real beta with G(phi,Omega) = exp(2 beta Omega cos phi) for Omega >= 0."
   - id: "Ai:2020ptm#EQ-11"
     kind: equation
     title: Modified Bessel solution for sector weights and Neumann addition check
@@ -977,14 +997,18 @@ items:
       - "Ai:2020ptm#ASSUMP-06"
       - "Ai:2020ptm#ASSUMP-07"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_55.lean
+        declaration: LeanHEP.Topics.StrongCP.SmallVolume.sectors_eq_besselI_of_ansatz
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
+        declaration: LeanHEP.Topics.StrongCP.BesselKernel.split
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:32Z"
-    notes: "Matches Eq. (eq:ZNf) from the dilute instanton gas up to shifting theta -> theta + N_f pi and Wick-rotating 2 i kappa VT -> 2 beta Omega. While I_{Delta n}(2 beta Omega) is indeed a valid solution of Eq. (eq:clustertilde), it is NOT the unique continuous real parity-even solution without Ansatz (eq:Ansatz) (see ASSUMP-07)."
+    notes: "Matches Eq. (eq:ZNf) from the dilute instanton gas up to shifting theta -> theta + N_f pi and Wick-rotating 2 i kappa VT -> 2 beta Omega. While I_{Delta n}(2 beta Omega) is indeed a valid solution of Eq. (eq:clustertilde), it is NOT the unique continuous real parity-even solution without Ansatz (eq:Ansatz) (see ASSUMP-07). T001-101: for real g_n and f_k, sectors_eq_besselI_of_ansatz proves g_n(Omega) = I_n(2 f_1(0) Omega) for Omega >= 0. Its hypotheses are the convolution law for Omega >= 0 with summability, absolute summability of g_n(Omega) over n for each Omega >= 0, the ansatz g_n(Omega) = Omega^{|n|} f_{|n|}(Omega^2) for Omega >= 0, f_0(0) = 1, right differentiability of each f_k at 0, and a summable bound |g_n(Omega) - g_n(0)| <= u_n Omega near 0. It does not use f_{|n|}(0) != 0 or real analyticity. BesselKernel.split proves the convolution identity for I_n at all real arguments. The phase in Z_{Delta n} is not part of either statement."
   - id: "Ai:2020ptm#EQ-12"
     kind: equation
     title: Fixed-sector spacetime-averaged chiral condensates via Wirtinger differentiation
@@ -1031,14 +1055,18 @@ items:
       - "Ai:2020ptm#ASSUMP-07"
       - "Ai:2020ptm#ASSUMP-08"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_27.lean
+        declaration: LeanHEP.Topics.StrongCP.AnalyticInsertion.sector_identity
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_27.lean
+        declaration: LeanHEP.Topics.StrongCP.AnalyticInsertion.partition_wirtinger
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:32Z"
-    notes: "Blind math audit confirms every sign, factor of 2, Wirtinger derivative, and Bessel identity in L1872-L1898 is algebraically exact for all Delta n in Z, nonzero complex masses m_i, and Omega > 0."
+    notes: "Blind math audit confirms every sign, factor of 2, Wirtinger derivative, and Bessel identity in L1872-L1898 is algebraically exact for all Delta n in Z, nonzero complex masses m_i, and Omega > 0. T001-101: partition_wirtinger computes the derivative (d_x - i d_y)/2 in one complex mass z of the sum over |n| < N of (exp(i theta) z/|z|)^n I_n(2 beta(|z|^2) Omega), for z != 0 and beta differentiable at |z|^2. Each term is (exp(i theta) z/|z|)^n (n I_n/(2 z) + 2 Omega beta' conj(z) I_n'), which is minus the P_R expression on L1877 with I_n' = (I_{n+1} + I_{n-1})/2. sector_identity is the algebraic step for one n. The window is strict, the phases of the other flavours are absorbed in theta, and Omega is real. The P_L formula, the division by Omega and the rewriting of n I_n are not covered."
   - id: "Ai:2020ptm#EQ-13"
     kind: equation
     title: Infinite-volume-first spacetime-averaged chiral condensates
@@ -1065,14 +1093,20 @@ items:
       - "Ai:2020ptm#ASSUMP-08"
     validity_limits:
       - "Ai:2020ptm#LIMIT-02"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_27.lean
+        declaration: LeanHEP.Topics.StrongCP.AnalyticInsertion.rightInsertion_limit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_27.lean
+        declaration: LeanHEP.Topics.StrongCP.AnalyticInsertion.odd_denominator_no_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_97.truncRatio_N10_cube_roots
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:33Z"
-    notes: "Blind math audit flags five critical analytic conditions/edge cases: (1) Summing over Delta n in Z first via Jacobi-Anger yields -2 m_i^* cos(phi) d(beta)/d(m_i m_i^*) - i (beta/m_i) sin(phi) (phi := theta + alphabar). For real beta and real d(beta)/d(m_i m_i^*), multiplying both expressions by m_i != 0 shows they agree iff 2|m_i|^2 d(beta)/d(m_i m_i^*) (1 - cos phi) = 0 and beta sin phi = 0. With beta > 0 they therefore agree at phi = 0 mod 2 pi, and also at phi = pi mod 2 pi exactly when d(beta)/d(m_i m_i^*) = 0 (a stationary radial scale, e.g. the positive scale beta(s) = 1 + (s-1)^2 at s = |m_i|^2 = 1); they disagree at every other phi; (2) in the written unregularized sum_{Delta n = -infty}^{infty}, cancelling sum exp(i Delta n phi) is a formal divergent/divergent step; (3) for finite symmetric truncation |Delta n| <= K, the phase sum vanishes at phi = 2 pi j/(2K+1) (j not divisible by 2K+1), where O(1/Omega) terms produce a nonzero shift +(2 beta/m_i) (sum k exp(i k phi))/(sum k^2 exp(i k phi)); (4) requires beta > 0 (for beta < 0, the sign flips to +2 m_i^* d(beta)/d(m_i m_i^*); for beta = 0, the ratio is -2 cos(phi) m_i^* d(beta)/d(m_i m_i^*)); (5) singular at m_i = 0."
+    notes: "Blind math audit flags five critical analytic conditions/edge cases: (1) Summing over Delta n in Z first via Jacobi-Anger yields -2 m_i^* cos(phi) d(beta)/d(m_i m_i^*) - i (beta/m_i) sin(phi) (phi := theta + alphabar). For real beta and real d(beta)/d(m_i m_i^*), multiplying both expressions by m_i != 0 shows they agree iff 2|m_i|^2 d(beta)/d(m_i m_i^*) (1 - cos phi) = 0 and beta sin phi = 0. With beta > 0 they therefore agree at phi = 0 mod 2 pi, and also at phi = pi mod 2 pi exactly when d(beta)/d(m_i m_i^*) = 0 (a stationary radial scale, e.g. the positive scale beta(s) = 1 + (s-1)^2 at s = |m_i|^2 = 1); they disagree at every other phi; (2) in the written unregularized sum_{Delta n = -infty}^{infty}, cancelling sum exp(i Delta n phi) is a formal divergent/divergent step; (3) for finite symmetric truncation |Delta n| <= K, the phase sum vanishes at phi = 2 pi j/(2K+1) (j not divisible by 2K+1), where O(1/Omega) terms produce a nonzero shift +(2 beta/m_i) (sum k exp(i k phi))/(sum k^2 exp(i k phi)); (4) requires beta > 0 (for beta < 0, the sign flips to +2 m_i^* d(beta)/d(m_i m_i^*); for beta = 0, the ratio is -2 cos(phi) m_i^* d(beta)/d(m_i m_i^*)); (5) singular at m_i = 0. T001-101: let z = frak_m_i != 0, beta be differentiable at |z|^2 with beta(|z|^2) > 0, and phi = theta + arg z with the phases of the other flavours absorbed in theta. For the strict window |n| < N and real Omega -> +infinity first, rightInsertion_limit_iff proves that the iterated limit of the P_R average is L exactly when sum_{|n|<N} exp(i n phi) != 0 for every N >= 1 and L = -2 conj(z) beta'(|z|^2). odd_denominator_no_limit proves that no iterated limit exists at phi = 2 pi p/q with q > 1 odd and gcd(p,q) = 1, so the printed value fails there. truncRatio_N10_cube_roots gives nonzero limits of the ratio of sum u^n (I_{n+1} - I_{n-1}) to sum u^n I_n over |n| <= 10 at u = exp(2 pi i/3) and exp(4 pi i/3). The P_L average is not covered."
   - id: "Ai:2020ptm#EQ-14"
     kind: equation
     title: "Local subvolume expectation value after integrating out exterior volume Omega_2 -> infty"
@@ -1105,14 +1139,18 @@ items:
     validity_limits:
       - "Ai:2020ptm#LIMIT-02"
       - "Ai:2020ptm#LIMIT-03"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12_iteratedLimit_regular
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12_no_outer_at_odd_root
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:33Z"
-    notes: "The induced phase factor (-1)^{-N_f Delta n_1} exp(-i alphabar Delta n_1) from Omega_2 cancels the fermion-determinant phase of the Omega_1 path integral in every sector Delta n_1, eliminating both theta and alphabar interference."
+    notes: "The induced phase factor (-1)^{-N_f Delta n_1} exp(-i alphabar Delta n_1) from Omega_2 cancels the fermion-determinant phase of the Omega_1 path integral in every sector Delta n_1, eliminating both theta and alphabar interference. T001-101: both declarations use an abstract exterior kernel with the Bessel-type properties of ChargeCutoff.Kernel, complex numbers O_j and Z_j for the sector integrals over Omega_1, a real exterior argument x -> +infinity first, and the diagonal cutoff N_1 = N. The paper takes N and N_1 to infinity separately. Put psi = theta + alpha + N_f pi and b = (-1)^{N_f} exp(i alpha), with alpha for alphabar. If sum_{|n|<=N} exp(i n psi) != 0 for all large N and the sums of b^{-j} O_j and b^{-j} Z_j converge with a nonzero second sum, eq12_iteratedLimit_regular gives the local ratio of L1953 as the limit. At psi = 2 pi p/q with q >= 3 odd and gcd(p,q) = 1, eq12_no_outer_at_odd_root shows that the limit does not exist for O = delta_1 and Z = delta_0. Other choices can converge there. The path-integral factorization is an input."
   - id: "Ai:2020ptm#EQ-15"
     kind: equation
     title: Fixed-sector expectation value in a large finite total volume Omega = Omega_1 union Omega_2
@@ -1135,13 +1173,16 @@ items:
       - "Ai:2020ptm#ASSUMP-06"
     validity_limits:
       - "Ai:2020ptm#LIMIT-03"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_93.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_93.localRatio_eq_neumann
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:34Z"
+    notes: "T001-101: localRatio is the EQ-15 ratio after inserting the Bessel forms on L1983-1995 for the Omega_1 integrals, with x_1 = kappa Omega_1 and x_2 = kappa Omega_2 real and c = exp(i alphabar). Its sum over Delta n_1 runs over all integers, while the sum over the operator shifts m_r is over a finite set. localRatio_eq_neumann proves that it equals sum_r B_r c^{m_r} I_{Delta n + m_r}(2(x_1+x_2))/I_{Delta n}(2(x_1+x_2)). General Omega_1 integrals are not covered."
   - id: "Ai:2020ptm#EQ-16"
     kind: equation
     title: Hankel large-z Bessel ratio expansion and large-order tail bound
@@ -1215,12 +1256,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_98.witness_holds_near_edge
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_98.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_98.bessel_order_error
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_27.lean
+        declaration: LeanHEP.Topics.StrongCP.AnalyticInsertion.normalized_asymptotic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_93.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_93.bessel_chernoff_tail
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:34Z"
-    notes: "Blind math audit findings: (1) The Hankel ratio coefficient -4(Delta n - Delta n_1)^2/(16 kappa Omega_2) = -(Delta n - Delta n_1)^2/(4 kappa Omega_2) is exact, but its O(1/Omega_2^2) remainder hides (Delta n - Delta n_1)^4/(kappa Omega_2)^2, requiring |Delta n - Delta n_1| << sqrt(kappa Omega_2), not just kappa Omega_2 >> 1; (2) the tail inequality in Eq. (est:sum:Omega1) fails for all sufficiently large kappa Omega_1 when M = A kappa Omega_1 with fixed A > e: the simple asymptotic I_k(z) ~ (ez/(2k))^k/sqrt(2 pi k) requires k >> z^2 (not k >> 1) and underestimates I_k by ~exp(z^2/(4k)) = exp(kappa Omega_1 / A) via Debye asymptotics; for e < A < 3.01776 the true tail grows exponentially to +infty while the claimed bound decays (e.g. at kappa Omega_1 = 100, A = 2.8: true tail 3.60e9 vs claimed 2.04e-4); rigorous Chernoff bound is sum_{k>=M} I_k(z) < exp(M eta(z/M)) <= (ez/(2M))^M exp(z^2/(4M)); (3) misses factor 2 for negative tail Delta n_1 < -M and requires M > max_r |m_r| for shifted indices I_{Delta n_1 + m_r}. T001-98 (Lean): put x = kappa Omega_1 > 0, T = sum_{k>=M} I_k(2x) and let R be the printed right-hand side. If x -> infinity and M/x -> A, then (1/x) log T -> sqrt(A^2+4) - A arsinh(A/2). For A > e one has R -> 0 and T/R -> infinity. R < T whenever e x < M and (x+1)(1 - e x/M) >= 6, and T < R whenever 0 < x <= e - 1 and e x < M. At (x, M) = (11, 30) one has 1 < T < R, so the estimate does not fail at every pair with e < M/x < 3. The remaining pairs are not classified in general. For the index expansion, T001-98 proves only 0 <= 1 - I_n(y)/I_0(y) <= 2 n^2/y for integer n and y > 0. The leading Hankel coefficient at fixed n is proved separately in AnalyticInsertion.normalized_asymptotic (T001_27.lean)."
+    notes: "Blind math audit findings: (1) The Hankel ratio coefficient -4(Delta n - Delta n_1)^2/(16 kappa Omega_2) = -(Delta n - Delta n_1)^2/(4 kappa Omega_2) is exact, but its O(1/Omega_2^2) remainder hides (Delta n - Delta n_1)^4/(kappa Omega_2)^2, requiring |Delta n - Delta n_1| << sqrt(kappa Omega_2), not just kappa Omega_2 >> 1; (2) the tail inequality in Eq. (est:sum:Omega1) fails for all sufficiently large kappa Omega_1 when M = A kappa Omega_1 with fixed A > e: the simple asymptotic I_k(z) ~ (ez/(2k))^k/sqrt(2 pi k) requires k >> z^2 (not k >> 1) and underestimates I_k by ~exp(z^2/(4k)) = exp(kappa Omega_1 / A) via Debye asymptotics; for e < A < 3.01776 the true tail grows exponentially to +infty while the claimed bound decays (e.g. at kappa Omega_1 = 100, A = 2.8: true tail 3.60e9 vs claimed 2.04e-4); rigorous Chernoff bound is sum_{k>=M} I_k(z) < exp(M eta(z/M)) <= (ez/(2M))^M exp(z^2/(4M)); (3) misses factor 2 for negative tail Delta n_1 < -M and requires M > max_r |m_r| for shifted indices I_{Delta n_1 + m_r}. T001-98 (Lean): put x = kappa Omega_1 > 0, T = sum_{k>=M} I_k(2x) and let R be the printed right-hand side. If x -> infinity and M/x -> A, then (1/x) log T -> sqrt(A^2+4) - A arsinh(A/2). For A > e one has R -> 0 and T/R -> infinity. R < T whenever e x < M and (x+1)(1 - e x/M) >= 6, and T < R whenever 0 < x <= e - 1 and e x < M. At (x, M) = (11, 30) one has 1 < T < R, so the estimate does not fail at every pair with e < M/x < 3. The remaining pairs are not classified in general. For the index expansion, T001-98 proves only 0 <= 1 - I_n(y)/I_0(y) <= 2 n^2/y for integer n and y > 0. The leading Hankel coefficient at fixed n is proved separately in AnalyticInsertion.normalized_asymptotic (T001_27.lean). T001-101: for fixed integer n and real x -> +infinity, AnalyticInsertion.normalized_asymptotic proves I_n(x)/I_0(x) -> 1 and x (I_n(x)/I_0(x) - 1) -> -n^2/2. With n = Delta n - Delta n_1 and x = 2 kappa Omega_2 this is the coefficient on L2007, with remainder o(1/Omega_2) instead of O(1/Omega_2^2). bessel_chernoff_tail proves, for every natural number M and x = kappa Omega_1 > 0, that sum_{k>=M} I_k(2x) < exp(x r(M/x)) with r(A) = sqrt(A^2+4) - A arsinh(A/2). This is a different upper bound from the printed one. The full Hankel expansion on L2000 is not covered."
   - id: "Ai:2020ptm#EQ-17"
     kind: equation
     title: Finite-volume fixed-sector error bound and cluster-factorized expectation value
@@ -1280,12 +1325,18 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_98.numerator_error_uniform
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_98.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_98.denominator_error_not_uniform
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_93.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_93.localRatio_eq_neumann
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_93.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_93.localRatio_tendsto_C
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_93.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_93.c_zero_counterexample
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:34Z"
-    notes: "Blind math audit identifies three defects: (1) L2061 denominator error contains a sign typo (|Delta n| - M)^2 instead of (|Delta n| + M)^2 (at |Delta n| = M it spuriously predicts zero error); (2) factoring the leading sum out of Term 1 fails whenever C := sum_r B_r exp(i alphabar m_r) = 0 or is small (explicit counterexample: B_1=1, m_1=0, B_2=-1, m_2=1, alphabar=0, Delta n=0 gives Term_0 = 0 yet exact S_num = I_0(2 kappa Omega) - I_1(2 kappa Omega) ~ (exp(2 kappa Omega_1)/(4 kappa Omega_2)) I_0(2 kappa Omega_2)); (3) by the exact Graf/Neumann addition theorem, S_num/S_den = sum_r B_r exp(i alphabar m_r) I_{Delta n + m_r}(2 kappa(Omega_1+Omega_2)) / I_{Delta n}(2 kappa(Omega_1+Omega_2)), which converges to C under the much weaker condition Omega_1 + Omega_2 >> max(|m_r||Delta n|, m_r^2)/kappa. T001-98 (Lean): over integers |k| <= M the maximum of |d - k| is |d| + M. For y > 0, |I_{d-k}(y)/I_0(y) - 1| <= 2 (|d|+M)^2/y throughout this window, which supports the square printed in the numerator. No constant C gives the bound C (|d|-M)^2/y for all d, M and |k| <= M, since d = M = 1, k = -1 makes it zero while the error is positive for every y > 0. These statements bound single summands. The quotient estimate and the final factorized form are not derived in T001-98."
+    notes: "Blind math audit identifies three defects: (1) L2061 denominator error contains a sign typo (|Delta n| - M)^2 instead of (|Delta n| + M)^2 (at |Delta n| = M it spuriously predicts zero error); (2) factoring the leading sum out of Term 1 fails whenever C := sum_r B_r exp(i alphabar m_r) = 0 or is small (explicit counterexample: B_1=1, m_1=0, B_2=-1, m_2=1, alphabar=0, Delta n=0 gives Term_0 = 0 yet exact S_num = I_0(2 kappa Omega) - I_1(2 kappa Omega) ~ (exp(2 kappa Omega_1)/(4 kappa Omega_2)) I_0(2 kappa Omega_2)); (3) by the exact Graf/Neumann addition theorem, S_num/S_den = sum_r B_r exp(i alphabar m_r) I_{Delta n + m_r}(2 kappa(Omega_1+Omega_2)) / I_{Delta n}(2 kappa(Omega_1+Omega_2)), which converges to C under the much weaker condition Omega_1 + Omega_2 >> max(|m_r||Delta n|, m_r^2)/kappa. T001-98 (Lean): over integers |k| <= M the maximum of |d - k| is |d| + M. For y > 0, |I_{d-k}(y)/I_0(y) - 1| <= 2 (|d|+M)^2/y throughout this window, which supports the square printed in the numerator. No constant C gives the bound C (|d|-M)^2/y for all d, M and |k| <= M, since d = M = 1, k = -1 makes it zero while the error is positive for every y > 0. These statements bound single summands. The quotient estimate and the final factorized form are not derived in T001-98. T001-101: localRatio is the Bessel form of the fixed-sector ratio with real x_1 = kappa Omega_1, x_2 = kappa Omega_2, a finite set of operator shifts m_r and a sum over all integer sectors Delta n_1. localRatio_eq_neumann evaluates it. localRatio_tendsto_C proves convergence to C = sum_r B_r c^{m_r} along sequences with x_1 + x_2 > 0, x_1 + x_2 -> infinity and |Delta n|/(x_1+x_2) -> 0. c_zero_counterexample takes B = (1,-1), m = (1,0), c = 1 and Delta n = 0. There C = 0, while the ratio is nonzero for x_1 + x_2 > 0 and is asymptotic to -1/(4(x_1+x_2)) as x_1 + x_2 -> infinity. These three declarations do not treat the printed error bounds on L2050-2068."
   - id: "Ai:2020ptm#EQ-18"
     kind: equation
     title: "Finite-subvolume topological susceptibility chi_{Omega_1} = 2 kappa"
@@ -1502,14 +1553,18 @@ items:
       - "Ai:2020ptm#ASSUMP-08"
     validity_limits:
       - "Ai:2020ptm#LIMIT-02"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_27.lean
+        declaration: LeanHEP.Topics.StrongCP.AnalyticInsertion.rightInsertion_limit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_27.lean
+        declaration: LeanHEP.Topics.StrongCP.AnalyticInsertion.odd_denominator_no_limit
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:49Z"
-    notes: "Depends critically on Ansatz (eq:Ansatz) (ASSUMP-07) to restrict the convolution solution to I_{Delta n}(2 beta Omega), and on the non-commuting order of limits (Omega -> infty before sum) with beta > 0 and avoidance of rational phase zeros (EQ-13)."
+    notes: "Depends critically on Ansatz (eq:Ansatz) (ASSUMP-07) to restrict the convolution solution to I_{Delta n}(2 beta Omega), and on the non-commuting order of limits (Omega -> infty before sum) with beta > 0 and avoidance of rational phase zeros (EQ-13). T001-101: rightInsertion_limit_iff proves the theta-independent value -2 conj(z) beta'(|z|^2) of the P_R average for one complex mass z != 0 and beta differentiable at |z|^2 with beta(|z|^2) > 0, in the real-argument Bessel model with real Omega -> infinity first. It requires sum_{|n|<N} exp(i n (theta + arg z)) != 0 for every N >= 1, with the phases of the other flavours absorbed in theta. odd_denominator_no_limit shows that no iterated limit exists when theta + arg z = 2 pi p/q with q > 1 odd and gcd(p,q) = 1. The Bessel form of the weights is an input there, and no statement about CP violation is proved."
   - id: "Ai:2020ptm#CLAIM-03"
     kind: claim
     title: Cluster decomposition and absence of CP violation persist in large finite volumes at fixed topological sector
@@ -1529,14 +1584,18 @@ items:
     validity_limits:
       - "Ai:2020ptm#LIMIT-03"
       - "Ai:2020ptm#LIMIT-04"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_93.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_93.localRatio_eq_neumann
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_93.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_93.localRatio_tendsto_C
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:49Z"
-    notes: "Although the paper's intermediate tail bound and scaling regime have quantitative flaws (see LIMIT-04, EQ-16, EQ-17), the exact Graf/Neumann addition identity confirms that the Bessel-modeled fixed-sector ratio converges to the local expectation value whenever Omega_1 + Omega_2 >> max(|m_r||Delta n|, m_r^2)/kappa."
+    notes: "Although the paper's intermediate tail bound and scaling regime have quantitative flaws (see LIMIT-04, EQ-16, EQ-17), the exact Graf/Neumann addition identity confirms that the Bessel-modeled fixed-sector ratio converges to the local expectation value whenever Omega_1 + Omega_2 >> max(|m_r||Delta n|, m_r^2)/kappa. T001-101: in the Bessel model with finitely many operator shifts and a sum over all integer sectors Delta n_1, localRatio_tendsto_C proves that the fixed-sector ratio tends to C = sum_r B_r c^{m_r} when x = kappa (Omega_1 + Omega_2) > 0 tends to infinity and |Delta n|/x -> 0. This is a limit and not an equality at finite volume, where localRatio_eq_neumann gives the exact ratio. No statement about CP violation is proved."
   - id: "Ai:2020ptm#CLAIM-04"
     kind: claim
     title: Nonzero eta-prime mass from finite-subvolume pure-gauge topological susceptibility
@@ -2250,7 +2309,7 @@ items:
     mathematical_summary: "The paper drops the curvature term from the squared Euclidean Dirac operator at L770 and infers |xi|^2 = m^2 + k_m k_m from asymptotic plane waves. With constant mass and phase and F_mn = i[D_m,D_n], the finite algebraic product equals -sum_m D_m^2 + m^2 plus B = (i/4) sum_mn [gamma_m,gamma_n] F_mn. The continuum eigenvalue formula xi_pm = m_R ± i sqrt(k_m k_m + m_I^2) remains an extracted claim."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
+    formalization_status: partially_proved
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_95.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_95.dirac_pauli_identity
@@ -2258,12 +2317,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_95.pauli_witness_k2
       - file: LeanHEP/Topics/StrongCP/Audits/R001_95.lean
         declaration: LeanHEP.Topics.StrongCP.Audits.R001_95.reordered_pauli_blocks
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_95.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_95.dirac_product_eq
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:45Z"
-    notes: "Insert +B in the operator on L770 and -B in the rearranged equation on L774. For antisymmetric F, B vanishes as an entire matrix exactly when F vanishes. On a given spinor psi, only B psi = 0 is needed to omit the term. In particular a nonzero contraction can annihilate a whole chiral subspace. The finite identities do not establish an operator domain or asymptotic decay."
+    notes: "Insert +B in the operator on L770 and -B in the rearranged equation on L774. For antisymmetric F, B vanishes as an entire matrix exactly when F vanishes. On a given spinor psi, only B psi = 0 is needed to omit the term. In particular a nonzero contraction can annihilate a whole chiral subspace. The finite identities do not establish an operator domain or asymptotic decay. T001-101: for D_m in any complex algebra and constant m and alpha, dirac_product_eq proves that the product of Dslash + m exp(i alpha gamma^5) and -Dslash + m exp(-i alpha gamma^5) in either order is -Dslash^2 + m^2, and dirac_pauli_identity proves -Dslash^2 = -sum_m D_m^2 + B. This is the algebraic part of L770 with the curvature term, so the status is partially_proved. The eigenvalue relation for asymptotic plane waves is not proved."
   - id: "Ai:2020ptm#EQ-26"
     kind: equation
     title: Arbitrary time-contour Dirac operator, rotated matrices, and continued modes
@@ -2507,12 +2568,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.flat_stationary
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.flat_not_min
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_96.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_96.unshiftedPotential_stationary_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_96.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_96.shiftedPotential_stationary_iff
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:50Z"
-    notes: "The printed L1668 omits f_pi⁴. Use U_0 with angles φ−α, as in the replacements for L1664 and L1668 in reports/audit-Ai-2020ptm.md. With δ=ξ+∑α−∑φ the stationary equations read B_0 f_pi² m_i sin φ_i = 2 |λ| f_pi⁴ sin δ. T001-99 gives the exact angular Hessian with diagonal weights B_0 f_pi² m_i cos φ_i and common entry 2 |λ| f_pi⁴ cos δ. At a stationary point positive definiteness suffices for a strict local minimum in the angles, while positive semidefiniteness is necessary and can hold even at a nonminimum. The sign of cos δ alone does not classify the Hessian. The scalar tests include zero masses and f_pi=0. The quoted two-flavour and linearized solutions lie outside these tests."
+    notes: "The printed L1668 omits f_pi⁴. Use U_0 with angles φ−α, as in the replacements for L1664 and L1668 in reports/audit-Ai-2020ptm.md. With δ=ξ+∑α−∑φ the stationary equations read B_0 f_pi² m_i sin φ_i = 2 |λ| f_pi⁴ sin δ. T001-99 gives the exact angular Hessian with diagonal weights B_0 f_pi² m_i cos φ_i and common entry 2 |λ| f_pi⁴ cos δ. At a stationary point positive definiteness suffices for a strict local minimum in the angles, while positive semidefiniteness is necessary and can hold even at a nonminimum. The sign of cos δ alone does not classify the Hessian. The scalar tests include zero masses and f_pi=0. The quoted two-flavour and linearized solutions lie outside these tests. T001-101: for N_f = 3 and real parameters, shiftedPotential_stationary_iff proves that all three angular derivatives of the potential vanish exactly when B_0 f_pi^2 m_i sin(varphi_i) = 2 |lambda| f_pi^4 sin(xi + sum alpha_j - sum varphi_j) for each i. This is L1668 with the missing f_pi^4 and U_0 = diag(exp(i(varphi_i - alpha_i))). For U_0 = diag(exp(i theta_i)) as on L1664, unshiftedPotential_stationary_iff gives B_0 f_pi^2 m_i sin(theta_i + alpha_i) = 2 |lambda| f_pi^4 sin(xi - sum theta_j). These two declarations do not treat minimality, the two-flavour solution or the linearized solution."
   - id: "Ai:2020ptm#EQ-31"
     kind: equation
     title: "CP-odd eta'->2pi meson and meson-nucleon effective operators"
@@ -2662,13 +2727,16 @@ items:
     assumptions:
       - "Ai:2020ptm#ASSUMP-12"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.shiftedMomentum_commutator
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:18Z"
+    notes: "T001-101: shiftedMomentum_commutator is an algebraic model with a derivation D on a commutative complex algebra and P_kappa = -i D - kappa (D W). It proves P_kappa a - a P_kappa = -i (D a) for multiplication by a, independently of kappa. With D W for (g/(8 pi^2)) B, the momentum on L2254 is P_kappa with kappa = -alpha, and the first commutator on L2246 follows with D A = 1. One derivation stands for one field component. The commutator [Pi, Pi] = 0, the delta functions and the Hamiltonian density are not covered."
   - id: "Ai:2020ptm#EQ-34"
     kind: equation
     title: "Large gauge eigenvalue condition and rephased Hamiltonian H'"
@@ -2702,14 +2770,16 @@ items:
     assumptions:
       - "Ai:2020ptm#ASSUMP-12"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.bloch_iff
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:19Z"
-    notes: "L2271 sets alpha = theta before rephasing. Substituting Psi = exp(i theta' W) Psi' into L2261 shifts the coefficient of g^2 B/(8 pi^2) from alpha - theta to alpha - theta + theta', giving +theta' in L2282. With (G_n Psi)(A) = Psi(G_n^{-1} A) and W(G_n A) = W(A) + n, the phase cancels the character of Psi."
+    notes: "L2271 sets alpha = theta before rephasing. Substituting Psi = exp(i theta' W) Psi' into L2261 shifts the coefficient of g^2 B/(8 pi^2) from alpha - theta to alpha - theta + theta', giving +theta' in L2282. With (G_n Psi)(A) = Psi(G_n^{-1} A) and W(G_n A) = W(A) + n, the phase cancels the character of Psi. T001-101: bloch_iff takes a bijection U of a configuration space and a real function W with W(U a) = W(a) + 1. It proves that Psi(U^n a) = exp(i n theta) Psi(a) for all integers n and all a exactly when exp(-i theta W) Psi is invariant under U. With (G_n Psi)(A) = Psi(U^{-n} A) and theta = theta' this is the eigenvalue condition on L2269 and the invariance of Psi' on L2280. If instead (G_n Psi)(A) = Psi(U^n A), the sign of theta' is reversed. The Hamiltonian H' is not part of this statement."
   - id: "Ai:2020ptm#EQ-35"
     kind: equation
     title: Free Minkowski complex-mass Dirac eigenvalues and explicit spinor eigenvectors
@@ -2797,8 +2867,10 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2020ptm#LIMIT-09"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_94.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_94.jordan_defect_at_degenerate
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
@@ -2815,6 +2887,7 @@ items:
       calls for k^0 I_2 - vec k dot tau. Even with the spatial sign matched, for k^2 > m_I^2 independent
       principal roots give the wrong relative sign for f_3,f_4 if m_I > 0 or f_1,f_2 if m_I < 0.
       Coordinating sqrt(s(s +/- m_I)) = s sqrt((s +/- m_I)/s) restores that sign.
+      T001-101: jordan_defect_at_degenerate covers the locus k^2 = m_I^2 with k != 0 or m_I != 0 for real k, m_R and m_I. There M + m_R I_4 is nonzero with square zero, and M is not diagonalizable over the complex numbers. The spinors f_1 to f_4 and the eigenvalues away from this locus are not covered by the linked declaration.
   - id: "Ai:2020ptm#EQ-36"
     kind: equation
     title: Free Minkowski propagator spectral sum and Dirac-adjoint zero-norm/pseudo-Hermiticity
@@ -2865,7 +2938,7 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2020ptm#LIMIT-09"
-    formalization_status: extracted
+    formalization_status: partially_proved
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_94.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_94.dirac_inverse_off_pole
@@ -2874,7 +2947,7 @@ items:
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:21Z"
-    notes: "Blind math audit: (1) L2458 omits alpha in the numerator (m e^{-i gamma^5} should be m e^{-i alpha gamma^5}); (2) L2446 writes f_j(k) instead of f_j(k') prior to delta^4(k-k'); (3) +i epsilon in L2458 is inserted by hand while L2454 has unregularized poles at p^2 = m^2; (4) for m_I != 0 and k^2 > m_I^2, the formalized Dirac-adjoint norms are sgn(m_I)(k^0 - k^3)/sqrt(k^2) for columns 1 and 3, and sgn(m_I)(k^0 + k^3)/sqrt(k^2) for columns 2 and 4. All four are nonzero, contrary to L2468. For real m and alpha, the position-space integration by parts in L2472 needs a domain with vanishing boundary terms, such as rapidly decreasing wave packets. The fixed-momentum matrix identity does not require this step."
+    notes: "Blind math audit: (1) L2458 omits alpha in the numerator (m e^{-i gamma^5} should be m e^{-i alpha gamma^5}); (2) L2446 writes f_j(k) instead of f_j(k') prior to delta^4(k-k'); (3) +i epsilon in L2458 is inserted by hand while L2454 has unregularized poles at p^2 = m^2; (4) for m_I != 0 and k^2 > m_I^2, the formalized Dirac-adjoint norms are sgn(m_I)(k^0 - k^3)/sqrt(k^2) for columns 1 and 3, and sgn(m_I)(k^0 + k^3)/sqrt(k^2) for columns 2 and 4. All four are nonzero, contrary to L2468. For real m and alpha, the position-space integration by parts in L2472 needs a domain with vanishing boundary terms, such as rapidly decreasing wave packets. The fixed-momentum matrix identity does not require this step. T001-101: the status is partially_proved because the linked declaration proves the momentum-space inverse off the pole. The spectral sum in position space and the zero-norm assertion are not proved."
   - id: "Ai:2020ptm#CLAIM-05"
     kind: claim
     title: "Nonzero eta' mass and absence of neutron EDM when xi = -bar_alpha"
@@ -3010,11 +3083,13 @@ items:
     assumptions:
       - "Ai:2020ptm#ASSUMP-12"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_shiftedMomentum
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:24Z"
-    notes: "In L2261 the coefficient of g^2 B/(8 pi^2) is alpha - theta. Matching +theta' in L2282 gives alpha = theta + theta', hence delta alpha = +theta' from the starting value in L2271. Unitary equivalence requires transporting the operator domain and observables by the same rephasing, including the electric-field shift in L2286. Equality of spectra between different theta' sectors at fixed alpha is a separate assertion in L2271."
+    notes: "In L2261 the coefficient of g^2 B/(8 pi^2) is alpha - theta. Matching +theta' in L2282 gives alpha = theta + theta', hence delta alpha = +theta' from the starting value in L2271. Unitary equivalence requires transporting the operator domain and observables by the same rephasing, including the electric-field shift in L2286. Equality of spectra between different theta' sectors at fixed alpha is a separate assertion in L2271. T001-101: conj_shiftedMomentum proves E^{-1} P_kappa (E Psi) = P_{kappa-c} Psi for P_kappa = -i D - kappa (D W) in a commutative complex algebra, where E is a unit with D E = i c (D W) E, as for E = exp(i c W). With D W for (g/(8 pi^2)) B, the squared operator on L2261 contains g P_kappa with kappa = theta - alpha. At alpha = theta and c = theta' the result is P_{-theta'} = -i D + theta' (D W), as on L2282, so alpha changes by +theta'. Hilbert spaces, domains, spectra and observables are not covered."

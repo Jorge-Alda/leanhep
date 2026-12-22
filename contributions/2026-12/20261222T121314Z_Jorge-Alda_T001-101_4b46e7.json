@@ -1,0 +1,35 @@
+{
+  "id": "20261222T121314Z_Jorge-Alda_T001-101_4b46e7",
+  "task_id": "T001-101",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "literature",
+  "status": "complete",
+  "summary": "Bookkeeping for Ai:2020ptm in claims.yaml and the audit report, with no change to Lean code. Lean links to existing declarations are added to 24 items: EQ-03, EQ-04, EQ-06 to EQ-17, EQ-25, EQ-30, EQ-33 to EQ-35, LIMIT-02, LIMIT-04, CLAIM-02, CLAIM-03 and CLAIM-07. The notes state what each declaration covers, its hypotheses, and where signs, index windows or the real-argument restriction differ from the paper. These equations and claims, and EQ-36, which already had a link, are now marked partially_proved. EQ-03, EQ-04, EQ-07, EQ-16, EQ-17 and EQ-30 already had that status. LIMIT-02 and LIMIT-04 stay extracted because they do not enter the linked declarations as hypotheses. ASSUMP-07 and EQ-10 point to T001-37 for the argument from the convolution law. In the audit report F001-91.tex is the current replacement for Appendix A, L2337-2475. The passages for that range in the earlier Appendix A block are marked superseded with the signature kept, and the edits at L423, L884, L897 and L943 in the same block remain current.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "claude-opus-5-6",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/reports/audit-Ai-2020ptm.md"
+  ],
+  "metrics": {
+    "verified_declarations": 0,
+    "literature_items_extracted": 86,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 530,
+  "created_at": "2026-12-22T12:13:14Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "b77632f02ace3f3e5dd23fb158c87fc0b16b91c1cfe2d2f29e36b5eca7eabf21",
+    "report_sha256": "ab67e32060771ee21400859336378618f1a35ab6abcbe192d032a28feee9f9a0",
+    "checker_model": "claude-opus-5-6",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2026-12-22T12:07:40Z"
+  }
+}

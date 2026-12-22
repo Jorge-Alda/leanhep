@@ -42,6 +42,22 @@ illustrates.
 
 ### Working-copy LaTeX for CPlimits.tex, Appendix A
 
+> **Superseded for L2337–2475.** The current replacement for that range is
+> [F001-91.tex](F001-91.tex), listed under
+> [Working-copy corrections for F001-91](#working-copy-corrections-for-f001-91).
+> Do not apply the entries for L2337 and L2341, the instruction to keep
+> L2355–2358, or the two passages for L2360–2459 and L2461–2475 below. They
+> are kept as a record. The entries for L423, L884, L897 and L943 lie
+> outside that range and remain current.
+>
+> Both versions give the same projectors for a nonzero root and the same
+> inverse for $k^2\ne m^2$. F001-91.tex is kept because it replaces the whole
+> range, retains the six equation labels defined there, and writes out the
+> inverse at the repeated root for $m_R\ne0$, where the formula for
+> $k^2\ne m^2$ in the earlier block also applies.
+>
+> T001-101 reconciliation by @Jorge-Alda | model: claude-opus-5-6 | effort: high
+
 Use these substitutions to keep the cross-reference and introduction
 consistent with the momentum-space result. Lines 947–949 already specify
 the Feynman boundary condition as a separate choice.
@@ -156,7 +172,10 @@ the angle Hessian has eigenvalues $2,8,8$ even though $\cos\delta=-1$.
   adds $\theta'$ to that coefficient. Starting at $\alpha=\theta$ (L2271)
   gives L2282. The unitary map must transport the domain and observables as well.
   The inverse map shifts $\alpha$ by $-\theta'$.
-- **Appendix A.** Replace L2337–2475 with [F001-91.tex](F001-91.tex),
+- **Appendix A (current replacement).** This supersedes the passages for L2337–2475 in the
+  [earlier Appendix A block](#working-copy-latex-for-cplimitstex-appendix-a), whose entries for
+  L423, L884, L897 and L943 remain current.
+  Replace L2337–2475 with [F001-91.tex](F001-91.tex),
   keeping the section heading at L2333 and the bibliography at L2478.
   It preserves the equation labels, treats the scalar origin separately and gives the
   inverse away from its pole, including a defective repeated root when $m_R\ne0$.
