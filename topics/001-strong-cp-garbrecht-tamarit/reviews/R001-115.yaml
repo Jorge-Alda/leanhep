@@ -1,0 +1,30 @@
+review_task_id: R001-115
+reviewed_task_id: T001-115
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Purely complex-analytic and asymptotic theory (no global axioms) comparing two Wirtinger-type logarithmic derivatives UpstreamFn_10 (d/dz) and Fn_2 (d/dzbar) of the truncated Bessel sum UpstreamFn_9(beta,theta,N,Omega,z) and their N->inf exponential limit Fn_3(beta,theta,Omega,z)=exp((w+w^-1)beta(|z|^2)Omega) with ratios Fn_4 and Fn_6. Establishes for z!=0 and HasDerivAt beta b' |z|^2: (1) exact conjugation dualities Fn_2 = conj(UpstreamFn_10) and Fn_6 = conj(Fn_4) via reality of UpstreamFn_9 and Fn_3, transferring fixed-N and iterated limits (Thm_1-Thm_10, Thm_26, Thm_37-Thm_38, Thm_40); (2) exact symmetry (beta,theta)<->(-beta,theta+pi) giving eventual denominator non-vanishing, fixed-N Omega->+inf limits with tan-jump when UpstreamFn_15(theta+pi+arg z, N)=0, and exact iterated-limit iff characterization for beta(|z|^2)<0 (Thm_11-Thm_17); (3) zero-scale behavior beta(|z|^2)=0: UpstreamFn_9=1 for N>=1, UpstreamFn_10=0 at N=1, exact stabilization to -2 conj(z) b' cos(theta+arg z) for N>=2 and Omega>0, and unconditional iterated limit (Thm_18-Thm_22); (4) unconditional Z-summability and N->inf convergence UpstreamFn_9->Fn_3, exact Omega-independent value Fn_5 = -2 conj(z) b' cos(phi) - i(b/z)sin(phi) for Fn_4 at Omega>0 and Omega->+inf (Thm_23-Thm_31); (5) complete trichotomy for Fn_7 (iterated limit lim_N lim_Omega UpstreamFn_10 = Fn_5): iff w=1 or (w=-1 and b'=0) for b>0 (Thm_41), iff w=-1 or (w=1 and b'=0) for b<0 (Thm_42), and unconditionally for b=0 (Thm_43). Crucially, pointwise N->inf convergence of UpstreamFn_10 to Fn_4 (passing N->inf inside the derivative) is NOT proved in this module; Fn_7 compares lim_N lim_Omega UpstreamFn_10 directly against Fn_5 = lim_Omega Fn_4."
+stage1_sha256: c8510ebfa83e6626b5c1bbca8ce57eb5c30166f084bf51497122b94abf957217
+stage1_locked_at: "2026-12-22T23:14:56Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T23:14:57Z"
+edge_cases_tested: "Tested concrete witnesses at z=1 across all three Bessel-scale signs: positive scale (beta=id at regular window theta=0, N=2 giving left limit -2 and agrees/agrees_left; cancelling window theta=2pi/3, N=2 giving -2+2i*sqrt(3); theta=pi agreeing at b'=0 for beta=const 1 and failing at b'=1 for beta=id), negative scale (beta=-id at theta=pi, N=2 giving right limit -2 and agrees; theta=0 giving fullRight=2 at Omega=1 while agrees fails; theta=-pi/3 with cancelling strictSum(theta+pi) 2=0 having no iterated limit), zero scale (beta(s)=s-1 at theta=pi/3, Omega=1 giving partition=1 at N=2, rightInsertion jump from 0 at N=1 to -1 at N=2 matching fullRight=-1, fullLeft=-1 and agrees), plus manual inspection of z=0, Omega=0, N=0 edge cases and claims.yaml back-reconstruction."
+summary: "Certified T001-115 via blind two-stage review and concrete witnesses in R001_115.lean: for z != 0 and real beta with HasDerivAt beta b' |z|^2, left-handed conjugation duality, positive/negative/zero Bessel-scale limits (including cancelling-window tangent jumps and the beta=0 singleton-vs-N>=2 jump at Omega>0), sectors-first closed-form differentiation, full agreement trichotomy across signs of beta(|z|^2), and claims.yaml statuses (encoded_as_hypothesis/partially_proved) match the Lean proofs with no spurious division-by-zero artifacts or scope overclaims (all limit theorems and nonzero closed-form quotients guard z != 0 and Omega > 0 or Omega -> +infty with nonzero denominators; totalized identities left_eq, right_shift_pi, right_zero_singleton, and agrees_left hold via 0/0 or x/0 at degenerate Omega=0, N=0, or z=0 and are scoped in prose to the physical nonzero-denominator domain)."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_115.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_115.strictWindow_two_eq
+  - LeanHEP.Topics.StrongCP.Audits.R001_115.strictSum_zero_two_ne
+  - LeanHEP.Topics.StrongCP.Audits.R001_115.strictSum_two_pi_div_three_two
+  - LeanHEP.Topics.StrongCP.Audits.R001_115.witness_left_regular_and_exceptional
+  - LeanHEP.Topics.StrongCP.Audits.R001_115.witness_negative_scale
+  - LeanHEP.Topics.StrongCP.Audits.R001_115.witness_zero_scale_and_singleton_jump
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: high
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-22T23:25:19Z"
