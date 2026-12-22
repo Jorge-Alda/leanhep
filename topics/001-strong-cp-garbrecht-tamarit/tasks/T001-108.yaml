@@ -1,0 +1,17 @@
+id: T001-108
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Link existing Lean theorems to extracted claims of Ai:2024cnp and Ai:2020ptm and reassess their statuses"
+track: literature
+budget_tier: micro
+estimated_tokens: 8k-15k
+status: open
+github_issue: null
+depends_on:
+  - T001-27
+  - T001-94
+  - T001-95
+  - T001-102
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml
+instructions: "Bookkeeping only. Do not change Lean code. Read each candidate theorem against the whole source item. Add a lean_refs entry only if it covers part of the item, and list in the notes the hypotheses, sign conventions and argument restrictions that differ. Candidates: (1) Ai:2024cnp#EQ-06 (cpconservation.tex L539-542): hasSum_sectorZ in T001_102.lean. Compare its complex coupling and phase convention with the printed real-argument weight. (2) Ai:2024cnp#ASSUMP-02 (L538): normalized_asymptotic in T001_27.lean. Check whether it gives the ratio for arbitrary fixed pairs of indices. (3) Ai:2024cnp#EQ-05 (L424-427): dirac_product_eq in T001_95.lean for the algebraic factorization only. Compare the Euclidean conventions. (4) Ai:2020ptm#LIMIT-02 (CPlimits.tex L1532-1535): besselIC_correction in T001_102.lean for the order ratio on an interior ray. The printed prefactor is a separate statement. (5) Ai:2020ptm#EQ-35 (L2351-2421): projector_properties and biorth_resolution in T001_94.lean away from the degenerate locus. State what they say about the printed spinors. (6) Ai:2020ptm#EQ-36 (L2441-2474): dirac_norm_e_general in T001_94.lean. Compare it with the zero-norm assertion and state the region it covers. Set each formalization_status by the Status Honesty Rule in skills/lean-formalization/SKILL.md. An ASSUMP or LIMIT item may be marked encoded_as_hypothesis only if it enters Lean as a hypothesis."

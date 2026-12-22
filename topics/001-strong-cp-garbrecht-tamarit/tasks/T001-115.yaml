@@ -1,0 +1,13 @@
+id: T001-115
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Compute the left-handed and sectors-first chiral condensates and the cases of zero and negative Bessel scale (Ai:2020ptm#EQ-12, #EQ-13, #ASSUMP-08)"
+track: extension
+budget_tier: micro
+estimated_tokens: 8k-15k
+status: open
+github_issue: null
+depends_on:
+  - T001-27
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+instructions: "CPlimits.tex L1858-1862, L1872-1898 and L1908-1912. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes or audit reports. Use the partition function, strict window and Wirtinger derivative of T001_27.lean, with one nonzero complex mass z and real beta differentiable at |z|^2. (1) Define the left-handed insertion by the conjugate Wirtinger derivative. Relate it to the right-handed one by conjugation, stating how the phase transforms, and compute its volume-first limits at regular and cancelling windows. (2) Sum over all sectors at fixed positive volume first. Justify differentiating the infinite sum or its closed form, compute both insertions, and take the volume to infinity. (3) Determine for which angles and which values of beta and its derivative the two orders agree. (4) Repeat the volume-first calculation for beta < 0 and for beta = 0, using integer-order Bessel parity, and state which phase sum controls each case. (5) Compare with L1908-1912 and record the restrictions needed there. No conclusion about CP violation is part of this task. Include source-linked ProvenanceRecords, sorry-free proofs and links in claims.yaml with honest statuses."

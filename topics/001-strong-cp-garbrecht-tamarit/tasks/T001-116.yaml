@@ -1,0 +1,14 @@
+id: T001-116
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Bound the error of the approximate two-flavour vacuum solution at finite anomaly coupling and near the equal-mass branch point (Ai:2025quf#EQ-06, #LIMIT-01, Ai:2020ptm#EQ-30, #LIMIT-08)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-17
+  - T001-104
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_116.lean
+instructions: "clearingcomment.tex L203-209; CPlimits.tex L1663-1679. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes or audit reports. Take m_u, m_d, f_pi, B_0 > 0 and |lambda| > 0, with s = xi + bar_theta. (1) Derive the exact stationarity equations in shifted angles and reduce them to one residual angle delta = xi - phi_u - phi_d. (2) For fixed delta solve the two equal mass-weighted sine equations. List all branches and identify the one in the printed formula, with its dependence on s - delta. (3) Bound |sin delta| for any stationary point in terms of the ratio of mass scale to |lambda|. Determine when delta is close to 0 and when it is close to pi, and which case a global minimum allows. (4) Bound the error of the printed sine formula for s in the first quadrant, with explicit dependence on the masses and |lambda|. (5) Examine s near pi, including m_u -> m_d. Determine whether an error bound uniform in the masses exists and find the scale on which it fails, comparing with the exact equal-mass results of T001-17. (6) Compare the condition stated at L203, which names one mass, with the condition your bound requires. (7) Check the two-flavour formula quoted in CPlimits.tex against (2), including conventions. Include source-linked ProvenanceRecords, sorry-free proofs and links in claims.yaml with honest statuses."

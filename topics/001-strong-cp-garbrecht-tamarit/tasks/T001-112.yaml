@@ -1,0 +1,13 @@
+id: T001-112
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Compute the charge variance of a subvolume when extended charges can cross its boundary (Ai:2020ptm#LIMIT-03, #EQ-18, Ai:2024cnp#LIMIT-05)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-103
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
+instructions: "CPlimits.tex L1961 and L2136-2140; cpconservation.tex L606. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes or audit reports. Consider independent Poisson gases of positive and negative objects with equal density kappa > 0 on a finite interval or circle. An object centred at x contributes plus or minus the integral over a window A of rho(y - x), where rho is a nonnegative integrable profile of total mass one. (1) Compute the mean, variance and characteristic function of the charge in A as integrals over the captured fraction. Finite-window sums with 1/n! weights suffice, without a general point-process library. (2) Divide the variance by the size of A and compare with the point-charge value of T001-103. Evaluate a box profile exactly for windows longer and shorter than the box. (3) For general profiles determine the limit as the window grows, give a bound on the correction, and state what decay or support it needs. (4) Determine for which profiles and windows the charge is integer-valued almost surely, and compare its characteristic function at angle 2 pi with one. (5) Examine a window equal to the whole circle. State whether the phase weight exp(i theta Q) remains 2 pi periodic in theta for a proper window. The four-dimensional density, interactions and the flux of topological current are outside the model. Include source-linked ProvenanceRecords, sorry-free proofs and links in claims.yaml with honest statuses."

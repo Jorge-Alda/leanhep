@@ -1,0 +1,13 @@
+id: T001-109
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Determine the mass-phase dependence of finite chiral block determinants with unequal block sizes (Ai:2020ptm#EQ-24, #EQ-28, #ASSUMP-06, #DEF-02)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-95
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+instructions: "CPlimits.tex L719-755, L959-973, L1375-1381 and L1772-1790. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes or audit reports. Let W be a complex a x b matrix, D = [[0, W], [-W^H, 0]] and G = diag(-I_a, I_b). (1) Compute det(D + m exp(i alpha G)) for real m and alpha and arbitrary a, b. Separate its phase from its modulus and state which conditions on m, a, b and the rank of W are needed for this separation. (2) Determine how the phase depends on generic versus additional zero modes of D, and compare with the trace of G on the kernel of D. (3) Compare det(-D - m exp(i alpha G)) with (1), including the overall sign. Test the printed formula for one zero mode and for matched blocks. (4) Take several flavours with complex masses and the same D. Determine how the product depends on the individual mass phases, then replace the diagonal masses by a general complex flavour matrix. (5) Compute the logarithmic derivative in alpha where the determinant is nonzero and compare it with the trace of the inverse against G. (6) Decide which parity and reality properties of the real-mass sector weights in ASSUMP-06 this model establishes and which stay inputs. The Atiyah-Singer theorem, regularized determinants and continuation to Minkowski time lie outside the model. Include source-linked ProvenanceRecords, sorry-free proofs and links in claims.yaml with honest statuses."

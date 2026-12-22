@@ -1,0 +1,14 @@
+id: T001-119
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Bound the error of the truncated fixed-sector expectation value including the denominator and cancelling numerators (Ai:2020ptm#EQ-17, #LIMIT-04, #CLAIM-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-93
+  - T001-98
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_119.lean
+instructions: "CPlimits.tex L2050-2079. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes or audit reports. Put x1 = kappa Omega_1 > 0, x2 = kappa Omega_2 > 0, d = Delta n and cutoff M. Use finitely many integer shifts m_r with coefficients B_r c^(m_r) and |c| = 1. (1) Define the ratio truncated to |k| <= M in numerator and denominator, and the ratio with I_(d-k)(2 x2) replaced by I_0(2 x2). (2) Bound the difference between each and the exact ratio of T001-93, using numerator_error_uniform and the tail bounds, with explicit dependence on d, M, x1, x2 and the shifts. State a lower bound for the denominator. (3) Decide whether an additive bound can be turned into the relative form printed at L2053-2068, in particular when the leading coefficient sum vanishes. (4) Give sufficient scaling conditions on M and x2 for the total error to vanish, for fixed and for growing d and x1. Compare with both cases of the paragraph after the formula. (5) Bound the exact ratio directly from the addition formula without a cutoff and compare the resulting condition with (4). (6) Give explicit parameters where a printed condition holds but the corresponding error does not vanish, or prove that this cannot happen. State clearly which printed conditions are only asymptotic. Include source-linked ProvenanceRecords, sorry-free proofs and links in claims.yaml with honest statuses."

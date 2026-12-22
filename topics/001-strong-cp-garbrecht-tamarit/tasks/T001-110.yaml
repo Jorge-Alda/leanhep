@@ -1,0 +1,15 @@
+id: T001-110
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Compute the curvature of the three-flavour chiral vacuum energy in the determinant phase and compare it with the singlet mass (Ai:2020ptm#CLAIM-04, #EQ-29, Ai:2025quf#EQ-05)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-96
+  - T001-99
+  - T001-104
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_110.lean
+instructions: "CPlimits.tex L1630-1648, L1663-1678 and L2140-2171; clearingcomment.tex L184-189. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes or audit reports. Use the static potential and shifted angles of T001-96 and T001-99, with f_pi, B_0 > 0, coupling |lambda| and q = xi + sum of the mass phases. (1) For positive masses, construct the branch of stationary points through the aligned vacuum near q = 0 and show in what sense it is the minimum there. (2) Compute the first and second derivatives in q of the potential on this branch at q = 0. State the result for finite |lambda|, for |lambda| -> infinity and as one mass tends to zero. (3) Compute the same curvature with the meson angles held fixed, as a stand-in for the theory without quarks, and compare it with the singlet mass coefficient of T001-96. State any proportionality with its N_f and f_pi factors. (4) For the assignments xi = theta and xi = -bar_alpha, determine how the minimum energy depends on theta at fixed masses and what its second theta derivative is. (5) Compare with L2140-2171. List every step from the instanton density to |lambda| that is an input here. No claim about QCD or about which assignment is correct follows from this model. Include source-linked ProvenanceRecords, sorry-free proofs and links in claims.yaml with honest statuses."

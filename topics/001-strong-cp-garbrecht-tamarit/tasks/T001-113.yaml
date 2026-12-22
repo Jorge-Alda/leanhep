@@ -1,0 +1,13 @@
+id: T001-113
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Relate traces with a gauge projector to sums over temporal links for finite groups and restricted boundary transformations (Ai:2024cnp#EQ-18, #EQ-19, #ASSUMP-09, #LIMIT-08)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-51
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_113.lean
+instructions: reply_to_recents.tex L125-134, L144-151 and L164-166. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes or audit reports. Let a finite group K act by permutations on a finite set of configurations, with the induced action on complex functions, and let S be a real symmetric matrix commuting with this action. (1) Show whether the normalized group average is an orthogonal projection, identify its range, and determine its commutator with S. (2) Expand the trace of (P S)^N as a sum over configurations and one group element per time step. Compare with inserting the projector once, and with the unprojected trace. (3) Specialize to link variables in a finite group on a finite spatial graph, with vertex transformations. Interpret the group elements in (2) as temporal links and state which gauge invariance the summand has. (4) Average only over transformations that are trivial on a chosen set of boundary vertices. Compare the two projectors, their ranges and traces, and give a smallest explicit example where they differ and one where they agree. (5) Insert a one-dimensional character of K in the average. Describe the range and determine how the trace over all functions decomposes over characters and higher-dimensional representations. (6) State what a character trivial on the restricted subgroup can look like. Haar measure, Gaussian momentum integration, Lorentz invariance and the infinite-time limit are outside the model. Include source-linked ProvenanceRecords, sorry-free proofs and links in claims.yaml with honest statuses.

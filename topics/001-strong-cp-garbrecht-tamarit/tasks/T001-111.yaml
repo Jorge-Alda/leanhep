@@ -1,0 +1,13 @@
+id: T001-111
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Derive the dilute-gas sector sums from product measures over centres and determine when overlap averaging is exact (Ai:2020ptm#ASSUMP-02, #EQ-02, #EQ-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-102
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_111.lean
+instructions: "CPlimits.tex L1125-1162. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes or audit reports. Let (X, mu) be a finite measure space of centres and collective coordinates with a real or complex weight w, and let h_L, h_R be integrable one-body functions. (1) For n points of one type and nbar of the other, integrate the product of weights over the product measure. Then insert a background constant plus the sum over all points of h_L or h_R. (2) Sum over n and nbar with factors 1/(n! nbar!), at fixed n - nbar and without that restriction. Give explicit summability conditions. (3) Compare with zTerm, corrTerm, hasSum_sectorZ and hasSum_sectorCorr in T001_102.lean. State the identification of parameters, in particular where the total volume enters. (4) Determine when replacing h by its unweighted average leaves the result unchanged, and give an example where it does not. State the average that would make the one-body formula exact. (5) Show whether excluding coincident centres changes the integrals, under stated hypotheses on mu. (6) Exclude pairs closer than a fixed distance in a one-dimensional example and compute the first correction to the pair term. Fluctuation determinants and the physical weight stay inputs. Include source-linked ProvenanceRecords, sorry-free proofs and links in claims.yaml with honest statuses."

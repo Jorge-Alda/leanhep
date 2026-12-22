@@ -1,0 +1,14 @@
+id: T001-114
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Classify phase characters of selected non-Abelian groups and test the inference from non-commutativity to a trivial phase (Ai:2024vfa#ASSUMP-10, #LIMIT-04)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-38
+  - T001-50
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
+instructions: "torus.tex L526-531 and L546. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes or audit reports. A phase character is a group homomorphism into the unit complex numbers. (1) Determine what a phase character does on commutators and give a necessary and sufficient condition on a group for every phase character to be trivial, stating separately any continuity assumption. (2) Decide this for SU(2), for U(2) and for the symmetric group on three letters. (3) Let a group have a surjective homomorphism onto the integers. Describe the phase characters that factor through it and their restriction to its kernel. (4) For a group acting on configurations with a function W satisfying W(g a) = W(a) + n(g), compare these characters with the Bloch factor of T001-38. (5) For a phase functional phi[A] with exp(i phi) multiplicative along an orbit, state exactly which step of L526-531 uses the group structure and which hypothesis it needs. Distinguish the identity component, for which L546 draws its conclusion, from the full group. If the printed inference fails as stated, file it with ./leanhep-cli audit report-anomaly. Infinite-dimensional gauge groups on a spatial slice are outside the Lean results unless treated by an explicit algebraic model. Include source-linked ProvenanceRecords, sorry-free proofs and links in claims.yaml with honest statuses."
