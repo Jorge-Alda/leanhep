@@ -14,6 +14,10 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **3037** | 87 | 0 | 30 | 50 | 1825 | 820 | 225 | 0 | 10 | 89 |
 | 3 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **2732** | 137 | 40 | 0 | 500 | 1335 | 620 | 100 | 0 | 9 | 75 |
 
+![Contributor score history, one step per score change](scoreboard/history.svg)
+
+Each step marks a score change. Awards published together share a step. [Score history (CSV)](scoreboard/history.csv)
+
 Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 - [#81](../../issues/81) by @arossia94
