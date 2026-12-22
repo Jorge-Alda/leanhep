@@ -269,14 +269,31 @@ items:
     mathematical_summary: "Assumes the scale parameter beta = f_1(0) in Z_{Delta n}(Omega) = exp(i Delta n (theta + alphabar)) I_{Delta n}(2 beta Omega) is a differentiable function solely of the real mass-squared products m_k m_k^* (with nonzero complex masses m_k)."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.fullZ_sum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.fullZ_line
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.fullRight_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.partition_shift_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.partition_zero_scale
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:10Z"
-    notes: "Blind math audit notes that taking the large-Omega chiral-condensate limit in L1909-L1911 also implicitly assumes beta > 0 (since beta < 0 flips (I_{k+1}+I_{k-1})/I_k -> -2, reversing the condensate sign, and beta = 0 gives a cos(theta+alphabar)-dependent ratio)."
+    notes: >-
+      The one-mass model assumes z ≠ 0 and HasDerivAt β b′ at |z|² for a real
+      function β. Other masses are held fixed. This encodes the mass dependence
+      in L1861 without deriving it from the determinant. The sign of b = β(|z|²)
+      matters. The positive-scale argument in L1909–1911 needs a noncancelling
+      phase sum. A negative scale shifts the phase by π. At b = 0 the partition
+      sum is one for each nonempty strict window, but its mass derivatives can
+      still depend on b′.
   - id: "Ai:2020ptm#LIMIT-01"
     kind: validity_limit
     title: Dilute instanton gas and small quark mass regime m << 1/rho
@@ -1105,12 +1122,42 @@ items:
         declaration: LeanHEP.Topics.StrongCP.AnalyticInsertion.sector_identity
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_27.lean
         declaration: LeanHEP.Topics.StrongCP.AnalyticInsertion.partition_wirtinger
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.barWirtinger
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.phase_star
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.partition_star
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.left_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.fullRight_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.fullLeft_eq
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:32Z"
-    notes: "At L1875 use exp(i alphabar) = product_j (z_j/|z_j|) for nonzero complex masses z_j, choosing compatible branches locally. The principal square root of z_j/conj(z_j) can give the opposite sign, for example at z_j = -1. With beta differentiable in the squared masses and Omega > 0, the derivatives and recurrences give L1889-1897. T001-101: partition_wirtinger computes the derivative (d_x - i d_y)/2 in one complex mass z of the sum over |n| < N of (exp(i theta) z/|z|)^n I_n(2 beta(|z|^2) Omega), for z != 0 and beta differentiable at |z|^2. Each term is (exp(i theta) z/|z|)^n (n I_n/(2 z) + 2 Omega beta' conj(z) I_n'), which is minus the P_R expression on L1877 with I_n' = (I_{n+1} + I_{n-1})/2. sector_identity is the algebraic step for one n. The window is strict, the phases of the other flavours are absorbed in theta, and Omega is real. The P_L formula, the division by Omega and the rewriting of n I_n are not covered."
+    notes: >-
+      At L1875 use exp(i alphabar) = product_j (z_j/|z_j|) for nonzero complex masses z_j, choosing
+      compatible branches locally. The principal square root of z_j/conj(z_j) can give the opposite
+      sign, for example at z_j = -1. With beta differentiable in the squared masses and Omega > 0, the
+      derivatives and recurrences give L1889-1897. T001-101: partition_wirtinger computes the
+      derivative (d_x - i d_y)/2 in one complex mass z of the sum over |n| < N of (exp(i theta)
+      z/|z|)^n I_n(2 beta(|z|^2) Omega), for z != 0 and beta differentiable at |z|^2. Each term is
+      (exp(i theta) z/|z|)^n (n I_n/(2 z) + 2 Omega beta' conj(z) I_n'), which is minus the P_R
+      expression on L1877 with I_n' = (I_{n+1} + I_{n-1})/2. sector_identity is the algebraic step for
+      one n. The window is strict, the phases of the other flavours are absorbed in theta, and Omega
+      is real.
+      For a working copy at CPlimits.tex L1875 use
+      \(e^{i\bar\alpha}=\prod_j z_j/|z_j|\) for nonzero masses.
+      T001-115 takes the conjugate derivative (d_x + i d_y)/2.
+      Conjugation inverts the phase and the change n ↦ −n restores the strict
+      window sum. Thus the normalized left insertion is the conjugate of the
+      right one at the same θ. This covers the window quotient where ΩZ ≠ 0.
+      The separate fixed-sector rearrangements in L1889–1897 and the physical
+      identification of the derivatives with insertions remain outside these links.
   - id: "Ai:2020ptm#EQ-13"
     kind: equation
     title: Infinite-volume-first spacetime-averaged chiral condensates
@@ -1145,12 +1192,75 @@ items:
         declaration: LeanHEP.Topics.StrongCP.AnalyticInsertion.odd_denominator_no_limit
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_97.truncRatio_N10_cube_roots
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.left_regular
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.left_exceptional
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.left_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.right_negative_regular
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.right_negative_exceptional
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.right_negative_limit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.right_zero_singleton
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.right_zero_scale
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.right_zero_limit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.fullZ_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.fullRight_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.fullLeft_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.agrees_left
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.agrees_positive
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.agrees_negative
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_115.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_115.agrees_zero
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:33Z"
-    notes: "For z = frak_m_i != 0, phi = theta + alphabar and real differentiable beta, summing all sectors first gives -2 conj(z) cos(phi) beta' - i (beta/z) sin(phi) for P_R. With beta > 0 this equals the regular volume-first value iff phi = 0 mod 2 pi or both phi = pi mod 2 pi and beta' = 0 (e.g. beta(s) = 1 + (s-1)^2 at s = |z|^2 = 1). The unregulated phase sum cannot be cancelled. At fixed |k| <= K, beta > 0 and phi = 2 pi j/(2K+1) with j not divisible by 2K+1, the leading sum vanishes. The P_R correction is +(2 beta/z) (sum k exp(i k phi))/(sum k^2 exp(i k phi)). For beta < 0 use I_n(-x) = (-1)^n I_n(x) and test regularity at phi + pi. If that phase sum is nonzero, the fixed-window limit is +2 conj(z) beta'. For beta = 0 and K >= 1 the P_R ratio is -2 cos(phi) conj(z) beta'. The mass phase is undefined at z = 0. T001-101: let z = frak_m_i != 0, beta be differentiable at |z|^2 with beta(|z|^2) > 0, and phi = theta + arg z with the phases of the other flavours absorbed in theta. For the strict window |n| < N and real Omega -> +infinity first, rightInsertion_limit_iff proves that the iterated limit of the P_R average is L exactly when sum_{|n|<N} exp(i n phi) != 0 for every N >= 1 and L = -2 conj(z) beta'(|z|^2). odd_denominator_no_limit proves that no iterated limit exists at phi = 2 pi p/q with q > 1 odd and gcd(p,q) = 1, so the printed value fails there. truncRatio_N10_cube_roots gives nonzero limits of the ratio of sum u^n (I_{n+1} - I_{n-1}) to sum u^n I_n over |n| <= 10 at u = exp(2 pi i/3) and exp(4 pi i/3). The P_L average is not covered."
+    notes: >-
+      For z = frak_m_i != 0, phi = theta + alphabar and real differentiable beta, summing all sectors
+      first at positive volume gives -2 conj(z) cos(phi) beta' - i (beta/z) sin(phi) for P_R. With beta > 0 this equals
+      the regular volume-first value iff phi = 0 mod 2 pi or both phi = pi mod 2 pi and beta' = 0
+      (e.g. beta(s) = 1 + (s-1)^2 at s = |z|^2 = 1). The unregulated phase sum cannot be cancelled. At
+      fixed |k| <= K, beta > 0 and phi = 2 pi j/(2K+1) with j not divisible by 2K+1, the leading sum
+      vanishes. The P_R correction is +(2 beta/z) (sum k exp(i k phi))/(sum k^2 exp(i k phi)). For
+      beta < 0 use I_n(-x) = (-1)^n I_n(x) and test regularity at phi + pi. If that phase sum is
+      nonzero, the fixed-window limit is +2 conj(z) beta'. For beta = 0, Omega > 0 and K >= 1 the P_R ratio is -2
+      cos(phi) conj(z) beta'. The mass phase is undefined at z = 0. T001-101: let z = frak_m_i != 0,
+      beta be differentiable at |z|^2 with beta(|z|^2) > 0, and phi = theta + arg z with the phases of
+      the other flavours absorbed in theta. For the strict window |n| < N and real Omega -> +infinity
+      first, rightInsertion_limit_iff proves that the iterated limit of the P_R average is L exactly
+      when sum_{|n|<N} exp(i n phi) != 0 for every N >= 1 and L = -2 conj(z) beta'(|z|^2).
+      odd_denominator_no_limit proves that no iterated limit exists at phi = 2 pi p/q with q > 1 odd
+      and gcd(p,q) = 1, so the printed value fails there. truncRatio_N10_cube_roots gives nonzero
+      limits of the ratio of sum u^n (I_{n+1} - I_{n-1}) to sum u^n I_n over |n| <= 10 at u = exp(2 pi
+      i/3) and exp(4 pi i/3).
+      T001-115 uses one nonzero z, b = β(|z|²), derivative b′ there, and
+      w = exp(iφ) with φ = θ + arg z. The left answers are the conjugates of
+      the right answers. For a working copy at CPlimits.tex L1908–1912, take
+      the same strict window |n| < N in both sums, N ≥ 1. For b ≠ 0 put
+      \(s=\operatorname{sgn}b,\ e^{i\psi}=s w,\ D_N=\sum_{|n|<N}e^{in\psi}\).
+      The fixed-window volume limit is
+      \(R_N=-2s\bar z b'-\mathbf{1}_{D_N=0}\,2i|b|\tan(\psi/2)/z,\quad L_N=\overline{R_N}\),
+      with the tangent term used only on cancelling windows. The subsequent
+      cutoff limit exists exactly when every D_N is nonzero.
+      Summing first gives \(R=-2\bar z b'\cos\phi-i b\sin\phi/z,\ L=\overline R\).
+      For b ≠ 0 the orders agree exactly for w = s or for w = −s and b′ = 0.
+      At b = 0 the singleton gives zero and every N ≥ 2 gives the summed
+      answer at positive volume, so the orders always agree. These results
+      concern normalized Bessel sums only.
   - id: "Ai:2020ptm#EQ-14"
     kind: equation
     title: "Local subvolume expectation value after integrating out exterior volume Omega_2 -> infty"
