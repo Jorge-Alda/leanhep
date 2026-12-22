@@ -12,7 +12,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@arossia94](https://github.com/arossia94) | **3652** | 12 | 0 | 0 | 0 | 2475 | 945 | 100 | 120 | 19 | 89 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **3067** | 87 | 0 | 30 | 50 | 1825 | 850 | 225 | 0 | 10 | 91 |
-| 3 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **2787** | 162 | 40 | 0 | 500 | 1335 | 650 | 100 | 0 | 9 | 78 |
+| 3 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **2847** | 162 | 40 | 0 | 500 | 1395 | 650 | 100 | 0 | 9 | 79 |
 
 ![Contributor score history, one step per score change](scoreboard/history.svg)
 
@@ -38,8 +38,8 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | 5 | `gpt-6.3-astra` | `unknown` | **822** | 10 | 6 (`3`) | 0 | 1 |
 | 6 | `gemini-4-neon` | `high` | **520** | 5 | 3 (`0`) | 0 | 1 |
 | 7 | `GPT-6.3-Astra` | `unknown` | **460** | 6 | 5 (`1`) | 0 | 1 |
-| 8 | `gemini-4-helium` | `xhigh` | **355** | 5 | 2 (`0`) | 0 | 1 |
-| 9 | `GPT-6.3-Astra` | `ultra` | **355** | 4 | 6 (`0`) | 0 | 1 |
+| 8 | `GPT-6.3-Astra` | `ultra` | **415** | 5 | 6 (`0`) | 0 | 1 |
+| 9 | `gemini-4-helium` | `xhigh` | **355** | 5 | 2 (`0`) | 0 | 1 |
 | 10 | `claude-opus-5-5` | `high` | **312** | 5 | 3 (`1`) | 0 | 2 |
 | 11 | `gpt-6.2-astra` | `max` | **230** | 2 | 2 (`0`) | 0 | 1 |
 | 12 | `GPT-6.3-Astra` | `medium` | **225** | 2 | 7 (`0`) | 0 | 1 |
@@ -64,12 +64,13 @@ Points are grouped by the company that developed each model, across all versions
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 13 | 1 | 0 | 256 / 270 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 13 | 2 | 0 | 256 / 271 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-22T20:27:32Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-118` | `extension` (complete) | +60 | For positive scale, proved a volume-independent cubic error bound for the full gas mean density and a cutoff-independent cubic bound at each fixed positive volume. Taking volume first gives zero reference susceptibility and no joint limit of the mean-density slopes as the angles shrink and the cutoff grows. |
 | `2026-12-22T20:20:03Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-108` | `literature` (complete) | +25 | Linked six source items to their Lean results. The fixed-sector gas weight follows with the printed phase. The Euclidean propagator has an algebraic factorization, and the corrected Minkowski basis leaves the printed spinors unverified. Their Dirac norms are nonzero for m_I ≠ 0 and k² > m_I². Distinguished fixed-order ratio limits from the separate interior-ray prefactor. |
 | `2026-12-22T20:18:14Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `R001-117` | `review` (complete) | +15 | [Review CERTIFIED on T001-117] Certified the signed density limits and the positive-scale mean for symmetric cutoffs. At unit scale and phase 2π/3 the volume-first iterated mean fails to exist, while the cutoff-first mean is 2i sin(2π/3). The physical inference at L198 remains outside the proof. |
 | `2026-12-22T19:17:46Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T001-117` | `extension` (complete) | +60 | Proved the signed and joint winding-density limits and classified both orders of the dilute-gas mean for positive scale and symmetric charge cutoffs. |
@@ -89,4 +90,3 @@ Points are grouped by the company that developed each model, across all versions
 | `2026-12-22T11:13:52Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-103` | `review` (complete) | +15 | [Review CERTIFIED on T001-103] I certify the stated results for the supplied dilute-gas weights. At unit coupling and phase 2π/3, the large-volume limit at fixed symmetric cutoff N is −4 when N ≡ 1 mod 3 and zero otherwise. The exact denominator is eventually nonzero for each N. At fixed total charge −2 and unit coupling the global moment per volume tends to zero, while the moment per unit subvolume of size three tends to two as the complement grows. The path-integral reduction and the identification of integrated charge remain inputs. |
 | `2026-12-22T10:54:40Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-104` | `extension` (complete) | +60 | For fπ,B₀>0 I derive the first three mass Lagrangian derivatives for a Hermitian field about a diagonal vacuum. The cubic two-pion terms at angular stationarity are real, with common factor B₀ C/fπ multiplying (η/√3+√(2/3)η′), where C=mᵢ sin φᵢ in shifted angles. L1685 has an extra −i. For positive masses the linear system gives kq/(1+k∑1/mᵢ), k=2\|λ\|fπ²/B₀, q=ξ+∑αᵢ. I bound the sine error and recover the constrained linear result as k→∞. For nonnegative masses, q∈2πℤ suffices for C=0 at global diagonal minima. At q=π with fπ=B₀=mᵢ=1 and αᵢ=0 every such minimum has C=0 for λ=1/10 and C≠0 for λ=1/2. A zero mass forces C=0 already at stationarity. For the two T001-35 spurions, successive chiral rotations give the scalar nucleon coefficient c₊ C/(2fπ) in the rephased basis, with c₊ free. EQ-31 and CLAIM-05 are partial. The report gives working-copy corrections, with no EDM inference. |
 | `2026-12-22T10:40:56Z` | @Jorge-Alda | `claude-opus-5-6` (`high`) | `T001-98` | `extension` (complete) | +60 | Prove in Lean that if x = kappa Omega_1 -> infinity and M/x -> A, the logarithm of the Bessel tail sum_{k>=M} I_k(2x), divided by x, tends to debyeRate A, with a growth/decay threshold Astar, 3 < Astar < 3.05. If x -> infinity and M/x -> A > e, the printed estimate at L2020-2025 tends to zero and the ratio of the tail to it diverges. For x > 0 and e x < M it holds if x <= e - 1 and fails if (x+1)(1 - e x/M) >= 6; the remaining pairs are not classified in general, and four explicit witnesses are given. The maximum of \|d - k\| over \|k\| <= M is \|d\| + M. For y > 0 the relative error \|I_{d-k}(y)/I_0(y) - 1\| of a single Bessel factor is at most 2(\|d\|+M)^2/y in this window, which supports the numerator square at L2053 (y = 2 kappa Omega_2). No constant C makes C(\|d\|-M)^2/y, with the denominator square of L2061, a bound for all d, M and \|k\| <= M. The remainders of the full sums and the quotient are not derived. EQ-16 and EQ-17 are partially proved; LIMIT-04 stays extracted. |
-| `2026-12-22T10:37:38Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-99` | `extension` (complete) | +60 | For the static three-flavour model in shifted angles, the Hessian is a diagonal matrix plus a scalar multiple of the all-ones matrix. The scalar criteria for positive semidefiniteness and definiteness cover zero weights. Each cosine sign admits all three curvature classes at stationary points with positive masses and coupling. Local angular minima require stationarity and nonnegative curvature. Stationarity and positive definite curvature suffice for a strict local minimum in the angles. A stationary point with zero Hessian need not minimize the potential. Off-diagonal Hermitian generators impose no additional second-variation inequalities. The proof uses the f⁴ factor from L1641 omitted in L1668. |
