@@ -1,0 +1,48 @@
+review_task_id: R001-107
+reviewed_task_id: T001-107
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For d∈ℤ, N∈ℕ, w∈ℂ and real t set
+  B_d(w) = π⁻¹∫₀^π exp(w cos t) cos(dt) dt,
+  q_d = B_d/B₀, K_N(w,t) = ∑_{|d|≤N} exp(idt) B_d(w), H_N = K_N/B₀,
+  P(f,g) = ∫_{−π}^π f(t)g(t) dt, A_d(f) = P(f,exp(id·)).
+  The cutoff includes both endpoints and zero. On continuous functions the pairing is bilinear, with no conjugation or averaging. Division by zero returns zero, including at zeros of B₀. Write wφ(R) = R exp(iφ).
+
+  For every 2π-periodic real-C¹ function f from ℝ to ℂ and fixed real φ in the ranges below, P(f,H_N(wφ(R),·)) tends jointly as N,R→+∞ and in both iterated orders to 2π f(a), where a=0 for |φ|<π/2 and a=π for π/2<|φ|≤π. Joint means independent thresholds in ℕ×ℝ, hence convergence along every path with both coordinates tending to +∞. An iterated limit requires inner limits for eventually all outer arguments and convergence of those limits. Here they exist for every outer argument.
+
+  Indeed, for continuous f the finite pairings with K_N and H_N are respectively ∑ A_d(f) B_d(w) and ∑ A_d(f) q_d(w) over |d|≤N. At fixed N the R-first limit of the normalized pairing is ∑ A_d(f) exp(−ida) over this range. At every fixed w, ∑|B_d(w)|<∞ bounds |K_N(w,t)|, K_N(w,t)→exp(w cos t), and the N-first normalized pairing tends to P(f,exp(w cos ·)/B₀(w)). These inner results need no periodicity of continuous f. Joint convergence plus the fixed-R inner limits gives the remaining R limit.
+
+  For continuous g, ∑|A_d(g)|²<∞. For periodic C¹ f, A_d(f′)=−id A_d(f), giving ∑|A_d(f)|<∞ by separating d=0. The circle coefficient at −d is A_d(f)/(2π), and ∑ A_d(f) exp(−idx)=2π f(x) for all real x. Generally, for absolutely summable complex b_d and any filter l, if m(j,d)→r_d along l for each d and eventually in j a fixed real constant C bounds |m(j,d)| simultaneously for every d, then ∑_{|d|≤N} b_d m(j,d)→∑ b_d r_d along atTop×l.
+
+  For all w,d, |B_d(w)|≤|B₀(Re w)| and |q_d(w)|≤|B₀(Re w)|/|B₀(w)|. On a fixed right ray |φ|<π/2, B₀ is eventually nonzero, q_d→1 for each fixed d and the majorant tends to 1/√(cos φ), giving the eventual simultaneous bound 1+1/√(cos φ). Also √R exp(−R cos φ)|B₀(wφ(R))|→√(π/2)/π, so |B₀|→∞. Left rays above are negatives of right rays and q_d(−w)=(−1)^|d| q_d(w). Hence their limiting multipliers are (−1)^|d|.
+
+  For m∈ℕ, z∈ℂ, α,θ∈ℝ put s=α+mπ. The sum ∑_{|d|≤N} B_d(2z)(−1)^(md) exp(id(α+θ)) equals K_N(2z,θ+s). Pairing it with periodic f and dividing by B₀(2z) gives P(f(·−s),H_N(2z,·)). If 2z(x)=wφ(cx) for every real x with c>0, the three limits in N,x for the same C¹ tests equal 2π f(a−s). For κ>0, z=κx selects a=0. For the same κ and fixed 0<ε<π, z=iκx exp(−iε) selects a=0, while z=iκx exp(iε) selects a=π. No uniformity in angle or simultaneous ε→0 is asserted.
+
+  Failure modes are distinct. For k∈ℤ with |k|≤N the test exp(−ikt) extracts 2π B_k or 2π q_k respectively, and outside the cutoff gives zero. At w=±ix the normalized k=1 pairing has no finite x→+∞ limit for any fixed N≥1, with N=0 excluded. This does not assert failure for every test. On right rays the unnormalized pairing has modulus tending jointly to infinity if f is periodic C¹ and f(0)≠0. On these right rays at each fixed t, H_N tends R-first to ∑_{|d|≤N} exp(idt), which has no finite N limit. Thus neither this iterated order nor the joint pointwise limit exists. Taking N first instead gives exp(w cos t)/B₀(w), tending to zero if cos t<1 and diverging in modulus if cos t=1.
+
+  Nontrivial inputs invoked from outside the displayed proofs include the bilateral generating series ∑ u^d B_d(2v)=exp(v(u+u⁻¹)) for u≠0, parity, fixed-mode ray asymptotics and eventual nonvanishing, the half-Gaussian modulus √(π/2), imaginary-axis ratio nonconvergence and Dirichlet sum nonconvergence. The arguments also use square summability from Fourier theory, pointwise Fourier reconstruction and dominated convergence. These inputs are distinct from hypotheses imposed on f.
+stage1_sha256: ff24c07c2e19d63b032462ed10067466931898a1de6b3b57564ed7a43aae9899
+stage1_locked_at: "2026-12-22T13:43:29Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T13:43:29Z"
+edge_cases_tested: Tested the same sine function at −3π/2 and −π/2, including the odd-flavour phase and the factor of two in w = 2z. Compared the raw constant integral 2π I₀(w) with its normalized value 2π when I₀(w) ≠ 0 and Lean value zero otherwise. On w = ±ix the first mode vanishes at N = 0 and is independent of N ≥ 1. The diagonal N = floor(x) rules out a joint limit. Checked the inclusive cutoff at angle π and the recurring phase zeros at 2π/3 separately from zeros of I₀. The fixed-ray claims give no uniformity at ε = 0 or π.
+summary: Certify T001-107 for fixed rays off the imaginary axis and 2π-periodic C¹ tests. With one flavour, mass phase π/2, κ = 2 and tilt π/3, the normalized sine pairing tends to 2π for real and damped arguments and to −2π for reversed damping, jointly and in both orders. The review proves failure of all three finite limits for the first Fourier test on either imaginary half-axis, checks the zero cutoff and distinguishes ordinary normalization from Lean division at a zero. Made the fixed regulator explicit in EQ-07 and updated the anomaly note and backlog. The pinned source and signed history are unchanged.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_107.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_107.constant_test
+  - LeanHEP.Topics.StrongCP.Audits.R001_107.opposite_tilts
+  - LeanHEP.Topics.StrongCP.Audits.R001_107.firstPair_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_107.firstPair_stable
+  - LeanHEP.Topics.StrongCP.Audits.R001_107.imaginary_failure
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-opus-5-6
+created_at: "2026-12-22T13:57:14Z"

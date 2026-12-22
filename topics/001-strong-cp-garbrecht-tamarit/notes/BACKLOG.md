@@ -60,14 +60,14 @@ When Wave 10 was seeded, these items had no Lean link in the `Ai:2020ptm` regist
 | Claim IDs | Lean result | What remains |
 | :--- | :--- | :--- |
 | `Ai:2020ptm#EQ-03`, `#EQ-06` | Bessel form of the fixed-charge instanton sums at real argument (`T001-92`) | Complex argument for one flavour (`1S`), the multi-flavour phase convention and the instanton derivation (Tier 3D) |
-| `Ai:2020ptm#EQ-07` | Full sector sum at finite real argument (`T001-61`) and zeros of the finite phase sum (`T001-15`) | Complex argument and distributional limit of the normalized multi-flavour partition function. `1S` concerns the one-flavour correlator. |
+| `Ai:2020ptm#EQ-07` | [T001-107](../../../LeanHEP/Topics/StrongCP/Extensions/T001_107.lean) gives the finite-argument sum for complex arguments and the normalized joint and iterated limits on $2\pi$-periodic $C^1$ tests on fixed rays off the imaginary axis. | A ratio of two sector sums requires separate denominator control. |
 | `Ai:2020ptm#EQ-08`, `#EQ-09`, `#EQ-11` | Equivalence of the real and phase-weighted convolution laws (`T001-05`, `T001-18`), Bessel weights under a small-volume ansatz and regularity hypotheses (`T001-42`, `T001-55`), and the Bessel addition formula (`T001-61`) | Path-integral origin of the law (Tier 3D) |
 | `Ai:2020ptm#EQ-12`, `#EQ-13`, `#CLAIM-02` | Mass derivative of the finite sum and exact criterion for the volume-first limit (`T001-27`) | Explicit result for the left-handed condensate |
 | `Ai:2020ptm#EQ-14` | Exterior removal with specified cutoffs and denominator conditions, including counterexamples at cancelling phases (`T001-28`, `T001-56`, `T001-61`, `T001-62`) | Path-integral factorization (Tier 3D) |
 | `Ai:2020ptm#EQ-15`, `#EQ-17`, `#CLAIM-03` | Exact sum over all local charges $k\in\mathbb Z$ for finitely many operator shifts $m_r$, with convergence for $X=\kappa(\Omega_1+\Omega_2)\to\infty$ and $\lvert d\rvert/X\to0$ (`T001-93`) | Quantitative bound for the cutoff approximation in `#EQ-17` |
 | `Ai:2020ptm#EQ-33`, `#EQ-34`, `#CLAIM-07` | Momentum shift, rephasing and Bloch condition in an abstract algebra (`T001-38`, `T001-49`, `T001-50`) | Gauge-field operators and domains (Tier 3D) |
 
-Three gaps have no dedicated task. For `#EQ-07`, [ANOM-001-17](https://github.com/Jorge-Alda/leanhep/pull/539) supplies a Lean witness for pointwise nonconvergence and an analytic argument for the normalized periodic delta. Formalizing the distributional argument remains open. The left-handed condensate needs a separate conjugation argument. The quantitative error bound in `#EQ-17` should wait for `T001-98`.
+The distributional argument in [ANOM-001-17](ANOM-001-17.md) for `#EQ-07` is now formalized. The left-handed condensate needs a separate conjugation argument. For quantitative errors in `#EQ-17`, see the moving-cutoff results in [T001-98](../../../LeanHEP/Topics/StrongCP/Extensions/T001_98.lean).
 
 ### Newly Seeded Tier 1 Formalization Gaps (Wave 10 — `T001-98`–`T001-100`, `T001-102`–`T001-104`)
 
