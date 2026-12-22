@@ -1305,12 +1305,34 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.tendsto_relStd_subleading
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_92.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.paper_sqrt_false_for_all_d
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_92.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.relVar_asymp_bound
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_100.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_100.uniform_error
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_100.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_100.finite_slope
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_100.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_100.fixed_law_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_100.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_100.fixed_std_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_100.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_100.positive_superlinear
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_100.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_100.negative_superlinear
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_100.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_100.quadratic_charge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_100.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_100.printed_separation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_100.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_100.printed_nonpositive
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_100.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_100.printed_ratio_zero
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:35Z"
-    notes: "MAJOR PAPER ERROR discovered by blind math audit: The exact Bessel formulas for <n>_{Delta m}/Omega (L2177) and the relative standard deviation (L2181) are EXACT for all Delta m in Z and kappa Omega > 0, BUT the claimed large-Omega asymptotic '= sqrt(Delta m / (kappa Omega))' on L2182 is COMPLETELY WRONG! Setting I_{Delta m}/I_{Delta m - 1} -> 1 in the first term dropped (1 - 2 Delta m)/(2 kappa Omega), which is the SAME order O(1/(kappa Omega)) as the kept term Delta m/(kappa Omega) and cancels Delta m identically: I_m(z)^2/I_{m-1}(z)^2 + (2m/z) I_m(z)/I_{m-1}(z) - 1 = 1/z + (1 - 2m)/z^2 + O(z^{-3}) with z = 2 kappa Omega. The true leading asymptotic for EVERY fixed Delta m in Z (positive, zero, or negative) is 1/sqrt(2 kappa Omega) (independent of Delta m). The paper's formula falsely predicts 0 at Delta m = 0, an imaginary value for Delta m < 0, and is off by sqrt(2 Delta m) for Delta m > 0. The Lean comparison at negative charge uses the real square root, which returns zero on negative inputs. R001-92 links the fixed-sector first and second moments, relative variance and fixed-charge fluctuation limits in T001-92. The finite-volume sum over sectors on L2185–2187 lies outside these declarations."
+    notes: "For integer charge d = Delta m and t = kappa Omega > 0, the conditioned Poisson model gives the Bessel expressions on L2177 and L2181. At fixed d, replacing the squared Bessel ratio by 1 on L2182 misses the (1−2d)/(2t) contribution. At fixed d the relative variance V is 1/(2t) − (2d−1)/(4t²) + O(t⁻³). T001-100 treats t → +∞ with varying d. If d/t → a real, then tV → z³/(1+z²), z = (√(a²+4)−a)/2. The law tV → 1/2 holds exactly for d/t → 0. For d/t → +∞, d³V/t² → 1. For d/t → −∞, t²V/|d| → 1. For positive integer d and t ≥ 4, √V ≤ √(5/8) √(d/t). For d ≤ 0 the printed real square root is zero in Lean while √V is positive. See ANOM-001-11 for the working-copy correction. The sum-first finite-volume expression on L2185–2187 lies outside these results."
   - id: "Ai:2020ptm#CLAIM-01"
     kind: claim
     title: Order of limits selects aligned CP-conserving vs. theta-dependent CP-violating effective operator
