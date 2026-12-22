@@ -1,0 +1,72 @@
+review_task_id: R-F001-86
+reviewed_task_id: F001-86
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Notation: m>0, alpha=2 pi^2 m, w_k=exp(-(alpha/beta)(k+s)^2+2 pi i t k); M_j(N)=sum_{|k|<=N} k^j w_k (symmetric cutoff), M_j(inf) the sum over Z; V(N)=(M2/M0-(M1/M0)^2)/beta with a/0=0; B=1/(4 pi^2 m); rho_c=1/(4 pi m); x=pi t; phi=pi t(2N+1); U(s)=-e^{2 pi i s}/(1+e^{2 pi i s})^2/(4 pi^2 m^2)=-1/(16 pi^2 m^2 cos^2(pi s))<0. By definition G:=UpstreamFn_13(B,V,beta)=V for beta>0, and W:=UpstreamFn_14(B,V,beta,a,b)=B+(b-a)(V-B)/beta for a<=0<=b, beta!=0; B is inserted, not derived. Every limit is beta->+inf over ALL reals with the other parameters and one function N(beta) fixed; pointwise, no rates, no uniformity unless said.
+
+  PROVED. (1) t=1/2, s=0, N=floor(rho beta), fixed rho>0, a<=0<=b, a!=b: M0(N)!=0 for all large beta; V/beta->L with L=rho^2 if rho<rho_c and L=-1/(16 pi^2 m^2) if rho>=rho_c (boundary in the upper branch); Re G->+inf if rho<rho_c, -inf if rho>=rho_c; W->B+(b-a)L. One beta_0(m) gives M0(N)!=0 for all N>=floor(rho_c beta), beta>=beta_0. For 0<rho<rho_c eventually (-1)^N Re M0(N)>0. Nonvanishing is only eventual: for every m>0 there are 0<rho<rho_c and beta>0 with floor(rho beta)=1 and M0(N)=0.
+  (2) N/beta>=kappa eventually, N otherwise arbitrary, any real s: if |t-r|<1/2 for an integer r and kappa>|t-r|/(2 pi m) strictly, then M0(N)!=0 eventually, V->B, W->B. If t=r+1/2, 1+e^{2 pi i s}!=0 and kappa>rho_c strictly, then M0(N)!=0 eventually, V/beta->U(s), Re V->-inf, W->B+(b-a)U(s).
+  (3) t=1/2, 1+e^{2 pi i s}!=0, N/sqrt(beta)->inf, N/beta->0: M0(N)!=0 eventually, V beta/N^2->1, Re G->+inf, W->B.
+  (4) t not an integer, any s, N/sqrt(beta)->r: if |sin phi|>=delta>0 eventually, then M0(N)!=0 eventually, V-(r/sin phi)^2->0, W->B. Along any nontrivial filter l<=atTop with sin phi->p!=0, cos phi->c: V->(r/p)^2. If sin phi->0 and eventual M0(N)!=0 is ASSUMED: M0->0 and V M0^2->(r e^{-alpha r^2}/sin x)^2.
+  (5) t not an integer, r>0, N/sqrt(beta)->r, sqrt(beta) sin phi->p, cos phi->c!=0, N>=2. Put F=-c r e^{-alpha r^2}/sin x and kap=e^{-alpha r^2}(p/sin x-alpha r c cos x/sin^2 x). s=0, eventual M0!=0 assumed: |G|->inf; W->B+(b-a)F^2/kap^2 if kap!=0; |W|->inf if kap=0. s!=0: M0!=0 eventually is proved, V/beta->L=-(iF/(kap-4 pi^2 m s iF))^2!=0, |G|->inf, W->B+(b-a)L.
+  (6) t not an integer, N->inf, N/sqrt(beta)->0, sin phi->0, cos phi->c: only the normalized limit V beta (M0/N)^2->(c/sin x)^2 (s=0, eventual M0!=0 assumed), and the same with A=e^{alpha s^2/beta}M0 for s!=0, c!=0, where M0!=0 is proved. Whether V diverges, converges or vanishes is not decided. For s!=0, r>0, N/sqrt(beta)->r, sin phi->0, cos phi->c!=0, eventual M0!=0 is proved.
+  (7) s=0, t not an integer: |Re M0-E_N|<=C/beta for 2<=N<=K sqrt(beta), beta>=1, with explicit C and E_N=e^{-alpha N^2/beta}(sin phi/sin x-(alpha N/beta)cos(2xN)/sin^2 x). A sign change of E_N from <=-C/l to >=C/u gives a zero of M0 in [l,u] (existence only). For t=(sqrt5-1)/2, s=0, N_j=fib(6j+2)/2, there is an explicit v*(m)>0 such that for 0<l<v*<u and all large j some beta in [l N_j^2,u N_j^2] has M0(N_j)=0.
+
+  ENTERS UNPROVED (hypotheses or definitions; no structure fields): m>0; the stated restriction on t and s; the growth law of N; the limits of sin phi, sqrt(beta) sin phi, cos phi; eventual M0!=0 in the s=0 parts of (5),(6) and in V M0^2 of (4); the symmetric cutoff; S=(V-B)/beta, which makes G=V identically; the value of B.
+
+  SATISFIABILITY (inference, not stated in the types). sin phi->0 forces c=+-1, so c!=0 is redundant; it is impossible for t of even reduced denominator (including 1/2) and for odd denominator q>=3 means N=(q-1)/2 mod q eventually. The rate hypothesis of (5), sqrt(beta) sin phi->p with r>0 over all real beta, holds ONLY for rational t with odd denominator>=3; then sin phi=0 exactly for large beta, p=0 and cos x!=0 are forced. So p!=0 and irrational t are vacuous there, kap is never 0, and the branch kap=0 => |W|->inf is empty. Effective content of (5): W->B+(b-a)tan^2(pi t)/(2 pi^2 m)^2 at s=0, L=1/[(2 pi^2 m)^2(2is-cot(pi t))^2] at s!=0, independent of r,p,c. Irrational t does satisfy the hypotheses of (4),(6).
+
+  NOT DETERMINED BY THE STATEMENTS: t not a half-integer with N/sqrt(beta)->inf and N/beta not eventually above |t-r|/(2 pi m); t=1/2, s!=0 with N~rho beta, rho<=rho_c (hand and numerical estimate V/beta->rho^2/cosh^2(4 pi^2 m rho s), not rho^2); 1+e^{2 pi i s}=0 at half-integer t; N/beta->rho_c except floor(rho_c beta) at s=0; cutoffs such as floor(r sqrt(beta)) whose sin phi neither tends to 0 nor stays away from 0; integer t at sqrt(beta) scale; asymmetric cutoffs; convergence rates.
+stage1_sha256: 8d50ec44001d48576a647f91d3c8982dfccf31cecd524b10c4820f7a9f58b19d
+stage1_locked_at: "2026-12-21T22:01:50Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-21T22:02:01Z"
+edge_cases_tested: "Roots of unity: sin(πt(2N+1)) vanishes at t = 1/3 for N = 1, 4, 7, … and equals ±1 at t = 1/2, so the half twist has no cancelling branch. Integer twists are excluded by sin(πt) ≠ 0. Zero denominators: for m > 0, at t = 1/2 and N = 1 the zero-shift partition sum vanishes at β = 2π²m/ln 2, and `fib_zeros` gives zeros at the inverse golden ratio with β/N² close to `fibSlope m`. The new text assumes that Z is eventually nonzero. Interval: for a = b = 0 the local susceptibility equals the contact value at every volume, so the positive length is needed. Scales: `transition_scales` covers rescaled sums that tend to zero, have a nonzero limit or tend to infinity in norm. The paths of `global_scale_golden` and `local_scale_third` rule out the reciprocal scales of the earlier text. For m > 0, sin(πt) ≠ 0 and N → ∞ with a finite limit of N/√β, (β/N) Z cannot tend to zero as β → ∞ through all real values, by `local_sum_not_small`. Numerics at m = 0.05: on the path at t = 1/3, (β/N) Z is 0.65801 at β = 10¹⁴, with limit 0.65797. On a path at the inverse golden ratio with κ = 1, the global susceptibility is 1.02 at β = 10¹⁸ and N = 5634743, with limit 1. Convergence on that path is slow."
+summary: |-
+  F001-86 states the two slow cutoff scales of T001-86 correctly. With Z the zero-shift partition sum, the global product contains the square of (√β/N) Z and the local product the square of (β/N) Z. The transitions therefore lie at |Z| of order N/√β and N/β. The other conditions in the new text match `slow_product` and `slow_local_product`. The text also asks for an interval of positive length, which the local transition needs.
+
+  The witness proves both transitions of the new text in one theorem, `transition_scales`. It also shows that both scales are reached as β → ∞ through all real values, for m > 0 and a fixed interval of positive length containing zero. The earlier audit R001-86 used sequences with β = N⁴. At the inverse golden ratio, for every real κ ≠ 0 there are cutoffs with global limit 1/κ², while the local susceptibility tends to the contact value. At t = 1/3 with N = 3⌊β^(1/4)⌋ + 1, (β/N)|Z| tends to 4π²m/3. There the local susceptibility has a finite limit different from the contact value and the global one diverges in norm.
+
+  One restriction in T001-86 predates this fix and does not affect the verdict. `signed_root`, `signed_scale`, `intermediate` and `shifted_intermediate` assume finite limits of N/√β and √β sin(πt(2N+1)) as β → ∞ through all real values. By `detuning_ne_zero`, t is then rational and the second limit is zero, so the case d = 0 of `intermediate` never occurs. The theorems are correct. Stated along a filter l ≤ atTop, as in `phase_limits`, they would also cover the Fibonacci volumes of T001-86. There the second limit is nonzero and d can vanish (`detuning_on_fibonacci`).
+
+  Claude Opus 5.5 (Max) started this review and prepared the anonymized materials. Claude Opus 5.6 (Max) handled the second half of the task, including the final review and verification.
+
+  This task was carried out by Philip's automated Claude scheduler. The final checks and the submission were done in an interactive session.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_86.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.globalAt_eq
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.sq_scaledSum_sqrt
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.scaledSum_id
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.scaledSum_sqrt_tendsto_zero
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.cos_limit_sq
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.transition_scales
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.rational_of_multiples
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.two_mul_dist_round_le
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.rational_twist
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.sine_eventually_zero
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.detuning_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.detuning_on_fibonacci
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.scaled_approx
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.scaledSum_sub_approx
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.exp_limit
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.cancelling_sum_norm
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.local_scale
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.local_sum_not_small
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.local_scale_third
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.fibonacci_pair
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.golden_residue
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_86.global_scale_golden
+reviewer:
+  github: philip-soerensen-physics
+  model: claude-opus-5-6
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - gpt-6-2-astra
+  - gpt-6-3-astra
+created_at: "2026-12-22T09:38:54Z"
