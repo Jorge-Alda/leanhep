@@ -1,0 +1,36 @@
+{
+  "id": "20261222T150145Z_Jorge-Alda_R001-106_e078e9",
+  "task_id": "R001-106",
+  "reviewed_task_id": "T001-106",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-106] T001-106 is certified for the rotated-contour Dirac symbols, 2x2 block branch continuation, one-variable polynomial Gaussian pairings, and finite-mode spectral kernels of CPlimits.tex L475–487, L528–562, and L812–884 (DEF-05, EQ-21, EQ-26, EQ-27, ASSUMP-10). With c = i exp(-i v) for real v, the rotated Clifford relation 2 g^{v mu nu} * 1 (non-droppable factor 2 in nontrivial rings), lower-component operator map in the source basis, 2x2 continued radicand (quarter-discriminant) D = exp(2 i v) k^2 - (r^2 + b^2) (closed upper-half-plane continuity of csqrt D on 0 <= v <= pi/2, threshold branch point at v = 0, k != 0 with k^2 = r^2 + b^2, defective 2x2 block with nonzero square-zero shifted matrix for all real a at v = r = 0, k = b = 1, omega = i, and label reversal of i sqrt(-D) above threshold at v = 0), exact Lebesgue (v > pi/4) and separate two-ended ordinary (v > pi/4, or v = pi/4 with constant polynomials) convergence domains for nonzero positive-width polynomial Gaussian packets on 0 <= v <= pi/2 (with Euclidean value on pi/4 < v <= pi/2, constant entire continuation vs divergence at c = i), and finite-mode Gram-duality biconditional and Gram-inverse correction on the span of linearly independent eigenmodes with nonzero eigenvalues (when det(modeGram) is a unit), and -c kernel pullback factor all match their Lean signatures, docstrings, ProvenanceRecords, claims.yaml (ASSUMP-10 encoded_as_hypothesis, DEF-05 defined, EQ-21/26/27 partially_proved), and reports/T001-106.md. The witness file R001_106.lean checks sourceGamma at v = pi/3, verifies v = 0, r = 0, b = 3 above/below/at threshold (k = 5, 0, 3), tests a = b = 1 Gaussian packet boundaries at v = pi/4, v = pi/3, and c = -1 (giving -sqrt(pi)), verifies the non-normal 2x2 matrix !![2, 1; 0, 3] with eigenvectors (![1, 0], ![1, 1]) and Gram matrix !![1, 1; 0, 1] (uncorrected modeSum gives 5/6 in entry 0 on ![1, 1] while correctedAdjoints restores the two-sided inverse on Fin 2 -> C), and confirms modeKernel drops d = 0 via Lean's 0^(-1) = 0.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-106.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_106.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 569,
+  "created_at": "2026-12-22T15:01:45Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "2a8897d58d6edcfbc30301c8846b50d05f09689e616cd67972878c80fffe4cb7",
+    "report_sha256": "2bc6921403cf79b0240ccf2278a87e8caf37d7c78f582dbdff0daf0c81fc9423",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T15:00:22Z"
+  }
+}
