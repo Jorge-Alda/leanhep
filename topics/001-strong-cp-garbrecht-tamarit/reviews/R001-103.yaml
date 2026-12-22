@@ -1,0 +1,27 @@
+review_task_id: R001-103
+reviewed_task_id: T001-103
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For arbitrary complex a,b, the factorial series sums to exp(a), with first and second index moments a exp(a) and (a²+a) exp(a); the signed pair difference has corresponding unnormalized moments (a−b)exp(a+b) and (a+b+(a−b)²)exp(a+b). For all real t and φ the doubly indexed weight with phase exp(iφ) raised to the signed difference has positive total Z=exp(2t cosφ), also the sum of its phased integer fibers. Its normalized first moment is 2it sinφ = −i(log Z)′. At t=κΩ, Ω>0, the raw square per Ω is 2κ cosφ−4κ²Ω sin²φ, including at the shifted angle nfπ+α. Subtracting the ordinary complex first moment squared per Ω gives −(log Z)″/Ω=2κ cosφ. At zero phase the raw value is 2κ. At fixed integer d, κ,Ω>0 ensure a positive fiber; the square per Ω equals d²/Ω and tends to zero with d fixed. In the symmetric inclusive finite cutoff ratio the common order-zero factor cancels even with totalized division. The normalized numerator at fixed N tends to the phase-weighted square sum. For κ>0 the finite-volume denominator is eventually nonzero at each fixed cutoff. Its leading phase sum D_N governs the inner large-volume limit: zero for D_N≠0 and −4κ for D_N=0. Constant inner limits on cofinal arithmetic progressions determine any outer limit. The volume-first iterated limit exists with value L iff every D_N is nonzero and L=0; it fails at 2π/3 and is zero for unit phase. This gives no joint limit or assertion about reversing the same finite quotient. Shifted convolution of B_j(a)=I_j(2a) with B_{d−j}(b) sums to B_{d+r}(a+b) for real a,b. The index-weight recurrences for a>0 express the second moment through shifts ±1,0,±2 with coefficients a and a², giving a HasSum for any b and a nonzero normalizer for a,b>0. Shifted fixed-order ratios tend to one at a+κΩ for κ>0. The normalized second moment tends to 2a for fixed d,a>0, and per fixed Ω₁>0 tends to 2κ as Ω₂ alone grows. The real scalar divided by 32π² is a definition. The parity-dependent angle added to nfπ has unit phase for each natural nf. Given pointwise Q(p)=p₁−p₂ and κ,Ω>0, the uncut Q-square per Ω is 2κ and the volume-first iterated cutoff limit at the same angle is zero. No identification of Q with the integer difference is derived."
+stage1_sha256: 30cc5d8e84235450fe54ac590dfe70002b2e95d75bc32b8ffe4c5ec8a848d177
+stage1_locked_at: "2026-12-22T11:07:49Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T11:07:53Z"
+edge_cases_tested: At unit coupling, volume two and phase π/2, the raw and connected second moments per volume are −8 and zero. The rational-angle grid through N = 12 flags cancellation of the leading phase sum at N = 1, 4, 7 and 10 for 2π/3. The Lean witness covers every natural cutoff at that phase, including N = 0. I checked the unrestricted sum against its positive exponential normalizer and the reference-angle result against the pointwise charge hypothesis.
+summary: I certify the stated results for the supplied dilute-gas weights. At unit coupling and phase 2π/3, the large-volume limit at fixed symmetric cutoff N is −4 when N ≡ 1 mod 3 and zero otherwise. The exact denominator is eventually nonzero for each N. At fixed total charge −2 and unit coupling the global moment per volume tends to zero, while the moment per unit subvolume of size three tends to two as the complement grows. The path-integral reduction and the identification of integrated charge remain inputs.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_103.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_103.moments_at_half_pi
+  - LeanHEP.Topics.StrongCP.Audits.R001_103.cubic_phase_by_cutoff
+  - LeanHEP.Topics.StrongCP.Audits.R001_103.fixed_charge_and_subvolume
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-22T11:13:52Z"
