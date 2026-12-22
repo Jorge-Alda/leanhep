@@ -206,13 +206,29 @@ items:
     assumptions: []
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.positive_real_swap
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.real_mass_pos
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.diagonal_flavours
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.flavourBlock_det_of_ge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.flavourBlock_det_of_le
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.flavourBlock_det_zero_of_singular
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.flavourBlock_det_ne_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.flavourBlock_det_phase
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:09Z"
-    notes: "Assumes Euclidean gauge determinants are real and parity-even, and that chiral phases enter g_{Delta n} exclusively through the unpaired zero modes counted by Delta n."
+    notes: "Assumes Euclidean gauge determinants are real and parity-even, and that chiral phases enter g_{Delta n} exclusively through the unpaired zero modes counted by Delta n. T001-109 establishes positivity and W ↦ Wᴴ symmetry for positive real masses in finite blocks. For nonzero real masses the product gains exp(i(b−a)Σα) relative to zero angles. With a general invertible complex flavour matrix M the phase modulo 2π is (b−a) arg det M. Singular M kills the determinant for unequal block sizes. The balanced formula reduces to the nonnegative Gram determinant. Identifying b−a with charge, including real gauge factors and matching the measure and weights across opposite sectors are additional inputs. No cluster law follows here."
   - id: "Ai:2020ptm#ASSUMP-07"
     kind: assumption
     title: "Zero-volume convolution idempotence and power-series ansatz gtilde_{Delta n}(Omega) = Omega^{|Delta n|} f_{|Delta n|}(Omega^2)"
@@ -606,16 +622,23 @@ items:
       \begin{align}
       \bar\Theta=\prod_{j=1}^{N_f}\Theta_j\,,
       \end{align}
-    mathematical_summary: "Defines alphabar = sum_{j=1}^{N_f} alpha_j (argument of det M) and Thetabar = prod_{j=1}^{N_f} Theta_j > 0 for N_f fundamental Dirac flavours with complex masses m_j exp(i alpha_j gamma^5)."
+    mathematical_summary: "Defines alphabar = sum_{j=1}^{N_f} alpha_j (argument of det M modulo 2π) and Thetabar = prod_{j=1}^{N_f} Theta_j > 0 for m_j > 0 and Theta_j > 0 in N_f fundamental Dirac flavours with complex masses m_j exp(i alpha_j gamma^5)."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: defined
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.alphaBar
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.thetaBar
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.diagonal_flavours
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:31Z"
+    notes: "T001-109 defines the sum and product on Fin n. Identification of positive determinant-ratio moduli with the individual Θ values is separate."
   - id: "Ai:2020ptm#DEF-03"
     kind: definition
     title: Topological susceptibility chi_Omega and topological charge density q(x)
@@ -2607,17 +2630,51 @@ items:
       \label{eq:detDiractrivial}
           \det (-\slashed \partial^\E-m{\rm e}^{{\rm i}\alpha\gamma^5}) =|\det (-\slashed \partial^\E-m{\rm e}^{{\rm i}\alpha\gamma^5})|\,.
       \end{align}
-    mathematical_summary: "Derives partial^E_m tr(gamma^5 gamma^E_m S^E(x,x)) = 2 psi_0^dag gamma^5 psi_0 + nonzero-mode sum + 2 <psi^dag gamma^5 m e^{i alpha gamma^5} psi> and the determinant phase det(-slashed D^E - m e^{i alpha gamma^5}) = -m e^{i eta alpha} prod_{lambda/i>0}(m^2 + |lambda|^2) = -e^{i eta alpha} |det| (plus trivial-background det = |det|)."
+    mathematical_summary: "Derives partial^E_m tr(gamma^5 gamma^E_m S^E(x,x)) = 2 psi_0^dag gamma^5 psi_0 + nonzero-mode sum + 2 <psi^dag gamma^5 m e^{i alpha gamma^5} psi> and the determinant phase det(-slashed D^E - m e^{i alpha gamma^5}) for one zero mode and m > 0, equal to -m e^{i eta alpha} prod_{lambda/i>0}(m^2 + |lambda|^2) = -e^{i eta alpha} |det| (plus trivial-background det = |det|)."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.det_clear
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.det_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.gram_pos
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.det_mass_ne
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.det_phase
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.neg_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.det_minus
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.one_plus
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.one_minus
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.matched
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.block_zero_nullities
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.block_zero_det
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.block_zero_det_ne_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.kernelGrading_apply
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.kernelGrading_trace
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.trace_inverse_grading
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.log_deriv
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:32Z"
-    notes: "Blind math audit: eq:anomaly sign +2 is exact under Grassmann action S_E = +int psi^dag (slashed D^E + m e^{i alpha gamma^5}) psi with color+Dirac trace, unit-normalized modes, and UV/point-splitting regularization. General determinant for n_+ right and n_- left zero modes is (-m)^{n_+ + n_-} e^{i(n_+ - n_-) alpha} prod(m^2 + |lambda|^2), so -e^{i eta alpha}|det| requires n_+ + n_- = 1 and m > 0 (and L754 requires n_+ = n_-)."
+    notes: "Blind math audit: eq:anomaly sign +2 is exact under Grassmann action S_E = +int psi^dag (slashed D^E + m e^{i alpha gamma^5}) psi with color+Dirac trace, unit-normalized modes, and UV/point-splitting regularization. General determinant for n_+ right and n_- left zero modes is (-m)^{n_+ + n_-} e^{i(n_+ - n_-) alpha} prod(m^2 + |lambda|^2), so for m > 0 the L748 phase holds whenever n_+ - n_- = eta = ±1, including extra opposite-chirality pairs. The single-mode product in L743 uses exactly one zero mode. L754 is the balanced case. T001-109 treats finite blocks with G negative on the a-dimensional side. For m nonzero the determinant of D plus the phased mass is det(m² I + WWᴴ) m^(b−a) exp(i(b−a)α). Negative m contributes (−1)^(a+b) relative to positive |m|. Negating the whole operator contributes another (−1)^(a+b). At m = 0 the determinant vanishes except for a = b = rank W, when it is |det W|². The two nullities a−rank W and b−rank W give grading trace b−a. Where invertible, the angular logarithmic derivative is i times the trace with the grading times the diagonal mass block. For invertible A the trace with bare G instead satisfies Re(z) tr(A⁻¹G) + i Im(z) tr(A⁻¹) = b−a for A = block W z. No local anomaly or regularized determinant is proved."
   - id: "Ai:2020ptm#EQ-25"
     kind: equation
     title: Squared Euclidean Dirac operator and continuum complex-mass eigenvalues
@@ -2851,18 +2908,24 @@ items:
            \frac{\det ({\rm i}\slashed D-m{\rm e}^{{\rm i}\alpha\gamma^5})}{\det ({\rm i}\slashed \partial-m{\rm e}^{{\rm i}\alpha\gamma^5})}\equiv -{\rm e}^{{\rm i}\eta\alpha}\Theta\,,\qquad\Theta=\left| \frac{\det ({\rm i}\slashed D-m{\rm e}^{{\rm i}\alpha\gamma^5})}{\det ({\rm i}\slashed \partial-m{\rm e}^{{\rm i}\alpha\gamma^5})}\right|=\left|\frac{\det (-\slashed D^\E-m{\rm e}^{{\rm i}\alpha\gamma^5})}{\det (-\slashed \partial^\E-m{\rm e}^{{\rm i}\alpha\gamma^5})}\right|\,,
       \end{align}
       where $\Theta$ is a positive real number. As follows from the discussion in Section~\ref{sec:cplx:mass:Eucl}, $\Theta$ is the same for both instantons and anti-instantons, hence the omission of a label indicating  $\eta$.
-    mathematical_summary: "Continues det(i slashed D - m e^{i alpha gamma^5}) = det(-slashed D^E - m e^{i alpha gamma^5})|_{T^E -> i T}, notes T-cancellation in the ratio to the trivial background, and defines det(i slashed D - m e^{i alpha gamma^5}) / det(i slashed partial - m e^{i alpha gamma^5}) = -e^{i eta alpha} Theta with positive real Theta independent of eta = pm 1."
+    mathematical_summary: "Continues det(i slashed D - m e^{i alpha gamma^5}) = det(-slashed D^E - m e^{i alpha gamma^5})|_{T^E -> i T}, notes T-cancellation in the ratio to the trivial background, and for m > 0 defines det(i slashed D - m e^{i alpha gamma^5}) / det(i slashed partial - m e^{i alpha gamma^5}) = -e^{i eta alpha} Theta with positive real Theta independent of eta = pm 1."
     assumptions:
       - "Ai:2020ptm#ASSUMP-09"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.det_ratio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.det_mass_ne
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.det_swap
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:47Z"
-    notes: "Inherits single zero-mode (n_+ + n_- = 1) and m > 0 restrictions from eq:EuclideanDet0 (EQ-24)."
+    notes: "The single-mode setting of EQ-24 suffices at m > 0. Extra paired zero modes preserve the same phase. T001-109 gives the finite Euclidean ratio with a balanced reference at positive mass. Its denominator is nonzero and the modulus is invariant under W ↦ Wᴴ. The sign and character follow for either imbalance ±1. The time continuation and cancellation of time dependence remain inputs."
   - id: "Ai:2020ptm#EQ-29"
     kind: equation
     title: Three-flavour chiral EFT meson matrix, Lagrangian, and chiral transformation
