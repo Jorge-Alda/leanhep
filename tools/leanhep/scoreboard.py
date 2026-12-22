@@ -9,7 +9,7 @@ from typing import Any
 from .constants import CONTRIBUTIONS_DIR, SCOREBOARD_JSON, SCOREBOARD_MD, SCORING_FILE, TRACKS
 from .datafmt import dump_json, load_json, load_yaml, sanitize_md_table_cell
 from .latex import list_topic_dirs
-from .score_history import write_history
+from .score_history import write_history, write_provider_history
 from .session import normalize_github_handle, utc_now_iso
 from .tasks import effective_task_status, find_task, iter_all_tasks
 
@@ -369,7 +369,8 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
     md.append("")
 
     history_root = output_md.parent
-    if output_json == history_root / "scoreboard" / "summary.json" and write_history(history_root, ranked_users):
+    has_history = output_json == history_root / "scoreboard" / "summary.json"
+    if has_history and write_history(history_root, ranked_users):
         md.append("![Contributor score history, one step per score change](scoreboard/history.svg)")
         md.append("")
         md.append(
@@ -399,6 +400,16 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
                 f"{m['checkpoints']} | {len(m['contributors'])} |"
             )
     md.append("")
+
+    if has_history and write_provider_history(history_root, ranked_models):
+        md.append("![AI provider score history, one step per score change](scoreboard/provider-history.svg)")
+        md.append("")
+        md.append(
+            "Points are grouped by the company that developed each model, across all versions and reasoning efforts. "
+            "They reflect how much each provider's models were used, not only how well they performed. "
+            "[Provider score history (CSV)](scoreboard/provider-history.csv)"
+        )
+        md.append("")
 
     md.append("## 3. Active Research Topics")
     md.append("")

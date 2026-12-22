@@ -14,7 +14,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 from leanhep import scoreboard  # noqa: E402
-from leanhep.score_history import render_svg, score_events  # noqa: E402
+from leanhep.score_history import model_provider, render_svg, score_events, write_provider_history  # noqa: E402
 
 
 def _users(**scores):
@@ -143,3 +143,37 @@ class ScoreHistoryTests(unittest.TestCase):
 
     def test_no_repository(self):
         self.assertEqual(score_events(self.root, _users(Alice=10)), [])
+
+    def test_model_names_map_to_their_developer(self):
+        for model, provider in {
+            "GPT-6.2-Sol": "OpenAI", "gpt-6.3-astra": "OpenAI", "o3": "OpenAI",
+            "claude-opus-5-5": "Anthropic", "anthropic/Claude Opus 5.5": "Anthropic",
+            "gemini-4-neon": "Google", "mistral-5-flash": "Mistral AI",
+            "deepseek-v4.1-flash-free": "DeepSeek", "deepseek-r1-distill-llama-70b": "DeepSeek",
+            "Muse Ember 1.1": "Meta", "qwen3-coder": "Alibaba",
+            "unknown": "Other", "": "Other", "museum-1": "Other",
+        }.items():
+            with self.subTest(model=model):
+                self.assertEqual(model_provider(model), provider)
+
+    def test_provider_history_sums_models_and_skips_moves_within_a_provider(self):
+        def models(**scores):
+            return [{"model": name.replace("_", "-"), "total_points": n} for name, n in scores.items()]
+
+        self.git("init", "--template=", "-b", "main")
+        for when, rows in (
+            ("2026-03-01T10:00:00Z", models(claude_opus=10)),
+            ("2026-03-01T11:00:00Z", models(claude_opus=4, claude_sonnet=6)),
+            ("2026-03-01T12:00:00Z", models(claude_opus=4, claude_sonnet=6, GPT_6=30, mystery=1)),
+        ):
+            self.summary.write_text(json.dumps({"users": [], "models": rows}), encoding="utf-8")
+            self.git("add", "scoreboard/summary.json")
+            self.git("commit", "-m", "Update scores", when=when)
+        self.assertTrue(write_provider_history(self.root, rows))
+        data = self.summary.with_name("provider-history.csv").read_text(encoding="utf-8")
+        self.assertEqual(data.splitlines(), [
+            "Time (UTC),Anthropic,OpenAI,Other", "2026-03-01T10:00:00Z,10,0,0", "2026-03-01T12:00:00Z,10,30,1",
+        ])
+        image = ET.parse(self.summary.with_name("provider-history.svg"))
+        self.assertIn("OpenAI 30, Anthropic 10, Other 1", image.find("{*}desc").text)
+        self.assertFalse([t.text for t in image.findall(".//{*}text") if t.text.startswith("@")])
