@@ -386,16 +386,35 @@ items:
       Now obviously, for a fixed topological sector $\chi_\Omega$ becomes arbitrarily small as $\Omega\to\infty$. For the case where we sum over the topological sectors after taking the spacetime volume to infinity, this also implies a globally vanishing topological susceptibility. This argument applies regardless of the inclusion of fermion fluctuations. One may see this as a problem given the relation between the topological susceptibility in the pure gauge theory and the mass of the $\eta^\prime$-meson that is derived in the limit of a large number of colours in Refs.~\cite{Witten:1979vv,Veneziano:1979ec}. However, as we have seen in Section~\ref{sec:chiral_Lagrangian}, the chiral Lagrangian matched to the `t Hooft vertices of Eq.~\eqref{eq:tHooft} leads to a nonzero mass of $\eta'$ that is equivalent to the standard result from using $\theta$-dependent phases in the chiral Lagrangian. Hence there is in principle no conflict between the vanishing of $\chi_\Omega$ for infinite $\Omega$ and a nonzero value of the $\eta'$ mass. The apparent contradiction with the results of Refs.~\cite{Witten:1979vv,Veneziano:1979ec} can be resolved by noting that the topological susceptibility considered in e.g.~\cite{Witten:1979vv} is constructed with an infrared regulator in momentum space, which acts as a large length cutoff. Hence, the observable should correspond to an operator of the form of Eq.~\eqref{topological:susceptibility} but defined in a finite subvolume $\Omega_1\subset\Omega$. While $\Delta n$
       is conserved for the full volume $\Omega$ within each topological sector, this is not the case for the subvolume $\Omega_1$, across whose boundaries
       topological currents may float freely. As a consequence, a nonzero value of $\chi_{\Omega_1}$ can arise. Indeed, when considering the expectation value of the square of the integral of the topological charge density $q$ over a finite subvolume $\Omega_1$, we can
-    mathematical_summary: "Global susceptibility chi_Omega = <Delta n^2>/Omega vanishes as Omega -> infty in a fixed sector or under Omega -> infty first, whereas the IR-regulated susceptibility chi_{Omega_1} defined on a finite subvolume Omega_1 subset Omega receives non-vanishing topological flux across partial Omega_1."
+    mathematical_summary: "For positive kappa at the reference angle in DEF-03, the global susceptibility tends to zero as volume grows at fixed charge. The iterated limit is also zero when volume tends to infinity before the symmetric sector cutoff. The paper allows topological current across a fixed subvolume boundary, so its susceptibility can remain nonzero."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.fixed_sector
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.fixed_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.defined_on_tail
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.regular_window
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.cancelling_window
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.volume_first_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.reference_volume_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.cube_root
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.split_susceptibility
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:30Z"
+    notes: "T001-103 takes the reference phase, fixed total charge or fixed subvolume and order of limits as specified in the respective results. In the real gas with positive kappa and fixed real phase, each symmetric window denominator is eventually nonzero. In this regime the raw second moment per volume tends to zero for a nonzero limiting phase sum and to -4 kappa for a cancelling window. Any cancellation precludes the subsequent cutoff limit, for example at phi = 2 pi / 3. No field-theoretic boundary flux is derived."
   - id: "Ai:2020ptm#LIMIT-06"
     kind: validity_limit
     title: "Analyticity requirement for linear-response relation <Delta n>/Omega = i(theta - theta_0) chi"
@@ -502,13 +521,30 @@ items:
     mathematical_summary: "Defines chi_Omega = (1/Omega) <Delta n^2>|_{thetabar = theta_0} = (1/Omega) <(int_Omega d^4x q(x))^2>|_{thetabar = theta_0} with theta_0 = (1/2)(1 - (-1)^{N_f}) pi and q(x) = (1/(32 pi^2)) F^a_{mn} Ftilde^a_{mn}."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: defined
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.density
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.theta0
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.referenceMoment
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.unit_phase
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.reference_contrast
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.finite_volume_source
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.mean_log_derivative
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.connected_moment
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:31Z"
+    notes: "T001-103 defines the density normalization for a supplied field-strength contraction and the reference moment for a supplied integrated charge. The identification with n - nbar is an explicit hypothesis. At theta_0 the effective phase including N_f pi is one. For positive Omega and any real phi = N_f pi + thetabar, the negative second phase derivative of log Z divided by Omega gives the connected moment 2 kappa cos(phi). The raw moment per volume differs by -4 kappa^2 Omega sin(phi)^2, in agreement with CPlimits.tex L2218."
   - id: "Ai:2020ptm#EQ-01"
     kind: equation
     title: Dilute instanton gas multi-(anti-)instanton fermion propagator
@@ -1189,7 +1225,7 @@ items:
       \frac{\sum\limits_{{\Delta n_1=-\infty}}^\infty\int{\cal D}A_{\Delta n_1}{ {\cal D}\bar\psi {\cal D}\psi}\int\limits_{\Omega_1}{\rm d}^4 z\, q(z) \int\limits_{\Omega_1}{\rm d}^4 z^\prime\, q(z^\prime){\rm e}^{-S_{\Omega_1}[A_\mu]}{{(-1)^{-N_f \Delta n_1}\e^{-\ic\,\bar \alpha    \Delta n_1}}}}{\sum\limits_{{\Delta n_1=-\infty}}^\infty\int{\cal D}A_{\Delta n_1}{ {\cal D}\bar\psi {\cal D}\psi}{\rm e}^{-S_{\Omega_1}[A_\mu]}{{(-1)^{-N_f \Delta n_1}\e^{-\ic\,\bar \alpha   \Delta n_1}}}}\notag\\
       =&\frac{1}{\Omega_1}\frac{\sum\limits_{n_1=0}^\infty \sum\limits_{\bar n_1=0}^\infty { \frac{1}{n_1!\bar n_1!}}(n_1-\bar n_1)^2 (\kappa \Omega_1)^{n_1+\bar n_1}}{\sum\limits_{n_1=0}^\infty \sum\limits_{\bar n_1=0}^\infty { \frac{1}{n_1!\bar n_1!}}(\kappa \Omega_1)^{n_1+\bar n_1}}=2\kappa\,.
       \end{align}
-    mathematical_summary: "Applying Eq. (exp:val:local) to (int_{Omega_1} d^4x q(x))^2 in the dilute instanton gas yields chi_{Omega_1} = (1/Omega_1) [ sum_{n_1, nbar_1 >= 0} (n_1 - nbar_1)^2 (kappa Omega_1)^{n_1 + nbar_1} / (n_1! nbar_1!) ] / [ sum_{n_1, nbar_1 >= 0} (kappa Omega_1)^{n_1 + nbar_1} / (n_1! nbar_1!) ] = 2 kappa."
+    mathematical_summary: "For the supplied dilute-gas weights with t = kappa Omega_1, the normalized second moment of n_1 - nbar_1 is 2 t. Dividing by positive Omega_1 gives 2 kappa. The paper relates this expression to the integrated density by its local expectation prescription."
     assumptions:
       - "Ai:2020ptm#ASSUMP-01"
       - "Ai:2020ptm#ASSUMP-05"
@@ -1197,14 +1233,28 @@ items:
       - "Ai:2020ptm#LIMIT-01"
       - "Ai:2020ptm#LIMIT-03"
       - "Ai:2020ptm#LIMIT-05"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.full_sum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.full_by_sector
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.full_ne_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.full_second
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.unphased_moment
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.finite_split
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.split_susceptibility
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:35Z"
-    notes: "Algebraically exact: for two independent Poisson(lambda) variables n_1, nbar_1 with lambda = kappa Omega_1, E[(n_1 - nbar_1)^2] = Var(n_1) + Var(nbar_1) = 2 lambda = 2 kappa Omega_1, so dividing by Omega_1 gives 2 kappa identically for every Omega_1 > 0."
+    notes: "T001-103 proves summability and the last equality at positive volume given the gas weights. At fixed total charge with a = kappa Omega_1 and b = kappa Omega_2 both positive, the finite split moment is a linear combination of shifted Bessel functions divided by the total sector weight. For fixed total charge and fixed positive kappa and Omega_1, the subvolume susceptibility tends to 2 kappa as Omega_2 grows. The path-integral reduction, determinant cancellation and identification of integrated density with integer charge are inputs."
   - id: "Ai:2020ptm#EQ-19"
     kind: equation
     title: Fixed-sector instanton density and relative number fluctuation

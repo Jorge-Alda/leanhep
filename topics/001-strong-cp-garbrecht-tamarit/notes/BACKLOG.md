@@ -55,7 +55,7 @@ Directly formalizable algebraic, analytic, and operator-theoretic targets:
 
 #### Candidate links to existing Lean results for `Ai:2020ptm`
 
-These items have no Lean link in the `Ai:2020ptm` registry yet. The candidates include results from companion papers and from this paper. [`T001-101`](../tasks/T001-101.yaml) checks each candidate and records the differences in hypotheses and conventions.
+When Wave 10 was seeded, these items had no Lean link in the `Ai:2020ptm` registry. The candidates include results from companion papers and from this paper. [`T001-101`](../tasks/T001-101.yaml) checks each candidate and records the differences in hypotheses and conventions.
 
 | Claim IDs | Lean result | What remains |
 | :--- | :--- | :--- |
@@ -67,7 +67,7 @@ These items have no Lean link in the `Ai:2020ptm` registry yet. The candidates i
 | `Ai:2020ptm#EQ-15`, `#EQ-17`, `#CLAIM-03` | Exact sum over all local charges $k\in\mathbb Z$ for finitely many operator shifts $m_r$, with convergence for $X=\kappa(\Omega_1+\Omega_2)\to\infty$ and $\lvert d\rvert/X\to0$ (`T001-93`) | Quantitative bound for the cutoff approximation in `#EQ-17` |
 | `Ai:2020ptm#EQ-33`, `#EQ-34`, `#CLAIM-07` | Momentum shift, rephasing and Bloch condition in an abstract algebra (`T001-38`, `T001-49`, `T001-50`) | Gauge-field operators and domains (Tier 3D) |
 
-Three gaps have no dedicated task. The normalized periodic delta limit in `#EQ-07` needs a distributional argument. The left-handed condensate needs a separate conjugation argument. The quantitative error bound in `#EQ-17` should wait for `T001-98`.
+Three gaps have no dedicated task. For `#EQ-07`, [ANOM-001-17](https://github.com/Jorge-Alda/leanhep/pull/539) supplies a Lean witness for pointwise nonconvergence and an analytic argument for the normalized periodic delta. Formalizing the distributional argument remains open. The left-handed condensate needs a separate conjugation argument. The quantitative error bound in `#EQ-17` should wait for `T001-98`.
 
 ### Newly Seeded Tier 1 Formalization Gaps (Wave 10 — `T001-98`–`T001-100`, `T001-102`–`T001-104`)
 
@@ -88,8 +88,8 @@ Three gaps have no dedicated task. The normalized periodic delta limit in `#EQ-0
 - **Proposed open-outcome formalization:** With the instanton-gas sector sums as input, evaluate the correlator with its chiral projectors for both limit orders, determine for which angles each limit exists, and compare the phase of the instanton term with the mass phase. The matching to an effective operator stays a hypothesis.
 
 #### 1T. Subvolume, Fixed-Sector and Global Susceptibility ([`T001-103`](../tasks/T001-103.yaml)) *(gap from `T001-61` / `T001-92`)*
-- **Claims (`extracted`):** `Ai:2020ptm#EQ-18`, `#DEF-03`, `#LIMIT-05`
-- **Proposed open-outcome formalization:** Compare the raw and connected second moments of the dilute-gas weights. Compute the subvolume, fixed-sector and global limits under both orders, and distinguish the reference phase of `#DEF-03` from a general twist.
+- `Ai:2020ptm#EQ-18` is `partially_proved`, `#DEF-03` is `defined` and `#LIMIT-05` is `encoded_as_hypothesis`.
+- [The dilute-gas calculation](../../../LeanHEP/Topics/StrongCP/Extensions/T001_103.lean) assumes the weights and charge identification. For $\kappa>0$ and positive volumes the unrestricted susceptibility at the reference angle is $2\kappa$. The same value holds in a fixed subvolume as the complement grows at fixed total charge. The global volume-first result at the reference angle is zero. At general fixed phase, any cancelling symmetric phase sum gives a raw second moment per volume tending to $-4\kappa$ at that cutoff and prevents the outer limit.
 
 #### 1U. CP-Odd Meson and Nucleon Couplings ([`T001-104`](../tasks/T001-104.yaml)) *(gap from `T001-35` / `T001-47` / `T001-96`)*
 - **Claims (`extracted`):** `Ai:2020ptm#EQ-29`, `#EQ-30`, `#EQ-31`, `#LIMIT-08`, `#CLAIM-05`
