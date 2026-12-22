@@ -1,0 +1,36 @@
+{
+  "id": "20261222T233646Z_arossia94_R001-112_aba5a5",
+  "task_id": "R001-112",
+  "reviewed_task_id": "T001-112",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-112] For a finite centre measure, positive intensity and a measurable captured fraction in [0,1], the characteristic function has period 2π exactly when the fraction is binary almost everywhere. At unit intensity, a unit point mass with captured fraction 1/2 gives curvature −1/2 at zero and value exp(−4) at 2π. For a uniform profile of width two, the full-line squared overlap divided by the window length is 5/12, 2/3 and 5/6 at lengths 1, 2 and 4, respectively.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-112.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_112.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 617,
+  "created_at": "2026-12-22T23:36:46Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "d54cdd832feac32f3a41b2b0bb7fcfbd629cf59431693527d856f60210a49c18",
+    "report_sha256": "716a48912162463ab8b0b211e30e27dfcd151b9ecf4f1b454ef1a5dc56ba33ef",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T23:35:32Z"
+  }
+}
