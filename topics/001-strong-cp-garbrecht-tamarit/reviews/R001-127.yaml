@@ -1,0 +1,26 @@
+review_task_id: R001-127
+reviewed_task_id: T001-127
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Three isolated readers reconstructed the following. For W of size a by b the determinant of [[conj(z)I,W],[-W*,zI]] at z=m exp(iα) equals conj(z)^(a-r) z^(b-r) times the product of m²+s_j² over positive singular values (r=rank W). The norm has the piecewise Gram determinant expression. Nonzero iff m≠0 or a=b=r. When nonzero the phase is exp(iα(b-a)) times (−1)^(a+b) for negative m, with no parity factor for nonnegative m. The determinant logarithmic derivative is i(b-a), decomposing into i m cosα tr(A⁻¹G) minus m sinα tr(A⁻¹); for m≠0 the bare-term equality holds iff α∈πℤ or tr(A⁻¹)=0. At π/2 the entire value is the ordinary trace term. For square W and singular M, the block determinant equals the nonnegative Kronecker-sum determinant, zero iff W singular. Nonempty examples give both alternatives. Finite products of ratios against square V for strictly positive m_j yield positive magnitudes, phase exp(i(b-a)Σα_j), and the sign (−1)^((a+b)n) for the negated matrices. Empty products give one. For z≠0, q=e^{iθ}z/|z|, b=β(|z|²), d=β'(|z|²) for derivative conclusions. At fixed N>0 and b≤0 the scaled denominator is eventually nonzero as Ω→∞, with no uniform bound. For b<0 the plus-Wirtinger quotient has fixed-N limit 2zd off zeros of the shifted geometric sum for φ=θ+arg z+π; at a zero add 2i(−b/conj z)tan(φ/2). The Ω-first iterated limit exists precisely when all positive-N shifted sums are nonzero and then equals 2zd. Exceptional odd orders m≥3 recur at N=(m+1)/2 mod m with a distinct value. If b=0, for Ω>0 the quotient equals zero at N=1 and −2zd cos(θ+arg z) at N≥2; the latter is the iterated limit. At fixed Ω the finite integer intervals exhaust ℤ, Bessel recurrence and both shifted sums give S_N→E=exp((q+q⁻¹)bΩ) and ∂_z S_N→−L Ω E where L=−2 conj(z)d cos(θ+arg z)−i(b/z)sin(θ+arg z). For Ω>0, ΩS_N is eventually nonzero; the two quotient limits are L and conj(L), giving the N-first iterated limits. Agreement of both ordered limits for each quotient occurs iff b=0, or b≠0 with q=sign b, or b≠0 with q=−sign b and d=0. At N=0 or Ω=0 totalized quotients can conceal a zero denominator. No uniformity, joint limit or general divergence follows from the iteration equivalence."
+stage1_sha256: 0ba5b94ada000ec3e406ae00eedadf93bab73bab84e30b9ef8c34a0e0ab2c8e0
+stage1_locked_at: "2026-12-23T15:55:12Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-23T15:55:13Z"
+edge_cases_tested: The shifted phase in the insertion witness is π. Its alternating strict sum is nonzero at every positive cutoff because 2 does not divide 2N−1. The grid through N = 12 also identifies the zeros at N = 2, 5, 8, 11 for shifted angle 2π/3. Checked the distinction between eventual nonzero denominators and nonvanishing at every finite volume, and between iterated and joint limits. Compared the two insertion signs and the undivided Bessel recurrence with CPlimits.tex lines 1872–1885. The determinant criterion includes balanced full rank at zero mass and the sign at negative mass.
+summary: Certified the finite determinant formulas and the two ordered limits of the strict-window insertions under the stated hypotheses. A one-by-two coupling at negative unit mass and zero angle gives a nonzero block determinant with phase −1. At z = i, θ = −π/2 and β(s) = s−2, the same left insertion has limit 2i when volume tends to infinity first and −2i when cutoff tends to infinity first.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_127.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_127.rectangular_negative_phase
+  - LeanHEP.Topics.StrongCP.Audits.R001_127.left_iterated_values
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-23T16:00:43Z"
