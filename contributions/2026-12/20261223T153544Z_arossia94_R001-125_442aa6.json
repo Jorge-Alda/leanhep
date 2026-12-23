@@ -1,0 +1,36 @@
+{
+  "id": "20261223T153544Z_arossia94_R001-125_442aa6",
+  "task_id": "R001-125",
+  "reviewed_task_id": "T001-125",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-125] Certified the finite-mode, contour-pairing, and fixed-ray results in T001-125. At angle π/4, constant amplitudes i and 1 with widths π/2 and 3π/2 give the two-ended improper pairing −i and totalized Lebesgue integral zero. On either imaginary half-axis there are arbitrarily large radii where the zeroth coefficient vanishes, the first coefficient survives, and every cutoff N ≥ 1 gives a totalized first pairing of zero with no finite punctured radial limit.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-125.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_125.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 661,
+  "created_at": "2026-12-23T15:35:44Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "ce09fd0609bade400d30ee3af00a4bdb7db287970b70803d117c317eabb45980",
+    "report_sha256": "21e8039bbffab9ab6f1e5f99b29666b7500759503bcfedb5f3c601b87c10d066",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2026-12-23T15:35:40Z"
+  }
+}
