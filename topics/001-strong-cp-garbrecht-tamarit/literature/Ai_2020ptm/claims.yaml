@@ -73,12 +73,26 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_111.separated_pair
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_111.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_111.excluded_pair_correction
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.weighted_average_guarded
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.weighted_average_fails
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.inverse_not_integrable
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.orderings_aedisjoint
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.separated_pair_closed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.excluded_pair_closed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.separated_pair_outside
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:07Z"
-    notes: "The average is a model input. With finite nonzero integration volume and integrable h, W and h W, replacing h by its unweighted mean hbar in the integral of h W is exact precisely if the integral of (h - hbar) W vanishes, entry by entry. Constant h suffices, as does a constant weight W even for nonconstant h. A general collective-coordinate weight can correlate with h. T001-102 assumes the sums after this approximation. T001-111 gives the weighted mean ∫wh / ∫w for nonzero total weight. With counting measure on two points and w = h = (0,1), ∫wh = 1 but the unweighted mean gives 1/2. For a finite product measure, measurable centre map, measurable equality and null centre fibres, removing exact coincidences leaves the integral unchanged. On the Lebesgue unit interval with unit weights, excluding distances below r for 0 < r ≤ 1 gives ordered pair integral (1−r)², hence correction −r + r²/2 after the identical-pair factorial."
+    notes: "The average is a model input. With finite nonzero integration volume and integrable h, W and h W, replacing h by its unweighted mean hbar in the integral of h W is exact precisely if the integral of (h - hbar) W vanishes, entry by entry. Constant h suffices, as does a constant weight W even for nonconstant h. A general collective-coordinate weight can correlate with h. T001-102 assumes the sums after this approximation. T001-111 gives the weighted mean ∫wh / ∫w for nonzero total weight. With counting measure on two points and w = h = (0,1), ∫wh = 1 but the unweighted mean gives 1/2. For a finite product measure, measurable centre map, measurable equality and null centre fibres, removing exact coincidences leaves the integral unchanged. On the Lebesgue unit interval with unit weights, excluding distances below r for 0 < r ≤ 1 gives ordered pair integral (1−r)², hence correction −r + r²/2 after the identical-pair factorial. T001-126 states the weighted mean for integrable w h and nonzero ∫w. Then ∫w(h−m) = 0, ∫wh = ∫wm and m = ∫wh/∫w are equivalent for constant m. If w is integrable with ∫w ≠ 0 but w h is not integrable, Lean's zero convention makes the first equation true for every m and the second true only for m = 0. An example is w = 1 and h = 1/x on [0,1]. The excluded-pair formula (1−r)² extends to r = 0, where the two orderings overlap in the null diagonal. The integral is one for r ≤ 0 and zero for r > 1."
   - id: "Ai:2020ptm#ASSUMP-03"
     kind: assumption
     title: "Boundary conditions at infinity dictate taking VT -> infty before summing Delta n"
@@ -802,12 +816,20 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_sectorCorr
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_real_weights
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.count_sum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.count_sector
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.count_bessel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.projections_corrTerm_guarded
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:55Z"
-    notes: "Blind math audit verifies all algebraic steps, index shifts, and signs exactly (using (-1)^{n+nbar} = (-1)^{Delta n} and sum_{n-nbar=d} w^{n+nbar}/(n! nbar!) = I_d(2w)) for m != 0 and VT > 0. T001-102 (Lean): with hbar and i S_0inst replaced by complex coefficients h and S, i kappa by a complex y and VT by a complex V, the double sum at fixed n - nbar = Delta n resums to the stated Bessel form for V != 0 and m != 0. The instanton-gas double sum is an input, and the Dirac structure of i S_0inst is not modelled. T001-111 derives the sums from independent finite product measures. Each complex weight and its product with its insertion must be integrable. Separate integrability of the factors alone need not suffice. For integrals a,b of the weights and P,Q of the weighted insertions, the unrestricted sum is (S+P+Q) exp(a+b). At difference d the three terms use d,d−1,d+1 respectively. No division by a or b is needed. With a = y V u, b = y V / u, u = −exp(i(α+θ)), y = iκ, V = VT ≠ 0, m ≠ 0 and h the integrated overlap coefficient, take P = a h/(V m exp(iα)) on the right, Q = b h/(V m exp(−iα)) on the left and the other insertion zero in each projection. This removes one volume factor and recovers corrTerm and the fixed-sector Bessel result. Fluctuation determinants and the identification of h are inputs."
+    notes: "Blind math audit verifies all algebraic steps, index shifts, and signs exactly (using (-1)^{n+nbar} = (-1)^{Delta n} and sum_{n-nbar=d} w^{n+nbar}/(n! nbar!) = I_d(2w)) for m != 0 and VT > 0. T001-102 (Lean): with hbar and i S_0inst replaced by complex coefficients h and S, i kappa by a complex y and VT by a complex V, the double sum at fixed n - nbar = Delta n resums to the stated Bessel form for V != 0 and m != 0. The instanton-gas double sum is an input, and the Dirac structure of i S_0inst is not modelled. T001-111 derives the sums from independent finite product measures. Each complex weight and its product with its insertion must be integrable. Separate integrability of the factors alone need not suffice. For integrals a,b of the weights and P,Q of the weighted insertions, the unrestricted sum is (S+P+Q) exp(a+b). At difference d the three terms use d,d−1,d+1 respectively. No division by a or b is needed. With a = y V u, b = y V / u, u = −exp(i(α+θ)), y = iκ, V = VT ≠ 0, m ≠ 0 and h the integrated overlap coefficient, take P = a h/(V m exp(iα)) on the right, Q = b h/(V m exp(−iα)) on the left and the other insertion zero in each projection. This removes one volume factor and recovers corrTerm and the fixed-sector Bessel result. Fluctuation determinants and the identification of h are inputs. T001-126 composes the product-measure integrals, divided by both factorials, with the sums over counts. For a finite measure and integrable w, v, w h and v g the sum over all pairs is (S+P+Q) exp(a+b), and at every integer difference d it is S σ_d + P σ_(d−1) + Q σ_(d+1), where σ_d is the sum of aⁿbᵏ/(n!k!) over n−k = d. With the stated values of the one-body integrals, V ≠ 0 and m ≠ 0, the two chiral projections of these integrals sum to the Bessel form sectorCorr. Those values remain inputs."
   - id: "Ai:2020ptm#EQ-03"
     kind: equation
     title: "Fixed-sector single-flavour partition function Z_{Delta n}"
@@ -847,12 +869,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.sectorZ_eq_realSectorModel
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_92.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.hasSum_poissonWeight
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.count_partition
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:56Z"
-    notes: "T001-102 (Lean): the instanton-gas double sum at fixed n - nbar = Delta n equals (-1)^{Delta n} exp(i Delta n (alpha + theta)) I_{Delta n}(2 y V) for all complex y (for i kappa) and V (for VT). The double sum is an input. T001-101: hasSum_poissonWeight proves that, for every real t and integer d, the sum of t^{n+nbar}/(n! nbar!) over n - nbar = d is I_d(2t). The paper has t = i kappa VT, which this real-argument statement does not cover. The factor (-1)^d exp(i d (alpha+theta)) is constant on the sector and is not in this statement. The T001-102 theorem hasSum_sectorZ covers complex argument and includes the factor. T001-111 uses complex weight integrals a = y V u, b = y V / u with u = −exp(i(α+θ)), V = VT and y = iκ. The factor V comes from the centre integral for a translation-independent density. With independent lists and integrable weights, the product integral is a^n b^k before the two factorials. The unrestricted sum is exp(a+b), and the fixed-difference terms match zTerm and hasSum_sectorZ. No identification of the physical density is proved."
+    notes: "T001-102 (Lean): the instanton-gas double sum at fixed n - nbar = Delta n equals (-1)^{Delta n} exp(i Delta n (alpha + theta)) I_{Delta n}(2 y V) for all complex y (for i kappa) and V (for VT). The double sum is an input. T001-101: hasSum_poissonWeight proves that, for every real t and integer d, the sum of t^{n+nbar}/(n! nbar!) over n - nbar = d is I_d(2t). The paper has t = i kappa VT, which this real-argument statement does not cover. The factor (-1)^d exp(i d (alpha+theta)) is constant on the sector and is not in this statement. The T001-102 theorem hasSum_sectorZ covers complex argument and includes the factor. T001-111 uses complex weight integrals a = y V u, b = y V / u with u = −exp(i(α+θ)), V = VT and y = iκ. The factor V comes from the centre integral for a translation-independent density. With independent lists and integrable weights, the product integral is a^n b^k before the two factorials. The unrestricted sum is exp(a+b), and the fixed-difference terms match zTerm and hasSum_sectorZ. No identification of the physical density is proved. T001-126 sums the product-measure integrals without insertions at fixed difference to sectorZ, for a finite measure, integrable weights and the values of a and b above."
   - id: "Ai:2020ptm#EQ-04"
     kind: equation
     title: "Infinite-volume-first fermion correlator (lim_{N->infty} lim_{VT->infty})"
@@ -2057,12 +2081,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_110.singlet_to_frozen
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_110.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_110.susceptibility_lt_frozen
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.guarded_massless
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:50Z"
-    notes: "T001-110 uses T001-96 at f_pi > 0. For the aligned singlet in the massless-quark limit the mass squared is (2 N_f / f_pi²) times the frozen curvature 2 |λ| f_pi⁴, giving 12 |λ| f_pi² for three flavours. The printed 8 at L2165 repeats the error at L1655. See reports/audit-Ai-2020ptm.md for working-copy corrections at L2162 and L2165 and for the density and matching inputs. The pure-gauge identification is outside the static model."
+    notes: "T001-110 uses T001-96 at f_pi > 0. For the aligned singlet in the massless-quark limit the mass squared is (2 N_f / f_pi²) times the frozen curvature 2 |λ| f_pi⁴, giving 12 |λ| f_pi² for three flavours. The printed 8 at L2165 repeats the error at L1655. See reports/audit-Ai-2020ptm.md for working-copy corrections at L2162 and L2165 and for the density and matching inputs. The pure-gauge identification is outside the static model. T001-126 rewrites the relaxed-curvature formula of the static model without inverse masses. The rewritten formula takes the value zero at every coupling when a flavour is massless. It is identified with the second derivative of the energy only for positive f_pi, B_0 and masses. This does not concern the gauge-theory matching."
   - id: "Ai:2020ptm#EXT-01"
     kind: extension
     title: Three-flavour singlet curvature and diagonal vacuum stationarity
@@ -3106,12 +3132,36 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.offDiag_nonneg
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_99.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_99.offDiag_pos
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.guarded_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.denominator_eq_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.totalized_massless
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.guarded_tendsto_massless
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.strong_coupling_both
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.critical_exists_unique
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.branch_unique
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.critical_one_massless
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.two_massless_line
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.critical_not_global
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.theta_branch
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_126.slope_eq_zero
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:49Z"
-    notes: "T001-99 uses the static potential with the sign opposite to the non-kinetic terms of L1641. At a diagonal field with angles φ−α, along U exp(i t H) for a Hermitian H with zero diagonal, the determinant is constant. The first variation vanishes and the second is the sum over i<j of (a_i+a_j)|H_ij|², with a_i=B_0 f_pi² m_i cos φ_i. Angular differences already test these coefficients. This covers the static model only. For f_pi ≠ 0, the singlet mass squared at the massless aligned vacuum is 12 |λ| f_pi² (T001-96). See ANOM-001-15 for the L1655 correction. T001-110 takes f_pi, B_0 and all three masses positive. Write A_i = B_0 f_pi² m_i, C = 2 |λ| f_pi⁴ and q = ξ + Σα. The stationary branch through alignment gives strict local angular minima near zero. Its energy has slope zero and curvature C/(1+C Σ 1/A_i) at zero, including C = 0. This curvature tends to the reciprocal of Σ 1/A_i at strong coupling and to zero when one mass tends to zero from above at fixed coupling."
+    notes: "T001-99 uses the static potential with the sign opposite to the non-kinetic terms of L1641. At a diagonal field with angles φ−α, along U exp(i t H) for a Hermitian H with zero diagonal, the determinant is constant. The first variation vanishes and the second is the sum over i<j of (a_i+a_j)|H_ij|², with a_i=B_0 f_pi² m_i cos φ_i. Angular differences already test these coefficients. This covers the static model only. For f_pi ≠ 0, the singlet mass squared at the massless aligned vacuum is 12 |λ| f_pi² (T001-96). See ANOM-001-15 for the L1655 correction. T001-110 takes f_pi, B_0 and all three masses positive. Write A_i = B_0 f_pi² m_i, C = 2 |λ| f_pi⁴ and q = ξ + Σα. The stationary branch through alignment gives strict local angular minima near zero. Its energy has slope zero and curvature C/(1+C Σ 1/A_i) at zero, including C = 0. This curvature tends to the reciprocal of Σ 1/A_i at strong coupling and to zero when one mass tends to zero from above at fixed coupling. T001-126 writes the curvature as C p/(p + C s), with p = A₁A₂A₃ and s the sum of pairwise products, which equals the T001-110 formula when all A_i > 0. For A_i ≥ 0 and C ≥ 0 its denominator vanishes exactly when two coefficients vanish, or when C and one coefficient vanish. At any such input with a vanishing coefficient its value is zero and is the limit from nonnegative coefficients and C. The T001-110 formula with 0⁻¹ = 0 agrees there only at C = 0. For positive f_pi, B_0 and masses the strong-coupling limit is the same for λ → +∞ and λ → −∞. For A_i > 0, C ≥ 0 and q near zero there is exactly one stationary point with all |x_i| < π/8, and branches through zero that are continuous there coincide near q = 0. For |q| < π/8 this uniqueness persists with exactly one massless flavour if C > 0. With two massless flavours a line of stationary points passes through zero at q = 0. Uniqueness is not global. For positive f_pi, B_0 and masses, with fixed phases α and θ near −Σα, the energy along the branch has slope C sin(θ + Σα − Σx). At θ = −Σα the slope is zero and the curvature equals the susceptibility. Choosing phases with Σβ = −θ for each θ gives a constant energy. For A_i > 0, C > 0 and |q| < π/8 the slope at a stationary point with all |x_i| < π/8 vanishes only at q = 0."
   - id: "Ai:2020ptm#EQ-30"
     kind: equation
     title: Chiral EFT vacuum parametrization, stationarity equations, and N_f=2,3 solutions
