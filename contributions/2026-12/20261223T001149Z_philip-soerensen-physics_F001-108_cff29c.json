@@ -1,0 +1,35 @@
+{
+  "id": "20261223T001149Z_philip-soerensen-physics_F001-108_cff29c",
+  "task_id": "F001-108",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "literature",
+  "status": "complete",
+  "summary": "Corrected the Fourier multiplier in Ai:2024cnp#EQ-05. Acting on exp(−ip·(x−x′)), −γ·∂ₓ contributes +iγ·p to the numerator. The chiral mass term and the denominator p² + m² are unchanged. The linked Lean results establish the algebraic factorization and Euclidean anticommutation relations. The Fourier integral and Green function identity remain open, so the status stays partially_proved.\n\nPhilip used Codex interactively for this task.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 0,
+    "literature_items_extracted": 109,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 625,
+  "created_at": "2026-12-23T00:11:49Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "e25c3c515f6d0ab29188c88a79c98e2624be22f2b38442dd74040072e0b087eb",
+    "report_sha256": "4f5588357acb6ad675fd08c41e5e41070b364543614735ccab7271fc3198540a",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-23T00:05:45Z"
+  }
+}

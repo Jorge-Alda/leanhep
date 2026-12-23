@@ -416,7 +416,7 @@ items:
       \label{S0inst}
       S_{0}(x,x^{\prime})=(-\gamma_{\mu}\partial_\mu+m\, {\rm e}^{-{\rm i}\alpha \gamma^5})\int\frac{{\rm d}^4p}{(2\pi)^4}\, {\rm e}^{-{\rm i}p(x-x^{\prime})}\frac{1}{p^2+m^2}\,.
       \end{align}
-    mathematical_summary: The free kernel carries the chiral numerator m exp(−iαγ⁵) and scalar denominator p² + m².
+    mathematical_summary: For the phase exp(−ip·(x−x′)), the free kernel has Fourier multiplier (iγ·p + m exp(−iαγ⁵))/(p² + m²) where p² + m² ≠ 0.
     assumptions: []
     validity_limits:
       - "Ai:2024cnp#LIMIT-01"
