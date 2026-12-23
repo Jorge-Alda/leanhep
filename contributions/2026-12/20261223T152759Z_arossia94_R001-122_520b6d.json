@@ -1,0 +1,36 @@
+{
+  "id": "20261223T152759Z_arossia94_R001-122_520b6d",
+  "task_id": "R001-122",
+  "reviewed_task_id": "T001-122",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-122] Certified the finite-period rotor comparison in T001-122. For positive mass m and period β, the one-sided window integral of the periodic velocity modes retains 1/(8π²m) when the mode cutoff tends to infinity before the width tends to zero from above. Reversing these limits gives zero for every displacement and insertion time. At unit mass and period the limiting fixed-endpoint and periodic position covariances at the midpoint are 1/(16π²) and 1/(48π²), respectively.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-122.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_122.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 655,
+  "created_at": "2026-12-23T15:27:59Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "df433283426169a33c5337603f16530b0d8900b049ad94f733b64a65d2004cac",
+    "report_sha256": "192c4e604fc02bd5fcccb5ce878665b4cbce80935cdec773307de9b894b203c5",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-23T15:27:51Z"
+  }
+}

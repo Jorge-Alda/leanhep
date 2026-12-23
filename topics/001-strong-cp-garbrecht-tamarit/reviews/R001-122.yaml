@@ -1,0 +1,30 @@
+review_task_id: R001-122
+reviewed_task_id: T001-122
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Let A=1/(4π²m), C=(d/β)²/(4π²), B=−1/(4π²βm)+C, P_N the finite trigonometric kernel and Q_N the velocity-product sum including C. The finite first t derivative of P_N is the displayed sine/cosine sum and its u derivative is Q_N−C, for all real inputs with Lean division. D_N=1+2Σ_{j=1}^N cos(2πjx) is 1-periodic. For m,β>0, Q_N is β-periodic in t and diverges to positive infinity at every t−u=kβ with k integral. For all t,u,d it has no finite pointwise limit; divergence to infinity away from the contact lattice is not asserted. At every N its oriented integral over a full period is A+βB=d²/(4π²β), equivalently the set-integral model at atom zero over the centered closed interval. Two periods give twice this value and the empty length gives zero. The oriented primitive of D_N from zero to x tends to L(x)=floor(x)+halfSign(fract x), hence k at an integer k and floor(x)+1/2 otherwise. It equals halfSign on the open interval (−1,1). For arbitrary a,b the Q_N integral tends to A[L((b−u)/β)−L((a−u)/β)]+(b−a)B. For 0<w<β either one-sided width-w interval touching u gives A/2+wB. An endpoint in a closed Dirac set integral instead receives full mass. For a≤b the existence of an interval-integrable g with finite a.e. pointwise limit on restricted (a,b] and convergence of the integrals to its integral is equivalent to a=b, where the a.e. test is vacuous.
+  The finite sine kernel H_N vanishes for t=0,β if β>0. The cosine sum F_N(x)=Σ cos(2πjx)/j²/(2π²) is even. H_N=2Aβ[F_N((t/β−u/β)/2)−F_N((t/β+u/β)/2)] at every cutoff on all real inputs. For |x|≤1, F_N(x) tends to q(|x|), q(z)=(z²−z+1/6)/2. With m,β>0 and t,u in [0,β], their scaled coordinates are in [0,1] and H_N and P_N tend pointwise respectively to H=A(min(t,u)−tu/β) and P=Aβ q(|t/β−u/β|). For β>0, H=P−Aβq(t/β)−Aβq(u/β)+Aβq(0) algebraically on the whole line. The four-corner increment of min on ordered intervals is their overlap length. For both finite kernels the four-corner increment tends to A[overlap−(b−a)(d−c)/β] for intervals ordered inside [0,β]. Disjoint and zero-length intervals are included. The two pointwise kernel limits can differ in the interior.
+  For a β-periodic g with β>0 the integral of g(u+βx) from −1/2 to 1/2 equals the full-period integral divided by β for any start a, with no explicit integrability condition in the type. For C¹ real β-periodic f, m,β>0, the full-period integral of Q_N f tends to A f(u)+B∫f. Equality of the limit to the B-only integral is equivalent to f(u)=0. H_N is exactly the difference of P_N at period 2β at u and −u, for positive m,β and all t,u. Its mixed derivative is the sum of the two reflected Q_N terms with d=0. For a general K, C¹ in t at fixed u, with its t derivative differentiable in u and continuous mixed derivative in u at fixed t, the oriented iterated integral of the mixed derivative is the four-corner increment. Thus on ordered subintervals of [0,β] the double integrals of the mixed derivative of H_N and of Q_N with d=0 have the same overlap-minus-product limit. These are cutoff limits after integration. At N=0, the velocity expression is C while the mixed derivative is zero. At a contact, letting the cutoff tend to infinity before shrinking a one-sided window gives A/2. Shrinking at a fixed cutoff gives zero.
+stage1_sha256: 42050f2fc8bd1a2a2f304f68ae3a2e8b6fb23ea1a57806e9b7553ebe126f783b
+stage1_locked_at: "2026-12-23T15:23:20Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-23T15:23:22Z"
+edge_cases_tested: "Checked the ordered rectangles inside [0,β]² with zero drift, the periodic C¹ test class, and the distinction between half contact weight in a one-sided cutoff integral and full endpoint mass in the closed-set Dirac model. Checked the fixed endpoints against line 148 and the full-period normalization against EQ-02. At unit mass, period and displacement, the numerical cutoff grid through N=12 shows alternating values at half-period separation."
+summary: Certified the finite-period rotor comparison in T001-122. For positive mass m and period β, the one-sided window integral of the periodic velocity modes retains 1/(8π²m) when the mode cutoff tends to infinity before the width tends to zero from above. Reversing these limits gives zero for every displacement and insertion time. At unit mass and period the limiting fixed-endpoint and periodic position covariances at the midpoint are 1/(16π²) and 1/(48π²), respectively.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_122.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_122.shrink_at_fixed_cutoff
+  - LeanHEP.Topics.StrongCP.Audits.R001_122.iterated_window_limits
+  - LeanHEP.Topics.StrongCP.Audits.R001_122.midpoint_covariances
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-23T15:27:59Z"
