@@ -888,8 +888,9 @@ theorem ray_reverse (a : ℝ) (P : Polynomial ℂ) (c : ℂ) :
   refine integral_congr_ae (Eventually.of_forall fun t => ?_)
   simp only [ray, Complex.ofReal_neg, mul_neg, neg_mul]
 
-/-- Reflection agrees on the real axis with ordinary conjugation and preserves
-holomorphy for entire modes. In a spinor it acts entrywise with a transpose. -/
+/-- Reflection agrees with ordinary conjugation on real arguments.
+`packet_entire` proves holomorphy for scalar polynomial Gaussian packets
+and their reflections. -/
 def reflectMode (f : ℂ → ℂ) (z : ℂ) : ℂ := conj (f (conj z))
 
 def packet (a : ℝ) (P : Polynomial ℂ) (z : ℂ) :=
@@ -929,8 +930,9 @@ lemma root_unit {c : ℂ} (h : ‖c‖ = 1) : ‖root c‖ = 1 := by
 
 def transport (c : ℂ) (f : ℂ → ℂ) (t : ℂ) := root c * f (c*t)
 
-/-- L844. For |c| = 1, reflect the function on real time and then continue the result.
-Evaluation at a complex argument happens after the reflection. -/
+/-- L844 (eq:modes). For |c| = 1, reflect before substituting the complex
+argument. This identity holds for any function. The differentiability
+hypotheses for analytic transport are separate. -/
 theorem adjoint_discrete {c : ℂ} (h : ‖c‖ = 1) (f : ℂ → ℂ) (t : ℂ) :
     transport c (reflectMode f) t = c * reflectMode (transport c f) (c^2*t) := by
   have he : c * conj (root c) = root c := by
@@ -1359,6 +1361,9 @@ end FiniteModes
 
 section ModeKernels
 
+/- Each kernel identity carries the nonzero spectrum hypothesis needed
+to interpret the reciprocal weights. The algebra alone also works with
+Lean's totalized inverse, which erases the zero modes. -/
 variable {ι : Type*} [Fintype ι]
 
 /-- L876 at a pair of points, with p and q the mode and dual row values. -/
@@ -1368,7 +1373,8 @@ def modeKernel (d p q : ι → ℂ) : ℂ := ∑ i, (d i)⁻¹ * p i * q i
 weights belong to the measure in the second variable. -/
 theorem modeKernel_action {X : Type*} [Fintype X] (w : X → ℂ) (u q : ι → X → ℂ)
     (d : ι → ℂ) (l : ι → (X → ℂ) →ₗ[ℂ] ℂ)
-    (hl : ∀ i f, l i f = ∑ y, q i y * f y * w y) (f : X → ℂ) (x : X) :
+    (hl : ∀ i f, l i f = ∑ y, q i y * f y * w y) (f : X → ℂ) (x : X)
+    (_hd : ∀ i, d i ≠ 0) :
     modeSum u d l f x =
       ∑ y, modeKernel d (fun i => u i x) (fun i => q i y) * f y * w y := by
   simp only [modeSum, modeKernel, LinearMap.sum_apply, LinearMap.smulRight_apply,
@@ -1379,7 +1385,8 @@ theorem modeKernel_action {X : Type*} [Fintype X] (w : X → ℂ) (u q : ι → 
 /-- L829, L844 and L880. Relative to the Euclidean operator `D̸ᴱ + m exp(iαγ⁵)` the
 eigenvalue sign supplies the minus and the two principal roots supply c.
 With the pulled-back measure c dt the kernel itself thus carries only a minus. -/
-theorem modeKernel_pullback (d p q : ι → ℂ) (c : ℂ) :
+theorem modeKernel_pullback (d p q : ι → ℂ) (c : ℂ)
+    (_hd : ∀ i, d i ≠ 0) :
     modeKernel (fun i => -d i) (fun i => root c * p i) (fun i => root c * q i) =
       -c * modeKernel d p q := by
   unfold modeKernel
@@ -1390,7 +1397,8 @@ theorem modeKernel_pullback (d p q : ι → ℂ) (c : ℂ) :
 
 /-- At the level of weights only, the momentum Jacobian dκ = c⁻¹ dk
 cancels the time Jacobian. This does not deform any continuum integral. -/
-theorem modeKernel_momentum_weight (d p q : ι → ℂ) {c : ℂ} (hc : c ≠ 0) :
+theorem modeKernel_momentum_weight (d p q : ι → ℂ) {c : ℂ} (hc : c ≠ 0)
+    (_hd : ∀ i, d i ≠ 0) :
     modeKernel (fun i => -d i) p q = -c * (c⁻¹ * modeKernel d p q) := by
   simp [modeKernel, hc, ← mul_assoc, ← Finset.sum_neg_distrib]
 
@@ -1399,7 +1407,8 @@ open MeasureTheory
 /-- Kernel action on the time line for a finite sum. For each tested f the
 adjoint pairings must exist as Lebesgue integrals. -/
 theorem modeKernel_integral (u q : ι → ℝ → ℂ) (d : ι → ℂ) (f : ℝ → ℂ)
-    (hi : ∀ i, Integrable (fun y => q i y * f y)) (x : ℝ) :
+    (hi : ∀ i, Integrable (fun y => q i y * f y)) (x : ℝ)
+    (_hd : ∀ i, d i ≠ 0) :
     (∫ y : ℝ, modeKernel d (fun i => u i x) (fun i => q i y) * f y) =
       ∑ i, (d i)⁻¹ * u i x * (∫ y, q i y * f y) := by
   simp only [modeKernel, Finset.sum_mul, mul_assoc]
@@ -1472,9 +1481,8 @@ def adjoint_discrete_provenance : ProvenanceRecord where
     inspireKey := "Ai:2020ptm"
     arxivEprint := "2001.07152v5"
     file := "CPlimits.tex"
-    lineStart := 837
-    lineEnd := 845
-    latexLabel := some "eq:tildeproduct"
+    lineStart := 841
+    lineEnd := 844
   }
   signedBy := ⟨"philip-soerensen-physics", "GPT-6.3-Astra", .ultra⟩
 
