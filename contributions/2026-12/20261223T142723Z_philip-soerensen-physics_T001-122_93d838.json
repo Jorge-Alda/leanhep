@@ -1,0 +1,34 @@
+{
+  "id": "20261223T142723Z_philip-soerensen-physics_T001-122_93d838",
+  "task_id": "T001-122",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Compare fixed-endpoint and periodic rotor modes at positive mass and period\n\nLine 148 fixes both endpoints. On [0,β] the sine and periodic position sums have different limits. Their centered mixed derivatives agree after integration over rectangles and passage to the cutoff limit. The periodic velocity includes a separate drift square.\n\nFor any insertion the periodic sum gives the full-period integral of T001-32 at every cutoff. In the limit each contact endpoint of a positive-length window contributes half weight. Against a β-periodic C¹ test over any one period the periodic velocity cutoffs recover the contact term in the limit. No finite pointwise limit exists, so ordinary almost-everywhere interchange fails on every positive-length interval.\n\nPhilip used Codex for this contribution, with a blind mathematical review and independent prose verification.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_122.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 31,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 646,
+  "created_at": "2026-12-23T14:27:23Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "1df1eeb5935358dbb2d5d8e8cda6212172a106e3a1bbe563c380af7add0766e8",
+    "report_sha256": "a2f3300eed0ba15d9eb8381f017205ed42551d95ee7060bcb28ba6dd1afbea6e",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-23T14:15:39Z"
+  }
+}
