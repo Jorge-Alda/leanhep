@@ -219,6 +219,10 @@ items:
     validity_limits: []
     formalization_status: extracted
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.balanced_singular
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.balanced_examples
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.positive_real_swap
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
@@ -240,7 +244,7 @@ items:
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:09Z"
-    notes: "Assumes Euclidean gauge determinants are real and parity-even, and that chiral phases enter g_{Delta n} exclusively through the unpaired zero modes counted by Delta n. T001-109 establishes positivity and W ↦ Wᴴ symmetry for positive real masses in finite blocks. For nonzero real masses the product gains exp(i(b−a)Σα) relative to zero angles. With a general invertible complex flavour matrix M the phase modulo 2π is (b−a) arg det M. Singular M kills the determinant for unequal block sizes. The balanced formula reduces to the nonnegative Gram determinant. Identifying b−a with charge, including real gauge factors and matching the measure and weights across opposite sectors are additional inputs. No cluster law follows here."
+    notes: "Assumes Euclidean gauge determinants are real and parity-even, and that chiral phases enter g_{Delta n} exclusively through the unpaired zero modes counted by Delta n. T001-109 establishes positivity and W ↦ Wᴴ symmetry for positive real masses in finite blocks. For nonzero real masses the product gains exp(i(b−a)Σα) relative to zero angles. With a general invertible complex flavour matrix M the phase modulo 2π is (b−a) arg det M. Singular M kills the determinant for unequal block sizes. The balanced formula reduces to the nonnegative Gram determinant. Identifying b−a with charge, including real gauge factors and matching the measure and weights across opposite sectors are additional inputs. No cluster law follows here. T001-127. In the balanced finite block with singular M, the determinant equals the nonnegative paired Gram determinant. It vanishes exactly for singular W, and is strictly positive for invertible W. Both outcomes occur already at dimension one. This statement does not use a phase of det M."
   - id: "Ai:2020ptm#ASSUMP-07"
     kind: assumption
     title: "Zero-volume convolution idempotence and power-series ansatz gtilde_{Delta n}(Omega) = Omega^{|Delta n|} f_{|Delta n|}(Omega^2)"
@@ -656,6 +660,10 @@ items:
     validity_limits: []
     formalization_status: defined
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.positiveThetaBar
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.positiveThetaBar_spec
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.alphaBar
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
@@ -667,7 +675,7 @@ items:
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:31Z"
-    notes: "T001-109 defines the sum and product on Fin n. Identification of positive determinant-ratio moduli with the individual Θ values is separate."
+    notes: "T001-109 defines the sum and product on Fin n. Identification of positive determinant-ratio moduli with the individual Θ values is separate. T001-127. The guarded product requires Θ_j > 0 for each j and returns a positive real number, including one for the empty product. The finite ratio model at EQ-28 supplies such factors for positive masses."
   - id: "Ai:2020ptm#DEF-03"
     kind: definition
     title: Topological susceptibility chi_Omega and topological charge density q(x)
@@ -1304,7 +1312,7 @@ items:
         %%%%
         &\left.+ \,\mc_i(I_{{\Delta n}+1}(2\beta\Omega)+I_{{\Delta n}-1}(2\beta\Omega))\frac{\partial}{\partial (\mc_i\mc^*_i)}\, \beta(\mc_k \mc^*_k)\right)\,.
       \end{aligned}\end{align}
-    mathematical_summary: "Using int d^4x <psibar_i P_R psi_i>_{Delta n} = -dZ_{Delta n}/d(frak_m_i) and int d^4x <psibar_i P_L psi_i>_{Delta n} = -dZ_{Delta n}/d(frak_m_i^*) (complex mass frak_m_i = m_i exp(i alpha_i)) with I'_{Delta n}(z) = (1/2)(I_{Delta n+1}+I_{Delta n-1}) and Delta n I_{Delta n}(z) = -(z/2)(I_{Delta n+1}-I_{Delta n-1}), obtains (1/VT) int d^4x <psibar_i P_R psi_i>_{Delta n} = -exp(i Delta n (theta + alphabar)) [ -(beta/(2 frak_m_i))(I_{Delta n+1}(2 beta Omega) - I_{Delta n-1}(2 beta Omega)) + frak_m_i^* (I_{Delta n+1}(2 beta Omega) + I_{Delta n-1}(2 beta Omega)) d(beta)/d(frak_m_i frak_m_i^*) ], and analogously for P_L with +beta/(2 frak_m_i^*) and frak_m_i."
+    mathematical_summary: "Assume nonzero complex masses, Omega = VT > 0 and beta differentiable in the squared mass moduli. Using int d^4x <psibar_i P_R psi_i>_{Delta n} = -dZ_{Delta n}/d(frak_m_i) and int d^4x <psibar_i P_L psi_i>_{Delta n} = -dZ_{Delta n}/d(frak_m_i^*) (complex mass frak_m_i = m_i exp(i alpha_i)) with I'_{Delta n}(z) = (1/2)(I_{Delta n+1}+I_{Delta n-1}) and Delta n I_{Delta n}(z) = -(z/2)(I_{Delta n+1}-I_{Delta n-1}), the paper obtains (1/VT) int d^4x <psibar_i P_R psi_i>_{Delta n} = -exp(i Delta n (theta + alphabar)) [ -(beta/(2 frak_m_i))(I_{Delta n+1}(2 beta Omega) - I_{Delta n-1}(2 beta Omega)) + frak_m_i^* (I_{Delta n+1}(2 beta Omega) + I_{Delta n-1}(2 beta Omega)) d(beta)/d(frak_m_i frak_m_i^*) ], and analogously for P_L with +beta/(2 frak_m_i^*) and frak_m_i."
     assumptions:
       - "Ai:2020ptm#ASSUMP-05"
       - "Ai:2020ptm#ASSUMP-06"
@@ -1313,6 +1321,10 @@ items:
     validity_limits: []
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.order_mul
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.wirtinger_cutoff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_27.lean
         declaration: LeanHEP.Topics.StrongCP.AnalyticInsertion.sector_identity
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_27.lean
@@ -1353,6 +1365,9 @@ items:
       right one at the same θ. This covers the window quotient where ΩZ ≠ 0.
       The separate fixed-sector rearrangements in L1889–1897 and the physical
       identification of the derivatives with insertions remain outside these links.
+      T001-127. At z ≠ 0 with β differentiable at |z|², the finite right Wirtinger derivatives
+      converge as N tends to infinity at fixed real Ω. Two translates of the full generating
+      series and the order recurrence give the sum without dividing by β.
   - id: "Ai:2020ptm#EQ-13"
     kind: equation
     title: Infinite-volume-first spacetime-averaged chiral condensates
@@ -1381,6 +1396,36 @@ items:
       - "Ai:2020ptm#LIMIT-02"
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.nonpositive_denominator
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.left_negative_regular
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.left_negative_exceptional
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.left_negative_limit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.left_zero_singleton
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.left_zero_scale
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.left_zero_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.left_zero_limit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.partition_cutoff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.cutoff_denominator
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.right_cutoff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.left_cutoff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.right_cutoff_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.left_cutoff_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.insertion_commutation
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_27.lean
         declaration: LeanHEP.Topics.StrongCP.AnalyticInsertion.rightInsertion_limit_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_27.lean
@@ -1456,6 +1501,12 @@ items:
       At b = 0 the singleton gives zero and every N ≥ 2 gives the summed
       answer at positive volume, so the orders always agree. These results
       concern normalized Bessel sums only.
+      T001-127. For z ≠ 0 and β differentiable at |z|² the left volume limits above are
+      explicit for b < 0 and b = 0, including the shifted cancelling windows and the
+      singleton. At every fixed Ω > 0 the denominator ΩZ_N is eventually nonzero and both
+      normalized insertions tend to those computed from the full sum as N tends to infinity,
+      for every real b. Thus the agreement criteria above compare the two iterated limits of
+      the same finite quantities. They imply no joint limit assertion.
   - id: "Ai:2020ptm#EQ-14"
     kind: equation
     title: "Local subvolume expectation value after integrating out exterior volume Omega_2 -> infty"
@@ -2742,6 +2793,14 @@ items:
     validity_limits: []
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.log_deriv_grading
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.log_deriv_grading_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.log_deriv_quarter_turn
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.det_modulus_phase
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.det_clear
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
@@ -2781,7 +2840,7 @@ items:
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:32Z"
-    notes: "Blind math audit: eq:anomaly sign +2 is exact under Grassmann action S_E = +int psi^dag (slashed D^E + m e^{i alpha gamma^5}) psi with color+Dirac trace, unit-normalized modes, and UV/point-splitting regularization. General determinant for n_+ right and n_- left zero modes is (-m)^{n_+ + n_-} e^{i(n_+ - n_-) alpha} prod(m^2 + |lambda|^2), so for m > 0 the L748 phase holds whenever n_+ - n_- = eta = ±1, including extra opposite-chirality pairs. The single-mode product in L743 uses exactly one zero mode. L754 is the balanced case. T001-109 treats finite blocks with G negative on the a-dimensional side. For m nonzero the determinant of D plus the phased mass is det(m² I + WWᴴ) m^(b−a) exp(i(b−a)α). Negative m contributes (−1)^(a+b) relative to positive |m|. Negating the whole operator contributes another (−1)^(a+b). At m = 0 the determinant vanishes except for a = b = rank W, when it is |det W|². The two nullities a−rank W and b−rank W give grading trace b−a. Where invertible, the angular logarithmic derivative is i times the trace with the grading times the diagonal mass block. For invertible A the trace with bare G instead satisfies Re(z) tr(A⁻¹G) + i Im(z) tr(A⁻¹) = b−a for A = block W z. No local anomaly or regularized determinant is proved."
+    notes: "Blind math audit: eq:anomaly sign +2 is exact under Grassmann action S_E = +int psi^dag (slashed D^E + m e^{i alpha gamma^5}) psi with color+Dirac trace, unit-normalized modes, and UV/point-splitting regularization. General determinant for n_+ right and n_- left zero modes is (-m)^{n_+ + n_-} e^{i(n_+ - n_-) alpha} prod(m^2 + |lambda|^2), so for m > 0 the L748 phase holds whenever n_+ - n_- = eta = ±1, including extra opposite-chirality pairs. The single-mode product in L743 uses exactly one zero mode. L754 is the balanced case. T001-109 treats finite blocks with G negative on the a-dimensional side. For m nonzero the determinant of D plus the phased mass is det(m² I + WWᴴ) m^(b−a) exp(i(b−a)α). Negative m contributes (−1)^(a+b) relative to positive |m|. Negating the whole operator contributes another (−1)^(a+b). At m = 0 the determinant vanishes except for a = b = rank W, when it is |det W|². The two nullities a−rank W and b−rank W give grading trace b−a. Where invertible, the angular logarithmic derivative is i times the trace with the grading times the diagonal mass block. For invertible A the trace with bare G instead satisfies Re(z) tr(A⁻¹G) + i Im(z) tr(A⁻¹) = b−a for A = block W z. No local anomaly or regularized determinant is proved. T001-127. For A = block W (m exp(iα)) with det A ≠ 0, (∂α det A)/det A = i m cos(α) tr(A⁻¹G) − m sin(α) tr(A⁻¹). At m ≠ 0 the second term vanishes exactly for α in πℤ or tr(A⁻¹) = 0. The normalized phase is asserted only when the determinant is nonzero."
   - id: "Ai:2020ptm#EQ-25"
     kind: equation
     title: Squared Euclidean Dirac operator and continuum complex-mass eigenvalues
@@ -3031,6 +3090,8 @@ items:
     validity_limits: []
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.finite_ratio_product
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.det_ratio
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
@@ -3042,7 +3103,7 @@ items:
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:47Z"
-    notes: "The single-mode setting of EQ-24 suffices at m > 0. Extra paired zero modes preserve the same phase. T001-109 gives the finite Euclidean ratio with a balanced reference at positive mass. Its denominator is nonzero and the modulus is invariant under W ↦ Wᴴ. The sign and character follow for either imbalance ±1. The time continuation and cancellation of time dependence remain inputs."
+    notes: "The single-mode setting of EQ-24 suffices at m > 0. Extra paired zero modes preserve the same phase. T001-109 gives the finite Euclidean ratio with a balanced reference at positive mass. Its denominator is nonzero and the modulus is invariant under W ↦ Wᴴ. The sign and character follow for either imbalance ±1. The time continuation and cancellation of time dependence remain inputs. T001-127. For positive masses and a square reference block the finite ratios of the negated blocks have product (−1)^((a+b)n) exp(i(b−a)Σα) times the strictly positive product of their moduli, for n flavours. This is a finite Euclidean model."
   - id: "Ai:2020ptm#EQ-29"
     kind: equation
     title: Three-flavour chiral EFT meson matrix, Lagrangian, and chiral transformation
