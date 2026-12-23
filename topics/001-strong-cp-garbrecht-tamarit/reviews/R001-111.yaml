@@ -1,0 +1,26 @@
+review_task_id: R001-111
+reviewed_task_id: T001-111
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For finite μ with integrable complex w,wh,v,vg write a,b,P,Q for their integrals in the order w,v,wh,vg. On independent n- and k-fold centre products let W,U be products of w,v and H,G the additive h,g marks. The product integral of WU is a^n b^k; the marked integral of WU(c+H+G) is c a^n b^k + n P a^(n−1)b^k + k Q a^n b^(k−1). Empty products are one, empty insertion sums zero, natural subtraction truncates. The finite formulas factor pointwise and establish integrability under the named assumptions. Divide by n!k!. E_n(a)=a^n/n!, D_n(a)=n a^(n−1)/n!, D_0=0 and D_{n+1}=E_n; E and D each sum to exp(a). The unmarked double sum is exp(a+b) and the marked sum (c+P+Q)exp(a+b). For integer d=n−k the unmarked sum C_d gives marked sum c C_d+P C_{d−1}+Q C_{d+1}. With P=aJ and Q=bK the marked coefficient factors as the unmarked coefficient times c+nJ+kK; zero weights allowed. A constant m preserves ∫wh iff ∫w(h−m)=0 when w,wh are integrable; when ∫w≠0 the unique choice is ∫wh/∫w. For two counting atoms with w=h=(0,1), the unweighted mean gives 1/2 instead of 1 in the weighted integral. With q=−exp(i(α+θ)), a=yVq,b=yV/q, the unmarked fixed-d sum is q^d B_d(2yV) for all complex y,V, real angles. The ring-valued marked coefficient uses M_H(u,v)=u•(1−H)/2+v•(1+H)/2 for arbitrary H. Pointwise rescaling assumes V≠0, with total division for m=0. Its convergent fixed-d sum additionally assumes real m≠0 and continuous addition and complex scalar multiplication. It is q^d times [(Ay/m)•M_H(exp(iα)B_{d+1},exp(−iα)B_{d−1})+S B_d•1], all coefficients at 2yV and data supplied. For measurable labels c with each fiber μ-null, finitely many independent labels are injective almost everywhere, so excluding equal labels preserves the product integral for arbitrary complex F. This does not cover positive separation. For two independent unit-interval coordinates, the one-sided gap mass is (1−r)²/2 for 0≤r≤1, and for 0<r≤1 the two-sided retained mass is (1−r)² with difference from the full mass divided by two equal to −r+r²/2."
+stage1_sha256: d357147451617860a67df7b3c2a2c1559ac42e1edfbcf1420af6308a1bfa4345
+stage1_locked_at: "2026-12-22T23:52:33Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T23:52:34Z"
+edge_cases_tested: Empty lists contribute a unit product and a zero sum of insertions. The fixed-difference marked sums shift d to d−1 for a mark on the first list and d+1 on the second. The marked Bessel resummation assumes nonzero volume parameter V and nonzero mass m. The two-atom witness tests a vanishing denominator with a nonzero marked integral. The separation witness uses a positive radius, whereas removal of exact coincidences alone preserves the integral for independent centres with null label fibres under the stated measurability assumptions.
+summary: "For independent lists of centres with a finite measure, the sector sums assume integrability of each complex weight and its product with the insertion. When the total weight is nonzero, its weighted mean is the unique constant preserving the marked integral. On two counting atoms with weights (1, −1), the insertion (1, 0) has weighted integral one and every constant gives zero. For two independent uniform centres on [0,1], requiring separation at least 1/2 leaves mass 1/4 and changes the identical-pair contribution by −3/8 after division by 2!."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_111.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_111.cancelling_weights
+  - LeanHEP.Topics.StrongCP.Audits.R001_111.half_separation
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-23T00:00:26Z"

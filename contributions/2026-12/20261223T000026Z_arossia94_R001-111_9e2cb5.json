@@ -1,0 +1,36 @@
+{
+  "id": "20261223T000026Z_arossia94_R001-111_9e2cb5",
+  "task_id": "R001-111",
+  "reviewed_task_id": "T001-111",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-111] For independent lists of centres with a finite measure, the sector sums assume integrability of each complex weight and its product with the insertion. When the total weight is nonzero, its weighted mean is the unique constant preserving the marked integral. On two counting atoms with weights (1, −1), the insertion (1, 0) has weighted integral one and every constant gives zero. For two independent uniform centres on [0,1], requiring separation at least 1/2 leaves mass 1/4 and changes the identical-pair contribution by −3/8 after division by 2!.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-111.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_111.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 616,
+  "created_at": "2026-12-23T00:00:26Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "f7ca993c1748333c04d430a2dca907c7ae4239f26d34a4ea601ebddb1f918344",
+    "report_sha256": "6a46a6a76ad2f6f656271b338d3f78b231da362495b51771adcbc0504cf646a4",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T23:57:15Z"
+  }
+}
