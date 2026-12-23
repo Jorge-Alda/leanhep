@@ -1,0 +1,34 @@
+{
+  "id": "20261223T074744Z_arossia94_T001-121_ccdcae",
+  "task_id": "T001-121",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "On the permutation orbit of the identity in M₃(ℝ), exp(iφ) obeys the product law. On the difference of the two product configurations for (01) and (12), exp(iφ) equals i. Fix n ≥ 2. Every element of SU(n) is one commutator. Every abstract circle character of U(n) factors uniquely through the determinant, and its continuous characters are precisely the integer powers of the determinant. Both matrix groups are path connected. The mapping results cover all functions into SU(n), two-site U(n) and S₃, and characters induced by a nonzero integer-valued homomorphism.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_121.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 59,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 639,
+  "created_at": "2026-12-23T07:47:44Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "720a2e38b2bff2f8d0fc85bba7bd746a6f19f48129cf01b53e386c31ae4fd508",
+    "report_sha256": "a004d276b51a854bb1943eb6e5f7de1015207a207e357415657618ad0480f447",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-23T07:47:27Z"
+  }
+}
