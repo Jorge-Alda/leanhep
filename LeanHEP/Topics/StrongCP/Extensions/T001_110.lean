@@ -10,6 +10,7 @@ Ai:2025quf, clearingcomment.tex L184–189. We study a branch of strict
 local minima in the shifted angles. No gauge-theory matching is assumed.
 
 @philip-soerensen-physics | GPT-6.3-Astra | Ultra
+Massless boundary correction (F001-126): @arossia94 | gpt-6.2-astra | ultra
 -/
 
 open Filter Topology LeanHEP
@@ -18,7 +19,26 @@ open LeanHEP.Topics.StrongCP.Extensions.T001_96 LeanHEP.Topics.StrongCP.Extensio
 noncomputable section
 namespace LeanHEP.Topics.StrongCP.Extensions.T001_110
 
-def susceptibility (A : Fin 3 → ℝ) (C : ℝ) := C / (1 + C * ∑ i, (A i)⁻¹)
+/-- Relaxed susceptibility, extended by zero when a coefficient vanishes. -/
+def susceptibility (A : Fin 3 → ℝ) (C : ℝ) : ℝ :=
+  C * (A 0 * A 1 * A 2) /
+    (A 0 * A 1 * A 2 + C * (A 0 * A 1 + A 0 * A 2 + A 1 * A 2))
+
+/-- Reciprocal expression on the nonzero-coefficient domain. Direct evaluation at
+a vanishing coefficient uses Lean's convention `0⁻¹ = 0`. -/
+def inverseSusceptibility (A : Fin 3 → ℝ) (C : ℝ) : ℝ := C / (1 + C * ∑ i, (A i)⁻¹)
+
+/-- Clearing the three nonzero coefficients gives the public formula for any coupling. -/
+theorem susceptibility_eq_inverse {A : Fin 3 → ℝ} (C : ℝ) (ha : ∀ i, A i ≠ 0) :
+    susceptibility A C = inverseSusceptibility A C := by
+  have hd : A 0 * A 1 * A 2 + C * (A 0 * A 1 + A 0 * A 2 + A 1 * A 2) =
+      A 0 * A 1 * A 2 * (1 + C * ∑ i, (A i)⁻¹) := by
+    rw [Fin.sum_univ_three]
+    field_simp [ha 0, ha 1, ha 2]
+    ring
+  have ht := mul_ne_zero (mul_ne_zero (ha 0) (ha 1)) (ha 2)
+  rw [susceptibility, inverseSusceptibility, hd, mul_comm C, mul_div_mul_left _ _ ht]
+
 def coeff (f B : ℝ) (m : Fin 3 → ℝ) (i : Fin 3) := B * f^2 * m i
 def strength (f lam : ℝ) := 2 * |lam| * f^4
 
@@ -80,7 +100,8 @@ theorem branch_exists (A : Fin 3 → ℝ) (C : ℝ) (ha : ∀ i, 0 < A i) (hc : 
   · intro i
     have ht : HasDerivAt (v i) (C / A i) (r 0) := hr.symm ▸ hv' i
     have he : susceptibility A C / A i = C / A i * d⁻¹ := by
-      simp only [susceptibility, d, div_eq_mul_inv]
+      rw [susceptibility_eq_inverse C (fun j => (ha j).ne')]
+      simp only [inverseSusceptibility, d, div_eq_mul_inv]
       ring
     rw [he]
     exact ht.comp 0 hr'
@@ -156,7 +177,8 @@ theorem relaxed (A : Angles) (C : ℝ) (ha : ∀ i, 0 < A i) (hc : 0 ≤ C)
   convert h using 1
   simp only [Pi.sub_apply, hx, Pi.zero_apply, Finset.sum_const_zero, sub_zero, Real.cos_zero, one_mul,
     div_eq_mul_inv, ← Finset.mul_sum]
-  unfold susceptibility
+  rw [susceptibility_eq_inverse C (fun i => (ha i).ne')]
+  unfold inverseSusceptibility
   field_simp [hp.ne']
   ring
 
@@ -225,12 +247,14 @@ theorem cancelling_choice (E : ℝ → ℝ) (barα θ : ℝ) :
 
 theorem susceptibility_lt_frozen {A : Fin 3 → ℝ} {C : ℝ} (ha : ∀ i, 0 < A i) (hc : 0 < C) :
     0 < susceptibility A C ∧ susceptibility A C < C := by
+  rw [susceptibility_eq_inverse C (fun i => (ha i).ne')]
   have hs : 0 < ∑ i, (A i)⁻¹ := Finset.sum_pos (fun i _ => inv_pos.mpr (ha i)) Finset.univ_nonempty
   have hd : 1 < 1 + C * ∑ i, (A i)⁻¹ := lt_add_of_pos_right _ (mul_pos hc hs)
   exact ⟨div_pos hc (zero_lt_one.trans hd), div_lt_self hc hd⟩
 
 theorem susceptibility_bounds {A : Fin 3 → ℝ} {C : ℝ} (ha : ∀ i, 0 < A i) (hc : 0 ≤ C)
     (i : Fin 3) : 0 ≤ susceptibility A C ∧ susceptibility A C ≤ A i := by
+  rw [susceptibility_eq_inverse C (fun j => (ha j).ne')]
   have h := Finset.single_le_sum (f := fun j => (A j)⁻¹)
     (fun j _ => (inv_pos.mpr (ha j)).le) (Finset.mem_univ i)
   have hs := le_trans (inv_pos.mpr (ha i)).le h
@@ -255,6 +279,8 @@ theorem strong_coupling {f B : ℝ} {m : Fin 3 → ℝ}
   rw [zero_add] at hh
   refine hh.congr' ?_
   filter_upwards [hc.eventually (eventually_gt_atTop 0)] with lam h
+  rw [susceptibility_eq_inverse (A := coeff f B m) _ (fun i =>
+    (mul_pos (mul_pos hB (pow_pos hf 2)) (hm i)).ne')]
   change ((strength f lam)⁻¹ + S)⁻¹ = strength f lam / (1 + strength f lam * S)
   rw [← one_div, div_eq_div_iff (by positivity) (by positivity)]
   rw [one_mul, mul_add, mul_inv_cancel₀ h.ne']
@@ -299,6 +325,20 @@ theorem singlet_to_frozen {f : ℝ} (hf : 0 < f) (lam : ℝ) :
   rw [T001_96.singletPotential_second_deriv_zero hf.ne', frozen_curvature, strength]
   field_simp
   ring
+
+def susceptibility_eq_inverse_provenance : ProvenanceRecord where
+  registryId := "Ai:2020ptm#EQ-29"
+  leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_110.susceptibility_eq_inverse"
+  kind := .extension
+  source := {
+    inspireKey := "Ai:2020ptm"
+    arxivEprint := "2001.07152v5"
+    file := "CPlimits.tex"
+    lineStart := 1630
+    lineEnd := 1648
+    latexLabel := some "chiral:trafo:EFT"
+  }
+  signedBy := ⟨"arossia94", "gpt-6.2-astra", .ultra⟩
 
 def shifted_eq_provenance : ProvenanceRecord where
   registryId := "Ai:2020ptm#EQ-29"

@@ -7,10 +7,13 @@ namespace LeanHEP.Topics.StrongCP.Audits.R001_126
 open Filter Topology
 open Extensions.T001_102 Extensions.T001_110 Extensions.T001_126
 
-/-- Two massless flavours distinguish the original and guarded public expressions. -/
+/-- At A = (0,0,1) and C = 1 the public susceptibility and its guarded form vanish.
+The historical reciprocal expression gives one half. -/
 theorem massless_corner :
-    susceptibility ![0, 0, 1] 1 = (1 / 2 : ℝ) ∧ guarded ![0, 0, 1] 1 = 0 := by
-  norm_num [susceptibility, Fin.sum_univ_three, guarded, triple, pairs]
+    inverseSusceptibility ![0, 0, 1] 1 = (1 / 2 : ℝ) ∧
+    susceptibility ![0, 0, 1] 1 = 0 ∧ guarded ![0, 0, 1] 1 = 0 := by
+  have h : susceptibility ![0, 0, 1] 1 = 0 := by norm_num [susceptibility]
+  exact ⟨by norm_num [inverseSusceptibility, Fin.sum_univ_three], h, h⟩
 
 /-- At fixed coupling, the positive path through the same corner gives zero. -/
 theorem positive_corner_limit :

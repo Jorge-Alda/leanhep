@@ -1,3 +1,4 @@
+import Mathlib.RingTheory.Idempotents
 import LeanHEP.Topics.StrongCP.Extensions.T001_110
 import LeanHEP.Topics.StrongCP.Extensions.T001_111
 
@@ -19,6 +20,8 @@ and T001-111.
 The one-body weights, their integrals and the static potential are inputs.
 
 @Jorge-Alda | claude-opus-5-6 | medium
+
+F001-126. @arossia94 | gpt-6.2-astra | ultra
 -/
 
 open Filter Topology LeanHEP
@@ -38,19 +41,10 @@ def pairs (A : Angles) : ℝ := A 0 * A 1 + A 0 * A 2 + A 1 * A 2
 
 /-- Susceptibility without inverses of the individual coefficients. The quotient itself is
 totalized where its denominator vanishes, see `denominator_eq_zero_iff`. -/
-def guarded (A : Angles) (C : ℝ) : ℝ := C * triple A / (triple A + C * pairs A)
+def guarded (A : Angles) (C : ℝ) : ℝ := susceptibility A C
 
-theorem guarded_eq {A : Angles} (C : ℝ) (ha : ∀ i, 0 < A i) :
-    guarded A C = susceptibility A C := by
-  have h0 := (ha 0).ne'
-  have h1 := (ha 1).ne'
-  have h2 := (ha 2).ne'
-  have e : triple A + C * pairs A = triple A * (1 + C * ∑ i, (A i)⁻¹) := by
-    simp only [Fin.sum_univ_three, triple, pairs]
-    field_simp
-    ring
-  have ht : triple A ≠ 0 := mul_ne_zero (mul_ne_zero h0 h1) h2
-  rw [guarded, susceptibility, e, mul_comm C, mul_div_mul_left _ _ ht]
+theorem guarded_eq {A : Angles} (C : ℝ) (_ha : ∀ i, 0 < A i) :
+    guarded A C = susceptibility A C := rfl
 
 /-- For nonnegative input the denominator vanishes exactly when two coefficients vanish,
 or when `C` and one coefficient vanish. -/
@@ -97,7 +91,9 @@ theorem guarded_bounds {A : Angles} {C : ℝ} (ha : ∀ i, 0 ≤ A i) (hc : 0 �
   have h2 := ha 2
   have ht : 0 ≤ triple A := by unfold triple; positivity
   have hp : 0 ≤ pairs A := by unfold pairs; positivity
-  refine ⟨by unfold guarded; positivity, div_le_of_le_mul₀ (by positivity) (ha i) ?_⟩
+  change 0 ≤ C * triple A / (triple A + C * pairs A) ∧
+    C * triple A / (triple A + C * pairs A) ≤ A i
+  refine ⟨by positivity, div_le_of_le_mul₀ (by positivity) (ha i) ?_⟩
   have key : triple A ≤ A i * pairs A := by
     have h01 := mul_nonneg h0 h1
     have h02 := mul_nonneg h0 h2
@@ -111,16 +107,17 @@ theorem guarded_bounds {A : Angles} {C : ℝ} (ha : ∀ i, 0 ≤ A i) (hc : 0 �
 
 theorem guarded_massless {A : Angles} (C : ℝ) {i : Fin 3} (hi : A i = 0) : guarded A C = 0 := by
   have ht : triple A = 0 := by fin_cases i <;> simp_all [triple]
-  rw [guarded, ht, mul_zero, zero_div]
+  change C * triple A / (triple A + C * pairs A) = 0
+  rw [ht, mul_zero, zero_div]
 
-/-- With `0⁻¹ = 0` the formula of T001-110 drops a massless flavour. For nonnegative
+/-- With `0⁻¹ = 0` the reciprocal expression drops a massless flavour. For nonnegative
 input with a massless flavour it agrees with `guarded` only at `C = 0`. -/
 theorem totalized_massless {A : Angles} {C : ℝ} (ha : ∀ i, 0 ≤ A i) (hc : 0 ≤ C) {i : Fin 3}
-    (hi : A i = 0) : susceptibility A C = guarded A C ↔ C = 0 := by
+    (hi : A i = 0) : inverseSusceptibility A C = guarded A C ↔ C = 0 := by
   have hd : 0 < 1 + C * ∑ j, (A j)⁻¹ :=
     add_pos_of_pos_of_nonneg one_pos
       (mul_nonneg hc (Finset.sum_nonneg fun j _ => inv_nonneg.mpr (ha j)))
-  rw [guarded_massless C hi, susceptibility, div_eq_zero_iff, or_iff_left hd.ne']
+  rw [guarded_massless C hi, inverseSusceptibility, div_eq_zero_iff, or_iff_left hd.ne']
 
 /-- At any point with a vanishing coefficient, `guarded` tends to its value zero as the
 coefficients and `C` jointly approach the point through nonnegative values. -/
@@ -138,15 +135,15 @@ theorem guarded_tendsto_massless (A₀ : Angles) (C₀ : ℝ) {i : Fin 3} (hi : 
   · exact (guarded_bounds hp.1 hp.2 i).1
   · exact (guarded_bounds hp.1 hp.2 i).2
 
-/-- At a point with a vanishing coefficient, the formula of T001-110 has the same limit zero
+/-- At a point with a vanishing coefficient, the reciprocal expression has the same limit zero
 when approached through positive coefficients and `C ≥ 0`. -/
 theorem totalized_tendsto_massless (A₀ : Angles) (C₀ : ℝ) {i : Fin 3} (hi : A₀ i = 0) :
-    Tendsto (fun p : Angles × ℝ => susceptibility p.1 p.2)
+    Tendsto (fun p : Angles × ℝ => inverseSusceptibility p.1 p.2)
       (𝓝[{p | (∀ j, 0 < p.1 j) ∧ 0 ≤ p.2}] (A₀, C₀)) (𝓝 0) := by
   refine ((guarded_tendsto_massless A₀ C₀ hi).mono_left (nhdsWithin_mono _ ?_)).congr' ?_
   · exact fun p hp => ⟨fun j => (hp.1 j).le, hp.2⟩
   · filter_upwards [self_mem_nhdsWithin] with p hp
-    exact guarded_eq p.2 hp.1
+    exact susceptibility_eq_inverse p.2 fun i => (hp.1 i).ne'
 
 theorem coeff_pos {f B : ℝ} {m : Angles} (hf : 0 < f) (hB : 0 < B) (hm : ∀ i, 0 < m i)
     (i : Fin 3) : 0 < coeff f B m i := mul_pos (mul_pos hB (pow_pos hf _)) (hm i)
@@ -482,9 +479,35 @@ theorem count_partition (y V : ℂ) (α θ : ℝ) (hw : Integrable w μ) (hv : I
   simpa only [mul_zero, integral_zero, insertTerm, one_mul, zero_mul, add_zero] using
     pair_bessel y V α θ d
 
-/-- For a finite measure and integrable `w`, `v`, `w h` and `v g`, the left and right
-projections of the product-measure integrals at fixed difference sum to `sectorCorr`. The values
-of the four one-body integrals are inputs, with `V ≠ 0` and `m ≠ 0`. -/
+/-- The two coefficients in the fixed-difference sum form a complete orthogonal family precisely when
+the grading squares to the identity (Ai:2020ptm, CPlimits.tex L1132–1151). -/
+theorem chiral_coefficients_iff {R : Type*} [Ring R] [Algebra ℂ R] (g5 : R) :
+    CompleteOrthogonalIdempotents ![projL g5, projR g5] ↔ g5 * g5 = 1 := by
+  constructor
+  · intro h
+    have hLR : projL g5 * projR g5 = 0 := h.ortho (show (0 : Fin 2) ≠ 1 by decide)
+    have hz : (1 - g5) * (1 + g5) = 0 := by
+      calc
+        (1 - g5) * (1 + g5) = (4 : ℂ) • (projL g5 * projR g5) := by
+          rw [projL, projR, smul_mul_smul_comm, smul_smul]
+          norm_num
+        _ = 0 := by rw [hLR, smul_zero]
+    calc
+      g5 * g5 = 1 - (1 - g5) * (1 + g5) := by noncomm_ring
+      _ = 1 := by rw [hz, sub_zero]
+  · intro hg
+    apply CompleteOrthogonalIdempotents.iff_ortho_complete.mpr
+    refine ⟨?_, by simpa [Fin.sum_univ_two] using projL_add_projR g5⟩
+    intro i j hij
+    fin_cases i <;> fin_cases j
+    · exact (hij rfl).elim
+    · exact projL_mul_projR hg
+    · exact projR_mul_projL hg
+    · exact (hij rfl).elim
+
+/-- For a finite measure, the two weighted integrals at fixed count difference combine
+linearly to give `sectorCorr` for any `g5`. The four integrals are prescribed and their
+integrands are integrable, with nonzero volume and mass. -/
 theorem count_bessel {R : Type*} [Ring R] [Algebra ℂ R] [TopologicalSpace R] [ContinuousAdd R]
     [ContinuousSMul ℂ R] (g5 : R) (H S y : ℂ) {V : ℂ} (hV : V ≠ 0) {m : ℝ} (hm : m ≠ 0)
     (α θ : ℝ) (hw : Integrable w μ) (hwh : Integrable (fun y => w y * h y) μ)
@@ -501,6 +524,25 @@ theorem count_bessel {R : Type*} [Ring R] [Algebra ℂ R] [TopologicalSpace R] [
   have e := marked_bessel g5 H S y hV hm α θ d
   rw [countIntegral_eq hw (z w) hv hvg, countIntegral_eq hw hwh hv (z v), ea, eb, eP, eQ]
   simpa only [mul_zero, integral_zero, projections] using e
+
+/-- For an involutive grading the two coefficients are complementary idempotents. On a
+finite measure, with nonzero volume and mass and the four integrable one-body terms having
+the prescribed moments, the count sum at each fixed difference gives `sectorCorr`
+(Ai:2020ptm, CPlimits.tex L1132–1151). -/
+theorem count_bessel_projectors {R : Type*} [Ring R] [Algebra ℂ R] [TopologicalSpace R] [ContinuousAdd R]
+    [ContinuousSMul ℂ R] (g5 : R) (hg : g5 * g5 = 1) (H S y : ℂ) {V : ℂ} (hV : V ≠ 0) {m : ℝ} (hm : m ≠ 0)
+    (α θ : ℝ) (hw : Integrable w μ) (hwh : Integrable (fun y => w y * h y) μ)
+    (hv : Integrable v μ) (hvg : Integrable (fun y => v y * g y) μ)
+    (ea : (∫ y, w y ∂μ) = y * V * twist α θ) (eb : (∫ y, v y ∂μ) = y * V * (twist α θ)⁻¹)
+    (eP : (∫ y, w y * h y ∂μ) =
+      y * V * twist α θ * (H / V / (m * Complex.exp (Complex.I * α))))
+    (eQ : (∫ y, v y * g y ∂μ) =
+      y * V * (twist α θ)⁻¹ * (H / V / (m * Complex.exp (-(Complex.I * α))))) (d : ℤ) :
+    CompleteOrthogonalIdempotents ![projL g5, projR g5] ∧
+    HasSum (fun k => T001_102.chi g5 (countIntegral μ w (fun _ => 0) v g S (instantonPair d k))
+      (countIntegral μ w h v (fun _ => 0) S (instantonPair d k)))
+      (T001_102.sectorCorr g5 H S y V m α θ d) :=
+  ⟨(chiral_coefficients_iff g5).2 hg, count_bessel g5 H S y hV hm α θ hw hwh hv hvg ea eb eP eQ d⟩
 
 /-- The comparison with `corrTerm` at each pair of counts, stated for nonzero mass and volume.
 The lemma of T001-111 has no mass hypothesis, although both sides divide by `m`. -/
@@ -922,6 +964,34 @@ def count_bessel_provenance : ProvenanceRecord where
     latexLabel := some "correlation:sum"
   }
   signedBy := ⟨"Jorge-Alda", "claude-opus-5-6", .medium⟩
+
+def chiral_coefficients_iff_provenance : ProvenanceRecord where
+  registryId := "Ai:2020ptm#EQ-02"
+  leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_126.chiral_coefficients_iff"
+  kind := .extension
+  source := {
+    inspireKey := "Ai:2020ptm"
+    arxivEprint := "2001.07152v5"
+    file := "CPlimits.tex"
+    lineStart := 1132
+    lineEnd := 1151
+    latexLabel := some "correlation:sum"
+  }
+  signedBy := ⟨"arossia94", "gpt-6.2-astra", .ultra⟩
+
+def count_bessel_projectors_provenance : ProvenanceRecord where
+  registryId := "Ai:2020ptm#EQ-02"
+  leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_126.count_bessel_projectors"
+  kind := .extension
+  source := {
+    inspireKey := "Ai:2020ptm"
+    arxivEprint := "2001.07152v5"
+    file := "CPlimits.tex"
+    lineStart := 1132
+    lineEnd := 1151
+    latexLabel := some "correlation:sum"
+  }
+  signedBy := ⟨"arossia94", "gpt-6.2-astra", .ultra⟩
 
 def projections_corrTerm_guarded_provenance : ProvenanceRecord where
   registryId := "Ai:2020ptm#EQ-02"

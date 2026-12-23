@@ -27,8 +27,8 @@ We verify concrete non-vacuous instances and boundary behavior across T001-110:
 3. Boundary and Lean `0⁻¹ = 0` checks:
    at `lam = 0` (`C = 0`), `susceptibility` vanishes; for `f = 1, B = 1, lam = 1, m = ![1, 2, 6]`
    with coordinate `0` updated to `t`, `vanishing_mass` gives the right-hand limit `0` along
-   `𝓝[>] 0`, whereas direct evaluation at `t = 0` returns `6 / 7 ≠ 0` via `0⁻¹ = 0` (confirming
-   why `vanishing_mass` uses `𝓝[>] 0` and why `A i > 0` is essential).
+   `𝓝[>] 0`. At the endpoint the public susceptibility equals zero. The original reciprocal
+   expression, retained as `inverseSusceptibility`, gives `6 / 7` since `0⁻¹ = 0`.
 -/
 
 namespace LeanHEP.Topics.StrongCP.Audits.R001_110
@@ -64,8 +64,7 @@ theorem witness_aligned_branch_concrete :
   have hm : ∀ i : Fin 3, 0 < m i := by
     intro i; fin_cases i <;> norm_num [m]
   have hsusc : susceptibility (coeff 1 1 m) (strength 1 1) = 6 / 13 := by
-    simp [susceptibility, coeff, strength, m, Fin.sum_univ_three]
-    norm_num
+    norm_num [susceptibility, coeff, strength, m]
   have hstrong_val : (∑ i : Fin 3, (coeff 1 1 m i)⁻¹)⁻¹ = 3 / 5 := by
     simp [coeff, m, Fin.sum_univ_three]
     norm_num
@@ -94,14 +93,15 @@ theorem witness_singlet_to_frozen :
 
 /-- Boundary and Lean `0⁻¹ = 0` checks at `f = 1, B = 1, m = ![1, 2, 6]`:
 1. At `lam = 0`, `susceptibility` vanishes.
-2. Along `t → 0⁺` (`𝓝[>] 0`) at `lam = 1`, `vanishing_mass` gives limit `0`, whereas direct
-   evaluation at `t = 0` yields the nonzero junk value `6 / 7` because `0⁻¹ = 0` in Lean. -/
+2. At `lam = 1`, the right-hand limit and the public endpoint value are zero.
+   The reciprocal expression gives `6 / 7` at that endpoint. -/
 theorem witness_degenerate_boundaries_and_junk_inv :
     let m : Angles := ![1, 2, 6]
     susceptibility (coeff 1 1 m) (strength 1 0) = 0 ∧
     Tendsto (fun t => susceptibility (coeff 1 1 (Function.update m 0 t)) (strength 1 1))
       (𝓝[>] (0 : ℝ)) (𝓝 0) ∧
-    susceptibility (coeff 1 1 (Function.update m 0 0)) (strength 1 1) = 6 / 7 := by
+    susceptibility (coeff 1 1 (Function.update m 0 0)) (strength 1 1) = 0 ∧
+    inverseSusceptibility (coeff 1 1 (Function.update m 0 0)) (strength 1 1) = 6 / 7 := by
   intro m
   have hm : ∀ j : Fin 3, j ≠ 0 → 0 < m j := by
     intro j hj
@@ -109,9 +109,10 @@ theorem witness_degenerate_boundaries_and_junk_inv :
     · exact absurd rfl hj
     · norm_num [m]
     · norm_num [m]
-  refine ⟨?_, vanishing_mass 1 0 m one_pos one_pos hm, ?_⟩
+  refine ⟨?_, vanishing_mass 1 0 m one_pos one_pos hm, ?_, ?_⟩
   · simp [susceptibility, strength]
-  · simp [susceptibility, coeff, strength, m, Fin.sum_univ_three]
+  · simp [susceptibility, coeff]
+  · simp [inverseSusceptibility, coeff, strength, m, Fin.sum_univ_three]
     norm_num
 
 end
