@@ -462,6 +462,22 @@ items:
     validity_limits: []
     formalization_status: extracted
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.indexCost_comparison
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.indexCost_inside_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.indexCost_outside_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.indexCost_proportional_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.indexCost_implies_direct
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.cubic_outer
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.cubic_scale_comparison
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.cubic_ratios
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_98.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_98.besselTail_threshold
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_93.lean
@@ -496,11 +512,17 @@ items:
       For fixed a,d one may use M growing more slowly than √b. For a growing to
       infinity and M/a approaching a positive constant, M > |d| reduces the
       last condition to M²/b → 0, hence a²/b → 0. For M ≤ |d| use d²/b → 0.
-      At a = 1, d = 0 and shift 1 the exact ratio minus the flattened ratio has
+      At a = 1, d = 0 and a single shift 1 with B = c = 1 the exact ratio minus the flattened ratio has
       a strictly positive limit as b grows through integers, for every fixed M.
       For d = 2(n+1)² and b = (n+1)³ the condition b/|d| → ∞ holds, yet
       I_d(2b)/I₀(2b) → 0 at k = 0. This failure concerns the individual
       factor. The full ratio can still converge by the addition formula.
+      T001-129. For positive a, b and M → ∞ the window condition (|d|+M)²/b → 0 implies the
+      direct conditions X = a+b → ∞ and |d|/X → 0. The converse fails for d = 2(n+1)², b =
+      (n+1)³ at fixed a. Even there the two truncated quotients converge to one another for
+      any sequence of cutoffs and to the exact quotient for growing cutoffs. The window
+      condition reduces to M²/b → 0 if M > |d| eventually, equivalently a²/b → 0 if also M/a →
+      A > 0. If M ≤ |d| eventually it reduces to d²/b → 0.
   - id: "Ai:2020ptm#LIMIT-05"
     kind: validity_limit
     title: Global topological susceptibility vs. IR-regulated finite-subvolume susceptibility
@@ -571,7 +593,7 @@ items:
     validity_limits: []
     formalization_status: extracted
     notes: >-
-      In the T001-103 gas take κ > 0 and h = θ − θ₀. The flavour sign cancels
+      In the T001-103 gas take κ > 0 and h = θ̄ − θ₀ with the mass-shifted angle θ̄. The flavour sign cancels
       at θ₀. Summing all sectors at Ω > 0 gives 2iκ sin h and reference
       susceptibility 2κ. The error is at most κ|h|³/3 independently of Ω.
       At fixed Ω > 0 the symmetric sums over |j| ≤ N have a common neighborhood
@@ -588,10 +610,52 @@ items:
       explanation in a specific model. Analyticity is neither assumed nor
       established as necessary. The subvolume inference remains outside the proof.
       For a working copy, qualify CPlimits.tex L2228 in this model with
-      \(h=\theta-\theta_0,\ \langle\Delta n\rangle/\Omega=2i\kappa\sin h\)
+      \(h=\bar\theta-\theta_0,\ \langle\Delta n\rangle/\Omega=2i\kappa\sin h\)
       after summing first. After taking volume first, the shrinking exceptional
       angles \(h_N=2\pi/(2N+1)\) preclude a uniform linear expansion.
+      T001-129. In the symmetric model the sum-first mean 2iκ sin h is real analytic for every
+      real κ. At h = 0 the raw second moment per volume gives 2κ in this order and zero in the
+      reverse order. The volume-first mean extends by zero from its domain. For κ ≠ 0 every
+      nonempty open interval contains a missing limit. For κ > 0 each fixed cutoff N admits a zero-free
+      neighborhood of h = 0 uniform in Ω > 0. Yet for every N ≥ 1 and all sufficiently large Ω
+      a denominator zero occurs in (0, 3π/(2N+1)), excluding a common neighborhood. With N = 1
+      the numerator can be nonzero at an interior zero. For κ < 0 even h = 0 can give 0/0 at
+      positive volume.
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.signed_fixed_limits
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.raw_signed_volume_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.signed_reference_volume
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.signed_cutoff_coefficient
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.signed_cutoff_response
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.fixed_cutoff_zero_free
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.finite_cutoff_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.finite_cutoff_zero_near
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.three_terms_zero_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.negative_scale_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.three_terms_nonzero_numerator
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.endpoint_numerator_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.mean_cutoff_analytic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.mean_volume_extension
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.mean_volume_gap
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.mean_volume_neighborhood_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.mean_volume_analytic_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_118.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_118.reference_weights
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_118.lean
@@ -1745,6 +1809,32 @@ items:
       - "Ai:2020ptm#LIMIT-04"
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.flat_mass_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.flat_approx_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.flat_error_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.no_relative_error_at_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.centred
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.centred_sub_flat
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.window_difference
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.fixed_window_error
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.singleton_bias
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.window_bias_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.persistent_shift
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.growing_window_error
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.growing_interior
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_98.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_98.isGreatest_index_error
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_98.lean
@@ -1809,6 +1899,15 @@ items:
       At c = 1, shifts (−1,1) and coefficients (1,−1), the flattened quotient
       is zero at every cutoff while the exact ratio is d/(a+b).
       This precludes an error proportional to |C| alone for d ≠ 0.
+      T001-129. For fixed finite coefficients and integer shifts, write F for the flattened
+      window quotient, R for the retained one and Q for the full ratio. At fixed a > 0, b > 0
+      tending to infinity and |d|/b → 0, F − R tends to zero for arbitrary cutoffs. For M → ∞
+      also F − Q tends to zero. At fixed M the limiting absolute error against Q is |F − C|,
+      positive for the single unit shift with B = c = 1 even at d = 0 and M > 0. If a → ∞ at
+      fixed M both windows tend to C for any d and b > 0. More generally M → ∞ and a/(M+1)² →
+      0 suffice for F → C with a > 0. Add b > 0, a+b → ∞ and |d|/(a+b) → 0 to compare with Q.
+      The opposite shifts at C = 0 above exclude even a finite multiplicative bound on |F − Q|
+      proportional to |C|.
   - id: "Ai:2020ptm#EQ-18"
     kind: equation
     title: "Finite-subvolume topological susceptibility chi_{Omega_1} = 2 kappa"
