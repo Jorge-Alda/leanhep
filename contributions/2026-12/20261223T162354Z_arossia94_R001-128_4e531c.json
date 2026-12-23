@@ -1,0 +1,36 @@
+{
+  "id": "20261223T162354Z_arossia94_R001-128_4e531c",
+  "task_id": "R001-128",
+  "reviewed_task_id": "T001-128",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-128] Certified the circle-capture and finite-coupling results in their stated regimes. At unit intensity on a circle of length four with a window of length two, the normalized expression 2κ∫p²/l is 4/3 for a box of width two. For a box of width four it is 1 on the circle and 5/6 on the line. In the reduced two-angle potential with (a,b,c) = (12,15,20), a global minimizer at π attains an error of 12 against the large-coupling expression. At π−e every global minimizer has error at least 6 for 0 < e ≤ 3/40.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-128.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_128.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 676,
+  "created_at": "2026-12-23T16:23:54Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "850ffff80003cdbcfa40a242c4beeb885df7845e0309cf7c5461e9af219ad2f1",
+    "report_sha256": "4fe8c0f6313849b4f64f9c45c8ca09510fbe5efe769be2057fa35b64c7087622",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-23T16:23:47Z"
+  }
+}

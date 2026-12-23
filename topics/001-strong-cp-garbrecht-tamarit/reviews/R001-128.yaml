@@ -1,0 +1,26 @@
+review_task_id: R001-128
+reviewed_task_id: T001-128
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Three blind analysts found the following. On a circle of length L>0, p(x)=∫_Aρ(y−x)dy is continuous for integrable ρ, with 0≤p≤1 for ρ nonnegative a.e. of integral one. For measurable A the mean integral is |A|∫ρ, with endpoint values 0 or ∫ρ for null or conull A. Radius r>0 with 2r<L gives ball length 2r. At κ>0 and normalized data the exponential cosine functional F(t) is 2π-periodic iff A or its complement is null. At intermediate window length this excludes integer-a.s. probability laws with that cosine transform, not every other period. A nonzero-on-positive-measure [0,1] profile at κ<0 gives F(1)>1. For a finite measure, bounded measurable profile and a probability law independently satisfying the characteristic-function and second-moment hypotheses, the mean is zero and second moment 2κ∫p². For ∫p=l>0, 0≤p≤1 and κ≥0 the deficit per length from 2κ is (2κ/l)∫p(1−p), strict on a normalized intermediate circle window at κ>0 and Ω>0. For positive real-line widths w,l the normalized second moment is 2κ(l/w−l²/(3w²)) if l≤w and 2κ(1−w/(3l)) otherwise. At equality it is 4κ/3; for κ>0 it lies strictly between 0 and 2κ, and for fixed w tends to 2κ as l→∞. The box on (0,w] is normalized on the circle for 0<w≤L. In the nonwrapping regime w+l≤L it matches the line on (−w,L−w], with identical squared integral. At w=L, 0<l<L the coefficient is constant l/L and the circle moment strictly exceeds the line one at κ>0. For L=4,l=2,w=4 the respective per-length moments are κ and 5κ/6. No classification of every intermediate wrapping width follows. For W=−a cos u−b cos v−c cos(s−u−v), a,b,c>0, at π the optimal D=sqrt(a²+b²+2ab cos(u+v)) is ab/c clipped to [|a−b|,a+b]. In the closed triangle region all minimizers satisfy the two component equations and have |a sin u|=sqrt((((a+b)c)²−(ab)²)((ab)²−((a−b)c)²))/(2abc) with positive-sign representative. Endpoints have zero magnitude. For a=b, a<2c the signed angles are ±arccos(a/(2c)) modulo 2π, and for 2c≤a both cosines are one; the constrained totalized comparison T(π) at equal a=b is zero. For general masses the zero angles minimize iff c(a+b)≤ab, and cos(π−u−v)<0 iff c²(a²+b²)<(ab)², implying c<min(a,b); at all equal it is 1/2. For minimizers at π and π−e, 0<e<2π, the comparison transfers the signed slope from a reference at π with a c e error, and for unequal positive a,b permits a gap lower bound a sin u₀−e(c+ab/|a−b|) and a conditional upper bound with R>0. On a²(b²+c²)=b²c² the π gap equals a for every minimizer and is ≥a/2 up to e=a/[2(c+ab/|a−b|)]. (12,15,20) gives 12 at π and ≥6 up to 3/40. For Λ≥2 a tuned b between a and Λa realizes the full gap at c=Λa. At fixed a,c,k>0 with a<2c, b→a from above along π−k(b−a), the constrained term tends to a(ka)/sqrt(1+(ka)²). Every strict lower threshold below a sqrt(1−a²/(4c²)) minus this value eventually holds for every minimizer; positivity of that difference is equivalent to (ka)²<4c²/a²−1. This is not a gap limit. At π/2 the squared bound implies a uniform gap min(a,b)/30 for 0<c≤2min(a,b). For cos s≥0, c>min(a,b) and 6min(a,b)≤εc the gap is at most ε min(a,b)."
+stage1_sha256: 64435f8f07f38cef274e1ccdb0743bb47cc8801d4820e16cf3c9eb1524f2315a
+stage1_locked_at: "2026-12-23T16:19:35Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-23T16:19:36Z"
+edge_cases_tested: "Checked the exact no-wrap boundary w+l=L and the full-width case w=L. For κ > 0 and an integrable density that is nonnegative almost everywhere and has integral one, the cosine functional on a measurable arc of length strictly between zero and L cannot have period 2π. The claimed moment identification uses a probability law with the stated characteristic function and finite second moment, and the zero-phase integer-gas comparison uses positive volume. Checked the near-equal mass path b=1+1/N, s=π−1/N through N=12 against the constrained expression. The finite-coupling gap near π tests an extension beyond the first-quadrant approximation in clearingcomment.tex lines 203–209."
+summary: Certified the circle-capture and finite-coupling results in their stated regimes. At unit intensity on a circle of length four with a window of length two, the normalized expression 2κ∫p²/l is 4/3 for a box of width two. For a box of width four it is 1 on the circle and 5/6 on the line. In the reduced two-angle potential with (a,b,c) = (12,15,20), a global minimizer at π attains an error of 12 against the large-coupling expression. At π−e every global minimizer has error at least 6 for 0 < e ≤ 3/40.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_128.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_128.box_threshold_and_wrap
+  - LeanHEP.Topics.StrongCP.Audits.R001_128.finite_coupling_gap
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-opus-5-6
+created_at: "2026-12-23T16:23:54Z"
