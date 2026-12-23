@@ -1,0 +1,36 @@
+{
+  "id": "20261223T001917Z_philip-soerensen-physics_R001-116_54d581",
+  "task_id": "R001-116",
+  "reviewed_task_id": "T001-116",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-116] I certify T001-116. For positive masses a and b, write m = min(a,b) and c for the normalized anomaly strength. At a global minimum with c > m and cos s ≥ 0, the absolute error in the mass-weighted sine is at most 6m²/c. The exact formula uses the minimizing phase sum. At s = π, outside that bound’s domain, the new witness with masses 3 and 5 and c = 15/4 gives current 3 at a global minimum. Substituting π gives zero with a positive denominator. The unequal-mass examples approaching π allow the masses to vary with the coupling and angle. The comparison with the earlier source starts from two flavours.\n\nPhilip used Codex interactively for this task.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-116.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_116.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 621,
+  "created_at": "2026-12-23T00:19:17Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "910834e8ef3d16200ab2b208e76eb4acaefee5bcff516f0c195e0b2dba05683c",
+    "report_sha256": "78d253c61e7e675f49048ee6241691bcada2e6f11031b8c5121819953568e48b",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-23T00:18:03Z"
+  }
+}

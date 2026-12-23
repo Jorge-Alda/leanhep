@@ -1,0 +1,34 @@
+review_task_id: R001-116
+reviewed_task_id: T001-116
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  All variables are real. Put W(u,v)=−a cos u−b cos v−c cos(s−u−v), t=u+v, d=s−t, m=min(a,b), R(t)=√(a²+b²+2ab cos t), P(t)=arg(a+b exp(it)), F(t)=sin t/√(1/a²+1/b²+2 cos t/(ab)). Vanishing partial derivatives are equivalent to J=a sin u=b sin v=c sin d and are necessary at a global minimum. At fixed t, the cosine sum has maximum R(t). A global minimum is equivalent to attaining that maximum and minimizing −R(t)−c cos(s−t) over all t. If R(t)>0, stationary splits exist iff c sin d=±ab sin t/R(t), with u=P(t) mod π at stationarity and mod 2π at a minimum. At R(t)=0 and a>0, stationary splits exist iff |c sin d|≤a. A global minimum with a>0 has R(t)>0.
+
+  For a,b>0 a global minimum gives J=F(t)=ab sin t/R(t). The squared radius at π−η is (a−b)²+4ab sin²(η/2). Its zero at a=b and cos t=−1 makes the quotient totalized. For c>m, a minimum has cos d>0 and |d−2πk|≤arcsin(m/c) for some integer k. Then |J−F(s)|≤6abm/(cR(s)) when R(s)>0, and ≤6m²/c when cos s≥0. Rescaling with f,B>0, c=2|λ|f²/B, s=ξ+θ and shifting both arguments by θ/2 gives 3Bm²/(|λ|f²) for |λ|>0, c>m and cos s≥0. With separate shifts α,β the exact argument of F is (ξ+α+β)−(ξ−x−y).
+
+  At s=π and a,b,c>0 the global minimum criterion is a cos u+b cos v=R(t)=r, where r=max(|a−b|,min(a+b,ab/c)). Then (2abJ)²=c²((a+b)²−r²)(r²−(a−b)²), so J≠0 iff |a−b|<ab/c<a+b. For a=b>0 and 0≤2c≤a the pair (0,0) minimizes with cos d=−1. For each c≥1 and b=1, taking a=c/√(1+c²) at s=π gives a minimum with J=a≥1/2, a<1, (1−a)c²≤1 and F(π)=0. For every c≥1 and ε>0 there exist π−ε<s<π, 0<a<1 with (1−a)c²<2 and a minimizing pair (π/2,v) at b=1 with J=a and |J−F(s)|>1/4. These examples vary a and s and have regular denominators.
+stage1_sha256: b4a00e8b29c92d263f6dd53b77e1f35306be780e016cdcac9497af6903257fec
+stage1_locked_at: "2026-12-23T00:12:41Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-23T00:12:52Z"
+edge_cases_tested: At s = π and masses 1 and 2, the Lean witnesses give zero current at c = 2/3 and c = 2. At masses 3 and 5, a sum of squares proves global minimality independently of the radius criterion. The rational-angle grid detected the zero denominator at equal unit masses and π. The general radius bound excludes this point. For c = 64 I checked the first-quadrant bound numerically at π/3 and π/2 for masses (1,2), (2,1) and (1,1). With b = 1 and s = π − 0.001/c², the unequal-mass construction had error greater than 1/4 at c = 1, 2, 10, 100 and 1000.
+summary: |-
+  I certify T001-116. For positive masses a and b, write m = min(a,b) and c for the normalized anomaly strength. At a global minimum with c > m and cos s ≥ 0, the absolute error in the mass-weighted sine is at most 6m²/c. The exact formula uses the minimizing phase sum. At s = π, outside that bound’s domain, the new witness with masses 3 and 5 and c = 15/4 gives current 3 at a global minimum. Substituting π gives zero with a positive denominator. The unequal-mass examples approaching π allow the masses to vary with the coupling and angle. The comparison with the earlier source starts from two flavours.
+
+  Philip used Codex interactively for this task.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_116.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_116.regular_shift
+  - LeanHEP.Topics.StrongCP.Audits.R001_116.threshold_pairs
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-23T00:19:17Z"
