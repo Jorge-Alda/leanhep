@@ -1,0 +1,44 @@
+review_task_id: R001-121
+reviewed_task_id: T001-121
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  On the identity orbit of the left action of S₃ by real permutation matrices P, the phase of F(A) = π(1 − det A)/2 is the sign character. Every difference P(g) − P(k) is singular and outside the orbit, even the zero difference. Its F value is π/2. For some noncommuting g,k the distinct P(gk), P(kg) have equal phases yet the phase of their difference is i. For a general map o from a group to an additive group, multiplicativity of exp(i f(o(·))) together with real subtraction compatibility at o(gk), o(kg) suffices for phase one on that difference. The latter compatibility is an extra hypothesis.
+
+  Every finite complex unitary matrix admits a Hermitian exponential representation and unitary diagonalization. A cyclic recurrence with product one constructs the diagonal commutation relation. Scalar normalization in positive dimension and unitary conjugation then give a single SU(n) commutator for each SU(n) element when n ≥ 2. Pointwise choice gives the same for all functions X → SU(n), so every abstract circle character there is trivial. No regularity of the factors is supplied. U is path connected for finite indices, and SU for nonempty finite indices. The continuous determinant has a continuous homomorphic section in nonempty dimension and maps the identity component onto the circle. Characters killing SU factor uniquely through the determinant. Continuity is then equivalent to a unique integer power, using the continuous circle endomorphism classification. The exponent test divides by the difference only for unequal exponents and needs the full circle. In dimension zero the determinant is constant.
+
+  For n ≥ 2 triviality on SU(n) is proved, so the factorization applies to all U(n) characters. Each character of H × H splits as the product of its coordinate restrictions, with continuity equivalent to continuity of both. Coordinate evaluation lifts nontrivial characters. For U(n)² this gives two determinant factors, integer powers precisely in the continuous case, and nontrivial continuous examples. The two-factor statements assert existence. For S₃ a single swap determines the character, either trivial or sign, giving four characters on S₃², all continuous for the stated discrete topology. An integer map m additive on products with m(g) ≠ 0 gives the character x ↦ exp(iπ m(x)/m(g)) taking g to −1. At m(g) = 0 the totalized construction collapses. If m is continuous the character is continuous and trivial on the identity component. Existence of such an m is assumed.
+stage1_sha256: 2477a7aa06c5944f5127eb764938912eb86f75f827f1561b0e78ea00dbb245d1
+stage1_locked_at: "2026-12-23T11:06:25Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-23T11:06:26Z"
+edge_cases_tested: I checked all 36 ordered pairs in S₃. The original angle gives π/2 even on the zero difference. For g = (01) and k = (12), P(gk) − P(kg) has first row (0, −1, 1). The audit uses its last entry to vary the angle while preserving the orbit values. On two copies of the circle, the map taking (a,b) to 1 if a = 1 and to b otherwise has both axis restrictions equal to 1 but takes (−1,−1) to −1. It fails the product law. In U(2)² the determinant ratio cancels on constant pairs and attains every phase with both inputs in the identity component. Distinct powers can agree on a finite grid of roots of unity, so the uniqueness proof varies the determinant over the full circle. A unitary determinant never vanishes. The exponent separation test divides only for unequal exponents. Testing integer values from −12 to 12 gave phase −1 at each nonzero witness and 1 at the excluded zero under totalized division. The pointwise SU(n) argument chooses arbitrary functions and gives no smooth factorization. The existing working-copy replacements in reports/T001-114.md cover torus.tex L526, L530–531, L537–541 and L546.
+summary: |-
+  I certify T001-121 for the stated matrix and function groups. The audit keeps the sign character fixed on the permutation orbit. For any prescribed phase on the difference of the two product matrices for (01) and (12), it constructs a continuous odd angle that vanishes at zero and realizes that phase. This tests the inference from the orbit law alone in torus.tex L528–530. The field-theory gauge group would require a separate model.
+
+  The two-site docstrings used “phase” where the theorems assume a circle character. I made that hypothesis and the matrix size explicit. The audit exhibits a discontinuous circle-valued map with constant coordinate restrictions. It also realizes −I as a commutator in SU(2), tests determinant cancellation on equal inputs in U(2)² and proves uniqueness of both determinant exponents on U(n)² for n ≥ 2.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_121.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_121.angle_regular
+  - LeanHEP.Topics.StrongCP.Audits.R001_121.angle_on_orbit
+  - LeanHEP.Topics.StrongCP.Audits.R001_121.angle_mul
+  - LeanHEP.Topics.StrongCP.Audits.R001_121.delta_entry
+  - LeanHEP.Topics.StrongCP.Audits.R001_121.angle_delta
+  - LeanHEP.Topics.StrongCP.Audits.R001_121.prescribed_difference_phase
+  - LeanHEP.Topics.StrongCP.Audits.R001_121.minus_one_commutator
+  - LeanHEP.Topics.StrongCP.Audits.R001_121.axes_insufficient
+  - LeanHEP.Topics.StrongCP.Audits.R001_121.determinant_ratio
+  - LeanHEP.Topics.StrongCP.Audits.R001_121.two_site_exponents_unique
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-23T11:28:35Z"

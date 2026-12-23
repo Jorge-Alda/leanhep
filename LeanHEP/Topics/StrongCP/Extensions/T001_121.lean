@@ -247,7 +247,7 @@ end Cycle
 
 open scoped commutatorElement
 
-/-- A scalar of unit modulus normalizes the determinant of any nonempty unitary matrix. -/
+/-- For each U in U(n) with n > 0, some scalar z of unit modulus makes z • U special unitary. -/
 theorem exists_normalized_special {n : ℕ} (hn : 0 < n) (U : unitaryGroup (Fin n) ℂ) :
     ∃ (z : ℂ) (V : specialUnitaryGroup (Fin n) ℂ), ‖z‖ = 1 ∧ V.val = z • U.val := by
   obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq U.val.det⁻¹ hn
@@ -342,8 +342,7 @@ theorem diagonal_unitary_commutation {n : ℕ} (hn : 2 ≤ n)
     funext i
     exact congrArg (fun z : unitary ℂ => (z : ℂ)) (hb i)
 
-/-- Each special unitary diagonal matrix in rank at least two is a single
-commutator of two special unitary matrices. -/
+/-- For n ≥ 2, each diagonal matrix in SU(n) is a single commutator in SU(n). -/
 theorem diagonal_special_commutator {n : ℕ} (hn : 2 ≤ n)
     (D : specialUnitaryGroup (Fin n) ℂ) (d : Fin n → ℂ) (hD : D.val = diagonal d) :
     ∃ X Y : specialUnitaryGroup (Fin n) ℂ, D = ⁅X,Y⁆ := by
@@ -605,7 +604,8 @@ variable {H : Type*} [Group H]
 def siteRestriction (χ : (Bool → H) →* Circle) (i : Bool) : H →* Circle :=
   χ.comp (MonoidHom.mulSingle (fun _ : Bool => H) i)
 
-/-- A phase on the two-point mapping group is determined by its two restrictions. -/
+/-- A circle character on the two-point mapping group is the product of its two restrictions
+evaluated at the respective coordinates. -/
 theorem twoSite_factor (χ : (Bool → H) →* Circle) (f : Bool → H) :
     χ f = siteRestriction χ false (f false) * siteRestriction χ true (f true) := by
   change χ f = χ (Pi.mulSingle false (f false)) * χ (Pi.mulSingle true (f true))
@@ -614,7 +614,7 @@ theorem twoSite_factor (χ : (Bool → H) →* Circle) (f : Bool → H) :
   funext i
   cases i <;> simp
 
-/-- Continuity of the phase is equivalent to continuity in each of the two factors. -/
+/-- A two-site circle character is continuous exactly when both coordinate restrictions are. -/
 theorem twoSite_continuous_iff [TopologicalSpace H] (χ : (Bool → H) →* Circle) :
     Continuous χ ↔ ∀ i, Continuous (siteRestriction χ i) := by
   constructor
@@ -635,13 +635,13 @@ theorem twoSite_continuous_iff [TopologicalSpace H] (χ : (Bool → H) →* Circ
     rw [he]
     exact ((h false).comp (continuous_apply false)).mul ((h true).comp (continuous_apply true))
 
-/-- If all phases on the value group are trivial, the same holds at two sites. -/
+/-- If all circle characters on the value group are trivial, the same holds at two sites. -/
 theorem twoSite_trivial (hH : ∀ ψ : H →* Circle, ψ = 1) (χ : (Bool → H) →* Circle) :
     χ = 1 := by
   ext f
   simp [twoSite_factor χ f, hH (siteRestriction χ false), hH (siteRestriction χ true)]
 
-/-- Evaluation extends a phase of the value group to the mapping group. -/
+/-- Evaluation at one site pulls a circle character back to the two-site mapping group. -/
 def sitePhase (i : Bool) (ψ : H →* Circle) : (Bool → H) →* Circle :=
   ψ.comp (Pi.evalMonoidHom (fun _ : Bool => H) i)
 
@@ -693,7 +693,7 @@ end TwoSites
 
 section Characters
 
-/-- At every rank n ≥ 2 even an abstract character of SU(n) is trivial. -/
+/-- For n ≥ 2, every abstract circle character of SU(n) is trivial. -/
 theorem specialUnitary_character {n : ℕ} (hn : 2 ≤ n)
     (χ : specialUnitaryGroup (Fin n) ℂ →* Circle) : χ = 1 := by
   apply MonoidHom.ext
@@ -701,13 +701,13 @@ theorem specialUnitary_character {n : ℕ} (hn : 2 ≤ n)
   obtain ⟨X, Y, rfl⟩ := special_unitary_single_commutator hn A
   exact T001_114.phase_commutator χ X Y
 
-/-- In rank n ≥ 2, every abstract circle character of U(n) factors uniquely through the determinant. -/
+/-- For n ≥ 2, every abstract circle character of U(n) factors uniquely through the determinant. -/
 theorem unitary_character {n : ℕ} (hn : 2 ≤ n) (χ : unitaryGroup (Fin n) ℂ →* Circle) :
     ∃! ψ : Circle →* Circle, χ = ψ.comp (unitaryDet (Fin n)) := by
   let _ : NeZero n := ⟨by omega⟩
   exact unitaryDet_factor _ χ (specialUnitary_character hn _)
 
-/-- In rank n ≥ 2, continuity of a circle character of U(n) is equivalent to being an integer
+/-- For n ≥ 2, continuity of a circle character of U(n) is equivalent to being an integer
 power of the determinant, with unique exponent. -/
 theorem unitary_character_continuous_iff {n : ℕ} (hn : 2 ≤ n)
     (χ : unitaryGroup (Fin n) ℂ →* Circle) :
@@ -719,8 +719,8 @@ end Characters
 
 section MappingCharacters
 
-/-- For n ≥ 2, every abstract character of the two-site U(n) group is a product of two
-circle endomorphisms applied to the corresponding determinants. -/
+/-- For n ≥ 2, every abstract circle character of the two-site U(n) group is a product
+of two circle endomorphisms applied to the corresponding determinants. -/
 theorem twoSite_unitary_character {n : ℕ} (hn : 2 ≤ n)
     (χ : (Bool → unitaryGroup (Fin n) ℂ) →* Circle) :
     ∃ ψ₀ ψ₁ : Circle →* Circle, ∀ f,

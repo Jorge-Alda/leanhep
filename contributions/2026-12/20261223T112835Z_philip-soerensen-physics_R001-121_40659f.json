@@ -1,0 +1,36 @@
+{
+  "id": "20261223T112835Z_philip-soerensen-physics_R001-121_40659f",
+  "task_id": "R001-121",
+  "reviewed_task_id": "T001-121",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-121] I certify T001-121 for the stated matrix and function groups. The audit keeps the sign character fixed on the permutation orbit. For any prescribed phase on the difference of the two product matrices for (01) and (12), it constructs a continuous odd angle that vanishes at zero and realizes that phase. This tests the inference from the orbit law alone in torus.tex L528–530. The field-theory gauge group would require a separate model.\n\nThe two-site docstrings used “phase” where the theorems assume a circle character. I made that hypothesis and the matrix size explicit. The audit exhibits a discontinuous circle-valued map with constant coordinate restrictions. It also realizes −I as a commutator in SU(2), tests determinant cancellation on equal inputs in U(2)² and proves uniqueness of both determinant exponents on U(n)² for n ≥ 2.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-121.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_121.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 10,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 643,
+  "created_at": "2026-12-23T11:28:35Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "9971017ad7f03f1b51847d9192ce0d8fa95fc953a81e26367205de1d9a802974",
+    "report_sha256": "677fc12b57d956b2b56b7432ed01456099e7f2bd52f640efb8e1de95ad78b2db",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-23T11:28:03Z"
+  }
+}
