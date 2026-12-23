@@ -1,0 +1,18 @@
+id: T001-121
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Test additivity on configuration differences and classify phase characters on SU(n), U(n), and product/mapping gauge models (Ai:2024vfa#ASSUMP-10, #LIMIT-04)"
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: 639
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_121.lean
+instructions: |-
+  Promoted from discovered paper anomaly `ANOM-001-18` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-18.yaml`), following `T001-114` (`topics/001-strong-cp-garbrecht-tamarit/reports/T001-114.md`).
+  Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes or audit reports.
+  1. For a group G acting on an additive space of configurations with a fixed basepoint A and a phase functional phi whose exponential exp(i phi[A_U]) is multiplicative in U on the orbit of A, determine whether this implies phi[A_{U2 U1} - A_{U1 U2}] = 0 (mod 2 pi), and test this on the S_3 permutation-matrix action on M_3(R) at A = I with a phase defined both on and off the orbit.
+  2. For n >= 2 (building on the n = 2 results in T001-114), classify abstract and continuous phase characters chi : G -> Circle for G = SU(n) and G = U(n), and determine their behavior on the identity component.
+  3. For pointwise mapping groups X -> H over an explicit domain X and H in {SU(n), U(n), S_3}, determine whether abstract or continuous phase characters are forced to be trivial, and test what changes when a group carries a nontrivial homomorphism to Z or Circle.
+  4. Formalize and prove (`0 sorryAx`) the exact behavior, explicit witnesses, and source-linked `ProvenanceRecord`s in `LeanHEP/Topics/StrongCP/Extensions/T001_121.lean`, stating explicitly that infinite-dimensional field-theory gauge groups lie outside the Lean results unless represented by an explicit model.
