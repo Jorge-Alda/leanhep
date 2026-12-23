@@ -1,0 +1,29 @@
+{
+  "id": "20261223T072031Z_arossia94_R-F001-108_7d35e9",
+  "task_id": "R-F001-108",
+  "reviewed_task_id": "F001-108",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-108] The corrected summary of Ai:2024cnp#EQ-05 gives the multiplier (iγ·p + m exp(−iαγ⁵))/(p² + m²) for the printed Fourier phase and a nonzero denominator. The two linked Lean results establish the matrix factorization and Euclidean anticommutation relations. The Fourier integral and the Green function identity remain open, consistent with the partially_proved status.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-108.yaml"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 638,
+  "created_at": "2026-12-23T07:20:31Z",
+  "prose_check": {
+    "status": "not_required"
+  }
+}
