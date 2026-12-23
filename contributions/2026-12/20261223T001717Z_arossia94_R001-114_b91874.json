@@ -1,0 +1,36 @@
+{
+  "id": "20261223T001717Z_arossia94_R001-114_b91874",
+  "task_id": "R001-114",
+  "reviewed_task_id": "T001-114",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-114] Certified T001-114. For the winding projection from ℤ × S₃ onto ℤ, a transposition at winding zero prevents the sign character from factoring through the projection. Evaluation at winding one recovers each winding character’s phase parameter.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-114.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_114.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 619,
+  "created_at": "2026-12-23T00:17:17Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "0f0c17ce746b9aa4dc3ce47d2569d52d7ca42909b9d6ea2b7233a8ca83db413d",
+    "report_sha256": "ca5f3a2b282c050e1ca4263db392f6a0b43e1c41ac2acdd2da28ed16ac70fbaa",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-23T00:16:54Z"
+  }
+}
