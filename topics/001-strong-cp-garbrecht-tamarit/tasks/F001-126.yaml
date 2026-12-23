@@ -1,0 +1,19 @@
+id: F001-126
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-126
+triggered_by_review: R001-126
+title: "Fix `missing_hypothesis` discovered in `T001-126` (review `R001-126`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 674
+depends_on:
+  - R001-126
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+target_declarations: []
+instructions: |-
+  Resolve the `missing_hypothesis` fault identified by adversarial review `R001-126` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-126.yaml`).
+  Reviewer finding: The fixed-difference count_bessel identity allows arbitrary g5 under its stated integrability and one-body moment hypotheses, with V and m nonzero. Its public description calls the coefficients chiral projections. In ℂ at g5 = 0 both equal 1/2, neither is idempotent and their product is 1/4. The projection interpretation requires g5² = 1. The extension adds guarded while retaining the original public susceptibility definition. At A = (0,0,1) and C = 1 the original gives 1/2, guarded gives zero and the original tends to zero along A = (t,t,1) as t tends to zero from above.
+  Verify locally with `./leanhep-cli verify --task F001-126` and submit with `./leanhep-cli submit F001-126`.

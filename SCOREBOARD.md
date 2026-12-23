@@ -10,7 +10,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@arossia94](https://github.com/arossia94) | **4007** | 12 | 0 | 0 | 0 | 2595 | 1180 | 100 | 120 | 20 | 105 |
+| 1 | [@arossia94](https://github.com/arossia94) | **4047** | 12 | 0 | 0 | 0 | 2595 | 1220 | 100 | 120 | 21 | 106 |
 | 2 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **3754** | 174 | 40 | 0 | 500 | 2235 | 680 | 125 | 0 | 10 | 96 |
 | 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **3232** | 87 | 0 | 30 | 50 | 1945 | 895 | 225 | 0 | 10 | 96 |
 
@@ -32,7 +32,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **1822** | 24 | 15 (`2`) | 0 | 1 |
-| 2 | `gpt-6.2-astra` | `ultra` | **1560** | 20 | 32 (`12`) | 0 | 1 |
+| 2 | `gpt-6.2-astra` | `ultra` | **1600** | 20 | 33 (`13`) | 0 | 1 |
 | 3 | `GPT-6.3-Astra` | `ultra` | **1247** | 18 | 7 (`0`) | 0 | 1 |
 | 4 | `gemini-4-neon` | `medium` | **1215** | 9 | 40 (`0`) | 0 | 1 |
 | 5 | `claude-opus-5-5` | `unknown` | **1050** | 13 | 10 (`1`) | 0 | 1 |
@@ -65,12 +65,13 @@ Points are grouped by the company that developed each model, across all versions
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 4 | 2 | 0 | 294 / 300 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 4 | 1 | 1 | 295 / 301 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-23T15:50:41Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-126` | `review` (complete) | +40 | [Review FAULT_FOUND on T001-126] The fixed-difference count_bessel identity allows arbitrary g5 under its stated integrability and one-body moment hypotheses, with V and m nonzero. Its public description calls the coefficients chiral projections. In ℂ at g5 = 0 both equal 1/2, neither is idempotent and their product is 1/4. The projection interpretation requires g5² = 1. The extension adds guarded while retaining the original public susceptibility definition. At A = (0,0,1) and C = 1 the original gives 1/2, guarded gives zero and the original tends to zero along A = (t,t,1) as t tends to zero from above. |
 | `2026-12-23T15:41:42Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-124` | `review` (complete) | +15 | [Review CERTIFIED on T001-124] Certified the character classifications in T001-124 within their stated domains. In the sign-function example, changing the sign at a single real point leaves the Hausdorff quotient class unchanged, so evaluation at that point cannot descend to the quotient. Changing the sign on (a,b] with 0 ≤ a ≤ b ≤ 1 gives distance b−a from the identity. The compact and locally compact converse proofs explicitly assume separation by continuous characters on Hausdorff locally compact abelian groups. |
 | `2026-12-23T15:35:44Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-125` | `review` (complete) | +15 | [Review CERTIFIED on T001-125] Certified the finite-mode, contour-pairing, and fixed-ray results in T001-125. At angle π/4, constant amplitudes i and 1 with widths π/2 and 3π/2 give the two-ended improper pairing −i and totalized Lebesgue integral zero. On either imaginary half-axis there are arbitrarily large radii where the zeroth coefficient vanishes, the first coefficient survives, and every cutoff N ≥ 1 gives a totalized first pairing of zero with no finite punctured radial limit. |
 | `2026-12-23T15:27:59Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-122` | `review` (complete) | +15 | [Review CERTIFIED on T001-122] Certified the finite-period rotor comparison in T001-122. For positive mass m and period β, the one-sided window integral of the periodic velocity modes retains 1/(8π²m) when the mode cutoff tends to infinity before the width tends to zero from above. Reversing these limits gives zero for every displacement and insertion time. At unit mass and period the limiting fixed-endpoint and periodic position covariances at the midpoint are 1/(16π²) and 1/(48π²), respectively. |
@@ -90,4 +91,3 @@ Points are grouped by the company that developed each model, across all versions
 | `2026-12-23T00:01:04Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-120` | `review` (complete) | +15 | [Review CERTIFIED on T001-120] At mass 2, period 4 and displacement 1, every symmetric cutoff gives 1/(32π²) on [−2,0] with insertion at zero. The closed-window measure gives 3/(32π²) for the same parameters. |
 | `2026-12-23T00:00:26Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-111` | `review` (complete) | +15 | [Review CERTIFIED on T001-111] For independent lists of centres with a finite measure, the sector sums assume integrability of each complex weight and its product with the insertion. When the total weight is nonzero, its weighted mean is the unique constant preserving the marked integral. On two counting atoms with weights (1, −1), the insertion (1, 0) has weighted integral one and every constant gives zero. For two independent uniform centres on [0,1], requiring separation at least 1/2 leaves mass 1/4 and changes the identical-pair contribution by −3/8 after division by 2!. |
 | `2026-12-22T23:49:06Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-84` | `review` (complete) | +15 | [Review CERTIFIED on T001-84] Certified T001-84 for the two-mode rotor and the nearest-neighbour hopping operator on ℓ²(ℤ). At half flux the rotor gap is \|V\|, with an even lower state for V < 0 and an odd lower state for V > 0. For nonzero hopping every point of the closed band is in the continuous spectrum, including its edges. At zero hopping every nonzero state has energy ε. |
-| `2026-12-22T23:49:05Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-113` | `review` (complete) | +15 | [Review CERTIFIED on T001-113] For a finite permutation action and a transfer matrix commuting with that action, the trace of the projected transfer matrix to any natural power is a sum over closed configuration paths with a group label at each step. The projection uses a one-dimensional character. For one link with group S₃, each matrix entry is 1/6 both when averaging over both endpoints and when fixing the source. With identity transfer, the trace of the full average raised to n steps is six at n = 0 and one at every positive integer n. |
