@@ -1,0 +1,36 @@
+{
+  "id": "20261222T234906Z_arossia94_R001-84_e0479a",
+  "task_id": "R001-84",
+  "reviewed_task_id": "T001-84",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-84] Certified T001-84 for the two-mode rotor and the nearest-neighbour hopping operator on ℓ²(ℤ). At half flux the rotor gap is |V|, with an even lower state for V < 0 and an odd lower state for V > 0. For nonzero hopping every point of the closed band is in the continuous spectrum, including its edges. At zero hopping every nonzero state has energy ε.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-84.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_84.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 624,
+  "created_at": "2026-12-22T23:49:06Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "e9b353c4e948a5b3eb12d60b80828f51d09e309b75e43380864d0a507437faa6",
+    "report_sha256": "74995cee7ce622a03fe57b1e2e4edb8944abe496efaa206d4b32d96e452e9388",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T23:44:44Z"
+  }
+}
