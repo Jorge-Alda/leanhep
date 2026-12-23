@@ -1217,12 +1217,22 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_113.fullEdge_trace
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_113.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_113.order_two_edge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.edgeProj_free
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.edgeProj_fixed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.edgeProj_eq_fixed_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.edge_traces
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.loop_smallest
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:42Z"
-    notes: "T001-113 compares normalized finite averages. Averaging over a subgroup preserves at least the full invariant space. For equivariant S and N > 0 the restricted trace minus the full projected trace is tr((P_H−P_K) S^N). On one link of the group of order two, with identity transfer, fixing only the source preserves the full average and trace one. Fixing both endpoints leaves the identity with trace two."
+    notes: "T001-113 compares normalized finite averages. Averaging over a subgroup preserves at least the full invariant space. For equivariant S and N > 0 the restricted trace minus the full projected trace is tr((P_H−P_K) S^N). On one link of the group of order two, with identity transfer, fixing only the source preserves the full average and trace one. Fixing both endpoints leaves the identity with trace two. T001-123 constructs the one-link projectors from the graph action and the subgroup fixing chosen vertices. For distinct endpoints and any finite group G, fixing neither endpoint, the source or the target gives the same matrix with all entries 1/|G|. Fixing both gives the identity, which differs exactly when |G| ≥ 2. For a link whose endpoints coincide, the full average is the identity exactly when G is commutative. The smallest order at which it is not is six, attained by S₃."
   - id: "Ai:2024cnp#LIMIT-06"
     kind: validity_limit
     title: Pure gauge at infinity in the open-boundary argument
@@ -1294,12 +1304,18 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_113.boundary_character
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_113.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_113.temporal_invariance
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.circle_factor
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.finite_boundary_factor
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.factor_product
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-14T18:39:21Z"
-    notes: "This is the assessment in the reply, not an independent proof of a symmetry obstruction. T001-113 uses the subgroup of transformations equal to the identity at boundary vertices. A character is trivial on it exactly when determined by the boundary values, so it may be nontrivial on the full vertex group. Time-dependent changes within the subgroup preserve the restriction on temporal links. This finite comparison gives no result about Lorentz symmetry, flux or spatial infinity."
+    notes: "This is the assessment in the reply, not an independent proof of a symmetry obstruction. T001-113 uses the subgroup of transformations equal to the identity at boundary vertices. A character is trivial on it exactly when determined by the boundary values, so it may be nontrivial on the full vertex group. Time-dependent changes within the subgroup preserve the restriction on temporal links. This finite comparison gives no result about Lorentz symmetry, flux or spatial infinity. T001-123 constructs the boundary character by extending boundary values by the identity. A circle-valued character of the vertex group is trivial on transformations equal to the identity on B exactly when it factors through the values on B, and the factor is unique. No finiteness or commutativity is needed. For a finite vertex group the same holds for complex characters. For finite B a character of the boundary values is a product of characters at single vertices."
   - id: "Ai:2024cnp#DEF-02"
     kind: definition
     title: Local susceptibility
@@ -1688,12 +1704,22 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_113.proj_orthogonal
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_113.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_113.proj_commute
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.sum_proj
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.residual_eq_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.residual_stable_dim
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.irreducible_le_residual
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.small_residual
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:43Z"
-    notes: "T001-113 treats finite K acting by permutations on finite X. With U(g)f(x) = f(g⁻¹x), the average weighted by χ(g)⁻¹ is the orthogonal projection onto U(g)f = χ(g)f for every g. Here χ is a multiplicative complex character, automatically unitary by finiteness. Distinct such projections are orthogonal. Taking χ = 1 gives invariants. Each projection commutes with any transfer matrix S commuting with all U(g). No continuum group integral is constructed."
+    notes: "T001-113 treats finite K acting by permutations on finite X. With U(g)f(x) = f(g⁻¹x), the average weighted by χ(g)⁻¹ is the orthogonal projection onto U(g)f = χ(g)f for every g. Here χ is a multiplicative complex character, automatically unitary by finiteness. Distinct such projections are orthogonal. Taking χ = 1 gives invariants. Each projection commutes with any transfer matrix S commuting with all U(g). No continuum group integral is constructed. T001-123 proves for finite K and any representation U on functions on finite X that the projections onto all distinct one-dimensional characters sum to the average over the commutator subgroup [K,K]. The remainder vanishes exactly when [K,K] acts trivially, equivalently when all U(g) commute. K itself may be noncommutative. Every nonzero K-stable subspace of the remainder has dimension at least two, and every irreducible K-stable subspace of dimension at least two lies in it. The remainder is zero for every group of order below six and nonzero for S₃ permuting three points."
   - id: "Ai:2024cnp#CLAIM-06"
     kind: claim
     title: Gauss law and common boundary rephasing
@@ -1915,9 +1941,29 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_113.residual_no_character
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_113.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_113.regular_trace
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.path_covariance
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.closed_invariance
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.closed_opens
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.invariant_iff_trivial
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.graph_trace
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.graph_closed_invariance
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.trace_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.trace_positive
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.trace_noncommuting
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_123.trace_characters
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-14T18:39:22Z"
-    notes: "The projector is Ai:2024cnp#EQ-18. The action is the displayed line 149. Line 148 is commented out. The infinite-time trace is the stated prescription, with no assertion here of convergence or of the normalization constant. T001-113 expands the finite trace for equivariant S. A step x to y with label g contributes S(y,gx)/(card K · χ(g)). With periodic endpoints and N > 0, N projections give the same trace as one. At N = 0 the ambient trace is card X. On graph links the vertex labels act as temporal links. The kernel factor is invariant under independent changes h,k at successive slices with g ↦ k g h⁻¹. For a one-dimensional character and periodic changes of frame (h_N = h_0), the extra factors telescope around a closed path. The full trace at positive N splits into the selected distinct character traces and a residual trace. With all one-dimensional characters selected, no nonzero vector in the residual range transforms by a character. For irreducible characters c_i of dimensions d_i, the regular-character identity Σ d_i c_i(g⁻¹) = |K| 1_{g=1} is an explicit hypothesis of the dimension-weighted formula. The i-th contribution is d_i/|K| times the sum over g of c_i(g⁻¹) tr(U(g) S^N). This includes higher-dimensional representations. No momentum integration or time limit is taken."
+    notes: "The projector is Ai:2024cnp#EQ-18. The action is the displayed line 149. Line 148 is commented out. The infinite-time trace is the stated prescription, with no assertion here of convergence or of the normalization constant. T001-113 expands the finite trace for equivariant S. A step x to y with label g contributes S(y,gx)/(card K · χ(g)). With periodic endpoints and N > 0, N projections give the same trace as one. At N = 0 the ambient trace is card X. On graph links the vertex labels act as temporal links. The kernel factor is invariant under independent changes h,k at successive slices with g ↦ k g h⁻¹. For a one-dimensional character and periodic changes of frame (h_N = h_0), the extra factors telescope around a closed path. The full trace at positive N splits into the selected distinct character traces and a residual trace. With all one-dimensional characters selected, no nonzero vector in the residual range transforms by a character. For irreducible characters c_i of dimensions d_i, the regular-character identity Σ d_i c_i(g⁻¹) = |K| 1_{g=1} is an explicit hypothesis of the dimension-weighted formula. The i-th contribution is d_i/|K| times the sum over g of c_i(g⁻¹) tr(U(g) S^N). This includes higher-dimensional representations. No momentum integration or time limit is taken. T001-123 assumes finite groups and a kernel S commuting with the action. Slice transformations h₀,…,h_N multiply the weight of a labelled path, with its endpoints moved accordingly, by χ(h₀)χ(h_N)⁻¹. Closed-path weights are therefore invariant for every χ when h_N = h₀. If h_N and h₀ move the base point to different configurations, a nonzero closed weight becomes zero at the base point moved by h₀, even for χ = 1. For N ≥ 1 and a path of nonzero weight, invariance under all slice transformations holds only for χ = 1. For an idempotent P commuting with S, tr((PS)^N) = tr(P S^N) for N ≥ 1, and tr(S^N) = tr(P S^N) + tr((1−P)S^N). At N = 0 the first trace is the dimension and the second is tr P. For N ≥ 1, tr(S^N) is the sum of tr((P_χ S)^N) over all one-dimensional characters plus the trace of S^N on the remainder, without assuming the regular-character expansion."
