@@ -1,0 +1,15 @@
+id: T001-129
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Classify non-positive scales, finite-cutoff denominator zeros, and full-ratio growing-index behavior in the dilute-gas model (Ai:2024cnp#CLAIM-01, Ai:2020ptm#EQ-17, #LIMIT-04, #LIMIT-06)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-117
+  - T001-118
+  - T001-119
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+instructions: "Follow-up completing the gaps audited in T001-117, T001-118, and T001-119. Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas first. (1) For T001-117: classify kappa = 0 and kappa < 0 in the mean-density limits, and prove the full phi-classification comparing the individual fixed-charge density limit with both iterated mean-density limits (beyond the single phi = pi/2 witness). (2) For T001-118: determine whether the finite-cutoff denominator vanishes for larger |h| (and whether the nonvanishing neighborhood around h = 0 can be made uniform in Omega), classify kappa <= 0, and test analyticity of the volume-first versus full-sum mean density in theta. (3) For T001-119: determine whether the full ratio differences ||approxRatio false - approxRatio true|| and ||approxRatio false - localRatio|| vanish or stay bounded away from zero in the growing-index regime (not just the single k = 0 factor); drop the redundant (|d|+M)^2/b -> 0 hypothesis when keep = false; test fixed_cutoff_bias directly on approxRatio false vs localRatio for M > |d|; and formalize the direct-versus-window scaling comparisons and C = 0 relative-error impossibility. Include source-linked ProvenanceRecords and sorry-free proofs."

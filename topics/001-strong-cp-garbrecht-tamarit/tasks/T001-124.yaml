@@ -1,0 +1,14 @@
+id: T001-124
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Extend U(n), S_3, and circle-homomorphism phase-character classifications to general domains X and test continuous-character converses (Ai:2024vfa#ASSUMP-10, #LIMIT-04)"
+track: extension
+budget_tier: standard
+estimated_tokens: 12k-25k
+status: open
+github_issue: null
+depends_on:
+  - T001-114
+  - T001-121
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+instructions: "Follow-up completing the gaps audited in T001-114 and T001-121. Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas first. (1) Extend the pointwise mapping-group character classifications from X = Bool to general nonempty finite domains X (and test what changes for infinite X) for H = U(n) (n >= 2), H = S_3, and general H carrying a nontrivial homomorphism H ->* Circle; determine uniqueness of the classifying exponents/characters. (2) Determine whether density of the commutator subgroup is necessary as well as sufficient for every continuous character G -> Circle to be trivial across topological groups (testing compact, discrete, and locally compact abelian cases). (3) Test the configuration-difference phase implication under congruence modulo 2 pi (rather than exact equality in R) and link the winding-factor Bloch statement directly to T001_38 declarations (removing unused imports). Include source-linked ProvenanceRecords and sorry-free proofs."

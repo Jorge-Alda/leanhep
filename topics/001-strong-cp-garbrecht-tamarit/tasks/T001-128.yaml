@@ -1,0 +1,14 @@
+id: T001-128
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Construct circle-capture charge profiles and quantify the near-pi unequal-mass failure scale in two-flavour chiral EFT (Ai:2024cnp#LIMIT-05, Ai:2025quf#EQ-06, #LIMIT-01)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-112
+  - T001-116
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+instructions: "Follow-up completing the gaps audited in T001-112 and T001-116. Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas first. (1) For T001-112: construct an explicit AddCircle capture-fraction function p(x) = integral_A rho(y - x) dy from an integrable nonnegative profile rho and proper arc A, deriving continuity and 0 < integral p < L rather than assuming them; guard kappa >= 0 in characteristic-function and moment theorems; link point_comparison directly to T001_103 variance theorems (removing unused imports); and test the box profile including the 2 kappa factor. (2) For T001-116: prove an explicit comparison theorem relating the a = b specialization of T001_116 to T001_17's exact equal-mass Dashen results; determine the scaling of (pi - s) as a -> b where the large-|lambda| approximation fails to stay small; classify the odd-branch global minimum for c <= min(a, b) beyond the witness (s = pi, a = b, 2c <= a); and test whether the mass-ordering condition m_d < c suffices to control the error in units of min(a, b). Include source-linked ProvenanceRecords and sorry-free proofs."

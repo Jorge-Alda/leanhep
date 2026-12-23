@@ -1,0 +1,14 @@
+id: T001-125
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Complete non-orthogonal mode-basis inverses and imaginary-axis and left-half-plane limits for the regulated sector sum (Ai:2020ptm#EQ-07, #EQ-27, #ASSUMP-10)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-106
+  - T001-107
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_125.lean
+instructions: "Follow-up completing the gaps audited in T001-106 and T001-107 (bringing primary extension modules up to parity with reviewer witnesses). Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas first. (1) For EQ-27 / ASSUMP-10: test finite non-orthogonal mode families with nonzero off-diagonal Gram entries and singular Gram matrices; guard nonzero eigenvalues explicitly on modeKernel theorems; test operator_map directly with HasDerivAt from time_derivative; and verify the v = pi/4 constant-packet Fresnel boundary for packet_dual. (2) For EQ-07: classify the imaginary-axis behavior w = +-i x for f(t) = exp(-i t) across all three limits (volume-first iterated, sum-first iterated, and joint), distinguishing exact zeros of I_0 (poles) from non-zero spikes; and test raw_unbounded, pointwise non-convergence, and density limits in the left half-plane pi/2 < |phi| <= pi. (3) Determine whether distributional convergence on fixed damped rays is uniform as the tilt approaches the imaginary axis. Include source-linked ProvenanceRecords and sorry-free proofs."

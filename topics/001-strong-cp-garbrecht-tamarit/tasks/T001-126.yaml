@@ -1,0 +1,14 @@
+id: T001-126
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Harden zero-mass susceptibility and non-integrable product-measure guards and instantiate phase-assignment and factorial-sum compositions (Ai:2020ptm#ASSUMP-02, #EQ-02, #EQ-03, #EQ-29, #CLAIM-04)"
+track: extension
+budget_tier: standard
+estimated_tokens: 12k-25k
+status: open
+github_issue: null
+depends_on:
+  - T001-110
+  - T001-111
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_126.lean
+instructions: "Follow-up completing the gaps audited in T001-110 and T001-111. Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas first. (1) For T001-110: replace totalized (A i)^(-1) in the public susceptibility definition with a form that avoids silently dropping massless flavours (verify behavior at A i = 0 vs the limit A i -> 0+); instantiate theta_choice and cancelling_choice directly on the aligned_branch / shiftedPotential energy for general theta (not only q = 0); check the limit |lambda| -> infinity (both signs); and determine whether the stationary branch is locally unique near q = 0. (2) For T001-111: restate weighted_average with explicit Integrable (fun x => w x * h x) mu and exhibit what fails without integrability; compose factorial_integral with insert_sum and sector_insert into an explicit HasSum over (n, k) of product-measure integrals (with m != 0 and V != 0 guarded in projections_corrTerm); and test whether separated_pair and excluded_pair_correction extend to r = 0 via AEDisjoint. Include source-linked ProvenanceRecords and sorry-free proofs."
