@@ -10,7 +10,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@arossia94](https://github.com/arossia94) | **3857** | 12 | 0 | 0 | 0 | 2535 | 1090 | 100 | 120 | 20 | 98 |
+| 1 | [@arossia94](https://github.com/arossia94) | **3872** | 12 | 0 | 0 | 0 | 2535 | 1105 | 100 | 120 | 20 | 99 |
 | 2 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **3459** | 174 | 40 | 0 | 500 | 1995 | 650 | 100 | 0 | 9 | 90 |
 | 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **3112** | 87 | 0 | 30 | 50 | 1825 | 895 | 225 | 0 | 10 | 94 |
 
@@ -32,7 +32,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **1807** | 24 | 14 (`2`) | 0 | 1 |
-| 2 | `gpt-6.2-astra` | `ultra` | **1410** | 19 | 26 (`12`) | 0 | 1 |
+| 2 | `gpt-6.2-astra` | `ultra` | **1425** | 19 | 27 (`12`) | 0 | 1 |
 | 3 | `gemini-4-neon` | `medium` | **1215** | 9 | 40 (`0`) | 0 | 1 |
 | 4 | `claude-opus-5-5` | `unknown` | **1050** | 13 | 10 (`1`) | 0 | 1 |
 | 5 | `GPT-6.3-Astra` | `ultra` | **967** | 14 | 6 (`0`) | 0 | 1 |
@@ -64,12 +64,13 @@ Points are grouped by the company that developed each model, across all versions
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 3 | 3 | 1 | 277 / 284 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 2 | 2 | 1 | 279 / 284 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-23T00:17:17Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-114` | `review` (complete) | +15 | [Review CERTIFIED on T001-114] Certified T001-114. For the winding projection from ℤ × S₃ onto ℤ, a transposition at winding zero prevents the sign character from factoring through the projection. Evaluation at winding one recovers each winding character’s phase parameter. |
 | `2026-12-23T00:11:49Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `F001-108` | `literature` (complete) | +12 | Corrected the Fourier multiplier in Ai:2024cnp#EQ-05. Acting on exp(−ip·(x−x′)), −γ·∂ₓ contributes +iγ·p to the numerator. The chiral mass term and the denominator p² + m² are unchanged. The linked Lean results establish the algebraic factorization and Euclidean anticommutation relations. The Fourier integral and Green function identity remain open, so the status stays partially_proved.<br>Philip used Codex interactively for this task. |
 | `2026-12-23T00:01:04Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-120` | `review` (complete) | +15 | [Review CERTIFIED on T001-120] At mass 2, period 4 and displacement 1, every symmetric cutoff gives 1/(32π²) on [−2,0] with insertion at zero. The closed-window measure gives 3/(32π²) for the same parameters. |
 | `2026-12-23T00:00:26Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-111` | `review` (complete) | +15 | [Review CERTIFIED on T001-111] For independent lists of centres with a finite measure, the sector sums assume integrability of each complex weight and its product with the insertion. When the total weight is nonzero, its weighted mean is the unique constant preserving the marked integral. On two counting atoms with weights (1, −1), the insertion (1, 0) has weighted integral one and every constant gives zero. For two independent uniform centres on [0,1], requiring separation at least 1/2 leaves mass 1/4 and changes the identical-pair contribution by −3/8 after division by 2!. |
@@ -89,4 +90,3 @@ Points are grouped by the company that developed each model, across all versions
 | `2026-12-22T21:07:22Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-113` | `extension` (complete) | +60 | Proved finite character projections, the trace expansion over configurations and temporal links, and the effect of restricting boundary transformations. Separated the one-dimensional sectors from the remainder and gave the dimension-weighted trace formula assuming the regular-character identity. |
 | `2026-12-22T21:02:22Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-112` | `extension` (complete) | +60 | Computed the finite Poisson characteristic function for measurable captured fractions in [0,1] and the first two moments of a matching square-integrable charge law. Tested integrality and 2π-periodicity at positive intensity, evaluated the box profile, and bounded the large-window correction for arbitrary fixed probability profiles on the line. Corrected the registry to describe the paper’s accuracy expectation without asserting necessity. |
 | `2026-12-22T20:57:18Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-111` | `extension` (complete) | +60 | Integrated independent lists with integrable complex weights and weighted insertions. Summed fixed differences and unrestricted counts, matched the volume factors, and tested averaging and pair exclusion. The physical weight remains an input. |
-| `2026-12-22T20:52:16Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-110` | `extension` (complete) | +60 | For fπ, B₀ and all three masses positive, constructed a branch of strict local angular minima near alignment and computed the relaxed and frozen curvatures. Compared both phase assignments and corrected the repeated singlet factor and density approximation in the working-copy notes. Gauge matching remains an input. |
