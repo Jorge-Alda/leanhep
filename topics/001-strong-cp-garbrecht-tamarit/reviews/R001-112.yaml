@@ -1,0 +1,26 @@
+review_task_id: R001-112
+reviewed_task_id: T001-112
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For a finite measure μ write A(t)=κ∫exp(itp)dμ and F(t)=exp(2κ∫(cos(tp)−1)dμ). Integrals over independent n- and k-fold product measures factor into A(t)^n A(−t)^k, including empty products. For measurable p, the normalized double factorial series sums to F. If |p|≤1 pointwise the first derivative is F(t)·2κ∫−sin(tp)p, F′(0)=0 and F″(0)=−2κ∫p². Given a probability law with this characteristic function and finite second moment, its mean is zero and its second moment is 2κ∫p². Existence of this law is not a conclusion. For integrable 0≤p≤1 with ∫p=L>0 and κ>0 the deficit from 2κ in the second-moment density is 2κ∫p(1−p)/L≥0. For finite μ, measurable p, 0≤p≤1 a.e. and κ>0, period 2π and F(2π)=1 are each equivalent to p∈{0,1} a.e. Saturation of the cosine integral is equivalent to p integer a.e.; the phase for fixed q is periodic iff q is integer. Given a probability law with cosine transform F, integer support a.e. is equivalent to F(2π)=1. The constant profile p=1 gives exp(2κμ(X)(cos t−1)). Continuity, preconnectedness, a Borel measure positive on nonempty open sets, κ>0 and strict intermediate integral for p∈[0,1] rule out periodicity. At κ=0, F is constant, and the zero measure makes all a.e. tests vacuous. For any probability measure ρ on ℝ let f_L(x)=ρ([−x,L−x]). For L≥0, ∫f_L=L, f_L²≤f_L and both are integrable. If D contains [R,L−R], (L−2R)ρ([−R,R])²≤∫_D f_L²≤L. For L>0 this controls the normalized deficit, also for the full line. A large R may give a nonpositive lower bound; R<0 gives zero interval mass. As R→∞ the interval mass tends to one, and for D(L) containing [0,L] the ratio ∫_D f_L²/L→1 as L→∞ for each fixed law, without a uniform rate or moment assumption. For width w and overlap-length profile g(x)=|[x,x+w]∩[0,L]|/w, the squared integral is over all ℝ. When L,w>0 it equals m²(L+w−4m/3)/w² for m=min(L,w); divided by L it is L/w−L²/(3w²) for L≤w and 1−w/(3L) for w≤L, giving 2/3 at equality. These positive-length formulas do not extend by assertion to zero-width normalization."
+stage1_sha256: 337afd952d7c797f1916a713a21c54dcabc4aa71c7eccb501731406bdc38a9ba
+stage1_locked_at: "2026-12-22T23:29:22Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T23:29:24Z"
+edge_cases_tested: "The unit point mass distinguishes a fractional charge from the binary case at positive intensity. At zero intensity the characteristic function is constant for every profile. For a fixed probability distribution of displacements, the large-window limit assumes the centre domains contain [0,L] and requires no finite moment of that distribution. Identification of the charge variance elsewhere in the submission assumes a matching probability law with finite second moment. The two positive-width formulas agree at L = w. The grid for the half-capture example gives |φ(2π)−φ(0)| ≈ 0.98168."
+summary: "For a finite centre measure, positive intensity and a measurable captured fraction in [0,1], the characteristic function has period 2π exactly when the fraction is binary almost everywhere. At unit intensity, a unit point mass with captured fraction 1/2 gives curvature −1/2 at zero and value exp(−4) at 2π. For a uniform profile of width two, the full-line squared overlap divided by the window length is 5/12, 2/3 and 5/6 at lengths 1, 2 and 4, respectively."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_112.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_112.half_capture
+  - LeanHEP.Topics.StrongCP.Audits.R001_112.three_windows
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-22T23:36:46Z"
