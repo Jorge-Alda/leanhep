@@ -1,0 +1,34 @@
+{
+  "id": "20261223T151958Z_philip-soerensen-physics_T001-127_41da8c",
+  "task_id": "T001-127",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Compare the bare grading and prove cutoff convergence of both insertions\n\nFor an invertible finite block A at mass m exp(iα), the angular derivative of its determinant divided by the determinant is i m cos(α) tr(A⁻¹G) − m sin(α) tr(A⁻¹). The modulus formula covers all real masses. The phase formula excludes zero determinants and includes the sign (−1)^(a+b) for negative mass. In the balanced flavour block with singular M, the determinant vanishes exactly for singular W and is positive otherwise. The guarded product takes strictly positive factors. Finite ratios against a square reference supply such moduli for positive masses.\n\nThe EQ-12 summary now states the nonzero mass, positive volume and differentiability conditions for the sector averages. For z ≠ 0 and β differentiable at |z|², the left volume limits at fixed positive cutoff cover negative scale, including shifted cancellation, and zero scale, including the singleton. At every fixed Ω > 0 the denominator is eventually nonzero as N tends to infinity. Both normalized finite insertions converge to the derivatives of the full sum with the same minus sign and normalization.\n\nWriting b = β(|z|²) and w = exp(iθ) z/|z|, the iterated limits agree for b = 0. For b ≠ 0 they agree exactly when w = sign(b), or when w = −sign(b) and β′(|z|²) = 0. The comparison concerns strict windows |n| < N and makes no joint convergence claim.\n\nPhilip used Codex for this contribution, with a blind mathematical review and independent prose verification.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_127.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 28,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 651,
+  "created_at": "2026-12-23T15:19:58Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "247293c3c1492bdef8c43fd430406c523360289e4b4f9129fc7d694f638b3fc3",
+    "report_sha256": "4fc0d3f8e543a834c8d89081fd1c5ad089a5f6de86fee835d5ab54c5bf49d77d",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-23T15:15:20Z"
+  }
+}
