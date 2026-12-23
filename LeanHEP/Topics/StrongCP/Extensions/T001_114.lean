@@ -1,5 +1,4 @@
 import LeanHEP.Common.Provenance
-import LeanHEP.Topics.StrongCP.Extensions.T001_38
 import Mathlib
 
 /-!

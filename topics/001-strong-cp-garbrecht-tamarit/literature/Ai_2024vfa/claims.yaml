@@ -169,6 +169,28 @@ items:
     validity_limits: []
     formalization_status: encoded_as_hypothesis
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.finite_character
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.finite_powers_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.finite_unitary_character
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.finite_s3_character
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.assemble_bijective
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.pointwise_unitary_factor
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.pointwise_s3_factor
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.difference_mod_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.permutation_mod_failure
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.liftedAngle_orbit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.liftedAngle_strict
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.orbitPhase
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
@@ -220,7 +242,7 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:50:28Z"
-    notes: "The last inference requires excluding the admissible nontrivial characters of the group under consideration. Noncommutativity alone does not imply this for a general group. T001-114 assumes only the L528 multiplicative law at a fixed base configuration. The circle phase must kill the stabilizer and every commutator. For all abstract circle characters to be trivial it is necessary and sufficient that the derived subgroup be the whole group. Density of the derived subgroup suffices for continuous characters. SU(2) has no nontrivial abstract phase character, whereas U(2) has the continuous determinant and S₃ has sign. See reports/T001-114.md for the correction at L530–531. No identification of a particular infinite-dimensional gauge group is made. T001-121 uses φ(A) = (π/2)(1 − det A) on real 3×3 matrices. The phase exp(iφ) equals the sign on the permutation orbit of I and equals i on the difference of the two product configurations for (01) and (12). Fix n ≥ 2. Every element of SU(n) is one commutator, also pointwise in the full group of functions X → SU(n). Every abstract circle character of U(n) factors uniquely through the determinant. The continuous characters are precisely its integer powers. On a two-point domain, each U(n) factor contributes its own determinant character, and the two S₃ factors give four sign choices."
+    notes: "The last inference requires excluding the admissible nontrivial characters of the group under consideration. Noncommutativity alone does not imply this for a general group. T001-114 assumes only the L528 multiplicative law at a fixed base configuration. The circle phase must kill the stabilizer and every commutator. For all abstract circle characters to be trivial it is necessary and sufficient that the derived subgroup be the whole group. Density of the derived subgroup suffices for continuous characters. SU(2) has no nontrivial abstract phase character, whereas U(2) has the continuous determinant and S₃ has sign. See reports/T001-114.md for the correction at L530–531. No identification of a particular infinite-dimensional gauge group is made. T001-121 uses φ(A) = (π/2)(1 − det A) on real 3×3 matrices. The phase exp(iφ) equals the sign on the permutation orbit of I and equals i on the difference of the two product configurations for (01) and (12). Fix n ≥ 2. Every element of SU(n) is one commutator, also pointwise in the full group of functions X → SU(n). Every abstract circle character of U(n) factors uniquely through the determinant. The continuous characters are precisely its integer powers. On a two-point domain, each U(n) factor contributes its own determinant character, and the two S₃ factors give four sign choices. T001-124 proves the exact pairwise subtraction criterion modulo 2π under the orbit product law. The permutation example fails even the congruence for the difference. A second lift gives 2π on the difference, which satisfies the congruence without real vanishing. On finite domains all characters of the full product have unique coordinate characters. For any domain the abstract U(n) and S₃ characters factor uniquely through pointwise determinant and sign respectively (n ≥ 2). The resulting character on the product need not split into a finite product on infinite domains."
   - id: "Ai:2024vfa#LIMIT-01"
     kind: validity_limit
     title: Periodic potentials require a transition choice
@@ -310,6 +332,30 @@ items:
     validity_limits: []
     formalization_status: extracted
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.finite_unitary_continuous_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.continuous_product
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.unitary_supported_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.s3_supported_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.invisible_character
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.discrete_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.locallyCompact_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.compact_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.lca_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.compact_circle
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.real_lca
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.continuous_converse_counterexample
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_114.detPhase_identity_component
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_114.lean
@@ -339,7 +385,7 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:50:29Z"
-    notes: "T001-114 shows the determinant on the identity component of U(2) takes every circle value. Under a surjective additive winding map n to the integers, the phase characters trivial on ker n are exactly z^n for a unique circle value z. They give the T001-38 multiplier exp(i n θ) for θ = arg z. Given W(gx) = W(x) + n(g), removing exp(i θ W) converts this transformation law to invariance. A continuous winding into discrete integers vanishes on the identity component, so the component alone cannot detect these characters. For n ≥ 2 the complex matrix groups SU(n) and U(n) are path connected. The determinant already takes the value −1 on the identity component of U(n). Given a continuous homomorphism to discrete integers with a nonzero value, T001-121 constructs a nontrivial continuous circle character that is trivial on the identity component. These are statements about the specified groups. The paper’s field-theory gauge group and its admissible paths would require a separate construction."
+    notes: "T001-114 shows the determinant on the identity component of U(2) takes every circle value. Under a surjective additive winding map n to the integers, the phase characters trivial on ker n are exactly z^n for a unique circle value z. They give the T001-38 multiplier exp(i n θ) for θ = arg z. Given W(gx) = W(x) + n(g), removing exp(i θ W) converts this transformation law to invariance. A continuous winding into discrete integers vanishes on the identity component, so the component alone cannot detect these characters. For n ≥ 2 the complex matrix groups SU(n) and U(n) are path connected. The determinant already takes the value −1 on the identity component of U(n). Given a continuous homomorphism to discrete integers with a nonzero value, T001-121 constructs a nontrivial continuous circle character that is trivial on the identity component. These are statements about the specified groups. The paper’s field-theory gauge group and its admissible paths would require a separate construction. T001-124 treats full products with the product topology. Continuous characters of U(n) products for n ≥ 2 and of discrete S₃ products have unique finitely supported integer exponents and Boolean sign choices respectively. For infinite domains, a nontrivial character of the factor gives a discontinuous product character trivial on every single site. The converse to commutator density as a sufficient condition fails for a Hausdorff abelian sign group. The discrete equivalence is unconditional. The compact and locally compact reductions explicitly use point separation for Hausdorff locally compact abelian groups. See reports/T001-124.md."
   - id: "Ai:2024vfa#LIMIT-05"
     kind: validity_limit
     title: Boundary condition on the Gauss generator
@@ -641,6 +687,10 @@ items:
       - "Ai:2024vfa#LIMIT-01"
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.factor_at_unit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.winding_bloch_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.winding_zpow
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
@@ -654,6 +704,8 @@ items:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.exists_nonzero_iff
     notes: >-
+      T001-124 assumes additive integer winding, a unit-winding element u, a character trivial on the winding kernel and W(u x) = W(x) + 1.
+      The full transformation law is equivalent to kernel invariance of the state and invariance under u of its rephasing by the negative argument of the character at u times W.
       For the unit winding action, use the same transformation at L389 as in L194–195. The printed shorthand has the mixed convention tested in ANOM-001-09.
       T001-38 (LeanHEP/Topics/StrongCP/Extensions/T001_38.lean) proves, for a bijection U of configurations and real
       W with W(U a) = W a + 1, that W(U^n a) = W a + n for all n : Z, and that Psi(U^n a) = e^{i n theta} Psi(a) for all
