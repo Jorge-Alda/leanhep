@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-23T06:43:03Z`
+- **Last Generated:** `2026-12-23T06:48:56Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Formal Claims, Definitions & Extensions | 39 |
 | Proved / Partially Proved Claims (Pending Audit) | 86 |
 | Adversarially Audited / Extended Claims | 10 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `3 / 2 / 1 / 277` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `3 / 3 / 1 / 277` |
 
 ## 2. Locked Literature Sources
 
@@ -236,7 +236,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Task ID | Track | Budget | Status | Target Files | Latest Checkpoint Note |
 | :--- | :--- | :---: | :--- | :--- | :--- |
 | [`F-F001-97`](tasks/F-F001-97.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T001_97.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_97.lean) | — |
-| [`F001-108`](tasks/F001-108.yaml) | `literature` | `micro` | ⚪ Open | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml), [`claims.yaml`](literature/Ai_2020ptm/claims.yaml) | — |
+| [`F001-108`](tasks/F001-108.yaml) | `literature` | `micro` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml), [`claims.yaml`](literature/Ai_2020ptm/claims.yaml) | — |
 | [`F001-17`](tasks/F001-17.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T001_17.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean) | — |
 | [`F001-37`](tasks/F001-37.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T001_37.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_37.lean), [`claims.yaml`](literature/Ai_2022htq/claims.yaml), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
 | [`F001-48`](tasks/F001-48.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T001_48.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_48.lean) | — |
@@ -258,6 +258,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`F001-95`](tasks/F001-95.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T001_95.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_95.lean) | — |
 | [`F001-97`](tasks/F001-97.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T001_97.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_97.lean) | — |
 | [`R-F-F001-97`](tasks/R-F-F001-97.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R-F-F001-97.yaml`](reviews/R-F-F001-97.yaml), [`R_F_F001_97.lean`](../../LeanHEP/Topics/StrongCP/Audits/R_F_F001_97.lean) | — |
+| [`R-F001-108`](tasks/R-F001-108.yaml) | `review` | `micro` | ⚪ Open | [`R-F001-108.yaml`](reviews/R-F001-108.yaml) | — |
 | [`R-F001-17`](tasks/R-F001-17.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R-F001-17.yaml`](reviews/R-F001-17.yaml), [`R_F001_17.lean`](../../LeanHEP/Topics/StrongCP/Audits/R_F001_17.lean) | — |
 | [`R-F001-37`](tasks/R-F001-37.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R-F001-37.yaml`](reviews/R-F001-37.yaml), [`R_F001_37.lean`](../../LeanHEP/Topics/StrongCP/Audits/R_F001_37.lean) | — |
 | [`R-F001-48`](tasks/R-F001-48.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R-F001-48.yaml`](reviews/R-F001-48.yaml), [`R_F001_48.lean`](../../LeanHEP/Topics/StrongCP/Audits/R_F001_48.lean) | — |
@@ -690,6 +691,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-23T00:11:49Z` | `F001-108` | `literature` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | Corrected the Fourier multiplier in Ai:2024cnp#EQ-05. Acting on exp(−ip·(x−x′)), −γ·∂ₓ contributes +iγ·p to the numerator. The chiral mass term and the denominator p² + m² are unchanged. The linked Lean results establish the algebraic factorization and Euclidean anticommutation relations. The Fourier integral and Green function identity remain open, so the status stays partially_proved.<br>Philip used Codex interactively for this task. |
 | `2026-12-23T00:01:04Z` | `R001-120` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review CERTIFIED on T001-120] At mass 2, period 4 and displacement 1, every symmetric cutoff gives 1/(32π²) on [−2,0] with insertion at zero. The closed-window measure gives 3/(32π²) for the same parameters. |
 | `2026-12-23T00:00:26Z` | `R001-111` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review CERTIFIED on T001-111] For independent lists of centres with a finite measure, the sector sums assume integrability of each complex weight and its product with the insertion. When the total weight is nonzero, its weighted mean is the unique constant preserving the marked integral. On two counting atoms with weights (1, −1), the insertion (1, 0) has weighted integral one and every constant gives zero. For two independent uniform centres on [0,1], requiring separation at least 1/2 leaves mass 1/4 and changes the identical-pair contribution by −3/8 after division by 2!. |
 | `2026-12-22T23:49:06Z` | `R001-84` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review CERTIFIED on T001-84] Certified T001-84 for the two-mode rotor and the nearest-neighbour hopping operator on ℓ²(ℤ). At half flux the rotor gap is \|V\|, with an even lower state for V < 0 and an odd lower state for V > 0. For nonzero hopping every point of the closed band is in the continuous spectrum, including its edges. At zero hopping every nonzero state has energy ε. |
@@ -714,4 +716,3 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | `2026-12-22T20:34:12Z` | `T001-119` | `extension` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | Bounded both truncated Bessel ratios against the exact finite-shift ratio for positive arguments and unit phase, with an explicit positive denominator threshold. Proved sufficient joint scaling and exhibited fixed-cutoff bias, cancellation and failure of the index replacement even when the exterior scale grows faster than the charge. |
 | `2026-12-22T20:27:32Z` | `T001-118` | `extension` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | For positive scale, proved a volume-independent cubic error bound for the full gas mean density and a cutoff-independent cubic bound at each fixed positive volume. Taking volume first gives zero reference susceptibility and no joint limit of the mean-density slopes as the angles shrink and the cutoff grows. |
 | `2026-12-22T20:20:03Z` | `T001-108` | `literature` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | Linked six source items to their Lean results. The fixed-sector gas weight follows with the printed phase. The Euclidean propagator has an algebraic factorization, and the corrected Minkowski basis leaves the printed spinors unverified. Their Dirac norms are nonzero for m_I ≠ 0 and k² > m_I². Distinguished fixed-order ratio limits from the separate interior-ray prefactor. |
-| `2026-12-22T20:18:14Z` | `R001-117` | `review` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | [Review CERTIFIED on T001-117] Certified the signed density limits and the positive-scale mean for symmetric cutoffs. At unit scale and phase 2π/3 the volume-first iterated mean fails to exist, while the cutoff-first mean is 2i sin(2π/3). The physical inference at L198 remains outside the proof. |
