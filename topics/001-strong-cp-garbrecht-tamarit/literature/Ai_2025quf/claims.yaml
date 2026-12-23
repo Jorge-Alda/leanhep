@@ -243,12 +243,26 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.min_near_even_period
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_116.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.physical_first_quadrant_error
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.right_triangle_error
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.ordering_insufficient
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.physical_ordering_insufficient
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.large_ratio_insufficient
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.quadrant_current
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.quadrant_ordering_insufficient
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.quadrant_ratio_sufficient
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:44Z"
-    notes: For positive masses a and b let m = min(a,b) and c = 2 |λ| f²/B. T001-116 assumes c > m and cos(ξ+θ̄) ≥ 0 for its finite-coupling bound. The error at a global minimum is at most 6m²/c, so the ratio m/c controls the error in units of m. The hierarchy using b at L203 suffices for either ordering of the masses.
+    notes: "For positive masses a and b let m = min(a,b) and c = 2 |λ| f²/B. T001-116 assumes c > m and cos(ξ+θ̄) ≥ 0 for its finite-coupling bound. The error at a global minimum is at most 6m²/c, so the ratio m/c controls the error in units of m. The hierarchy using b at L203 suffices for either ordering of the masses. T001-128 shows for a, b, c > 0 that ordering the masses below c does not make the error small. At s = π, outside the first quadrant, a = 12, b = 15, c = 20 gives an error equal to the lighter mass at every global minimum, and for every ratio c/a ≥ 2 some b with a < b < c does the same. At s = π/2 and c ≤ 2 min(a,b) the error is at least min(a,b)/30. For cos s ≥ 0, c > min(a,b) and 6 min(a,b) ≤ εc the T001-116 bound gives error at most ε min(a,b)."
   - id: "Ai:2025quf#LIMIT-02"
     kind: validity_limit
     title: Nonzero masses in the inverse-mass expression
@@ -505,6 +519,7 @@ items:
       as |lambda| grows. For 4|lambda| f_pi^2 <= B_0 m, including equality and |lambda| = 0,
       the unique minimum modulo 2pi is aligned at varphi_u = varphi_d = -theta-bar/2.
       T001-116 uses the normalized potential with masses a,b > 0 and anomaly strength c = 2 |λ| f²/B. At a global minimum the positive branch is exact at s−d, where s = ξ+θ̄ and d is the residual angle. For c > min(a,b) and cos s ≥ 0 the absolute error of evaluating the expression at s is at most 6 min(a,b)²/c. Outside the source quadrant, for each c ≥ 1 and every left neighborhood of π there are masses b = 1 and 0 < a < 1 with (1−a)c² < 2 and a global minimum with absolute error greater than 1/4.
+      T001-128 uses a, b, c > 0 as in T001-116. At a = b and s = π its radius criterion gives the canted minima of T001-17 for a < 2c and the aligned one for 2c ≤ a. At s = π the point u = v = 0 is a global minimum exactly when c(a+b) ≤ ab, and a global minimum has cos(s−u−v) < 0 exactly when c²(a²+b²) < a²b². For fixed a < 2c and k > 0, along s = π − k(b−a) as b decreases to a, the expression at s tends to a·ka/√(1+(ka)²). The error at every global minimum eventually exceeds any number below a√(1−a²/(4c²)) − a·ka/√(1+(ka)²), which is positive exactly when (ka)² < 4c²/a² − 1.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.largeLambda_radicand_eq_zero_iff
@@ -526,6 +541,32 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.pi_current_ne_zero_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_116.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.punctured_unequal_mass_counterexample
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.pi_interior_min_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.pi_interior_current
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.equal_mass_canted
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.equal_mass_aligned
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.equal_mass_current
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.pi_aligned_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.pi_odd_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.pi_odd_ordering
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.near_pi_error_lower
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.near_pi_error_upper
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.printed_scaling_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.near_equal_mass_error
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.failure_window
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra

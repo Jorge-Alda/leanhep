@@ -125,12 +125,48 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.proper_window_nonperiodic
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.phi_full
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.capture_continuous
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.capture_mem_Icc
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.capture_integral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.capture_proper_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.arc_proper
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.capture_nonperiodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.capture_periodic_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.capture_law_not_integer
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.kappa_nonneg_of_charFun
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.gas_moments_guarded
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.integer_gas_comparison
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.capture_below_integer_gas
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.box_moment
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.box_moment_lt
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.box_moment_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.circle_box_moment
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.circle_box_wraps
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.circle_box_nonperiodic
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:07Z"
-    notes: "T001-112 gives an exact criterion for a finite centre measure and equal independent intensities κ > 0. For measurable 0 ≤ p ≤ 1, the characteristic function equals one at 2π exactly when p is binary almost everywhere, equivalently when 2π is a period. A probability law with the indicated cosine transform then has integer charge almost surely exactly in that case. The phase for each charge is 2π-periodic precisely at integer charge. For continuous p on a connected Borel centre space with positive measure on nonempty open sets and 0 < ∫p < total volume, 2π is not a period. For an arc of length strictly between zero and the circumference and an integrable probability density on a circle, translation continuity in L¹ and integration in either order give these hypotheses. The geometric specialization is separate from the formal criterion."
+    notes: "T001-112 gives an exact criterion for a finite centre measure and equal independent intensities κ > 0. For measurable 0 ≤ p ≤ 1, the characteristic function equals one at 2π exactly when p is binary almost everywhere, equivalently when 2π is a period. A probability law with the indicated cosine transform then has integer charge almost surely exactly in that case. The phase for each charge is 2π-periodic precisely at integer charge. For continuous p on a connected Borel centre space with positive measure on nonempty open sets and 0 < ∫p < total volume, 2π is not a period. For an arc of length strictly between zero and the circumference and an integrable probability density on a circle, translation continuity in L¹ and integration in either order give these hypotheses. The geometric specialization is separate from the formal criterion. T001-128 supplies the geometric specialization. On a circle of circumference L > 0 with an integrable profile ρ, nonnegative almost everywhere with ∫ρ = 1, and a measurable set A, the captured fraction p(x) = ∫_A ρ(y−x) dy is continuous, lies in [0,1] and has integral |A|. For 0 < |A| < L and κ > 0 the characteristic function is not 2π-periodic, and no probability law with that cosine transform is carried by the integers. In that case 2κ∫p²/|A| is strictly below 2κ, the second moment per volume of the T001-103 gas at zero phase. If p is measurable with values in [0,1] almost everywhere, not almost everywhere zero, and the centre measure is finite, a law with characteristic function phi requires κ ≥ 0. For a box of width w > 0 and a window of length l > 0 on the line, 2κ∫p²/l is 2κ(l/w − l²/(3w²)) for l ≤ w and 2κ(1 − w/(3l)) for w ≤ l. The circle gives the same value when l + w ≤ L. For κ > 0, w = L and 0 < l < L it gives 2κl/L, which is larger than the line value."
   - id: "Ai:2024cnp#ASSUMP-01"
     kind: assumption
     title: One-loop fluctuations about the gas
