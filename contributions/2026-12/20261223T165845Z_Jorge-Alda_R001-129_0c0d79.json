@@ -1,0 +1,36 @@
+{
+  "id": "20261223T165845Z_Jorge-Alda_R001-129_0c0d79",
+  "task_id": "R001-129",
+  "reviewed_task_id": "T001-129",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-129] Certified T001-129 via blind two-stage review (Blind Math Worker subagent, Stage-1 SHA-256 0c5e3d48a2787b15bffe7125964ddceeef12a39029876e9d762802afa4d5401d), numerical checks, axiom audit, and three sorry-free witness theorems in LeanHEP/Topics/StrongCP/Audits/R001_129.lean. T001_129.lean and R001_129.lean build cleanly with only standard Lean axioms (propext, Classical.choice, Quot.sound). T001_129 faithfully proves in the symmetric Bessel model: (1) signed-scale (all real kappa) meanDensity and raw limits, meanDensity commutation iff L = 0 and (kappa = 0 or phi in pi*Z), dense volume-first non-existence of meanDensity for kappa != 0, and local volume-first existence/analyticity of meanDensity iff kappa = 0; (2) finite-cutoff denominator zeros (uniform zero-free neighborhood near 0 over Omega > 0 at each fixed N for kappa > 0, no neighborhood uniform in N and Omega, N = 1 zeros at h = pi for kappa > 0 and h = 0 for kappa < 0, and interior nonzero-numerator denominator zeros for kappa > 0, N = 1 where Lean totalized division gives nonzero / 0 = 0, explicitly disclosed); and (3) fixed-sector cluster quotient comparisons for fixed finite shift families (dropping indexCost for approxRatio false, C = 0 relative-error impossibility, indexCost scaling equivalences to M^2/b, d^2/b, and a^2/b under their regime bounds and the strict one-way implication from indexCost -> 0 with M -> infinity to direct scaling with converse refuted by cubic_scale_comparison, at fixed a > 0 cubic growing-index convergence of approxRatio false - approxRatio true for arbitrary M_n and approxRatio false - localRatio -> 0 for M_n -> infinity vs. strictly positive fixed-M bias on the unit-shift witness, and fixed-M growing_interior convergence for a_n > 0, b_n > 0, a_n -> infinity). Claims statuses (extracted for LIMIT-04/LIMIT-06, partially_proved for EQ-17/CLAIM-01), ProvenanceRecords, reports/T001-129.md, and preliminary-report.tex edits match the proved Lean statements without overclaiming.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-129.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_129.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 675,
+  "created_at": "2026-12-23T16:58:45Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "89d175f0a9b7e968571a66d989483181a0e0f0801347a41dc08a37f002cc4aec",
+    "report_sha256": "ddf71f5e61df4230af2d128e6d539fb0db433dec6bf78717942c88a6c2da611e",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2026-12-23T16:55:45Z"
+  }
+}
