@@ -1115,7 +1115,31 @@ items:
       2iκ sin φ. Taking volume first gives zero unless exp(iφ) is a nontrivial root of
       unity of odd order, in which case the outer limit fails. These model results extend
       the termwise argument at L257. The physical inference concerning CP at L198 lies outside these theorems.
+      T001-129. For fixed integer j, j/Ω tends to zero. In the symmetric Bessel model both
+      mean-density orders agree with this value exactly when κ = 0 or φ is an integer multiple
+      of π. Summing first gives 2iκ sin φ. For κ ≠ 0, taking volume first gives zero except
+      where exp(iψ) is a nontrivial root of unity of odd order, where the outer limit fails.
+      Here ψ = φ for κ > 0 and ψ = φ + π for κ < 0. At κ = 0 both means vanish. The negative
+      scale tests the algebraic extension of the model.
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.zero_scale_weights
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.signed_denominator_tail
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.mean_signed_volume_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.mean_signed_cutoff_fixed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.mean_signed_cutoff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.mean_signed_cutoff_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.signed_density_comparison
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.signed_commute_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.mean_signed_odd_iff
       - file: LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
         declaration: LeanHEP.Topics.StrongCP.winding_density_iterated_limit_zero
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_117.lean
