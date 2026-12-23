@@ -1,0 +1,34 @@
+{
+  "id": "20261223T161544Z_arossia94_F001-126_c06758",
+  "task_id": "F001-126",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "The public three-flavour susceptibility now vanishes whenever any coefficient is zero. For any real coupling and three nonzero real coefficients it agrees with the reciprocal expression, retained as inverseSusceptibility. At A = (0,0,1) and C = 1 the public value and its positive-path limit are zero, while the reciprocal expression gives 1/2. For the finite-measure, fixed-difference count sum, the Bessel identity holds for any g5 under the four integrability and prescribed one-body moment hypotheses and nonzero V and m. The two coefficients form a complete orthogonal family of idempotents exactly when g5² = 1. The projector version of the sum carries that hypothesis explicitly.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_126.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 38,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 674,
+  "created_at": "2026-12-23T16:15:44Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "bd12d4d4682b9837468f8dec3a14ac3c1499752e6c130acf660534f36df94a6d",
+    "report_sha256": "8c1dfac741ec7b5ddc723336367f5bddc3ca79a20ebcb9a3d5453c3f8d12e15f",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-23T16:15:33Z"
+  }
+}
