@@ -1,0 +1,36 @@
+{
+  "id": "20261223T155041Z_arossia94_R001-126_7206f9",
+  "task_id": "R001-126",
+  "reviewed_task_id": "T001-126",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-126] The fixed-difference count_bessel identity allows arbitrary g5 under its stated integrability and one-body moment hypotheses, with V and m nonzero. Its public description calls the coefficients chiral projections. In ℂ at g5 = 0 both equal 1/2, neither is idempotent and their product is 1/4. The projection interpretation requires g5² = 1. The extension adds guarded while retaining the original public susceptibility definition. At A = (0,0,1) and C = 1 the original gives 1/2, guarded gives zero and the original tends to zero along A = (t,t,1) as t tends to zero from above.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-126.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_126.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "missing_hypothesis",
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 666,
+  "created_at": "2026-12-23T15:50:41Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "74ea84574a702fb601891fc60bd480884546cba4afa2e5eb565644d5fd60e5cf",
+    "report_sha256": "21125e371e0e070b1d0e08643caa88cef6e0c948322cb343117c9f459f790bb9",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-23T15:50:33Z"
+  }
+}
