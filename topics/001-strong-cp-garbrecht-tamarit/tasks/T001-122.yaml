@@ -1,0 +1,13 @@
+id: T001-122
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Compare fixed-endpoint and periodic boundary conditions and complete physical-time rotor correlator analysis (Ai:2025quf#EQ-01, #EQ-02)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-120
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_122.lean
+instructions: "Follow-up completing the gaps audited in T001-120 (clearingcomment.tex L114-164). Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes or audit reports. (1) Compare fixed-endpoint (Dirichlet sine mode) boundary conditions with free periodic (zero-mode-removed Fourier mode) boundary conditions for a 1D particle on a circle of length beta with mass m > 0: compute both correlators, check whether differentiating the Brownian bridge yields the same velocity correlator as the periodic mode sum, and identify which boundary condition matches L148. (2) Prove via HasDerivAt that the mixed time derivative of modePosition reproduces modeVelocity. (3) Extend the distributional test pairing and window integration theorems beyond x = 0 and [-1/2, 1/2] to general insertion time u, arbitrary period [a, a + beta], all coincident times t - u in beta Z, both endpoint windows [u, b] and [a, u], degenerate/outer cases (a = b, a = -beta, b = beta), and link physical_period to T001_32.RotorWindow.full_window. (4) Explicitly guard m > 0 and beta > 0 on the window and test-pairing theorems to eliminate totalized-division degeneracies. (5) State an explicit commutation criterion contrasting lim_N integral with pointwise integral lim_N. Include source-linked ProvenanceRecords, sorry-free proofs, and honest claims.yaml updates."

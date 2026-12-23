@@ -1,0 +1,13 @@
+id: T001-123
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Specialize temporal-link gauge projection to closed paths and analyze character completeness and boundary-projector minimality (Ai:2024cnp#EQ-18, #EQ-19, #ASSUMP-09, #LIMIT-08)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-113
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_123.lean
+instructions: "Follow-up completing the gaps audited in T001-113. Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas first. (1) Specialize projected_trace to linkAction on a finite graph: determine whether pathWeight is invariant under periodic slice gauge transformations around a closed loop and whether character factors telescope. (2) Instantiate the two boundary-restricted single-edge projectors directly from proj (induced (linkAction s t)) 1 and interiorGroup rather than hand-coded matrices, and determine the smallest finite group sizes where they agree and where they differ. (3) Compare tr((P_1 S)^N), single-insertion tr(P_1 S^N), and unprojected tr(S^N) for both N = 0 and N >= 1. (4) For finite groups, determine what decomposes the trace into 1D characters versus higher-dimensional irreducible representations without assuming the regular-character expansion identity as an input. (5) Explicitly construct the factored character psi : (B -> G) ->* Circle in boundary_character when a character is trivial on interiorGroup B. Include source-linked ProvenanceRecords and sorry-free proofs."

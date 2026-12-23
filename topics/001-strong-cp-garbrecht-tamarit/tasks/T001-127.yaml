@@ -1,0 +1,14 @@
+id: T001-127
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Chain bare-grading comparison for chiral log-derivatives and complete left-handed window limits and fixed-volume cutoff convergence (Ai:2020ptm#EQ-12, #EQ-13, #EQ-24, #EQ-28)"
+track: extension
+budget_tier: micro
+estimated_tokens: 8k-16k
+status: open
+github_issue: null
+depends_on:
+  - T001-109
+  - T001-115
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
+instructions: "Follow-up completing the gaps audited in T001-109 and T001-115. Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas first. (1) For T001-109: chain log_deriv with trace_inverse_grading at z = mass m alpha to compare the angular logarithmic derivative directly against bare grading G (including the extra term when alpha not in pi Z); combine m > 0, m < 0, and m = 0 into a unified modulus/phase determinant characterization; state the singular balanced case a = b, det M = 0 explicitly; and provide a positivity-guarded thetaBar matching DEF-02. (2) For T001-115: state explicit left-handed fixed-window limit theorems for beta < 0 and beta = 0 (paralleling right_negative_* and right_zero_*), and determine whether rightInsertion and leftInsertion converge to fullRight and fullLeft as N -> infinity at fixed Omega > 0 (completing the true iterated-limit comparison). Include source-linked ProvenanceRecords and sorry-free proofs."
