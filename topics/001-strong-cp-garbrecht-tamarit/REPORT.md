@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-23T12:30:13Z`
+- **Last Generated:** `2026-12-23T13:52:18Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Formal Claims, Definitions & Extensions | 39 |
 | Proved / Partially Proved Claims (Pending Audit) | 86 |
 | Adversarially Audited / Extended Claims | 10 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `0 / 0 / 0 / 286` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `8 / 0 / 0 / 286` |
 
 ## 2. Locked Literature Sources
 
@@ -434,6 +434,14 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`T001-12`](tasks/T001-12.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`RotorAndChiralEFT.lean`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean) | — |
 | [`T001-120`](tasks/T001-120.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_120.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_120.lean) | — |
 | [`T001-121`](tasks/T001-121.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_121.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_121.lean) | — |
+| [`T001-122`](tasks/T001-122.yaml) | `extension` | `standard` | ⚪ Open | [`T001_122.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_122.lean) | — |
+| [`T001-123`](tasks/T001-123.yaml) | `extension` | `standard` | ⚪ Open | [`T001_123.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_123.lean) | — |
+| [`T001-124`](tasks/T001-124.yaml) | `extension` | `standard` | ⚪ Open | [`T001_124.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_124.lean) | — |
+| [`T001-125`](tasks/T001-125.yaml) | `extension` | `standard` | ⚪ Open | [`T001_125.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_125.lean) | — |
+| [`T001-126`](tasks/T001-126.yaml) | `extension` | `standard` | ⚪ Open | [`T001_126.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_126.lean) | — |
+| [`T001-127`](tasks/T001-127.yaml) | `extension` | `micro` | ⚪ Open | [`T001_127.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_127.lean) | — |
+| [`T001-128`](tasks/T001-128.yaml) | `extension` | `standard` | ⚪ Open | [`T001_128.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_128.lean) | — |
+| [`T001-129`](tasks/T001-129.yaml) | `extension` | `standard` | ⚪ Open | [`T001_129.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_129.lean) | — |
 | [`T001-13`](tasks/T001-13.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`LimitNoncommutativityModel.lean`](../../LeanHEP/Topics/StrongCP/Extensions/LimitNoncommutativityModel.lean) | — |
 | [`T001-14`](tasks/T001-14.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`SubleadingRootOfUnityRatio.lean`](../../LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean) | — |
 | [`T001-15`](tasks/T001-15.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_15.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_15.lean) | — |
