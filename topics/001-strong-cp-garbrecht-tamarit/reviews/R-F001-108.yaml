@@ -1,0 +1,24 @@
+review_task_id: R-F001-108
+reviewed_task_id: F001-108
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For the pinned expression at lines 424–427, differentiation in the first endpoint gives ∂_j exp(−iq·(u−v)) = −iq_j exp(−iq·(u−v)). Including the outer minus sign therefore gives the multiplier (iΣ_j A_j q_j + b exp(−itB))/(|q|²+b²) for real Euclidean momenta. At b=1, t=0 and q=±e₁ the respective multipliers are (I±iA₁)/2. Their difference is iA₁ for a nonzero first matrix. The denominator vanishes only at q=0 and b=0. The value there requires a prescription for pointwise evaluation. The scalar Fourier integral is not absolutely integrable at large momentum in four dimensions and can be interpreted distributionally. The displayed representation by itself supplies neither matrix identities nor a proof that a first-order operator applied to the kernel gives a delta distribution."
+stage1_sha256: b83dccecb0f309b4adf79eda9d2625ab732c6f3436248a86b087f67fdaa24809
+stage1_locked_at: "2026-12-23T07:18:26Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-23T07:18:36Z"
+edge_cases_tested: Lines 424–427 of cpconservation.tex give −γ·∂ₓ acting on exp(−ip·(x−x′)). An independent reconstruction from the corrected summary used m=1, α=π/2 and x−x′=(π/4)e₁. With E=exp(−iπγ⁵/2), the phase times the multiplier at p=2e₁ is (2γ₁−iE)/5 and at p=−2e₁ is (2γ₁+iE)/5, before the common measure factor. Both agree with direct differentiation of the pinned formula. For real m and Euclidean p the only excluded point is (p,m)=(0,0). On the massless grid p=(N−6)e₁ for 1≤N≤12 the CLI flagged the denominator only at N=6. The algebraic product allows arbitrary four coefficients in a unital complex algebra and complex m, α. Its statement contains no Fourier transform, delta distribution, or dilute-background estimate.
+summary: "The corrected summary of Ai:2024cnp#EQ-05 gives the multiplier (iγ·p + m exp(−iαγ⁵))/(p² + m²) for the printed Fourier phase and a nonzero denominator. The two linked Lean results establish the matrix factorization and Euclidean anticommutation relations. The Fourier integral and the Green function identity remain open, consistent with the partially_proved status."
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-23T07:20:31Z"
