@@ -1,0 +1,36 @@
+{
+  "id": "20261223T151907Z_arossia94_R001-123_a26404",
+  "task_id": "R001-123",
+  "reviewed_task_id": "T001-123",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-123] Certified the finite-group statements in T001-123. For the inclusion character of the fourth roots of unity on a singleton configuration space with constant kernel one, the identity-labelled one-step path has weight 1/4 in identity frames. A quarter turn at its final or initial end gives −i/4 or i/4 respectively. Equal quarter turns at both ends preserve the weight.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-123.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_123.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 659,
+  "created_at": "2026-12-23T15:19:07Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "15615f0c271a3e329b127d935c4ebcd00bed475a7e718375b72d98ddcbdbde9c",
+    "report_sha256": "4f23137b92a69761930fb63b7d25d50fcd6fbc64acf64ae3124e7500011e0278",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-23T15:16:01Z"
+  }
+}

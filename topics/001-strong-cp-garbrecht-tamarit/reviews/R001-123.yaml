@@ -1,0 +1,31 @@
+review_task_id: R001-123
+reviewed_task_id: T001-123
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For a finite group K acting on X by A, a group character χ into the multiplicative monoid of ℂ and a simultaneously invariant kernel S, the normalized one-step term |K|⁻¹χ(g)⁻¹ S(y,A(g)z) acquires the factor χ(h₀)/χ(h₁) under the two endpoint changes. The n-step product, including its endpoint delta, acquires χ(h₀)/χ(hₙ). This gives invariance on the diagonal if hₙ=h₀. Equal images of x alone leave the factor. If the images differ and the original diagonal term is nonzero, the transformed term evaluated at the repeated transformed initial endpoint vanishes, by uniqueness of the terminal point of a nonzero term. For a fixed nonzero term of positive length, invariance under all h with both endpoints transformed is equivalent to χ=1. Zero-weight and empty paths cannot detect nontrivial χ. With X finite and S commuting with all the action matrices, the trace of the nth power of the projected S equals the sum over x and diagonal paths, including n=0. This specializes to the endpoint action g(s(e)) x(e) g(t(e))⁻¹ on finite function spaces.
+  For a transitive finite permutation action the trivial-character average has each entry 1/|X|, a pointwise statement vacuous when X is empty. The average equals I exactly for a pointwise trivial action. For one edge between two distinct vertices, restriction commutes with the permutation-matrix construction. Every proper fixed subset of the two vertices gives the constant matrix 1/|G|, recovering the explicit two-sided and one-sided averages; fixing both gives I. Agreement in these two cases is equivalent to |G|=1. The single-loop conjugation average equals I iff G is abelian. Groups of order below six commute and the order-six Sym(3) loop average differs from I.
+  At exponent zero the three traces for (PS)^0, P S^0 and S^0 are |X|, tr(P), |X|. For Hermitian idempotent P, tr(P)=|X| iff P=I. For idempotent P commuting with S and k=n+1 the first two traces agree, and equality to tr(S^k) is equivalent to vanishing complementary trace at that k. The two-dimensional diagonal projector and swap give traces 0,1,2 at k=2, whereas with S=P the projected and full positive-power traces agree despite P≠I. For the proper two-vertex subset and S=I the projected positive-power trace is 1 and the full trace is |G|.
+  Write D=[K,K]. Every χ kills D, even without finiteness. For finite K each g outside D is distinguished by some χ. The sum of inverse character values over χ is the number of characters on D and zero elsewhere; the sum over g is |K| for χ trivial and zero otherwise. Multiplying the number of characters by |D| gives |K|. For any finite complex matrix representation U, the sum of character projectors is the D-average A_D. Its complement R=I−A_D vanishes iff D acts trivially, equivalently iff the image of U commutes pairwise. The positive-power trace of S commuting with U decomposes into character-sector traces plus tr(R S^k). Nonzero invariant W inside im R has dimension at least two; an invariant irreducible W of dimension at least two lies inside im R. No irreducible multiplicities are computed. The natural Sym(3) permutation representation has nonzero R; abelian K and |K|<6 imply R=0 for every U. A nonabelian group can have representations with R=0.
+  For restriction r to B and extension e by 1, r e=id. A hom χ from functions V→G to any monoid kills the subgroup equal to 1 on B iff (χ∘e)∘r=χ; any factor through r equals χ∘e. For Circle-valued χ this is equivalent to unique Circle-valued factorization, even for infinite V. Complex characters on finite groups lift to Circle without changing their values; the complex-to-Circle factorization uses finiteness of V→G. On finite B into a commutative monoid the factor evaluates as the product of its single-coordinate evaluations. Empty B requires trivial χ; full B admits all χ. Character values and finite group orders in denominators never vanish.
+stage1_sha256: d2bcbdecca71d451b027f230269771858f4fcea962136f9c5002b27e7f1693f6
+stage1_locked_at: "2026-12-23T15:07:36Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-23T15:07:38Z"
+edge_cases_tested: Compared the locked readings of all 49 theorems with the public summary. Checked the nonzero and positive-length hypotheses in the character converse, the separate zero-step trace, the proper and full boundary subsets on one edge, and the order-six loop example. Checked that the sum of character projectors gives the commutator-subgroup average and that the irreducible-subspace inclusion assumes stability and dimension at least two. The literature records retain partial status for EQ-18 and EQ-19 and extracted status for ASSUMP-09 and LIMIT-08. The Lean witness evaluates the two endpoint changes separately and together. On the CLI phase grid the denominator 4w stays nonzero.
+summary: Certified the finite-group statements in T001-123. For the inclusion character of the fourth roots of unity on a singleton configuration space with constant kernel one, the identity-labelled one-step path has weight 1/4 in identity frames. A quarter turn at its final or initial end gives −i/4 or i/4 respectively. Equal quarter turns at both ends preserve the weight.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_123.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_123.framedWeight_eq
+  - LeanHEP.Topics.StrongCP.Audits.R001_123.one_step_endpoint_weights
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-opus-5-6
+created_at: "2026-12-23T15:19:07Z"
