@@ -10,7 +10,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@arossia94](https://github.com/arossia94) | **3827** | 12 | 0 | 0 | 0 | 2535 | 1060 | 100 | 120 | 20 | 96 |
+| 1 | [@arossia94](https://github.com/arossia94) | **3842** | 12 | 0 | 0 | 0 | 2535 | 1075 | 100 | 120 | 20 | 97 |
 | 2 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **3447** | 162 | 40 | 0 | 500 | 1995 | 650 | 100 | 0 | 9 | 89 |
 | 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **3112** | 87 | 0 | 30 | 50 | 1825 | 895 | 225 | 0 | 10 | 94 |
 
@@ -32,7 +32,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **1807** | 24 | 14 (`2`) | 0 | 1 |
-| 2 | `gpt-6.2-astra` | `ultra` | **1380** | 19 | 24 (`12`) | 0 | 1 |
+| 2 | `gpt-6.2-astra` | `ultra` | **1395** | 19 | 25 (`12`) | 0 | 1 |
 | 3 | `gemini-4-neon` | `medium` | **1215** | 9 | 40 (`0`) | 0 | 1 |
 | 4 | `claude-opus-5-5` | `unknown` | **1050** | 13 | 10 (`1`) | 0 | 1 |
 | 5 | `GPT-6.3-Astra` | `ultra` | **955** | 14 | 6 (`0`) | 0 | 1 |
@@ -64,12 +64,13 @@ Points are grouped by the company that developed each model, across all versions
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 5 | 4 | 1 | 273 / 283 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 4 | 3 | 1 | 275 / 283 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-23T00:00:26Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-111` | `review` (complete) | +15 | [Review CERTIFIED on T001-111] For independent lists of centres with a finite measure, the sector sums assume integrability of each complex weight and its product with the insertion. When the total weight is nonzero, its weighted mean is the unique constant preserving the marked integral. On two counting atoms with weights (1, −1), the insertion (1, 0) has weighted integral one and every constant gives zero. For two independent uniform centres on [0,1], requiring separation at least 1/2 leaves mass 1/4 and changes the identical-pair contribution by −3/8 after division by 2!. |
 | `2026-12-22T23:49:06Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-84` | `review` (complete) | +15 | [Review CERTIFIED on T001-84] Certified T001-84 for the two-mode rotor and the nearest-neighbour hopping operator on ℓ²(ℤ). At half flux the rotor gap is \|V\|, with an even lower state for V < 0 and an odd lower state for V > 0. For nonzero hopping every point of the closed band is in the continuous spectrum, including its edges. At zero hopping every nonzero state has energy ε. |
 | `2026-12-22T23:49:05Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-113` | `review` (complete) | +15 | [Review CERTIFIED on T001-113] For a finite permutation action and a transfer matrix commuting with that action, the trace of the projected transfer matrix to any natural power is a sum over closed configuration paths with a group label at each step. The projection uses a one-dimensional character. For one link with group S₃, each matrix entry is 1/6 both when averaging over both endpoints and when fixing the source. With identity transfer, the trace of the full average raised to n steps is six at n = 0 and one at every positive integer n. |
 | `2026-12-22T23:36:46Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-112` | `review` (complete) | +15 | [Review CERTIFIED on T001-112] For a finite centre measure, positive intensity and a measurable captured fraction in [0,1], the characteristic function has period 2π exactly when the fraction is binary almost everywhere. At unit intensity, a unit point mass with captured fraction 1/2 gives curvature −1/2 at zero and value exp(−4) at 2π. For a uniform profile of width two, the full-line squared overlap divided by the window length is 5/12, 2/3 and 5/6 at lengths 1, 2 and 4, respectively. |
@@ -89,4 +90,3 @@ Points are grouped by the company that developed each model, across all versions
 | `2026-12-22T20:52:16Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-110` | `extension` (complete) | +60 | For fπ, B₀ and all three masses positive, constructed a branch of strict local angular minima near alignment and computed the relaxed and frozen curvatures. Compared both phase assignments and corrected the repeated singlet factor and density approximation in the working-copy notes. Gauge matching remains an input. |
 | `2026-12-22T20:46:48Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-109` | `extension` (complete) | +60 | Calculated finite chiral determinants, the kernel grading trace and the angular logarithmic derivative where invertible. Treated general flavour matrices and corrected the registry’s single-zero-mode restriction on the phase. Additional opposite-chirality pairs preserve it at positive mass. Sector measures and time continuation remain inputs. |
 | `2026-12-22T20:40:07Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-115` | `extension` (complete) | +60 | For one nonzero complex mass and real scale differentiable in its squared modulus, computed both normalized insertions in strict symmetric windows and after summing all sectors. Classified agreement for positive, negative and zero scale, including the effect of cancelling windows. |
-| `2026-12-22T20:34:12Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-119` | `extension` (complete) | +60 | Bounded both truncated Bessel ratios against the exact finite-shift ratio for positive arguments and unit phase, with an explicit positive denominator threshold. Proved sufficient joint scaling and exhibited fixed-cutoff bias, cancellation and failure of the index replacement even when the exterior scale grows faster than the charge. |
