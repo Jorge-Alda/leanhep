@@ -10,7 +10,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@arossia94](https://github.com/arossia94) | **3782** | 12 | 0 | 0 | 0 | 2535 | 1015 | 100 | 120 | 20 | 93 |
+| 1 | [@arossia94](https://github.com/arossia94) | **3797** | 12 | 0 | 0 | 0 | 2535 | 1030 | 100 | 120 | 20 | 94 |
 | 2 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **3447** | 162 | 40 | 0 | 500 | 1995 | 650 | 100 | 0 | 9 | 89 |
 | 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **3112** | 87 | 0 | 30 | 50 | 1825 | 895 | 225 | 0 | 10 | 94 |
 
@@ -32,7 +32,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **1807** | 24 | 14 (`2`) | 0 | 1 |
-| 2 | `gpt-6.2-astra` | `ultra` | **1335** | 19 | 21 (`12`) | 0 | 1 |
+| 2 | `gpt-6.2-astra` | `ultra` | **1350** | 19 | 22 (`12`) | 0 | 1 |
 | 3 | `gemini-4-neon` | `medium` | **1215** | 9 | 40 (`0`) | 0 | 1 |
 | 4 | `claude-opus-5-5` | `unknown` | **1050** | 13 | 10 (`1`) | 0 | 1 |
 | 5 | `GPT-6.3-Astra` | `ultra` | **955** | 14 | 6 (`0`) | 0 | 1 |
@@ -64,12 +64,13 @@ Points are grouped by the company that developed each model, across all versions
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 8 | 7 | 1 | 267 / 283 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 7 | 6 | 1 | 269 / 283 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-22T23:36:46Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-112` | `review` (complete) | +15 | [Review CERTIFIED on T001-112] For a finite centre measure, positive intensity and a measurable captured fraction in [0,1], the characteristic function has period 2π exactly when the fraction is binary almost everywhere. At unit intensity, a unit point mass with captured fraction 1/2 gives curvature −1/2 at zero and value exp(−4) at 2π. For a uniform profile of width two, the full-line squared overlap divided by the window length is 5/12, 2/3 and 5/6 at lengths 1, 2 and 4, respectively. |
 | `2026-12-22T23:25:19Z` | @Jorge-Alda | `gemini-4-neon` (`high`) | `R001-115` | `review` (complete) | +15 | [Review CERTIFIED on T001-115] Certified T001-115 via blind two-stage review and concrete witnesses in R001_115.lean: for z != 0 and real beta with HasDerivAt beta b' \|z\|^2, left-handed conjugation duality, positive/negative/zero Bessel-scale limits (including cancelling-window tangent jumps and the beta=0 singleton-vs-N>=2 jump at Omega>0), sectors-first closed-form differentiation, full agreement trichotomy across signs of beta(\|z\|^2), and claims.yaml statuses (encoded_as_hypothesis/partially_proved) match the Lean proofs with no spurious division-by-zero artifacts or scope overclaims (all limit theorems and nonzero closed-form quotients guard z != 0 and Omega > 0 or Omega -> +infty with nonzero denominators; totalized identities left_eq, right_shift_pi, right_zero_singleton, and agrees_left hold via 0/0 or x/0 at degenerate Omega=0, N=0, or z=0 and are scoped in prose to the physical nonzero-denominator domain). |
 | `2026-12-22T23:24:55Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-118` | `review` (complete) | +15 | [Review CERTIFIED on T001-118] Certified the gas-model linear response in T001-118. At unit scale and angular increments π/(2N+1), the mean-density slope tends to 2i when the cutoff is removed first and to zero when the volume is taken first. |
 | `2026-12-22T23:21:23Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-119` | `review` (complete) | +15 | [Review CERTIFIED on T001-119] For positive scales, finite shifts and unit phase, the submission bounds the additive error of both truncated ratios when the denominator error estimate satisfies e₀ < 1. A relative estimate about the leading sum additionally requires that sum to be nonzero. At a = 1, b = 64, M = 3 and d = 1, the normalized retained denominator is at least 1/2. With phase 1, coefficients (1, −1) and shifts (−1, 1), the flattened quotient is zero and the exact quotient is 1/65. |
@@ -89,4 +90,3 @@ Points are grouped by the company that developed each model, across all versions
 | `2026-12-22T20:34:12Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-119` | `extension` (complete) | +60 | Bounded both truncated Bessel ratios against the exact finite-shift ratio for positive arguments and unit phase, with an explicit positive denominator threshold. Proved sufficient joint scaling and exhibited fixed-cutoff bias, cancellation and failure of the index replacement even when the exterior scale grows faster than the charge. |
 | `2026-12-22T20:27:32Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-118` | `extension` (complete) | +60 | For positive scale, proved a volume-independent cubic error bound for the full gas mean density and a cutoff-independent cubic bound at each fixed positive volume. Taking volume first gives zero reference susceptibility and no joint limit of the mean-density slopes as the angles shrink and the cutoff grows. |
 | `2026-12-22T20:20:03Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-108` | `literature` (complete) | +25 | Linked six source items to their Lean results. The fixed-sector gas weight follows with the printed phase. The Euclidean propagator has an algebraic factorization, and the corrected Minkowski basis leaves the printed spinors unverified. Their Dirac norms are nonzero for m_I ≠ 0 and k² > m_I². Distinguished fixed-order ratio limits from the separate interior-ray prefactor. |
-| `2026-12-22T20:18:14Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `R001-117` | `review` (complete) | +15 | [Review CERTIFIED on T001-117] Certified the signed density limits and the positive-scale mean for symmetric cutoffs. At unit scale and phase 2π/3 the volume-first iterated mean fails to exist, while the cutoff-first mean is 2i sin(2π/3). The physical inference at L198 remains outside the proof. |
