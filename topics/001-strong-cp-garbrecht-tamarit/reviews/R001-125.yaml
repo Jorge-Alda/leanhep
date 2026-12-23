@@ -1,0 +1,30 @@
+review_task_id: R001-125
+reviewed_task_id: T001-125
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  1–3. With finitely many independent complex eigenvectors uᵢ of T and nonzero eigenvalues dᵢ, let Gᵢⱼ=ℓᵢ(uⱼ). If det G=0 then for each mixing matrix A the reconstruction S formed from inverse eigenvalues and the rows of Aℓ fails at least one inverse identity at some point of span(u). This quantifies over that reconstruction family. For the explicit C² example, T=[[2,1],[0,3]], u₀=(1,0),u₁=(1,1), d=(2,3). With Gram entries [[1,1],[1,2]] the raw first output coordinate on u₀ is 5/6 and the inverse-overlap correction gives 1/2 and a two-sided inverse everywhere. Repeating the first projection gives a singular all-ones matrix and both the stated raw failure on u₁−u₀ and failure of universal inverse identities after totalized correction. If one eigenvalue is zero and its eigenvector nonzero, its isolated scalar summand vanishes by totalized inversion and every linear S fails S(Tuⱼ)=uⱼ. Other modes need not be independent.
+  4–8. The algebra data obey the displayed anticommutation table. Given a complex derivative at z=ct, c=i exp(−iv), the real-parameter derivative of f(cs) is c times its complex derivative there. Inserting that derivative in slot zero yields the stated pointwise equality of the two contractions with the identical mass term. A concrete matrix system and quadratic f have nonzero derivative for t≠0 and realize the identity for arbitrary other coefficients. At angle π/4, positive real widths a,b and constant complex amplitudes x,y, the rotated pairing is locally integrable and its two one-sided improper limits sum to the ordinary real-axis pairing, conjugate(x)y sqrt(π/((a+b)/2)). The rotated integrand is Bochner integrable exactly if x or y vanishes. Assuming the ordinary pairings equal the Kronecker delta for all pairs of such constant modes forces i=j for every supplied pair and gives rotated improper value one and nonintegrability. No multi-mode orthogonality witness is inferred. At widths π and unit factors the split improper value is 1 and the totalized whole-line integral is 0.
+  9–17. Write C_d for the normalized exponential cosine integral, J_d for the ordinary oscillatory cosine integral and F_N for the first Fourier pairing of the normalized symmetric cutoff. For N≥1, F_N(w)=2π C₁(w)/C₀(w) even under totalized division. C_d is continuous. For σ=±i, C₀(σx)=J₀(x) and C₁(σx)=σJ₁(x). Above each real threshold there is a simple zero of J₀ with nonzero numerator, F_N=0 at the zero and arbitrarily large modulus throughout a sufficiently small punctured real neighborhood for all N≥1. For arbitrarily large radii there are nonzero denominators with common excursions above any fixed bound. On the cofinal filter excluding denominator zeros the first pairing admits no finite product-filter or either iterated limit. At θ=±π/2 and fixed u∈(0,1), fixed N≥1 give radial limit 2π on tilt uθ. For each b<1 and any radius and size thresholds a radius and tilt u∈(max(b,0),1) give nonzero denominator and excursions for all N≥1, precluding uniform convergence to 2π on that interval for the joint filter and at every fixed N≥1.
+  18–27. Raw and normalized finite sums satisfy the exact (−w,t) to (w,t+π) identity for all N including zero. For each fixed φ with π/2<|φ|≤π, w=R exp(iφ), the zeroth coefficient is eventually nonzero and its modulus tends to infinity. The raw pairing against a C¹ complex-valued 2π-periodic test with f(π)≠0 diverges in modulus in the product filter N,R→∞. At fixed N and t the normalized cutoff has radial limit Σ_{d=−N}^N exp(i d(t+π)). At every t there is no finite radial-first iterated limit and no finite product-filter limit. For the full exponential quotient exp(w cos t)/C₀(w) the radial limit is zero when cos t>−1 and the norm tends to infinity when cos t=−1. These pointwise assertions use fixed angle and phase. A product-filter failure does not classify each diagonal path.
+stage1_sha256: fd0f58136ae0b537b6685a29c86421faaf6793cf7959405b0f31a370f3f800cc
+stage1_locked_at: "2026-12-23T15:30:18Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-23T15:30:19Z"
+edge_cases_tested: Checked the nonzero-spectrum guards in all four mode-kernel identities and the obstruction for row recombinations of singular Gram data on the independent eigenmode span. Checked the discrete-adjoint source at line 844 and the separate differentiability hypothesis for the contour derivative. Checked the angular shift by π on fixed left rays, the nonzero test value at π for divergence of the raw pairing, and exclusion of exact denominator zeros in the regular-axis limit. The unequal-width witness tests conjugation in the first amplitude. The punctured-limit witness uses the same positive cutoff on both sides of each tested zero.
+summary: Certified the finite-mode, contour-pairing, and fixed-ray results in T001-125. At angle π/4, constant amplitudes i and 1 with widths π/2 and 3π/2 give the two-ended improper pairing −i and totalized Lebesgue integral zero. On either imaginary half-axis there are arbitrarily large radii where the zeroth coefficient vanishes, the first coefficient survives, and every cutoff N ≥ 1 gives a totalized first pairing of zero with no finite punctured radial limit.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_125.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_125.unequal_width_pairing
+  - LeanHEP.Topics.StrongCP.Audits.R001_125.no_removable_value
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-23T15:35:44Z"
