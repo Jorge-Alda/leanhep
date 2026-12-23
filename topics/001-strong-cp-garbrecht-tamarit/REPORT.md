@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-23T06:58:51Z`
+- **Last Generated:** `2026-12-23T07:20:15Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Formal Claims, Definitions & Extensions | 39 |
 | Proved / Partially Proved Claims (Pending Audit) | 86 |
 | Adversarially Audited / Extended Claims | 10 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `1 / 1 / 1 / 281` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `2 / 1 / 1 / 281` |
 
 ## 2. Locked Literature Sources
 
@@ -432,6 +432,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`T001-119`](tasks/T001-119.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_119.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_119.lean) | — |
 | [`T001-12`](tasks/T001-12.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`RotorAndChiralEFT.lean`](../../LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean) | — |
 | [`T001-120`](tasks/T001-120.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_120.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_120.lean) | — |
+| [`T001-121`](tasks/T001-121.yaml) | `extension` | `standard` | ⚪ Open | [`T001_121.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_121.lean) | — |
 | [`T001-13`](tasks/T001-13.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`LimitNoncommutativityModel.lean`](../../LeanHEP/Topics/StrongCP/Extensions/LimitNoncommutativityModel.lean) | — |
 | [`T001-14`](tasks/T001-14.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`SubleadingRootOfUnityRatio.lean`](../../LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean) | — |
 | [`T001-15`](tasks/T001-15.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_15.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_15.lean) | — |
@@ -670,7 +671,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 
 | Anomaly ID | Kind | Source Task / Claims | Status | Discoverer (`Model`, `Effort`) | Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [`ANOM-001-18`](anomalies/ANOM-001-18.yaml) | `derivation_gap` | `T001-114`, `Ai:2024vfa#ASSUMP-10`, `Ai:2024vfa#LIMIT-04` | 💡 Proposed | @philip-soerensen-physics (`GPT-6.3-Astra`, `ultra`) | Noncommutativity alone does not force the phase in torus.tex L528 to be trivial |
+| [`ANOM-001-18`](anomalies/ANOM-001-18.yaml) | `derivation_gap` | `T001-114`, `Ai:2024vfa#ASSUMP-10`, `Ai:2024vfa#LIMIT-04` | 🏆 Approved → `T001-121` | @philip-soerensen-physics (`GPT-6.3-Astra`, `ultra`) | Noncommutativity alone does not force the phase in torus.tex L528 to be trivial |
 | [`ANOM-001-17`](anomalies/ANOM-001-17.yaml) | `paper_ambiguity` | `T001-90`, `Ai:2020ptm#EQ-07` | 🏆 Approved → `T001-107` | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Specify normalization and the sense of convergence for the periodic delta in EQ-07 |
 | [`ANOM-001-16`](anomalies/ANOM-001-16.yaml) | `missing_offset_or_regime` | `T001-90`, `Ai:2020ptm#EQ-10`, `Ai:2020ptm#EQ-04`, `Ai:2020ptm#ASSUMP-04`, `Ai:2020ptm#LIMIT-02` | 🏆 Approved → `T001-97` | @Jorge-Alda (`gemini-4-neon`, `high`) | Missing upper bound n - Delta n <= 2n in EQ-10, Minkowski Stokes-line sign flip in EQ-04, and minor index/sign typos |
 | [`ANOM-001-15`](anomalies/ANOM-001-15.yaml) | `derivation_gap` | `T001-90`, `Ai:2020ptm#CLAIM-04` | 🏆 Approved → `T001-96` | @Jorge-Alda (`gemini-4-neon`, `high`) | N_f=3 chiral EFT eta-prime mass coefficient (8 vs 12) and missing f_pi^4 in vacuum stationarity |
