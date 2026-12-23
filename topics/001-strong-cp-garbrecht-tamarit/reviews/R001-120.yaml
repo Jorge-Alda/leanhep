@@ -1,0 +1,25 @@
+review_task_id: R001-120
+reviewed_task_id: T001-120
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For each N the continuous even cosine kernel D_N(x)=1+2 sum_{k=1}^N cos(2πkx) has the stated successor difference, sine-product identity at all x, half-interval mass 1/2, central unit-interval mass 1 and D_N(0)=1+2N. It has no finite pointwise limit at any x and is bounded in N by 1/|sin(πx)| when x is not an integer. Write A=1/(4π²m), B=-1/(4π²pm)+(d/p)²/(4π²), E_N=A D_N+pB. For fixed m>0 and arbitrary p,d, E_N has no finite limit anywhere and tends to +∞ at zero. With totalized division, m=0 instead makes E_N constant and p=0 makes B=0. On [0,1] the series with terms cos(2πkx)/k² for k>=1 sums to π²(x²-x+1/6), so its partial sums divided by 2π² tend to G=(x²-x+1/6)/2. Globally G'=x-1/2, G(0)=G(1), the right slope at zero minus the left slope at one is -1, and G(|x-y|)-G(x)-G(y)+G(0)=min(x,y)-xy. The finite-sum combination converges to that value for x,y in [0,1]. For a≤b the sine integral against any interval-integrable g tends to zero as the odd frequency grows. xπ sinc(πx)=sin(πx) everywhere and sinc(πx) is nonzero inside (-1,1). On -1<a≤b<1, an arbitrary family satisfying the sine-product identity has integral tending to zero strictly away from zero and pairing against f-f(0) tending to zero for globally C¹ f. The identity leaves values at integers free. The finite phase-difference identity holds for all p (totalized division), while for m,p>0 the finite position and differentiated products H_N(t,u), J_N(t,u) respectively equal A p F_N((t-u)/p) and E_N((t-u)/p)/p. The D_N primitive based at zero tends to S=sign/2 on (-1,1), and the ordered interval limit is S(b)-S(a). E_N therefore has interval limit A(S(b)-S(a))+(b-a)pB, with the finite integral splitting for all endpoints. For m,p>0 its central-period integral is d²/(4π²p) at each N. For all m,p,d its pairing on [-1/2,1/2] against fixed globally C¹ f tends to A f(0)+pB∫f. At u=0, m,p>0 the J_N interval integral rescales exactly to E_N on [a/p,b/p] and its central-period integral has the same exact value. For -p<a<b<p, J_N integrals always converge and their limit equals the closed-interval Dirac-plus-constant integral C(m,p,d,0,a,b) iff both endpoints are nonzero. An endpoint at zero gives half the contact coefficient, explicitly A/2+bB on [0,b] for 0<b<p, whereas the closed interval contains the full atom. The iff excludes degenerate intervals and outer endpoints."
+stage1_sha256: c901249917c3ec3c8475e86628250b3248a98cb8ae0145e62c7211138df565f0
+stage1_locked_at: "2026-12-22T23:31:06Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-22T23:31:12Z"
+edge_cases_tested: "For m=2, β=4 and displacement 1, the smooth density is −1/(64π²). On [−2,0] the symmetric cutoff contributes half the contact coefficient, while the closed interval contains the full atom. The grid for sin((2N+1)θ/2)/sin(θ/2), N=1,…,12, flagged the denominator at θ=0 and alternating values at θ=π. The finite cosine sum is defined at contact, where its value is 1+2N. The pinned source fixes the endpoints and the mode variances enter as input."
+summary: "At mass 2, period 4 and displacement 1, every symmetric cutoff gives 1/(32π²) on [−2,0] with insertion at zero. The closed-window measure gives 3/(32π²) for the same parameters."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_120.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_120.upper_endpoint_values
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-23T00:01:04Z"

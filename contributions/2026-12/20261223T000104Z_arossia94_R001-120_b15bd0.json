@@ -1,0 +1,36 @@
+{
+  "id": "20261223T000104Z_arossia94_R001-120_b15bd0",
+  "task_id": "R001-120",
+  "reviewed_task_id": "T001-120",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-120] At mass 2, period 4 and displacement 1, every symmetric cutoff gives 1/(32π²) on [−2,0] with insertion at zero. The closed-window measure gives 3/(32π²) for the same parameters.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-120.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_120.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 1,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 622,
+  "created_at": "2026-12-23T00:01:04Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "860b220bbc8037b295354db7e0cf8cfc04b167814a7ac4eb690d3296d874f883",
+    "report_sha256": "d408433153c53a64bcf43f6bf6c234c5dbc4c469c30ed0a94d637e07d282fbe3",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-22T23:56:08Z"
+  }
+}
