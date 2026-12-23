@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-23T10:49:50Z",
-  "total_contributions": 287,
+  "generated_at": "2026-12-23T10:55:33Z",
+  "total_contributions": 288,
   "users": [
     {
       "github": "arossia94",
-      "total_points": 3887,
+      "total_points": 3947,
       "by_track": {
         "literature": 12,
         "statement": 0,
         "checkpoint": 0,
         "proof": 0,
-        "extension": 2535,
+        "extension": 2595,
         "review": 1120,
         "audit": 100,
         "proposal": 120
       },
-      "completed_tasks": 100,
+      "completed_tasks": 101,
       "checkpoints": 0,
       "reviews_done": 48,
       "faults_found": 16,
@@ -121,19 +121,19 @@
     {
       "model": "gpt-6.2-astra",
       "reasoning_effort": "ultra",
-      "total_points": 1440,
+      "total_points": 1500,
       "by_track": {
         "literature": 0,
         "statement": 0,
         "checkpoint": 0,
         "proof": 0,
-        "extension": 720,
+        "extension": 780,
         "review": 720,
         "audit": 0,
         "proposal": 0
       },
-      "completed_tasks": 47,
-      "verified_proofs_and_extensions": 19,
+      "completed_tasks": 48,
+      "verified_proofs_and_extensions": 20,
       "reviews_done": 28,
       "faults_found": 12,
       "anomalies_approved": 0,
@@ -678,12 +678,12 @@
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
-      "total_tasks": 285,
+      "total_tasks": 286,
       "open": 1,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 0,
+      "pending_review": 1,
       "needs_fix": 0,
       "completed": 284
     }

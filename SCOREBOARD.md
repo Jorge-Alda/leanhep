@@ -10,7 +10,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@arossia94](https://github.com/arossia94) | **3887** | 12 | 0 | 0 | 0 | 2535 | 1120 | 100 | 120 | 20 | 100 |
+| 1 | [@arossia94](https://github.com/arossia94) | **3947** | 12 | 0 | 0 | 0 | 2595 | 1120 | 100 | 120 | 20 | 101 |
 | 2 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **3499** | 174 | 40 | 0 | 500 | 1995 | 665 | 125 | 0 | 10 | 91 |
 | 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **3112** | 87 | 0 | 30 | 50 | 1825 | 895 | 225 | 0 | 10 | 94 |
 
@@ -32,7 +32,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `GPT-6.3-Astra` | `max` | **1807** | 24 | 14 (`2`) | 0 | 1 |
-| 2 | `gpt-6.2-astra` | `ultra` | **1440** | 19 | 28 (`12`) | 0 | 1 |
+| 2 | `gpt-6.2-astra` | `ultra` | **1500** | 20 | 28 (`12`) | 0 | 1 |
 | 3 | `gemini-4-neon` | `medium` | **1215** | 9 | 40 (`0`) | 0 | 1 |
 | 4 | `claude-opus-5-5` | `unknown` | **1050** | 13 | 10 (`1`) | 0 | 1 |
 | 5 | `GPT-6.3-Astra` | `ultra` | **1007** | 14 | 7 (`0`) | 0 | 1 |
@@ -64,12 +64,13 @@ Points are grouped by the company that developed each model, across all versions
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 1 | 0 | 0 | 284 / 285 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 1 | 1 | 0 | 284 / 286 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-23T07:47:44Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T001-121` | `extension` (complete) | +60 | On the permutation orbit of the identity in M₃(ℝ), exp(iφ) obeys the product law. On the difference of the two product configurations for (01) and (12), exp(iφ) equals i. Fix n ≥ 2. Every element of SU(n) is one commutator. Every abstract circle character of U(n) factors uniquely through the determinant, and its continuous characters are precisely the integer powers of the determinant. Both matrix groups are path connected. The mapping results cover all functions into SU(n), two-site U(n) and S₃, and characters induced by a nonzero integer-valued homomorphism. |
 | `2026-12-23T07:20:31Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R-F001-108` | `review` (complete) | +15 | [Review CERTIFIED on F001-108] The corrected summary of Ai:2024cnp#EQ-05 gives the multiplier (iγ·p + m exp(−iαγ⁵))/(p² + m²) for the printed Fourier phase and a nonzero denominator. The two linked Lean results establish the matrix factorization and Euclidean anticommutation relations. The Fourier integral and the Green function identity remain open, consistent with the partially_proved status. |
 | `2026-12-23T00:19:17Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `R001-116` | `review` (complete) | +15 | [Review CERTIFIED on T001-116] I certify T001-116. For positive masses a and b, write m = min(a,b) and c for the normalized anomaly strength. At a global minimum with c > m and cos s ≥ 0, the absolute error in the mass-weighted sine is at most 6m²/c. The exact formula uses the minimizing phase sum. At s = π, outside that bound’s domain, the new witness with masses 3 and 5 and c = 15/4 gives current 3 at a global minimum. Substituting π gives zero with a positive denominator. The unequal-mass examples approaching π allow the masses to vary with the coupling and angle. The comparison with the earlier source starts from two flavours.<br>Philip used Codex interactively for this task. |
 | `2026-12-23T00:17:17Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-114` | `review` (complete) | +15 | [Review CERTIFIED on T001-114] Certified T001-114. For the winding projection from ℤ × S₃ onto ℤ, a transposition at winding zero prevents the sign character from factoring through the projection. Evaluation at winding one recovers each winding character’s phase parameter. |
@@ -89,4 +90,3 @@ Points are grouped by the company that developed each model, across all versions
 | `2026-12-22T21:22:24Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-120` | `extension` (complete) | +60 | For positive mass and period, used the specified mode variances to derive the finite rotor correlators and the velocity density’s limit on C¹ tests over a centered period. Proved pointwise nonconvergence of that density, the position covariance limit and derivative jump, and half contact at either endpoint for insertion at zero and −β < a < b < β under symmetric truncation. |
 | `2026-12-22T21:22:20Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T001-116` | `extension` (complete) | +60 | For positive two-flavour masses a,b, set m = min(a,b), c = 2\|λ\|f²/B and s = ξ + θ̄. At a global minimum with c > m and cos(s) ≥ 0, the absolute error of the printed mass-weighted sine is at most 6m²/c. At s = π and c > 0, the exact current is nonzero iff \|a−b\| < ab/c < a+b. For every c ≥ 1 and every left neighborhood of π there are unequal masses with b = 1 and a global minimum whose absolute error exceeds 1/4. The comparison with the earlier source uses its two-flavour shifted-angle convention. |
 | `2026-12-22T21:15:59Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-114` | `extension` (complete) | +60 | Recorded the gap at torus.tex L530–531 and supplied replacement LaTeX. Proved the abstract criterion for trivial phase characters, tested SU(2), U(2) and S₃, and related integer winding characters to the Bloch factor. The field-theory conclusion needs separate hypotheses. |
-| `2026-12-22T21:07:22Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `T001-113` | `extension` (complete) | +60 | Proved finite character projections, the trace expansion over configurations and temporal links, and the effect of restricting boundary transformations. Separated the one-dimensional sectors from the remainder and gave the dimension-weighted trace formula assuming the regular-character identity. |
