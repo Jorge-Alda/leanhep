@@ -1,0 +1,28 @@
+review_task_id: R001-114
+reviewed_task_id: T001-114
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "The rational-to-real period-one additive circle map reflects zero. For any abstract group G, an element belongs to its commutator subgroup exactly when every circle character kills it. Thus all characters are trivial exactly for a perfect group. A dense commutator subgroup suffices for continuous characters. The SU(2) first row fixes its second and is normalized. Diagonal and real rotation subgroups satisfy addition and sandwich laws and generate every matrix by a three-factor decomposition. Halving kills their images under any character, hence all abstract SU(2) characters are trivial, including at the zero-coordinate boundaries of the decomposition. Distinct transpositions in S3 give a noncommuting pair with sign -1, continuous for the discrete topology. The U(2) determinant has a continuous section diag(z,1) through the identity and attains every z on the identity component. Globally a noncommuting pair has both determinants nontrivial. On the identity component the exhibited pair need only have its first determinant nontrivial. For additive n:G→ℤ one obtains the identity, inverse, and integer power rules and the characters g↦z^(n g), with trivial value on the kernel and the pointwise exponential formula using arg(z). For surjective n precisely the characters trivial on ker(n) have this form, with unique z. For n(k)=2k the signs z and -z give identical characters. No continuity of n or these characters is assumed. A real shift function W(g•x)=W(x)+n(g) for all g,x implies additivity if a point is given. Under that shift law covariance of any complex function by exp(i n(g)θ) is equivalent to invariance after multiplication by exp(-iθW), including zero function and zero angle. At one fixed orbit basepoint x an explicitly assumed multiplicative orbit evaluation gives a character. Perfectness makes it trivial on the orbit, while a stabilizer element yields value one at x without perfectness. Neither existence of a physical shift function nor surjectivity of a physical n follows. The only scalar divisions are by two, group inverses and inverse images have no zero denominator."
+stage1_sha256: c310be14a167e221cf5a4a205d626d9fa7777d62570798fc9441935055cd844e
+stage1_locked_at: "2026-12-23T00:03:46Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-23T00:03:53Z"
+edge_cases_tested: Compared the sign and winding characters at a transposition of winding zero and evaluated the winding character at the integer generator for arbitrary circle phase, including 1 and −1. Checked the distinction between abstract and continuous characters, the identity-component determinant example, and the fixed-basepoint hypothesis against torus.tex L526–531 and L546.
+summary: Certified T001-114. For the winding projection from ℤ × S₃ onto ℤ, a transposition at winding zero prevents the sign character from factoring through the projection. Evaluation at winding one recovers each winding character’s phase parameter.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_114.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_114.winding_add
+  - LeanHEP.Topics.StrongCP.Audits.R001_114.winding_onto
+  - LeanHEP.Topics.StrongCP.Audits.R001_114.sign_does_not_factor
+  - LeanHEP.Topics.StrongCP.Audits.R001_114.winding_one_reads_phase
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-23T00:17:17Z"
