@@ -1,0 +1,36 @@
+{
+  "id": "20261223T154142Z_arossia94_R001-124_3a0038",
+  "task_id": "R001-124",
+  "reviewed_task_id": "T001-124",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-124] Certified the character classifications in T001-124 within their stated domains. In the sign-function example, changing the sign at a single real point leaves the Hausdorff quotient class unchanged, so evaluation at that point cannot descend to the quotient. Changing the sign on (a,b] with 0 ≤ a ≤ b ≤ 1 gives distance b−a from the identity. The compact and locally compact converse proofs explicitly assume separation by continuous characters on Hausdorff locally compact abelian groups.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-124.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_124.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 658,
+  "created_at": "2026-12-23T15:41:42Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "6793459115fb12fbb444868de53c4aae2d292423ba88926446a4a875061a09dc",
+    "report_sha256": "90a9cc24fdb5b415b9d5dfa7fc51d81c480426e37998e503bf5c34c0e4c5ca77",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-23T15:41:34Z"
+  }
+}
