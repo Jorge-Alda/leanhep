@@ -1,0 +1,32 @@
+review_task_id: R001-126
+reviewed_task_id: T001-126
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: missing_hypothesis
+blind_backtranslation: |-
+  Put T=A₀A₁A₂, P=A₀A₁+A₀A₂+A₁A₂ and H=CT/(T+CP). For positive coefficients H agrees with the reciprocal form C/(1+CΣ1/Aᵢ) for all real C (totalized at a negative pole). On A,C≥0 the denominator vanishes iff two coefficients vanish or C=0 and some coefficient vanishes. The extension lies between zero and each Aᵢ. A zero coefficient gives H=0 without sign restrictions. On a nonnegative face with a zero coefficient, agreement with the totalized reciprocal formula holds iff C=0. H tends jointly to zero on approach from the nonnegative cone and the reciprocal form tends to zero from strictly positive coefficients and nonnegative C; a base point outside the closure gives a vacuous within-filter. At fixed positive f,B,mᵢ the coefficients Bf²mᵢ are positive and as |λ|→∞ the limit at C=2|λ|f⁴ is the reciprocal of their reciprocal sum. A zero mᵢ gives H=0.
+  The stationary equations Aᵢ sin xᵢ=C sin(q−Σx) specialize to the shifted original equations with q_eff=q+Σα. For |q|,|xᵢ|<π/8 the residual angle is strictly between ±π/2. For positive Aᵢ, C≥0 and two boxed stationary points, Σx≤Σy implies yᵢ≤xᵢ and the two points agree. A coordinatewise continuous branch through 0 eventually lies in the box. Existence and uniqueness in the box hold in some neighborhood of q=0, and stationary germs through 0 continuous there agree eventually. For one zero coefficient, the others positive and C>0, the boxed solution assigns the full small offset to the zero coordinate. With A₀=A₁=0 there is a whole line (t,−t,0) at q=0. For unrestricted A,C the origin and (π,0,0) are distinct stationary points at q=0. For positive f,B,mᵢ and arbitrary λ,α there is a branch through zero giving a strict local minimum in the coordinates near θ=−Σα. The branch energy derivative is C sin(q_eff−Σx); at alignment it is zero and its second derivative is H with positive denominator. Exact alignment across phase choices gives the stated energy value, without uniqueness of the aligning phases. For positive A,C the common slope vanishes in the small stationary box iff the offset is zero. At C=0 this equivalence is unavailable.
+  With ∫w ≠0 and wh integrable, the matching and centered equations each select the unique average ∫wh/∫w. Nonzero ∫w excludes nonintegrable w under totalization. With w integrable, ∫w≠0 and wh nonintegrable, every centered integral is assigned zero, but matching selects only zero. The restricted Lebesgue measure on [0,1] has mass one and h(x)=1/x with w=1 realizes the failure despite h(0)=0.
+  For finite measure and integrable w,v,wh,vg, let a=∫w, b=∫v, P=∫wh, Q=∫vg, Eₙ(a)=aⁿ/n! and D₀=0, Dₙ(a)=aⁿ⁻¹/(n−1)! for n>0. The coefficient is c EₙEₖ+P DₙEₖ+Q EₙDₖ, with arguments a,b. The double sum is (c+P+Q)exp(a+b) and the difference-d sum is cZ_d+PZ_{d−1}+QZ_{d+1}. These formulas do not divide by a or b. At a=yVu,b=yV/u for the specified unit phase, the uninserted slice is u^d I_d(2yV); y=0 is included. The algebra-valued slice sum additionally takes the two inserted moments as inputs, V,m nonzero and the indicated continuity of operations. Its two shifts carry opposite phases and coefficients (1∓H)/2 for arbitrary H; idempotence is not part of the type. The associated termwise formula formally includes the m≠0 guard. No unproved pointwise replacement of marked factors by their means is inferred.
+  For two independent uniform coordinates on [0,1], the ordered separation events are almost everywhere disjoint for r≥0, meeting on the null diagonal at r=0. The mass of |x−y|≥r is (1−r)² for 0≤r≤1, so half its difference from full mass is −r+r²/2. Mass is one for r≤0 and zero for r>1, with r=1 giving zero by the middle formula.
+stage1_sha256: c9bed2ae92e39f63fee7bf105d96772b54338d80eab33dbd08fb04aeefd4d978
+stage1_locked_at: "2026-12-23T15:44:08Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-23T15:44:09Z"
+edge_cases_tested: The Lean witnesses evaluate both boundary values, prove the right-hand limit at fixed C = 1, and test the two chiral coefficients at g5 = 0. For t = 1/N the sampled susceptibility is 1/(2N+2). The numerical grid flags finite tail variation through N = 12, and the Lean limit settles convergence. Checked that integrability of the weighted insertion and the nonzero normalization enter the weighted-average equivalence, and that V and m are separately required to be nonzero in count_bessel. The original task explicitly requested replacement of the public susceptibility definition.
+summary: The fixed-difference count_bessel identity allows arbitrary g5 under its stated integrability and one-body moment hypotheses, with V and m nonzero. Its public description calls the coefficients chiral projections. In ℂ at g5 = 0 both equal 1/2, neither is idempotent and their product is 1/4. The projection interpretation requires g5² = 1. The extension adds guarded while retaining the original public susceptibility definition. At A = (0,0,1) and C = 1 the original gives 1/2, guarded gives zero and the original tends to zero along A = (t,t,1) as t tends to zero from above.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_126.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_126.massless_corner
+  - LeanHEP.Topics.StrongCP.Audits.R001_126.positive_corner_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_126.nonprojectors
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-opus-5-6
+created_at: "2026-12-23T15:50:41Z"
