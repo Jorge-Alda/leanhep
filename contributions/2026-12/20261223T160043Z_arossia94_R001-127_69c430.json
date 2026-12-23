@@ -1,0 +1,36 @@
+{
+  "id": "20261223T160043Z_arossia94_R001-127_69c430",
+  "task_id": "R001-127",
+  "reviewed_task_id": "T001-127",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-127] Certified the finite determinant formulas and the two ordered limits of the strict-window insertions under the stated hypotheses. A one-by-two coupling at negative unit mass and zero angle gives a nonzero block determinant with phase −1. At z = i, θ = −π/2 and β(s) = s−2, the same left insertion has limit 2i when volume tends to infinity first and −2i when cutoff tends to infinity first.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-127.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_127.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 668,
+  "created_at": "2026-12-23T16:00:43Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "adaf7fff8d06ee6d1ae7f0c047926a52053e55786c3241aee492fa319016df6b",
+    "report_sha256": "d3f6631c2f5266e905d0bb0aaacbc86b61bd9f6174acc2e0f0de1877b5243f1a",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-23T16:00:33Z"
+  }
+}
