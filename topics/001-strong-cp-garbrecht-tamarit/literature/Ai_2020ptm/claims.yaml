@@ -434,7 +434,7 @@ items:
       latex_label: null
       snippet_sha256: f4a14bc38b2688317c5a274a73b3839bccdc66ce044ca4399d2e5568d024f262
     latex_verbatim: "As a clarification, we recall that the justification of taking the limit of infinite $\\Omega_2$ before the sum over $\\Delta n$ is related to the fact that the classification into topological sectors labelled by integers is only necessarily enforced for infinite volume, in order for the action of the saddle points to remain finite. As it has been mentioned before, for the volume $\\Omega_1$ the quantity $\\Delta n_1$ is not enforced to be an integer, and the restriction to integer values  should be understood as an approximation in which one neglects contributions coming from particular fluctuations near the boundary of $\\Omega_1$ (e.g. instantons with centres close to the boundary of $\\Omega_1$). We expect the approximation to be accurate whenever $\\Omega_1$ is large but finite and embedded into a much larger volume, such that the region in which the additional fluctuations are ignored has a small relative weight."
-    mathematical_summary: "Restricting finite-subvolume charge Δn₁ to integers neglects fluctuations near the boundary. The paper expects this approximation to be accurate when Ω₁ is large but finite and embedded in a much larger volume, with small relative boundary weight."
+    mathematical_summary: Restricting finite-subvolume charge Δn₁ to integers neglects fluctuations near the boundary. The paper expects this approximation to be accurate when Ω₁ is large but finite and embedded in a much larger volume, with small relative boundary weight.
     assumptions: []
     validity_limits: []
     formalization_status: extracted
@@ -455,12 +455,24 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.captured_centres_limit
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.captured_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.wrapped_uniform
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.wrapped_integral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.wrapped_functional
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.wrapped_sq_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.wrapped_phi_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.line_sq_le_wrapped
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:29Z"
-    notes: "T001-112 takes a probability law ρ of displacements on the line. In a window [0,L], L > 0, the captured fraction is p(x) = ρ([−x,L−x]). For any R ≥ 0 and centre interval containing [R,L−R], the relative deficit 1−∫p²/L is between zero and 1−(1−2R/L)ρ([−R,R])². It vanishes as L grows for centre intervals containing [0,L]. No finite moment or compact support is required. With uniform displacements on [0,w], w > 0, and all contributing centres, ∫p²/L is L/w−L²/(3w²) for L ≤ w and 1−w/(3L) for L ≥ w."
+    notes: "T001-112 takes a probability law ρ of displacements on the line. In a window [0,L], L > 0, the captured fraction is p(x) = ρ([−x,L−x]). For any R ≥ 0 and centre interval containing [R,L−R], the relative deficit 1−∫p²/L is between zero and 1−(1−2R/L)ρ([−R,R])². It vanishes as L grows for centre intervals containing [0,L]. No finite moment or compact support is required. With uniform displacements on [0,w], w > 0, and all contributing centres, ∫p²/L is L/w−L²/(3w²) for L ≤ w and 1−w/(3L) for L ≥ w. T001-137 keeps the window [0,l], l ≥ 0, and the displacement law ρ on the line fixed and wraps both on a circle of circumference L > l. The wrapped captured fraction is at least the line value at every point. As L → ∞ the difference tends to zero uniformly on [−L/2, L/2]. Both functions have integral l, over one period and over the line respectively. The integral of the squared wrapped value over one period is at least ∫p² on the line and tends to it. The function phi of T001-112, built from the wrapped value on one period, tends to phi of the line value for all real κ and t. No density or moment of ρ is needed, and no rate is claimed."
   - id: "Ai:2020ptm#LIMIT-04"
     kind: validity_limit
     title: Finite-volume fixed-sector cluster factorization scaling regime

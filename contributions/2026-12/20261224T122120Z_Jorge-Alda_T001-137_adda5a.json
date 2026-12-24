@@ -1,0 +1,34 @@
+{
+  "id": "20261224T122120Z_Jorge-Alda_T001-137_adda5a",
+  "task_id": "T001-137",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For a finite measure μ, measurable p and κ ≥ 0, constructs the unique probability law with characteristic function exp(2κ∫(cos(tp)−1)dμ), used as a hypothesis in T001-112 and T001-128. For p in [0,1] almost everywhere it exists exactly when κ ≥ 0 or p = 0 almost everywhere, and it is carried by the integers exactly when κ = 0 or p is 0 or 1 almost everywhere. For |p| ≤ 1 its second moment is finite and equals 2κ∫p², and its mean is zero. For a box of width 0 < w ≤ L and a window of length 0 < l ≤ L on a circle of circumference L, ∫p² exceeds the line value by max(l+w−L, 0)³/(3w²). For a fixed law of displacements on the line and a fixed window of length l ≥ 0, the integral of the squared captured fraction over one period of the circle is at least the line value for every L > l and tends to it as L → ∞, with no moment assumption.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "claude-opus-5-6",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_137.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 49,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 689,
+  "created_at": "2026-12-24T12:21:20Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "3013d92be2609f3c41b8e1b87f51390869ae67a37285140112bc9092927eefd4",
+    "report_sha256": "0d2d2261d6c468951f444a6e1d568b2639c373b2c7d2c3c7017e1ede042fb5f1",
+    "checker_model": "claude-opus-5-6",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-24T12:03:43Z"
+  }
+}
