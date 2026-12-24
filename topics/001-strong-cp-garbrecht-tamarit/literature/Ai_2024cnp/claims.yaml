@@ -548,7 +548,7 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-01"
       - "Ai:2024cnp#LIMIT-03"
-    formalization_status: proved
+    formalization_status: audited
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_sectorZ
