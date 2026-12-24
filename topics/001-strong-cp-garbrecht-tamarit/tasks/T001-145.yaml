@@ -1,0 +1,14 @@
+id: T001-145
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Compare intensive and extensive integrality limits of captured-charge laws in d dimensions and construct the infinite-line law and periodized density (Ai:2024cnp#LIMIT-05, Ai:2020ptm#LIMIT-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 20k-40k
+status: open
+github_issue: null
+depends_on:
+  - T001-112
+  - T001-137
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. cpconservation.tex L606 and CPlimits.tex L2039-2046. T001-137 constructs the captured-charge probability law for finite measures mu and proves circle-to-line convergence of T001_112.phi as L -> infinity, leaving the infinite-line law and the large-window integrality behavior open. (1) For a d-dimensional cube window [0, l]^d and box profile of side w (l >= w > 0, kappa > 0, d >= 1), compute the characteristic function at t = 2 pi and the probability P(Q in Z) for the captured-charge law. Compare their large-l limit at fixed kappa, w > 0 with the volume-normalized limit lim_{l -> infinity} -(1/l^d) log phi(t), and determine the exact joint scaling of (kappa, w, l) under which phi(2 pi) -> 1 and P(Q in Z) -> 1. (2) Construct the probability law nu_inf on R realizing the infinite-line characteristic function T001_112.phi volume (T001_112.captured rho l) kappa (kappa >= 0, l >= 0) without [IsFiniteMeasure mu], prove its uniqueness and moments, and determine whether the circle laws nu_L converge weakly to nu_inf as L -> infinity. (3) For a fixed integrable nonnegative line density f : R -> R of integral 1, construct its periodization g_L(y) = tsum_{k : Z} f(y + k L) on AddCircle L, prove the pushforward identity linking it to T001_137.wrapped_eq_capture, and connect it to T001_128.capture on T001_128.arc L l. (4) Test whether l < L can be relaxed to l <= L in the wrapped-integral theorems of T001-137, whether p in [0, 1] can be removed from T001_137.exists_law_iff, and characterize MemLp id 2 nu in terms of Integrable (p^2) mu. Identification of p with the Yang-Mills topological charge density stays outside the result. Useful results: T001_137.exists_law, T001_137.exists_law_iff, T001_137.wrapped_phi_tendsto, T001_137.wrapped_eq_capture, T001_137.line_sq_le_wrapped, T001_112.phi, T001_112.captured. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity, integrability and nonzero-denominator hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."

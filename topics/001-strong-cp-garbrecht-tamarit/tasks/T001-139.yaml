@@ -1,0 +1,14 @@
+id: T001-139
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Evaluate joint cutoff-period limits for fixed-endpoint rotor modes, wrapping windows, and thermal winding averages (Ai:2025quf#EQ-01, #EQ-02)"
+track: extension
+budget_tier: standard
+estimated_tokens: 18k-35k
+status: open
+github_issue: null
+depends_on:
+  - T001-16
+  - T001-131
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_139.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. clearingcomment.tex L146-164. T001-131 evaluates joint (N, beta) limits for periodic modes on windows L <= beta/2 and fixed-beta cutoff limits for fixed-endpoint modes. (1) For the fixed-endpoint kernel T001_131.fixedCorrelator on a centered window [u - L, u + L] subset (0, beta), determine the joint limit as L/beta -> 0 and N L / beta -> r in [0, infinity), both when min(u, beta - u)/L -> infinity and when min(u, beta - u)/L approaches a finite constant gamma >= 1. Determine all r at which the interior limit agrees with 1/(4 pi^2 m) and compare with T001_131.share_crossings. (2) Average the drift-augmented periodic window integral T001_131.window_exact over integer windings d = 2 pi Delta n with Boltzmann weight exp(-m d^2 / (2 beta)) (T001-16), and determine the limit as beta -> infinity, N L / beta -> infinity and L/beta -> rho in (0, 1/2], including the full period rho = 1/2. (3) Evaluate the periodic window integral for wrapping windows L > beta/2 (using T001_131.mass_add and mass_reflect), and test whether T001_131.drift_iff extends to the window_infinite regime. (4) Relax ContDiff R 1 f in T001_131.fixed_pairing and periodic_pairing to ContDiffOn R 1 f (Set.Icc 0 beta), and determine the exact condition for fixed-endpoint and periodic contact terms to agree for general f and [a, b] subset [0, beta]. Useful results: T001_131.window_exact, T001_131.window_infinite, T001_131.share_crossings, T001_131.mass_add, T001_131.mass_reflect, T001_131.fixed_pairing. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity, integrability and nonzero-denominator hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."

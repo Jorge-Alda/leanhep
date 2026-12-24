@@ -1,0 +1,14 @@
+id: T001-143
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Test unequal numerator-denominator cutoffs and nonzero charge density in the truncated fixed-sector Bessel quotient (Ai:2020ptm#EQ-17, #LIMIT-04)"
+track: extension
+budget_tier: standard
+estimated_tokens: 18k-35k
+status: open
+github_issue: null
+depends_on:
+  - T001-119
+  - T001-135
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CPlimits.tex L2050-2079. T001-135 classifies the equal-cutoff truncated Bessel quotient (M_num = M_den = M) under a + b -> infinity and |d|/(a + b) -> 0. (1) At CPlimits.tex L2055-2065, the numerator and denominator carry separate cutoffs M_1 and M_2. Determine the limits of the truncated quotient (for both retained and flattened exterior weights) when M_1 and M_2 need not be equal — for fixed M_1, M_2 as a -> infinity and for growing M_1, M_2 — and classify when the quotient tends to 1. (2) Drop the condition |d_n|/(a_n + b_n) -> 0 and evaluate the difference between T001_119.approxRatio (for both keep = true and keep = false) and the exact ratio at nonzero charge density d_n/(a_n + b_n) -> gamma in (0, infinity], including sequences such as a = 1, b = n + 1, M = n, d = (n + 1)^2 + n. Determine when the retained truncated quotient still approximates the exact ratio while the flattened one fails. (3) Prove an explicit non-asymptotic bound on |approxRatio true - exact| in terms of (a, b, M, d) that remains valid without requiring (|d| + M)^2 / b < 1. (4) Extend T001_119.flat_shift_lt (m = 1) to arbitrary nonzero integer shifts m != 0 and classify convergence of a single shift m != 0 under a_n + b_n -> infinity and |d_n|/(a_n + b_n) -> 0. Useful results: T001_135.flat_ratio_shift_bound, T001_135.weight_window, T001_135.all_shifts_iff_escape, T001_135.quotient_error_iff, T001_119.ratio_bound. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity, integrability and nonzero-denominator hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."
