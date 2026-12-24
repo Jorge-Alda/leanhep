@@ -287,12 +287,28 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.quadrant_ordering_insufficient
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.quadrant_ratio_sufficient
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.error_iterated
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.joint_infinite
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.jointRoot_exists
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.jointRoot_unique
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.jointRoot_gt
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.joint_finite
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.joint_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.joint_error
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:44Z"
-    notes: "For positive masses a and b let m = min(a,b) and c = 2 |λ| f²/B. T001-116 assumes c > m and cos(ξ+θ̄) ≥ 0 for its finite-coupling bound. The error at a global minimum is at most 6m²/c, so the ratio m/c controls the error in units of m. The hierarchy using b at L203 suffices for either ordering of the masses. T001-128 shows for a, b, c > 0 that ordering the masses below c does not make the error small. At s = π, outside the first quadrant, a = 12, b = 15, c = 20 gives an error equal to the lighter mass at every global minimum, and for every ratio c/a ≥ 2 some b with a < b < c does the same. At s = π/2 and c ≤ 2 min(a,b) the error is at least min(a,b)/30. For cos s ≥ 0, c > min(a,b) and 6 min(a,b) ≤ εc the T001-116 bound gives error at most ε min(a,b)."
+    notes: "For positive masses a and b let m = min(a,b) and c = 2 |λ| f²/B. T001-116 assumes c > m and cos(ξ+θ̄) ≥ 0 for its finite-coupling bound. The error at a global minimum is at most 6m²/c, so the ratio m/c controls the error in units of m. The hierarchy using b at L203 suffices for either ordering of the masses. T001-128 shows for a, b, c > 0 that ordering the masses below c does not make the error small. At s = π, outside the first quadrant, a = 12, b = 15, c = 20 gives an error equal to the lighter mass at every global minimum, and for every ratio c/a ≥ 2 some b with a < b < c does the same. At s = π/2 and c ≤ 2 min(a,b) the error is at least min(a,b)/30. For cos s ≥ 0, c > min(a,b) and 6 min(a,b) ≤ εc the T001-116 bound gives error at most ε min(a,b). T001-134 lets c → ∞ while b decreases to a along s = π − k(b−a) with k > 0 fixed, outside the first quadrant. If c(b−a) → ∞ the error at any choice of global minima tends to zero. If c(b−a) → 0 it tends to a − a·ka/√(1+(ka)²) > 0. If c(b−a) → r with 0 < r < ∞ it tends to y − a·ka/√(1+(ka)²) > 0, where y ≥ 0 is the unique solution of y√(1+a²(k+y/r)²) = a²(k+y/r). Taking b → a first and then c → ∞ also leaves the first of these positive limits. Along this path, with c → ∞, the error tends to zero if c(b−a) → ∞ and stays positive in the limit if c(b−a) has a finite limit."
   - id: "Ai:2025quf#LIMIT-02"
     kind: validity_limit
     title: Nonzero masses in the inverse-mass expression
@@ -549,7 +565,7 @@ items:
       as |lambda| grows. For 4|lambda| f_pi^2 <= B_0 m, including equality and |lambda| = 0,
       the unique minimum modulo 2pi is aligned at varphi_u = varphi_d = -theta-bar/2.
       T001-116 uses the normalized potential with masses a,b > 0 and anomaly strength c = 2 |λ| f²/B. At a global minimum the positive branch is exact at s−d, where s = ξ+θ̄ and d is the residual angle. For c > min(a,b) and cos s ≥ 0 the absolute error of evaluating the expression at s is at most 6 min(a,b)²/c. Outside the source quadrant, for each c ≥ 1 and every left neighborhood of π there are masses b = 1 and 0 < a < 1 with (1−a)c² < 2 and a global minimum with absolute error greater than 1/4.
-      T001-128 uses a, b, c > 0 as in T001-116. At a = b and s = π its radius criterion gives the canted minima of T001-17 for a < 2c and the aligned one for 2c ≤ a. At s = π the point u = v = 0 is a global minimum exactly when c(a+b) ≤ ab, and a global minimum has cos(s−u−v) < 0 exactly when c²(a²+b²) < a²b². For fixed a < 2c and k > 0, along s = π − k(b−a) as b decreases to a, the expression at s tends to a·ka/√(1+(ka)²). The error at every global minimum eventually exceeds any number below a√(1−a²/(4c²)) − a·ka/√(1+(ka)²), which is positive exactly when (ka)² < 4c²/a² − 1.
+      T001-128 uses a, b, c > 0 as in T001-116. At a = b and s = π its radius criterion gives the canted minima of T001-17 for a < 2c and the aligned one for 2c ≤ a. At s = π the point u = v = 0 is a global minimum exactly when c(a+b) ≤ ab, and a global minimum has cos(s−u−v) < 0 exactly when c²(a²+b²) < a²b². For fixed a < 2c and k > 0, along s = π − k(b−a) as b decreases to a, the expression at s tends to a·ka/√(1+(ka)²). The error at every global minimum eventually exceeds any number below a√(1−a²/(4c²)) − a·ka/√(1+(ka)²), which is positive exactly when (ka)² < 4c²/a² − 1. T001-134 keeps a, b, c > 0. Along s = π − k(b−a) with k > 0 fixed and b decreasing to a, the error at any choice of global minima converges. For a < 2c its limit is |a√(1−a²/(4c²)) − a·ka/√(1+(ka)²)|, which vanishes only at k = √(4c²−a²)/a². The limit is positive for every other k > 0, including every k > √(4c²−a²)/a², where the T001-128 lower bound is negative. For a ≥ 2c the limit is a·ka/√(1+(ka)²). For arbitrary real s the residual cosine cos(s−u−v) at a global minimum is negative, zero or positive exactly when c is below, equal to or above c* = −ab cos s/√(a²+b²+2ab|sin s|). For cos s ≥ 0 it is always positive, and c* < min(a,b) for all s. At s = π, c* = ab/√(a²+b²) as in T001-128. The global minima agree modulo 2π in both shifted phases unless s ≡ π modulo 2π and |a−b| < ab/c < a+b. In that exceptional case at s = π any two of them agree or differ by reversing both phases, and both kinds of pairs occur. The threshold c* at s = π lies strictly inside this range, so uniqueness does not change there.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
         declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.largeLambda_radicand_eq_zero_iff
@@ -597,6 +613,30 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.near_equal_mass_error
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.failure_window
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.residual_sign
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.residual_pos_of_cos_nonneg
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.threshold_lt
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.threshold_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.pi_same_or_opposite
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.unique_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.threshold_inside
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.half_residual
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.current_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.error_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.error_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_134.error_large
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
