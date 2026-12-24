@@ -1,0 +1,26 @@
+review_task_id: R001-130
+reviewed_task_id: T001-130
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For each fixed order the scaled integral in the closed first quadrant has two leading terms, 1 and the parity sign times i exp(−2w). Real part tending to positive infinity yields eventual nonvanishing of every fixed denominator and quotient limit one. On full real paths x→∞ with tilt in [0,π/2], every existing finite ratio limit is one. An odd difference of orders has a limit exactly when xε→∞. For an even difference and distinct absolute orders, the exact condition is x^(3/2) exp(−x sin ε)|B_m|→∞. Growth of x²ε is sufficient everywhere and necessary along the imaginary-axis zeros of J_m. The power laws c x^(−a), c,a>0, have strict cutoffs a<1 and a<2 respectively. Equal absolute orders give identical functions; totalized division at a common zero needs separate care. With a C¹ periodic test, the unnormalized error estimate is uniform in cutoff and in the right half-plane away from w=0. All such tests converge jointly or in either iterated order exactly when xε→∞. The negative first Fourier mode witnesses failure of all three assertions on the other paths. The norm ratio times sqrt(sin ε) tends to one under xε→∞, and the unscaled ratio grows without bound if ε also tends to zero. On the imaginary axis for a fixed cutoff and a continuous test, a finite limit through nonzero denominators exists exactly when every positive and negative Fourier coefficient pair up to the cutoff sums to zero. Then the pairing is the integral of the test everywhere the normalization is defined."
+stage1_sha256: ece09f60f0e0973887f71ad9f7404ce8a2b5a23b2dbd583b587b9f70187ffb93
+stage1_locked_at: "2026-12-24T13:28:38Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-24T13:28:50Z"
+edge_cases_tested: Checked the critical exponents one and two at unit coefficient with a common denominator of order zero. The equal-absolute-order case lies outside the even classification. The universal pairing criterion uses periodic C¹ tests. The continuous-test criterion on the imaginary axis fixes the cutoff and takes the limit through nonzero denominators.
+summary: T001-130 correctly distinguishes the two parity classes for fixed integer orders with distinct absolute values. Along w(x) = i x exp(−i/x) as real x tends to positive infinity, I₂(w)/I₀(w) tends to one and I₁(w)/I₀(w) has no finite complex limit. At tilt 1/x² the order-two ratio also has no finite complex limit. These examples use Lean’s division convention at denominator zeros.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_130.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_130.inverse_linear
+  - LeanHEP.Topics.StrongCP.Audits.R001_130.inverse_square
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-opus-5-6
+created_at: "2026-12-24T13:33:43Z"
