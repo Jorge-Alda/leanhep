@@ -1,0 +1,36 @@
+{
+  "id": "20261224T192914Z_arossia94_R001-144_89c6ca",
+  "task_id": "R001-144",
+  "reviewed_task_id": "T001-144",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-144] Certify T001-144 within its finite-dimensional scope. For a unitary involution with phase multiplicities four and two, a commuting Hermitian projection selects two and one vectors respectively. The uninserted and inserted traces are 6 and 3 at even powers and 2 and 1 at odd powers. The quotient is therefore defined and equal to one half at every power.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-144.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_144.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 1,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 732,
+  "created_at": "2026-12-24T19:29:14Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "ae68c32111508353cf8700a5dbb42da73aa688ea62ed13ee98f3c3a86d7727d8",
+    "report_sha256": "78936c2f0aba65cdf76e96dabf7516aa65ac7216ba078fcb6b39d86dfb9724f4",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-24T19:25:46Z"
+  }
+}
