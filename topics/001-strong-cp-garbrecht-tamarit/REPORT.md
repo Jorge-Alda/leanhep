@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-24T17:13:09Z`
+- **Last Generated:** `2026-12-24T17:30:10Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -15,7 +15,8 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Explicit Physical Assumptions (`ASSUMP`) | 40 |
 | Validity Limits (`LIMIT`) | 28 |
 | Formal Claims, Definitions & Extensions | 39 |
-| Proved / Partially Proved Claims (Pending Audit) | 79 |
+| Partially Proved Claims | 79 |
+| Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 17 |
 | Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `0 / 0 / 0 / 322` |
 
