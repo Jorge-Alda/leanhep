@@ -1,0 +1,36 @@
+{
+  "id": "20261224T132741Z_philip-soerensen-physics_R001-136_4876eb",
+  "task_id": "R001-136",
+  "reviewed_task_id": "T001-136",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-136] On one edge with the cyclic group of order three, fixing both endpoints changes the projector. For the matrix with zeros on the diagonal and ones elsewhere, the square is strictly positive and both trace ratios tend to one. At the first power the full projected trace is two, yet the trace in the denominator vanishes and Lean assigns the ratio zero. This confirms the distinction between the finite graph limit and equality at a fixed power.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-136.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_136.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 705,
+  "created_at": "2026-12-24T13:27:41Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "ef21a160be2e8661307ee293003ebe7ef86cf66a2a21034f643c366953d51d91",
+    "report_sha256": "b23b28b4412b5b2f538ef062392618a9e0887e7225cc7864159d8d72e23ac60b",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-24T13:13:34Z"
+  }
+}
