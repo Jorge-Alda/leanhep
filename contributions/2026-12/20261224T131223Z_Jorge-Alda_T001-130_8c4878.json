@@ -1,0 +1,34 @@
+{
+  "id": "20261224T131223Z_Jorge-Alda_T001-130_8c4878",
+  "task_id": "T001-130",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Along w(x) = i x exp(-i ε(x)), x → ∞, with ε any function with values in [0, π/2] and x/0 = 0 at zeros of a denominator, determines when I_n(w)/I_m(w) has a finite limit for fixed integers n, m with |n| ≠ |m|. The limit can only be 1. For n − m odd it exists exactly when x ε(x) → ∞. For n − m even and |n| ≠ |m| it exists exactly when x^{3/2} exp(−x sin ε(x)) |I_m(w(x))| → ∞. For ε(x) = c x^{-a}, c, a > 0, these conditions become a < 1 and a < 2. The normalized cutoff sum of T001-107, paired over [−π, π] with f, has the joint limit 2π f(0) for every C^1 function f of period 2π exactly when x ε(x) → ∞, with no relation between the cutoff and x, and the same holds for each iterated limit. On the positive imaginary axis with the zeros of I_0 removed, and at a fixed cutoff N, the pairing with a continuous f has a finite limit exactly when c_d + c_{−d} = 0 for 1 ≤ d ≤ N, where c_d is the integral of f(t) exp(i d t) over [−π, π].",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "claude-opus-5-6",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_130.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 108,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 682,
+  "created_at": "2026-12-24T13:12:23Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "987e1d2b9d8aa0aac0cd17b1022cfa272544fa1dc4353f9d66a17e52e1c516b7",
+    "report_sha256": "597100d95326756afefb7a76545a029895ab0255b2ce8c3e501b6e50fe9df014",
+    "checker_model": "claude-opus-5-6",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2026-12-24T12:58:48Z"
+  }
+}
