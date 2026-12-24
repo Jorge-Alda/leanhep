@@ -1,0 +1,34 @@
+{
+  "id": "20261224T114822Z_Jorge-Alda_T001-136_c44824",
+  "task_id": "T001-136",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For a finite group acting on link configurations of a finite graph, compares averages over all vertex transformations with averages over those equal to the identity on a vertex set B. On a connected graph with at least one vertex they agree exactly when G is trivial, or B is empty, or B is one vertex and either G is commutative or the graph is a tree. On such a graph, with b = |E| − |V| + 1, the full average has rank Σ_a |C(a)|^b/|G|, and for nonempty B the restricted one has rank |G|^(b+|B|−1). For Hermitian S ≠ 0 and Hermitian P on a finite set, gives a necessary and sufficient condition for tr(P S^N)/tr(S^N) to converge as N → ∞, with x/0 = 0, and its limit. If S is real symmetric and invariant and some power S^k, k ≥ 1, has only positive entries, the limit is 1 for both averages. For positive definite S and a Hermitian idempotent P, equality of the traces at one N ≥ 1 forces P = 1. No continuum limit is taken.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "claude-opus-5-6",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_136.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 86,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 688,
+  "created_at": "2026-12-24T11:48:22Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "523216be1110552088f3ee21cb593de00b0aada0ebf5e821c1509288904263b5",
+    "report_sha256": "ec88e05e5b7590592e15173fc061d23b0f3952203af448f563ea879c9b436045",
+    "checker_model": "claude-opus-5-6",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-24T11:33:50Z"
+  }
+}
