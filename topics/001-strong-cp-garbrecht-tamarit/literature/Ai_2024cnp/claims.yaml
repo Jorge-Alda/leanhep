@@ -161,12 +161,38 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.circle_box_wraps
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_128.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_128.circle_box_nonperiodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.exists_law
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.law_unique
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.exists_law_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.second_moment_finite
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.law_moments
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.law_lattice_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.law_integer_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.capture_law
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.capture_box_wrapped
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.circle_box_integral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.circle_box_ge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.circle_box_closed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_137.wrapped_eq_capture
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:07Z"
-    notes: "T001-112 gives an exact criterion for a finite centre measure and equal independent intensities κ > 0. For measurable 0 ≤ p ≤ 1, the characteristic function equals one at 2π exactly when p is binary almost everywhere, equivalently when 2π is a period. A probability law with the indicated cosine transform then has integer charge almost surely exactly in that case. The phase for each charge is 2π-periodic precisely at integer charge. For continuous p on a connected Borel centre space with positive measure on nonempty open sets and 0 < ∫p < total volume, 2π is not a period. For an arc of length strictly between zero and the circumference and an integrable probability density on a circle, translation continuity in L¹ and integration in either order give these hypotheses. The geometric specialization is separate from the formal criterion. T001-128 supplies the geometric specialization. On a circle of circumference L > 0 with an integrable profile ρ, nonnegative almost everywhere with ∫ρ = 1, and a measurable set A, the captured fraction p(x) = ∫_A ρ(y−x) dy is continuous, lies in [0,1] and has integral |A|. For 0 < |A| < L and κ > 0 the characteristic function is not 2π-periodic, and no probability law with that cosine transform is carried by the integers. In that case 2κ∫p²/|A| is strictly below 2κ, the second moment per volume of the T001-103 gas at zero phase. If p is measurable with values in [0,1] almost everywhere, not almost everywhere zero, and the centre measure is finite, a law with characteristic function phi requires κ ≥ 0. For a box of width w > 0 and a window of length l > 0 on the line, 2κ∫p²/l is 2κ(l/w − l²/(3w²)) for l ≤ w and 2κ(1 − w/(3l)) for w ≤ l. The circle gives the same value when l + w ≤ L. For κ > 0, w = L and 0 < l < L it gives 2κl/L, which is larger than the line value."
+    notes: "T001-112 gives an exact criterion for a finite centre measure and equal independent intensities κ > 0. For measurable 0 ≤ p ≤ 1, the characteristic function equals one at 2π exactly when p is binary almost everywhere, equivalently when 2π is a period. A probability law with the indicated cosine transform then has integer charge almost surely exactly in that case. The phase for each charge is 2π-periodic precisely at integer charge. For continuous p on a connected Borel centre space with positive measure on nonempty open sets and 0 < ∫p < total volume, 2π is not a period. For an arc of length strictly between zero and the circumference and an integrable probability density on a circle, translation continuity in L¹ and integration in either order give these hypotheses. The geometric specialization is separate from the formal criterion. T001-128 supplies the geometric specialization. On a circle of circumference L > 0 with an integrable profile ρ, nonnegative almost everywhere with ∫ρ = 1, and a measurable set A, the captured fraction p(x) = ∫_A ρ(y−x) dy is continuous, lies in [0,1] and has integral |A|. For 0 < |A| < L and κ > 0 the characteristic function is not 2π-periodic, and no probability law with that cosine transform is carried by the integers. In that case 2κ∫p²/|A| is strictly below 2κ, the second moment per volume of the T001-103 gas at zero phase. If p is measurable with values in [0,1] almost everywhere, not almost everywhere zero, and the centre measure is finite, a law with characteristic function phi requires κ ≥ 0. For a box of width w > 0 and a window of length l > 0 on the line, 2κ∫p²/l is 2κ(l/w − l²/(3w²)) for l ≤ w and 2κ(1 − w/(3l)) for w ≤ l. The circle gives the same value when l + w ≤ L. For κ > 0, w = L and 0 < l < L it gives 2κl/L, which is larger than the line value. T001-137 constructs the law instead of assuming it. For a finite centre measure, measurable p and κ ≥ 0 a probability law with characteristic function phi exists, and it is unique. If p lies in [0,1] almost everywhere, one exists exactly when κ ≥ 0 or p = 0 almost everywhere. Every such law has a finite second moment when ∫p² is finite. For |p| ≤ 1 its mean is zero and its second moment is 2κ∫p², so the moment hypothesis of T001-128 is not needed. The law is carried by the multiples of a ≠ 0 exactly when κ = 0 or p is a multiple of a almost everywhere. For p in [0,1] almost everywhere it is carried by the integers exactly when κ = 0 or p is 0 or 1 almost everywhere. For the captured fraction on a circle and κ > 0, with the profile hypotheses of T001-128 and measurable A, this means that A or its complement has measure zero. For a box of width 0 < w ≤ L and an arc of length 0 < l ≤ L on a circle of circumference L, ∫p² equals the line value plus max(l+w−L,0)³/(3w²). It is therefore strictly larger than the line value exactly when l + w > L."
   - id: "Ai:2024cnp#ASSUMP-01"
     kind: assumption
     title: One-loop fluctuations about the gas
