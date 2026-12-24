@@ -572,6 +572,13 @@ items:
       any sequence of cutoffs and to the exact quotient for growing cutoffs. The window
       condition reduces to M²/b → 0 if M > |d| eventually, equivalently a²/b → 0 if also M/a →
       A > 0. If M ≤ |d| eventually it reduces to d²/b → 0.
+      T001-135. For positive a, b with a+b → ∞ and |d|/(a+b) → 0, the equal-cutoff truncated
+      Bessel quotient tends to 1 for every fixed integer shift exactly when max(a, M) → ∞, for
+      either exterior weight (dropping both a/(M+1)² → 0 and (|d|+M)²/b → 0). At fixed M with
+      a → ∞, both omitted numerator and denominator masses tend to 1 while their quotient still
+      tends to 1; with M = 0 and a → 0, shift 1 gives error −1. For a = 1, b = n+1, M = n and
+      d = (n+1)²+n (where |d|/(a+b) → ∞), R001-135 shows the retained shift-1 quotient tends to 0
+      while the flattened one tends to 1.
   - id: "Ai:2020ptm#LIMIT-05"
     kind: validity_limit
     title: Global topological susceptibility vs. IR-regulated finite-subvolume susceptibility
@@ -2038,6 +2045,12 @@ items:
       0 suffice for F → C with a > 0. Add b > 0, a+b → ∞ and |d|/(a+b) → 0 to compare with Q.
       The opposite shifts at C = 0 above exclude even a finite multiplicative bound on |F − Q|
       proportional to |C|.
+      T001-135. For |m| ≤ M and any a > 0, the flattened shift ratio satisfies the a-independent
+      bound |flat(a, M, m)/flat(a, M, 0) − 1| ≤ |m|/(M + 1 − |m|), yielding an explicit additive
+      bound on |F − Q|. For positive a, b with a+b → ∞ and |d|/(a+b) → 0, and for either exterior
+      prescription, the approximation error for a prescribed finite family tends to zero exactly
+      when its flattened value agrees with the leading sum at every finite subsequential limit of a
+      with constant cutoff M (allowing cancellations among shifts).
   - id: "Ai:2020ptm#EQ-18"
     kind: equation
     title: "Finite-subvolume topological susceptibility chi_{Omega_1} = 2 kappa"
