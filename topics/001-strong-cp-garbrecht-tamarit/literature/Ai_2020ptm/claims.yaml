@@ -505,6 +505,12 @@ items:
     validity_limits: []
     formalization_status: extracted
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_135.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_135.all_shifts_iff_escape
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_135.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_135.growing_index_example
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_135.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_135.fixed_window_remainders
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.indexCost_comparison
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
@@ -1921,6 +1927,18 @@ items:
       - "Ai:2020ptm#LIMIT-04"
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_135.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_135.quotient_error_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_135.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_135.retained_finite_scale
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_135.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_135.flat_ratio_shift_bound
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_135.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_135.flat_error_bound
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_135.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_135.weight_window
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_135.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_135.missed_shift
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_129.flat_mass_tendsto
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_129.lean
