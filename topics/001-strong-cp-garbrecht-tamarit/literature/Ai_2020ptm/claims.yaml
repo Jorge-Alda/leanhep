@@ -195,12 +195,60 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_130.power_odd
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_130.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_130.power_even
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.diagonal_punctured
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.punctured_limit_one
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.punctured_odd_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.punctured_even_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.punctured_zeros
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.slow_on_lattice
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.zeros_insufficient
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.reflected_ratio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.reflected_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.shift_strip_root
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.root_ratio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.shift_weak_root
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.shift_regular
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.shift_strong
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.shift_phase
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.shift_mirrored_root
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.shift_regular_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.reflected_shift_ratio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.transition_singular
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.corr_of_shifts
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.corr_transition
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.corr_regular
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.corr_strong
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.corr_weak_root
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:08Z"
-    notes: "At fixed N the paper takes the volume limit at a generic angle and then approaches the exceptional angle. In the scalar model let s = alpha + theta, q = -exp(i s), D_N(q) = sum_{d=-N}^N q^d and z = 2 i kappa x exp(-i eps), with kappa > 0, m != 0, fixed 0 < eps < pi and x -> +infinity. For s/pi = p/r in lowest terms with r positive, D_N(q) vanishes exactly when p and r are odd, r >= 3 and r divides 2N+1. Irrational s/pi gives no zeros. At such a zero the order 1/z terms in both normalized Bessel sums give a finite change of the ratio, +(2 kappa h/m) cot(s/2) gamma^5 exp(-i alpha gamma^5). With h != 0 the fixed-angle outer limit then fails in the nontrivial Hausdorff model. With h = 0 every inner limit is S. Reversing the regulator changes the effective twist to -q. For h != 0 in this nontrivial model, a simple sign reversal of the h term relative to the regular formula requires D_N(-q) != 0. See EQ-04 and R001-102. No massless limit or simultaneous removal of the regulator follows. T001-130 lets the rotation angle depend on the volume: w(x) = i x exp(-i ε(x)), x → +∞, with ε any function with values in [0, π/2] and x/0 = 0 at zeros of a denominator. For fixed integers n, m a finite limit of I_n(w)/I_m(w) can only be 1. If n − m is odd it exists exactly when x ε(x) → ∞. If n − m is even and |n| ≠ |m| it exists exactly when x^{3/2} exp(−x sin ε(x)) |I_m(w(x))| → ∞. For this x² ε(x) → ∞ is sufficient, and it is necessary along the zeros of J_m. For ε(x) = c x^{-a}, c, a > 0, the two conditions become a < 1 and a < 2. For these ratios of two fixed orders the regulator can therefore be removed together with the volume limit, for n − m odd only if x ε(x) → ∞. The correlator ratio at a zero of D_N is not covered."
+    notes: "At fixed N the paper takes the volume limit at a generic angle and then approaches the exceptional angle. In the scalar model let s = alpha + theta, q = -exp(i s), D_N(q) = sum_{d=-N}^N q^d and z = 2 i kappa x exp(-i eps), with kappa > 0, m != 0, fixed 0 < eps < pi and x -> +infinity. For s/pi = p/r in lowest terms with r positive, D_N(q) vanishes exactly when p and r are odd, r >= 3 and r divides 2N+1. Irrational s/pi gives no zeros. At such a zero the order 1/z terms in both normalized Bessel sums give a finite change of the ratio, +(2 kappa h/m) cot(s/2) gamma^5 exp(-i alpha gamma^5). With h != 0 the fixed-angle outer limit then fails in the nontrivial Hausdorff model. With h = 0 every inner limit is S. Reversing the regulator changes the effective twist to -q. For h != 0 in this nontrivial model, a simple sign reversal of the h term relative to the regular formula requires D_N(-q) != 0. See EQ-04 and R001-102. No massless limit or simultaneous removal of the regulator follows. T001-130 lets the rotation angle depend on the volume: w(x) = i x exp(-i ε(x)), x → +∞, with ε any function with values in [0, π/2] and x/0 = 0 at zeros of a denominator. For fixed integers n, m a finite limit of I_n(w)/I_m(w) can only be 1. If n − m is odd it exists exactly when x ε(x) → ∞. If n − m is even and |n| ≠ |m| it exists exactly when x^{3/2} exp(−x sin ε(x)) |I_m(w(x))| → ∞. For this x² ε(x) → ∞ is sufficient, and it is necessary along the zeros of J_m. For ε(x) = c x^{-a}, c, a > 0, the two conditions become a < 1 and a < 2. For these ratios of two fixed orders the regulator can therefore be removed together with the volume limit, for n − m odd only if x ε(x) → ∞. The T001-130 estimates alone do not cover the correlator ratio at a zero of D_N. T001-138 treats 0 ≤ ε(x) ≤ π/2 and omits the zeros of I_m. On this filter the diagonal |n| = |m| gives 1 identically. For unequal absolute orders, a finite limit requires and suffices that xε → ∞ for odd differences or x times the scaled denominator norm tend to infinity for even differences, in each case on the retained domain. Any finite limit is 1. For even differences with |n| ≠ |m|, convergence requires x²ε → ∞ at retained zeros of J_m. There are positive tilts tending to zero that show both why global growth is unnecessary and why testing the zero set alone is insufficient. Reversal conjugates the ratio and multiplies it by (−1)^(n−m). At fixed cutoff with 2yV = w, m ≠ 0 and D_N(q) = 0, consider ε → 0 and H = x exp(−2 Re w). When H → ∞ the two first shifts tend to −1. When H → 0 and xε → ∞ the fixed-ray exceptional value is recovered. For |w| → ∞ in the first quadrant with Im w → ∞, Re w / Im w → 0 and w i exp(−2w) tending to a finite B, the transition formula uses rootTerm N q 1 B with a nonzero denominator coefficient. If this coefficient vanishes, neither first shift has a finite limit on a nontrivial filter with eventually nonzero denominator. These are fixed-angle results in the Bessel model."
   - id: "Ai:2020ptm#ASSUMP-05"
     kind: assumption
     title: Subvolume path-integral factorization and additive integer winding numbers
@@ -445,12 +493,20 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_130.scaled_large
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_130.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_130.scaled_lower
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.positive_ne
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.positive_punctured_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.order_correction
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.root_scaled
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:29Z"
-    notes: "The encoded restriction is the explicit hypothesis |φ| < π/2 for a fixed ray z = R exp(iφ), R → +∞. For each fixed integer d, besselIC_correction proves z(I_d(z)/I_0(z) − 1) → −d²/2. The absolute prefactor needs a separate result. In T001-97, besselIC_asymp_ray and gaussRay_eq give π√R exp(−z) I_d(z) → √(π/2) exp(−iφ/2), the principal-root normalization in L1533. Neither estimate supplies uniformity in d or up to the imaginary axis. On the excluded rays, besselIC_ratio_stokes_no_limit rules out a finite limit for I_{d+s}(±ix)/I_d(±ix) as x → +∞, s = ±1. On +ix the modulus also fails to tend to infinity. T001-130: let |w| → ∞ in the closed first quadrant, boundary included, at fixed integer k ≥ 0. Then π I_k(w) e^{-w}/√(π/(2w)), with the principal root, equals 1 + (−1)^k i e^{-2w} up to an error tending to zero uniformly in arg w. The second term is negligible exactly when Re w → ∞. No uniformity in k is claimed."
+    notes: "The encoded restriction is the explicit hypothesis |φ| < π/2 for a fixed ray z = R exp(iφ), R → +∞. For each fixed integer d, besselIC_correction proves z(I_d(z)/I_0(z) − 1) → −d²/2. The absolute prefactor needs a separate result. In T001-97, besselIC_asymp_ray and gaussRay_eq give π√R exp(−z) I_d(z) → √(π/2) exp(−iφ/2), the principal-root normalization in L1533. Neither estimate supplies uniformity in d or up to the imaginary axis. On the excluded rays, besselIC_ratio_stokes_no_limit rules out a finite limit for I_{d+s}(±ix)/I_d(±ix) as x → +∞, s = ±1. On +ix the modulus also fails to tend to infinity. T001-130: let |w| → ∞ in the closed first quadrant, boundary included, at fixed integer k ≥ 0. Then π I_k(w) e^{-w}/√(π/(2w)), with the principal root, equals 1 + (−1)^k i e^{-2w} up to an error tending to zero uniformly in arg w. The second term is negligible exactly when Re w → ∞. No uniformity in k is claimed. T001-138 obtains eventual nonvanishing for each fixed order along strictly positive tilts up to π/2, without a lower rate. Its order correction is a scaled difference from the zeroth order in the first quadrant with Im w → ∞ and Re w / Im w → 0. The limits of K/w and K i exp(−2w) enter separately."
   - id: "Ai:2020ptm#LIMIT-03"
     kind: validity_limit
     title: Large finite subvolume approximation neglecting boundary-straddling fluctuations
@@ -1383,12 +1439,42 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_130.axis_pairing_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_130.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_130.axis_pairing_value
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.individual_bound
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.individual_joint_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.individual_cutoff_first_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.individual_volume_first_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.twoZeros_properties
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.twoZeros_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.pi_periodic_traces
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.matched_strip
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.nonperiodic_pairing
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.indicator_pairing
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.nonperiodic_joint
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.indicator_volume_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.window_jump
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.indicator_joint
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_138.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_138.pairing_negative
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:57Z"
-    notes: "With angular measure dphi, both orders for Z_N/I_0(2 z) give 2 pi delta_0 on smooth 2 pi-periodic tests along any fixed ray in the open right half-plane. The unnormalized constant Fourier coefficient grows in modulus. The right side of L1450 gives a finite-volume formula. The original ANOM-001-17 witness covers pointwise divergence for real positive arguments. See notes/ANOM-001-17.md for the distributional argument and working-copy LaTeX. T001-101: BesselKernel.transform proves sum_{n in Z} exp(i n t) I_n(x) = exp(x cos t) for all real x and t. With x = 2 z and t = phi this is the sum-first formula at finite volume and real z. BesselKernel.transform does not cover the imaginary argument of L1450 (see rawSum_tendsto below). The limit VT -> infinity on the left of L1450 has to be dropped, since the right side depends on VT. In the volume-first order L1441-1451 needs a division by I_0(2 z) before |z| -> infinity, and the remaining N limit exists as a periodic distribution but at no angle pointwise. T001-107 (Lean): let Z_N(w,t) = sum_{|d|<=N} exp(i d t) I_d(w), with w = 2 z = R exp(i varphi), varphi fixed and R -> infinity, and let f be a C^1 function of period 2 pi. For |varphi| < pi/2, which includes real positive w, the integral of f Z_N/I_0(w) over one period tends to 2 pi f(0) jointly in (N,R) and in both iterated orders. For pi/2 < |varphi| <= pi the same three limits equal 2 pi f(pi). On the imaginary axis this normalized integral with f = exp(-i t) has no finite volume limit at any cutoff N >= 1. For |varphi| < pi/2 the integral of f Z_N without the division is unbounded in the joint limit if f(0) != 0, and for f = 1 it is 2 pi I_0(w) at every N. For |varphi| < pi/2 and each fixed t, Z_N/I_0(w) has no finite limit volume first or jointly. In the same range, with all sectors summed first, exp(w cos t)/I_0(w) tends to 0 if cos t < 1 and is unbounded if cos t = 1. For z = i kappa x exp(-i eps), kappa > 0, fixed 0 < eps < pi and x -> infinity, the integral over theta of f(theta) times the sum of Z_{Delta n} over |Delta n| <= N, divided by I_0(2 z), tends to 2 pi f(-(alphabar + N_f pi)) in the same three limits, and exp(+i eps) moves the argument of f by pi. rawSum_tendsto proves the sum over all sectors for complex w. Ratios of two sector sums are not covered. R001-107: w = 2 z in the notation above. At I_0(w) = 0 division in Lean gives zero, including for the constant test. Ordinary normalization requires I_0(w) != 0, which holds eventually on each fixed ray off the imaginary axis. The first-mode test on either imaginary half-axis vanishes at N = 0 and is independent of N for N >= 1. Its failure to have a finite volume limit therefore rules out a finite joint limit and either iterated limit for this test. T001-125. For the same first Fourier test, arbitrarily large simple denominator zeros on each imaginary half-axis have nonzero numerator. Even after excluding all poles, spikes rule out finite joint and both iterated limits. At fixed |varphi| < pi/2 the pairing tends to 2 pi for N >= 1. This convergence fails to be uniform jointly or at any such cutoff as varphi approaches either endpoint from inside, with arbitrarily large spikes at regular arguments. For pi/2 < |varphi| <= pi the joint raw pairing diverges in modulus for 2 pi-periodic C^1 tests with f(pi) != 0. The normalized kernel has no finite pointwise joint or volume-first iterated limit at any angle. Summing first gives a normalized density tending to zero for cos t > -1 and diverging in modulus for cos t = -1. T001-130 lets the rotation angle depend on the volume: w(x) = i x exp(-i ε(x)), x → +∞, with ε any function with values in [0, π/2] and x/0 = 0 at zeros of a denominator. Let P_N(w) be the integral over [−π, π] of f(t) times the cutoff sum divided by I_0(w). For all 2π-periodic C^1 functions f at once, the joint limit N, x → ∞ exists with value 2π f(0) exactly when x ε(x) → ∞, with no relation between N and x. The same condition holds for each iterated limit. If it fails, f = exp(−i t) has no finite limit in any of the three senses. If x ε(x) → ∞, the uniform mode bound of T001-107 times √(sin ε(x)) tends to 1, so the bound itself diverges when also ε(x) → 0. C^1 is still enough. The estimate that replaces it is uniform in N and uses only the square integral of f'. On the positive imaginary axis with the zeros of I_0 removed, and at a fixed cutoff N, a continuous f gives a finite limit exactly when c_d + c_{−d} = 0 for 1 ≤ d ≤ N, where c_d is the integral of f(t) exp(i d t) over [−π, π]. The pairing then equals the integral of f over [−π, π] wherever I_0(w) ≠ 0."
+    notes: "With angular measure dphi, both orders for Z_N/I_0(2 z) give 2 pi delta_0 on smooth 2 pi-periodic tests along any fixed ray in the open right half-plane. The unnormalized constant Fourier coefficient grows in modulus. The right side of L1450 gives a finite-volume formula. The original ANOM-001-17 witness covers pointwise divergence for real positive arguments. See notes/ANOM-001-17.md for the distributional argument and working-copy LaTeX. T001-101: BesselKernel.transform proves sum_{n in Z} exp(i n t) I_n(x) = exp(x cos t) for all real x and t. With x = 2 z and t = phi this is the sum-first formula at finite volume and real z. BesselKernel.transform does not cover the imaginary argument of L1450 (see rawSum_tendsto below). The limit VT -> infinity on the left of L1450 has to be dropped, since the right side depends on VT. In the volume-first order L1441-1451 needs a division by I_0(2 z) before |z| -> infinity, and the remaining N limit exists as a periodic distribution but at no angle pointwise. T001-107 (Lean): let Z_N(w,t) = sum_{|d|<=N} exp(i d t) I_d(w), with w = 2 z = R exp(i varphi), varphi fixed and R -> infinity, and let f be a C^1 function of period 2 pi. For |varphi| < pi/2, which includes real positive w, the integral of f Z_N/I_0(w) over one period tends to 2 pi f(0) jointly in (N,R) and in both iterated orders. For pi/2 < |varphi| <= pi the same three limits equal 2 pi f(pi). On the imaginary axis this normalized integral with f = exp(-i t) has no finite volume limit at any cutoff N >= 1. For |varphi| < pi/2 the integral of f Z_N without the division is unbounded in the joint limit if f(0) != 0, and for f = 1 it is 2 pi I_0(w) at every N. For |varphi| < pi/2 and each fixed t, Z_N/I_0(w) has no finite limit volume first or jointly. In the same range, with all sectors summed first, exp(w cos t)/I_0(w) tends to 0 if cos t < 1 and is unbounded if cos t = 1. For z = i kappa x exp(-i eps), kappa > 0, fixed 0 < eps < pi and x -> infinity, the integral over theta of f(theta) times the sum of Z_{Delta n} over |Delta n| <= N, divided by I_0(2 z), tends to 2 pi f(-(alphabar + N_f pi)) in the same three limits, and exp(+i eps) moves the argument of f by pi. rawSum_tendsto proves the sum over all sectors for complex w. Ratios of two sector sums are not covered. R001-107: w = 2 z in the notation above. At I_0(w) = 0 division in Lean gives zero, including for the constant test. Ordinary normalization requires I_0(w) != 0, which holds eventually on each fixed ray off the imaginary axis. The first-mode test on either imaginary half-axis vanishes at N = 0 and is independent of N for N >= 1. Its failure to have a finite volume limit therefore rules out a finite joint limit and either iterated limit for this test. T001-125. For the same first Fourier test, arbitrarily large simple denominator zeros on each imaginary half-axis have nonzero numerator. For this test, even on the domain I_0(w) ≠ 0, arbitrarily large values rule out a finite joint limit and either finite iterated limit. At fixed |varphi| < pi/2 the pairing tends to 2 pi for N >= 1. This convergence fails to be uniform jointly or at any such cutoff as varphi approaches either endpoint from inside, with arbitrarily large spikes at regular arguments. For pi/2 < |varphi| <= pi the joint raw pairing diverges in modulus for 2 pi-periodic C^1 tests with f(pi) != 0. The normalized kernel has no finite pointwise joint or volume-first iterated limit at any angle. Summing first gives a normalized density tending to zero for cos t > -1 and diverging in modulus for cos t = -1. T001-130 lets the rotation angle depend on the volume: w(x) = i x exp(-i ε(x)), x → +∞, with ε any function with values in [0, π/2] and x/0 = 0 at zeros of a denominator. Let P_N(w) be the integral over [−π, π] of f(t) times the cutoff sum divided by I_0(w). For all 2π-periodic C^1 functions f at once, the joint limit N, x → ∞ exists with value 2π f(0) exactly when x ε(x) → ∞, with no relation between N and x. The same condition holds for each iterated limit. If it fails, f = exp(−i t) has no finite limit in any of the three senses. If x ε(x) → ∞, the uniform mode bound of T001-107 times √(sin ε(x)) tends to 1, so the bound itself diverges when also ε(x) → 0. C^1 is still enough. The estimate that replaces it is uniform in N and uses only the square integral of f'. On the positive imaginary axis with the zeros of I_0 removed, and at a fixed cutoff N, a continuous f gives a finite limit exactly when c_d + c_{−d} = 0 for 1 ≤ d ≤ N, where c_d is the integral of f(t) exp(i d t) over [−π, π]. The pairing then equals the integral of f over [−π, π] wherever I_0(w) ≠ 0. T001-138 gives individual joint and iterated criteria for 2π-periodic C¹ tests at 0 ≤ ε ≤ π/2. Test the growth and relative errors only where I₀ ≠ 0. With Lean’s totalized division, if zeros occur arbitrarily late, joint and cutoff-first convergence require f(0) = 0, and volume-first convergence requires the partial sum at zero to vanish at every sufficiently large cutoff. Unequal traces need xε → ∞ on the retained domain. For equal traces the joint and cutoff-first tests reduce to relative error control where the scaled denominator has norm below 1/2. With volume first and without xε → ∞ on the retained domain, the truncated traces must agree for every sufficiently large cutoff, with relative control at each such cutoff. With eventually nonzero I₀, the π-periodic test exp(−2it) − 1 vanishes at both points and retains the even-mode threshold. For Re w → ∞, globally C¹ tests without periodicity give 2π f(0) jointly and in either order. The same three limits for fixed interval windows in [−π,π] give 2π for 0 in the interior, π at a single endpoint and zero otherwise. For Re w → −∞ and periodic C¹ tests the mass moves to π."
   - id: "Ai:2020ptm#EQ-08"
     kind: equation
     title: Cluster-decomposition convolution identity for sector partition functions
