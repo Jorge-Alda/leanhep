@@ -1,0 +1,36 @@
+{
+  "id": "20261224T132148Z_arossia94_R001-137_fc9266",
+  "task_id": "R001-137",
+  "reviewed_task_id": "T001-137",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-137] The probability and window results in T001-137 have the stated scope. For a unit point mass, constant profile one half and unit intensity, the model admits a law with mean zero and second moment one half. It is carried by the half-integers and gives positive probability to noninteger values. For box width three, window length two and circumference four, the squared capture integral is 28/27 on the line and 29/27 on the circle.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-137.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_137.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 708,
+  "created_at": "2026-12-24T13:21:48Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "f7ebaa895480020d42e4cc9d0aa43b18046ac97e4703b695ef0a0ba6af703ae9",
+    "report_sha256": "79aeeba5f0d9fd9c304fb2eeb62c7399dcfcef5abcfcaf2cbf3ff668741e3bc9",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-24T13:20:02Z"
+  }
+}
