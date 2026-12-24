@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-23T18:33:17Z`
+- **Last Generated:** `2026-12-24T08:55:29Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -17,7 +17,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Formal Claims, Definitions & Extensions | 39 |
 | Proved / Partially Proved Claims (Pending Audit) | 86 |
 | Adversarially Audited / Extended Claims | 10 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `0 / 0 / 0 / 304` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `8 / 0 / 0 / 304` |
 
 ## 2. Locked Literature Sources
 
@@ -453,6 +453,14 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`T001-128`](tasks/T001-128.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_128.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_128.lean) | — |
 | [`T001-129`](tasks/T001-129.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_129.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_129.lean) | — |
 | [`T001-13`](tasks/T001-13.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`LimitNoncommutativityModel.lean`](../../LeanHEP/Topics/StrongCP/Extensions/LimitNoncommutativityModel.lean) | — |
+| [`T001-130`](tasks/T001-130.yaml) | `extension` | `deep` | ⚪ Open | [`T001_130.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_130.lean) | — |
+| [`T001-131`](tasks/T001-131.yaml) | `extension` | `standard` | ⚪ Open | [`T001_131.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_131.lean) | — |
+| [`T001-132`](tasks/T001-132.yaml) | `extension` | `standard` | ⚪ Open | [`T001_132.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_132.lean) | — |
+| [`T001-133`](tasks/T001-133.yaml) | `extension` | `standard` | ⚪ Open | [`T001_133.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_133.lean) | — |
+| [`T001-134`](tasks/T001-134.yaml) | `extension` | `standard` | ⚪ Open | [`T001_134.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_134.lean) | — |
+| [`T001-135`](tasks/T001-135.yaml) | `extension` | `standard` | ⚪ Open | [`T001_135.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_135.lean) | — |
+| [`T001-136`](tasks/T001-136.yaml) | `extension` | `standard` | ⚪ Open | [`T001_136.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_136.lean) | — |
+| [`T001-137`](tasks/T001-137.yaml) | `extension` | `standard` | ⚪ Open | [`T001_137.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_137.lean) | — |
 | [`T001-14`](tasks/T001-14.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`SubleadingRootOfUnityRatio.lean`](../../LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean) | — |
 | [`T001-15`](tasks/T001-15.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_15.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_15.lean) | — |
 | [`T001-16`](tasks/T001-16.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_16.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_16.lean) | Proved shifted and twisted Gaussian Poisson summation, the fixed-cutoff zero limit with a nonzero limiting denominator, and the nearest-image gap. Reduced the off-half-integer connected limit to two named analytic lemmas. _(@Jorge-Alda, `GPT-6.2-Sol`)_ |
