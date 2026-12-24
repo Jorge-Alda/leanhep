@@ -2391,7 +2391,7 @@ items:
     mathematical_summary: "On the massless singlet path about the identity at zero determinant phase and nonzero f, the static potential has curvature 12 |lambda| f² at the origin. For arbitrary real vacuum angles on diagonal unitary fields the three stationarity equations carry the determinant coefficient 2 |lambda| f⁴, with the quark mass phases translated between the mass term and the determinant under the change of angles."
     assumptions: []
     validity_limits: []
-    formalization_status: proved
+    formalization_status: audited
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_96.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_96.matrixPotential_diagonal

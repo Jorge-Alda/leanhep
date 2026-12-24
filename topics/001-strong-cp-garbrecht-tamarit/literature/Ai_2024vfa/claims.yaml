@@ -1330,7 +1330,7 @@ items:
       - "Ai:2024vfa#ASSUMP-01"
       - "Ai:2024vfa#ASSUMP-02"
     validity_limits: []
-    formalization_status: proved
+    formalization_status: audited
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Defs/CanonicalParity.lean
         declaration: LeanHEP.Topics.StrongCP.hiddenParityOp_sq
@@ -1383,7 +1383,7 @@ items:
       - "Ai:2024vfa#ASSUMP-01"
       - "Ai:2024vfa#ASSUMP-02"
     validity_limits: []
-    formalization_status: proved
+    formalization_status: audited
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
         declaration: LeanHEP.Topics.StrongCP.hidden_parity_in_primed_basis
@@ -1413,7 +1413,7 @@ items:
       - "Ai:2024vfa#ASSUMP-01"
       - "Ai:2024vfa#ASSUMP-02"
     validity_limits: []
-    formalization_status: proved
+    formalization_status: audited
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
         declaration: LeanHEP.Topics.StrongCP.hidden_parity_eigenvalue
@@ -1445,7 +1445,7 @@ items:
       - "Ai:2024vfa#ASSUMP-01"
       - "Ai:2024vfa#ASSUMP-02"
     validity_limits: []
-    formalization_status: proved
+    formalization_status: audited
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
         declaration: LeanHEP.Topics.StrongCP.parity_general
@@ -1501,7 +1501,7 @@ items:
       - "Ai:2024vfa#ASSUMP-02"
       - "Ai:2024vfa#ASSUMP-03"
     validity_limits: []
-    formalization_status: proved
+    formalization_status: audited
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean
         declaration: LeanHEP.Topics.StrongCP.parity_symmetry_physical
