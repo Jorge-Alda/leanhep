@@ -4,11 +4,11 @@ This document permanently records the triage of all unformalized `claim`, `equat
 
 It is stored under `notes/` so it is never overwritten when `./leanhep-cli report` regenerates `REPORT.md`.
 
-**Status on 2026-12-24:** every task through `T001-129` is completed. Headings and labels such as "open" or "newly seeded" for Waves 8–11 describe the state when each entry was written. Wave 12 is summarized [below](#wave-12). Wave 13 (`T001-130`–`T001-137`) is open.
+**Status on 2026-12-24:** every task through `T001-137` is completed. Headings and labels such as "open" or "newly seeded" for Waves 8–13 describe the state when each entry was written. Wave 12 is summarized [below](#wave-12) and Wave 13 [below](#wave-13). Wave 14 (`T001-138`–`T001-145`) is open.
 
 ---
 
-## Tier 1 — Completed / Submitted (`T001-34`–`T001-64`, `T001-69`–`T001-74`, `T001-79`–`T001-81`, `T001-92`–`T001-97`) & Newly Seeded (`T001-86`–`T001-87`, `T001-98`–`T001-104`, `T001-108`, `T001-110`, `T001-114`–`T001-119`, `T001-130`, `T001-132`, `T001-134`–`T001-135`)
+## Tier 1 — Completed / Submitted (`T001-34`–`T001-64`, `T001-69`–`T001-74`, `T001-79`–`T001-81`, `T001-92`–`T001-97`) & Newly Seeded (`T001-86`–`T001-87`, `T001-98`–`T001-104`, `T001-108`, `T001-110`, `T001-114`–`T001-119`, `T001-130`, `T001-132`, `T001-134`–`T001-135`, `T001-138`, `T001-140`, `T001-142`–`T001-143`)
 
 Directly formalizable algebraic, analytic, and operator-theoretic targets:
 
@@ -137,25 +137,45 @@ These come from the registry audit of 2026-12-22.
 
 These come from the audit of Wave 12 on 2026-12-24.
 
-#### 1AD. Regulator Tilt Tied to the Volume ([`T001-130`](../tasks/T001-130.yaml)) *(gap from `T001-107` / `T001-125`; open)*
+#### 1AD. Regulator Tilt Tied to the Volume ([`T001-130`](../tasks/T001-130.yaml)) *(gap from `T001-107` / `T001-125`; completed)*
 - **Claims:** `Ai:2020ptm#EQ-07`, `#ASSUMP-04`, `#LIMIT-02`
 - **Proposed open-outcome formalization:** Let the contour tilt vanish as the volume grows. Classify the joint paths on which Bessel ratios and normalized sector pairings converge, jointly with the sector cutoff, and determine the test-function regularity needed.
 
-#### 1AE. Susceptibility and the Globally Minimized Three-Flavour Energy ([`T001-132`](../tasks/T001-132.yaml)) *(gap from `T001-110` / `T001-126`; open)*
+#### 1AE. Susceptibility and the Globally Minimized Three-Flavour Energy ([`T001-132`](../tasks/T001-132.yaml)) *(gap from `T001-110` / `T001-126`; completed)*
 - **Claims:** `Ai:2020ptm#EQ-29`, `#EQ-30`, `#CLAIM-04`
 - **Proposed open-outcome formalization:** Compare the susceptibility with the curvature of the global minimum energy, including vanishing coefficients. Determine where the small-angle branch exists, where it is a global minimizer, and whether its strong-coupling limit is uniform in the angle. The matching to QCD stays in Tier 3D.
 
-#### 1AF. Two-Flavour Vacuum Formula Near and Away from $\pi$ ([`T001-134`](../tasks/T001-134.yaml)) *(gap from `T001-116` / `T001-128`; open)*
+#### 1AF. Two-Flavour Vacuum Formula Near and Away from $\pi$ ([`T001-134`](../tasks/T001-134.yaml)) *(gap from `T001-116` / `T001-128`; completed)*
 - **Claims:** `Ai:2025quf#EQ-06`, `#LIMIT-01`
 - **Proposed open-outcome formalization:** Determine the limiting error as the masses become equal along $s=\pi-k(b-a)$, where `T001-128` has a one-sided bound. Classify the parameters with negative residual cosine at general $s$.
 
-#### 1AG. Window and Interior-Scale Conditions for the Truncated Quotient ([`T001-135`](../tasks/T001-135.yaml)) *(gap from `T001-119` / `T001-129`; open)*
+#### 1AG. Window and Interior-Scale Conditions for the Truncated Quotient ([`T001-135`](../tasks/T001-135.yaml)) *(gap from `T001-119` / `T001-129`; completed)*
 - **Claims:** `Ai:2020ptm#EQ-17`, `#LIMIT-04`
 - **Proposed open-outcome formalization:** Determine which hypotheses on the interior scale and the window are necessary for the truncated fixed-sector ratio to approach the exact one, with and without the exterior index.
 
+### Newly Seeded Tier 1 Formalization Gaps (Wave 14 — `T001-138`, `T001-140`, `T001-142`–`T001-143`)
+
+These come from the audit of Wave 13 on 2026-12-24.
+
+#### 1AH. Test-Function Subclasses, Windows, and Punctured Bessel Ratios Along Variable Tilts ([`T001-138`](../tasks/T001-138.yaml)) *(gap from `T001-102` / `T001-130`; open)*
+- **Claims:** `Ai:2020ptm#EQ-07`, `#ASSUMP-04`, `#LIMIT-02`
+- **Proposed open-outcome formalization:** Extend `T001-130` to $|n|=|m|$ and punctured denominators, test individual test-function subclasses (including $\pi$-periodic and non-periodic windows), compare left-half-plane tilts, and test the fixed-cutoff correlator ratio of `T001-102` along variable tilts.
+
+#### 1AI. Global Uniqueness, Full-Circle Differentiability, and Linearization Error in the Three-Flavour Potential ([`T001-140`](../tasks/T001-140.yaml)) *(gap from `T001-126` / `T001-132`; open)*
+- **Claims:** `Ai:2020ptm#EQ-29`, `#EQ-30`, `#CLAIM-04`
+- **Proposed open-outcome formalization:** Classify global differentiability over all $q\in\mathbb{R}$, extend global minimizer uniqueness and strong-coupling convergence beyond $|q|<\pi/8$, bound the cubic linearization error at `CPlimits.tex` L1677, and express the $q=\pi$ boundary in physical quark-mass variables.
+
+#### 1AJ. Two-Dimensional Boundary Layer Around Equal Masses and Angle $\pi$ ([`T001-142`](../tasks/T001-142.yaml)) *(gap from `T001-17` / `T001-134`; open)*
+- **Claims:** `Ai:2025quf#EQ-06`, `#LIMIT-01`
+- **Proposed open-outcome formalization:** Prove global attainment in Extensions, extend fixed-slope limits to general real $k$, $b<a$, and oscillatory $c(b-a)$, classify unconstrained 2D approaches $(b_n\to a, s_n\to\pi, c_n\to\infty)$, and test the anomaly curvature and Hessian eigenvalues across the residual-cosine threshold.
+
+#### 1AK. Unequal Cutoffs and Nonzero Charge Density in the Truncated Fixed-Sector Quotient ([`T001-143`](../tasks/T001-143.yaml)) *(gap from `T001-119` / `T001-135`; open)*
+- **Claims:** `Ai:2020ptm#EQ-17`, `#LIMIT-04`
+- **Proposed open-outcome formalization:** Allow separate numerator and denominator cutoffs $M_1, M_2$ (`CPlimits.tex` L2055–2065), test retained vs flattened truncated quotients at nonzero charge density $d/(a+b)\to\gamma\in(0,\infty]$, derive an explicit non-asymptotic bound without $(|d|+M)^2/b<1$, and classify single nonzero shifts.
+
 ---
 
-## Tier 2 — Completed / Submitted (`T001-56`–`T001-59`, `T001-65`–`T001-68`, `T001-75`–`T001-78`, `T001-82`–`T001-83`) & Open / Newly Seeded (`T001-84`–`T001-85`, `T001-88`–`T001-89`, `T001-105`–`T001-106`, `T001-109`, `T001-111`–`T001-113`, `T001-120`, `T001-131`, `T001-133`, `T001-136`–`T001-137`)
+## Tier 2 — Completed / Submitted (`T001-56`–`T001-59`, `T001-65`–`T001-68`, `T001-75`–`T001-78`, `T001-82`–`T001-83`) & Open / Newly Seeded (`T001-84`–`T001-85`, `T001-88`–`T001-89`, `T001-105`–`T001-106`, `T001-109`, `T001-111`–`T001-113`, `T001-120`, `T001-131`, `T001-133`, `T001-136`–`T001-137`, `T001-139`, `T001-141`, `T001-144`–`T001-145`)
 
 Formalizable with explicit finite-dimensional, separable-Hilbert, or discrete-lattice toy models:
 
@@ -273,21 +293,41 @@ These come from the registry audit of 2026-12-22. Each replaces a deferred conti
 
 These come from the audit of Wave 12 on 2026-12-24.
 
-#### 2Z. Joint Cutoff and Period Limits of the Rotor Correlator ([`T001-131`](../tasks/T001-131.yaml)) *(gap from `T001-120` / `T001-122`; open)*
+#### 2Z. Joint Cutoff and Period Limits of the Rotor Correlator ([`T001-131`](../tasks/T001-131.yaml)) *(gap from `T001-120` / `T001-122`; completed)*
 - **Claims:** `Ai:2025quf#EQ-01`, `#EQ-02`
 - **Proposed open-outcome formalization:** Determine the windowed correlator when the mode cutoff and $\beta$ grow together. Treat windows and non-periodic test functions for fixed endpoints, including insertions at a boundary.
 
-#### 2AA. Instanton Counts and Mass Derivatives ([`T001-133`](../tasks/T001-133.yaml)) *(gap from `T001-111` / `T001-115` / `T001-126`; open)*
+#### 2AA. Instanton Counts and Mass Derivatives ([`T001-133`](../tasks/T001-133.yaml)) *(gap from `T001-111` / `T001-115` / `T001-126`; completed)*
 - **Claims:** `Ai:2020ptm#EQ-02`, `#EQ-12`, `#EQ-13`, `#ASSUMP-02`
 - **Proposed open-outcome formalization:** Compare the integrated count-model correlator with the Wirtinger derivatives of the partition function in each sector. Determine what supplies the one-body moments that `T001_126.count_bessel` assumes, and test a volume-dependent overlap. Interactions and determinants stay in Tier 3.
 
-#### 2AB. Projectors at Large Powers and on General Finite Graphs ([`T001-136`](../tasks/T001-136.yaml)) *(gap from `T001-113` / `T001-123`; open)*
+#### 2AB. Projectors at Large Powers and on General Finite Graphs ([`T001-136`](../tasks/T001-136.yaml)) *(gap from `T001-113` / `T001-123`; completed)*
 - **Claims:** `Ai:2024cnp#EQ-18`, `#EQ-19`, `#ASSUMP-09`, `#LIMIT-08`
 - **Proposed open-outcome formalization:** Determine the large-power limit of projected trace ratios and the graphs, boundary sets and finite groups for which the full and boundary-restricted projectors agree. The continuum path integral stays in Tier 3B.
 
-#### 2AC. Existence of the Captured-Charge Law ([`T001-137`](../tasks/T001-137.yaml)) *(gap from `T001-112` / `T001-128`; open)*
+#### 2AC. Existence of the Captured-Charge Law ([`T001-137`](../tasks/T001-137.yaml)) *(gap from `T001-112` / `T001-128`; completed)*
 - **Claims:** `Ai:2024cnp#LIMIT-05`, `Ai:2020ptm#LIMIT-03`
 - **Proposed open-outcome formalization:** Determine when a probability law with the stated characteristic function exists, with its moments and integrality. Classify box profiles that wrap around the circle.
+
+### Newly Seeded Tier 2 Formalization Gaps (Wave 14 — `T001-139`, `T001-141`, `T001-144`–`T001-145`)
+
+These come from the audit of Wave 13 on 2026-12-24.
+
+#### 2AD. Fixed-Endpoint Joint Limits, Wrapping Windows, and Thermal Winding Averages ([`T001-139`](../tasks/T001-139.yaml)) *(gap from `T001-16` / `T001-131`; open)*
+- **Claims:** `Ai:2025quf#EQ-01`, `#EQ-02`
+- **Proposed open-outcome formalization:** Evaluate the joint $(N,\beta)$ limit for fixed-endpoint rotor modes (interior and boundary-layer windows), average the periodic window integral over thermal winding sectors, treat wrapping windows $L>\beta/2$, and relax `ContDiff` to `ContDiffOn` on $[0,\beta]$.
+
+#### 2AE. Single-Bessel Collapse, Finite-Volume Partition Zeros, and Massless Limit ([`T001-141`](../tasks/T001-141.yaml)) *(gap from `T001-126` / `T001-133`; open)*
+- **Claims:** `Ai:2020ptm#EQ-02`, `#EQ-12`, `#EQ-13`, `#ASSUMP-02`
+- **Proposed open-outcome formalization:** Characterize radial scale functions $\beta(|z|^2)$ for which Wirtinger derivatives produce single-order Bessel functions, locate finite-volume zeros of the truncated partition function at $\theta+\alpha=0$, test smoothness through $z=0$ and the $m\to 0^+$ limit, and instantiate `box_deficit` on $[-L,L]^d$.
+
+#### 2AF. Unitary vs Wick-Rotated Trace Ratios and Spectral-Gap Rates on Finite Graphs ([`T001-144`](../tasks/T001-144.yaml)) *(gap from `T001-136`; open)*
+- **Claims:** `Ai:2024cnp#EQ-18`, `#EQ-19`, `#ASSUMP-09`, `#LIMIT-08`
+- **Proposed open-outcome formalization:** Compare unitary $U=\exp(-iH\Delta t)$ and Wick-rotated trace ratios, separate genuine non-vanishing denominator convergence from totalized $a/0=0$, determine spectral-gap rates and simple top-modulus eigenvalue limits, and extend projector agreement to disconnected graphs.
+
+#### 2AG. Intensive vs Extensive Integrality Limits and the Infinite-Line Captured-Charge Law ([`T001-145`](../tasks/T001-145.yaml)) *(gap from `T001-112` / `T001-137`; open)*
+- **Claims:** `Ai:2024cnp#LIMIT-05`, `Ai:2020ptm#LIMIT-03`
+- **Proposed open-outcome formalization:** Compare $\phi(2\pi)$, $\mathbb{P}(Q\in\mathbb{Z})$, and $-l^{-d}\log\phi(t)$ for $d$-dimensional cube windows $[0,l]^d$ as $l\to\infty$ and under joint $(\kappa,w,l)$ scaling; construct the infinite-line law $\nu_\infty$ without `[IsFiniteMeasure μ]` and the periodized circle density $g_L$.
 
 ---
 
@@ -321,6 +361,31 @@ These come from the audit of Wave 12 on 2026-12-24.
 - `T001_126.guarded_eq` holds by `rfl` since `F001-126` but is still linked in `Ai_2020ptm/claims.yaml`. `T001_110.susceptibility_eq_inverse` contains the comparison with the reciprocal form.
 - The docstring of `T001_127.log_deriv_quarter_turn` mentions the full derivative quotient and its nonvanishing. The theorem states only the value of the second term.
 - `T001_127.partition_cutoff` and `T001_115.fullZ_limit` have the same statement.
+
+---
+
+<a id="wave-13"></a>
+
+## Wave 13 — Completed Follow-Ups (`T001-130`–`T001-137`)
+
+All eight tasks from the Wave 12 audit are certified, `T001-133` after its fix `F001-133`. Detailed audit findings are recorded in [`reports/formalization-audit-T001-130-137.md`](../reports/formalization-audit-T001-130-137.md).
+
+| Task | Claim IDs | Scope and what remains |
+| :--- | :--- | :--- |
+| [`T001-130`](../tasks/T001-130.yaml) | `Ai:2020ptm#EQ-07`, `#ASSUMP-04`, `#LIMIT-02` | Variable-tilt Bessel ratio parity split ($x\varepsilon\to\infty$ vs $x^2\varepsilon\to\infty$) and uniform $C^1$ sector pairings. Punctured denominators, test subclasses, non-periodic windows, and variable-tilt correlator ratios moved to `1AH`. *(certified by `R001-130`)* |
+| [`T001-131`](../tasks/T001-131.yaml) | `Ai:2025quf#EQ-01`, `#EQ-02` | Joint $(N,\beta)$ periodic rotor windows, Gibbs crossings of `share`, and fixed-endpoint boundary weights. Fixed-endpoint joint limits, thermal winding averages, and wrapping windows moved to `2AD`. *(certified by `R001-131`)* |
+| [`T001-132`](../tasks/T001-132.yaml) | `Ai:2020ptm#EQ-29`, `#EQ-30`, `#CLAIM-04` | Global minimum attainment, $E''(0)=\chi$ for $A_i,C\ge 0$, $q=\pi$ cusp criterion, and $O(1/C)$ strong-coupling rate on $|q|<\pi/8$. Global differentiability, uniqueness on $(-\pi,\pi)$, strong-coupling on $|q|\le\pi/2$, and cubic linearization moved to `1AI`. *(certified by `R001-132`)* |
+| [`T001-133`](../tasks/T001-133.yaml) / [`F001-133`](../tasks/F001-133.yaml) | `Ai:2020ptm#EQ-02`, `#EQ-12`, `#EQ-13`, `#ASSUMP-02` | Independent-centre count series vs sector Wirtinger derivatives, open-box deficit, and volume-dependent $H(V)\to h$ (`F001-133` restored `ASSUMP-02` to `extracted`). Single-Bessel converse, $\theta+\alpha=0$ finite-volume zeros, and $z=0$ smoothness moved to `2AE`. *(completed via `F001-133`; certified by `R-F001-133`)* |
+| [`T001-134`](../tasks/T001-134.yaml) | `Ai:2025quf#EQ-06`, `#LIMIT-01` | Fixed-slope limiting error along $s=\pi-k(b-a)$, general-$s$ residual-cosine threshold $c^*$, and mod-$2\pi$ uniqueness. Unconstrained 2D $(b_n-a,\pi-s_n,c_n)$ classification, oscillatory $c(b-a)$, and $\eta'$ curvature flip moved to `1AJ`. *(certified by `R001-134`)* |
+| [`T001-135`](../tasks/T001-135.yaml) | `Ai:2020ptm#EQ-17`, `#LIMIT-04` | Uniform-in-$a$ window ratio bound and exact $\max(a,M)\to\infty$ / cluster-point classification under $|d|/(a+b)\to 0$ for equal cutoffs. Unequal cutoffs $M_1\ne M_2$ and nonzero charge density moved to `1AK`. *(certified by `R001-135`)* |
+| [`T001-136`](../tasks/T001-136.yaml) | `Ai:2024cnp#EQ-18`, `#EQ-19`, `#ASSUMP-09`, `#LIMIT-08` | Hermitian trace-ratio convergence criterion, Perron–Frobenius graph limit, single-power equality, and connected-graph projector agreement. Unitary vs Wick-rotated traces, genuine non-vanishing denominator limits, spectral-gap rates, and disconnected graphs moved to `2AF`. *(certified by `R001-136`)* |
+| [`T001-137`](../tasks/T001-137.yaml) | `Ai:2024cnp#LIMIT-05`, `Ai:2020ptm#LIMIT-03` | Compound-Poisson law existence/uniqueness, second moment, lattice/integer support, wrapping box excess, and $L\to\infty$ circle-to-line convergence. $d$-dimensional intensive-vs-extensive integrality scaling, infinite-line law $\nu_\infty$, and periodized density $g_L$ moved to `2AG`. *(certified by `R001-137`)* |
+
+### Wave 13 maintenance (no task seeded)
+
+- `T001_131.windows_agree_iff` docstring omits that the theorem is for unweighted ($f=1$) non-degenerate ($a<b$) windows (`claims.yaml` already clarifies $f=1$).
+- `T001_132.lean` lacks `#CLAIM-04` `ProvenanceRecord`s for `curvature` and `minEnergy_massless` (linked in `claims.yaml`), and `T001_136.lean` lacks a `#LIMIT-08` `ProvenanceRecord` for `projectors_agree_iff`.
+- `T001_134.lean` L16–17 header overstates that `c(b-a)` decides vanishing error without noting $c\to\infty$ and non-oscillatory hypotheses; `T001_135.fixed_window_remainders` docstring states positivity of the unshifted retained mass outside the theorem's conclusion (also noted in `R001-135`).
 
 ---
 

@@ -1,0 +1,14 @@
+id: T001-142
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Classify the two-dimensional boundary layer around equal masses and angle pi and test anomaly curvature sign flips (Ai:2025quf#EQ-06, #LIMIT-01)"
+track: extension
+budget_tier: standard
+estimated_tokens: 18k-38k
+status: open
+github_issue: null
+depends_on:
+  - T001-17
+  - T001-134
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_142.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. clearingcomment.tex L200-218. T001-134 analyzes the error of T001_17.largeLambdaSineFormula along fixed-slope paths s = pi - k(b - a) with k > 0 and b > a, and classifies the sign of the residual cosine cos(s - u - v) at global minimizers of T001_17.reducedPotential. (1) Prove global minimizer attainment for T001_17.reducedPotential directly in Extensions, extend T001_134.error_tendsto and joint_error to arbitrary real k (including k <= 0) and b < a (b -> a-), and determine whether a full biconditional characterizes vanishing error along arbitrary (possibly oscillatory) sequences c_n -> infinity with b_n -> a. (2) Drop the fixed-slope relation s = pi - k(b - a) and let a > 0 be fixed while b_n -> a, s_n -> pi, and c_n -> infinity independently (including exact equal masses b_n = a with s_n != pi). Determine the exact necessary and sufficient condition on (b_n - a, pi - s_n, c_n) for |a sin u_n - largeLambdaSineFormula a b_n s_n| -> 0, and classify all non-vanishing limit regimes. (3) Connect T001_134.residual_sign to T001_17.etaPrimeMassSq (clearingcomment.tex L218) and determine how the anomaly curvature and two-flavour Hessian eigenvalues behave across c = T001_134.threshold a b s. Useful results: T001_134.residual_sign, T001_134.threshold, T001_134.error_tendsto, T001_134.joint_error, T001_17.reducedPotential, T001_17.etaPrimeMassSq. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity, integrability and nonzero-denominator hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."

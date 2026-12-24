@@ -1,0 +1,13 @@
+id: T001-144
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Analyze unitary and Wick-rotated trace ratios, genuine non-vanishing denominator limits, and spectral-gap rates on finite graphs (Ai:2024cnp#EQ-18, #EQ-19, #ASSUMP-09, #LIMIT-08)"
+track: extension
+budget_tier: standard
+estimated_tokens: 18k-35k
+status: open
+github_issue: null
+depends_on:
+  - T001-136
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_144.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. reply_to_recents.tex L131-166. T001-136 classifies tr(P S^N)/tr(S^N) for Hermitian S using Lean totalized division x/0 = 0 and treats connected finite graphs. (1) For Ai:2024cnp#EQ-19 (L144-151), compare tr(P U^N)/tr(U^N) for a unitary evolution operator U = exp(-i H dt) commuting with a Hermitian idempotent P against the Wick-rotated operator exp((-i - eps) H dt) with eps > 0. Determine when the unitary ratio converges or fails to converge. (2) Separate genuine convergence (with tr(S^N) != 0 eventually) from Lean totalized-division convergence in T001_136.ratio_converges_iff_symmetric, expose eventual denominator nonvanishing in T001_136.ratio_tendsto_one and graph_limit, and determine the convergence rate of tr(P_int T^N)/tr(T^N) - tr(P_full T^N)/tr(T^N) in terms of the spectral gap. (3) For a commuting Hermitian matrix S with a unique eigenvalue of maximal modulus (without assuming entrywise positivity), classify lim tr(P S^N)/tr(S^N) for an invariant projector P and for nontrivial one-dimensional character projectors P_chi. (4) Extend T001_136.projectors_agree_iff and T001_136.rank_difference to disconnected finite graphs, and simplify the right-hand side of T001_136.graph_trace_eq_iff on connected graphs. The continuum path integral stays outside the result. Useful results: T001_136.ratio_converges_iff_symmetric, T001_136.ratio_tendsto_one, T001_136.graph_limit, T001_136.projectors_agree_iff, T001_136.graph_trace_eq_iff. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity, integrability and nonzero-denominator hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."
