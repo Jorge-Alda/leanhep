@@ -1,0 +1,36 @@
+{
+  "id": "20261224T111622Z_philip-soerensen-physics_R001-132_ce59fb",
+  "task_id": "R001-132",
+  "reviewed_task_id": "T001-132",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-132] I certify T001-132 for the static three-angle potential. For phases (1, 1, 1), mass weights (4, 8, 12) and C = 4, the minimum energy has zero slope and curvature 24/17 at θ = −3. Separate witnesses test differentiability at q = π and verify zero curvature from constant energy for A = (0, 0, 1) and C = 1. I clarified the zero-denominator convention in EQ-29 and the source lines for the small-angle approximation in EQ-30. Matching to the gauge theory remains outside this result.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-132.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_132.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 692,
+  "created_at": "2026-12-24T11:16:22Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "325b60db28a798d25c93685f43871e2b46eaf16e727ef2b7adeacb0ea8392822",
+    "report_sha256": "3e4607d2bc0cf5db0ca62f7de76b9de69def39339a9638b2614ba940ebd24ab4",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": false,
+    "findings_count": 3,
+    "attested_at": "2026-12-24T11:12:20Z"
+  }
+}
