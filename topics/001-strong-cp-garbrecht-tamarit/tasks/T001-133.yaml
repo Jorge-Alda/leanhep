@@ -4,7 +4,7 @@ title: "Compare the instanton-count correlator with mass derivatives of the fixe
 track: extension
 budget_tier: standard
 estimated_tokens: 18k-35k
-status: pending_review
+status: needs_fix
 github_issue: 685
 depends_on:
   - T001-102
@@ -14,3 +14,5 @@ depends_on:
 target_files:
   - LeanHEP/Topics/StrongCP/Extensions/T001_133.lean
 instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CPlimits.tex L1112-1151 and L1872-1912. The source leaves the relation between the two calculations open at L1901. In a finite-measure model, let the one-body weights be proportional to z = m exp(i alpha) and to its conjugate, and let a nonnegative zero-mode overlap be integrated over the centres as in L1121. (1) Determine which normalization and translation hypotheses on the overlap imply the one-body moment inputs eP and eQ of T001_126.count_bessel, and whether both are independent. (2) Integrate the insertion over its coincident spacetime argument. For each integer sector, compare the coefficients of the two chiral projections with the two Wirtinger derivatives of the sector partition function, keeping signs, conjugations and the free term explicit. (3) Compare a periodic box, where the integrated overlap is translation invariant, with an open box, and express any difference through the overlap that leaves the box. (4) Sum over sectors at finite cutoff and compare with T001_27.rightInsertion and T001_115.leftInsertion for the corresponding scale function beta, then compare the two orders of limits. (5) Replace the constant overlap h in T001_102.normCorr by a volume-dependent h_V -> h and determine whether its volume-first limits change at fixed cutoff, including cutoffs with a cancelling phase sum. Interactions between instantons and the determinants stay outside the result. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity, integrability and nonzero-denominator hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."
+fix_tasks:
+  - F001-133

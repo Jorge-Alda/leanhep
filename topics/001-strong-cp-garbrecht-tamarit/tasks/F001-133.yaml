@@ -1,0 +1,19 @@
+id: F001-133
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-133
+triggered_by_review: R001-133
+title: "Fix `overclaimed_status` discovered in `T001-133` (review `R001-133`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 704
+depends_on:
+  - R001-133
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_133.lean
+target_declarations: []
+instructions: |-
+  Resolve the `overclaimed_status` fault identified by adversarial review `R001-133` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-133.yaml`).
+  Reviewer finding: T001-133 correctly compares the count correlator and both mass derivatives in its independent product model. The promotion of Ai:2020ptm#ASSUMP-02 to encoded_as_hypothesis exceeds the Lean hypotheses. The two effective rows have prescribed integrals over centres. The source also averages over other collective coordinates and omits coincident centres. On a one-site space the unit rows meet the marked-moment conditions, yet the one-pair term contributes one on the full product and zero after excluding coincidences. Restore the extracted status or link explicit hypotheses for the source approximation.
+  Verify locally with `./leanhep-cli verify --task F001-133` and submit with `./leanhep-cli submit F001-133`.
