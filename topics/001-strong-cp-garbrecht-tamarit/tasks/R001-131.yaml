@@ -1,0 +1,25 @@
+id: R001-131
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-131
+excluded_reviewers:
+  - jorge-alda
+excluded_models:
+  - claude-opus-5-6
+title: "Blind adversarial review of `T001-131` (Evaluate joint mode-cutoff and period limits and fixed-endpoint windows of the rotor correlator (Ai:2025quf#EQ-01, #EQ-02))"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 696
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-131.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R001_131.lean
+instructions: |-
+  Independent blind adversarial audit of `T001-131` (`track: extension`).
+  Excluded original author(s): @jorge-alda.
+  Excluded exact model(s): claude-opus-5-6 (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-131 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R001-131 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R001_131.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R001-131 --verdict <certified|fault_found> ...`.
