@@ -1,0 +1,34 @@
+{
+  "id": "20261224T201544Z_arossia94_T001-143_a71001",
+  "task_id": "T001-143",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For positive Bessel scales, proved limits for independent windows and a retained error bound at every cutoff for finite families with unit phase. At finite positive density γ, with a→∞ and M/a→L>0, the retained coefficient approximates the full coefficient for a fixed nonzero shift exactly when γ≤L. In the quadratic example with one unit coefficient and phase one, the retained error tends to zero for positive shifts, and its real part tends to minus infinity for negative shifts.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_143.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 148,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 728,
+  "created_at": "2026-12-24T20:15:44Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "0f1e0f9d2884ff1a36425c85c08ae1b5000f2a94fe3ebd005c92347eeadf7c8b",
+    "report_sha256": "78f7d50b52ee32a7ccbcec651b50208024214172669dcd6b50a09d39964dbca7",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-24T20:14:17Z"
+  }
+}
