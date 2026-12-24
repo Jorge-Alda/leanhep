@@ -1,0 +1,34 @@
+{
+  "id": "20261224T212655Z_arossia94_T001-139_a627c5",
+  "task_id": "T001-139",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For the finite rotor mode sums with m > 0 and β > 0, obtained the centered fixed-endpoint integral when L > 0, the window lies in [0,β], L/β tends to zero, and N L/β and d²L/β² have finite limits. The reflected term depends on the limiting distance to the nearest endpoint in units of L and vanishes when this ratio tends to infinity. With vanishing scaled drift, the interior crossings are twice the periodic ones. Proved finite-cutoff wrapping identities, a drift convergence criterion when 0 < L ≤ β/2, L/β converges and N L/β tends to infinity, and the pairing limits for C¹ tests on [0,β] with an exact endpoint equality test on nondegenerate subintervals. With normalized Gaussian winding weights the periodic window tends to 1/(4π²m) when β and N L/β tend to infinity and L/β tends to a value in (0,1). At exactly one period the same limit as β tends to infinity holds at arbitrary cutoffs.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_139.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 33,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 724,
+  "created_at": "2026-12-24T21:26:55Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "4c96f831ec343966354331772307baf7e34be736468c3dadc558c382d11d8e80",
+    "report_sha256": "97fe67ea162abd21ab6c50a501837851ea747b6728f26c57cc8993a3e7dca951",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-24T21:22:01Z"
+  }
+}
