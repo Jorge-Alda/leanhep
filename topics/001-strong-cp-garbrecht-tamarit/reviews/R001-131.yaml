@@ -1,0 +1,30 @@
+review_task_id: R001-131
+reviewed_task_id: T001-131
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Let D_N(x)=1+2∑_{k=1}^N cos(2πkx), W_N(y)=∫_{−y}^y D_N(x) dx and P(r)=(2/π)∫₀^{2πr} sinc t dt. P is continuous, starts at zero, tends to one at +∞ and equals one exactly once in each (j/2,(j+1)/2) for natural j, never at the endpoints. For fixed m>0, β>0, c=1/(4π²m), b=−c/β+(d/β)²/(4π²), the first kernel is X=c D_N((t−u)/β)/β+b. At every natural cutoff including zero its centered integral of half-width L is c(W_N(y)−2y)+H/(2π²), y=L/β, H=d²L/β². Along arbitrary filters with m,u fixed and β,L,d,N varying, H→δ, y≥0, y→0, Ny→r finite give the limit cP(r)+δ/(2π²). In that regime existence of a finite integral limit is equivalent to convergence of H to a finite limit. For 0<y≤1/2, y→ρ, Ny→+∞, H→δ the limit is c(1−2ρ)+δ/(2π²). At fixed d and width w≥0, β→∞ and N/β→r finite give cP(rw). For w>0 an infinite ratio gives c. Taking N first then β gives c, reversing the order gives zero for w>0. The second kernel is Y=c[D_N((t−u)/(2β))+D_N((t+u)/(2β))]/(2β)+b. At fixed β,d, 0≤u≤β, 0≤a<z≤β and globally C¹ f, both N→∞ integrals against f include b∫ₐᶻ f. For 0<u<β they add c f(u) inside the window, half on its boundary and zero outside. For u=0 or β, Y adds full weight only at the corresponding included endpoint. X adds c/2 times each included physical endpoint’s own test value. For constant one the weights agree iff the source is interior or both inclusion indicators match. On the full interval the test weights agree iff the source is interior or f(0)=f(β). The full Y integral with test one is d²/(4π²β) for every N and every real u."
+stage1_sha256: ed3454905c7b7294ea61b68dacb8b357c308cd55959751c86dc4b29f86f50d38
+stage1_locked_at: "2026-12-24T11:19:08Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-24T11:19:09Z"
+edge_cases_tested: "I checked the full interval and a proper left window with a nonperiodic test. For the latter, u = 0, m = 1, β = d = 2, b = 1 and f(t) = 1 + t give a common smooth contribution 3/(16π²). With m = 1, u = 0, L = 1, N = n + 1 and β = d = N², the periodic integral tends to 1/(2π²) as n → ∞. The displacement term survives even though the contact share tends to zero. I tested angles 2πp/q with q in {1, 2, 3, 4, 6} and cutoffs 1 through 12. The finite cosine sum extends the sine quotient continuously to 2N+1 at angle zero. At π its value is (−1)^N. The pairing results concern integrals. I checked the strict positive-width condition for the two iterated limits and the half weights at window boundaries."
+summary: |-
+  I certify T001-131 for the finite mode sums. I clarified in EQ-01 that the window criterion compares unweighted integrals. At u = 0 on [0,b] with 0 < b < β, the two contact terms agree exactly when f(0) = 0. For u = 0, m = 1, β = d = 2 and f(t) = 1 + t on [0,1], the fixed-endpoint and periodic limits are 7/(16π²) and 5/(16π²), respectively. A separate witness checks that growing displacement can leave a nonzero integral even as N/β tends to zero.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_131.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_131.left_contact
+  - LeanHEP.Topics.StrongCP.Audits.R001_131.left_limits
+  - LeanHEP.Topics.StrongCP.Audits.R001_131.growing_displacement
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-opus-5-6
+created_at: "2026-12-24T11:29:09Z"
