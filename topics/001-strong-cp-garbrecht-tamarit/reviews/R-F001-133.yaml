@@ -1,0 +1,25 @@
+review_task_id: R-F001-133
+reviewed_task_id: F001-133
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: At positive finite measure volume and nonzero weights and divisors the scaled profile identity recovers exactly the assumed profile integral. At zero weight it is automatic. Row mass splits across a measurable domain and its complement; column normalization with joint integrability gives the full double integral. Independent coordinates, constant weights, additive insertions and equal profile integrals give the factorially weighted fixed-difference sector sum. The two profiles may differ pointwise. At nonzero z the two directional derivative combinations shift the index in opposite directions. A normalized finite symmetric window also requires positive volume and a nonzero denominator. Eventual nonvanishing is for fixed cutoff along a ray in the open right half-plane. With positive c,m, H(V) tending to H, a nontrivial Hausdorff algebra and an involution, the volume-first limit exists exactly when H=0 or every symmetric geometric sum is nonzero, at the stated affine value. Nontrivial odd-order roots cause infinitely many cancellations. The two iterated orders agree exactly when H=0 or q=1. These statements give neither uniformity along varying cutoffs nor a sum identity under a correlated measure or an exclusion on configurations.
+stage1_sha256: e79a70ef8c19757e34f9f1ac3c9903be4398712d028a0595e79d905859414904
+stage1_locked_at: "2026-12-24T13:03:46Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-24T13:04:00Z"
+edge_cases_tested: Evaluated both moments and the full and off-diagonal sums on Fin 2 at volume two. Checked the nonzero mass and volume guards, and the finite-window denominator guard in the derivative comparison. The symmetric geometric sum at phase 2π/3 vanishes numerically at cutoffs 1, 4, 7 and 10.
+summary: F001-133 correctly records the collective-coordinate average and exclusion of coincident centres in ASSUMP-02 as extracted. The count calculation uses independent centres and two prescribed row integrals. On a two-site counting space with unit weights and mass factors, two disjointly supported rows both have marked moment two. Summing the first row over all ordered pairs gives four. Restricting the sum to distinct centres gives two.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_133.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_133.two_site_marked_pairs
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-24T13:13:04Z"
