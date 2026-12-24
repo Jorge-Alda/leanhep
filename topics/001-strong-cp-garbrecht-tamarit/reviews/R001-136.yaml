@@ -1,0 +1,36 @@
+review_task_id: R001-136
+reviewed_task_id: T001-136
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For fixed finite real data, normalize a weighted sum of powers by the unweighted sum. At a positive attained maximum modulus ρ the even denominator is positive and the even ratios tend to the mean M of the weights at ρ. Write D(r) for the multiplicity at +r minus that at −r and W(r) for the corresponding weighted difference. If r₁ is the largest positive radius with D(r₁) nonzero, odd denominators are eventually nonzero. The full sequence tends to a real L iff L = M and W(r) = M D(r) at every r ≥ r₁, including the larger balanced shells. If D vanishes everywhere positive, all odd denominators vanish. Lean assigns zero to these ratios, giving convergence iff M = L = 0. For finite Hermitian S and P this describes tr(P S^N)/tr(S^N) using the eigenvalues of S and the real diagonal of P in its eigenbasis. Nonzero S supplies ρ, positive semidefinite nonzero S gives convergence and S = 0 gives zero ratios for N > 0. Commutation alone allows distinct even and odd ratios even without trace zeros.
+
+  For an orthogonal projector, N > 0 and nonnegative Nth powers of the eigenvalues, equality of traces is equivalent to PS = S. Positive definite S forces P = I, equivalent for a permutation average to pointwise trivial action. A strictly positive real matrix with a nonnegative eigenvalue bounding its quadratic form has at most one independent eigenvector there, fixed by its permutation symmetries. On a nonempty finite set, a real symmetric invariant T with some strictly entrywise positive power k > 0 gives ratio limit one for the finite permutation average. Entrywise nonnegativity alone gives a lower bound on the real projected trace by tr(T^N)/|K|. Neither conclusion guarantees finite-power equality or nonvanishing at every N.
+
+  Ranks of finite permutation averages count orbits. A subgroup preserves the average iff the counts agree. For a finite connected graph with a vertex, let b = |E| + 1 − |V| and q = |G|. For the action x_e ↦ g_s x_e g_t⁻¹, the full rank times q is the sum of bth powers of the centralizer sizes. Requiring g = 1 on nonempty B makes the action free and gives rank times q equal to q^(b+|B|). The averages coincide iff q = 1, B is empty, or B is a singleton and either G is abelian or b = 0. The single edge and loop specialize this criterion. Both ratio limits above apply to the graph actions under the full symmetry and positive-power hypotheses, without connectivity.
+stage1_sha256: 215d40dd006548ea590c261a3c74641ee94c528d567ee928618687a6c9fbc539
+stage1_locked_at: "2026-12-24T13:06:52Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-24T13:06:53Z"
+edge_cases_tested: I checked the signed multiplicity criterion against spectra (1, −1) and (2, −2, 1). The first has zero trace at every odd power. For the second, projecting onto the +2 coordinate gives odd ratios 2^N and even ratios tending to 1/2. The CLI grids through N = 12 also detected the isolated zero at N = 1 for the three-state edge. I checked the empty boundary, one fixed endpoint and two fixed endpoints, the trivial group exception and the one-loop abelian criterion. For two loops at one vertex with S₃, centralizer sizes 6, 2, 2, 2, 3, 3 give full rank 11 and pinned rank 36. Positive definiteness matters for equality at a single power, as the singular diagonal projection shows. The cited equations remain partial and the continuum assumptions and limits remain extracted.
+summary: |-
+  On one edge with the cyclic group of order three, fixing both endpoints changes the projector. For the matrix with zeros on the diagonal and ones elsewhere, the square is strictly positive and both trace ratios tend to one. At the first power the full projected trace is two, yet the trace in the denominator vanishes and Lean assigns the ratio zero. This confirms the distinction between the finite graph limit and equality at a fixed power.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_136.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_136.card_links
+  - LeanHEP.Topics.StrongCP.Audits.R001_136.square_pos
+  - LeanHEP.Topics.StrongCP.Audits.R001_136.first_power
+  - LeanHEP.Topics.StrongCP.Audits.R001_136.distinct_projectors_same_limit
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-opus-5-6
+created_at: "2026-12-24T13:27:41Z"
