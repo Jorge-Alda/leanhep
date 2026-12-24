@@ -1,0 +1,32 @@
+review_task_id: R001-134
+reviewed_task_id: T001-134
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Let E(u,v)=−a cos u−b cos v−c cos(s−u−v), R(t)=√(a²+b²+2ab cos t), and T(s)=−ab cos s/√(a²+b²+2ab|sin s|). Minima are global on real pairs. An integer period shift or simultaneous reflection preserves minimality. At positive a,b,c and 0<s<π, each minimizer has residual congruent to a unique d in (0,s) satisfying c sin d R(s−d)=ab sin(s−d). The sign test at any real s gives negative residual cosine iff c<T(s), and zero iff c=T(s). At s=0 all three cosines equal one. For cos s≥0 the residual cosine is positive. T(s)<min(a,b), and T(π)=ab/√(a²+b²). At a minimum, cos u R(u+v)=a+b cos(u+v) and the symmetric identity holds for cos v. If R>0 then a sin u=b sin v=ab sin(u+v)/R. Equal sum phases imply identical individual phases for positive a,b. At s=π minimizers agree up to coordinatewise periods and simultaneous reflection. For positive coefficients all minimizing pairs agree modulo periods exactly unless cos s=−1 and |a−b|<ab/c<a+b. Equality at either endpoint gives uniqueness modulo periods. At c=T(π) both strict inequalities hold.
+
+  Write F=ka²/√(1+(ka)²) and G=2ct√(1−t²), t=min(1,a/(2c)). For 0<a≤b the radius R differs from 2a|cos(s/2)| by between 0 and 2(b−a) at its argument s. At s=π−k(b−a), c>0 and k≥0, the squared difference of the absolute sine of the half residual from t is bounded by (1+ka)(b−a)/c. For 0<s<π the insertion a sin u is positive. At fixed a,c,k>0 and b_i>a tending to a, for any minimizing selection along this path, a sin u_i→G and the comparison function sin s/√(1/a²+1/b_i²+2cos s/(ab_i))→F. The latter limit allows arbitrary real k. The absolute error tends to |G−F|, with 0<F<a. For a<2c the error limit vanishes exactly at k=√(4c²−a²)/a². For 2c≤a it is F>0. Taking c→∞ after this limit gives a−F>0.
+
+  For a,k,r>0 there is a unique y≥0 satisfying y√(1+[a(k+y/r)]²)=a²(k+y/r), with y>F. Now allow c_i→∞ with b_i>a→a on the same path. There are d_i→0, eventually d_i>0 and c_i>0, such that x_i=a sin u_i=c_i sin d_i and x_i√((b_i−a)²+4ab_i sin²(w_i/2))=ab_i sin w_i for w_i=k(b_i−a)+d_i. When c_i(b_i−a)→r>0, x_i tends to y and the absolute error tends to y−F>0. Product tending to zero gives x_i→a and error tending to a−F>0. Product tending to +∞ gives error tending to zero, with arbitrary real k and no separate c_i→∞ hypothesis needed in that implication. The stated paths approach from above with fixed slope. These implications alone do not classify oscillatory rates or more general paths.
+stage1_sha256: 6af8ceab32f202559282f1c9bf5077c9700476ca5622f89a03264306c0de67f6
+stage1_locked_at: "2026-12-24T11:34:01Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-24T11:34:02Z"
+edge_cases_tested: The threshold takes the values −12/5 and 12/5 at angles zero and π for masses 3 and 4. At π its equality case lies strictly inside the interval of nonunique minimizing phases. At either endpoint of that open interval the minimizing phases are unique modulo their periods. I also checked the fixed-c boundary a = 2c and the exceptional fixed-c slope. On the explicit finite-rate path the masses are positive and distinct at every index, so the printed denominator is positive even as it tends to zero. The finite-rate root is 4/5 and the printed value tends to 1/√2. The source restricts its expansion to the first quadrant. The notes identify the near-π calculation as an extension.
+summary: The sign and uniqueness criteria for positive coefficients agree with the exact two-angle potential. At masses 3 and 4, angle π and coupling 12/5, two inequivalent minima have zero residual cosine. At a = k = 1, b_n = 1 + 1/(n+1), c_n = (12/5)(n+1) and s_n = π − (b_n−1), minimizing angles exist and their current tends to 4/5. The limiting absolute error is 4/5 − 1/√2. The joint-rate claims specify how c(b−a) tends to zero, a positive finite value or infinity along the stated path.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_134.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_134.threshold_pair
+  - LeanHEP.Topics.StrongCP.Audits.R001_134.attained
+  - LeanHEP.Topics.StrongCP.Audits.R001_134.finite_rate_path
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-opus-5-6
+created_at: "2026-12-24T11:40:12Z"
