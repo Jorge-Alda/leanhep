@@ -1,0 +1,32 @@
+review_task_id: R001-133
+reviewed_task_id: T001-133
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: overclaimed_status
+blind_backtranslation: |-
+  For V>0, nonzero complex w,u and integrable real f, the weighted row identity is equivalent to ∫f=H. Zero weight makes the identity automatic. On a finite space of positive mass, constant one passes at H=μ(X) and zero fails in either channel. A measure-preserving equivalence relating the rows gives equivalent tests. For nonnegative integrable rows of ambient integral one, mass inside a measurable D lies in [0,1] and equals one minus the mass outside. Finite μ(D) and outer integrability of the leakage give the double integral on D×D as μ(D) minus integrated leakage. Product integrability and almost-everywhere unit column integrals give whole-space double integral μ(X) on a finite space. For positive c,m and positive finite volume the two integrable nonnegative row profiles with common integral H give the paired marked identities and the factorial-weighted HasSum at fixed integer difference d. These common integrals enter as hypotheses.
+
+  For b(r)=c√r and z≠0, b(|z|²)=c|z| and b′(|z|²)=c/(2|z|). Write q=−exp(i(arg z+θ)). The fixed-sector weight q^d I_d(2c|z|V) has paired Wirtinger derivatives V c q^d exp(∓i arg z) I_{d∓1} at the same argument. Each algebra element is reconstructed from components SA+(H/V)B using the two derivatives. Under V>0, integration of these components inserts the volume averages. Inclusive cutoff N corresponds to strict cutoff N+1, including N=0. Normalized comparison uses z≠0, V>0 and nonzero finite partition sum Z, with Q=−∂Z/(VZ) for each derivative. Lean totalizes division at zero. The finite expression is affine in S,H at nonzero denominator. For H(x)→h, eventual nonvanishing and convergence of the unit insertion transfer to the general insertion. At each fixed N these properties hold along rays 2yV=ρ exp(iφ), ρ→∞, |φ|<π/2 and m>0, in particular on V→+∞ with c,m>0 and y=cm. The candidate distinguishes zeros of D_N(q)=∑_{d=−N}^N q^d.
+
+  With H(V)→h, c,m>0 and q=−exp(i(α+θ)), taking N→∞ first, then V→∞ gives S·1−(hy/m)E_G(−θ), where E_G(t) combines exp(±it) with (1∓G)/2. Denominators are eventually nonzero in N at each V>0. For a nontrivial Hausdorff complex algebra and G²=1 the reverse order reaches L iff (h=0 or D_N(q)≠0 for every N) and L=S·1+(hy/m)E_G(α). Both orders reach the former value iff h=0 or q=1. These are iterated limits. For c>0 and z≠0, with φ=θ+π+arg z, the normalized derivatives have both orders equal to −2 conj(z)b′ cos φ−i(b/z)sin φ and its conjugate respectively iff −exp(i(arg z+θ))=1. Volume first, then strict cutoff gives −2 conj(z)b′ and its conjugate exactly under nonvanishing of every strict geometric sum at positive cutoff. The empty strict cutoff zero is excluded here.
+stage1_sha256: f7be0f110898442dce62907a69648c4011d0b20d5c53df568f07b1791515d423
+stage1_locked_at: "2026-12-24T11:13:52Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-24T11:13:54Z"
+edge_cases_tested: On two sites the constant row of height 1/2 has ambient integral one and restricted integral 1/2. With one site, unit volume and mass factor, and weights −1, the diagonal supplies the whole marked one-pair term. For c = m = H = 1, S = α = θ = 0 and scalar grading 1, volume first gives 1 and cutoff first gives −1. At a primitive cube root the inclusive leading phase sum vanishes at N = 1, 4, 7, 10 on the grid through 12. The finite comparison assumes a nonzero partition sum and maps inclusive N to strict N + 1. I checked the derivative signs, the vanishing-overlap branch, and the conditional statuses of EQ-02, EQ-12 and EQ-13.
+summary: "T001-133 correctly compares the count correlator and both mass derivatives in its independent product model. The promotion of Ai:2020ptm#ASSUMP-02 to encoded_as_hypothesis exceeds the Lean hypotheses. The two effective rows have prescribed integrals over centres. The source also averages over other collective coordinates and omits coincident centres. On a one-site space the unit rows meet the marked-moment conditions, yet the one-pair term contributes one on the full product and zero after excluding coincidences. Restore the extracted status or link explicit hypotheses for the source approximation."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_133.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_133.one_site_moment
+  - LeanHEP.Topics.StrongCP.Audits.R001_133.coincident_pair
+  - LeanHEP.Topics.StrongCP.Audits.R001_133.scalar_iterated_limits
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-24T11:30:38Z"
