@@ -1,0 +1,14 @@
+id: T001-137
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Test existence and integrality of the captured-charge probability law and classify wrapping box windows (Ai:2024cnp#LIMIT-05, Ai:2020ptm#LIMIT-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 18k-35k
+status: open
+github_issue: null
+depends_on:
+  - T001-112
+  - T001-128
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_137.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. cpconservation.tex L606. T001_128.capture_law_not_integer and gas_moments_guarded quantify over a probability law with characteristic function T001_112.phi, and no such law is constructed. Let mu be a finite measure of centres, p measurable with 0 <= p <= 1, and kappa real. (1) Determine for which (mu, p, kappa) a probability law on R with characteristic function T001_112.phi mu p kappa exists, and whether it is unique. T001_112.poisson_cf gives a series expansion that may help. (2) Determine whether its first two moments are automatically finite and compute them. Restate gas_moments_guarded and capture_law_not_integer without assuming the law, where the calculation permits. (3) Determine when the law is carried by the integers. (4) For the box profile of width w on a circle of circumference L and a window of length l, T001-128 covers l + w <= L and w = L. Compute the integral of p^2 for w < L < l + w and compare circle and line. (5) For a fixed integrable profile, compare the circle capture function with T001_112.captured as L -> infinity at fixed window. Identification of p with the topological charge density of an instanton stays outside the result. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity, integrability and nonzero-denominator hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."

@@ -1,0 +1,14 @@
+id: T001-136
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Analyze large-power trace ratios and compare full and boundary-restricted gauge projectors on finite graphs (Ai:2024cnp#EQ-18, #EQ-19, #ASSUMP-09, #LIMIT-08)"
+track: extension
+budget_tier: standard
+estimated_tokens: 20k-40k
+status: open
+github_issue: null
+depends_on:
+  - T001-113
+  - T001-123
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_136.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. reply_to_recents.tex L131-166. T001-123 treats one edge and one loop, and its explicit trace ratio on one edge uses the identity kernel. Let G be a finite group acting on link configurations of a finite graph through T001_113.linkAction, and let S be a real symmetric matrix commuting with the action. (1) Determine when tr(P S^N)/tr(S^N) converges as N -> infinity and find the limit, for the projector P onto invariants of the full group and for the projector of T001_113.interiorGroup B. Test the roles of strictly positive entries, a simple top eigenvalue, eigenvalues of opposite sign, and vanishing traces. (2) For positive definite S commuting with P, determine what equality tr(P S^N) = tr(S^N) at a single N >= 1 implies. (3) On a connected finite graph with fixed vertex set B, determine exactly when the interior and full projectors agree, in terms of B, the cycles of the graph and the group. Include an empty B, one boundary vertex and several boundary vertices, and check the cases of T001_123.edgeProj_eq_fixed_iff and loopProj_eq_one_iff. (4) Express the difference of ranks through orbit counts. Items (1)-(2) and (3)-(4) are independent, so either pair can be submitted as a checkpoint. The continuum path integral stays outside the result. Useful results: T001_113.nested_range, T001_123.edge_traces. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity, integrability and nonzero-denominator hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."

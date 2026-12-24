@@ -1,0 +1,14 @@
+id: T001-134
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Determine the limiting error and residual branch of the two-flavour vacuum formula near and away from the angle pi (Ai:2025quf#EQ-06, #LIMIT-01)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-116
+  - T001-128
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_134.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. clearingcomment.tex L200-209. Use T001_17.reducedPotential with a, b, c > 0 and total angle s, and residual angle s - u - v. (1) For fixed a < 2c and k > 0 let b decrease to a along s = pi - k (b - a). T001_128.near_equal_mass_error gives eventual lower bounds. Determine whether the absolute error of T001_17.largeLambdaSineFormula converges at every global minimizer, find its limit as a function of k, and find where the limit vanishes. State precisely what T001_128.failure_window does and does not imply. (2) Repeat for a >= 2c, and for c -> infinity at fixed k and jointly with b -> a. (3) For general s, classify the parameters (a, b, c, s) for which some or every global minimizer has negative residual cosine, including the boundary case. Decide whether this is a single condition on c at each (a, b, s), and check agreement with T001_128.pi_odd_iff at s = pi and with T001_116.cos_residual_pos. (4) Determine how uniqueness of the global minimum modulo 2 pi changes across the boundary found in (3). Useful results: T001_116.global_min_iff_envelope, T001_128.current_exchange, T001_128.printed_scaling_limit, T001_128.pi_interior_current. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity, integrability and nonzero-denominator hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."

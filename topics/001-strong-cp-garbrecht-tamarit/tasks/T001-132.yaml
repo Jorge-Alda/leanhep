@@ -1,0 +1,14 @@
+id: T001-132
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Compare the three-flavour susceptibility with the curvature of the globally minimized chiral energy, including vanishing coefficients (Ai:2020ptm#EQ-29, #EQ-30, #CLAIM-04)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-110
+  - T001-126
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_132.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CPlimits.tex L1630-1678 and L2166-2171. T001_126.theta_branch concerns a strict local minimum near one angle for positive masses. For real A_0, A_1, A_2 >= 0 and C >= 0 let E(q) be the minimum over x in R^3 of T001_110.potential A C q x. (1) Determine whether the minimum is attained, and determine the continuity and periodicity of E. (2) Determine where E is twice differentiable at q = 0 and compare E''(0) with T001_110.susceptibility A C. Treat all A_i > 0, exactly one vanishing coefficient, several vanishing coefficients, and C = 0 separately. (3) Determine for which q the stationary branch of T001_126 is a global minimizer, and whether E has points of non-differentiability. (4) T001_126.critical_exists_unique gives existence only for q near 0. For A_i > 0 and C >= 0, determine whether a stationary point with all |x_i| < pi/8 exists for every |q| < pi/8. (5) Determine whether that branch converges as C -> infinity, whether convergence is uniform in q, and compare with the constrained solution. Matching the coefficients to QCD stays outside the result. Useful results: T001_126.critical_unique, T001_110.susceptibility_eq_inverse, T001_126.guarded_massless. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity, integrability and nonzero-denominator hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."

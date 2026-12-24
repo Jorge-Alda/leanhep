@@ -1,0 +1,14 @@
+id: T001-135
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Classify the interior-scale and window conditions for the truncated fixed-sector quotient (Ai:2020ptm#EQ-17, #LIMIT-04)"
+track: extension
+budget_tier: standard
+estimated_tokens: 12k-25k
+status: open
+github_issue: null
+depends_on:
+  - T001-119
+  - T001-129
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_135.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CPlimits.tex L2050-2079, in particular the choice of truncation at L2069. Use T001_119.approxRatio and T001_93.localRatio for finite shift families with a_n, b_n > 0, a_n + b_n -> infinity and |d_n|/(a_n + b_n) -> 0. (1) T001_129.flat_error_tendsto assumes M_n -> infinity and a_n/(M_n + 1)^2 -> 0. Determine whether each hypothesis is necessary for approxRatio false to approach localRatio, and give a witness for each one that cannot be dropped. (2) Classify the sequences (a_n, M_n) for which convergence holds, including bounded M_n. (3) Determine whether there is an explicit error bound in terms of M_n and the shifts that is uniform in a_n. (4) For approxRatio true, determine what happens when a_n, b_n, M_n and d_n all vary, including indices comparable to or larger than the square root of b_n. (5) Compare the conditions found with separate control of the numerator and denominator remainders as written in the source. Useful results: T001_129.growing_interior, T001_129.window_difference, T001_81.besselI_strictAnti_nat. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity, integrability and nonzero-denominator hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."

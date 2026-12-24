@@ -1,0 +1,15 @@
+id: T001-130
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Determine the joint tilt-volume paths on which regulated Bessel ratios and sector pairings converge near the imaginary axis (Ai:2020ptm#EQ-07, #ASSUMP-04, #LIMIT-02)"
+track: extension
+budget_tier: deep
+estimated_tokens: 25k-50k
+status: open
+github_issue: null
+depends_on:
+  - T001-97
+  - T001-107
+  - T001-125
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_130.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CPlimits.tex L1219 and L1441-1451. T001-107 treats fixed rays off the imaginary axis, and T001_125.tilt_nonuniform treats uniformity on tilt intervals. Neither lets the tilt depend on the volume. Let w = i x exp(-i e) with x > 0 and 0 < e < pi/2, and let e = e(x) vary as x -> infinity. (1) Classify the paths e(x) on which I_1(w)/I_0(w) converges and find the limit where it exists. Treat the zeros of I_0 on the axis separately. (2) Extend to I_n(w)/I_0(w) at fixed integer n and to ratios of two fixed indices. (3) For the normalized cutoff sum of T001-107 paired with a 2 pi-periodic C^1 test function, determine the limits as the cutoff N and x tend to infinity jointly along such paths. Compare the rate found in (1) with the growth of T001_107.modeBound, and decide whether C^1 regularity suffices or a stronger condition is needed. (4) Compare both iterated limits with the joint limit along the same paths. (5) Optional: on the axis itself with poles removed, characterize the trigonometric polynomials whose pairing converges. Useful results: T001_97.besselIC_asymp_ray, T001_107.joint_core, T001_125.tilt_spikes. An asymptotic estimate uniform up to the axis may be needed. If (3) is out of budget, submit (1)-(2) as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity, integrability and nonzero-denominator hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."
