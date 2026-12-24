@@ -1,0 +1,36 @@
+{
+  "id": "20261224T113038Z_arossia94_R001-133_f44aa6",
+  "task_id": "R001-133",
+  "reviewed_task_id": "T001-133",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-133] T001-133 correctly compares the count correlator and both mass derivatives in its independent product model. The promotion of Ai:2020ptm#ASSUMP-02 to encoded_as_hypothesis exceeds the Lean hypotheses. The two effective rows have prescribed integrals over centres. The source also averages over other collective coordinates and omits coincident centres. On a one-site space the unit rows meet the marked-moment conditions, yet the one-pair term contributes one on the full product and zero after excluding coincidences. Restore the extracted status or link explicit hypotheses for the source approximation.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-133.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_133.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "overclaimed_status",
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 695,
+  "created_at": "2026-12-24T11:30:38Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "0e286fcc3a1a7c6e9c9e4295fe7374ee710d1afb14ffd67521f5e0f627c0d68f",
+    "report_sha256": "f3e51ce4d9d4c88fd681da8b913c772b50d7329124f137ac90940a12a6a40538",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-24T11:30:22Z"
+  }
+}
