@@ -1,0 +1,26 @@
+review_task_id: R001-137
+reviewed_task_id: T001-137
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For a finite measure and measurable real p, κ≥0 gives a unique probability law with the indicated cosine characteristic function, using a Poisson mixture of symmetric jumps. Zero intensity, zero base measure or an almost everywhere zero profile gives the point mass at zero. For p in [0,1] almost everywhere the existence converse is κ≥0 or p=0 almost everywhere. Given a realizing probability law, square integrability of p gives L² of the identity. With |p(x)|≤1 for every x its mean is zero and second moment is 2κ∫p². For a≠0 the law is carried by aℤ exactly when κ=0 or p is aℤ-valued almost everywhere. In the unit interval the latter means endpoints almost everywhere. On the circle the null-or-conull set criterion uses a nonnegative integrable density of unit mass, positive circumference and positive intensity. For positive widths and lengths at most L the excess square integral is max(l+w−L,0)³/(3w²), including equality at l+w=L. For any fixed displacement probability measure and 0≤l<L, folding the periodic window gives the square comparison. For fixed l≥0 the missing line mass tends to zero as L grows; no displacement moment is required. The cosine expressions converge for each fixed real κ,t independently of whether a law was shown to exist. The folding comparison does not extend to l>L."
+stage1_sha256: 0d77325acba62daf19f1f91f54944ea9fa5b8286087a062de9137b567b11bc9d
+stage1_locked_at: "2026-12-24T13:15:43Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-24T13:15:53Z"
+edge_cases_tested: The half-integral example has finite base measure and a measurable profile strictly between zero and one. Checked that the existence converse uses the almost-everywhere unit-interval bound and that the integer-support criterion presupposes a realizing law. The wrapping example has positive width and length, both below the circumference, with their sum above it. At equality the positive-part correction in the general formula vanishes.
+summary: The probability and window results in T001-137 have the stated scope. For a unit point mass, constant profile one half and unit intensity, the model admits a law with mean zero and second moment one half. It is carried by the half-integers and gives positive probability to noninteger values. For box width three, window length two and circumference four, the squared capture integral is 28/27 on the line and 29/27 on the circle.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_137.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_137.half_profile
+  - LeanHEP.Topics.StrongCP.Audits.R001_137.wrapping_box
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-opus-5-6
+created_at: "2026-12-24T13:21:48Z"
