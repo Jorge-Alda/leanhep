@@ -103,12 +103,26 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_133.column_normalized
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_133.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_133.count_rows
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.cubeBox_deficit_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.cubeDeficit_eq_integral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.cubeDeficit_tendsto_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.cubeDeficit_first_moment_bound
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.cubeDeficit_first_moment_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.cubeDeficit_rate_implies_first_moment
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.heavy_tail_1d_counterexample
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:07Z"
-    notes: "The average is a model input. With finite nonzero integration volume and integrable h, W and h W, replacing h by its unweighted mean hbar in the integral of h W is exact precisely if the integral of (h - hbar) W vanishes, entry by entry. Constant h suffices, as does a constant weight W even for nonconstant h. A general collective-coordinate weight can correlate with h. T001-102 assumes the sums after this approximation. T001-111 gives the weighted mean ∫wh / ∫w for nonzero total weight. With counting measure on two points and w = h = (0,1), ∫wh = 1 but the unweighted mean gives 1/2. For a finite product measure, measurable centre map, measurable equality and null centre fibres, removing exact coincidences leaves the integral unchanged. On the Lebesgue unit interval with unit weights, excluding distances below r for 0 < r ≤ 1 gives ordered pair integral (1−r)², hence correction −r + r²/2 after the identical-pair factorial. T001-126 states the weighted mean for integrable w h and nonzero ∫w. Then ∫w(h−m) = 0, ∫wh = ∫wm and m = ∫wh/∫w are equivalent for constant m. If w is integrable with ∫w ≠ 0 but w h is not integrable, Lean's zero convention makes the first equation true for every m and the second true only for m = 0. An example is w = 1 and h = 1/x on [0,1]. The excluded-pair formula (1−r)² extends to r = 0, where the two orderings overlap in the null diagonal. The integral is one for r ≤ 0 and zero for r > 1. T001-133 takes the effective scalar rows as inputs on a finite space of positive volume V. With constant nonzero weights and nonzero mass, each marked moment is equivalent to its integrable row having integral H. For unrelated rows the conditions are independent. A measure-preserving change of centres relating the rows makes them equivalent. A normalized profile translated by measure-preserving equivalences gives H = 1. In a restricted box the missing part is the integral over the complement, so ambient normalization alone does not give H = 1. The row hypotheses leave the average over other collective coordinates unspecified. The count series integrates over all centre tuples. In R001-133, a single site of unit measure with unit rows satisfies the marked moment, yet excluding coincidences changes the one-pair term from one to zero."
+    notes: "The average is a model input. With finite nonzero integration volume and integrable h, W and h W, replacing h by its unweighted mean hbar in the integral of h W is exact precisely if the integral of (h - hbar) W vanishes, entry by entry. Constant h suffices, as does a constant weight W even for nonconstant h. A general collective-coordinate weight can correlate with h. T001-102 assumes the sums after this approximation. T001-111 gives the weighted mean ∫wh / ∫w for nonzero total weight. With counting measure on two points and w = h = (0,1), ∫wh = 1 but the unweighted mean gives 1/2. For a finite product measure, measurable centre map, measurable equality and null centre fibres, removing exact coincidences leaves the integral unchanged. On the Lebesgue unit interval with unit weights, excluding distances below r for 0 < r ≤ 1 gives ordered pair integral (1−r)², hence correction −r + r²/2 after the identical-pair factorial. T001-126 states the weighted mean for integrable w h and nonzero ∫w. Then ∫w(h−m) = 0, ∫wh = ∫wm and m = ∫wh/∫w are equivalent for constant m. If w is integrable with ∫w ≠ 0 but w h is not integrable, Lean's zero convention makes the first equation true for every m and the second true only for m = 0. An example is w = 1 and h = 1/x on [0,1]. The excluded-pair formula (1−r)² extends to r = 0, where the two orderings overlap in the null diagonal. The integral is one for r ≤ 0 and zero for r > 1. T001-133 takes the effective scalar rows as inputs on a finite space of positive volume V. With constant nonzero weights and nonzero mass, each marked moment is equivalent to its integrable row having integral H. For unrelated rows the conditions are independent. A measure-preserving change of centres relating the rows makes them equivalent. A normalized profile translated by measure-preserving equivalences gives H = 1. In a restricted box the missing part is the integral over the complement, so ambient normalization alone does not give H = 1. The row hypotheses leave the average over other collective coordinates unspecified. The count series integrates over all centre tuples. In R001-133, a single site of unit measure with unit rows satisfies the marked moment, yet excluding coincidences changes the one-pair term from one to zero. T001-141 instantiates T001-133's open-box deficit on the Euclidean cube [-L, L]^d (L > 0) with translation-invariant nonnegative integrable kernel ρ : (Fin d → ℝ) → ℝ satisfying ∫ ρ = 1. For any nonnegative integrable ρ (without requiring ∫ ρ = 1), the exact Fubini representation for L > 0 is Δ(L) = ∫ ρ(w) (1 − ∏_j max(0, 1 − |w_j|/(2L))) dw, and Δ(L) → 0 as L → +∞ with no moment hypothesis. Finite coordinate first moments (∀ j, Integrable (|w_j| ρ)) are necessary and sufficient for L Δ(L) to remain eventually bounded above, giving for L > 0 the non-asymptotic bound Δ(L) ≤ (1/(2L)) ∑_j ∫ |w_j| ρ and the exact limit L Δ(L) → (1/2) ∑_j ∫ |w_j| ρ. In d = 1, the normalized heavy-tail kernel ρ₁(w) = 1/(2(1+|w_0|)²) has Δ(L) = log(1+2L)/(2L) for all L > 0 (so Δ(L) → 0) while L Δ(L) → +∞."
   - id: "Ai:2020ptm#ASSUMP-03"
     kind: assumption
     title: "Boundary conditions at infinity dictate taking VT -> infty before summing Delta n"
@@ -1024,12 +1038,30 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_133.sector_components
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_133.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_133.variable_ray
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.sectorZ_tendsto_massless
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.sectorCorr_tendsto_massless
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.fixedSectorRatio_zero_tendsto_massless
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.fixedSectorRatio_pos_residue
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.fixedSectorRatio_neg_residue
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.truncZ_tendsto_massless
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.normCorr_tendsto_massless_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.normCorr_tendsto_massless_pos
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.variable_ray_S
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:55Z"
-    notes: "Blind math audit verifies all algebraic steps, index shifts, and signs exactly (using (-1)^{n+nbar} = (-1)^{Delta n} and sum_{n-nbar=d} w^{n+nbar}/(n! nbar!) = I_d(2w)) for m != 0 and VT > 0. T001-102 (Lean): with hbar and i S_0inst replaced by complex coefficients h and S, i kappa by a complex y and VT by a complex V, the double sum at fixed n - nbar = Delta n resums to the stated Bessel form for V != 0 and m != 0. The instanton-gas double sum is an input, and the Dirac structure of i S_0inst is not modelled. T001-111 derives the sums from independent finite product measures. Each complex weight and its product with its insertion must be integrable. Separate integrability of the factors alone need not suffice. For integrals a,b of the weights and P,Q of the weighted insertions, the unrestricted sum is (S+P+Q) exp(a+b). At difference d the three terms use d,d−1,d+1 respectively. No division by a or b is needed. With a = y V u, b = y V / u, u = −exp(i(α+θ)), y = iκ, V = VT ≠ 0, m ≠ 0 and h the integrated overlap coefficient, take P = a h/(V m exp(iα)) on the right, Q = b h/(V m exp(−iα)) on the left and set the other insertion to zero in each term. This removes one volume factor and recovers corrTerm and the fixed-sector Bessel result. Fluctuation determinants and the identification of h are inputs. T001-126 composes the product-measure integrals, divided by both factorials, with the sums over counts. For a finite measure and integrable w, v, w h and v g the sum over all pairs is (S+P+Q) exp(a+b), and at every integer difference d it is S σ_d + P σ_(d−1) + Q σ_(d+1), where σ_d is the sum of aⁿbᵏ/(n!k!) over n−k = d. With the stated values of the one-body integrals, V ≠ 0 and m ≠ 0, the linear combination with coefficients (1−g5)/2 and (1+g5)/2 sums to sectorCorr for any g5. These coefficients form a complete orthogonal family of idempotents exactly when g5² = 1. The four one-body integral values remain inputs. T001-133 supplies those inputs for constant weights c m q and c m / q, with c, m, V positive, q = −exp(i(α+θ)) and two integrable nonnegative coincident rows of equal integral H. The resulting series has y = c m and uses the full product measure. Identifying H with the paper’s collective-coordinate average and dropping coincident centres require separate justification. For the normalized sum at positive mass along a fixed ray |arg(2 y V)| < π/2 with |2 y V| tending to infinity, H may vary and tend to a finite limit. At every fixed cutoff the denominator is eventually nonzero and the same regular or exceptional formula uses the limiting overlap."
+    notes: "Blind math audit verifies all algebraic steps, index shifts, and signs exactly (using (-1)^{n+nbar} = (-1)^{Delta n} and sum_{n-nbar=d} w^{n+nbar}/(n! nbar!) = I_d(2w)) for m != 0 and VT > 0. T001-102 (Lean): with hbar and i S_0inst replaced by complex coefficients h and S, i kappa by a complex y and VT by a complex V, the double sum at fixed n - nbar = Delta n resums to the stated Bessel form for V != 0 and m != 0. The instanton-gas double sum is an input, and the Dirac structure of i S_0inst is not modelled. T001-111 derives the sums from independent finite product measures. Each complex weight and its product with its insertion must be integrable. Separate integrability of the factors alone need not suffice. For integrals a,b of the weights and P,Q of the weighted insertions, the unrestricted sum is (S+P+Q) exp(a+b). At difference d the three terms use d,d−1,d+1 respectively. No division by a or b is needed. With a = y V u, b = y V / u, u = −exp(i(α+θ)), y = iκ, V = VT ≠ 0, m ≠ 0 and h the integrated overlap coefficient, take P = a h/(V m exp(iα)) on the right, Q = b h/(V m exp(−iα)) on the left and set the other insertion to zero in each term. This removes one volume factor and recovers corrTerm and the fixed-sector Bessel result. Fluctuation determinants and the identification of h are inputs. T001-126 composes the product-measure integrals, divided by both factorials, with the sums over counts. For a finite measure and integrable w, v, w h and v g the sum over all pairs is (S+P+Q) exp(a+b), and at every integer difference d it is S σ_d + P σ_(d−1) + Q σ_(d+1), where σ_d is the sum of aⁿbᵏ/(n!k!) over n−k = d. With the stated values of the one-body integrals, V ≠ 0 and m ≠ 0, the linear combination with coefficients (1−g5)/2 and (1+g5)/2 sums to sectorCorr for any g5. These coefficients form a complete orthogonal family of idempotents exactly when g5² = 1. The four one-body integral values remain inputs. T001-133 supplies those inputs for constant weights c m q and c m / q, with c, m, V positive, q = −exp(i(α+θ)) and two integrable nonnegative coincident rows of equal integral H. The resulting series has y = c m and uses the full product measure. Identifying H with the paper’s collective-coordinate average and dropping coincident centres require separate justification. For the normalized sum at positive mass along a fixed ray |arg(2 y V)| < π/2 with |2 y V| tending to infinity, H may vary and tend to a finite limit. At every fixed cutoff the denominator is eventually nonzero and the same regular or exceptional formula uses the limiting overlap. T001-141 analyzes the massless limit m → 0+ at fixed real V (with y = c m, continuous addition and complex scalar action): sectorZ → δ_{d,0}, while unnormalized sectorCorr tends to S•1 (d = 0), −(H c exp(iθ))•P_R (d = 1), −(H c exp(−iθ))•P_L (d = −1), and 0 (|d| ≥ 2). The fixed-sector normalized ratio tends to S•1 at d = 0 (for all real c, V), and for c > 0, V > 0 at d ≠ 0 satisfies m • ratio → (H d / V) exp(−iα)•P_R (d ≥ 1) and (H (−d) / V) exp(iα)•P_L (d ≤ −1) (a genuine 1/m pole when H•P_R ≠ 0, resp. H•P_L ≠ 0; when that residue vanishes the ratio stays finite). In the truncated sum over |d| ≤ N, truncZ → 1 and normCorr tends to S•1 for N = 0 and to S•1 − (H c)•chiralPhase G (−θ) for every N ≥ 1 (independent of V and α). Also extends T001-133.variable_ray along a right-half-plane ray 2 y V(x) = ρ(x) exp(iφ) (|φ| < π/2, ρ(x) → +∞) to variable H(x) → h and S(x) → S₀ (for m > 0, with continuous addition and complex scalar action)."
   - id: "Ai:2020ptm#EQ-03"
     kind: equation
     title: "Fixed-sector single-flavour partition function Z_{Delta n}"
@@ -1587,6 +1619,30 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_133.finite_comparison
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_133.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_133.averaged_cutoff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.sectorWeight_wirtinger
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.sectorWeight_barWirtinger
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.single_bessel_collapse_pointwise_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.zero_order_always_single_bessel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.single_bessel_ode_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.zero_order_const_coeff_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.additive_shift_mixing
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.power_law_mixing
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.inverse_norm_chirality_reversal
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.Z_ext_eq_Z
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.Z_ext_contDiff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.Z_ext_wirtinger
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
@@ -1624,6 +1680,18 @@ items:
       times the respective insertion. The inclusive count cutoff N matches |d| < N+1. This
       comparison at L1901 leaves interactions, determinants and the physical operator
       identification open.
+      T001-141 characterizes the single-Bessel collapse for β : ℝ → ℝ differentiable at |z|² (z ≠ 0):
+      ∂_z W_d and ∂_{z̄} W_d decompose with coefficients A = |z| β'(|z|²) + β(|z|²)/(2|z|) and
+      B = |z| β'(|z|²) − β(|z|²)/(2|z|). Pointwise for any d ∈ ℤ, z ≠ 0, V ≠ 0, and β(|z|²) ≠ 0,
+      vanishing of the cross-order term B (so ∂_z collapses to the A·I_{d−1} term and ∂_{z̄} to the
+      A·I_{d+1} term) holds iff 2|z|² β'(|z|²) = β(|z|²); for β differentiable on (0, ∞), this ODE
+      holds iff β(r) = c √r for some constant c ∈ ℝ. At d = 0 (z ≠ 0), I_{-1} = I_1 gives
+      single-Bessel collapse for every β differentiable at |z|² (radial coefficient 2|z| β'(|z|²)),
+      and for β differentiable on (0, ∞) constancy 2 √r β'(r) = c holds iff β(r) = c √r + a for some
+      a ∈ ℝ. Explicit mixing formulas at z ≠ 0 are proved for β(r) = c √r + a (B = −a/(2|z|)) and
+      β(r) = c r^γ (B = c(γ − 1/2)|z|^{2γ−1}), including chirality reversal at γ = −1/2 (A = 0). For
+      β(r) = c √r, Z_ext extends T001-133.Z smoothly (ContDiff ℝ ⊤) across z = 0 (with
+      Z_ext 0 = δ_{d,0}) and satisfies both Wirtinger shift identities on all of ℂ.
   - id: "Ai:2020ptm#EQ-13"
     kind: equation
     title: Infinite-volume-first spacetime-averaged chiral condensates
@@ -1732,6 +1800,30 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_133.insertion_orders
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_133.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_133.insertion_volume
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.altNum_identity
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.even_altPartition_pos
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.odd_altPartition_exists_unique_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.odd_partition_exists_unique_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.odd_zero_strictMono
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.altNum_neg_at_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.altRatio_tendsto_nhdsWithin
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.insertion_pole_at_odd_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.variable_volume_S
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.variable_cutoff_S
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.variable_volume_iff_S
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.count_orders_S
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
@@ -1782,6 +1874,18 @@ items:
       and overlap tending to h, the orders agree if and only if h = 0 or q = 1. For h ≠ 0 a
       cancelling window prevents the outer cutoff limit after taking volume first. For h = 0 both
       orders give the free term.
+      T001-141 analyzes finite-volume partition zeros on the alternating ray q = −exp(i(arg z + θ)) = −1
+      (e.g. θ + arg z = 0) via P_N(x) = ∑_{d=-N}^N (−1)^d I_d(x) and N_N(x) = ∑_{d=-N}^N (−1)^d I_{d-1}(x),
+      satisfying P_N'(x) = N_N(x) = −P_N(x) + (−1)^N (I_N(x) + I_{N+1}(x)). For even N,
+      P_N(x) ≥ exp(−x) > 0 for all x ≥ 0 (no nonnegative finite-volume zero, V ≥ 0). For odd N, P_N
+      has a unique positive zero x_N > 0 (so partition (scale c) (θ + π) (N + 1) V z has a unique
+      positive volume zero V_N = x_N/(2 c |z|) for c > 0, z ≠ 0), strictly increasing x_N < x_{N+2},
+      with N_N(x_N) = −(I_N(x_N) + I_{N+1}(x_N)) < 0; consequently N_N/P_N → −∞ from the left and +∞
+      from the right, and both ‖rightInsertion‖ and ‖leftInsertion‖ tend to +∞ as V → V_N (V ≠ V_N).
+      Also extends T001-133.variable_volume, variable_cutoff, variable_volume_iff, and count_orders
+      to variable free term S(V) → S₀ (with H(V) → h, continuous addition and complex scalar action,
+      c, m > 0, and G² = 1 in a nontrivial Hausdorff complex algebra for the iff and commutation
+      statements), preserving the criterion h = 0 ∨ twist α θ = 1.
   - id: "Ai:2020ptm#EQ-14"
     kind: equation
     title: "Local subvolume expectation value after integrating out exterior volume Omega_2 -> infty"
