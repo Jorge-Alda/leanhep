@@ -1,0 +1,36 @@
+{
+  "id": "20261224T133343Z_arossia94_R001-130_d6efdf",
+  "task_id": "R001-130",
+  "reviewed_task_id": "T001-130",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-130] T001-130 correctly distinguishes the two parity classes for fixed integer orders with distinct absolute values. Along w(x) = i x exp(−i/x) as real x tends to positive infinity, I₂(w)/I₀(w) tends to one and I₁(w)/I₀(w) has no finite complex limit. At tilt 1/x² the order-two ratio also has no finite complex limit. These examples use Lean’s division convention at denominator zeros.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-130.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_130.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 713,
+  "created_at": "2026-12-24T13:33:43Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "5dde53c7627558064b8e5fa55d7d7e5109a7f5b29bccb51e86be233876511090",
+    "report_sha256": "bc0d66dabe5af3b2b473316ce88fc10cc8defe8104090417b3836da51965af09",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-24T13:32:45Z"
+  }
+}
