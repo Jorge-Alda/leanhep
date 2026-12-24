@@ -115,7 +115,8 @@ def generate_topic_report(topic_query: str) -> Path:
     assump_count = sum(1 for _, c in all_claims if c.get("kind") == "assumption")
     limit_count = sum(1 for _, c in all_claims if c.get("kind") == "validity_limit")
     claim_count = sum(1 for _, c in all_claims if c.get("kind") in ("claim", "definition", "extension"))
-    proved_claims = sum(1 for _, c in all_claims if c.get("formalization_status") in ("partially_proved", "proved"))
+    partially_proved_claims = sum(1 for _, c in all_claims if c.get("formalization_status") == "partially_proved")
+    proved_pending_claims = sum(1 for _, c in all_claims if c.get("formalization_status") == "proved")
     audited_claims = sum(1 for _, c in all_claims if c.get("formalization_status") in ("audited", "extended"))
 
     lines.append("## 1. Progress Snapshot")
@@ -127,7 +128,8 @@ def generate_topic_report(topic_query: str) -> Path:
     lines.append(f"| Explicit Physical Assumptions (`ASSUMP`) | {assump_count} |")
     lines.append(f"| Validity Limits (`LIMIT`) | {limit_count} |")
     lines.append(f"| Formal Claims, Definitions & Extensions | {claim_count} |")
-    lines.append(f"| Proved / Partially Proved Claims (Pending Audit) | {proved_claims} |")
+    lines.append(f"| Partially Proved Claims | {partially_proved_claims} |")
+    lines.append(f"| Proved Claims (Pending Audit) | {proved_pending_claims} |")
     lines.append(f"| Adversarially Audited / Extended Claims | {audited_claims} |")
     lines.append(
         f"| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | "

@@ -242,6 +242,164 @@ def _matches_decl(target: str, decl: dict[str, Any]) -> bool:
     return target == decl["full_name"] or target == decl["short_name"] or decl["full_name"].endswith(f".{target}")
 
 
+def _decl_matches_any(decl: str, targets: list[str]) -> bool:
+    if not decl:
+        return False
+    short = decl.rsplit(".", 1)[-1]
+    for target in targets:
+        if (
+            decl == target
+            or short == target
+            or decl.endswith(f".{target}")
+            or target.endswith(f".{decl}")
+        ):
+            return True
+    return False
+
+
+def _update_claim_statuses_in_file(
+    claims_path: Path,
+    promoted_ids: set[str],
+    updated_doc: dict[str, Any],
+) -> None:
+    """Update `formalization_status: proved` -> `audited` for promoted IDs with minimal diff."""
+    raw = claims_path.read_text(encoding="utf-8")
+    lines = raw.splitlines(keepends=True)
+
+    # Split into item blocks starting at `  - id: ...`
+    item_starts: list[tuple[int, str]] = []
+    id_re = re.compile(r'^\s*-\s+id:\s*(?:"([^"]+)"|\'([^\']+)\'|([^\s#]+))\s*$')
+    for idx, line in enumerate(lines):
+        m = id_re.match(line)
+        if m:
+            iid = m.group(1) or m.group(2) or m.group(3) or ""
+            item_starts.append((idx, iid))
+
+    status_re = re.compile(r'^(\s*formalization_status:\s*)(?:"proved"|\'proved\'|proved)(\s*)$')
+    replaced_ids: set[str] = set()
+    for pos, (start_idx, iid) in enumerate(item_starts):
+        if iid not in promoted_ids:
+            continue
+        end_idx = item_starts[pos + 1][0] if pos + 1 < len(item_starts) else len(lines)
+        for line_idx in range(start_idx, end_idx):
+            m = status_re.match(lines[line_idx].rstrip("\r\n"))
+            if m:
+                eol = "\r\n" if lines[line_idx].endswith("\r\n") else ("\n" if lines[line_idx].endswith("\n") else "")
+                lines[line_idx] = f"{m.group(1)}audited{m.group(2)}{eol}"
+                replaced_ids.add(iid)
+                break
+
+    if replaced_ids == promoted_ids:
+        claims_path.write_text("".join(lines), encoding="utf-8")
+        reloaded = load_yaml(claims_path, default={}) or {}
+        by_id = {str(it.get("id", "")): it.get("formalization_status") for it in (reloaded.get("items") or [])}
+        if all(by_id.get(iid) == "audited" for iid in promoted_ids):
+            return
+
+    # Fallback to canonical serialization if minimal line edit could not match
+    dump_yaml(updated_doc, claims_path)
+
+
+def _promote_certified_claims(
+    topic_dir: Path,
+    tasks_entries: list[tuple[Path, Path, dict[str, Any]]],
+    eff_status_by_id: dict[str, str] | None = None,
+    dry_run: bool = False,
+) -> list[dict[str, str]]:
+    """Promote `proved` claims in `literature/*/claims.yaml` to `audited` once all linked Lean refs are certified."""
+    lit_dir = topic_dir / "literature"
+    if not lit_dir.is_dir():
+        return []
+
+    tasks_by_id: dict[str, dict[str, Any]] = {str(sp["id"]): sp for _, _, sp in tasks_entries}
+
+    # Exact `verify.py` set: files targeted by tasks with a `certified` review record.
+    certified_target_files: set[str] = set()
+    rev_dir = topic_dir / "reviews"
+    if rev_dir.is_dir():
+        for rp in sorted(rev_dir.glob("*.yaml")):
+            rec = load_yaml(rp, default={}) or {}
+            if str(rec.get("verdict", "")).lower() == "certified":
+                reviewed_tid = str(rec.get("reviewed_task_id", "")).strip()
+                tspec = tasks_by_id.get(reviewed_tid)
+                if tspec:
+                    for tf in tspec.get("target_files") or []:
+                        certified_target_files.add(str(tf))
+
+    if not certified_target_files:
+        return []
+
+    # Partition proof/extension tasks into certified vs still-uncertified coverage per Lean file.
+    certified_coverage: dict[str, list[list[str]]] = {}
+    uncertified_coverage: dict[str, list[list[str]]] = {}
+    for _, _, sp in tasks_entries:
+        track = str(sp.get("track", "")).lower()
+        if track not in ("proof", "extension"):
+            continue
+        tid = str(sp["id"])
+        if eff_status_by_id is not None and tid in eff_status_by_id:
+            eff_st = eff_status_by_id[tid]
+        else:
+            eff_st, _ = effective_task_status(topic_dir, sp, check_github=False)
+        tdecls = [str(d) for d in (sp.get("target_declarations") or []) if str(d)]
+        tfiles = [str(tf) for tf in (sp.get("target_files") or []) if str(tf).endswith(".lean")]
+        if eff_st == "completed":
+            for tf in tfiles:
+                if tf in certified_target_files:
+                    certified_coverage.setdefault(tf, []).append(tdecls)
+        elif eff_st != "decomposed":
+            for tf in tfiles:
+                uncertified_coverage.setdefault(tf, []).append(tdecls)
+
+    promoted: list[dict[str, str]] = []
+    for claims_path in sorted(lit_dir.glob("*/claims.yaml")):
+        rel_claims = claims_path.relative_to(REPO_ROOT).as_posix()
+        doc = load_yaml(claims_path, default={}) or {}
+        items = doc.get("items") or []
+        file_promoted_ids: set[str] = set()
+
+        for it in items:
+            if it.get("formalization_status") != "proved":
+                continue
+            lrefs = [
+                (str(lr.get("file", "")), str(lr.get("declaration", "")))
+                for lr in (it.get("lean_refs") or [])
+                if lr.get("file")
+            ]
+            if not lrefs:
+                continue
+
+            # Must satisfy verify.py's `audited` invariant.
+            if not ((rel_claims in certified_target_files) or any(lf in certified_target_files for lf, _ in lrefs)):
+                continue
+
+            # Every referenced (file, declaration) must be covered by a certified proof/extension task
+            # and must not overlap any still-uncertified proof/extension task.
+            all_covered = True
+            for lf, ldecl in lrefs:
+                cert_lists = certified_coverage.get(lf) or []
+                ref_certified = any((not tdecls) or _decl_matches_any(ldecl, tdecls) for tdecls in cert_lists)
+                if not ref_certified:
+                    all_covered = False
+                    break
+                uncert_lists = uncertified_coverage.get(lf) or []
+                ref_blocked = any((not tdecls) or _decl_matches_any(ldecl, tdecls) for tdecls in uncert_lists)
+                if ref_blocked:
+                    all_covered = False
+                    break
+
+            if all_covered:
+                iid = str(it.get("id", ""))
+                it["formalization_status"] = "audited"
+                file_promoted_ids.add(iid)
+                promoted.append({"id": iid, "claims_file": rel_claims})
+
+        if file_promoted_ids and not dry_run:
+            _update_claim_statuses_in_file(claims_path, file_promoted_ids, doc)
+
+    return promoted
+
+
 def _next_review_task_id(target_tid: str, existing_ids: set[str]) -> str:
     base = ("R" + target_tid[1:]) if target_tid.startswith("T") else f"R-{target_tid}"
     if base not in existing_ids:
@@ -292,11 +450,13 @@ def harvest_topic_sorrys(
     status_updates: list[str] = []
     spawned_reviews: list[dict[str, Any]] = []
     spawned_fixes: list[dict[str, Any]] = []
+    eff_status_by_id: dict[str, str] = {}
 
     for _, fpath, spec in tasks_entries:
         tid = str(spec["id"])
         track = str(spec.get("track", "proof"))
         eff_st, meta = effective_task_status(topic_dir, spec, check_github=False)
+        eff_status_by_id[tid] = eff_st
 
         if (
             spec.get("status") != "decomposed"
@@ -437,6 +597,15 @@ def harvest_topic_sorrys(
 
     # Reload after Pass 0 status updates
     tasks_entries = iter_all_tasks(topic_dir.name) if not dry_run else tasks_entries
+
+    # Pass 0b: Auto-promote `formalization_status: proved` -> `audited` in `claims.yaml`
+    # once all linked Lean declarations are covered by certified proof/extension reviews.
+    promoted_claims = _promote_certified_claims(
+        topic_dir,
+        tasks_entries,
+        eff_status_by_id=eff_status_by_id,
+        dry_run=dry_run,
+    )
 
     # Pass 1: Checkpointed `proof` / `extension` tasks -> parallel child tasks when reduced to 2..N helper `sorry`s.
     # (Runs BEFORE `statement` harvesting so helper lemmas in a proof's dependency cone are claimed by
@@ -702,6 +871,7 @@ def harvest_topic_sorrys(
         "topic": topic_dir.name,
         "dry_run": dry_run,
         "reconciled_task_statuses": status_updates,
+        "promoted_claims": promoted_claims,
         "spawned_reviews": spawned_reviews,
         "spawned_fixes": spawned_fixes,
         "spawned_from_statements": spawned_from_statements,
