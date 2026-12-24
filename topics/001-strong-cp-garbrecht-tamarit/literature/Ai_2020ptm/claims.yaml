@@ -454,6 +454,50 @@ items:
     validity_limits: []
     formalization_status: extracted
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.cube_intensive_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.lineLaw_exp_integrable
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.lineLaw_memLp_all
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.lineLaw_log_charFun_derivatives
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.closed_period_sum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.closed_period_sum_ae
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.closed_period_sum_dirac
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.cube_full_turn_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.cube_integer_mass_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.existsUnique_lineLaw
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.lineLaw_charFun
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.lineLaw_memLp
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.lineLaw_moments
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.wrappedLaw_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.periodized_density
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.periodized_pushforward
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.periodized_coe_eq_tsum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.wrapped_periodized_eq_arc
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.wrapped_integral_le
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.cross_integral_le
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.wrapped_functional_le
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_145.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_145.line_sq_le_wrapped_le
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_112.boxFraction_overlap
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_112.lean
@@ -487,7 +531,7 @@ items:
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:29Z"
-    notes: "T001-112 takes a probability law ρ of displacements on the line. In a window [0,L], L > 0, the captured fraction is p(x) = ρ([−x,L−x]). For any R ≥ 0 and centre interval containing [R,L−R], the relative deficit 1−∫p²/L is between zero and 1−(1−2R/L)ρ([−R,R])². It vanishes as L grows for centre intervals containing [0,L]. No finite moment or compact support is required. With uniform displacements on [0,w], w > 0, and all contributing centres, ∫p²/L is L/w−L²/(3w²) for L ≤ w and 1−w/(3L) for L ≥ w. T001-137 keeps the window [0,l], l ≥ 0, and the displacement law ρ on the line fixed and wraps both on a circle of circumference L > l. The wrapped captured fraction is at least the line value at every point. As L → ∞ the difference tends to zero uniformly on [−L/2, L/2]. Both functions have integral l, over one period and over the line respectively. The integral of the squared wrapped value over one period is at least ∫p² on the line and tends to it. The function phi of T001-112, built from the wrapped value on one period, tends to phi of the line value for all real κ and t. No density or moment of ρ is needed, and no rate is claimed."
+    notes: "T001-112 takes a probability law ρ of displacements on the line. In a window [0,L], L > 0, the captured fraction is p(x) = ρ([−x,L−x]). For any R ≥ 0 and centre interval containing [R,L−R], the relative deficit 1−∫p²/L is between zero and 1−(1−2R/L)ρ([−R,R])². It vanishes as L grows for centre intervals containing [0,L]. No finite moment or compact support is required. With uniform displacements on [0,w], w > 0, and all contributing centres, ∫p²/L is L/w−L²/(3w²) for L ≤ w and 1−w/(3L) for L ≥ w. T001-137 keeps the window [0,l], l ≥ 0, and the displacement law ρ on the line fixed and wraps both on a circle of circumference L > l. The wrapped captured fraction is at least the line value at every point. As L → ∞ the difference tends to zero uniformly on [−L/2, L/2]. Both functions have integral l, over one period and over the line respectively. The integral of the squared wrapped value over one period is at least ∫p² on the line and tends to it. The function phi of T001-112, built from the wrapped value on one period, tends to phi of the line value for all real κ and t. No density or moment of ρ is needed, and no rate is claimed. T001-145 takes d ≥ 1, κ > 0 and w > 0 fixed as the window side l grows. In one dimension the integer probability and full-turn transform equal exp(−4κw) once l ≥ w. Both tend to zero in higher dimensions, although −log φ(t)/l^d tends to 2κ(1−cos t) at each fixed real t. For a probability displacement ρ on the line, l ≥ 0 and κ ≥ 0, the captured profile p gives a unique law, with mean zero and variance 2κ∫p². For every real t the exponential exp(tQ) is integrable, and all positive finite absolute moments exist. At order 2m (m ≥ 1), the derivative of the real log-characteristic function at zero is (−1)^m 2κ∫p^(2m). The odd derivatives vanish at zero. The wrapped laws converge weakly to it as the circumference grows. For L > 0 an integrable nonnegative line density of integral one gives a normalized periodized circle density, with summable translates almost everywhere. Its pushforward identity gives the arc capture. The wrapped integral, mixed-square identity, squared comparison and Lipschitz comparison extend to 0 ≤ l ≤ L with their stated hypotheses. At positive L and l = L, the sum over closed translated periods counts an extra copy of any mass on the endpoint lattice."
   - id: "Ai:2020ptm#LIMIT-04"
     kind: validity_limit
     title: Finite-volume fixed-sector cluster factorization scaling regime
