@@ -1,0 +1,25 @@
+id: R001-132
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-132
+excluded_reviewers:
+  - jorge-alda
+excluded_models:
+  - claude-opus-5-6
+title: "Blind adversarial review of `T001-132` (Compare the three-flavour susceptibility with the curvature of the globally minimized chiral energy, including vanishing coefficients (Ai:2020ptm#EQ-29, #EQ-30, #CLAIM-04))"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 692
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-132.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R001_132.lean
+instructions: |-
+  Independent blind adversarial audit of `T001-132` (`track: extension`).
+  Excluded original author(s): @jorge-alda.
+  Excluded exact model(s): claude-opus-5-6 (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-132 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R001-132 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R001_132.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R001-132 --verdict <certified|fault_found> ...`.
