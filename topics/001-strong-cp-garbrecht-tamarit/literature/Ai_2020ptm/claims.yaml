@@ -505,6 +505,24 @@ items:
     validity_limits: []
     formalization_status: extracted
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.growing_retained_exact_iff_thresholds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.unequal_tendsto_one_iff_shell
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.fixed_shift_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.crossing_window_contrast
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.quadratic_retained_error
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.quadratic_retained_negative
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.critical_retained_finite_density
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.critical_retained_infinite_density
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.critical_retained_exact_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_135.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_135.all_shifts_iff_escape
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_135.lean
@@ -1934,6 +1952,22 @@ items:
       - "Ai:2020ptm#LIMIT-04"
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.small_exterior_one_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.fixed_unequal_relative
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.flat_gaussian_limit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.retained_family_bound
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.flat_error_finite_density
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.finite_density_error_iff_shares
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.retained_family_wide_density
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_143.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_143.flat_error_infinite_density
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_135.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_135.quotient_error_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_135.lean
