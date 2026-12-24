@@ -36,8 +36,8 @@ mass factor u and a real overlap row f. V is the volume. -/
 def moment (μ : Measure X) (V : ℝ) (w u : ℂ) (f : X → ℝ) (H : ℝ) : Prop :=
   (∫ x, w * ((f x : ℂ) / u) ∂μ) = w * V * ((H : ℂ) / V / u)
 
-/-- For V > 0 and nonzero weight and mass factor the moment condition is
-equivalent to row normalization. This holds for signed integrable rows too. -/
+/-- For V > 0, nonzero weight and mass factor and an integrable real row,
+the moment condition is equivalent to the row having integral H. -/
 theorem moment_iff {V : ℝ} (hV : 0 < V) {w u : ℂ} (hw : w ≠ 0) (hu : u ≠ 0)
     {f : X → ℝ} (_hf : Integrable f μ) (H : ℝ) :
     moment μ V w u f H ↔ (∫ x, f x ∂μ) = H := by
@@ -46,7 +46,7 @@ theorem moment_iff {V : ℝ} (hV : 0 < V) {w u : ℂ} (hw : w ≠ 0) (hu : u ≠
     show w * V * ((H : ℂ) / V / u) = w * ((H : ℂ) / u) by field_simp,
     mul_right_inj' hw, div_left_inj₀ hu, Complex.ofReal_inj]
 
-/-- A zero weight carries no information about the overlap. -/
+/-- For V > 0, u ≠ 0 and integrable f, weight zero allows every H. -/
 theorem zero_weight {V : ℝ} (_hV : 0 < V) {u : ℂ} (_hu : u ≠ 0)
     {f : X → ℝ} (_hf : Integrable f μ) (H : ℝ) : moment μ V 0 u f H := by
   simp [moment]
@@ -71,15 +71,15 @@ theorem same_row {V : ℝ} (hV : 0 < V) {w v u t : ℂ} (hw : w ≠ 0) (hv : v �
     moment μ V w u f H ↔ moment μ V v t g H := by
   rw [moment_iff hV hw hu hf, moment_iff hV hv ht hg, funext h, he.integral_comp' f]
 
-/-- On a periodic box take e x to be the volume-preserving translation
-and reflection u ↦ x − u. Each normalized profile then has row integral one. -/
+/-- For a nonnegative integrable profile of integral one, a measure-preserving
+equivalence such as x − u on a periodic box preserves the row integral. -/
 theorem periodic_row {f : X → ℝ} (_hf : Integrable f μ) (_hn : 0 ≤ f)
     (h1 : (∫ u, f u ∂μ) = 1) (e : X → X ≃ᵐ X) (he : ∀ x, MeasurePreserving (e x) μ μ)
     (x : X) : (∫ u, f (e x u) ∂μ) = 1 :=
   ((he x).integral_comp' f).trans h1
 
-/-- On an open box D the deficit of a normalized ambient row is the
-overlap outside D. This uses the actual restriction of the measure. -/
+/-- For an integrable nonnegative ambient row of integral one and a measurable
+box D, the row mass inside D lies in [0,1] and its deficit is the mass outside. -/
 theorem open_row {D : Set X} (hD : MeasurableSet D) {f : X → ℝ}
     (hf : Integrable f μ) (hn : 0 ≤ f) (h1 : (∫ u, f u ∂μ) = 1) :
     (∫ u in D, f u ∂μ) = 1 - ∫ u in Dᶜ, f u ∂μ ∧
@@ -88,9 +88,9 @@ theorem open_row {D : Set X} (hD : MeasurableSet D) {f : X → ℝ}
   exact ⟨eq_sub_of_add_eq h, integral_nonneg hn,
     (le_add_of_nonneg_right (integral_nonneg hn)).trans_eq h⟩
 
-/-- Integrated deficit for normalized translates, with x and the centres
-in the same box. The exterior integral need only be measurable and integrable
-on the box as a function of x. -/
+/-- For a measurable box of finite volume, take nonnegative integrable
+ambient rows of integral one. If the exterior mass is integrable in x on
+the box, its integral gives the deficit in the double integral. -/
 theorem box_deficit {D : Set X} (hD : MeasurableSet D) [IsFiniteMeasure (μ.restrict D)]
     {K : X → X → ℝ} (hf : ∀ x, Integrable (K x) μ) (hn : ∀ x, 0 ≤ K x)
     (h1 : ∀ x, (∫ u, K x u ∂μ) = 1)
@@ -111,9 +111,9 @@ theorem column_normalized [IsFiniteMeasure μ] {K : X → X → ℝ}
 
 variable [IsFiniteMeasure μ]
 
-/-- Ai:2020ptm#ASSUMP-02 and #EQ-02. One constant product weight with
-a real overlap row supplies the unmarked and marked inputs of count_bessel.
-The result is parameterized by the phase q and by the complex denominator u. -/
+/-- On a space of finite positive volume let y, q and u be nonzero.
+For constant weight y q, an integrable real row with integral H supplies
+the unmarked and marked inputs of count_bessel for this weight. -/
 theorem row_inputs (hV : 0 < μ.real Set.univ) {y q u : ℂ} (hy : y ≠ 0)
     (hq : q ≠ 0) (hu : u ≠ 0) {f : X → ℝ} (hf : Integrable f μ)
     {H : ℝ} (h : (∫ x, f x ∂μ) = H) :
@@ -131,8 +131,8 @@ theorem row_inputs (hV : 0 < μ.real Set.univ) {y q u : ℂ} (hy : y ≠ 0)
   · rw [mul_right_comm y (μ.real Set.univ : ℂ) q]
     exact (moment_iff hV (mul_ne_zero hy hq) hu hf H).2 h
 
-/-- Both one-body moment equations for the weights c m q and c m / q.
-The two nonnegative rows can differ, provided their integrals coincide. -/
+/-- For c, m and finite volume positive, two nonnegative integrable rows
+of common integral H give the moments for weights c m q and c m / q. -/
 theorem count_rows {m : ℝ} (hm : 0 < m) (hV : 0 < μ.real Set.univ) {c : ℝ} (hc : 0 < c)
     (α θ : ℝ) {f g : X → ℝ} (hf : Integrable f μ) (hg : Integrable g μ)
     (_nf : 0 ≤ f) (_ng : 0 ≤ g) {H : ℝ}
@@ -150,10 +150,10 @@ theorem count_rows {m : ℝ} (hm : 0 < m) (hV : 0 < μ.real Set.univ) {c : ℝ} 
   exact ⟨(row_inputs hV hy ht hz hf hP).2.2.2,
     (row_inputs hV hy (inv_ne_zero ht) (show conj z ≠ 0 by simpa using hz) hg hQ).2.2.2⟩
 
-/-- Ai:2020ptm#ASSUMP-02 and #EQ-02. In the independent product model
-the unmarked and marked moment inputs of count_bessel follow from constant
-weights and equal integrals of the two nonnegative integrable rows. The
-volume, mass and proportionality constant are positive. -/
+/-- Ai:2020ptm#EQ-02 in the independent product model. For positive c, m
+and finite positive volume, weights c m q and c m / q and two nonnegative
+integrable rows of equal integral give the count series on the full product.
+This includes tuples with coincident centres, which can carry positive measure. -/
 theorem count_series {R : Type*} [Ring R] [Algebra ℂ R] [TopologicalSpace R]
     [ContinuousAdd R] [ContinuousSMul ℂ R] (G : R)
     {m : ℝ} (hm : 0 < m) (hV : 0 < μ.real Set.univ) {c : ℝ} (hc : 0 < c)
@@ -202,7 +202,7 @@ lemma phase_twist (θ : ℝ) {z : ℂ} (hz : z ≠ 0) :
   rw [phase_shift_pi, phase_eq θ hz, phaseExp, twist, Complex.ofReal_add,
     add_comm (θ : ℂ), mul_neg_one]
 
-/-- At fixed θ the first weight is proportional to z and the second to its
+/-- For z ≠ 0 at fixed θ the weights are proportional to z and its
 conjugate. The sign per count shifts the angle in the derivative calculation. -/
 theorem weights (c θ : ℝ) {z : ℂ} (hz : z ≠ 0) :
     let y : ℂ := ↑(c * ‖z‖)
@@ -251,8 +251,8 @@ lemma polar_inv {z : ℂ} (hz : z ≠ 0) :
         (↑‖z‖ * Complex.exp (↑z.arg * Complex.I)) := by rw [Complex.norm_mul_exp_arg_mul_I]
     _ = _ := by field_simp
 
-/-- Ai:2020ptm#EQ-12, CPlimits.tex L1872–1898. The phase derivative and
-radial derivative at fixed θ combine into the d − 1 shift. No division by Z. -/
+/-- Ai:2020ptm#EQ-12, CPlimits.tex L1872–1898. At z ≠ 0 and fixed θ,
+the phase and radial derivatives give the d − 1 shift without dividing by Z. -/
 theorem right_sector (c θ V : ℝ) (d : ℤ) {z : ℂ} (hz : z ≠ 0) :
     wirtinger (Z c θ V d) z =
       V * (twist z.arg θ ^ d * (c * Complex.exp (-(Complex.I * z.arg)) *
@@ -278,8 +278,8 @@ lemma bar_conj (F : ℂ → ℂ) (z : ℂ) :
   rw [barWirtinger, hd, hd, wirtinger, map_div₀, map_sub, map_mul, Complex.conj_I]
   simp [map_ofNat]
 
-/-- Conjugation also reverses the integer sector. The left coefficient
-therefore uses d + 1 in the original sector. -/
+/-- At z ≠ 0 conjugation reverses the integer sector. The left
+coefficient therefore uses d + 1 in the original sector. -/
 theorem left_sector (c θ V : ℝ) (d : ℤ) {z : ℂ} (hz : z ≠ 0) :
     barWirtinger (Z c θ V d) z =
       V * (twist z.arg θ ^ d * (c * Complex.exp (Complex.I * z.arg) *
@@ -300,11 +300,11 @@ section Comparison
 
 variable {R : Type*} [Ring R] [Algebra ℂ R] {z : ℂ} {V : ℝ}
 
-/-- Coefficient with free term S, overlap H, weight A and positive derivative B. -/
+/-- For V > 0 add the derivative term (H / V) B to the free contribution S A. -/
 def component (V : ℝ) (H S A B : ℂ) : ℂ := S * A + H / V * B
 
-/-- The order of the fields in chi is left, then right. Here the propagator
-coefficient carries a plus sign. The insertion defined at L1873 uses minus. -/
+/-- For V > 0 and z ≠ 0, chi takes the left coefficient first. Both
+derivative terms enter with a plus sign. The insertion at L1873 uses minus. -/
 theorem sector_components (G : R) (c θ : ℝ) (hV : 0 < V) (hz : z ≠ 0) (d : ℤ)
     (H S : ℂ) :
     sectorCorr G H S (↑(c * ‖z‖)) V ‖z‖ z.arg θ d =
@@ -375,9 +375,9 @@ lemma sum_left (c θ V : ℝ) (N : ℕ) (hz : z ≠ 0) :
   unfold barWirtinger
   rw [← Finset.sum_div, Finset.sum_add_distrib, ← Finset.mul_sum, h, h]
 
-/-- Ai:2020ptm#EQ-12, L1872–1905. The inclusive cutoff N corresponds to
-the strict cutoff N + 1. For the spacetime average use H = ∫ h / V and
-S = ∫ S₀ / V for integrable data and V > 0, as proved in averaged_cutoff. -/
+/-- Ai:2020ptm#EQ-12, L1872–1905. For V > 0, z ≠ 0 and nonzero finite
+partition sum, the normalized comparison at inclusive cutoff N uses strict
+cutoff N + 1 in the two mass insertions. -/
 theorem finite_comparison (G : R) (c θ : ℝ) (hV : 0 < V) (hz : z ≠ 0) (N : ℕ)
     (hZ : partition (scale c) (θ + Real.pi) (N + 1) V z ≠ 0) (H S : ℂ) :
     normCorr G N H S (↑(c * ‖z‖)) V ‖z‖ z.arg θ =
@@ -392,9 +392,9 @@ theorem finite_comparison (G : R) (c θ : ℝ) (hV : 0 < V) (hz : z ≠ 0) (N : 
     leftInsertion, rightInsertion]
   congr 1 <;> field_simp <;> ring
 
-/-- Integrate each scalar coefficient, sum over sectors and divide by
-volume and total partition function. S may depend on the insertion point.
-The result keeps its mean separate from both mass insertions. -/
+/-- For finite positive volume, z ≠ 0 and nonzero finite partition sum,
+integrate the coefficients with integrable H and S. After normalization
+the mean free term stays separate from the mean overlap in each insertion. -/
 theorem averaged_cutoff {X : Type*} [MeasurableSpace X] {μ : Measure X}
     [IsFiniteMeasure μ] (G : R) (c θ : ℝ) (hz : z ≠ 0) (N : ℕ)
     (hV : 0 < μ.real Set.univ)
@@ -457,8 +457,8 @@ lemma variable_of_unit (G : R) (N : ℕ) {H : ℝ → ℂ} {h : ℂ} (hH : Tends
   rw [limit_affine] at ht
   exact ⟨hu.1, ht.congr' (hu.1.mono fun x hx => norm_affine G N (H x) S y (V x) m α θ hx)⟩
 
-/-- This covers the regulated rays of T001-102 including cutoffs with
-a cancelling phase sum. The tilt stays fixed strictly inside the right half-plane. -/
+/-- For m > 0 and H → h, take 2 y V = ρ exp(iφ) with ρ → ∞ and fixed
+|φ| < π/2. This fixed-cutoff result includes a cancelling phase sum. -/
 theorem variable_ray (G : R) (N : ℕ) {H : ℝ → ℂ} {h : ℂ} (hH : Tendsto H atTop (𝓝 h))
     (S y : ℂ) {m : ℝ} (_hm : 0 < m) (α θ : ℝ) {φ : ℝ} (hφ : |φ| < Real.pi / 2)
     {V : ℝ → ℂ} {ρ : ℝ → ℝ} (hρ : Tendsto ρ atTop atTop)
@@ -468,8 +468,8 @@ theorem variable_ray (G : R) (N : ℕ) {H : ℝ → ℂ} {h : ℂ} (hH : Tendsto
       (𝓝 (volumeLimit G h S y m α θ N)) :=
   variable_of_unit G N hH S y m α θ V (tendsto_normCorr_of_ray G N 1 0 y m α θ hφ hρ hV)
 
-/-- Positive real volumes. Even if the leading phase sum cancels, the
-denominator is eventually nonzero and the same exceptional value applies. -/
+/-- For c, m > 0 and H(V) → h as V → +∞, the denominator at each fixed
+cutoff is eventually nonzero even when the leading phase sum cancels. -/
 theorem variable_volume (G : R) (N : ℕ) {H : ℝ → ℂ} {h : ℂ} (hH : Tendsto H atTop (𝓝 h))
     (S : ℂ) {c m : ℝ} (hc : 0 < c) (hm : 0 < m) (α θ : ℝ) :
     (∀ᶠ V : ℝ in atTop, truncZ N (↑(c * m)) V α θ ≠ 0) ∧
@@ -478,8 +478,8 @@ theorem variable_volume (G : R) (N : ℕ) {H : ℝ → ℂ} {h : ℂ} (hH : Tend
   variable_of_unit G N hH S _ m α θ (fun V => ↑V)
     (tendsto_normCorr_euclidean G N 1 0 m α θ (mul_pos hc hm))
 
-/-- Removing the cutoff first also has an eventually nonzero denominator.
-Here the full generating series has a nonzero exponential as its sum. -/
+/-- For c, m > 0 and H(V) → h, take the cutoff to infinity first.
+At every V > 0 the partition sum is eventually nonzero in the cutoff. -/
 theorem variable_cutoff (G : R) {H : ℝ → ℂ} {h : ℂ} (hH : Tendsto H atTop (𝓝 h))
     (S : ℂ) {c m : ℝ} (_hc : 0 < c) (_hm : 0 < m) (α θ : ℝ) :
     (∀ V : ℝ, 0 < V → ∀ᶠ N in atTop, truncZ N (↑(c * m)) V α θ ≠ 0) ∧
@@ -501,9 +501,9 @@ theorem variable_cutoff (G : R) {H : ℝ → ℂ} {h : ℂ} (hH : Tendsto H atTo
     exact (((hH.div_const (m : ℂ)).mul_const (↑(c * m) : ℂ)).neg.smul_const
       (chiralPhase G (-θ))).const_add _
 
-/-- Classification of the other order for the actual varying overlap.
-If it tends to zero every limit is the free term. Otherwise every cutoff
-must be regular for an outer limit to exist. -/
+/-- Let c, m > 0, H(V) → h and G² = 1 in a nontrivial Hausdorff complex
+algebra with continuous addition and scalar action. The volume-first limit
+exists exactly if h = 0 or every inclusive phase sum is nonzero. -/
 theorem variable_volume_iff [Nontrivial R] [T2Space R] {G : R} (hG : G * G = 1)
     {H : ℝ → ℂ} {h : ℂ} (hH : Tendsto H atTop (𝓝 h)) (S : ℂ)
     {c m : ℝ} (hc : 0 < c) (hm : 0 < m) (α θ : ℝ) (L : R) :
@@ -532,8 +532,8 @@ theorem variable_volume_iff [Nontrivial R] [T2Space R] {G : R} (hG : G * G = 1)
 
 end Limits
 
-/-- For nonzero limiting overlap the two orders agree exactly at unit
-twist. If the overlap vanishes the common answer is the free term. -/
+/-- For c, m > 0, H(V) → h and G² = 1 in a nontrivial Hausdorff complex algebra
+with continuous addition and scalar action, the orders agree iff h = 0 or the twist is one. -/
 theorem count_orders {R : Type*} [Ring R] [Algebra ℂ R] [Nontrivial R]
     [TopologicalSpace R] [T2Space R] [ContinuousAdd R] [ContinuousSMul ℂ R]
     {G : R} (hG : G * G = 1) {H : ℝ → ℂ} {h : ℂ} (hH : Tendsto H atTop (𝓝 h))
@@ -583,6 +583,9 @@ theorem insertion_volume {c : ℝ} (hc : 0 < c) (θ : ℝ) {z : ℂ} (hz : z ≠
   rw [left_iff, starRingEnd_self_apply]
   exact ⟨h, h⟩
 
+/-- ASSUMP-02 motivates this comparison. The common integral H in count_rows
+is an input. The theorem neither averages over other collective coordinates
+nor imposes the exclusion of coincident centres in CPlimits.tex L1125–1131. -/
 def count_rows_provenance : ProvenanceRecord where
   registryId := "Ai:2020ptm#ASSUMP-02"
   leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_133.count_rows"
@@ -609,7 +612,6 @@ def count_series_provenance : ProvenanceRecord where
     lineEnd := 1151
     latexLabel := some "correlation:sum"
   }
-  assumptions := ["Ai:2020ptm#ASSUMP-02"]
   signedBy := ⟨"philip-soerensen-physics", "GPT-6.3-Astra", .max⟩
 
 def right_sector_provenance : ProvenanceRecord where
@@ -624,7 +626,6 @@ def right_sector_provenance : ProvenanceRecord where
     lineEnd := 1898
     latexLabel := some "eq:nuI"
   }
-  assumptions := ["Ai:2020ptm#ASSUMP-07"]
   signedBy := ⟨"philip-soerensen-physics", "GPT-6.3-Astra", .max⟩
 
 def left_sector_provenance : ProvenanceRecord where
@@ -639,7 +640,6 @@ def left_sector_provenance : ProvenanceRecord where
     lineEnd := 1898
     latexLabel := some "eq:nuI"
   }
-  assumptions := ["Ai:2020ptm#ASSUMP-07"]
   signedBy := ⟨"philip-soerensen-physics", "GPT-6.3-Astra", .max⟩
 
 def averaged_cutoff_provenance : ProvenanceRecord where
@@ -654,7 +654,6 @@ def averaged_cutoff_provenance : ProvenanceRecord where
     lineEnd := 1898
     latexLabel := some "eq:nuI"
   }
-  assumptions := ["Ai:2020ptm#ASSUMP-07"]
   signedBy := ⟨"philip-soerensen-physics", "GPT-6.3-Astra", .max⟩
 
 def variable_volume_provenance : ProvenanceRecord where
@@ -668,7 +667,6 @@ def variable_volume_provenance : ProvenanceRecord where
     lineStart := 1908
     lineEnd := 1912
   }
-  assumptions := ["Ai:2020ptm#ASSUMP-07"]
   signedBy := ⟨"philip-soerensen-physics", "GPT-6.3-Astra", .max⟩
 
 def count_orders_provenance : ProvenanceRecord where
@@ -682,7 +680,6 @@ def count_orders_provenance : ProvenanceRecord where
     lineStart := 1908
     lineEnd := 1912
   }
-  assumptions := ["Ai:2020ptm#ASSUMP-07"]
   signedBy := ⟨"philip-soerensen-physics", "GPT-6.3-Astra", .max⟩
 
 def insertion_orders_provenance : ProvenanceRecord where
@@ -696,7 +693,6 @@ def insertion_orders_provenance : ProvenanceRecord where
     lineStart := 1908
     lineEnd := 1912
   }
-  assumptions := ["Ai:2020ptm#ASSUMP-07"]
   signedBy := ⟨"philip-soerensen-physics", "GPT-6.3-Astra", .max⟩
 
 end LeanHEP.Topics.StrongCP.Extensions.T001_133
