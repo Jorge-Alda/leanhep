@@ -1,0 +1,34 @@
+{
+  "id": "20261224T220439Z_arossia94_T001-142_244539",
+  "task_id": "T001-142",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For positive a, b and c, with b tending to a, c tending to infinity and t tending to zero, classified all cluster values of the absolute error at global minima with total angle pi minus t. Gave an exact vanishing test for arbitrary sequences. On a nonzero fixed slope the error vanishes exactly when c times the absolute mass difference tends to infinity. On the zero slope the liminf threshold is a squared, including equality. Proved the punctured fixed-coupling slope limit, distinguished the exact equal-mass zero denominator from its punctured limit, and classified both canonical Hessian eigenvalues and the sign of the singlet anomaly contribution at positive coupling and masses.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_142.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 81,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 727,
+  "created_at": "2026-12-24T22:04:39Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "302dc9411a88bb909375d99b702785b78eb5ec36bcc0dd8305a235ce90175641",
+    "report_sha256": "188cb0da1bef2f8a34738089c596ea0a2875155bef405423d40bf0ce8750d475",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-24T22:01:34Z"
+  }
+}
