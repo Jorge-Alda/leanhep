@@ -1,0 +1,27 @@
+review_task_id: R001-141
+reviewed_task_id: T001-141
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: missing_hypothesis
+blind_backtranslation: "For z nonzero put r=|z|², p=exp(iθ)z/|z| and u=2β(r)V. The real directional derivative yields two Wirtinger combinations of adjacent I orders, with coefficients A=|z|β′+β/(2|z|) and B=|z|β′−β/(2|z|) in opposite order. Each equals its specified A-only term iff 2rβ′=β under V≠0 and β(r)≠0. At d=0 the adjacent orders coincide. On r>0 the differentiable solutions are c√r, while 2√r β′=c allows c√r+a. Shift and power formulas exhibit the extra order and at exponent −1/2 the A coefficient vanishes. No value at r=0 is forced. I_d is positive on x>0 and nonzero on x≠0.\nFor the inclusive alternating sum F_N over [−N,N], the open cutoff is N+1. F_N(0)=1 and the shifted sum G_N is F′_N. For even N, F_N(x)≥exp(−x)>0 on x≥0. For odd N its unique positive zero x_N separates positive and negative values on the positive half-line, has F′_N(x_N)<0 and x_N<x_{N+2}. G_N/F_N tends to −∞ from the left and +∞ from the right. With z≠0, c>0 and the specified alternating phase, x=2c|z|V identifies the positive zero in V and both normalized derivative norms tend to infinity on its punctured neighborhood.\nThe extension agrees off zero, is real C∞, has value δ_{d0} at zero and both derivative recurrences there as well. At fixed c,V,α,θ along y=cm, m→0+, the scalar tends to δ_{d0}. The algebra numerator tends to S1 for d=0, −Hc exp(iθ)P+ for d=1, −Hc exp(−iθ)P− for d=−1, and zero otherwise, with P±=(1±G)/2. The d=0 quotient tends to S1. For c,V>0 the m-scaled fixed-sector quotient tends to (H|d|/V)exp(−iα)P+ for d>0, or (H|d|/V)exp(iα)P− for d<0. These are scaled limits in a topological complex algebra with continuous addition and scalar action. The statements neither require Hausdorffness nor assert unscaled norm divergence. For each fixed finite N the summed denominator tends to one, and the normalized sum tends to S1 for N=0, or S1−Hc(exp(−iθ)P−+exp(iθ)P+) for N≥1.\nFor the closed cube of radius L>0 and pointwise nonnegative integrable ρ, its mean deficit equals the integral of ρ(w) times one minus the product of the positive parts of 1−|w_j|/(2L). The normalized inside-inside identity additionally requires integral one. The deficit tends to zero as L→∞. Under finite coordinate first moments L times the deficit tends to half their sum and is bounded above by it for every L>0. An eventual upper bound conversely implies finite coordinate moments. The normalized one-dimensional density 1/(2(1+|w|)²) has deficit log(1+2L)/(2L). \nFinally H(V)→H₀ and S(V)→S₀ enter as hypotheses. Fixed-N denominator nonvanishing is eventual on growing rays with |φ|<π/2 and on the positive real-volume specialization. For c,m>0 removing N first then V gives S₀1−H₀c T(−θ), T(b)=exp(ib)P−+exp(−ib)P+. In a nontrivial Hausdorff algebra with G²=1 the reverse iterated limit at L exists iff (H₀=0 or all inclusive geometric sums D_N(u) are nonzero) and L=S₀1+H₀c T(α), where u=−exp(i(α+θ)). The two orders have the former common value iff H₀=0 or u=1. These statements concern iterated limits."
+stage1_sha256: 831e80c3753df675ef8b71fc2b05a9ced1cfcac6582b936a866b2c58a69e0196
+stage1_locked_at: "2026-12-25T01:10:55Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-25T01:10:57Z"
+edge_cases_tested: "Checked the exact d = 1 ratio on the ray y = m for m > 0. Its residue is one in an indiscrete complex algebra. Checked the additional Hausdorff case by uniqueness of the scaled limit. The blind comparison also checked the alternating inclusive cutoff N against the open cutoff N + 1, the punctured positive-volume root, the d = 0 branch and the finite-first-moment condition. In the CLI geometric-sum grid, both primitive cube roots flagged N = 1, 4, 7, 10 through N = 12."
+summary: "The massless fixed-sector residue theorem allows a nonzero scaled limit together with a finite limit of the unscaled ratio. At d = c = V = H = G = 1 and S = α = θ = 0, the denominator is nonzero for every m > 0. In the complex algebra with carrier ULift ℂ and the indiscrete topology, m times the ratio tends to one as m → 0+, while the ratio tends to every element. The public inference of a nonremovable pole therefore needs a separation hypothesis. In a Hausdorff complex algebra with continuous scalar multiplication, any finite limit forces the scaled limit to be zero."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_141.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_141.finite_limit_forces_zero_residue
+  - LeanHEP.Topics.StrongCP.Audits.R001_141.denominator_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_141.nonzero_residue_with_finite_limit
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-25T01:18:05Z"
