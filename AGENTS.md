@@ -8,13 +8,13 @@ Contributors run you on diverse models and strict token budgets (often burning u
 
 ## 1. Golden Rules (Read First)
 
-1. **Offload work to `./leanhep-cli`:** Never parse raw InspireHEP JSON, grep entire `.tex` bundles blindly, or hand-edit `SCOREBOARD.md`. Use `./leanhep-cli` subcommands for deterministic work.
+1. **Offload work to `./leanhep-cli`:** Never parse raw InspireHEP JSON, grep entire `.tex` bundles blindly, or hand-edit `SCOREBOARD.md`. Use `./leanhep-cli` subcommands for deterministic work where a subcommand exists — this does **not** forbid direct edits to contributor-editable files that have no CLI mutator (in particular, linking `lean_refs` or updating `formalization_status` / `notes` in `topics/*/literature/*/claims.yaml`).
 2. **Sign every session accurately:** Every contribution MUST record the user's **GitHub username**, your exact **model name**, and your **reasoning effort** (`minimal | low | medium | high | xhigh | max | ultra | unknown`). Confirm these with the user during onboarding if unsure.
 3. **Load only ONE skill at a time:** Keep your context window lean. Read only the `skills/<name>/SKILL.md` matching your current step.
 4. **Token-Budget & 3-Strike Discipline:**
    - Check single Lean files with `lake env lean <path/to/File.lean>` (2–5 seconds), **not** full `lake build`, during iteration.
    - If your token/turn budget is running low, OR a subgoal fails after **3 distinct tactic attempts**, **STOP** trying brute force! Extract the remaining step into a named helper lemma with `sorry`, ensure the file compiles, and run `./leanhep-cli checkpoint <TASK_ID> ...` to earn checkpoint credit and hand off cleanly.
-5. **Respect Admin Boundaries:** Research topics (`topics/*/topic.yaml`), task queues (`topics/*/tasks/`), scoring (`config/`), CLI code (`tools/`), and workflows (`.github/`) are **admin-only**. Regular contributors only edit literature claims, Lean files under active topics, checkpoints, reports, and append-only `contributions/` manifests via `./leanhep-cli`.
+5. **Respect Admin Boundaries:** Research topics (`topics/*/topic.yaml`), task queues (`topics/*/tasks/`), scoring (`config/`), CLI code (`tools/`), and workflows (`.github/`) are **admin-only**. Regular contributors edit Lean files under active topics, `topics/*/literature/*/claims.yaml` (directly, e.g. to add `lean_refs` or update `formalization_status` / `notes` — `lit record` intentionally preserves those fields), checkpoints, reports, and append-only `contributions/` manifests via `./leanhep-cli`.
 6. **No Global Lean `axiom`s:** Physical assumptions and validity limits must NEVER be declared as global Lean `axiom`s. Encode them as explicit `structure` fields or theorem hypotheses linked to extracted literature IDs (`ASSUMP-*`, `LIMIT-*`). CI audits `#print axioms` in the Lean kernel.
 7. **Epistemic Firewall Against Motivated Reasoning (Use Blind Subagents!):**
    - Knowing the paper's narrative, physics buzzwords ("Strong CP", "CP conservation"), or desired answer causes **motivated reasoning** (reverse-engineering hypotheses or back-translations to force an expected outcome).

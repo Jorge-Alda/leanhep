@@ -62,6 +62,8 @@ Use this skill for `track: literature` micro-tasks (or whenever checking the exa
      --limits "PaperKey#LIMIT-01"
    ```
 
+   > **Note on linking Lean declarations:** `lit record` intentionally preserves existing `lean_refs` and `formalization_status` when updating an entry and cannot append new links. To link Lean theorems or update `formalization_status` / `notes`, edit `topics/<topic>/literature/<paper>/claims.yaml` directly (see `skills/lean-formalization/SKILL.md`).
+
 5. **Verify Cryptographic Line Hashes & Cross-References:**
    ```bash
    ./leanhep-cli lit verify --topic <TOPIC> --require-source
