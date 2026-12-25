@@ -1,0 +1,36 @@
+{
+  "id": "20261225T175257Z_arossia94_R001-147_a80551",
+  "task_id": "R001-147",
+  "reviewed_task_id": "T001-147",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-147] I certify T001-147. For each fixed integer order n and natural truncation order K, the scaled Bessel function √(2πx) exp(−x) I_n(x) and the ratio I_n(x)/I_0(x) have expansions through order K with remainder O(x^(−K−1)) as x tends to positive infinity. At order −2 the ratio is 1 − 2/x + 1/x² + 1/(4x³) + O(x⁻⁴). For fixed x > 0, the actual one-sided Bessel tail is strictly below the printed bound at every natural cutoff M > e x exactly when x² − (e−1)x ≤ 1/12. At x = 2 the strict upper bound holds at M = 6, and the reverse strict inequality holds exactly from a threshold larger than six among admissible cutoffs.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-147.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_147.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 784,
+  "created_at": "2026-12-25T17:52:57Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "b977b3e944b9aa5ecd57643b3c73008a95a7921a932a34f6ea080501325e527f",
+    "report_sha256": "5e3cabe3865668fee37a2a152601821350a63c2b984e6342c1a71f372f9639d2",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-25T17:52:51Z"
+  }
+}
