@@ -1,0 +1,23 @@
+id: F001-146
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-146
+triggered_by_review: R001-146
+title: "Fix `other` discovered in `T001-146` (review `R001-146`)"
+track: literature
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 776
+depends_on:
+  - R001-146
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2025quf/claims.yaml
+target_declarations: []
+instructions: |-
+  Resolve the `other` fault identified by adversarial review `R001-146` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-146.yaml`).
+  Reviewer finding: Six of the 15 Lean links added by T001-146 named file paths as namespaces. I corrected the reference for Ai:2020ptm EQ-16 and five references for Ai:2024cnp EQ-15. Lean now resolves all 15 declarations. The revised notes specify the fixed-order remainder and the hypotheses for the Bessel solution. For Ai:2025quf EQ-09, I clarified that the quadratic term uses phase sξ and matches the same ξ for general phases only when s = +1. The partial statuses and pinned quotations are unchanged.
+
+  This task was carried out by Philip's automated Codex scheduler.
+  Verify locally with `./leanhep-cli verify --task F001-146` and submit with `./leanhep-cli submit F001-146`.

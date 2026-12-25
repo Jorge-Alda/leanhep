@@ -1076,7 +1076,7 @@ items:
       \begin{align}\label{eq:Zclustering}
           Z_{\Delta n}(\Omega) = {\rm e}^{\ii(\theta+\alpha)}I_{\Delta n}(2\beta\Omega)\,,\quad \beta\equiv f_{\Delta n=1}(0)\in\mathbb{R}\,.
       \end{align}
-    mathematical_summary: The paper prints a factor exp(i(θ + α)) times I_Δn(2βΩ), with β = f₁(0) real.
+    mathematical_summary: The paper prints a factor exp(i(θ + α)) times I_Δn(2βΩ), with β = f₁(0) real. The phase from L650 is exp(i(θ + α)Δn), which preserves convolution for every angle.
     assumptions:
       - "Ai:2024cnp#ASSUMP-06"
     validity_limits: []
@@ -1089,15 +1089,15 @@ items:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_30.lean
         declaration: LeanHEP.Topics.StrongCP.PhaseConsistency.printed_eq15_const_phase_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_42.lean
-        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_42.sectors_eq_besselI
+        declaration: LeanHEP.Topics.StrongCP.GenFun.sectors_eq_besselI
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_55.lean
-        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_55.sectors_eq_besselI_of_ansatz
+        declaration: LeanHEP.Topics.StrongCP.SmallVolume.sectors_eq_besselI_of_ansatz
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_60.lean
-        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_60.bessel_iff
+        declaration: LeanHEP.Topics.StrongCP.SmallVolumeConverse.bessel_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_60.lean
-        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_60.phase_form_iff
+        declaration: LeanHEP.Topics.StrongCP.SmallVolumeConverse.phase_form_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_70.lean
-        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_70.expBessel_iff
+        declaration: LeanHEP.Topics.StrongCP.LinearSmallVolume.expBessel_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1115,7 +1115,23 @@ items:
       printed constant exp(i(θ+α)) works iff θ+α ∈ 2πℤ. If g vanishes throughout
       that domain, every constant works. The sector twist exp(i(θ+α)Δn) preserves
       and reflects the law at every real angle without requiring parity.
-      R001-30 checks this distinction on asymmetric weights.  The Bessel solution and its uniqueness are treated separately: T001-55 sectors_eq_besselI_of_ansatz derives g_n(Omega) = I_n(2 f(1,0) Omega) for Omega >= 0 from subvolume convolution, absolute summability, the ansatz Omega^{|n|} f_{|n|}(Omega^2) with f_0(0) = 1 and differentiable f_k, and slope domination; T001-60 bessel_iff makes these conditions equivalent to the real Bessel family; phase_form_iff treats complex sectors under the same conditions with a signed-index ansatz f_n: the weights have the form I_n(2 beta Omega) e^{i n theta} with real beta, theta on Omega >= 0 iff f(-1,0) is the conjugate of f(1,0); T001-70 expBessel_iff shows that the weaker ansatz linear in Omega allows an extra factor e^{c Omega}. These hypotheses replace the unspecified analyticity of L656. Status partially_proved: the hypotheses differ from the source and the printed phase holds only in the corrected form above.
+      R001-30 checks this distinction on asymmetric weights.
+      For absolutely summable real slices satisfying convolution, GenFun.sectors_eq_besselI
+      (T001-42) obtains I_n(2βΩ) for all integers n and Ω ≥ 0 assuming unit mass at
+      n = 0 initially, parity, differentiability of the generating function on [0,∞)
+      and only the ±1 Fourier modes in its right derivative at zero.
+      SmallVolume.sectors_eq_besselI_of_ansatz (T001-55) gets β = f₁(0) from
+      g_n(Ω) = Ω^|n| f_|n|(Ω²), f₀(0) = 1, right differentiability of each f_k at zero
+      and a summable bound on the difference quotients at zero, together with
+      convolution and absolute slice summability. SmallVolumeConverse.bessel_iff
+      (T001-60) proves the converse as well, allowing β = 0.
+      For complex slices with the analogous hypotheses and signed indices f_n,
+      SmallVolumeConverse.phase_form_iff gives I_n(2βΩ) exp(i n θ) for some real
+      β and θ exactly when f_{−1}(0) is the conjugate of f₁(0).
+      Replacing f_|n|(Ω²) by h_|n|(Ω) in the real case with the same normalization,
+      regularity and bounds gives exactly exp(cΩ) I_n(2βΩ) for real c and β
+      (LinearSmallVolume.expBessel_iff, T001-70). Coverage remains partial because
+      these hypotheses differ from L654–656 and L658 omits the sector index in the phase.
   - id: "Ai:2024cnp#EQ-01"
     kind: equation
     title: "Infinite-volume-first topological sector sum Z[eta, bar_eta]"

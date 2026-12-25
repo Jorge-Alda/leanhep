@@ -283,14 +283,16 @@ items:
     mathematical_summary: "Assuming additive integer charges and a factorized path integral, the paper imposes f(a+b) = f(a) f(b) on Z to separate the two subvolume weights. Its real-angle form f(n) = exp(i n theta) follows with the additional normalization |f(1)| = 1. Cancellation in a ratio requires a nonzero denominator."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.derivative_of_bounded_slopes
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:08Z"
-    notes: "Text explicitly notes Delta n_{1,2} are not strictly quantized on the interior boundary between Omega_1 and Omega_2, treating integer additivity as a sparse-instanton approximation. A multiplicative f on Z is identically zero or has f(n) = c^n with nonzero complex c = f(1). The zero solution makes normalization impossible. For example, c = 2 gives a nonzero solution outside the pure phases."
+    notes: "Text explicitly notes Delta n_{1,2} are not strictly quantized on the interior boundary between Omega_1 and Omega_2, treating integer additivity as a sparse-instanton approximation. A multiplicative f on Z is identically zero or has f(n) = c^n with nonzero complex c = f(1). The zero solution makes normalization impossible. For example, c = 2 gives a nonzero solution outside the pure phases. T001-149 assumes the resulting discrete subvolume convolution for nonnegative volumes. This encodes integer addition at the level of reduced weights only. The path integral and the phase character remain physical inputs."
   - id: "Ai:2020ptm#ASSUMP-06"
     kind: assumption
     title: Index-theorem phase isolation and parity symmetry of real-mass sector weights
@@ -325,7 +327,7 @@ items:
     mathematical_summary: "Uses the Atiyah-Singer index theorem and complex-conjugate pairing of nonzero Dirac eigenvalues to isolate g_{Delta n}(Omega) = exp(i Delta n alphabar) gtilde_{Delta n}(Omega) with gtilde_{Delta n}(Omega) real (yielding Z_{Delta n}(Omega) = exp(i Delta n (theta + alphabar)) gtilde_{Delta n}(Omega) via eq:Ztheta), and invokes parity conservation for real masses (alpha_i = 0) to require gtilde_{-Delta n}(Omega) = gtilde_{Delta n}(Omega)."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
+    formalization_status: encoded_as_hypothesis
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_127.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_127.balanced_singular
@@ -347,12 +349,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.flavourBlock_det_ne_zero
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.flavourBlock_det_phase
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.symmetric
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.signed
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:09Z"
-    notes: "Assumes Euclidean gauge determinants are real and parity-even, and that chiral phases enter g_{Delta n} exclusively through the unpaired zero modes counted by Delta n. T001-109 establishes positivity and W ↦ Wᴴ symmetry for positive real masses in finite blocks. For nonzero real masses the product gains exp(i(b−a)Σα) relative to zero angles. With a general invertible complex flavour matrix M the phase modulo 2π is (b−a) arg det M. Singular M kills the determinant for unequal block sizes. The balanced formula reduces to the nonnegative Gram determinant. Identifying b−a with charge, including real gauge factors and matching the measure and weights across opposite sectors are additional inputs. No cluster law follows here. T001-127. In the balanced finite block with singular M, the determinant equals the nonnegative paired Gram determinant. It vanishes exactly for singular W, and is strictly positive for invertible W. Both outcomes occur already at dimension one. This statement does not use a phase of det M."
+    notes: "Assumes Euclidean gauge determinants are real and parity-even, and that chiral phases enter g_{Delta n} exclusively through the unpaired zero modes counted by Delta n. T001-109 establishes positivity and W ↦ Wᴴ symmetry for positive real masses in finite blocks. For nonzero real masses the product gains exp(i(b−a)Σα) relative to zero angles. With a general invertible complex flavour matrix M the phase modulo 2π is (b−a) arg det M. Singular M kills the determinant for unequal block sizes. The balanced formula reduces to the nonnegative Gram determinant. Identifying b−a with charge, including real gauge factors and matching the measure and weights across opposite sectors are additional inputs. No cluster law follows here. T001-127. In the balanced finite block with singular M, the determinant equals the nonnegative paired Gram determinant. It vanishes exactly for singular W, and is strictly positive for invertible W. Both outcomes occur already at dimension one. This statement does not use a phase of det M. T001-149 encodes real even reduced weights via SmallVolumeAnsatz. The signed complex variant allows distinct coefficients at opposite indices. Neither calculation derives the phase from the index theorem."
   - id: "Ai:2020ptm#ASSUMP-07"
     kind: assumption
     title: "Zero-volume convolution idempotence and power-series ansatz gtilde_{Delta n}(Omega) = Omega^{|Delta n|} f_{|Delta n|}(Omega^2)"
@@ -378,17 +384,27 @@ items:
       \begin{align}
        f_0(0)=1.
       \end{align}
-    mathematical_summary: "Infers gtilde_{Delta n}(0) = delta_{Delta n, 0} from discrete convolution idempotence at Omega = 0, and imposes the ansatz gtilde_{Delta n}(Omega) = Omega^{|Delta n|} f_{|Delta n|}(Omega^2) with f_{|Delta n|}(0) != 0 and f_0(0) = 1 (together with implicit term-by-term differentiability of the infinite sum and real analyticity in Omega)."
+    mathematical_summary: "The paper imposes gtilde_d(t) = t^{|d|} f_{|d|}(t^2) for t >= 0 with f_k(0) != 0 and f_0(0) = 1. The last condition normalizes the central sector. The convolution identity at t = 0 gives idempotence. Differentiating the sum and identifying the function with its Taylor series need justification."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.symmetric
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.neutral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.reconstruction
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.bounds_differ
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.spike_fails
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:09Z"
-    notes: "Blind math audit uncovers three major gaps: (1) Idempotence c = c * c does NOT uniquely force c_k = delta_{k,0}: counterexamples include c == 0 and the uncountable l^2 family c_0 = a/pi, c_k = sin(k a)/(pi k) for 0 < a < pi (uniqueness requires e.g. c in l^1(Z) \\ {0}); (2) the complete l^1 continuous-in-Omega real even solution space to convolution with gtilde_k(0)=delta_{k,0} is the Fourier transform of exp(Omega (a_0 + 2 sum_{m>=1} a_m cos(m phi))), so Ansatz (eq:Ansatz) circularly excludes all exponential rescalings exp(a_0 Omega) I_k(2 beta Omega) and all higher harmonics a_m != 0 (m >= 2); (3) term-by-term differentiation of the infinite sum at Omega_1 = 0 requires a dominating bound, and passing from the Taylor series to gtilde_k = I_k requires real analyticity (vanishing Taylor remainder), not mere C^infty smoothness. T001-101: T001-37 replaces the ansatz by other hypotheses. For real weights g_n, GenFun.genFun_exp_form assumes the convolution law for Omega >= 0 with summability, absolute summability of g_n(Omega) over n for each Omega >= 0, g_n(0) = delta_{n,0}, and, at the given phi, differentiability in Omega of G(phi,Omega) = sum_n g_n(Omega) exp(i n phi) within Omega >= 0. It proves G(phi,Omega) = exp(Omega h(phi)). GenFun.genFun_exp_form_cos assumes this for every phi, again with real g_n, together with g_{-n} = g_n and h(phi) = A exp(i phi) + B exp(-i phi), and gives G(phi,Omega) = exp(2 beta Omega cos phi) with beta real for Omega >= 0. The condition g_n(0) = delta_{n,0} is a hypothesis in both and is not inferred from idempotence."
+    notes: "Idempotence alone admits the zero sequence. In a working copy of CPlimits.tex L1793 replace the implication and its conclusion by \\(,\\qquad \\tilde g_{\\Delta n}(0)=\\delta_{\\Delta n,0}\\quad\\text{(normalization)}\\). At L1800 replace the sentence about factoring by ‘The power forces the off-centre initial values to vanish. We normalize the central value separately.’ The ansatz excludes a nonzero central slope and higher initial harmonics when the coefficient functions have right derivatives at zero. T001-149 assumes this differentiability, allows vanishing coefficients and uses normalization for reconstruction. A fixed summable bound on absolute slopes suffices for differentiation. A uniform bound on their sum also suffices given convolution, absolutely summable slices and coordinate right derivatives at zero. The moving example separates the two bounds on unrestricted families. The spike in T001-55 fails convolution at volumes 1 and 1. Neither example disproves the recurrence under convolution. T001-101: T001-37 replaces the ansatz by other hypotheses. For real weights g_n, GenFun.genFun_exp_form assumes the convolution law for Omega >= 0 with summability, absolute summability of g_n(Omega) over n for each Omega >= 0, g_n(0) = delta_{n,0}, and, at the given phi, differentiability in Omega of G(phi,Omega) = sum_n g_n(Omega) exp(i n phi) within Omega >= 0. It proves G(phi,Omega) = exp(Omega h(phi)). GenFun.genFun_exp_form_cos assumes this for every phi, again with real g_n, together with g_{-n} = g_n and h(phi) = A exp(i phi) + B exp(-i phi), and gives G(phi,Omega) = exp(2 beta Omega cos phi) with beta real for Omega >= 0. The condition g_n(0) = delta_{n,0} is a hypothesis in both and is not inferred from idempotence."
   - id: "Ai:2020ptm#ASSUMP-08"
     kind: assumption
     title: "Dependence of Bessel scale beta solely on squared quark mass moduli m_k m_k^*"
@@ -1549,12 +1565,26 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_97.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_97.lattice_iteratedDeriv_zero_ne_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.generator_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.symmetric
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.interior
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.neutral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.signed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.smooth_on
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.ray_coefficients
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:58Z"
-    notes: "Blind math audit detects an index/range bug in Eq. (eq:derszero) (L1827): the stated condition 'n - Delta n = 0, 2, 4, ...' omits the upper bound m = (n - Delta n)/2 <= n, failing for negative Delta n (e.g., Delta n = -2, n = 0 gives n - Delta n = 2 and undefined binom(0, 1)). The exact condition is n - |Delta n| in {0, 2, 4, ...} (equivalently n - Delta n in {0, 2, ..., 2n}), which the paper silently restores when writing the Taylor series on L1836-L1838. T001-101: lattice_iteratedDeriv_zero_ne_zero_iff takes the recurrence g_d' = c (g_{d+1} + g_{d-1}) at every real argument and g_d(0) = delta_{d,0} as hypotheses, with c for f_1(0). It proves that the n-th derivative of g_d at 0 is nonzero exactly when (n = 0 or c != 0) and n - |d| is 0, 2, 4, ... The recurrence itself is not derived there. For an argument from the convolution law see T001-37. For real weights g_n, GenFun.genFun_exp_form assumes the convolution law for Omega >= 0 with summability, absolute summability of g_n(Omega) over n for each Omega >= 0, g_n(0) = delta_{n,0}, and, at the given phi, differentiability in Omega of G(phi,Omega) = sum_n g_n(Omega) exp(i n phi) within Omega >= 0. It proves G(phi,Omega) = exp(Omega h(phi)) with h the right derivative at 0. GenFun.genFun_exp_form_cos assumes this for every phi, again with real g_n, together with g_{-n} = g_n and h(phi) = A exp(i phi) + B exp(-i phi). It gives a real beta with G(phi,Omega) = exp(2 beta Omega cos phi) for Omega >= 0."
+    notes: "At CPlimits.tex L1827 the first branch needs an upper bound unless the binomial is extended by zero. For n = 0 and d = -2 the lower index is 1, so the extended binomial is zero. In a working copy replace the condition by \\(\\text{if }0\\le n-{\\Delta n}\\le 2n,\\quad 2\\mid(n-{\\Delta n})\\). T001-149 derives the recurrence at t >= 0 by differentiating the convolution sum at zero increment. It assumes absolute summability over indices at each nonnegative volume, SmallVolumeAnsatz, right differentiability of every f_k at zero and a summable majorant for the absolute slopes near zero. The derivative is within [0,infinity) at zero and ordinary for t > 0. With unit initial data the binomial formula holds for the right derivatives of the complex embedding. WeakAnsatz with a neutral right slope c and differentiability for k != 0 adds c g_d. With ComplexAnsatz, coefficient right derivatives and complex slope domination the derivative is f_1(0) g_{d-1} + f_{-1}(0) g_{d+1}. Both variants retain convolution and absolute slice summability. T001-101: lattice_iteratedDeriv_zero_ne_zero_iff takes the recurrence g_d' = c (g_{d+1} + g_{d-1}) at every real argument and g_d(0) = delta_{d,0} as hypotheses, with c for f_1(0). It proves that the n-th derivative of g_d at 0 is nonzero exactly when (n = 0 or c != 0) and n - |d| is 0, 2, 4, ... The recurrence itself is not derived there. For an argument from the convolution law see T001-37. For real weights g_n, GenFun.genFun_exp_form assumes the convolution law for Omega >= 0 with summability, absolute summability of g_n(Omega) over n for each Omega >= 0, g_n(0) = delta_{n,0}, and, at the given phi, differentiability in Omega of G(phi,Omega) = sum_n g_n(Omega) exp(i n phi) within Omega >= 0. It proves G(phi,Omega) = exp(Omega h(phi)) with h the right derivative at 0. GenFun.genFun_exp_form_cos assumes this for every phi, again with real g_n, together with g_{-n} = g_n and h(phi) = A exp(i phi) + B exp(-i phi). It gives a real beta with G(phi,Omega) = exp(2 beta Omega cos phi) for Omega >= 0."
   - id: "Ai:2020ptm#EQ-11"
     kind: equation
     title: Modified Bessel solution for sector weights and Neumann addition check
@@ -1593,12 +1623,20 @@ items:
         declaration: LeanHEP.Topics.StrongCP.SmallVolume.sectors_eq_besselI_of_ansatz
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
         declaration: LeanHEP.Topics.StrongCP.BesselKernel.split
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.ray_taylor
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.reconstruction
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.zero_rate
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_149.recurrence_alone
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:32Z"
-    notes: "Matches Eq. (eq:ZNf) from the dilute instanton gas up to shifting theta -> theta + N_f pi and Wick-rotating 2 i kappa VT -> 2 beta Omega. While I_{Delta n}(2 beta Omega) is indeed a valid solution of Eq. (eq:clustertilde), it is NOT the unique continuous real parity-even solution without Ansatz (eq:Ansatz) (see ASSUMP-07). T001-101: for real g_n and f_k, sectors_eq_besselI_of_ansatz proves g_n(Omega) = I_n(2 f_1(0) Omega) for Omega >= 0. Its hypotheses are the convolution law for Omega >= 0 with summability, absolute summability of g_n(Omega) over n for each Omega >= 0, the ansatz g_n(Omega) = Omega^{|n|} f_{|n|}(Omega^2) for Omega >= 0, f_0(0) = 1, right differentiability of each f_k at 0, and a summable bound |g_n(Omega) - g_n(0)| <= u_n Omega near 0. It does not use f_{|n|}(0) != 0 or real analyticity. BesselKernel.split proves the convolution identity for I_n at all real arguments. The phase in Z_{Delta n} is not part of either statement."
+    notes: "Matches Eq. (eq:ZNf) from the dilute instanton gas up to shifting theta -> theta + N_f pi and Wick-rotating 2 i kappa VT -> 2 beta Omega. While I_{Delta n}(2 beta Omega) is indeed a valid solution of Eq. (eq:clustertilde), it is NOT the unique continuous real parity-even solution without Ansatz (eq:Ansatz) (see ASSUMP-07). T001-101: for real g_n and f_k, sectors_eq_besselI_of_ansatz proves g_n(Omega) = I_n(2 f_1(0) Omega) for Omega >= 0. Its hypotheses are the convolution law for Omega >= 0 with summability, absolute summability of g_n(Omega) over n for each Omega >= 0, the ansatz g_n(Omega) = Omega^{|n|} f_{|n|}(Omega^2) for Omega >= 0, f_0(0) = 1, right differentiability of each f_k at 0, and a summable bound |g_n(Omega) - g_n(0)| <= u_n Omega near 0. It does not use f_{|n|}(0) != 0 or real analyticity. BesselKernel.split proves the convolution identity for I_n at all real arguments. The phase in Z_{Delta n} is not part of either statement. T001-149 proves smoothness on [0,infinity) for the real recurrence. With unit initial data the right Taylor series of each complex-embedded weight sums to I_d(2 beta t) at every real t. Under the T001-55 hypotheses above, reconstruction identifies that sum with the weight at t >= 0. At beta = 0 the normalized recurrence forces constant weights there. For each nonzero real beta a smooth normalized solution of the recurrence alone differs from the sum at d = 0 and t = 2. Thus CPlimits.tex L1832–1834 needs a reconstruction argument. In a working copy replace L1832 by ‘For normalized weights satisfying the convolution, summability, differentiability, ansatz and slope bounds above, identify the weights by their Fourier series and compare with the Taylor sum for nonnegative volumes.’"
   - id: "Ai:2020ptm#EQ-12"
     kind: equation
     title: Fixed-sector spacetime-averaged chiral condensates via Wirtinger differentiation
@@ -2104,7 +2142,7 @@ items:
       - file: LeanHEP/Topics/StrongCP/Audits/R001_98.lean
         declaration: LeanHEP.Topics.StrongCP.Audits.R001_98.overcorrection
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_71.lean
-        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_71.bessel_order_two
+        declaration: LeanHEP.Topics.StrongCP.BesselHigherOrder.bessel_order_two
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_147.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_147.scaledBessel_expansion
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_147.lean
@@ -2128,7 +2166,7 @@ items:
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:34Z"
-    notes: "Write T = sum_{k>=M} I_k(2x) and f(A) = sqrt(A^2+4) - A arsinh(A/2). T001-98 proves log(T)/x -> f(A) for x -> infinity and natural M with M/x -> A. For A > e, log(R)/x -> A(1 - log A), R -> 0 and T/R -> infinity. The tail grows for e < A < Astar, where Astar is the positive zero of f, approximately 3.01776. R001-98 proves 0 < f(A) - A(1 - log A) < 1/A for A > 0 and (T/R)/exp(x/A) -> 0 in the regime A > e. Thus exp(x/A) overstates the fixed-ratio correction. For M > e x, T < R when 0 < x <= e - 1 and R < T when x > 0 and (x+1)(1 - e x/M) >= 6. At (11,30) one has 1 < T < R. The T001-98 tests leave some pairs unclassified; see the T001-147 results at the end. T001-93 bessel_chernoff_tail gives T < exp(x f(M/x)) for all x > 0 and natural M. For an integer shift m with |m| <= M the two tails outside |k| <= M start at M+1+m and M+1-m by order symmetry. For y > 0, T001-98 bounds 1 - I_n(y)/I_0(y) between 0 and 2 n^2/y. For fixed integer n, AnalyticInsertion.normalized_asymptotic gives y (I_n(y)/I_0(y) - 1) -> -n^2/2 as y -> infinity. This gives the coefficient in L2007 with an o(1/Omega_2) remainder for fixed kappa > 0. T001-71 bessel_order_two gives x^2 (I_n(x)/I_0(x) − 1 + n^2/(2x)) → n^2(n^2−2)/8 for each fixed integer n; with x = 2 kappa Omega_2 and fixed kappa > 0 this proves the printed O(1/Omega_2^2) remainder of L2007. T001-147 proves the expansion of L2000 as an asymptotic expansion for real x -> +infinity and integer n: for every K, sqrt(2 pi x) e^{-x} I_n(x) equals sum_{k<=K} a_k(n)/x^k up to O(x^{-(K+1)}), with a_0 = 1 and a_{k+1} = a_k ((k+1/2)^2 - n^2)/(2(k+1)); this a_k(n) is (-1)^k times the printed coefficient. The ratio I_n(x)/I_0(x) has the corresponding expansion to every order with coefficients polynomial in n^2. The implicit constants depend on n and K, so no uniformity in the index follows. For the tail, with x > 0 and natural M > e x: T < R holds for every such M iff x^2 - (e-1)x <= 1/12; R < T persists from M to M+1; and if x^2 - (e-1)x > 1/12 there is M0 > e x with R < T exactly for M >= M0 among M > e x. No closed form for M0 and no single-crossing statement at fixed ratio M/x = A > e is proved."
+    notes: "Write T = sum_{k>=M} I_k(2x) and f(A) = sqrt(A^2+4) - A arsinh(A/2). T001-98 proves log(T)/x -> f(A) for x -> infinity and natural M with M/x -> A. For A > e, log(R)/x -> A(1 - log A), R -> 0 and T/R -> infinity. The tail grows for e < A < Astar, where Astar is the positive zero of f, approximately 3.01776. R001-98 proves 0 < f(A) - A(1 - log A) < 1/A for A > 0 and (T/R)/exp(x/A) -> 0 in the regime A > e. Thus exp(x/A) overstates the fixed-ratio correction. For M > e x, T < R when 0 < x <= e - 1 and R < T when x > 0 and (x+1)(1 - e x/M) >= 6. At (11,30) one has 1 < T < R. The T001-98 tests leave some pairs unclassified; see the T001-147 results at the end. T001-93 bessel_chernoff_tail gives T < exp(x f(M/x)) for all x > 0 and natural M. For an integer shift m with |m| <= M the two tails outside |k| <= M start at M+1+m and M+1-m by order symmetry. For y > 0, T001-98 bounds 1 - I_n(y)/I_0(y) between 0 and 2 n^2/y. For fixed integer n, AnalyticInsertion.normalized_asymptotic gives y (I_n(y)/I_0(y) - 1) -> -n^2/2 as y -> infinity. This gives the coefficient in L2007 with an o(1/Omega_2) remainder for fixed kappa > 0. For each fixed integer n, BesselHigherOrder.bessel_order_two (T001-71) gives x^2 (I_n(x)/I_0(x) − 1 + n^2/(2x)) → n^2(n^2−2)/8 as x → +∞. Taking x = 2 kappa Omega_2 with fixed kappa > 0 gives the O(1/Omega_2^2) remainder in L2007. The estimate is for fixed order. T001-147 proves the expansion of L2000 as an asymptotic expansion for real x -> +infinity and integer n: for every K, sqrt(2 pi x) e^{-x} I_n(x) equals sum_{k<=K} a_k(n)/x^k up to O(x^{-(K+1)}), with a_0 = 1 and a_{k+1} = a_k ((k+1/2)^2 - n^2)/(2(k+1)); this a_k(n) is (-1)^k times the printed coefficient. The ratio I_n(x)/I_0(x) has the corresponding expansion to every order with coefficients polynomial in n^2. The implicit constants depend on n and K, so no uniformity in the index follows. For the tail, with x > 0 and natural M > e x: T < R holds for every such M iff x^2 - (e-1)x <= 1/12; R < T persists from M to M+1; and if x^2 - (e-1)x > 1/12 there is M0 > e x with R < T exactly for M >= M0 among M > e x. No closed form for M0 and no single-crossing statement at fixed ratio M/x = A > e is proved."
   - id: "Ai:2020ptm#EQ-17"
     kind: equation
     title: Finite-volume fixed-sector error bound and cluster-factorized expectation value

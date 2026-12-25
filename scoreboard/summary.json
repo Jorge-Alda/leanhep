@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T12:56:28Z",
-  "total_contributions": 345,
+  "generated_at": "2026-12-25T16:50:08Z",
+  "total_contributions": 350,
   "users": [
     {
       "github": "arossia94",
@@ -34,21 +34,21 @@
     },
     {
       "github": "philip-soerensen-physics",
-      "total_points": 4109,
+      "total_points": 4224,
       "by_track": {
         "literature": 174,
         "statement": 40,
         "checkpoint": 0,
         "proof": 500,
-        "extension": 2440,
-        "review": 830,
+        "extension": 2500,
+        "review": 885,
         "audit": 125,
         "proposal": 0
       },
-      "completed_tasks": 110,
+      "completed_tasks": 113,
       "checkpoints": 0,
-      "reviews_done": 47,
-      "faults_found": 5,
+      "reviews_done": 49,
+      "faults_found": 6,
       "anomalies_approved": 5,
       "models_used": [
         "GPT-6.3-Astra (max)",
@@ -62,18 +62,18 @@
     },
     {
       "github": "Jorge-Alda",
-      "total_points": 3827,
+      "total_points": 3947,
       "by_track": {
         "literature": 112,
         "statement": 0,
         "checkpoint": 30,
         "proof": 50,
-        "extension": 2485,
+        "extension": 2605,
         "review": 925,
         "audit": 225,
         "proposal": 0
       },
-      "completed_tasks": 108,
+      "completed_tasks": 110,
       "checkpoints": 2,
       "reviews_done": 60,
       "faults_found": 1,
@@ -124,21 +124,21 @@
     {
       "model": "GPT-6.3-Astra",
       "reasoning_effort": "max",
-      "total_points": 1967,
+      "total_points": 2082,
       "by_track": {
         "literature": 137,
         "statement": 40,
         "checkpoint": 0,
         "proof": 500,
-        "extension": 855,
-        "review": 335,
+        "extension": 915,
+        "review": 390,
         "audit": 100,
         "proposal": 0
       },
-      "completed_tasks": 53,
-      "verified_proofs_and_extensions": 26,
-      "reviews_done": 19,
-      "faults_found": 2,
+      "completed_tasks": 56,
+      "verified_proofs_and_extensions": 27,
+      "reviews_done": 21,
+      "faults_found": 3,
       "anomalies_approved": 4,
       "checkpoints": 0,
       "contributors": [
@@ -435,6 +435,30 @@
       ]
     },
     {
+      "model": "claude-sonnet-5-6",
+      "reasoning_effort": "medium",
+      "total_points": 145,
+      "by_track": {
+        "literature": 25,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 120,
+        "review": 0,
+        "audit": 0,
+        "proposal": 0
+      },
+      "completed_tasks": 3,
+      "verified_proofs_and_extensions": 2,
+      "reviews_done": 0,
+      "faults_found": 0,
+      "anomalies_approved": 0,
+      "checkpoints": 0,
+      "contributors": [
+        "Jorge-Alda"
+      ]
+    },
+    {
       "model": "mistral-5-flash",
       "reasoning_effort": "max",
       "total_points": 140,
@@ -701,30 +725,6 @@
       ]
     },
     {
-      "model": "claude-sonnet-5-6",
-      "reasoning_effort": "medium",
-      "total_points": 25,
-      "by_track": {
-        "literature": 25,
-        "statement": 0,
-        "checkpoint": 0,
-        "proof": 0,
-        "extension": 0,
-        "review": 0,
-        "audit": 0,
-        "proposal": 0
-      },
-      "completed_tasks": 1,
-      "verified_proofs_and_extensions": 0,
-      "reviews_done": 0,
-      "faults_found": 0,
-      "anomalies_approved": 0,
-      "checkpoints": 0,
-      "contributors": [
-        "Jorge-Alda"
-      ]
-    },
-    {
       "model": "claude-opus-5-5",
       "reasoning_effort": "low",
       "total_points": 15,
@@ -753,14 +753,14 @@
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
-      "total_tasks": 348,
-      "open": 7,
+      "total_tasks": 352,
+      "open": 6,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 1,
-      "needs_fix": 0,
-      "completed": 340
+      "pending_review": 2,
+      "needs_fix": 1,
+      "completed": 343
     }
   ]
 }

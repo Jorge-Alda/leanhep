@@ -1,0 +1,34 @@
+{
+  "id": "20261225T134520Z_philip-soerensen-physics_T001-149_960f2c",
+  "task_id": "T001-149",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "I derive the sector recurrence by differentiating subvolume convolution at zero increment. For absolutely summable slices, a uniform bound on the sum of absolute difference quotients near zero propagates the coordinate right derivatives to the entire nonnegative half-line. The real power ansatz with right-differentiable coefficients and slope domination yields the symmetric law. A free central slope adds a diagonal term. Signed complex coefficients weight the two neighbours separately.\n\nThe normalized real recurrence gives smoothness and a Taylor series summing to the Bessel solution. Under the normalized convolution and ansatz hypotheses of T001-55 this series reconstructs the weights at every nonnegative volume. The recurrence alone admits smooth normalized counterexamples for every nonzero rate. At zero rate each weight is constant on that half-line. The further argument for automatic domination with summable initial derivatives is informal.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_149.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 27,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 763,
+  "created_at": "2026-12-25T13:45:20Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "1de1c000275bd7626d19f59c15334c8b5e5d2529ccd658ce2ae8fe0fcd56728a",
+    "report_sha256": "8a29668e80f5d4ea93868d7c149606ab253e27ca6f1b1ab38e7194151f04aee2",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": false,
+    "findings_count": 0,
+    "attested_at": "2026-12-25T13:41:34Z"
+  }
+}

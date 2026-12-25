@@ -1,0 +1,35 @@
+{
+  "id": "20261225T131943Z_philip-soerensen-physics_R001-146_a5172b",
+  "task_id": "R001-146",
+  "reviewed_task_id": "T001-146",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-146] Six of the 15 Lean links added by T001-146 named file paths as namespaces. I corrected the reference for Ai:2020ptm EQ-16 and five references for Ai:2024cnp EQ-15. Lean now resolves all 15 declarations. The revised notes specify the fixed-order remainder and the hypotheses for the Bessel solution. For Ai:2025quf EQ-09, I clarified that the quadratic term uses phase sξ and matches the same ξ for general phases only when s = +1. The partial statuses and pinned quotations are unchanged.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-146.yaml"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "other",
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 768,
+  "created_at": "2026-12-25T13:19:43Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "695ba8ce5eb5302db4c589a1c799aa01ccb45e3601c6dfe1e9b6a50a1802c84f",
+    "report_sha256": "287ad85e53cee928d842988752031cd5fdeda030d8c2687a7c88696488958e87",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": false,
+    "findings_count": 0,
+    "attested_at": "2026-12-25T13:15:17Z"
+  }
+}
