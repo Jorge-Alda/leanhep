@@ -1,0 +1,36 @@
+{
+  "id": "20261225T124321Z_Jorge-Alda_T001-146_905224",
+  "task_id": "T001-146",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "literature",
+  "status": "complete",
+  "summary": "T001-146 bookkeeping: added verified Lean links on EQ-06, EQ-16 (Ai:2020ptm), EQ-07, EQ-15 (Ai:2024cnp), EQ-09, CLAIM-01 (Ai:2025quf), refreshed stale notes, removed the rfl link T001_126.guarded_eq from EQ-29; no status changes, no Lean changes.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "claude-sonnet-5-6",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2025quf/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 0,
+    "literature_items_extracted": 86,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 760,
+  "created_at": "2026-12-25T12:43:21Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "0b557cd7e141da72fd52c2dbecc66331227ac8cfea49ea4c56de8c4902abf72f",
+    "report_sha256": "8c71a805beb304e9a7c0055d679f921a845d8a9c83fbc3eb0745541144e0e74e",
+    "checker_model": "claude-sonnet-5-6",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-25T12:43:13Z"
+  }
+}

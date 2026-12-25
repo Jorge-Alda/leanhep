@@ -845,48 +845,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Audits.R001_46.pion_mass_term_hasDerivAt
       - file: LeanHEP/Topics/StrongCP/Audits/R001_46.lean
         declaration: LeanHEP.Topics.StrongCP.Audits.R001_46.unitary_branches
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_116.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_116.residual_sine_bound
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.transformed_bilinear
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:45Z"
-    notes: >-
-      The source gives a proportionality and does not specify the full coefficient here.
-      T001-35 computes the p-bar n scalar (CP-odd) coefficient at first order in the parametrization
-      U = u0 e^{iP} u0 around U0 = diag(e^{i phi_1}, e^{i phi_2}), with M = diag(m_1, m_2) e^{i theta-bar/2}. The
-      first-order objects delta U = i u0 P u0, delta u (Sylvester solution) and delta X = delta u M u0 + u0 M delta u
-      are defined by these formulas. T001-35 does not prove that they are the expansions of e^{iP} and of the square
-      root. T001-46 and R001-46 below do so at first order.
-      For Hermitian P, the (0,1) scalar entry of the first-order c_1 pair (delta X^dagger, delta X) and of the c_2
-      pair (delta X, delta X^dagger) is Re K * P_01. Exactly, Re K = -(m_1 sin(S/2 + d) + m_2 sin(S/2 - d))/(2 cos d), with
-      S = theta-bar + phi_1 + phi_2, d = (phi_1 - phi_2)/4 and cos d != 0. Assume (C1) phi_1 + phi_2 = xi, the
-      approximate relation at L206 taken exactly, and (C2) m_1 sin(theta-bar/2 + phi_1) = m_2 sin(theta-bar/2 + phi_2),
-      with m_1, m_2 > 0 and |phi_1 - phi_2| < 2 pi. Then theta-bar + xi = 0 forces phi_1 = phi_2 and Re K = 0
-      exactly. For equal masses with cos((theta-bar + xi)/2) != 0, Re K = -m sin((theta-bar + xi)/2) exactly. For
-      xi = 0 and equal masses, the vacuum phi_1 = phi_2 = 0 gives Re K = -m sin(theta-bar/2), nonzero when
-      sin(theta-bar/2) != 0. In the linearized (small-angle) expressions, with
-      kappa_lin = -(m_1(S/2 + d) + m_2(S/2 - d))/2, 8(m_1 + m_2) kappa_lin = -(theta-bar + xi)(m_1^2 + 6 m_1 m_2 + m_2^2). Status partially_proved: (C1) is used
-      as an exact hypothesis, the coefficients refer to one pion parametrization, and the chiral-pair
-      redefinition rule is a definition.
-      T001-45 (LeanHEP/Topics/StrongCP/Extensions/T001_45.lean), with p = (theta-bar + phi_1 + phi_2)/2: on
-      cos d != 0, Re K = -(m_1 + m_2) sin p / 2 - (m_1 - m_2) cos p sin d / (2 cos d), and (C2) is equivalent to
-      (m_1 - m_2) sin p cos 2d + (m_1 + m_2) cos p sin 2d = 0. For equal masses, cos d != 0 alone gives
-      Re K = -m sin p for every real m, and with (C1) this is -m sin((theta-bar + xi)/2). |phi_1 - phi_2| < 2 pi
-      implies cos d > 0, so that window and (C1) alone give the T001-35 equal-mass value, without m > 0, (C2) or
-      cos((theta-bar + xi)/2) != 0. Equality phi_1 = phi_2 for equal masses follows from m != 0, (C2), cos p != 0 and
-      the window, without (C1). Explicit data show that cos p != 0, m != 0, the window and (C2) are each needed.
-      The data for cos p = 0 are theta-bar = 0, phi_1 = pi, phi_2 = 0, xi = pi: they satisfy (C1), (C2) for all
-      m_1, m_2 and the window, and there Re K = -(m_1 + m_2)/2. Without (C1), theta-bar + xi = 0 does not force
-      Re K = 0: for m > 0, theta-bar = 0, phi_1 = phi_2 = pi/2 and xi = 0, Re K = -m. At cos d = 0, a + b = 0 and Lean's
-      total division gives K = 0. Along theta-bar = B - s, phi_1 = s, phi_2 fixed, as s -> phi_2 + 2 pi (punctured),
-      Re K tends to -(m_1 + m_2) sin p / 2 if (m_1 - m_2) cos p = 0, which differs from the Lean value 0 exactly
-      when (m_1 + m_2) sin p != 0, and |Re K| -> infinity if (m_1 - m_2) cos p != 0.
-      T001-46 (LeanHEP/Topics/StrongCP/Extensions/T001_46.lean) takes a curve u with u(s)^2 = U(s) and
-      u(0) = u0 = diag(a, b) that is differentiable at 0, with U'(0) = delta U and a, b, a + b != 0. Then
-      u'(0) = delta u and (u M u)'(0) = delta X. That u exists is a hypothesis there. R001-46
-      (LeanHEP/Topics/StrongCP/Audits/R001_46.lean) proves that U(s) = u0 e^{isP} u0 has U'(0) = delta U, and that for
-      a + b != 0 it has such a root near s = 0. At a = 1, b = -1 with M = diag(1, 0), unitary roots of the constant
-      curve U = 1 have different derivatives (u M u)'(0).
+    notes: "The source gives a proportionality and does not specify the full coefficient here. T001-35 computes the p-bar n scalar (CP-odd) coefficient at first order in the parametrization U = u0 e^{iP} u0 around U0 = diag(e^{i phi_1}, e^{i phi_2}), with M = diag(m_1, m_2) e^{i theta-bar/2}. The first-order objects delta U = i u0 P u0, delta u (Sylvester solution) and delta X = delta u M u0 + u0 M delta u are defined by these formulas. T001-35 does not prove that they are the expansions of e^{iP} and of the square root. T001-46 and R001-46 below do so at first order. For Hermitian P, the (0,1) scalar entry of the first-order c_1 pair (delta X^dagger, delta X) and of the c_2 pair (delta X, delta X^dagger) is Re K * P_01. Exactly, Re K = -(m_1 sin(S/2 + d) + m_2 sin(S/2 - d))/(2 cos d), with S = theta-bar + phi_1 + phi_2, d = (phi_1 - phi_2)/4 and cos d != 0. Assume (C1) phi_1 + phi_2 = xi, the approximate relation at L206 taken exactly, and (C2) m_1 sin(theta-bar/2 + phi_1) = m_2 sin(theta-bar/2 + phi_2), with m_1, m_2 > 0 and |phi_1 - phi_2| < 2 pi. Then theta-bar + xi = 0 forces phi_1 = phi_2 and Re K = 0 exactly. For equal masses with cos((theta-bar + xi)/2) != 0, Re K = -m sin((theta-bar + xi)/2) exactly. For xi = 0 and equal masses, the vacuum phi_1 = phi_2 = 0 gives Re K = -m sin(theta-bar/2), nonzero when sin(theta-bar/2) != 0. In the linearized (small-angle) expressions, with kappa_lin = -(m_1(S/2 + d) + m_2(S/2 - d))/2, 8(m_1 + m_2) kappa_lin = -(theta-bar + xi)(m_1^2 + 6 m_1 m_2 + m_2^2). Status partially_proved: (C1) is used as an exact hypothesis, the coefficients refer to one pion parametrization, and T001-35 takes the chiral-pair redefinition rule as a definition; T001-47 has since derived it from complementary chiral projectors and a metric exchanging them (see the EQ-07 note). T001-45 (LeanHEP/Topics/StrongCP/Extensions/T001_45.lean), with p = (theta-bar + phi_1 + phi_2)/2: on cos d != 0, Re K = -(m_1 + m_2) sin p / 2 - (m_1 - m_2) cos p sin d / (2 cos d), and (C2) is equivalent to (m_1 - m_2) sin p cos 2d + (m_1 + m_2) cos p sin 2d = 0. For equal masses, cos d != 0 alone gives Re K = -m sin p for every real m, and with (C1) this is -m sin((theta-bar + xi)/2). |phi_1 - phi_2| < 2 pi implies cos d > 0, so that window and (C1) alone give the T001-35 equal-mass value, without m > 0, (C2) or cos((theta-bar + xi)/2) != 0. Equality phi_1 = phi_2 for equal masses follows from m != 0, (C2), cos p != 0 and the window, without (C1). Explicit data show that cos p != 0, m != 0, the window and (C2) are each needed. The data for cos p = 0 are theta-bar = 0, phi_1 = pi, phi_2 = 0, xi = pi: they satisfy (C1), (C2) for all m_1, m_2 and the window, and there Re K = -(m_1 + m_2)/2. Without (C1), theta-bar + xi = 0 does not force Re K = 0: for m > 0, theta-bar = 0, phi_1 = phi_2 = pi/2 and xi = 0, Re K = -m. At cos d = 0, a + b = 0 and Lean's total division gives K = 0. Along theta-bar = B - s, phi_1 = s, phi_2 fixed, as s -> phi_2 + 2 pi (punctured), Re K tends to -(m_1 + m_2) sin p / 2 if (m_1 - m_2) cos p = 0, which differs from the Lean value 0 exactly when (m_1 + m_2) sin p != 0, and |Re K| -> infinity if (m_1 - m_2) cos p != 0. T001-46 (LeanHEP/Topics/StrongCP/Extensions/T001_46.lean) takes a curve u with u(s)^2 = U(s) and u(0) = u0 = diag(a, b) that is differentiable at 0, with U'(0) = delta U and a, b, a + b != 0. Then u'(0) = delta u and (u M u)'(0) = delta X. That u exists is a hypothesis there. R001-46 (LeanHEP/Topics/StrongCP/Audits/R001_46.lean) proves that U(s) = u0 e^{isP} u0 has U'(0) = delta U, and that for a + b != 0 it has such a root near s = 0. At a = 1, b = -1 with M = diag(1, 0), unitary roots of the constant curve U = 1 have different derivatives (u M u)'(0). On (C1): for m_1, m_2 > 0, at stationary points of the two-flavour potential with c = 2|lambda| f_pi^2/B_0 > 0, T001-116 residual_sine_bound gives |sin(xi + theta-bar − (theta-bar/2 + phi_1) − (theta-bar/2 + phi_2))| ≤ min(m_1, m_2)/c, and for c > min(m_1, m_2) global minima lie on the even branch. T001-134 and T001-142 analyze the error of the source's large-coupling formula for the current m_1 sin(theta-bar/2 + phi_1) near m_1 = m_2, xi + theta-bar = pi, where that error does not vanish uniformly. None of these evaluates Re K itself at finite c (T001-150)."
   - id: "Ai:2025quf#EQ-08"
     kind: equation
     title: Trace spurion in the c₃ interaction
@@ -1038,18 +1006,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.SpurionPhases.affine_covariant_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
         declaration: LeanHEP.Topics.StrongCP.SpurionPhases.options_invariant_phase
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_25.lean
+        declaration: LeanHEP.Topics.StrongCP.AuxiliaryPhase.invariant_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_25.lean
+        declaration: LeanHEP.Topics.StrongCP.AuxiliaryPhase.stationary_matches
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:45Z"
-    notes: >-
-      T001-34 classifies, for N_f != 0, every real xi(theta, alpha_bar) with xi -> xi + 2 N_f beta: exactly
-      xi = -alpha_bar + h(theta + alpha_bar) = theta + g(theta + alpha_bar) for arbitrary h or g. Both options
-      theta and -alpha_bar are covariant and differ by theta_bar. An affine a theta + b alpha_bar + k is covariant
-      iff a - b = 1. The invariant xi + alpha_bar equals theta_bar for the option theta and 0 for -alpha_bar.
-      Status partially_proved: the covariance law is the one of the EQ-04 det term. The large-N_c Lagrangian at
-      L225, whose log-term sign is ANOM-001-05, and the matching at L249 are not formalized.
+    notes: "T001-34 classifies, for N_f != 0, every real xi(theta, alpha_bar) with xi -> xi + 2 N_f beta: exactly xi = -alpha_bar + h(theta + alpha_bar) = theta + g(theta + alpha_bar) for arbitrary h or g. Both options theta and -alpha_bar are covariant and differ by theta_bar. An affine a theta + b alpha_bar + k is covariant iff a - b = 1. The invariant xi + alpha_bar equals theta_bar for the option theta and 0 for -alpha_bar. Status partially_proved: the covariance law is the one of the EQ-04 det term. T001-25 treats only the auxiliary-field sector (N_c/(a f_pi^2)) q^2 + s q sum phi_j − xi q of L225 on a local phase chart: invariant_iff shows invariance under all rotations iff s = +1, whereas the printed log term gives s = −1 (ANOM-001-05); for N_c, a, f_pi > 0 and s = +-1, stationary_matches equates the potential after eliminating q with (a f_pi^2/(4 N_c)) (sum phi − s xi)^2, the quadratic term of the determinant potential at |lambda| = a/(4 N_c f_pi^2). The kinetic and mass terms of L225 and the full matching statement of L249 are not formalized."
   - id: "Ai:2025quf#EQ-10"
     kind: equation
     title: Matching prescriptions in the real-mass basis
