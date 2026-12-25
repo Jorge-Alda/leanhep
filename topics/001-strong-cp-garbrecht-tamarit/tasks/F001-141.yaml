@@ -1,0 +1,19 @@
+id: F001-141
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-141
+triggered_by_review: R001-141
+title: "Fix `missing_hypothesis` discovered in `T001-141` (review `R001-141`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 749
+depends_on:
+  - R001-141
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+target_declarations: []
+instructions: |-
+  Resolve the `missing_hypothesis` fault identified by adversarial review `R001-141` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-141.yaml`).
+  Reviewer finding: The massless fixed-sector residue theorem allows a nonzero scaled limit together with a finite limit of the unscaled ratio. At d = c = V = H = G = 1 and S = α = θ = 0, the denominator is nonzero for every m > 0. In the complex algebra with carrier ULift ℂ and the indiscrete topology, m times the ratio tends to one as m → 0+, while the ratio tends to every element. The public inference of a nonremovable pole therefore needs a separation hypothesis. In a Hausdorff complex algebra with continuous scalar multiplication, any finite limit forces the scaled limit to be zero.
+  Verify locally with `./leanhep-cli verify --task F001-141` and submit with `./leanhep-cli submit F001-141`.
