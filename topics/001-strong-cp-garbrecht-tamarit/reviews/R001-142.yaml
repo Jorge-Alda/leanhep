@@ -1,0 +1,57 @@
+review_task_id: R001-142
+reviewed_task_id: T001-142
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Setup read from bare types. W(u,v) = -(a cos u + b cos v) - c cos(s-u-v), all real. "Minimiser" means a global minimiser of W over R x R; it enters only as a hypothesis on given (u,v). Existence for all real a,b,c,s is proved (Thm_69); uniqueness (mod 2 pi) is neither assumed nor proved, and every conclusion holds for an arbitrary choice of minimiser at each index. P(a,b,s) = sin s / sqrt(1/a^2+1/b^2+2 cos s/(ab)). No structure fields and no axioms appear; everything else is a definition or an explicit hypothesis.
+
+  (A) One-variable problem. y(x)=sqrt(1-x^2), Phi(s,h,x)=s(y(h)x+h y(x))-(1-s)x^2/2. For s,h in [0,1] there is exactly one maximiser X(s,h) on [0,1]; it is jointly continuous on the square; h <= y(X); y(X)=h iff s=1 or h=1 or (h=0 and s>=1/2). Explicit cases: X(s,0)=s/(1-s) for s<1/2 and 1 otherwise; X(0,h)=0; X(1,h)=y(h).
+
+  (B) Joint limits at s=pi-t. Let rho=sqrt((a-b cos t)^2+(b sin t)^2), h_n=|b sin t|/rho, s_n=rho/(rho+b^2/c). Hypotheses: a>0 fixed, b_n>0, c_n>0, b_n->a, c_n->+infinity, t_n->0, and (u_n,v_n) a minimiser for every n. ERR_n=|a sin u_n-P(a,b_n,pi-t_n)|. At each n (no limit) ERR=a*||sin u|-h| and sin t*sin u>=0. If s_n->S and h_n->H, then ERR_n->a|y(X(S,H))-H|. With no convergence assumption, the cluster points of ERR_n are exactly these values over the cluster points (S,H) of (s_n,h_n); and ERR_n->0 iff (1-s_n)(1-h_n)(h_n+max(1-2s_n,0))->0. For a limiting pair the limit is positive iff S<1, H<1 and (H>0 or S<1/2). Only convergence is given, no rate, and no sign of sin u beyond sin t*sin u>=0.
+
+  (C) Paths. (1) t_n=k(b_n-a), k fixed and nonzero: ERR_n->0 iff c_n|b_n-a|->+infinity. If b_n!=a eventually and c_n|b_n-a|->r finite, then (any real k) S=rD/(rD+a^2), H=a|k|/D, D=sqrt(1+(ak)^2), and the limit is a|y(X(S,H))-H|, with X given implicitly as the unique maximiser. The answer depends on |k| only and not on the side of approach. (2) t_n=0: ERR_n->0 iff liminf c_n|b_n-a|>=a^2 (written as: for each r<a^2 eventually r<c_n|b_n-a|); divergence of the product is not needed. If c_n|b_n-a|->r>=0 the limit is a sqrt(1-min(1,r/a^2)^2). So the k!=0 and k=0 criteria differ. (3) b_n=a for all n: ERR_n->0 iff t_n!=0 eventually, with no condition relating c_n to t_n; then |a sin u_n|->a and |P|->a. If t_n=0 for all n, P(a,a,pi)=0 and ERR_n->a.
+
+  (D) Fixed c>0 and any filter, b->a, t->0: |a sin u|->J=2c m sqrt(1-m^2), m=min(1,a/(2c)), which is 0 for c<=a/2. If h->h0 then ERR->|J-a h0|; on t=k(b-a) with b!=a eventually the limit is |J-a^2|k|/D| (k=0 allowed). Finite bounds: (|cos((u+v)/2)|-m)^2<=(|b-a|+c|t|)/c and ||a sin u|-2c z y(z)|<=c|t| for z=|cos((u+v)/2)|.
+
+  (E) Curvature quantities at a minimiser, general s, a,b,c>0. A=a cos u, B=b cos v, K=c cos(s-u-v). det:=AB+(A+B)K>=0, with equality iff cos s=-1 and (ab=c(a+b) or ab=c|a-b|). L+ = A+B+2K+sqrt((A-B)^2+4K^2)>0 strictly. L- (minus sign)>=0 with the same equality locus. A+B+4K>=0 only (no equality case is stated; at a=b=2c, s=pi it is zero). K has the sign of c-c*, c*=-ab cos s/sqrt(a^2+b^2+2ab|sin s|). At c=c*: K=0, A=a(a+b|sin s|)/R, B=b(b+a|sin s|)/R, both positive, L+=2max(A,B), L-=2min(A,B). The types never say that these are eigenvalues or that they come from the Hessian; by my own derivation the Hessian of W is [[A+K,K],[K,B+K]], with eigenvalues L+/2, L-/2 and determinant det, and (A+B+4K)/2 is its entry along (1,1)/sqrt2.
+
+  (F) Dictionary to the nine-parameter functions. For all reals, U14=A'+B'+4K', U15=L+, U16=L- with A'=B0 m cos(th/2+x), B'=B0 n cos(th/2+y), K'=2 l f^2 cos(xi-x-y) (algebra only, not restricted to minimisers). For f,B0,m,n>0, l!=0 and (x,y) a global minimiser of the potential with |l| in place of l: U14 is less than, equal to or greater than A'+B' exactly as 2|l|f^2/B0 is less than, equal to or greater than -mn cos(xi+th)/sqrt(m^2+n^2+2mn|sin(xi+th)|). Nothing is stated for the potential with a negative coefficient, and the positivity and zero-locus theorem is stated in (a,b,c,s) variables, not transported to U15/U16.
+
+  Degenerate inputs. At b=a, t=0 both h=|b sin t|/rho and P are 0/0 and Lean assigns 0; the values "P(a,a,pi)=0", ERR->a at the exact point and the "eventually t_n!=0" criterion use that assignment, whereas P(a,a,pi-t) has |P|->a as t->0 through nonzero values. U17, U19 and U20 have other junk values only for a=0, b=0 or B0=0, excluded by positivity where they matter. h and s_n are otherwise well defined for a,b,c>0. Hypotheses are satisfiable for every admissible parameter sequence because minimisers always exist.
+
+  (G) Not stated by any type. That P is the c->infinity value of a sin u at fixed b!=a; any order-of-limits comparison as such; any rate for ERR; the case of varying k_n (then t_n!=0 with bounded c_n|b_n-a| can still give ERR->0); any closed form for X when 0<S<1 and 0<H<1; uniqueness or branch of the minimiser; any derivative, matrix or eigenvalue; the equality case A+B+4K=0. For fixed c the limit in (D) is not always positive: by derivation it vanishes iff 2c=a sqrt(1+a^2k^2), or k=0 and 2c<=a. For t=k(b-a), k!=0 and finite r the limit is strictly positive, and as k->0 the limit value is continuous while its zero set jumps from r=infinity to r>=a^2. The criterion in (C1) uses the 0/0:=0 value only along indices with b_n=a.
+stage1_sha256: 1d3b882d3cd1611848a4d591df8ff324ebc2ea62b4e028fcc34159a9473d5d5b
+stage1_locked_at: "2026-12-25T09:38:22Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-25T09:38:28Z"
+edge_cases_tested: At equal positive masses and total angle π both the numerator and the denominator of the printed formula vanish, and Lean assigns the value zero. The reviewed docstrings and registry notes state the vanishing denominator and this convention. At equal masses a and total angle π − t, the formula tends in magnitude to a as t tends to zero through nonzero values. The Lean witness covers zero slope, slope one and a vanishing nonzero displacement at the threshold product a², and a minimum with zero lower eigenvalue and zero singlet curvature. Numerical minimization at 1500 random positive coefficients and angles agreed with the residual-cosine threshold and with both eigenvalue formulas. Numerical limits agreed with the finite-product formula for slopes ±1/2 and ±2 on both sides of equal masses at products 0.3, 1.5 and 5, and with the fixed-coupling limit for slopes 0, 0.4 and 3 at couplings below, at and above a/2. At equal unit masses the CLI fuzzer flagged the zero of the radicand 2 + 2cos s at s = π. The printed denominator is its square root.
+summary: |-
+  The Lean statements support the published summary of T001-142 and its registry notes. The error is the absolute difference between a sin u at a global minimum and the printed large-coupling formula. The path checks use a = 1, b = 1 + 1/(n+1) and c = n + 1, so that c|b − a| = 1 = a² for every n. At total angle π the error tends to zero on this path. At π − (b − 1) it tends to a positive limit. At π − 1/(n+1)² it tends to zero, so the criterion c|b − a| → ∞ for a fixed nonzero slope does not extend to nonzero slopes that tend to zero. The zero-slope condition is equivalent to a² ≤ liminf c|b − a| in the extended reals. For positive b → a > 0, positive c → ∞ and total angle π − t with t → 0, let D = √((a − b cos t)² + (b sin t)²). If D/(D + b²/c) tends to zero, then |a sin u| at the global minima tends to a. For f = B = 1, both masses 2, coupling 1/2, θ = 0 and ξ = π, the origin φ_u = φ_d = 0 is a global minimum at which the lower eigenvalue and the singlet curvature both vanish.
+
+  This task was carried out by Philip's automated Claude scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_142.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_142.mass_pos
+  - LeanHEP.Topics.StrongCP.Audits.R001_142.coupling_pos
+  - LeanHEP.Topics.StrongCP.Audits.R001_142.mass_ne
+  - LeanHEP.Topics.StrongCP.Audits.R001_142.mass_tendsto
+  - LeanHEP.Topics.StrongCP.Audits.R001_142.coupling_tendsto
+  - LeanHEP.Topics.StrongCP.Audits.R001_142.product_eq
+  - LeanHEP.Topics.StrongCP.Audits.R001_142.minimizers_exist
+  - LeanHEP.Topics.StrongCP.Audits.R001_142.flat_threshold
+  - LeanHEP.Topics.StrongCP.Audits.R001_142.unit_slope
+  - LeanHEP.Topics.StrongCP.Audits.R001_142.vanishing_slope
+  - LeanHEP.Topics.StrongCP.Audits.R001_142.flat_iff_liminf
+  - LeanHEP.Topics.StrongCP.Audits.R001_142.zeroScale_current
+  - LeanHEP.Topics.StrongCP.Audits.R001_142.singlet_boundary
+reviewer:
+  github: philip-soerensen-physics
+  model: claude-opus-5-6
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-25T11:37:14Z"
