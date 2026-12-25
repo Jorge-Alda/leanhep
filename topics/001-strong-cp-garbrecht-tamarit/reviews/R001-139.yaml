@@ -1,0 +1,31 @@
+review_task_id: R001-139
+reviewed_task_id: T001-139
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For positive m, β > 0 and finite N, BlindModule_1 establishes exact identities and limit theorems for integrals of two finite-N trigonometric kernels (UpstreamFn_9, a β-periodic Dirichlet-kernel sum shifted by (d/β)^2/(4π^2), and UpstreamFn_15, its symmetrized 2β-periodic counterpart): (1) over symmetric intervals [u-L, u+L], exact reductions to Dirichlet-kernel integrals UpstreamFn_13 and Fn_1 plus d^2 L/(2π^2 β^2) (Thm_1, 2, 5-8; note Thm_2 uses Nat.floor so L<0 is unreduced); for UpstreamFn_9 with 0 < L_i ≤ β_i/2, L_i/β_i → ρ, N_i L_i/β_i → ∞, convergence of the integral is equivalent to convergence of d_i^2 L_i/β_i^2 without stating the limit value (Thm_4); for UpstreamFn_15 with 0 < L_i ≤ min(u_i, β_i-u_i), L_i/β_i → 0, N_i L_i/β_i → r, d_i^2 L_i/β_i^2 → δ, explicit scaling limits in terms of UpstreamFn_14(·) = (2/π)Si(2π·) when min(u_i, β_i-u_i)/L_i → γ or +∞ (Thm_9-11), plus an iff criterion for unique roots r ∈ (j, j+1) (j ∈ ℕ) where UpstreamFn_1(m)*UpstreamFn_14(r/2) + δ/(2π^2) = UpstreamFn_1(m) (Thm_12-14); (2) discrete Gaussian-weighted averages Fn_4 of UpstreamFn_9 integrals over d=2πk (k∈ℤ) with weights Fn_2(m,β,k)=exp(-2π^2 m k^2/β) satisfy Fn_4 = UpstreamFn_1(m)*(UpstreamFn_13 N (L/β) - 2L/β) + 2(L/β)*Fn_3(m,β) (Thm_15-22; note Thm_18-19 omit m,β>0 so they rely on tsum=0 when m/β ≤ 0), converge to UpstreamFn_1(m)=1/(4π^2 m) as β_i → +∞ when L_i/β_i → ρ and UpstreamFn_13(N_i)(L_i/β_i) → 1 (Thm_23-25), and equal Fn_3(m,β) identically at L=β/2 for every N (including N=0) giving convergence to UpstreamFn_1(m) as β_i → +∞ independently of N_i and u_i (Thm_26-27); (3) at fixed m,β>0, d, u∈[0,β], 0≤a<b≤β, and f∈C^1([0,β]), integrating UpstreamFn_15 or UpstreamFn_9 against f over [a,b] converges as N→∞ to UpstreamFn_1(m)*(UpstreamFn_16*f(u) vs UpstreamFn_17) + UpstreamFn_2(m,β,d)*∫_a^b f (Thm_28-31), whose target values agree iff u∉{0,β} or (if a=0 then f 0 else 0)=(if b=β then f β else 0) (Thm_32-33). All filter theorems omit [NeBot l]."
+stage1_sha256: b32ee2158b362354cba64016754ef8dceb006bfd4a91c38010f1257a5933188e
+stage1_locked_at: "2026-12-25T09:12:13Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-25T09:12:14Z"
+edge_cases_tested: "Checked L < 0 Nat.floor branch in wrapping_window, N = 0 cutoff independence in thermalWindow_full_tendsto, double-period boundary L = β (ρ = 1) where for m > 0, β > 0 thermalWindow m β u β N = 2 * thermalVariance m β (for all u, N) and at m = 1, u = 0, N = 0, β_n = n + 1 → ∞ limits to 2 * rotorContactSusceptibility 1, endpoint touching γ = 1 in fixed_centered_boundary, interior divergence min(u, β-u)/L → ∞ in fixed_centered_interior, C1([0,1]) endpoint pairing mismatch at u = 0 with f = id, non-summable tsum = 0 default when m / β ≤ 0 (i.e. m = 0, β = 0, or m * β < 0; whereas m < 0, β < 0 has m / β > 0 and remains summable) in helper lemmas winding_moment_real/winding_first_moment_zero, and claims.yaml status honesty (EQ-01 partially_proved, EQ-02 extended)."
+summary: "Certified T001-139 via two-stage blind review and sorry-free Lean witnesses in R001_139.lean: verified non-vacuous atTop instances of fixed_centered_boundary, fixed_centered_interior, thermalWindow_fraction, thermalWindow_full_tendsto (at N=0), and C1([0,1]) endpoint pairing disagreement (f = id, u = 0), plus sharpness of ρ < 1 via thermalWindow_double_period (L = β, m > 0, β > 0, any u, N: thermalWindow m β u β N = 2 * thermalVariance m β) and witness_thermalWindow_double_period_limit (m = 1, u = 0, N = 0, β_n = n + 1 → ∞: limit 2 * rotorContactSusceptibility 1)."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_139.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_139.witness_fixed_centered_boundary
+  - LeanHEP.Topics.StrongCP.Audits.R001_139.witness_fixed_centered_interior
+  - LeanHEP.Topics.StrongCP.Audits.R001_139.witness_thermalWindow_fraction
+  - LeanHEP.Topics.StrongCP.Audits.R001_139.witness_thermalWindow_full_zero_cutoff
+  - LeanHEP.Topics.StrongCP.Audits.R001_139.thermalWindow_double_period
+  - LeanHEP.Topics.StrongCP.Audits.R001_139.witness_thermalWindow_double_period_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_139.witness_endpoint_pairing_disagree
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: high
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-25T09:45:22Z"
