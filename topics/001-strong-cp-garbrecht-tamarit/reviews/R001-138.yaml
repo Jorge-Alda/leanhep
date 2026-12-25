@@ -1,0 +1,31 @@
+review_task_id: R001-138
+reviewed_task_id: T001-138
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Write w(x)=ix exp(−iε(x)), I_d(w)=π⁻¹∫₀^π exp(w cos t) cos(dt)dt, U_d=πI_d exp(−w)/(π/(2w))^(1/2), and F_m for x→+∞ restricted to I_m(w)≠0. With 0≤ε≤π/2, every finite I_n/I_m limit on F_m is one. Equal absolute orders give eventual equality there. For odd n−m existence is equivalent to xε→∞ on F_m. For even differences of unequal absolute orders it is equivalent to x|U_m|→∞ there. The latter implies x²ε→∞ along the J_m zeros on F_m. Separate positive profiles tending to zero disprove necessity of global x²ε growth and sufficiency of growth along those zeros. Eventual positivity removes the puncture. Reflection conjugates quotients with a parity sign.
+
+  For a C¹, 2π-periodic test the only possible joint or iterated pairing limit on these paths is A=2π f(0). For the joint and cutoff-first limits one needs compatibility at denominator zeros (A=0 or eventual nonvanishing) and either punctured xε→∞ or endpoint equality f(π)=f(0) plus control of the scaled remainder relative to |U₀| near small denominators. The joint criterion uses the truncated pairing on the product filter, the cutoff-first criterion the full pairing. For the other order the analogous conditions apply eventually at fixed cutoff with its finite Fourier sums. At π-period the ordinary and alternating finite sums agree. For exp(−2it)−1 and eventually nonzero denominator, existence in each of the three senses is equivalent to x|U₀|→∞. Under first-quadrant escape with Re w eventually bounded below by a positive constant, endpoint equality suffices jointly and cutoff-first, and eventual equality of the two finite sums suffices also in the other order. As Re w→+∞, C¹ tests have joint and both iterated limits 2πf(0), with no rate coupling. A fixed ordered window −π≤a≤b≤π has corresponding mass π(sgn b−sgn a), including zero width and half mass at a single endpoint zero. With Re w→−∞ the stated C¹ periodic test limit is 2πf(π). The iterated claims require inner limits eventually in the outer variable.
+
+  For fixed N, let D(q)=Σ_{−N}^N q^d, M_j=Σd^j q^d, Sσ=Σq^d I_{d+σ}(w), H=i exp(−2w). On quadrant escape the scaled Sσ has leading expression D(q)+(−1)^σD(−q)H. When D(−q)H→V and D(q)+V≠0 the normalized shift tends to [D(q)+(−1)^σV]/[D(q)+V] with eventual nonvanishing. For D(q)D(−q)≠0, odd σ, along the full real path eventual nonvanishing together with finite convergence is equivalent to xε→∞. For q≠0 the two D values cannot vanish together. On D(q)=0 and bounded real part the limit is (−1)^σ. Under quadrant escape, Im w→∞, Re w/Im w→0, K/w→A, KH→B, the scaled sums at D(q)=0 tend to Pσ=(−1)^σD(−q)B−A[M₂+2σM₁]/2. Nonzero P₀ gives eventual nonvanishing and limit Pσ/P₀. For K=w, P₀=0, q≠0, a nontrivial filter and eventually nonzero actual denominator rule out a finite limit for shifts ±1. These are conditional statements about supplied paths. When |w|exp(−2 Re w)→∞ on the tangential D(q)=0 branch the limit is (−1)^σ. When that scale tends to zero with Re w→∞, the root limit is 1+2σ(1−q)/(1+q); away from D(q)=0, Re w→∞ gives one. Reflection swaps q with −conj(q). The algebra-valued conclusions assume continuous addition and complex scalar multiplication, m≠0 and pointwise 2yV=w, combining the two shift limits with weights (1∓g)/2. No involution assumption on g is required. The supplied-path results are for fixed cutoffs and parameters.
+stage1_sha256: 8000eea24ca2edd6d9a8cf671d4938dba97befffa5d8bb840c2c00c88b659579
+stage1_locked_at: "2026-12-25T09:09:10Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-25T09:09:22Z"
+edge_cases_tested: "Checked exact zeros against the punctured filter and the zero-target condition for totalized division. For Re w → +∞ the window formula gives π on [0,π], zero on [1,2], and zero on [0,0]. The geometric-sum grid detects cancellation at a primitive cube root for N = 1,4,7,10 through cutoff 12. The witness verifies the exact shifted quotient at cutoff one on two paths. At a vanishing transition coefficient the failure of finite convergence is conditional on a nontrivial filter, eventual nonvanishing of the exact denominator and shifts ±1."
+summary: At cutoff one and twist q = −exp(iπ/3), the leading geometric sum vanishes. For the shift by one the Bessel quotient tends to −1 on w = ix and to 1 + 2(1−q)/(1+q) on w = x + ix² as x → +∞. The limits are distinct and the exact denominator is eventually nonzero along each path. The punctured-ratio criteria, the test-function limits and the fixed-cutoff transition claims agree with their stated hypotheses.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_138.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_138.parabola_decay
+  - LeanHEP.Topics.StrongCP.Audits.R001_138.two_paths_at_one_root
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-25T09:17:05Z"
