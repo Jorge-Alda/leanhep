@@ -1,0 +1,34 @@
+{
+  "id": "20261225T134959Z_Jorge-Alda_T001-150_67148c",
+  "task_id": "T001-150",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "T001-150: in T001_150.lean, evaluated the first-order charged-pion scalar coefficient at exact global minima of the two-flavour finite-c potential (a,b,c>0). Where defined (cos((u-v)/4)!=0) it vanishes at a minimum iff cos s=1, or cos s=-1 and c(a+b)<=ab; it is invariant under (u,v) -> (u+2 pi j, v+2 pi j+4 pi l), and at cos s=1 the minimizing lift (2 pi,0) has a vanishing denominator. For c>min(a,b), 0<=s<=pi, principal angles with sin u>=0 it differs from the constrained value by at most (a+b) arcsin(min(a,b)/c). The U0 e^{iP} parametrization changes the (0,1) coefficient by a phase. Not stated: negative s, the mirror minimum at s=pi. Sorry-free; claims links on Ai:2025quf#CLAIM-01, #EQ-06, #LIMIT-01, no status changes.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "claude-sonnet-5-6",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_150.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 28,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 764,
+  "created_at": "2026-12-25T13:49:59Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "f4b8216a87453395f8680310d34b146d39948c93e49131aed843767b8e988366",
+    "report_sha256": "2f7656175216d9899e87c9955460d48ae61093d77d07c1a8df1ef5a409d56f0e",
+    "checker_model": "claude-sonnet-5-6",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-25T13:40:45Z"
+  }
+}
