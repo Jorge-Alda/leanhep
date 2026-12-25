@@ -1,0 +1,36 @@
+{
+  "id": "20261225T172625Z_arossia94_R001-149_2adca2",
+  "task_id": "R001-149",
+  "reviewed_task_id": "T001-149",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-149] I certify T001-149. On the nonnegative half-line, the convolution law, absolute summability of each slice and a uniform bound on the sum of absolute difference quotients near zero propagate the coordinate right derivatives at zero to every volume. For real weights satisfying convolution, absolute slice summability, the normalized symmetric power ansatz, right differentiability of its factors at zero and a common summable majorant for the difference quotients, the Taylor series reconstructs the weights at every nonnegative volume. At rate −2 the Bessel family reconstructs at volume 2 and its third right derivative at zero in sector −1 is −24. A second solution of the same recurrence with the same impulse data has identical right derivatives of every order at zero in every sector and a different central value at volume 2. The argument for automatic domination given summable initial derivatives is informal.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-149.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_149.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 777,
+  "created_at": "2026-12-25T17:26:25Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "f42485686211e29e0014aaebcc6d9df90612c45381c34118f09d5cb8fdf7b69e",
+    "report_sha256": "adcb7b3373a1375fa97fe48479e289d466d006a1ed8b4046b3290975119d87dc",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-25T17:12:26Z"
+  }
+}
