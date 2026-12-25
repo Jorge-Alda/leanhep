@@ -986,7 +986,7 @@ items:
       latex_label: "eq:options2"
       snippet_sha256: 9cad0e11cb16cf783a4bd460d9e485bb354eb3e5cf2ea383e20ab791fc8e7a13
     latex_verbatim: "\\begin{align}\n    -\\theta q(x)\\rightarrow -\\xi q(x)\\,,\n\\end{align}\nwith the two options \n\\begin{align}\n\\label{eq:options2}\n    \\xi=\\begin{cases}\n        \\theta \\\\ -\\bar{\\alpha}\n    \\end{cases} \\quad (\\text{in the general basis where } M={\\rm diag}(m_1 e^{\\i\\alpha_1},...,m_{N_f} \\e^{\\i\\alpha_{N_f}}))\\,.\n\\end{align}"
-    mathematical_summary: For general mass phases, the replacement −θ q(x) ↦ −ξ q(x) admits ξ = θ or ξ = −ᾱ in the two matching prescriptions considered.
+    mathematical_summary: For general mass phases, the replacement −θ q(x) ↦ −ξ q(x) admits ξ = θ or ξ = −ᾱ in the two matching prescriptions considered. Both prescriptions shift ξ by 2 N_f β. The sign of the logarithmic coupling determines whether the auxiliary sector is invariant.
     assumptions:
       - "Ai:2025quf#ASSUMP-03"
     validity_limits: []
@@ -1015,7 +1015,21 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:45Z"
-    notes: "T001-34 classifies, for N_f != 0, every real xi(theta, alpha_bar) with xi -> xi + 2 N_f beta: exactly xi = -alpha_bar + h(theta + alpha_bar) = theta + g(theta + alpha_bar) for arbitrary h or g. Both options theta and -alpha_bar are covariant and differ by theta_bar. An affine a theta + b alpha_bar + k is covariant iff a - b = 1. The invariant xi + alpha_bar equals theta_bar for the option theta and 0 for -alpha_bar. Status partially_proved: the covariance law is the one of the EQ-04 det term. T001-25 treats only the auxiliary-field sector (N_c/(a f_pi^2)) q^2 + s q sum phi_j − xi q of L225 on a local phase chart: invariant_iff shows invariance under all rotations iff s = +1, whereas the printed log term gives s = −1 (ANOM-001-05); for N_c, a, f_pi > 0 and s = +-1, stationary_matches equates the potential after eliminating q with (a f_pi^2/(4 N_c)) (sum phi − s xi)^2, the quadratic term of the determinant potential at |lambda| = a/(4 N_c f_pi^2). The kinetic and mass terms of L225 and the full matching statement of L249 are not formalized."
+    notes: |-
+      For N_f > 0, T001-34 classifies all real ξ(θ, ᾱ) that shift by 2 N_f β.
+      They have the form −ᾱ + h(θ + ᾱ), equivalently θ + g(θ + ᾱ), for arbitrary h or g.
+      An affine a θ + b ᾱ + k is covariant iff a − b = 1. The invariant ξ + ᾱ is θ̄
+      for ξ = θ and zero for ξ = −ᾱ. These are the two choices in L239.
+      On a local phase chart write P = Σφ_j. T001-25 treats the auxiliary part of
+      L225 with θ replaced by ξ, namely N_c q²/(a fπ²) + s q P − ξ q. For N_f > 0,
+      invariant_iff requires s = +1 for invariance under all rotations at all q.
+      The printed logarithms give s = −1. For N_c, a, fπ > 0 and s = ±1,
+      stationary_matches gives the static potential a fπ² (P − s ξ)²/(4 N_c)
+      after eliminating q. At |λ| = a/(4 N_c fπ²) this is the quadratic term of
+      the determinant potential with phase s ξ. Matching at the same ξ for general
+      phases requires s = +1. See EQ-12 and reports/ANOM-001-05.tex for the
+      working-copy replacements at L222–226 and the last sentence of L249.
+      This leaves the kinetic and mass terms and the full L249 matching outside the proof.
   - id: "Ai:2025quf#EQ-10"
     kind: equation
     title: Matching prescriptions in the real-mass basis
