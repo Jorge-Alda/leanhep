@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T18:08:25Z",
-  "total_contributions": 358,
+  "generated_at": "2026-12-25T18:51:49Z",
+  "total_contributions": 359,
   "users": [
     {
       "github": "arossia94",
@@ -62,20 +62,20 @@
     },
     {
       "github": "Jorge-Alda",
-      "total_points": 4022,
+      "total_points": 4037,
       "by_track": {
         "literature": 112,
         "statement": 0,
         "checkpoint": 30,
         "proof": 50,
         "extension": 2665,
-        "review": 940,
+        "review": 955,
         "audit": 225,
         "proposal": 0
       },
-      "completed_tasks": 112,
+      "completed_tasks": 113,
       "checkpoints": 2,
-      "reviews_done": 61,
+      "reviews_done": 62,
       "faults_found": 1,
       "anomalies_approved": 9,
       "models_used": [
@@ -89,6 +89,7 @@
         "claude-sonnet-5-5 (medium)",
         "claude-sonnet-5-6 (medium)",
         "deepseek-v4.1-flash-free (max)",
+        "gemini-4-helium (high)",
         "gemini-4-helium (xhigh)",
         "gemini-4-neon (high)",
         "gemini-4-neon (medium)",
@@ -747,6 +748,30 @@
       "contributors": [
         "arossia94"
       ]
+    },
+    {
+      "model": "gemini-4-helium",
+      "reasoning_effort": "high",
+      "total_points": 15,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 0,
+        "review": 15,
+        "audit": 0,
+        "proposal": 0
+      },
+      "completed_tasks": 1,
+      "verified_proofs_and_extensions": 0,
+      "reviews_done": 1,
+      "faults_found": 0,
+      "anomalies_approved": 0,
+      "checkpoints": 0,
+      "contributors": [
+        "Jorge-Alda"
+      ]
     }
   ],
   "topics": [
@@ -754,13 +779,13 @@
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
       "total_tasks": 355,
-      "open": 2,
+      "open": 1,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 1,
+      "pending_review": 0,
       "needs_fix": 1,
-      "completed": 351
+      "completed": 353
     }
   ]
 }
