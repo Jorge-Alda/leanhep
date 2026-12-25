@@ -1,0 +1,34 @@
+{
+  "id": "20261225T142115Z_Jorge-Alda_T001-152_a5ad2e",
+  "task_id": "T001-152",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "T001-152: in T001_152.lean, proved the local Chern-Simons gauge-shift identity in any complete normed unital complex algebra with a continuous cyclic linear functional (including N x N matrices with the trace), for U of class C^2 on R^3 with invertible values and A of class C^1; under A'=U^{-1}AU+iU^{-1}dU the divergence term enters with +i. In the same algebra, proved additivity of the winding integral on the unit cube for C^2, pointwise invertible, period-one maps. Built smooth period-one SU(2) maps U_k with winding integral k for every integer k; for C^1 period-one A the same transformation with U_k shifts W by k. Not proved: integrality for arbitrary maps, four-dimensional statements. Sorry-free; claims links on Ai:2024vfa#EQ-06, #CLAIM-01, no status changes.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "claude-sonnet-5-6",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_152.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 97,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 766,
+  "created_at": "2026-12-25T14:21:15Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "b4cb07e6058863bd7465daf5e5323e795c78514f0e7a663116b0f6c881a397a2",
+    "report_sha256": "8101d3636cbecb39792915241a8387aabef91bdae95f84f58675303b902f8e6f",
+    "checker_model": "claude-sonnet-5-6",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-25T14:20:55Z"
+  }
+}

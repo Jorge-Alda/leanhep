@@ -509,7 +509,7 @@ items:
       \label{CS:diff}
       W[\mathbf A^\prime]-W[\mathbf A]=\nu(U;S)-\frac{{\rm i}}{8\pi^2}\varepsilon_{ijk}\int_{S}{\rm d}^3x\,\partial_j{\rm tr}\left[A_k(\partial_i U) U^{-1}\right]\,.
       \end{align}
-    mathematical_summary: "Line 258 prints a winding term minus a divergence. The finite rule at L253 mixes conventions. Using the transition of L194–195 and L204 gives the winding plus i/(8π²) times the displayed integrated divergence in the same orientation."
+    mathematical_summary: Line 258 prints a winding term minus a divergence. The finite rule at L253 mixes conventions. Using the transition of L194–195 and L204 gives the winding plus i/(8π²) times the displayed integrated divergence in the same orientation.
     assumptions: []
     validity_limits: []
     formalization_status: partially_proved
@@ -536,7 +536,21 @@ items:
         declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.maurer_cartan
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
         declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.transition_flux
-    notes: "ANOM-001-09 exhibits a shift of −1/2 at winding zero under the printed rule and zero using A′ = U⁻¹ A U + i U⁻¹ dU. Apply the same convention at L389. See notes/ANOM-001-09.md and reports/ANOM-001-09.tex. T001-29 proves the two density coefficients, the integral, and both shifts for a periodic SU(2) family. For 2×2 matrices the corrected local shift uses the plus sign on the exact form."
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.cs_gauge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.cs_gauge_consistent
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.cs_gauge_wrong_sign
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.cs_mixedGauge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.cs_mixedGauge_I
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.matrix_cs_gauge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.csFunctional_gauge_boundary
+    notes: "ANOM-001-09 exhibits a shift of −1/2 at winding zero under the printed rule and zero using A′ = U⁻¹ A U + i U⁻¹ dU. Apply the same convention at L389. See notes/ANOM-001-09.md and reports/ANOM-001-09.tex. T001-29 proves the two density coefficients, the integral, and both shifts for a periodic SU(2) family. For 2×2 matrices the corrected local shift uses the plus sign on the exact form. T001-152 proves the local shift in any complete normed unital complex algebra with a continuous cyclic functional tau (in particular N x N matrices with the trace), for U of class C^2 with invertible values and A of class C^1. For A' = U^{-1} A U + i U^{-1} dU it is cube(U^{-1} dU)/3 + i div flux(A, dU U^{-1}) pointwise (cs_gauge_consistent), so the integrated shift has +i/(8 pi^2) on the divergence term. Under the same hypotheses, for the order printed at L253, A' = U A U^{-1} + i U^{-1} dU, cs_mixedGauge_I gives cs(A') - cs(A) = cube(Y)/3 + i div flux(X, Y) + 2 pair(Y + Z, X wedge X) pointwise, with X = U A U^{-1}, Y = U^{-1} dU, Z = dU U^{-1}."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -554,7 +568,7 @@ items:
       latex_label: null
       snippet_sha256: 8fa3d1409eeebde6af27728c48fce65356d17d8eada8f3407d29053adda65be6
     latex_verbatim: "Substituting $U=U_4$ and $S=F_4$, this is the difference between the Chern--Simons numbers that flows through the three-faces at $x_4=0$ and $x_4=a_4$. As we have made use of the gauge freedom so that $U_4$ is constant on $\\partial F_4$ and that $\\mathbf A$ is periodic on $F_4$, ${\\rm tr} [A_k (\\partial_i U_4)U^{-1}_4]$ is periodic on $F_4$ and the integral vanishes by Gauß' theorem. Furthermore, the Chern--Simons flux through the remaining faces vanishes and $\\nu(U_4,F_4)\\in \\mathbbm Z$. Hence, using Eq.~(\\ref{total:divergence}), we recognize that $\\Delta n=W[\\mathbf A^\\prime]-W[\\mathbf A]\\in\\mathbbm Z$, i.e. Eq.~(\\ref{topo:quant:torus}) holds. Since Eq.~(\\ref{topo:quant:torus}) is manifestly gauge invariant, we can change the above construction to general gauges without changing this result."
-    mathematical_summary: "With the consistent transition convention and smooth spatially periodic fields and transition, opposite faces cancel the surface terms. The remaining shift equals the integer winding of the temporal transition."
+    mathematical_summary: With the consistent transition convention and smooth spatially periodic fields and transition, opposite faces cancel the surface terms. The remaining shift equals the integer winding of the temporal transition.
     assumptions:
       - "Ai:2024vfa#ASSUMP-04"
       - "Ai:2024vfa#ASSUMP-05"
@@ -565,7 +579,15 @@ items:
         declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.periodic_shift
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
         declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.periodic_divergence
-    notes: "The quantization argument uses the corrected finite transformation in ANOM-001-09. This leaves the abstract winding-shift hypothesis in the parity calculation unchanged. T001-29 proves the normalized shift equals the winding integral for 2×2 matrix fields under differentiability, equal mixed partials of U, integrability and matching normal flux. Integrality of the degree and the four-dimensional charge argument remain outside this result."
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.winding_mul
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.csFunctional_gauge_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.winding_Uk
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.csFunctional_shift_Uk
+    notes: "The quantization argument uses the corrected finite transformation in ANOM-001-09. This leaves the abstract winding-shift hypothesis in the parity calculation unchanged. T001-29 proves the normalized shift equals the winding integral for 2×2 matrix fields under differentiability, equal mixed partials of U, integrability and matching normal flux. Integrality of the degree and the four-dimensional charge argument remain outside this result. T001-152 extends the periodic statement to any complete normed unital complex algebra with a continuous cyclic functional: for C^2 invertible U and C^1 A, both of period one, W[A'] - W[A] equals the winding integral on the unit cube (csFunctional_gauge_periodic), and, for C^2, pointwise invertible, period-one U_1 and U_2, the winding integral on the unit cube is additive under their product (winding_mul). It constructs smooth period-one maps U_k into SU(2) with winding integral k for every integer k (winding_Uk, csFunctional_shift_Uk). Integrality of the winding integral for an arbitrary periodic map and the four-dimensional charge argument remain unproved."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
