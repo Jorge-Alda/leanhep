@@ -1,0 +1,24 @@
+{
+  "id": "20261225T133139Z_arossia94_T001-148_552e57",
+  "task_id": "T001-148",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "checkpoint",
+  "status": "checkpoint",
+  "summary": "Proved the arbitrary-flavour sector and full partition sums, finite-volume moments and cutoff-limit classification in the dilute-gas model. The registry links for EQ-06 and EQ-19 remain pending.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/checkpoints/T001-148/20261225T133139Z_arossia94.yaml",
+    "LeanHEP/Topics/StrongCP/Extensions/T001_148.lean"
+  ],
+  "metrics": {
+    "helper_declarations_proved": 66,
+    "remaining_subgoals_count": 1,
+    "documented_dead_ends": 1
+  },
+  "github_issue": 762,
+  "created_at": "2026-12-25T13:31:39Z"
+}
