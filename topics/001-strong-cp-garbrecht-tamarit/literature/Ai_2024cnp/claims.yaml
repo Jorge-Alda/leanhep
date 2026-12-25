@@ -610,7 +610,7 @@ items:
       \bar h(x,x^\prime) m^{-1} {\rm e}^{-{\rm i}\alpha \gamma^5}\label{correlation:function}\,.
       \end{align}
     mathematical_summary: The authors report the free contribution plus κ times the averaged overlap times exp(−iαγ⁵)/m after the volume limit followed by the cutoff limit.
-    notes: "Take x = 2κΩ → +∞, for example at fixed κ > 0. The fixed-index asymptotic in ASSUMP-02 then gives this cancellation at a fixed cutoff if the leading denominator is nonzero. For w = −exp(i(α + θ)) = exp(2πi/3), the sum of w^n over |n| ≤ N vanishes at N = 3k + 1. Such windows occur infinitely often. Taking the outer limit requires a separate analysis of those ratios."
+    notes: "Take x = 2κΩ → +∞, for example at fixed κ > 0. The fixed-index asymptotic in ASSUMP-02 then gives this cancellation at a fixed cutoff if the leading denominator is nonzero. For w = −exp(i(α + θ)) = exp(2πi/3), the sum of w^n over |n| ≤ N vanishes at N = 3k + 1. Such windows occur infinitely often. Taking the outer limit requires a separate analysis of those ratios. T001-102 treats the one-flavour sector sums of the dilute gas with real y = kappa > 0 and real volume x → ∞ (tendsto_normCorr_euclidean; the factor (-1)^{n+nbar} is explicit in the summand, so the Bessel argument is 2yx with twist −e^{i(alpha+theta)}). For m != 0, at cutoffs with nonvanishing Dirichlet sum the volume limit is S + (kappa h/m) e^{-i alpha gamma^5}, matching L550–552. Exceptional cutoffs exist iff alpha + theta = pi p/r with p, r odd and r not dividing p. For h != 0 and m != 0 (nontrivial Hausdorff algebra) they give a different value, and the outer limit exists exactly off this set of angles. Here h, S, m are scalar coefficients and gamma^5 an abstract involution, not the spinor propagators of the source, and the averaging over overlaps is not formalized. Status partially_proved: the printed formula fails at the exceptional angles."
     assumptions:
       - "Ai:2024cnp#ASSUMP-01"
       - "Ai:2024cnp#ASSUMP-02"
@@ -630,6 +630,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.SubleadingRootOfUnity.shiftedRatio_no_iterated_limit
       - file: LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean
         declaration: LeanHEP.Topics.StrongCP.SubleadingRootOfUnity.toyBesselModel_no_iterated_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.tendsto_normCorr_euclidean
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.volumeLimit_of_regular
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.exists_exceptional_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.outer_limit_exists_iff_angle
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1080,6 +1088,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.PhaseConsistency.subvolumeConvolution_exp_mul_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_30.lean
         declaration: LeanHEP.Topics.StrongCP.PhaseConsistency.printed_eq15_const_phase_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_42.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_42.sectors_eq_besselI
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_55.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_55.sectors_eq_besselI_of_ansatz
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_60.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_60.bessel_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_60.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_60.phase_form_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_70.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_70.expBessel_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1097,9 +1115,7 @@ items:
       printed constant exp(i(θ+α)) works iff θ+α ∈ 2πℤ. If g vanishes throughout
       that domain, every constant works. The sector twist exp(i(θ+α)Δn) preserves
       and reflects the law at every real angle without requiring parity.
-      R001-30 checks this distinction on asymmetric weights. The partial status
-      covers phase consistency only. The Bessel solution and its uniqueness
-      remain outside this proof.
+      R001-30 checks this distinction on asymmetric weights.  The Bessel solution and its uniqueness are treated separately: T001-55 sectors_eq_besselI_of_ansatz derives g_n(Omega) = I_n(2 f(1,0) Omega) for Omega >= 0 from subvolume convolution, absolute summability, the ansatz Omega^{|n|} f_{|n|}(Omega^2) with f_0(0) = 1 and differentiable f_k, and slope domination; T001-60 bessel_iff makes these conditions equivalent to the real Bessel family; phase_form_iff treats complex sectors under the same conditions with a signed-index ansatz f_n: the weights have the form I_n(2 beta Omega) e^{i n theta} with real beta, theta on Omega >= 0 iff f(-1,0) is the conjugate of f(1,0); T001-70 expBessel_iff shows that the weaker ansatz linear in Omega allows an extra factor e^{c Omega}. These hypotheses replace the unspecified analyticity of L656. Status partially_proved: the hypotheses differ from the source and the printed phase holds only in the corrected form above.
   - id: "Ai:2024cnp#EQ-01"
     kind: equation
     title: "Infinite-volume-first topological sector sum Z[eta, bar_eta]"
