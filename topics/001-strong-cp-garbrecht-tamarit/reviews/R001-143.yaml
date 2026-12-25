@@ -1,0 +1,156 @@
+review_task_id: R001-143
+reviewed_task_id: T001-143
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Blind mathematical reading of Thm_1 through Thm_148
+
+  Notation and scope
+
+  All free parameters are universal. Use ℕ including 0 for cutoffs A,B,L,M (L as a limiting value is real) and ℤ for d,k,j,m unless specified. In limits n runs through ℕ to +∞. Suppress n on varying real a,b, integer d and cutoffs unless declared fixed. Shifts m and offsets j are fixed in limits unless explicitly indexed. Limit values, the Boolean h (1 for true, 0 for false) and finite coefficient data are fixed. A real limit is finite unless marked ±∞. Take a,b strictly positive wherever used as scale parameters, at every n for sequences, except where relaxed below. In formulas independent of b or d these variables need no conditions. No ordering of cutoffs is implicit.
+
+  Write I_M = {−M,…,M}, T = a+b, and
+    J_t(k) = (1/π) ∫₀^π exp(2t cos y) cos(ky) dy,
+    p_t(k) = exp(−2t) J_t(k),   H_t(d,m) = J_t(d+m)/J_t(d),
+    f(y) = y/(1+√(1+y²)),   g(x) = (x+√(x²+4))/2 (Fn_15).
+  Thus J_t(k) uses UpstreamFn_5 at argument 2t. Abbreviate H_T(d,m) by H_m. In particular d+m has a plus sign.
+
+  Fn_2 gives w₁(k)=J_b(d−k)/J_b(0), w₀(k)=1. Fn_3 is D_h(M)=Σ_{I_M} w_h(k). Write
+    P_h(M,m) = Σ_{I_M} p_a(k+m) w_h(k),   P(M,m) = P₀(M,m),
+    R_h(A,B,m) = P_h(A,m)/P_h(B,0),   r_h(M,m) = R_h(M,M,m).
+  These are the sums in UpstreamFn_26 and _25 and the ratio in Fn_1. Let W(k)=p_a(k)w₁(k) (Fn_17). For fixed finite index set S, complex coefficients C_i and c, and integer shifts m_i, put λ_i=C_i c^{m_i}. UpstreamFn_27 is F_h(M)=Σ_{i∈S} λ_i r_h(M,m_i). UpstreamFn_18 here is
+    F = [Σ'_{k∈ℤ} Σ_{i∈S} λ_i J_b(d−k)J_a(k+m_i)] /
+        [Σ'_{k∈ℤ} J_b(d−k)J_a(k)].
+  Use E_h(M)=F_h(M)−F, and E_h(M,m) for one term C=c=1 of shift m. All these differences are complex, with real part specified where used.
+
+  Two cutoffs and shifts
+
+  1. R_h(A,B,m)=r_h(A,m)R_h(A,B,0).
+  2. Suppose T→∞, |d|/T→0 and for each natural K eventually A>K or a>K, allowing the alternative to vary with n. Then for each real u, R_h(A,B,m)→u iff R_h(A,B,0)→u.
+  3–5. For b>0 both weights and their sums D_h are positive. The expansion of P_h above holds for arbitrary real a,b.
+  6. |P_h(M,m)/(p_a(0)D_h(M))−1|≤(|m|+M)²/a.
+  7–9. If a→∞ and M²/a→0, the quotient inside 6 tends to 1 (7). With a→∞ and A²/a,B²/a→0,
+    R_h(A,B,m)/(D_h(A)/D_h(B))→1 (8).
+  This holds for fixed A,B as a→∞ (9).
+  10–13. A≤B implies I_A⊆I_B and subtraction of sums of any real function leaves the sum on I_B∖I_A (10–11). Fn_4 is the sum of p_a(k)w_h(k) on I_max(A,B)∖I_min(A,B), divided by P_h(B,0). It equals |R_h(A,B,0)−1| (12). Under 2, R_h(A,B,m)→1 iff Fn_4→0 (13).
+  14–16. D₀(M)=2M+1 for any b,d (14). For a→∞ and fixed A,B, R₀(A,B,m)→(2A+1)/(2B+1) (15). For either h, with the same growth and fixed cutoffs, D_h(A)/D_h(B)→u implies R_h(A,B,m)→u (16).
+  17–19. At fixed a>0,M the function j↦P(M,j) strictly decreases on ℕ (17). P(M,m)<P(M,0) for every nonzero integer m (18). Allowing a≥0, for m≠0 the ratio r₀(M,m)=1 iff a=0 and |m|≤M (19).
+  20. For T→∞, |d|/T→0, m≠0, r_h(M,m)→1 iff for every natural L, real u and strictly increasing φ∶ℕ→ℕ with M(φ(n))=L for all n and a(φ(n))→u, one has u=0 and |m|≤L.
+
+  A second normalization
+
+  Define U_m(k)=J_a(k+m)J_b(d−k)/J_T(d),
+    V(M,m)=Σ_{I_M} U_m(k) (Fn_5),
+    Y_m=a(H_{m−1}+H_{m+1})+a²(H_{m−2}−2H_m+H_{m+2}),
+    Q(M,m)=(2Y_m+2m²H_m)/(M+1)² (Fn_6).
+  21–26. H₀=1, U_m(k)>0, V(M,0)≥U₀(0)>0, R₁(L,M,m)=V(L,m)/V(M,0), and H_m−Q(M,m)≤V(M,m)≤H_m.
+  27–28. |R₁(L,M,m)−H_m|≤[Q(L,m)+H_m Q(M,0)]/V(M,0) (27). The same bound holds with divisor U₀(0) (28).
+  29. For |c|=1, |E₁(M)|≤Σ_i |C_i| [Q(M,m_i)+H_{m_i}Q(M,0)]/U₀(0).
+  30. If Q(L,m), Q(M,0) and H_m Q(M,0) all tend to 0, R₁(L,M,m)−H_m→0.
+  31–32. If H_j→h_j∈ℝ for every j∈ℤ, M→∞ and a/(M+1)→0, then Q(M,m)→0 even without sign assumptions on a,b (31). With positive scales and additionally L→∞ and a/(L+1)→0, R₁(L,M,m)→h_m (32).
+
+  Ratios and signs
+
+  33–38. f is continuous. For x>0 and eventually d>0, if 2x/d and 2x/(d+1) both tend to y then H_x(d,1)→f(y). If for x>0 all H_x(d+j,1)→q then H_x(d+j,m)→q^m for every j and natural m. For x→∞, a finite or +∞ limit of d/x persists under d↦d+j, without global positivity of x. For positive x, if for each j the quotient (d+j)/x is eventually positive and 2/((d+j)/x)→y then H_x(d+j,1)→f(y).
+  39. For x>0, x→∞, d/x→γ>0, H_x(d,m)→f(2/γ)^m for every integer m.
+  40–42. For x>0, x→∞, d/x→+∞, H_x(d+j,1)→0 (40). For each positive natural m, H_x(d,m)→0 (41) and H_x(d,−m)→+∞ (42).
+  43. If M,T→∞ and d/T→γ>0, then E₀(M)→Σ_i λ_i(1−f(2/γ)^{m_i}).
+
+  For 44,48,52,54,56,70,72–74 use a=1, b=n+1, d=(n+1)²+n, M=n. Write W_n for W here (Fn_9).
+  44,48. For every positive natural m, E₀(n,m)→1 (44) and E₁(n,m)→0 (48).
+  45–47. J_v(k+1)≤v J_v(k)/(k+1) for v>0,k≥0. For d≥M set z=b/(d−M+1)+a/(M+1). For j,m∈ℕ, P₁(M,j+1)≤zP₁(M,j) (46) and r₁(M,m)≤z^m (47).
+  49–51. r₁(M,−1)−r₁(M,1) is the W-weighted mean of k/a on I_M (49), hence ≤M/a (50). For x>0, H_x(d,−1)−H_x(d,1)=d/x (51).
+  52. For n≥7, Re E₁(n,−1)≤−1/2.
+  53. For arbitrary everywhere positive weights w_n(k), suppose for each j∈ℕ, w_n(n−j)/w_n(n)→1. Then the w_n-weighted mean of n−k on I_n tends to +∞.
+  54–56. Under the ratio hypothesis of 53 for W_n, Re E₁(n,−1)→−∞ (54), and Re E₁(n,−m)→−∞ for every positive natural m (56). Generally for integer s, P₁(M,s−1)−P₁(M,s+1)≤(M+s)P₁(M,s)/a (55).
+  57. For M,T→∞ and d/T→+∞, each positive natural m gives E₀(M,m)→1 and Re E₀(M,−m)→−∞.
+
+  Fixed windows and further bounds
+
+  58. Write Z(a,q,M,m)=Σ_{I_M} p_a(k+m)q^{−k} (Fn_7). For a≥0,q>0, Z(a,q,M,0)>0.
+  59–62. Fix A,B and let a→a₀≥0, with no sign condition on the sequence a. For b>0, q>0 and H_b(d,−k)→q^{−k} for each integer k,
+    R₁(A,B,m)→Z(a₀,q,A,m)/Z(a₀,q,B,0) (59).
+  For b>0 tending to ∞ and γ>0 this limit holds with q=f(2/γ) if d/b→γ (60) and q=1/f(2/γ) if d/b→−γ (61). For arbitrary b,d, R₀(A,B,m) tends to P(A,m)/P(B,0) evaluated at a₀ (62).
+  63–65. H_m>0 (63). Put X(M,m)=V(M,m)/H_m (Fn_8). Then
+    R₁(A,B,m)−H_m=H_m[X(A,m)/X(B,0)−1] (64).
+  If T→∞ and d/T→γ>0 the left side tends to 0 iff X(A,m)/X(B,0)→1 (65).
+  66. If M,T→∞, a/(M+1)→0, d/T→γ>0, then E₁(M)→0.
+  67–69. For a→∞ and A²/a,B²/a→0, R₀(A,B,m)/[(2A+1)/(2B+1)]→1 (67). If M→∞ and a/(M+1)²→0 then P(M,m)→1 (68). If these conditions hold separately for A,B then R₀(A,B,m)→1 (69).
+  70–74. W_n(k)>0 (70). Generally for x,s>0, s→∞, eventually k≥0 with (k/x)/s→1, one has H_x(k,−1)/s→1 (71). For each natural j, W_n(n−j−1)/W_n(n−j)→1 (72) and W_n(n−j)/W_n(n)→1 (73). Unconditionally in the specified example, Re E₁(n,−m)→−∞ for every positive natural m (74).
+  75. For b>0, n∈ℕ and d=n+1, D₁(n+1)≥1 and D₁(n)≤(2n+1)b.
+  76. With t=n+1, a=t⁴,b=t^{−2},d=n+1, T→∞, |d|/T→0, R₀(n+1,n,m)→1 and R₁(n+1,n,m)→+∞.
+
+  Gaussian limits for P
+
+  For a>0, Fn_10 is the probability mass function on ℤ given by p_a, and Fn_11 its image μ(a,u) under k↦ku. Write G(r)=Pr{−r≤Z≤r} for standard normal Z, ϕ for its density and D(r)=∫₀^r ϕ(x)dx (Fn_12–13). Set σ=√(2a), G_M=G((M+1/2)/σ) (Fn_14).
+  77–80. For real u,t the characteristic function of μ(a,u) at t is exp(2a(cos(ut)−1)) (77). cos x−1=−(x²/2)sinc²(x/2) (78). If u→0 and 2au²→1 then μ(a,u) converges weakly to the standard normal (79). For r>0,M>0, μ(a,r/M)([−r,r])=P(M,0) in nonnegative extended reals (80).
+  81–86. Suppose a→∞. For M/σ→r>0, P(M,0)→G(r) (81), also P(M,m)→G(r) (82). G is positive and strictly increasing on positive radii (83,85). For A/σ→r>0, B/σ→s>0, R₀(A,B,m)→G(r)/G(s) (84), and R₀(A,B,m)→1 iff r=s (86).
+  87–93. ϕ is continuous and D′=ϕ. For r≥0, G(r)=D(r)−D(−r), continuous along nonnegative sequences with nonnegative limit. For positive r tending to 0, G(r)/(2r)→ϕ(0). G(r)→1 as r→∞. For a→∞, σp_a(0)→ϕ(0).
+  94–98. For a→∞, P(M,m)/G_M→1 when M/σ tends to a finite r≥0 (94), to +∞ (95), and indeed for every cutoff sequence M (96). For arbitrary A,B, R₀(A,B,m)/(G_A/G_B)→1 (97). For every real u, R₀(A,B,m)→u iff G_A/G_B→u (98).
+
+  Positive weights and concentration
+
+  99–103. g is positive, continuous and strictly increasing, with g(x)−1/g(x)=x. The map u↦u−1/u strictly increases for u>0.
+  104–108. For t>0, ρ_t(j)=H_t(j,−1) (Fn_16) is positive and nondecreasing. J_t(j−1)J_t(j+1)≤J_t(j)², ρ_t(j)−1/ρ_t(j+1)=j/t and g((j−1)/t)≤ρ_t(j)≤g(j/t).
+  109–111. W(k)>0 and W(k+1)/W(k)=ρ_b(d−k)/ρ_a(k+1) (109–110). This ratio is nonincreasing in k (111).
+  112–114. For x>0, 1/g(x)=f(2/x). For a→∞ and integer sequence ℓ with ℓ/a→x∈ℝ, ρ_a(ℓ)→g(x) (113) and H_a(ℓ,m)→g(x)^{−m} (114).
+  115–117. With a→∞, ℓ/a→x real, consider W(ℓ+1)/W(ℓ). If d/T→γ real and x<γ, some q>1 eventually bounds this ratio below (115). If γ<x, some 0<q<1 eventually bounds it above (116). If d/T→+∞, the ratio tends to +∞ (117).
+
+  118–121. For real weights w and r≥0, w(i)≤rw(i+1) for i≤j gives w(k)≤r^N w(k+N) if k+N≤j. Likewise w(i+1)≤rw(i) for i≥j gives w(k)≤r^N w(k−N) if k−N≥j, N∈ℕ. For positive w, finite S,U with U nonempty, S+t⊆U and w(k)≤rw(k+t) on S give Σ_S w/Σ_U w≤r. A nonnegative sequence eventually bounded by r^N for each fixed N tends to zero if 0≤r<1.
+
+  122–124. Take arbitrary everywhere positive weights w_n(k) whose consecutive ratios w_n(k+1)/w_n(k) are nonincreasing in k, with a→∞. Fractions below use total weight on I_M as denominator. For ℓ/a→x, if M/a→L, t<x<L and the ratio at ℓ is eventually ≥q>1, the fraction with k/a≤t tends to 0 (122). For ℓ/a→x with ℓ≥0 throughout, x<t and ratio eventually ≤q with 0<q<1, the fraction with k/a≥t tends to 0 for arbitrary M (123).
+  124. Suppose M/a→L>0 and fix y>0. For every 0<x<y and every ℓ/a→x require some eventual lower bound q>1 on that ratio. If y<L, also require for each x>y and every ℓ/a→x some eventual upper bound q∈(0,1). Then for every ε>0 the fraction with |k/a−min(L,y)|≥ε tends to 0.
+
+  125–127. For real arrays z,v and real u,l assume that for every φ∶ℕ→ℕ tending to ∞ and every integer sequence k_j, z_{φ(j)}(k_j)→u implies v_{φ(j)}(k_j)→l. For each ε>0 some δ>0 then gives eventually for all k, |z_n(k)−u|<δ implies |v_n(k)−l|<ε (125). For a finite nonempty set and everywhere positive weights, suppose |v−l|≤C on the set and |v−l|≤e for every integer with |z−u|<δ, where e≥0. The weighted mean of v on the set differs from l by at most e+C·Pr(|z−u|≥δ), using the weighted fraction there (126). Under 125 with positive weights, an eventual uniform bound C on |v_n−l| over I_M and vanishing outside fractions there for every δ>0 imply that the weighted means of v_n tend to l (127).
+  128–130. For a→∞, M/a tending to any real width, and any fixed real l, |H_a(k,m)−l| is eventually uniformly bounded over I_M (128). For a>0 and arbitrary b, P₁(M,m)=Σ_{I_M} W(k)H_a(k,m) (129). With positive scales and the hypotheses on a,M in 128, if for each δ>0 the W-fraction with |k/a−u|≥δ tends to 0 then r₁(M,m)→g(u)^{−m} (130).
+
+  Limits with the weight retained
+
+  131–134. Suppose a→∞ and M/a→L>0. For d/T→γ>0 finite,
+    r₁(M,m)→g(min(L,γ))^{−m} (131),
+    r₁(M,m)−H_m→0 iff γ≤L, provided m≠0 (133),
+    E₁(M)→Σ_i λ_i [g(min(L,γ))^{−m_i}−g(γ)^{−m_i}] (134).
+  For d/T→+∞ instead, r₁(M,m)→g(L)^{−m} (132).
+  135–138. Fn_18 is K_s(M)=Σ_{I_M} g(s)^k, positive and strictly increasing in M for all real s (135–136). If a,b→∞ and d/b→s real, then for fixed A,B, R₁(A,B,m)→K_s(A)/K_s(B) (137), with limit 1 iff A=B (138).
+  139. For M→∞, M/a→L real and d/T→γ>0, r₁(M,m)→g(min(L,γ))^{−m}, including L=0.
+  140–141. Suppose M,T→∞, d/T→γ>0 and m≠0. Then r₁(M,m)−H_m→0 iff every finite limit L of M/a along any strictly increasing subsequence satisfies γ≤L (140). Equivalently, for each real t<γ eventually t≤M/a (141).
+
+  142–145. Fix A,B,d. If A<B and A<|d| some j∈I_B is closer to d than every k∈I_A. For b>0, |d−j|<|d−k| implies w₁(k)≤b w₁(j). Under these cutoff conditions and b>0 tending to 0, D₁(A)/D₁(B)→0. If |d|≤M with M fixed, D₁(M)→1 for any real b→0.
+  146–148. For a→∞, b→0 through positive values and fixed A,B,d,m, R₁(A,B,m) tends to 0 if A<B and A<|d| (146), and to +∞ if B<A and B<|d| (147). It tends to 1 iff A=B or both A,B≥|d| (148).
+
+  Reading cautions
+
+  Several upstream identifiers recur with different arities, and some are local variables. The formulas above distinguish them by their displayed arguments. Unused declarations and the unspecified predicate behind the choice in the upstream preamble supply no additional hypotheses here. Lean division by zero gives zero, negative powers at zero also give zero and an unsummable Σ' can have default value zero. Definitions alone do not certify meaningful quotients or convergence. For instance, a=0 makes p_a concentrated at 0, and a shift can then place its entire mass outside a fixed window. A positive denominator at each n may still approach zero. In 94–98 the half-unit in G_M keeps its radius positive even for M=0. Only 29 requires |c|=1 among the general finite combinations. An empty set, vanishing coefficients, shifts zero or cancellation can make a combination uninformative. The nonzero-shift converses are scalar. Relative convergence alone gives no absolute error estimate when the comparison quantity grows. The subsequence tests may hold vacuously if no indicated finite limits exist.
+stage1_sha256: 367b33bf486327bfc67ac099dfedf6960a555ecb3cdb521a6049d148e7f4135c
+stage1_locked_at: "2026-12-24T23:54:06Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-24T23:54:25Z"
+edge_cases_tested: |-
+  Checked CPlimits.tex lines 2050–2079 and the separate numerator and denominator tail cutoffs. The blind translation distinguishes absolute approximation from a relative estimate. With positive a and b the summands in the retained denominator are positive even at cutoff zero. At b = 0 an exterior index outside the denominator window can make that denominator vanish. A one-sided limit then need not agree with totalized division. A zero shift or cancelling coefficients cannot establish the single-shift converse. For a > 0 the Gaussian half-step keeps the comparison mass positive at M = 0.
+
+  The rational-angle grid through N = 12 flagged short-tail variation for the shift −1 numerator with phase and a = b = M = N+1, d = 2M. At phase one, high-precision ratios for M = 10, 13, 256, 4096 were approximately 1.43577, 1.45720, 1.58037, 1.60853. The proved coefficient limit is (1+√5)/2. At d = 4M the truncated limit is the same while the full limit is 1+√2. In the quadratic example a = 1, b = n+1, d = (n+1)²+n, M = n with a single unit coefficient and phase one, checked that the retained error tends to zero for positive shifts and its real part tends to −∞ for negative shifts.
+summary: |-
+  The retained coefficient passes the cutoff threshold test
+
+  For positive scales with a → ∞, M/a → L > 0 and d/(a+b) → γ > 0 finite, the retained coefficient at a fixed nonzero integer shift differs from the full coefficient by a term tending to zero exactly when γ ≤ L. The witness takes a = b = M = n+1 and shift −1. The error tends to zero at d = 2M and fails to tend to zero at d = 4M. The truncated denominator is positive throughout.
+
+  The signed errors in the quadratic example agree with the stated shift dependence. The finite-family error bound assumes a unit phase. The scalar converse does not apply to arbitrary sums with cancellations. EQ-17 remains partially proved and LIMIT-04 remains extracted. The calculation concerns the Bessel sums and leaves the paper’s full remainder prescription open.
+
+  Philip initiated this run manually with hourly launches paused and Ultra effort selected.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_143.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_143.positive_denominator
+  - LeanHEP.Topics.StrongCP.Audits.R001_143.threshold_pair
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-25T09:26:59Z"
