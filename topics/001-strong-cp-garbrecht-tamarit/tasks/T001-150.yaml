@@ -1,0 +1,18 @@
+id: T001-150
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Evaluate the first-order charged-pion scalar coupling at finite anomaly strength and bound the phi_1 + phi_2 = xi error (Ai:2025quf#CLAIM-01, #EQ-06, #LIMIT-01)"
+track: extension
+budget_tier: standard
+estimated_tokens: 18k-35k
+status: open
+github_issue: null
+depends_on:
+  - T001-35
+  - T001-45
+  - T001-46
+  - T001-116
+  - T001-134
+  - T001-142
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_150.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. clearingcomment.tex L200-217. T001-35 and T001-45 evaluate the first-order charged-pion scalar coupling Re K in terms of vacuum angles (phi_1, phi_2) assuming the large-coupling constraint (C1) phi_1 + phi_2 = xi exactly, whereas T001-116, T001-134, and T001-142 classify exact global minima of the two-flavour chiral potential at finite anomaly coupling c = 2 |lambda| f_pi^2 / B_0 > 0. (1) Drop (C1) and evaluate Re K (T001_35.Kcoef / T001_45.Kang_re_sum_diff) at exact stationary points and global minima (phi_1, phi_2) of the finite-c two-flavour potential for positive masses m_1, m_2 > 0, c > 0, and general real thetabar, xi (tracking the cos((phi_1 - phi_2)/4) != 0 domain carefully). (2) Determine the exact parameter locus at finite c > 0 where Re K vanishes at every global minimum (testing in particular whether thetabar + xi in 2 pi Z always forces Re K = 0, what happens at thetabar + xi = pi as c crosses the T001-134 threshold, and whether cos((phi_1 - phi_2)/4) = 0 can occur at a global minimum). (3) Quantify the error between finite-c Re K at a global minimum and the (C1) expression as c -> infinity, both away from (m_1 = m_2, thetabar + xi = pi) and inside the 2D boundary layer of T001-142, and test whether switching from U = u_0 exp(i P) u_0 to U = U_0 exp(i P) changes the first-order charged-pion scalar coefficient. Useful results: T001_35.Kcoef, T001_45.Kang_re_sum_diff, T001_45.C2_iff_sum_diff, T001_116.physical_min_iff, T001_134.threshold, T001_142.profileMaximizer. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity and nonzero-denominator hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."

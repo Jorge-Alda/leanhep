@@ -1,0 +1,16 @@
+id: T001-151
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Analyze the full N_f-flavour large-N_c auxiliary-field and mass Lagrangian, chiral-EFT matching, and periodicity (Ai:2025quf#EQ-12, #EQ-09, #EQ-10, #ASSUMP-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-25
+  - T001-34
+  - T001-96
+  - T001-110
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. clearingcomment.tex L222-249. T001-25 (AuxiliaryPhase) formalizes only the auxiliary-field sector A q^2 + s q Tr Phi - xi q on a local phase chart. (1) Combine the diagonal N_f-flavour quark-mass potential -(f_pi^2 B_0) sum_i m_i cos(alpha_i + phi_i) (or general mass phase convention) with the auxiliary-field sector of T001-25 for both sign branches s in {+1, -1} and N_f >= 1. Eliminate q at its stationary point to obtain the static quadratic-anomaly potential V_quad(phi; xi) = -f_pi^2 B_0 sum_i m_i cos(alpha_i + phi_i) + (a f_pi^2 / (4 N_c)) (sum_i phi_i - s xi)^2, determine when a global minimum exists on R^{N_f}, and derive the stationarity equations and Hessian. (2) Compare V_quad against the periodic cosine determinant potential V_cos(phi; xi) = -f_pi^2 B_0 sum_i m_i cos(alpha_i + phi_i) - 2 |lambda| f_pi^4 cos(sum_i phi_i - s xi) (with matching |lambda| = a / (4 N_c f_pi^2) from T001_25.stationary_matches): compare the massless and massive singlet curvature (eta' mass squared for general N_f, including kinetic normalization), the vacuum-energy curvature E''(0) (topological susceptibility), and the small-angle expansion error. (3) Test U(1)_A covariance of the combined mass + auxiliary-field Lagrangian under both prescriptions xi = theta and xi = -alphabar (EQ-09, EQ-10), and classify whether V_quad(phi; xi) and its minimized energy E_quad(xi) are 2 pi-periodic in xi vs requiring a branched minimization over integer shifts xi + 2 pi k (comparing cusps at xi + alphabar = pi with T001-132/T001-140). Useful results: T001_25.sector, T001_25.complete_square, T001_25.stationary_matches, T001_25.invariant_iff, T001_34, T001_96, T001_110. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity and nonzero-denominator hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."

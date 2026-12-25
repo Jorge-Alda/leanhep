@@ -1,0 +1,15 @@
+id: T001-149
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Derive the sector-weight differential recurrence and Taylor series directly from subvolume convolution and small-volume ansatz (Ai:2020ptm#EQ-10, #EQ-11, #ASSUMP-05, #ASSUMP-06, #ASSUMP-07)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-55
+  - T001-60
+  - T001-97
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_149.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CPlimits.tex L1805-1838. T001-97 (lattice_iteratedDeriv, lattice_iteratedDeriv_zero_ne_zero_iff, lattice_taylor_hasSum_besselISer) assumes the differential recurrence g'_d(Omega) = c (g_{d+1}(Omega) + g_{d-1}(Omega)) on all of R as a hypothesis, whereas T001-55 and T001-60 derive g_d(Omega) = I_d(2 f_1(0) Omega) via Fourier generating functions without deriving the differential recurrence directly from convolution and ansatz. (1) Starting from SubvolumeConvolution, absolute slice summability, SmallVolumeAnsatz (with f_0(0) = 1), and SlopeDominated on Omega >= 0 (T001-55), determine the exact conditions under which each g_d is right-differentiable at 0 and differentiable on (0, infinity) (and within [0, infinity) at 0) satisfying the differential recurrence g'_d(Omega) = f_1(0) (g_{d+1}(Omega) + g_{d-1}(Omega)) directly via termwise differentiation of the convolution sum (without invoking the Bessel solution). Test whether SlopeDominated can be weakened or whether non-dominated counterexamples break the recurrence. (2) Repeat the direct recurrence derivation under WeakAnsatz (dropping Omega^2 parity at d = 0 with right derivative c) and under the signed complex ansatz of T001-60, identifying the exact modified differential recurrence. (3) Determine whether the derived recurrence on Omega >= 0 implies smoothness (ContDiffOn R top) and convergence of the Taylor series of T001_97.lattice_taylor_hasSum_besselISer back to g_d(Omega) for all Omega >= 0, and test what changes if g_d is only assumed to satisfy the recurrence without convolution. Useful results: T001_55.SmallVolumeAnsatz, T001_55.SlopeDominated, T001_55.WeakAnsatz, T001_60.bessel_iff, T001_97.lattice_iteratedDeriv, T001_97.lattice_taylor_hasSum_besselISer. Report whatever the calculation gives, including failure on part of the parameter range. State every summability and differentiability hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."

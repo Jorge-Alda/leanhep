@@ -1,0 +1,15 @@
+id: T001-147
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Derive higher-order Hankel asymptotics for Bessel ratios and classify the finite-(x, M) tail-bound boundary (Ai:2020ptm#EQ-16, #LIMIT-04)"
+track: extension
+budget_tier: standard
+estimated_tokens: 18k-35k
+status: open
+github_issue: null
+depends_on:
+  - T001-71
+  - T001-93
+  - T001-98
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_147.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CPlimits.tex L1999-2026. T001-71 proved the second-order fixed-index ratio limit bessel_order_two: x^2 * (I_n(x)/I_0(x) - 1 + n^2/(2x)) -> n^2(n^2-2)/8, and T001-98 proved asymptotic failure of printedBound for M/x -> A > e while leaving an intermediate finite-(x, M) region unclassified between x <= e - 1 and (x+1)(1 - e x/M) >= 6. (1) For every integer n and positive x -> infinity, derive the general order-K Hankel asymptotic expansion of I_n(x)/I_0(x) (and/or I_n(x) normalized by exp(x)/sqrt(2 pi x)), identifying the exact algebraic recurrence for the coefficients c_k(n) and proving an O(x^{-(K+1)}) remainder bound for arbitrary K : N (or explicitly through order K >= 3 with general-K induction). Check whether the ratio coefficients c_k(n) are polynomials in n^2 and compute their explicit leading terms. (2) For real x > 0 and natural M > e x, analyze the crossing between besselTail x M and printedBound x M in the unclassified intermediate region of T001-98 (including fixed x > e - 1 as M varies and fixed ratio M/x = A > e as x varies): determine sharp explicit sufficient conditions for besselTail x M < printedBound x M vs printedBound x M < besselTail x M, and test whether for fixed x > 0 the inequality reverses monotonically in M or only once. Useful results: T001_71.uMoment_identities, T001_71.bessel_order_two, T001_93.debyeRate, T001_98.besselTail, T001_98.printedBound, T001_98.printedBound_lt_tail_of_region, T001_98.tail_lt_printedBound_of_small. Items (1) and (2) are independent, so either can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity, integrability and nonzero-denominator hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."
