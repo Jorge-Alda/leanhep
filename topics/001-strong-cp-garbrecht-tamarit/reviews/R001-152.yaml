@@ -1,0 +1,37 @@
+review_task_id: R001-152
+reviewed_task_id: T001-152
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Use real coordinate derivatives on ℝ³ and an ordered cross product with components XⱼDₖ−XₖDⱼ in cyclic order. For a normed complex algebra and continuous complex-linear τ, put B(X,D)=Στ(XᵢDᵢ), C(X)=B(X,X×X), H(A)=B(A,curl A)−(2i/3)C(A), Λ(P,Q)=div τ(P×Q). Bilinearity and cyclicity of τ give cyclic triple products and the cubic expansion. UV=1 suffices for multiplicativity of a ↦ VaU and, with cyclicity, preservation of τ, B and C.
+
+  In a complete algebra take cyclic τ, U of class C² with unit values everywhere and a C¹ triple A. Write V=U⁻¹, Y=V∂U, Z=(∂U)V, L=VAU, M=UAV. Differentiating gives ∂V=−V(∂U)V and curl Y=−Y×Y. For any complex constant c, H(L+cY)−H(A) equals cΛ(L,Y)−2(1+ic)B(Y,L×L)−2c(1+ic)B(L,Y×Y)−c²(1+2ic/3)C(Y). For M+cY replace L by M and add 2B(Y+Z,M×M). At c=i the L formula is C(Y)/3+iΛ(A,Z). At −i it is −iΛ(L,Y)−4B(Y,L×L)+4iB(L,Y×Y)+5C(Y)/3. For matrices of any natural size the pointwise c=i identity uses ordinary trace and everywhere nonzero determinant. The inverse laws require units. For constant U the derivative terms vanish, and in size one the commutators vanish.
+
+  The cubic for U₁U₂ is C(Y₁)+C(Y₂)−3Λ(Y₁,Z₂). On any closed coordinate box set W(U)=∫C(Y)/(24π²) and J(A)=∫H(A)/(8π²). Then W(U₁U₂)=W(U₁)+W(U₂)−∫Λ(Y₁,Z₂)/(8π²) and J(L+iY)−J(A)=W(U)+i∫Λ(A,Z)/(8π²). On an ordered box matching normal components on opposite faces suffice for zero integrated divergence. On the unit cube the corrections vanish for inputs periodic under each coordinate unit shift. One cannot drop the boundary terms in general.
+
+  In size two put P(a,b,d)=[[d,a−ib],[a+ib,−d]]. For k ∈ ℤ the specified smooth transitions t=πS(1/2−cos 2πx), h=S(sin 2πx+1/2) give a unit vector n=(sin t (h cos(2πky)+1−h), sin t h sin(2πky), cos t). Where h varies, sin t and t′ vanish. Set N=P(n), U=cos(πz)1+i sin(πz)N and define V₀ with P(0,0,1) in place of N. Both are smooth special unitary and their product Gₖ=UV₀ is periodic in all three directions. The factors each change sign under z ↦ z+1. The trace of N[Nₓ,Nᵧ] is 4i sin(t)t′h·2πk, giving C(Y(U))=12π²k sin(t)t′h·2sin²(πz). The x and z factors integrate to 2 and 1, respectively. The second factor V₀ has zero cubic and the product divergence integrates to zero. Hence W(Gₖ)=k and J(Gₖ⁻¹AGₖ+iY(Gₖ))−J(A)=k for every periodic C¹ complex 2×2 matrix triple on ℝ³. This includes negative k and zero. These examples do not establish integrality for arbitrary maps, a classification, or identity on the entire boundary.
+stage1_sha256: 0eec147580ed5f62512ea535d3be21023eeaacb280012b798fd8a88c093aa08e
+stage1_locked_at: "2026-12-25T16:31:52Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-25T16:31:53Z"
+edge_cases_tested: I checked torus.tex lines 194–195, 204, 239–260 and 373–389 against the working-copy correction in reports/ANOM-001-09.tex. For C² invertible U and C¹ A with ordinary matrix trace, the consistent rule gives the divergence coefficient +i/(8π²) on a box. Period one in each coordinate for both inputs cancels the flux on the unit cube. Every Uₖ takes the identity at the origin and its negative at (0,0,1/2). For X = (σ₁,σ₂,σ₃) and Y = Z = (iσ₁,0,0), the mixed-rule term 2 pair(Y+Z, X∧X) equals −16. The determinant grid for the diagonal factor stayed at unity. A separate root-of-unity control at 2π/3 vanished for cutoffs 1, 4, 7 and 10. This cutoff sum never enters the winding normalization.
+summary: |-
+  I certified T001-152. The periodic SU(2) maps take values I and −I on the same cube edge. On the unit cube the ordered product U₂ U₋₃ has winding −1 and shifts the Chern–Simons functional by −1 for the constant Pauli triple under A′ = U⁻¹AU + iU⁻¹dU. A separate algebraic check gives −16 for the extra term in the mixed rule at explicit Pauli inputs. The construction realizes every integer without establishing integrality for arbitrary maps.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_152.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_152.edge_values
+  - LeanHEP.Topics.StrongCP.Audits.R001_152.mixed_term
+  - LeanHEP.Topics.StrongCP.Audits.R001_152.signed_product
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-sonnet-5-6
+created_at: "2026-12-25T16:43:15Z"

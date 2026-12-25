@@ -4,7 +4,7 @@ title: "Cure stale statuses, notes, and missing Lean links across Ai:2020ptm, Ai
 track: literature
 budget_tier: micro
 estimated_tokens: 8k-15k
-status: pending_review
+status: needs_fix
 github_issue: 760
 depends_on:
   - T001-25
@@ -28,3 +28,5 @@ target_files:
   - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
   - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2025quf/claims.yaml
 instructions: "Bookkeeping only. Do not modify Lean code. Audit each candidate item against its source LaTeX and the cited Lean theorems, add or remove lean_refs only where verified, refresh stale notes with exact hypothesis/convention differences, and set formalization_status strictly by the Status Honesty Rule in skills/lean-formalization/SKILL.md. Candidates: (1) Ai:2020ptm#EQ-35 (CPlimits.tex L2351-2421): compare T001-94 / F001-94 (projector_properties, biorth_resolution, jordan_defect_at_degenerate) against the full 4x4 matrix claim and determine whether partially_proved is stale (e.g. extended or audited). (2) Ai:2020ptm#EQ-30 (L1663-1678): check whether T001-96, T001-99, T001-116, T001-132, and T001-140 now cover the complete static vacuum parametrization, stationarity, N_f=2/3 solutions, and linearization error, comparing with Ai:2025quf#EQ-06. (3) Ai:2020ptm#EQ-31 (L1683-1693): reassess status after T001-104 alongside Ai:2025quf#EQ-07 and #EQ-08. (4) Ai:2024cnp#EQ-15 (cpconservation.tex L657-659): check T001-42, T001-55, T001-60, and T001-70 (bessel_iff, phase_form_iff, expBessel_iff) against the stale note saying Bessel solution and uniqueness remain outside the proof. (5) Ai:2025quf#EQ-09 (clearingcomment.tex L232-241): check T001-25 (AuxiliaryPhase.invariant_iff, stationary_matches) against the stale note saying the L225 Lagrangian and L249 matching are unformalized. (6) Ai:2024cnp#EQ-07 (cpconservation.tex L545-553): compare T001-102 volume-first correlator and odd-root-of-unity theorems and record argument/convention differences. (7) Ai:2020ptm#EQ-06 (CPlimits.tex L1385-1393): link T001_102.hasSum_sectorZ for complex argument and record the remaining N_f sign convention difference. (8) Ai:2020ptm#EQ-16 (CPlimits.tex L1999-2026): link T001_71.bessel_order_two for the O(1/Omega_2^2) remainder and update the stale note. (9) Ai:2025quf#CLAIM-01 (clearingcomment.tex L214): refresh the note to reflect T001-47's derivation of the chiral-pair rule and T001-116/134/142's bounds on the (C1) approximation. (10) Ai:2020ptm#EQ-29 / #CLAIM-04 maintenance: remove or reconcile the stale rfl link T001_126.guarded_eq flagged in BACKLOG.md."
+fix_tasks:
+  - F001-146
