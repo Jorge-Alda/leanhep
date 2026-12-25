@@ -1,0 +1,29 @@
+{
+  "id": "20261225T211600Z_arossia94_R-F001-146_27621d",
+  "task_id": "R-F001-146",
+  "reviewed_task_id": "F001-146",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-146] I certify the literature fix F001-146. Lean resolves all 78 distinct declarations in the checked records and original link set in their stated modules, including the 15 links introduced by T001-146. Their kernel dependencies use only the permitted standard axioms. The fixed-order Bessel expansion has the stated second coefficient. The bound for a growing order window uses a separate theorem. The small-volume characterization uses convolution, symmetry, normalization, right differentiability, slice summability, and a common summable bound. The sector-indexed phase preserves convolution. For a positive number of flavours on real phase lifts, the auxiliary-field sign determines covariance under all common rotations at all field values, and a common rotation can set the sum of mass phases to zero while individual phases remain nonzero. All four equations retain partial status and the volume ansatz remains an explicit hypothesis.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-146.yaml"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 792,
+  "created_at": "2026-12-25T21:16:00Z",
+  "prose_check": {
+    "status": "not_required"
+  }
+}
