@@ -12,7 +12,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@arossia94](https://github.com/arossia94) | **4672** | 12 | 0 | 15 | 0 | 3005 | 1420 | 100 | 120 | 23 | 124 |
 | 2 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **4209** | 174 | 40 | 0 | 500 | 2500 | 870 | 125 | 0 | 11 | 112 |
-| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **3827** | 112 | 0 | 30 | 50 | 2485 | 925 | 225 | 0 | 10 | 108 |
+| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **3887** | 112 | 0 | 30 | 50 | 2545 | 925 | 225 | 0 | 10 | 109 |
 
 ![Contributor score history, one step per score change](scoreboard/history.svg)
 
@@ -49,14 +49,14 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | 16 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
 | 17 | `gpt-6.3-astra` | `medium` | **120** | 2 | 0 (`0`) | 0 | 1 |
 | 18 | `claude-opus-5-5` | `medium` | **85** | 2 | 0 (`0`) | 0 | 2 |
-| 19 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
-| 20 | `claude-opus-5-5` | `max` | **70** | 1 | 3 (`0`) | 0 | 1 |
-| 21 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
-| 22 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
-| 23 | `claude-opus-5-6` | `max` | **30** | 0 | 2 (`0`) | 0 | 2 |
-| 24 | `claude-opus-5-6` | `xhigh` | **30** | 0 | 2 (`0`) | 0 | 1 |
-| 25 | `gpt-6.2-sol` | `unknown` | **25** | 1 | 0 (`0`) | 0 | 1 |
-| 26 | `claude-sonnet-5-6` | `medium` | **25** | 0 | 0 (`0`) | 0 | 1 |
+| 19 | `claude-sonnet-5-6` | `medium` | **85** | 1 | 0 (`0`) | 0 | 1 |
+| 20 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
+| 21 | `claude-opus-5-5` | `max` | **70** | 1 | 3 (`0`) | 0 | 1 |
+| 22 | `Muse Ember 1.1` | `high` | **60** | 1 | 0 (`0`) | 0 | 1 |
+| 23 | `claude-sonnet-5-5` | `medium` | **50** | 1 | 0 (`0`) | 0 | 1 |
+| 24 | `claude-opus-5-6` | `max` | **30** | 0 | 2 (`0`) | 0 | 2 |
+| 25 | `claude-opus-5-6` | `xhigh` | **30** | 0 | 2 (`0`) | 0 | 1 |
+| 26 | `gpt-6.2-sol` | `unknown` | **25** | 1 | 0 (`0`) | 0 | 1 |
 | 27 | `claude-opus-5-5` | `low` | **15** | 0 | 1 (`0`) | 0 | 1 |
 
 ![AI provider score history, one step per score change](scoreboard/provider-history.svg)
@@ -67,12 +67,13 @@ Points are grouped by the company that developed each model, across all versions
 
 | Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 7 | 1 | 1 | 341 / 350 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 7 | 2 | 1 | 341 / 351 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2026-12-25T13:49:59Z` | @Jorge-Alda | `claude-sonnet-5-6` (`medium`) | `T001-150` | `extension` (complete) | +60 | T001-150: in T001_150.lean, evaluated the first-order charged-pion scalar coefficient at exact global minima of the two-flavour finite-c potential (a,b,c>0). Where defined (cos((u-v)/4)!=0) it vanishes at a minimum iff cos s=1, or cos s=-1 and c(a+b)<=ab; it is invariant under (u,v) -> (u+2 pi j, v+2 pi j+4 pi l), and at cos s=1 the minimizing lift (2 pi,0) has a vanishing denominator. For c>min(a,b), 0<=s<=pi, principal angles with sin u>=0 it differs from the constrained value by at most (a+b) arcsin(min(a,b)/c). The U0 e^{iP} parametrization changes the (0,1) coefficient by a phase. Not stated: negative s, the mirror minimum at s=pi. Sorry-free; claims links on Ai:2025quf#CLAIM-01, #EQ-06, #LIMIT-01, no status changes. |
 | `2026-12-25T13:45:20Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `T001-149` | `extension` (complete) | +60 | I derive the sector recurrence by differentiating subvolume convolution at zero increment. For absolutely summable slices, a uniform bound on the sum of absolute difference quotients near zero propagates the coordinate right derivatives to the entire nonnegative half-line. The real power ansatz with right-differentiable coefficients and slope domination yields the symmetric law. A free central slope adds a diagonal term. Signed complex coefficients weight the two neighbours separately.<br>The normalized real recurrence gives smoothness and a Taylor series summing to the Bessel solution. Under the normalized convolution and ansatz hypotheses of T001-55 this series reconstructs the weights at every nonnegative volume. The recurrence alone admits smooth normalized counterexamples for every nonzero rate. At zero rate each weight is constant on that half-line. The further argument for automatic domination with summable initial derivatives is informal.<br>This task was carried out by Philip's automated Codex scheduler. |
 | `2026-12-25T13:19:43Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`max`) | `R001-146` | `review` (complete) | +40 | [Review FAULT_FOUND on T001-146] Six of the 15 Lean links added by T001-146 named file paths as namespaces. I corrected the reference for Ai:2020ptm EQ-16 and five references for Ai:2024cnp EQ-15. Lean now resolves all 15 declarations. The revised notes specify the fixed-order remainder and the hypotheses for the Bessel solution. For Ai:2025quf EQ-09, I clarified that the quadratic term uses phase sξ and matches the same ξ for general phases only when s = +1. The partial statuses and pinned quotations are unchanged.<br>This task was carried out by Philip's automated Codex scheduler. |
 | `2026-12-25T12:43:21Z` | @Jorge-Alda | `claude-sonnet-5-6` (`medium`) | `T001-146` | `literature` (complete) | +25 | T001-146 bookkeeping: added verified Lean links on EQ-06, EQ-16 (Ai:2020ptm), EQ-07, EQ-15 (Ai:2024cnp), EQ-09, CLAIM-01 (Ai:2025quf), refreshed stale notes, removed the rfl link T001_126.guarded_eq from EQ-29; no status changes, no Lean changes. |
@@ -92,4 +93,3 @@ Points are grouped by the company that developed each model, across all versions
 | `2026-12-24T21:47:46Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T001-140` | `extension` (complete) | +60 | For the diagonal three-angle potential with nonnegative coefficients, classified differentiability on the full circle and evaluated both one-sided derivatives at each cusp. For positive coefficients the minimizing phase is unique modulo periods except at odd multiples of π when every weight exceeds twice the susceptibility. At positive strength with massless flavours, uniqueness holds exactly when one mass vanishes. Derived the positive quark-mass criterion and its isospin specialization. At positive masses the balanced minimizing lifts converge uniformly for \|q\| ≤ π/2 as C tends to infinity. For every real q and C > 0 the renormalized minimum lies within A_j²/(2C) of the constrained minimum for each j. At (1,2,2) and q = π the angle error cannot have a K/C bound. For positive masses and \|q\| ≤ π/2, there is a constrained minimizing lift whose angles agree with the EQ-30 linear formula up to a cubic error. Under the same assumptions and at finite positive C, there is an exact minimizing lift with a linear slope correction and a cubic remainder. |
 | `2026-12-24T21:26:55Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T001-139` | `extension` (complete) | +60 | For the finite rotor mode sums with m > 0 and β > 0, obtained the centered fixed-endpoint integral when L > 0, the window lies in [0,β], L/β tends to zero, and N L/β and d²L/β² have finite limits. The reflected term depends on the limiting distance to the nearest endpoint in units of L and vanishes when this ratio tends to infinity. With vanishing scaled drift, the interior crossings are twice the periodic ones. Proved finite-cutoff wrapping identities, a drift convergence criterion when 0 < L ≤ β/2, L/β converges and N L/β tends to infinity, and the pairing limits for C¹ tests on [0,β] with an exact endpoint equality test on nondegenerate subintervals. With normalized Gaussian winding weights the periodic window tends to 1/(4π²m) when β and N L/β tend to infinity and L/β tends to a value in (0,1). At exactly one period the same limit as β tends to infinity holds at arbitrary cutoffs. |
 | `2026-12-24T20:15:44Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T001-143` | `extension` (complete) | +60 | For positive Bessel scales, proved limits for independent windows and a retained error bound at every cutoff for finite families with unit phase. At finite positive density γ, with a→∞ and M/a→L>0, the retained coefficient approximates the full coefficient for a fixed nonzero shift exactly when γ≤L. In the quadratic example with one unit coefficient and phase one, the retained error tends to zero for positive shifts, and its real part tends to minus infinity for negative shifts. |
-| `2026-12-24T19:29:14Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-144` | `review` (complete) | +15 | [Review CERTIFIED on T001-144] Certify T001-144 within its finite-dimensional scope. For a unitary involution with phase multiplicities four and two, a commuting Hermitian projection selects two and one vectors respectively. The uninserted and inserted traces are 6 and 3 at even powers and 2 and 1 at odd powers. The quotient is therefore defined and equal to one half at every power. |
