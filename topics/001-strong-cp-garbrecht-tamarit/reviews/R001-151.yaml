@@ -1,0 +1,36 @@
+review_task_id: R001-151
+reviewed_task_id: T001-151
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Blind reading by a context-isolated subagent (anonymized code only). Notation: f1(true,z) = -cos z, f1(false,z) = z^2/2; V(t,x) = -sum A_i cos x_i + C f1(t - sum x); W(t) = inf_x V; L = (f^2/4) sum v^2 + sum f^2 B m_i cos(alpha_i+phi_i) + D q^2 + s q sum(phi) - xi q; F = (1/C + sum 1/A_j)^-1.
+  No structure fields or axioms; unseen upstream lemmas carry the cos-case differentiability criterion.
+  L: dL/dq = 2Dq + s sum(phi) - xi; for D != 0 the stationary q is (xi - s sum(phi))/(2D). For f,N,a > 0, s^2 = 1, D = N/(a f^2), L at that q equals kinetic minus the quadratic V at A_i = f^2 B m_i, C = a f^2/(2N). 2|l|f^4 = a f^2/(2N) iff |l| = a/(4 N f^2). Under alpha->alpha-2r, phi->phi+2r, theta->theta+2nr with xi = theta or -sum(alpha), L changes by 2nrq(s-1); for n > 0 invariance for all r,q iff s = 1. -sum(alpha) + sum(alpha) = 0 is definitional.
+  Derivatives of V along a line; any global minimiser obeys A_i sin x_i = C f2(t - sum x). One normalised equal-component vector has Hessian quadratic form 2Bm + n a/N at zero for equal masses (no spectrum claim). A_i + nC is independent of i iff all A_i are equal.
+  For n >= 1 and (cos case or C >= 0) the infimum W is attained and 2pi-periodic (cos case periodic in t; quadratic case V is periodic only if C = 0); W constant if C = 0 or some A_i = 0.
+  For all A_i > 0, C >= 0: global minimisers tend to 0 mod 2pi as t->0, a differentiable local branch exists, W'(0) = 0 and W''(0) = C/(1 + C sum 1/A_j).
+  W(2pi - t) = W(t) for C >= 0. For n = 3, A_i > 0, C > 0: quadratic W is differentiable at pi iff some A_i <= 2F (boundary included); cos W is differentiable at pi iff C <= 2F or the quadratic one is. Non-differentiability is a downward symmetric kink. Witness A = (1,1,1), C = 1/4: cos W differentiable at pi, quadratic W not.
+  Degenerate cases: quadratic W with C < 0 is junk zero; n = 0 breaks periodicity and the iff for s; C = 0 or A_i = 0 gives constant W. Weak points: the Hessian statement is a single quadratic form, the stationary-q statement is no min/max claim, criteria only for n = 3 at t = pi, no kink size.
+stage1_sha256: c353b7584b460812e812aeff4a236c788f682473ea7610fbb7b8d071aa873dfc
+stage1_locked_at: "2026-12-25T17:30:26Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-25T17:30:28Z"
+edge_cases_tested: "Degenerate inputs: n = 0 (the s = +1 equivalence needs n >= 1; the pi criteria are stated for three flavours only), C < 0 with n >= 1 (quadratic infimum is the default 0, proved in the witness), C = 0 and A_i = 0 (constant energy), D = 0 excluded in stationary_q, s = -1 (change -4 n r q), negative f, N or a excluded in elimination. Checked equality A_i = 2 chi falls on the differentiable side. Compared the EQ-12 proposed L249 rewording with the paper source at L222-249. No quotient needed the grid fuzzer: for A_i > 0 and C >= 0 the denominator 1 + C sum 1/A_i is positive."
+summary: "I certify T001-151. In the statements I compared (invariance, elimination of q, curvature at zero target, periodicity and the thresholds at pi), the claim records Ai:2025quf ASSUMP-03, EQ-09, EQ-10 and EQ-12 keep the Lean hypotheses; EQ-09, EQ-10 and EQ-12 are partially_proved and ASSUMP-03 is encoded_as_hypothesis. Lean's equal_mode says only that A_i + n C is independent of i exactly for equal A_i; the witness eigen_link adds that at alignment the derivative of the i-th gradient component along the common direction is A_i + n C, for both potentials. For A = (1,1,1), C = 1/4 the witness gives second derivative 1/7 at zero for the cosine minimum and a kink with nonzero slopes at pi for the quadratic minimum. For n >= 1 and C < 0 the quadratic infimum is Lean's default value 0. Disclosure: before Stage 1 this session had read parts of T001-151 (its summary, the EQ-09 notes and some theorem signatures) and had drafted the wording of the EQ-09 note now in claims.yaml. The Stage-1 back-translation came from a context-isolated subagent given only the anonymized code."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_151.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_151.eigen_link
+  - LeanHEP.Topics.StrongCP.Audits.R001_151.curvature_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_151.kink_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_151.negative_strength_junk
+reviewer:
+  github: Jorge-Alda
+  model: claude-sonnet-5-6
+  reasoning_effort: medium
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-25T17:38:23Z"
