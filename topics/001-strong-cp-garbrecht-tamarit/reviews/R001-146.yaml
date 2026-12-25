@@ -1,0 +1,36 @@
+review_task_id: R001-146
+reviewed_task_id: T001-146
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: other
+blind_backtranslation: |-
+  The excerpts supply a factorized weight, an averaged insertion, a choice of boundary conditions and a prescription for limits. For d=n−j and s=(−1)^p the weight sums at fixed d to s^d exp(id(a+b)) I_d(2zV), since n+j and d have the same parity. The free sum is exp(2szV cos(a+b)). With one power of j or n the Bessel index shifts by +1 or −1 respectively. At p=1, z=ir, the freely summed linear insertion has coefficient −ir times the phases exp(∓ib). Real positive r and fixed d give E[n]/V=r I_{d−1}/I_d and relative deviation asymptotic to 1/√(2rV), including d=0. At a+b=(1−s)π/2 the free second moment of d divided by V is 2r for z=r. The fixed-d quantity d²/V tends to zero.
+
+  Taking volume first at fixed symmetric cutoff only permits cancellation of a common leading phase sum when it is nonzero. The phase exp(2πi/3) cancels at N=3k+1. At N=1 the residual denominator I₀−I₁ is asymptotic to I₀/(4rV) on the positive ray. Imaginary arguments lie outside the quoted open sector of the single exponential asymptotic. Differentiating the weight with respect to a nonzero complex variable and its independent partner produces opposite d/(2m) signs on a local log branch. For the two-cutoff quotient the order is outer volume, total cutoff, local cutoff. The local weights acquire the inverse phase. This needs denominator control and tail bounds, with the largest index displacement |d|+M on |j|≤M.
+
+  Convolution and a normalized small-argument expansion give delta initial data. With sufficient regularity and control of the differentiated sum, the generator shifts by ±1 with coefficient c=f₁(0). Its nth power at zero gives c^n binomial(n,(n+d)/2) on admissible indices and zero elsewhere. Recovering a function from the series requires justification. A factor exp(kt) adds a diagonal term if the zero-index slope is allowed.
+
+  Conjugate nonzero pairs contribute u²+v²+|l|² for imaginary l. Unpaired zero modes retain phases. Squaring a first-order matrix operator retains derivative commutators in general. Analytic continuation, completeness and inverse eigenvalue sums require domain, convergence and nonzero-mode conditions. With P=−ig∂ and U=exp(−itW), UPU⁻¹=P+tgW′. A character exp(−int) cancels under W↦W−n. In (P−(b−a)C)² the positive tC shift corresponds to a=b+t. A determinant cosine of strength 2Lf⁴ gives stationarity f²Bm_i sin x_i=2Lf⁴ sin(v−Σx_i). For three massless equal shifts √(2/3)z/f with canonical kinetic term and positive L the curvature at alignment is 12Lf². A constrained two-angle solution degenerates for equal positive masses at v=π.
+
+  Vanishing of d/T for fixed d alone gives no interchange of an infinite sum and a limit. For T,m>0 and displacement h, a length-T centered integral cancels the contact and constant terms, leaving h²/(4π²T). With h=π/2+2πd and d=1 this is 25/(16T). The window [1,2] misses the contact term and gives (−1/(mT)+h²/T²)/(4π²). The full integral can have a nonzero limit if d grows like √T.
+stage1_sha256: 4668f369311646fb28a9011259dc24498d0f3892e3b7a04095ac46a87481b351
+stage1_locked_at: "2026-12-25T13:08:00Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-25T13:08:01Z"
+edge_cases_tested: "Lean rejected all six original names. I checked the 15 replacement or retained names with #check and #print axioms. For EQ-16 at n = 2 the scaled second-order limit is 1. In cpconservation.tex L658, setting θ + α = π/2 and Δn = Ω = 0 gives i on the left of the convolution law and −1 on the right. The indexed phase in L650 gives 1 on both sides. See reports/R001-30.tex for L657–660. At w = exp(2πi/3) the leading cutoff sum vanishes at N = 1, 4, 7, 10 on the grid through 12. At N = 1 the Bessel denominator is I₀ − I₁, so the phase cancellation alone does not determine the ratio. In clearingcomment.tex L225 take N_c = a = fπ = 1 and P = ξ = 1. Eliminating q gives static potential 1 for the printed sign and 0 for the covariant sign. The working-copy correction is in reports/ANOM-001-05.tex. I also checked the removed reflexive link, the distinction between a replacement eigenbasis and the printed spinors, and the finite-coupling and small-angle restrictions."
+summary: |-
+  Six of the 15 Lean links added by T001-146 named file paths as namespaces. I corrected the reference for Ai:2020ptm EQ-16 and five references for Ai:2024cnp EQ-15. Lean now resolves all 15 declarations. The revised notes specify the fixed-order remainder and the hypotheses for the Bessel solution. For Ai:2025quf EQ-09, I clarified that the quadratic term uses phase sξ and matches the same ξ for general phases only when s = +1. The partial statuses and pinned quotations are unchanged.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-sonnet-5-6
+created_at: "2026-12-25T13:19:43Z"
