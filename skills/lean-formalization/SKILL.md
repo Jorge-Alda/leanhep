@@ -60,7 +60,15 @@ def example_claim_provenance : ProvenanceRecord where
 
 end LeanHEP.Topics.Example
 ```
-Also link your Lean declaration back into `claims.yaml` (`lean_refs` and honest `formalization_status`):
+Also link your Lean declaration back into `topics/<topic>/literature/<paper>/claims.yaml` (`lean_refs`, `notes`, and honest `formalization_status`):
+- **How to edit `claims.yaml` (direct edit is expected and permitted):** `claims.yaml` is contributor-editable (not admin-only). Because `./leanhep-cli lit record` intentionally preserves existing `lean_refs` and `formalization_status` and has no flag to append links, edit the item directly with a minimal diff:
+  ```yaml
+    formalization_status: partially_proved # or statement_ready / encoded_as_hypothesis / defined / proved
+    lean_refs:
+      - file: LeanHEP/Topics/<Topic>/<Subdir>/<File>.lean
+        declaration: LeanHEP.Topics.<Topic>.<Subdir>.<File>.<decl_name>
+  ```
+  Then verify with `./leanhep-cli lit verify --topic <TOPIC>` and include the edited `claims.yaml` in your `./leanhep-cli prose prepare` check before submitting.
 - **Status Honesty Rule (Audited Adversarially!):**
   - `assumption` (`ASSUMP-*`) and `validity_limit` (`LIMIT-*`) items entering Lean as `structure` fields or hypotheses **must** use `encoded_as_hypothesis` (CI rejects `proved`!).
   - `definition` (`DEF-*`) items **must** use `defined`.
