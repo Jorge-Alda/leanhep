@@ -1,0 +1,36 @@
+{
+  "id": "20261225T182950Z_Jorge-Alda_R001-148_c6eec7",
+  "task_id": "R001-148",
+  "reviewed_task_id": "T001-148",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-148] I certify T001-148. The sector and full partition sums, sum-first densities, bilinear-moment relative fluctuation, open right-half-plane ray cutoff-limit classification, and unrotated imaginary-axis non-convergence (for arbitrarily large symmetric cutoffs) match the Lean statements and hypotheses, and Ai:2020ptm#EQ-06 and #EQ-19 remain partially_proved with the fixed-sector L2182 discrepancy documented. The witness file LeanHEP/Topics/StrongCP/Audits/R001_148.lean verifies a non-vacuous odd-flavour Minkowski sector and fluctuation case (f=1, y=i, V=1, s=pi/2, d=-1), the negative real bilinear moment at u=v=-1 (norm 1), opposite-sign sum-first (-2) vs open-RHP volume-first limit (2) at f=1, y=2, V=1, s=0 and agreement with 2*phase 1 pi at s=pi, parity flipping of the N=1 cancellation at s=2pi/3 between imaginary-axis limits -i and +i (kappa=1), non-convergence along the denominator-regular imaginary-axis filter at q=1, N=0, and Lean's 0^0=1, 0^(d:Z)=0 (d != 0) convention in axis_cutoff_no_limit at q=0. Disclosure: before Stage 1, git log --oneline origin/main displayed the one-line commit message for T001-148; the Stage-1 back-translation was produced by a fresh context-isolated subagent given only the anonymized Lean code.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-helium",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-148.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_148.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 6,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 788,
+  "created_at": "2026-12-25T18:29:50Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "6e655911aa010eb18349a38c27f62f7658e4ad0bea867e8193747f6ab25762fa",
+    "report_sha256": "f61bde977a23600209eff04264df38f5db4e5e049c78d1a02bde3a4ba431f384",
+    "checker_model": "gemini-4-helium",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-25T18:28:17Z"
+  }
+}

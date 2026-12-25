@@ -1,0 +1,30 @@
+review_task_id: R001-148
+reviewed_task_id: T001-148
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "BlindModule_1.lean (relying on external UpstreamThm_2–9 and UpstreamThm_11–27, no sorry or local axiom) studies the bivariate complex series Fn_1 u v p = (u^p.1/p.1!)(v^p.2/p.2!), its normalized sums Fn_3–Fn_6 (u, v, u−v), its holomorphic bilinear second central moment Fn_7 u v = u (not real/modulus-squared variance), and Fn_8 u v = (Fn_7 u v)^(1/2)/Fn_4 u v = u^(-1/2) (principal complex cpow; ‖Fn_8 u v‖ = 1/√‖u‖ for u ≠ 0), specialized via Fn_9 f s = (-1)^f e^{is} and u = yV·Fn_9 f s, v = yV·(Fn_9 f s)⁻¹ to Fn_10 and Fn_15 (Thm_1–29, 48–53). Grouping Fn_10 by d = p.1 − p.2 gives convergent k-sums (UpstreamFn_8), truncated sums Fn_11/Fn_12 equal to UpstreamFn_20 sums, and fixed-d ratios y·UpstreamFn_8(d−1)/UpstreamFn_8(d) (Thm_30–33). For fixed V ≠ 0, N → ∞ yields y·Fn_9 f s (Thm_35). On any fixed open-RHP ray 2yV = ρ e^{iφ} with |φ| < π/2 and q ≠ 0 (Thm_36–38, excluding ε = 0, π), ρ → ∞ at fixed N yields Fn_14 y q N (y if UpstreamFn_9 N q ≠ 0, else y(1 − 2(1−q)/(1+q))), whose N → ∞ limit (y ≠ 0) exists iff ∀ N, UpstreamFn_9 N q ≠ 0, equals y, and matches y·q iff q = 1 (Thm_39–41); fixed-d ratios tend to y (Thm_42), and for real κ, V > 0 the finite-V ratio UpstreamFn_15 d (κV)/V = κ/UpstreamFn_27 d (κV) tends to κ while never equaling κ·q for ‖q‖ = 1 (Thm_43–47). On the exact imaginary axis 2yV = ix (x → +∞), UpstreamFn_20 N q (−1)(ix)/UpstreamFn_20 N q 0 (ix) converges to 1 if UpstreamFn_9 N q ≠ 0 = UpstreamFn_9 N (−q), to −1 if UpstreamFn_9 N q = 0 ≠ UpstreamFn_9 N (−q) (±iκ after multiplying by iκ, κ > 0, never matching iκq), and fails to converge along atTop ⊓ 𝓟 {denom ≠ 0} whenever both UpstreamFn_9 N (±q) ≠ 0, which holds for infinitely many N (∃ᶠ, not ∀ᶠ) for every q ≠ 0 (Thm_54–66; Thm_55–58 omit q ≠ 0 and hold at q = 0 via Lean's 0^0 = 1, 0^(d:ℤ) = 0, while Thm_60–61 are vacuous at q ∈ {0, ±1})."
+stage1_sha256: 726d6bca7cd20d666675cac32b000da7a3121ff39cfcce9173a770bd7a10c5ee
+stage1_locked_at: "2026-12-25T18:14:13Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-25T18:14:18Z"
+edge_cases_tested: "Verified odd/even flavour parity shifts (f=0,1), roots of unity (s=2pi/3 at N=1 via audit fuzz on dirichletSum and Lean witness third_root_parity_flip_at_cutoff_one), q=0 (Lean 0^0=1, 0^d=0 for d!=0 in axis_shiftSum_error, axis_sample, axis_limit_at_phase, and axis_cutoff_no_limit — witnessed by axis_q_zero_convention; axis_cutoff_one/axis_cutoff_neg_one also omit q!=0 but their zero-sum hypotheses are unsatisfiable at q=0), q=1 and q=-1 (f=1 at s=0 and s=pi; q=1, N=0 along regularCutoffAxis 0 1), bilinear complex variance negativity at u=v=-1 with norm 1, non-vacuity of regularCutoffAxis (implied by non-existence of limits in axis_q_zero_convention and imaginary_axis_q_one_cutoff_zero), EQ-06/EQ-19 partially_proved status honesty, and kernel axioms ([propext, Classical.choice, Quot.sound] on all six witness theorems)."
+summary: "I certify T001-148. The sector and full partition sums, sum-first densities, bilinear-moment relative fluctuation, open right-half-plane ray cutoff-limit classification, and unrotated imaginary-axis non-convergence (for arbitrarily large symmetric cutoffs) match the Lean statements and hypotheses, and Ai:2020ptm#EQ-06 and #EQ-19 remain partially_proved with the fixed-sector L2182 discrepancy documented. The witness file LeanHEP/Topics/StrongCP/Audits/R001_148.lean verifies a non-vacuous odd-flavour Minkowski sector and fluctuation case (f=1, y=i, V=1, s=pi/2, d=-1), the negative real bilinear moment at u=v=-1 (norm 1), opposite-sign sum-first (-2) vs open-RHP volume-first limit (2) at f=1, y=2, V=1, s=0 and agreement with 2*phase 1 pi at s=pi, parity flipping of the N=1 cancellation at s=2pi/3 between imaginary-axis limits -i and +i (kappa=1), non-convergence along the denominator-regular imaginary-axis filter at q=1, N=0, and Lean's 0^0=1, 0^(d:Z)=0 (d != 0) convention in axis_cutoff_no_limit at q=0. Disclosure: before Stage 1, git log --oneline origin/main displayed the one-line commit message for T001-148; the Stage-1 back-translation was produced by a fresh context-isolated subagent given only the anonymized Lean code."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_148.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_148.nonvacuous_odd_flavour_sector_and_fluctuation
+  - LeanHEP.Topics.StrongCP.Audits.R001_148.bilinear_moment_negative_real
+  - LeanHEP.Topics.StrongCP.Audits.R001_148.odd_flavour_order_comparison
+  - LeanHEP.Topics.StrongCP.Audits.R001_148.third_root_parity_flip_at_cutoff_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_148.axis_q_zero_convention
+  - LeanHEP.Topics.StrongCP.Audits.R001_148.imaginary_axis_q_one_cutoff_zero
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-helium
+  reasoning_effort: high
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-25T18:29:50Z"
