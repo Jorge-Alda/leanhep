@@ -1,0 +1,36 @@
+{
+  "id": "20261225T193230Z_philip-soerensen-physics_F001-146_6202ad",
+  "task_id": "F001-146",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "literature",
+  "status": "complete",
+  "summary": "R001-146 already repaired six Lean names in PR #769. I checked the defining modules and axioms of 78 declarations, including all 15 links from T001-146.\n\nFor Ai:2020ptm EQ-16 I linked the first two ratio coefficients and separated the fixed-order expansion from the bound for a growing window. For Ai:2024cnp ASSUMP-06 and EQ-15 I corrected the cross-paper reference, gave an example showing why sectorwise analyticity alone cannot supply the summable bound, and supplied working-copy LaTeX for line 656 to accompany the indexed phase at lines 657–660. For Ai:2025quf EQ-09 and EQ-10 I traced the sign through elimination of the auxiliary field and clarified what the common rotation does to the sum of the mass phases.\n\nThe pinned text and statuses are unchanged. The results leave the microscopic choice of phase open.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2025quf/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 0,
+    "literature_items_extracted": 109,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 776,
+  "created_at": "2026-12-25T19:32:30Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "df8db479246977286ada0d3a79549483331e7f80644f436600a7f02f5d4ce43c",
+    "report_sha256": "56d68e77ece3b890a90b7412c8acbc56400e575cda2b65df6c0bdf86053f22e8",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-25T19:27:38Z"
+  }
+}
