@@ -1,0 +1,38 @@
+review_task_id: R001-150
+reviewed_task_id: T001-150
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For real a,b,c,s let M be global minimality of −a cos u − b cos v − c cos(s−u−v) over ℝ². Write D = cos((u−v)/4) and F = −[a sin((3u+v)/4) + b sin((u+3v)/4)]/(2D). F is odd under simultaneous negation and unchanged by adding (2πj,2πj+4πl) for integers j,l. If a sin u = b sin v and D ≠ 0, then 2(1+cos((u−v)/2)) is nonzero and multiplying F by it gives −[(a+b)sin((u+v)/2)+2a sin u]. For positive a,b this vanishes exactly for sin u = 0 and u−v ∈ 4πℤ.
+
+  For a,b,c > 0 any minimizer has cos u = cos v = 1 exactly when cos s = 1 or both cos s = −1 and c(a+b) ≤ ab. At any minimum with D ≠ 0 this is also exactly the condition for F = 0, equivalently for vanishing on all such minima. A nonsingular minimum exists even for arbitrary real coefficients. For nonnegative coefficients and cos s = 1, (2π,0) is a singular minimum. With positive coefficients, s = π and ab ≤ c(b−a), (π,0) minimizes and F = −(a+b)/2.
+
+  Let R(t) = √(a²+b²+2ab cos t), with R² = (a+b)² cos²(t/2)+(a−b)² sin²(t/2). For b ≥ 0 this is b-Lipschitz. For positive a,b and |t| ≤ π, J(t) = −sin(t/2)[(a+b)²+4ab cos²(t/2)]/[2(a+b+R(t)cos(t/2))] has positive denominator, absolute value at most (a+b)/2 and Lipschitz constant a+b. This includes a=b at |t|=π. J(π) = −(a+b)/2. For sin(t/2) ≠ 0 it also equals −(a+b−R(t)cos(t/2))/(2 sin(t/2)). If u+v=t, a sin u=b sin v, a cos u+b cos v=R(t) and D ≠ 0 then F=J(t).
+
+  For positive a,b, c > m = min(a,b), 0 ≤ s ≤ π and a minimizer in (−π,π]² with sin u ≥ 0 there is w ∈ [0,δ], δ = arcsin(m/c), with u+v = s−w and c sin w = a sin u. Then F=J(u+v), |F−J(s)| ≤ (a+b)δ ≤ (a+b)πm/(2c) and |F+a| ≤ |b−a|/2+(a+b)(π−s)+(a+b)δ. Every minimum has sin u > 0 for 0 < s < π and positive a,b,c. The error estimates depend on the representative and sign conditions.
+
+  For complex A,B,p,q write U = iAB(Ap+Bq)/(A+B), C = diag(A,B), Z = diag(p,q), Yᵢⱼ = (iC²P)ᵢⱼ/(Cᵢᵢ+Cⱼⱼ) and X = YZC+CZY for any complex 2×2 P. X₁₂ = (A/B)U P₁₂ for B ≠ 0 and X₂₁ = (B/A)U P₂₁ for A ≠ 0. For A = exp(ix/2), B = exp(iy/2), (p,q) = exp(ir/2)(a,b) with real parameters, Re U equals F at (r/2+x,r/2+y) when cos((x−y)/4) ≠ 0. For Hermitian P the 12 entry of (X*+X)/2 equals exp(i(x−y)/2) Re(U) P₁₂. At A+B=0 the off-diagonal entries and U are zero by total division, which gives no limiting value or invertibility result.
+stage1_sha256: cc84cdef8a49f267e5ff19b6b14648887f33db5134f256441a53646de04e23f4
+stage1_locked_at: "2026-12-25T16:06:50Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-25T16:06:51Z"
+edge_cases_tested: "I checked clearingcomment.tex lines 200–217 and distinguished the approximate current from the scalar coefficient. The finite-c error estimate uses c > min(a,b), 0 ≤ s ≤ π, u,v in (−π,π] and sin u ≥ 0 at a global minimum with positive masses. At masses 1 and 2, v = 0 and u = θ + 2πN, the grid through N = 12 found a zero denominator for odd N at θ = 0 and alternating signs at θ = π. The lifts at ±π in the witness have nonzero denominators. For equal positive masses the constrained denominator stays positive even at π, where the radius vanishes. At a singular lift the totalized quotient gives zero and cannot justify a physical zero. The change of parametrization gives a phase on the off-diagonal entry for Hermitian P."
+summary: |-
+  I certified T001-150. For positive masses and coupling, the zero criterion applies at global minima where cos((u−v)/4) ≠ 0. The error bound also restricts the phase, the coupling and the choice of angles. At masses 1 and 2 and s = π, the witness gives a nonsingular zero at c = 2/3. For every c ≥ 2, the minimizing pairs (π, 0) and (−π, 0) give −3/2 and 3/2. Only the first lies in the stated principal window, and the second differs from Kstar(π) by 3.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_150.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_150.zero_at_threshold
+  - LeanHEP.Topics.StrongCP.Audits.R001_150.antipodal_lifts
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-sonnet-5-6
+created_at: "2026-12-25T16:28:29Z"
