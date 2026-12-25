@@ -1,0 +1,139 @@
+review_task_id: R-F001-141
+reviewed_task_id: F001-141
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Mathematical reading of Thm_1 through Thm_69
+
+  I distinguish repeated upstream labels by their displayed arguments and result types. This is a reading of the declarations only. Throughout, d is an integer except in the box statements, N and k are nonnegative integers, angles are real, and free parameters are universally quantified. In each limit all parameters other than the indicated variable and its displayed dependents stay fixed. Sums over |d| ≤ N include both endpoints. Write E(t) = exp(it).
+
+  1–16. Derivatives of individual terms
+
+  Write I_d(x) = π⁻¹ ∫₀^π exp(x cos t) cos(dt) dt for real x. For z complex put s = |z|, r = s², p = E(θ)z/s. For real θ,V and β from ℝ to ℝ set u = 2β(r)V. Fn_1 is F_d(z) = p^d I_d(u). The operators D and D̄ are half the difference and half the sum, respectively, of the real directional derivative along 1 and i times that along i. Both derivatives are taken at t = 0 on lines z + tv.
+
+  1. For all real c the specialization β(r) = c√r with angle θ + π equals the displayed five-argument UpstreamFn_36, denoted W_d(z), even at z = 0.
+  2–4. For every d, I_d(x) > 0 if x > 0, and I_d(x) ≠ 0 if x ≠ 0. For every real x,
+    d I_d(x) = (x/2)[I_{d−1}(x) − I_{d+1}(x)].
+
+  5–11. Take z ≠ 0 and suppose β has real derivative b at r. Write I_j for I_j(u).
+  5. Along any complex v, with h = 2 Re(conj(z)v), the derivative at zero is
+    p^d [ d(v/z − h/(2r)) I_d + bVh(I_{d−1} + I_{d+1}) ].
+  6–7. For z ≠ 0 alone, p/z = E(θ)/s and p conj(z) = E(θ)s.
+  8–9. Put A = sb + β(r)/(2s), B = sb − β(r)/(2s). Then
+    D F_d = V E(θ) p^{d−1} [A I_{d−1} + B I_{d+1}],
+    D̄ F_d = V E(−θ) p^{d+1} [B I_{d−1} + A I_{d+1}].
+  10. If also V ≠ 0 and β(r) ≠ 0, each equality obtained by deleting the B term from its respective right side holds if and only if 2rb = β(r). These are separate pointwise equivalences for every d. They concern these exact coefficients. They do not address every possible rewriting with a single index.
+  11. For d = 0 the two derivatives are respectively 2Vb conj(z) I₁ and 2Vb z I₁, without those additional nonzero assumptions.
+
+  12–13. Assume β is differentiable on the positive half-line. The identity 2rβ′(r) = β(r) everywhere there is equivalent to β(r) = c√r there for some real constant c. For any prescribed real c, the identity 2√r β′(r) = c there is equivalent to β(r) = c√r + a there for some real constant a. Neither statement constrains β at zero.
+  14–16. For all real parameters, z ≠ 0 and every d, the formula in 8 specializes as follows, always with u = 2β(r)V.
+  14. For β(r) = c√r + a, (A,B) = (c + a/(2s), −a/(2s)).
+  15. For β(r) = c r^γ, (A,B) = c s^{2γ−1}(γ + 1/2, γ − 1/2).
+  16. For β(r) = c r^{−1/2}, only the term (−c/s²) I_{d+1} remains inside the brackets.
+
+  17–32. Alternating sums and zeros
+
+  Fn_2 is T_N(x) = Σ_{|d|≤N} (−1)^d I_d(x). Fn_3 is U_N(x) with index d replaced by d−1 only in I. Write Z_N(z,V) = Σ_{|d|≤N} W_d(z), the open cutoff |d| < N+1 of UpstreamFn_17. Let q(α,θ) = −E(α+θ).
+
+  17. (−1)^{−d} = (−1)^d for every d.
+  18. For z ≠ 0 with q(arg z,θ) = −1, Z_N(z,V) = T_N(2csV) as a complex number, for arbitrary real c,V.
+  19–23. For every N and real x, the sum defining U_N also equals the sum with I_{d+1} in place of I_{d−1}. With J = I_N(x) + I_{N+1}(x),
+    T′_N(x) = U_N(x) = −T_N(x) + (−1)^N J,
+    (e^x T_N(x))′ = (−1)^N e^x J,     T_N(0) = 1.
+  24. For even N and x ≥ 0, T_N(x) ≥ e^{−x} and T_N(x) > 0.
+  25. For each N, T_N(x)/I₀(x) → (−1)^N as x → +∞.
+  26–27. For odd N there is exactly one positive zero x₀. At any such zero, T_N is strictly positive on [0,x₀) and strictly negative on (x₀,+∞).
+  28. Under 18 with c > 0, even N gives Z_N ≠ 0 for every V ≥ 0. Odd N gives exactly one positive V with Z_N = 0.
+  29–31. For odd N, positive roots for N and N+2 satisfy x_N < x_{N+2}. At any positive root x₀ for N, U_N(x₀) = −[I_N(x₀) + I_{N+1}(x₀)] < 0. U_N/T_N tends to −∞ from the left and +∞ from the right.
+  32. Under 28 for odd N and any positive root V₀, both |−D Z_N/(V Z_N)| and |−D̄ Z_N/(V Z_N)| tend to +∞ as real V → V₀ through V ≠ V₀. Differentiation is in z before evaluation at the fixed point. No complex direction of divergence is asserted.
+
+  33–38. Extension to zero
+
+  Put P_{a,k}(r) = Σ_{j≥0} a^{k+2j} r^j / ((k+j)! j!) for real a,r. For k = |d|, Fn_4 is X_d(z) = P_{cV,k}(|z|²) times (−E(θ)z)^k for d ≥ 0 and (−E(−θ)conj(z))^k for d < 0.
+  33. X_d equals W_d for z ≠ 0, with X_d(0) = 1 for d = 0 and 0 otherwise.
+  34–35. For all parameters P_{a,k} and X_d have real ContDiff order ⊤ in WithTop ℕ∞, the analytic order. No complex holomorphy follows.
+  36–37. For complex-valued functions on ℂ of this real regularity, D and D̄ give continuous functions. For any two functions agreeing throughout a neighborhood of a point, both operators agree at that point.
+  38. Everywhere, including zero,
+    D X_d = −cV E(θ) X_{d−1},     D̄ X_d = −cV E(−θ) X_{d+1}.
+
+  39–50. Right limits as m → 0
+
+  Use a complex algebra R with ring structure, a topology, continuous addition and continuous complex scalar action unless qualified. Take arbitrary G ∈ R and complex H,S. Write scalar action by juxtaposition, P₋ = (1−G)/2, P₊ = (1+G)/2, K(t) = E(t)P₋ + E(−t)P₊. No involution assumption on G is needed here.
+
+  For complex y,V let J_d denote the same integral as I_d with complex exponential at argument 2yV. With q = q(α,θ) and real m define
+    a_d = q^d J_d,
+    b_d = q^d [(H/m)y (E(α)J_{d+1}P₋ + E(−α)J_{d−1}P₊) + S J_d 1_R],
+    A_N = Σ_{|d|≤N} a_d,     B_N = A_N⁻¹ Σ_{|d|≤N} b_d.
+  For 39–50 specialize y = cm, with c,V fixed real and m approaching zero from above. Write Q_d = a_d⁻¹ b_d.
+
+  39. a_d tends to 1 at index zero and 0 for every other index.
+  40. b_d tends to S 1_R at d = 0, −Hc E(θ)P₊ at d = 1, −Hc E(−θ)P₋ at d = −1, and 0 otherwise.
+  41. Q₀ → S 1_R.
+  42. For k ≥ 0 and real a > 0 evaluate all I at 2am. Then I_{k+1}/I_k → 0 and m I_k/I_{k+1} → (k+1)/a.
+  43–44. With c,V > 0, m Q_d → (Hd/V) E(−α)P₊ for d > 0, and m Q_d → (H(−d)/V) E(α)P₋ for d < 0.
+  45. In Hausdorff R with continuous scalar action, for any f from ℝ to R, convergence of m f(m) to a nonzero element excludes convergence of f(m) to any L ∈ R. Continuous addition is unnecessary here.
+  46–47. In Hausdorff R under 43–44, Q_d has no limit in R if d > 0 and H P₊ ≠ 0, or if d < 0 and H P₋ ≠ 0. Either coefficient can vanish. There is no norm assumption.
+  48–50. For arbitrary real c,V and each fixed N, A_N → 1. B₀ → S 1_R, whereas for every N ≥ 1, B_N → S 1_R − Hc K(−θ).
+
+  51–63. Boxes and integrals
+
+  Let d be any natural dimension, including zero. With Lebesgue volume, Fn_5 is C = [−L,L]^d and Fn_6 is
+    Δ(L) = (2L)^{−d} ∫_{x∈C} ∫_{u∉C} ρ(x−u) du dx
+  where the factor denotes the reciprocal of (2L)^d. Assume ρ on ℝ^d is real, integrable and pointwise nonnegative in 54 and 56–62 when applicable.
+
+  51–53. C is measurable and its restricted volume finite for every real L. For L ≥ 0 its volume is (2L)^d.
+  54–55. For any L the function 1_{x−w∉C}ρ(w) is integrable for restricted x in C and unrestricted w under the stated assumptions. Its integral in w equals the inner integral above for every x, with the equality itself stated for arbitrary ρ.
+  56. If L > 0 and ∫ρ = 1, the double integral of ρ(x−u) over x,u in C equals (2L)^d (1−Δ(L)).
+  57. For L > 0 without normalization,
+    Δ(L) = ∫ ρ(w) [1 − ∏_j max(0,1−|w_j|/(2L))] dw.
+  58. For arbitrary a_j ∈ [0,1], 1−∏_j(1−a_j) lies in [0,1], is at most Σ_j a_j and at least each a_j.
+  59. Δ(L) → 0 as L → +∞.
+  60–61. If each |w_j|ρ(w) is integrable, write M_j for its integral. For L > 0, Δ(L) ≤ Σ_j M_j/(2L). As L → +∞, LΔ(L) → (Σ_j M_j)/2.
+  62. Conversely any eventual real upper bound on LΔ(L) as L → +∞ implies integrability of each |w_j|ρ(w).
+  63. In one dimension ρ(w) = 1/[2(1+|w₀|)²] is nonnegative, integrable and has integral one. For every L > 0, Δ(L) = log(1+2L)/(2L). At +∞, Δ → 0 and LΔ → +∞.
+
+  64–69. Variable coefficients and successive limits
+
+  Return to R and the finite sums above. Let complex H(x),S(x) tend to H₀,S₀ as real x → +∞. Define
+    D_N(q) = Σ_{|d|≤N} q^d,     t = (1−q)/(1+q),
+    F = S₀ 1_R + (H₀/m)y K(α),     U = S₀ 1_R − (H₀/m)y K(−θ).
+  Let F_N equal F if D_N(q) ≠ 0. If D_N(q) = 0 replace K(α) in F by
+    (1+2t)E(α)P₋ + (1−2t)E(−α)P₊.
+  This test uses the geometric sum, distinct from A_N.
+
+  64. For fixed N,y,m and any complex path V(x), assume A_N is eventually nonzero and B_N with H = 1,S = 0 tends to the corresponding F_N with limiting coefficients 1,0. Then A_N remains eventually nonzero and B_N with H(x),S(x) tends to F_N.
+  65. For fixed N,y, m > 0, these conclusions hold when 2yV(x) = ρ(x)E(φ) for every x, with fixed |φ| < π/2 and real ρ(x) → +∞.
+  66. For 66–69 take fixed c,m > 0, y = cm and real V with H(V),S(V). For each N, A_N ≠ 0 eventually as V → +∞ and B_N → F_N.
+  67. For every V > 0, A_N ≠ 0 eventually in N. Taking N → +∞ first and V → +∞ second gives U.
+  68–69. Assume additionally R nontrivial and Hausdorff, G² = 1. For each L ∈ R the successive limit with V first and N second is L exactly when (H₀ = 0 or D_N(q) ≠ 0 for every N) and L = F. Both orders give U exactly when H₀ = 0 or q = 1.
+
+  The successive-limit predicate requires a function of the outer variable giving inner limits eventually and converging to the target. It asserts neither uniformity nor joint convergence. Totalized division assigns zero at zero denominators, including at a pole. The phase at z = 0 has no ordinary unit interpretation. At q = −1 the formal t has zero denominator, but D_N(−1) = (−1)^N so that branch is never selected. In dimension zero the product is empty and the bound in 62 concerns no coordinates. A derivative, integral or infinite sum written as a total function alone cannot certify differentiability, integrability or summability. The punctures, regularity claims, nonzero conditions and eventual statements delimit the ordinary mathematical readings.
+stage1_sha256: 81a534aa626f3e5c4b9155eeedcf134cac1065726f03f20da0ccd9f0b9f73173
+stage1_locked_at: "2026-12-25T10:13:33Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-25T10:13:36Z"
+edge_cases_tested: "I checked the shifts and phases against CPlimits.tex lines 1145–1148 and revisited the indiscrete topology in R001-141, where uniqueness fails. In ℂ with c = V = 1 and S = α = θ = 0, the witness proves that the denominator is nonzero for every integer d and every m > 0. It rules out a finite right-hand limit for H = 1 and G = d = ±1 and proves convergence to zero for H = 0 with arbitrary G and d. The d = 0 sector, c = 0 and V = 0 fall outside the two nonconvergence theorems. I tested both signs numerically at eight angles with m = 1/25, 1/100 and 1/400. No sampled denominator vanished. At m = 1/400 both quotients were approximately 400.00125. Lean's value at m = 0 does not determine the punctured limit."
+summary: |-
+  I certify the correction in F001-141. Fix c > 0 and V > 0 and set y = c m. In a Hausdorff complex algebra with continuous addition and complex scalar multiplication, the normalized fixed-sector ratio has no finite limit as m tends to zero from above if d > 0 and H • projR G ≠ 0, or if d < 0 and H • projL G ≠ 0. A finite limit would force the mass times the ratio to tend to zero, contradicting uniqueness of its nonzero limit. The scaled limits themselves need no Hausdorff assumption. The notes for Ai:2020ptm#EQ-02 now make that distinction.
+
+  Philip initiated this run manually with hourly launches paused and Ultra effort selected.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_141.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_141.denominator_nonzero
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_141.two_signs
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_141.zero_amplitude
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+  - gpt-6-2-astra
+created_at: "2026-12-25T10:28:01Z"
