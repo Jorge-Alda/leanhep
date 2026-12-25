@@ -1,0 +1,131 @@
+review_task_id: R001-145
+reviewed_task_id: T001-145
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Blind mathematical reading of the numbered statements
+
+  Numbers refer to Thm_N. Variables are universally quantified within their stated scopes. Indices d,j,n,N are natural numbers including zero. Other scalar parameters are real unless specified. Write λ for volume on the indicated space, χν for the characteristic function of a probability ν on ℝ, and ν(ℤ) for its real mass on the embedded integers. Equalities of characteristic functions hold at every real t with real values embedded in ℂ. Unmarked integrals and almost-everywhere assertions use volume. The symbol id denotes the real identity function. Here L² membership means a finite second moment. Each family of probabilities below consists of probabilities at every index, even where a characteristic function hypothesis holds only eventually.
+
+  The initial standalone definitions include the integer interval [−N,N], exp(iθ), a sum of exp(iθ)^j u_j over that interval, and the integral of exp(x cos t) cos(nt) from 0 to π. Writing b_n(x) for that integral divided by π, other expressions include b_j(2a) embedded in ℂ, b_M(x)+b_{M+1}(x), this sum times exp(x), and the integral of that product from 0 to x. The displayed choice for M≥1 lacks its defining property here and gives way to zero at M=0. No numbered conclusion below needs an interpretation of this choice.
+
+  For a measure μ on a measurable space X and a real function p put
+    A(t) = ∫(cos(t p(x)) − 1) dμ(x),
+    B(t) = ∫−sin(t p(x)) p(x) dμ(x),
+    Φ(μ,p,κ;t) = exp(2κ A(t)).
+  These are UpstreamFn_12,13,11 respectively. For finite nonzero μ of mass m and measurable p let S = (p_*μ + (−p)_*μ)/(2m). Write P(r,σ) = ∑_{n≥0} exp(−r) rⁿ σ^{*n}/n! for r ≥ 0, with zeroth convolution power δ₀ and each next power obtained by convolving with σ (UpstreamFn_20,19,18).
+
+  Integer mass and existence
+
+  1–4. Fn_1 is z(x)=exp(2πix), of modulus one and equal to one exactly on ℤ. Fn_2 is N⁻¹∑_{0≤j<N} z(x)^j, zero at N=0 by convention. Its norm is at most one. For each fixed x it tends to the complex indicator of ℤ as N→∞.
+  5. If χν(2πn)→C in ℂ as n→∞ for real C, then ν(ℤ)=C. This assumes convergence of the samples themselves.
+  6–9. Assume finite μ and measurable p. A probability with χν=Φ exists iff κ≥0 or p=0 μ-almost everywhere (6). Given such ν, if μ≠0 and κ≥0 then ν=P(2κm,S) (7). For κ>0, id∈L²(ν) implies p² integrable (8). For arbitrary κ given such ν, id∈L²(ν) iff κ=0 or p² is integrable (9).
+
+  Products and repeated integration
+
+  Set h(x)=max(min(x+w,ℓ)−max(x,0),0)/w (UpstreamFn_15), H_d(x)=∏_{i=1}^d h(x_i) (Fn_3), and Φ_d(t)=Φ(λ,H_d,κ;t). Fn_4 gives c₀(t)=cos t and c_{j+1}(t)=∫₀¹ c_j(tu) du.
+  10–14. All c_j are continuous and |c_j(t)|≤1. For t≠0, c₁(t)=sin(t)/t. For t>0, c_{j+1}(t)<1. Each fixed c_{j+1} tends to zero as real t→+∞.
+
+  For real sequences v, Fn_5 gives T₀(v,j)=v_j and T_{d+1}(v,j)=a T_d(v,j)+b T_d(v,j+1), with parameters a,b.
+  15–19. For constant v=c, T_d(v,j)=(a+b)^d c. For v₀=c and v_i=e for i>0, T_d(v,0)=a^d(c−e)+(a+b)^d e. If a,b≥0, then f_i≤g_i throughout j≤i≤j+d implies T_d(f,j)≤T_d(g,j). With c(t) the sequence above, T_d(c(t),j) is continuous in t and ∫₀¹ T_d(c(tu),j) du=T_d(c(t),j+1) for arbitrary a,b.
+  28–30,89. Scaling both coefficients by r scales T_d by r^d. Dependence on (a,b) is continuous and (1,0) gives v_j. Explicitly T_d(v,j)=∑_{k=0}^d binom(d,k) a^{d−k} b^k v_{j+k}.
+
+  For 20–27 assume 0<w≤ℓ except in 22. Put R=λ restricted to [−w,ℓ] (Fn_6), U_d(t)=T_d(c(t),0) at (a,b)=(ℓ−w,2w), and D_d=(ℓ+w)^d−(ℓ−w)^d.
+  20. For continuous real F, ∫_{−w}^ℓ F(h(x)) dx=(ℓ−w)F(1)+2w∫₀¹ F(u)du.
+  21–23. R^{⊗d} has mass (ℓ+w)^d. H_d is continuous even for arbitrary w,ℓ. The integral of cos(t H_d) against R^{⊗d} equals U_d(t).
+  24–27. Φ_d(t)=exp(2κ[U_d(t)−(ℓ+w)^d]). For fixed d,w,ℓ,κ, Φ_d(2πn)→exp(−2κD_d) as n→∞. For κ≥0 a probability with χν=Φ_d exists. For arbitrary κ, Φ₁(2π)=exp(−4κw).
+
+  Limits and bounds
+
+  31. Fix d≥0, w>0 and arbitrary κ,t. As real ℓ→+∞, −log Φ_d(t)/ℓ^d→2κ(1−cos t).
+  32–33. For every d some δ>0 bounds 1−c_j(2π) from below for 1≤j≤d. For each d there exists δ>0 such that for every 0<w≤ℓ and κ≥0,
+    2κδ D_d ≤ −log Φ_d(2π) ≤ 4κ D_d.
+  34. For 0<w≤ℓ, 2wℓ^n ≤ D_{n+1} ≤ 2(n+1)2^n wℓ^n.
+  35,37. Along any filter, if eventually g≥0 and cg≤f≤Cg with fixed c>0 and real C, then f→0 iff g→0. For f positive everywhere, −log f→0 iff f→1.
+  36,38. Along any filter with varying w,ℓ,κ satisfying eventually 0<w≤ℓ and κ≥0, for fixed n each of κD_{n+1}→0 and Φ_{n+1}(2π)→1 is equivalent to κwℓ^n→0.
+  39. For fixed n>0, w>0, κ>0, Φ_{n+1}(2π)→0 as real ℓ→+∞.
+
+  Derivatives and probabilities
+
+  40–44. On arbitrary μ assume measurable p. If p is integrable, cos(tp)−1 is integrable, A′(t)=B(t) and Φ′(t)=Φ(t)·2κB(t) for every t (40,41,43). Integrability of p² alone with measurability gives B′(0)=−∫p²dμ (42). If p,p² are integrable, χν=Φ and id∈L²(ν), then ∫q dν=0 and ∫q²dν=2κ∫p²dμ (44). No sign condition on κ appears here.
+
+  Take a probability ρ on ℝ. Define
+    E={s | s+kL∈[0,ℓ] for some integer k}, I=(−L/2,L/2],
+    p_ℓ(x)=ρ([−x,ℓ−x]), q(x)=ρ{z | z+x∈E}, Δ=ℓ−∫_I p_ℓ.
+  These use the set-valued UpstreamFn_6 and UpstreamFn_14,21,22. Assume κ≥0 for 45–52.
+  45,50. For all L,ℓ, Fn_7 selects a probability ν_L with χ_{ν_L}=Φ(λ restricted to I,q,κ). Its extended nonnegative second moment equals the nonnegative embedding of 2κ∫_I q².
+  46–49. For ℓ≥0 and fixed ρ,ℓ,κ, χ_{ν_L}(t)→Φ(λ,p_ℓ,κ;t) at each fixed t as L→+∞. Exactly one probability ν∞ has this characteristic function. Fn_8 selects it, and ν_L→ν∞ weakly.
+  51–52. For ℓ≥0, id∈L²(ν∞), the mean is zero, and Var(id)=2κ∫p_ℓ².
+
+  On the circle
+
+  For 53–63 take L>0. Let π_L be reduction modulo L and r(y) the representative in (0,L]. Fn_9 identifies k∈ℤ with kL. For extended nonnegative u put U(y)=∑_{k∈ℤ}u(r(y)+kL) (Fn_10). For real f, let V be the real conversion of U with u=ofReal(f), which clips negative inputs to zero (Fn_11).
+  53. For arbitrary u the nonnegative integral over ℝ equals ∑_{k∈ℤ}∫_{(0,L]} u(x+kL) dx, without stated measurability.
+  54–55,57. For almost everywhere measurable u, U is almost everywhere measurable, (π_L)_*(uλ)=Uλ on the circle, and ∫U=∫u in extended nonnegative values.
+  56,62. If f≥0 everywhere then V(y)=∑_{k∈ℤ}f(r(y)+kL) and V(π_L x)=∑_{k∈ℤ}f(x+kL) for all y,x, using totalized real sums.
+  58. For integrable f≥0 almost everywhere, U for ofReal(f) is finite almost everywhere, V is integrable with ∫V=∫f, and pushing forward the density ofReal(f) gives density ofReal(V).
+  59–60. π_L([0,ℓ]) agrees almost everywhere with J={y | r(y)≤ℓ}, first for ℓ≤L and then for every ℓ.
+  61. For f as in 58 and ρ of density ofReal(f), without unit mass required, q(x)=∫_J V(y−π_L x) dy for all x,ℓ (UpstreamFn_16,17).
+  63. For integrable everywhere nonnegative f of integral one, the representative series is summable almost everywhere and V is integrable, everywhere nonnegative and of integral one.
+
+  Closed intervals and atoms
+
+  Return to arbitrary probability ρ.
+  64–65. For ℓ=L>0, E=ℝ and q(x)=1 everywhere.
+  66–68. For 0≤ℓ≤L and any a, ∫_a^{a+L} 1_E(s)g(s) ds=∫_{(0,ℓ]}g for every real L-periodic g. The indicator alone integrates to ℓ. Also ∫_{(a,a+L]}q=ℓ.
+  69. p₀ vanishes almost everywhere.
+  70–73. For 0≤ℓ≤L, p_ℓ q is integrable, ∫p_ℓ q=∫_I q², ∫p_ℓ²≤∫_I q², and ∫|1_I q−p_ℓ|=2Δ. For measurable real F with F(0)=0 and |F(u)−F(v)|≤C|u−v| on [0,1], |∫_I F(q)−∫F(p_ℓ)|≤2CΔ.
+  74–77. For L>0 and every a, ∑_{k∈ℤ}ρ([a+kL,a+(k+1)L])=1+∑_{k∈ℤ}ρ({a+kL}). For any fixed real L, almost every x satisfies ρ({−x+kL})=0 simultaneously for all integers k. For L>0, ∑_{k∈ℤ}p_L(x−kL)=1 almost everywhere. With L>0, ρ=δ₀ and a=0, the closed-interval sum in 74 equals two.
+
+  Higher orders
+
+  78. For ℓ≥0, μ=λ, p=p_ℓ and m=n+1, the mth iterated derivative of A at every t equals ∫p^m cos^{(m)}(tp).
+  79. Also assuming κ≥0, set ψ(t)=log(Re χ_{ν∞}(t)). Then ψ^{(2n+1)}(0)=0 and ψ^{(2n+2)}(0)=(−1)^{n+1} 2κ∫p_ℓ^{2n+2}.
+  80–82. Fn_12 is the measurable extended nonnegative function x↦exp(tx). Write M_σ(t) for its nonnegative integral. For probability σ, r≥0, M≥0 and M_σ(t)≤M, one has M_{P(r,σ)}(t)≤exp(r(M−1)). For 0≤u≤1, exp(tu)≤1+(exp|t|−1)u.
+  83–84. For finite nonzero μ of mass m and measurable p valued everywhere in [0,1], put b=(exp|t|−1)∫p dμ. Then M_S(t)≤(m+b)/m. For κ≥0 and χν=Φ, M_ν(t)≤exp(2κb).
+  85–86. For ℓ,κ≥0, exp(tx) is ν∞-integrable for every real t, and id belongs to L^s(ν∞) for all finite nonnegative s, including the formal zero exponent.
+
+  Product conclusions
+
+  87. For every w>0, ℓ, d and x, w^d>0 and H_d(x) is the volume of (∏_i[x_i,x_i+w])∩[0,ℓ]^d divided by w^d.
+  88,91. For 0<w≤ℓ and any probability satisfying χν=Φ_d, ν(ℤ)=exp(−2κD_d), hence exp(−4κw) in dimension one. No independent sign assumption on κ is stated.
+  90. For 0<w≤ℓ and arbitrary κ, Φ_d(2π)=exp(2κ[∑_{k=0}^d binom(d,k)(ℓ−w)^{d−k}(2w)^k c_k(2π)−(ℓ+w)^d]).
+  92. Under the varying parameters of 36, for a family of probabilities ν_x with χ_{ν_x}=Φ_{n+1} eventually, ν_x(ℤ)→1 iff κwℓ^n→0.
+  93. Under the fixed parameters of 39, if probabilities ν_ℓ have χ_{ν_ℓ}=Φ_{n+1} eventually as ℓ→+∞, then ν_ℓ(ℤ)→0.
+
+  Scope cautions
+
+  Real division at zero, divergent real sums, nonintegrable real integrals and conversion of infinite mass to real can all return zero. In particular 56,62 do not ensure pointwise summability and 66 assumes no integrability. At t=0 the quotient in 12 would give zero although c₁(0)=1. With d=0 the product is one, D₀=0 and 32 is vacuous. For ℓ=w the base ℓ−w can vanish, with zeroth power still one. If κ=0, Φ is identically one whatever p, so the second moment in 9 cannot alone establish square integrability of p. Normalization by m requires the nonzero mass assumption. Statements 66–68 and 70–73 admit L=ℓ=0, whereas the circle construction requires L>0. Statement 69 allows nonzero values at individual atoms. The filter statements impose no nontriviality. The exact integer mass concerns limiting samples, whereas 90 evaluates one frequency. Repeated upstream labels with different signatures and a choice with omitted specification preclude identifying unrelated prefatory definitions by label alone.
+stage1_sha256: 172d5db682f28cb4c30d82e4996e0003e380a708ba54b140fd17208469465e48
+stage1_locked_at: "2026-12-25T09:49:53Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-25T09:49:57Z"
+edge_cases_tested: |-
+  Checked CPlimits.tex line 1961 and lines 2039–2046 and cpconservation.tex line 606. For d = 2, w = 0.4, l = 2 and κ = 0.3 the numerical transform at 2π was 0.15988, compared with integer mass 0.14661. At the 1000th harmonic it was 0.14662. The rational-angle grid flagged finite oscillations of geometric averages. At angle π the magnitudes alternate between zero and 1/N for N ≥ 1 terms, so they still tend to zero.
+
+  Checked the distinction between almost-everywhere and pointwise statements for positive circumference. The unit atom at zero gives total mass two when summed over adjacent closed periods aligned at zero. The periodized-density summability conclusion is almost everywhere. For measurable real jumps and finite centre measure, a realizing law at κ = 0 has finite second moment even without square integrability of the jump.
+summary: |-
+  Integer mass and the full-turn transform in the square model
+
+  The proof recovers integer mass from a limit of harmonics. For a square of side l ≥ 1 and unit width and intensity, the witness gives a probability law with integer mass exp(−8l), strictly between zero and one. As l grows, this mass and the full-turn transform both tend to zero. The negative logarithm of that transform divided by l² also tends to zero.
+
+  For fixed d ≥ 1, with 0 < w ≤ l and κ ≥ 0 along the path, the integer mass and the full-turn transform each tend to one exactly when κw l^(d−1) tends to zero. These results concern the specified overlap model. Both source limits retain their extracted status.
+
+  Philip initiated this run manually with hourly launches paused and Ultra effort selected.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_145.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_145.square_law
+  - LeanHEP.Topics.StrongCP.Audits.R001_145.square_limits
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-25T10:10:19Z"
