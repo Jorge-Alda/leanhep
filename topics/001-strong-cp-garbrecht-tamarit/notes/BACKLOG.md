@@ -4,11 +4,11 @@ This document permanently records the triage of all unformalized `claim`, `equat
 
 It is stored under `notes/` so it is never overwritten when `./leanhep-cli report` regenerates `REPORT.md`.
 
-**Status on 2026-12-24:** every task through `T001-137` is completed. Headings and labels such as "open" or "newly seeded" for Waves 8–13 describe the state when each entry was written. Wave 12 is summarized [below](#wave-12) and Wave 13 [below](#wave-13). Wave 14 (`T001-138`–`T001-145`) is open.
+**Status on 2026-12-25:** every task through `T001-145` is completed and certified. Headings and labels such as "open" or "newly seeded" for Waves 8–14 describe the state when each entry was written. Wave 12 is summarized [below](#wave-12), Wave 13 [below](#wave-13), and Wave 14 [below](#wave-14). Wave 15 (`T001-146`–`T001-152`) is open.
 
 ---
 
-## Tier 1 — Completed / Submitted (`T001-34`–`T001-64`, `T001-69`–`T001-74`, `T001-79`–`T001-81`, `T001-92`–`T001-97`) & Newly Seeded (`T001-86`–`T001-87`, `T001-98`–`T001-104`, `T001-108`, `T001-110`, `T001-114`–`T001-119`, `T001-130`, `T001-132`, `T001-134`–`T001-135`, `T001-138`, `T001-140`, `T001-142`–`T001-143`)
+## Tier 1 — Completed / Submitted (`T001-34`–`T001-64`, `T001-69`–`T001-74`, `T001-79`–`T001-81`, `T001-92`–`T001-97`) & Newly Seeded (`T001-86`–`T001-87`, `T001-98`–`T001-104`, `T001-108`, `T001-110`, `T001-114`–`T001-119`, `T001-130`, `T001-132`, `T001-134`–`T001-135`, `T001-138`, `T001-140`, `T001-142`–`T001-143`, `T001-146`–`T001-151`)
 
 Directly formalizable algebraic, analytic, and operator-theoretic targets:
 
@@ -157,25 +157,53 @@ These come from the audit of Wave 12 on 2026-12-24.
 
 These come from the audit of Wave 13 on 2026-12-24.
 
-#### 1AH. Test-Function Subclasses, Windows, and Punctured Bessel Ratios Along Variable Tilts ([`T001-138`](../tasks/T001-138.yaml)) *(gap from `T001-102` / `T001-130`; open)*
+#### 1AH. Test-Function Subclasses, Windows, and Punctured Bessel Ratios Along Variable Tilts ([`T001-138`](../tasks/T001-138.yaml)) *(gap from `T001-102` / `T001-130`; completed)*
 - **Claims:** `Ai:2020ptm#EQ-07`, `#ASSUMP-04`, `#LIMIT-02`
 - **Proposed open-outcome formalization:** Extend `T001-130` to $|n|=|m|$ and punctured denominators, test individual test-function subclasses (including $\pi$-periodic and non-periodic windows), compare left-half-plane tilts, and test the fixed-cutoff correlator ratio of `T001-102` along variable tilts.
 
-#### 1AI. Global Uniqueness, Full-Circle Differentiability, and Linearization Error in the Three-Flavour Potential ([`T001-140`](../tasks/T001-140.yaml)) *(gap from `T001-126` / `T001-132`; open)*
+#### 1AI. Global Uniqueness, Full-Circle Differentiability, and Linearization Error in the Three-Flavour Potential ([`T001-140`](../tasks/T001-140.yaml)) *(gap from `T001-126` / `T001-132`; completed)*
 - **Claims:** `Ai:2020ptm#EQ-29`, `#EQ-30`, `#CLAIM-04`
 - **Proposed open-outcome formalization:** Classify global differentiability over all $q\in\mathbb{R}$, extend global minimizer uniqueness and strong-coupling convergence beyond $|q|<\pi/8$, bound the cubic linearization error at `CPlimits.tex` L1677, and express the $q=\pi$ boundary in physical quark-mass variables.
 
-#### 1AJ. Two-Dimensional Boundary Layer Around Equal Masses and Angle $\pi$ ([`T001-142`](../tasks/T001-142.yaml)) *(gap from `T001-17` / `T001-134`; open)*
+#### 1AJ. Two-Dimensional Boundary Layer Around Equal Masses and Angle $\pi$ ([`T001-142`](../tasks/T001-142.yaml)) *(gap from `T001-17` / `T001-134`; completed)*
 - **Claims:** `Ai:2025quf#EQ-06`, `#LIMIT-01`
 - **Proposed open-outcome formalization:** Prove global attainment in Extensions, extend fixed-slope limits to general real $k$, $b<a$, and oscillatory $c(b-a)$, classify unconstrained 2D approaches $(b_n\to a, s_n\to\pi, c_n\to\infty)$, and test the anomaly curvature and Hessian eigenvalues across the residual-cosine threshold.
 
-#### 1AK. Unequal Cutoffs and Nonzero Charge Density in the Truncated Fixed-Sector Quotient ([`T001-143`](../tasks/T001-143.yaml)) *(gap from `T001-119` / `T001-135`; open)*
+#### 1AK. Unequal Cutoffs and Nonzero Charge Density in the Truncated Fixed-Sector Quotient ([`T001-143`](../tasks/T001-143.yaml)) *(gap from `T001-119` / `T001-135`; completed)*
 - **Claims:** `Ai:2020ptm#EQ-17`, `#LIMIT-04`
 - **Proposed open-outcome formalization:** Allow separate numerator and denominator cutoffs $M_1, M_2$ (`CPlimits.tex` L2055–2065), test retained vs flattened truncated quotients at nonzero charge density $d/(a+b)\to\gamma\in(0,\infty]$, derive an explicit non-asymptotic bound without $(|d|+M)^2/b<1$, and classify single nonzero shifts.
 
+### Newly Seeded Tier 1 Formalization Gaps (Wave 15 — `T001-146`–`T001-151`)
+
+These come from the `REPORT.md` `Partially Proved` audit on 2026-12-25 (covering all stale statuses/links and untracked formalizable Tier 1 gaps).
+
+#### 1AL. Cure Stale Statuses, Notes, and Missing Lean Links Across Topic 001 ([`T001-146`](../tasks/T001-146.yaml)) *(bookkeeping; open)*
+- **Claims:** `Ai:2020ptm#EQ-06`, `#EQ-16`, `#EQ-29`, `#EQ-30`, `#EQ-31`, `#EQ-35`, `#CLAIM-04`, `Ai:2024cnp#EQ-07`, `#EQ-15`, `Ai:2025quf#EQ-09`, `#CLAIM-01`
+- **Proposed work:** Bookkeeping only (`track: literature`). Reassess `formalization_status` on `Ai:2020ptm#EQ-35`, `#EQ-30`, `#EQ-31`; link existing theorems and refresh stale notes on `Ai:2024cnp#EQ-15` (`T001-42/55/60/70`), `Ai:2025quf#EQ-09` (`T001-25`), `Ai:2024cnp#EQ-07` (`T001-102`), `Ai:2020ptm#EQ-06` (`T001_102.hasSum_sectorZ`), `Ai:2020ptm#EQ-16` (`T001_71.bessel_order_two`), and `Ai:2025quf#CLAIM-01` (`T001-47/116/134/142`); and remove/reconcile the stale `rfl` link `T001_126.guarded_eq`.
+
+#### 1AM. Higher-Order Hankel Asymptotics and Finite-$(x, M)$ Tail-Bound Boundary ([`T001-147`](../tasks/T001-147.yaml)) *(gap from `T001-71` / `T001-93` / `T001-98`; open)*
+- **Claims:** `Ai:2020ptm#EQ-16`, `#LIMIT-04`
+- **Proposed open-outcome formalization:** Extend `T001_71.bessel_order_two` to the general order-$K$ Hankel asymptotic expansion of $I_n(x)/I_0(x)$ with $O(x^{-(K+1)})$ remainder, and classify the intermediate finite-$(x,M)$ crossing between `besselTail x M` and `printedBound x M` left open by `T001-98`.
+
+#### 1AN. Multi-Flavour Fixed-Sector Partition Function and Sum-First Finite-Volume Instanton Density ([`T001-148`](../tasks/T001-148.yaml)) *(gap from `T001-92` / `T001-100` / `T001-102`; open)*
+- **Claims:** `Ai:2020ptm#EQ-06`, `#EQ-19`
+- **Proposed open-outcome formalization:** Formalize the arbitrary-$N_f$ complex-argument fixed-sector partition function $Z_{\Delta n}$ and its $N_f \bmod 2$ phase shifts (`CPlimits.tex` L1385–1393), and evaluate the sum-first finite-volume instanton density and fluctuation (`CPlimits.tex` L2185–2187) against fixed-sector and volume-first cutoff limits.
+
+#### 1AO. Direct Derivation of the Sector-Weight Differential Recurrence and Taylor Series ([`T001-149`](../tasks/T001-149.yaml)) *(gap from `T001-55` / `T001-60` / `T001-97`; open)*
+- **Claims:** `Ai:2020ptm#EQ-10`, `#EQ-11`, `#ASSUMP-05`, `#ASSUMP-06`, `#ASSUMP-07`
+- **Proposed open-outcome formalization:** Derive $g'_d(\Omega)=f_1(0)(g_{d+1}+g_{d-1})$ directly from `SubvolumeConvolution`, `SmallVolumeAnsatz`, and `SlopeDominated` (and its `WeakAnsatz`/complex variants) without passing through the explicit Bessel solution, and connect to `T001_97.lattice_taylor_hasSum_besselISer`.
+
+#### 1AP. Finite-Anomaly-Coupling Charged-Pion Scalar Coupling and $\varphi_1 + \varphi_2 = \xi$ Error ([`T001-150`](../tasks/T001-150.yaml)) *(gap from `T001-35` / `T001-45` / `T001-116` / `T001-134` / `T001-142`; open)*
+- **Claims:** `Ai:2025quf#CLAIM-01`, `#EQ-06`, `#LIMIT-01`
+- **Proposed open-outcome formalization:** Drop exact `(C1)` ($\varphi_1+\varphi_2=\xi$) in `T001-35`/`T001-45`, evaluate `Re K` at exact finite-$|\lambda|$ two-flavour global minima (`T001-116`/`134`/`142`), determine the exact vanishing locus including near $m_1=m_2, \bar\theta+\xi=\pi$, bound the `(C1)` error as $c\to\infty$, and compare $U=u_0 e^{iP} u_0$ vs $U=U_0 e^{iP}$.
+
+#### 1AQ. Full $N_f$-Flavour Large-$N_c$ Auxiliary-Field and Mass Lagrangian ([`T001-151`](../tasks/T001-151.yaml)) *(gap from `T001-25` / `T001-34` / `T001-96` / `T001-110`; open)*
+- **Claims:** `Ai:2025quf#EQ-12`, `#EQ-09`, `#EQ-10`, `#ASSUMP-03`
+- **Proposed open-outcome formalization:** Combine the $N_f$-flavour quark-mass potential with `T001-25`'s auxiliary-field sector (`clearingcomment.tex` L222–249), compare the eliminated quadratic potential against the periodic cosine determinant potential (stationarity, $\eta'$ mass, susceptibility, $2\pi$-periodicity/cusps), and test $U(1)_A$ covariance under $\xi=\theta$ and $\xi=-\bar\alpha$.
+
 ---
 
-## Tier 2 — Completed / Submitted (`T001-56`–`T001-59`, `T001-65`–`T001-68`, `T001-75`–`T001-78`, `T001-82`–`T001-83`) & Open / Newly Seeded (`T001-84`–`T001-85`, `T001-88`–`T001-89`, `T001-105`–`T001-106`, `T001-109`, `T001-111`–`T001-113`, `T001-120`, `T001-131`, `T001-133`, `T001-136`–`T001-137`, `T001-139`, `T001-141`, `T001-144`–`T001-145`)
+## Tier 2 — Completed / Submitted (`T001-56`–`T001-59`, `T001-65`–`T001-68`, `T001-75`–`T001-78`, `T001-82`–`T001-83`) & Open / Newly Seeded (`T001-84`–`T001-85`, `T001-88`–`T001-89`, `T001-105`–`T001-106`, `T001-109`, `T001-111`–`T001-113`, `T001-120`, `T001-131`, `T001-133`, `T001-136`–`T001-137`, `T001-139`, `T001-141`, `T001-144`–`T001-145`, `T001-152`)
 
 Formalizable with explicit finite-dimensional, separable-Hilbert, or discrete-lattice toy models:
 
@@ -313,21 +341,27 @@ These come from the audit of Wave 12 on 2026-12-24.
 
 These come from the audit of Wave 13 on 2026-12-24.
 
-#### 2AD. Fixed-Endpoint Joint Limits, Wrapping Windows, and Thermal Winding Averages ([`T001-139`](../tasks/T001-139.yaml)) *(gap from `T001-16` / `T001-131`; open)*
+#### 2AD. Fixed-Endpoint Joint Limits, Wrapping Windows, and Thermal Winding Averages ([`T001-139`](../tasks/T001-139.yaml)) *(gap from `T001-16` / `T001-131`; completed)*
 - **Claims:** `Ai:2025quf#EQ-01`, `#EQ-02`
 - **Proposed open-outcome formalization:** Evaluate the joint $(N,\beta)$ limit for fixed-endpoint rotor modes (interior and boundary-layer windows), average the periodic window integral over thermal winding sectors, treat wrapping windows $L>\beta/2$, and relax `ContDiff` to `ContDiffOn` on $[0,\beta]$.
 
-#### 2AE. Single-Bessel Collapse, Finite-Volume Partition Zeros, and Massless Limit ([`T001-141`](../tasks/T001-141.yaml)) *(gap from `T001-126` / `T001-133`; open)*
+#### 2AE. Single-Bessel Collapse, Finite-Volume Partition Zeros, and Massless Limit ([`T001-141`](../tasks/T001-141.yaml)) *(gap from `T001-126` / `T001-133`; completed)*
 - **Claims:** `Ai:2020ptm#EQ-02`, `#EQ-12`, `#EQ-13`, `#ASSUMP-02`
 - **Proposed open-outcome formalization:** Characterize radial scale functions $\beta(|z|^2)$ for which Wirtinger derivatives produce single-order Bessel functions, locate finite-volume zeros of the truncated partition function at $\theta+\alpha=0$, test smoothness through $z=0$ and the $m\to 0^+$ limit, and instantiate `box_deficit` on $[-L,L]^d$.
 
-#### 2AF. Unitary vs Wick-Rotated Trace Ratios and Spectral-Gap Rates on Finite Graphs ([`T001-144`](../tasks/T001-144.yaml)) *(gap from `T001-136`; open)*
+#### 2AF. Unitary vs Wick-Rotated Trace Ratios and Spectral-Gap Rates on Finite Graphs ([`T001-144`](../tasks/T001-144.yaml)) *(gap from `T001-136`; completed)*
 - **Claims:** `Ai:2024cnp#EQ-18`, `#EQ-19`, `#ASSUMP-09`, `#LIMIT-08`
 - **Proposed open-outcome formalization:** Compare unitary $U=\exp(-iH\Delta t)$ and Wick-rotated trace ratios, separate genuine non-vanishing denominator convergence from totalized $a/0=0$, determine spectral-gap rates and simple top-modulus eigenvalue limits, and extend projector agreement to disconnected graphs.
 
-#### 2AG. Intensive vs Extensive Integrality Limits and the Infinite-Line Captured-Charge Law ([`T001-145`](../tasks/T001-145.yaml)) *(gap from `T001-112` / `T001-137`; open)*
+#### 2AG. Intensive vs Extensive Integrality Limits and the Infinite-Line Captured-Charge Law ([`T001-145`](../tasks/T001-145.yaml)) *(gap from `T001-112` / `T001-137`; completed)*
 - **Claims:** `Ai:2024cnp#LIMIT-05`, `Ai:2020ptm#LIMIT-03`
 - **Proposed open-outcome formalization:** Compare $\phi(2\pi)$, $\mathbb{P}(Q\in\mathbb{Z})$, and $-l^{-d}\log\phi(t)$ for $d$-dimensional cube windows $[0,l]^d$ as $l\to\infty$ and under joint $(\kappa,w,l)$ scaling; construct the infinite-line law $\nu_\infty$ without `[IsFiniteMeasure μ]` and the periodized circle density $g_L$.
+
+### Newly Seeded Tier 2 Formalization Gaps (Wave 15 — `T001-152`)
+
+#### 2AH. General $N\times N$ Matrix Chern–Simons Transgression and Nonzero-Winding $SU(2)$ Maps ([`T001-152`](../tasks/T001-152.yaml)) *(gap from `T001-29`; open)*
+- **Claims:** `Ai:2024vfa#EQ-06`, `#CLAIM-01`
+- **Proposed open-outcome formalization:** Generalize `T001-29`'s $2\times 2$ Abelian zero-winding Chern–Simons shift identity to arbitrary $N\times N$ complex matrices (or a cyclic-trace $\mathbb{C}$-algebra), construct explicit smooth non-Abelian degree-$k$ $SU(2)$ maps on $[0,1]^3$ with nonzero Maurer–Cartan winding integral equal to $k\in\mathbb{Z}$, and prove additivity of the winding integral under pointwise multiplication of periodic maps. Continuum $T^4$ principal-bundle geometry stays in Tier 3C.
 
 ---
 
@@ -389,29 +423,48 @@ All eight tasks from the Wave 12 audit are certified, `T001-133` after its fix `
 
 ---
 
+<a id="wave-14"></a>
+
+## Wave 14 — Completed Follow-Ups (`T001-138`–`T001-145`)
+
+All eight tasks from the Wave 13 audit are certified, `T001-141` after its fix `F001-141`.
+
+| Task | Claim IDs | Scope and what remains |
+| :--- | :--- | :--- |
+| [`T001-138`](../tasks/T001-138.yaml) | `Ai:2020ptm#EQ-07`, `#ASSUMP-04`, `#LIMIT-02` | Punctured-denominator variable-tilt Bessel ratios (including $|n|=|m|$), individual $2\pi$- and $\pi$-periodic $C^1$ test subclasses, non-periodic windows, left-half-plane tilts, and variable-tilt correlator ratios. Continuum instanton-gas partition function stays in Tier 3D. *(certified by `R001-138`)* |
+| [`T001-139`](../tasks/T001-139.yaml) | `Ai:2025quf#EQ-01`, `#EQ-02` | Centered fixed-endpoint joint $(N,\beta)$ limits (boundary-layer and interior), wrapping-window reductions, drift convergence iff, `ContDiffOn` pairings with exact endpoint-agreement iff, and Gaussian thermal winding averages (including cutoff-independent full period $L=\beta/2$). Continuum rotor path-integral measure stays in Tier 3B. *(certified by `R001-139`)* |
+| [`T001-140`](../tasks/T001-140.yaml) | `Ai:2020ptm#EQ-29`, `#EQ-30`, `#CLAIM-04` | Full-circle differentiability and cusp classification for the minimized diagonal three-flavour potential, global uniqueness modulo periods, uniform strong-coupling angle convergence on $|q|\le\pi/2$, cubic linearization error bounds (`EQ-30`), and physical quark-mass cusp boundary. Status reassessment of `#EQ-30` moved to `1AL`; kinetic term & QCD→EFT matching stay in Tier 3D. *(certified by `R001-140`)* |
+| [`T001-141`](../tasks/T001-141.yaml) / [`F001-141`](../tasks/F001-141.yaml) | `Ai:2020ptm#EQ-02`, `#EQ-12`, `#EQ-13`, `#ASSUMP-02` | Characterization of single-Bessel Wirtinger collapse ($\beta(r)=c\sqrt{r}$), unique positive finite-volume partition zeros on the alternating ray for odd cutoffs, smooth extension through $z=0$, massless $m\to 0^+$ limit (`F001-141` fixed missing non-vanishing residue hypothesis), and $[-L,L]^d$ box deficit. Interactions, determinants, and operator identification stay in Tier 3D. *(completed via `F001-141`; certified by `R-F001-141`)* |
+| [`T001-142`](../tasks/T001-142.yaml) | `Ai:2025quf#EQ-06`, `#LIMIT-01` | Global attainment in Extensions, full 2D boundary-layer cluster-point classification around $(m_1=m_2, s=\pi, c\to\infty)$ across fixed nonzero slopes, zero slope ($a^2 \le \liminf c|b-a|$), and fixed $c$, plus Hessian eigenvalue zero-locus and anomaly-curvature sign flip across $c^*$. Finite-$c$ charged-pion coupling bridge moved to `1AP`. *(certified by `R001-142`)* |
+| [`T001-143`](../tasks/T001-143.yaml) | `Ai:2020ptm#EQ-17`, `#LIMIT-04` | Unequal numerator/denominator cutoffs $M_1, M_2$, retained vs flattened quotients at nonzero charge density $\gamma$, explicit non-asymptotic retained error bound, and single-shift classification. Path-integral factorization stays in Tier 3D. *(certified by `R001-143`)* |
+| [`T001-144`](../tasks/T001-144.yaml) | `Ai:2024cnp#EQ-18`, `#EQ-19`, `#ASSUMP-09`, `#LIMIT-08` | Wick-rotated vs unitary finite-dimensional trace ratios, genuine eventual-nonvanishing denominator convergence criteria, spectral-gap exponential error rates, simple top-modulus character limits, and connected-graph trivial-action classification. Continuum gauge-group integral and Yang–Mills path integral stay in Tier 3B. *(certified by `R001-144`)* |
+| [`T001-145`](../tasks/T001-145.yaml) | `Ai:2024cnp#LIMIT-05`, `Ai:2020ptm#LIMIT-03` | Intensive vs extensive $d$-dimensional cube integrality scaling ($\phi(2\pi)$ and $\mathbb{P}(Q\in\mathbb{Z})$), infinite-line captured-charge law $\nu_\infty$ without `[IsFiniteMeasure μ]`, and periodized circle density $g_L$. Continuum 4D topological-charge density remains in Tier 3B/3D. *(certified by `R001-145`)* |
+
+---
+
 ## Tier 3 — Deferred / Continuum QFT & Path-Integral Prose
 
 These extracted items belong to infinite-dimensional continuum QFT, 4D path integrals, or non-Abelian principal-bundle geometry and are **not** direct Lean 4 formalization targets unless narrowed to a specific finite-dimensional counterexample (as done in `T001-29`):
 
 ### 3A. Dilute Instanton Gas & Fermion Propagator Expansions (`Ai:2024cnp`)
 - `Ai:2024cnp#DEF-01` — Instanton/anti-instanton count constraint $n - \bar n = \Delta n$.
-- `Ai:2024cnp#EQ-03`, `#EQ-04`, `#EQ-05`, `#EQ-06`, `#CLAIM-02` — Single-instanton and dilute-gas Dirac zero-mode propagators, free massive propagator away from instanton centers, and 1-flavour dilute-gas Bessel weight. *(The physical instanton derivation of `eq:Ansatz0` in `T001-55`/`T001-60`/`T001-70` and of the exterior Bessel kernel `K` in `T001-56`/`T001-61` also remain deferred here.)*
+- `Ai:2024cnp#EQ-03`, `#EQ-04`, `#EQ-05`, `#EQ-06`, `#EQ-07`, `#CLAIM-02` — Single-instanton and dilute-gas Dirac zero-mode propagators, free massive propagator away from instanton centers, 1-flavour dilute-gas Bessel weight, and continuum propagator derivation behind the volume-first correlator `#EQ-07` (whose algebraic Bessel-sum limit matches `T001-102`, tracked for linking in `1AL`). *(The physical instanton derivation of `eq:Ansatz0` and the convolution law in `#EQ-14`, `#EQ-15`, `Ai:2022htq#EQ-01`, `#EQ-02` from `T001-30`/`T001-55`/`T001-60`/`T001-70` and of the exterior Bessel kernel `K` in `Ai:2024cnp#EQ-08`–`#EQ-13`, `Ai:2025quf#EQ-11` from `T001-56`/`T001-61` also remain deferred here.)*
 
 ### 3B. Continuum 4D Yang–Mills Path Integrals & Open-Boundary Prescriptions
-- `Ai:2022htq#CLAIM-01`, `#EQ-07`, `#CLAIM-02` — Large-$T$ path-integral prescription with open boundary conditions and matching of the effective 't Hooft vertex phase $\xi$. *(Field-eigenstate path-integral representations behind `Ai:2022htq#EQ-04`–`#EQ-06` in `T001-58`/`T001-65`/`T001-75` remain deferred here.)*
-- `Ai:2024cnp#EQ-01`, `#EQ-02` — Formal continuum infinite-volume-first vs finite-volume pure-gauge-boundary path-integral definitions. *(Continuum 4D path-integral factorization in `T001-62`/`T001-71`, cluster decomposition `#ASSUMP-04` in `T001-64`/`T001-73`, and 4D Yang–Mills correlator renormalization / continuum limits in `#DEF-02`, `#DEF-03`, `#CLAIM-03` from `T001-63`/`T001-68`/`T001-72`/`T001-78` remain deferred here.)*
-- `Ai:2024cnp#CLAIM-04`, `#EQ-17`, `#EQ-18`, `#EQ-19` — Open-boundary Yang–Mills surface data, smeared Gauss generator with surface term, formal gauge-invariant projector integral over $\omega$, and Yang–Mills path integral from the unrestricted projector.
+- `Ai:2022htq#CLAIM-01`, `#EQ-07`, `#CLAIM-02` — Large-$T$ path-integral prescription with open boundary conditions and matching of the effective 't Hooft vertex phase $\xi$. *(Field-eigenstate path-integral representations behind `Ai:2022htq#EQ-04`–`#EQ-06` in `T001-58`/`T001-65`/`T001-75` and the continuum Euclidean path-integral functional-measure construction of the 1D rotor behind `Ai:2025quf#EQ-01` remain deferred here.)*
+- `Ai:2024cnp#EQ-01`, `#EQ-02`, `#CLAIM-01` — Formal continuum infinite-volume-first vs finite-volume pure-gauge-boundary path-integral definitions and the physical CP inference of `#CLAIM-01` at L198. *(Continuum 4D path-integral factorization in `T001-62`/`T001-71`, cluster decomposition `#ASSUMP-04` in `#EQ-10` from `T001-64`/`T001-73`/`T001-80`, and 4D Yang–Mills correlator renormalization / continuum limits in `#DEF-02`, `#DEF-03`, `#CLAIM-03` from `T001-63`/`T001-68`/`T001-72`/`T001-78` remain deferred here.)*
+- `Ai:2024cnp#CLAIM-04`, `#CLAIM-05`, `#EQ-16`, `#EQ-17`, `#EQ-18`, `#EQ-19` — Open-boundary Yang–Mills surface data and non-Abelian timelike-boundary flux (`#CLAIM-05`), distributional $\delta^3$ Yang–Mills canonical commutator (`#EQ-16`), smeared Gauss generator with surface term, formal gauge-invariant projector integral over $\omega$, and Yang–Mills path integral from the unrestricted projector.
 
 ### 3C. 4D Torus ($T^4$) Bundle Geometry & Functional-Integral Inner Products (`Ai:2024vfa`)
-- `Ai:2024vfa#DEF-03`, `#DEF-04`, `#DEF-05`, `#EQ-07` — Transition functions on opposite $T^4$ faces, temporal transition winding $\nu(U; S)$, 3D Chern–Simons functional $W[A]$, and $\frac{1}{16\pi^2}\int_{T^4} F\tilde F \in \mathbb{Z}$. *(Concrete finite-dimensional checks of the Chern–Simons shift and periodic face cancellation were already formalized in `T001-29`.)*
-- `Ai:2024vfa#EQ-09`, `#EQ-15`, `#EQ-16` — Functional-integral inner product restricted to the gauge slice, temporal-gauge Gauss law $(D\cdot E)^a\Psi = 0$, and smeared Gauss generator with surface flux. *(Finite-graph discrete IBP and boundary-vanishing kernel equivalence for `EQ-15`/`EQ-16` were partially formalized in `T001-51`; continuum functional operators, 4D gauge-orbit derivatives, physical Hamiltonian domains, gauge-fixing `#ASSUMP-06`/`#ASSUMP-07`, temporal-gauge physical inner products `#ASSUMP-08`/`#ASSUMP-09`, and non-normalizable gauge-field $\delta(\theta^{(i)} - \theta^{(j)})$ overlaps in `#EQ-11`/`#CLAIM-02`/`Ai:2024cnp#CLAIM-06`/`#CLAIM-07` from `T001-66`/`T001-67`/`T001-76`/`T001-77` remain deferred.)*
+- `Ai:2024vfa#DEF-03`, `#DEF-04`, `#DEF-05`, `#EQ-06`, `#EQ-07`, `#CLAIM-01` — Transition functions on opposite $T^4$ faces, temporal transition winding $\nu(U; S)$, 3D Chern–Simons functional $W[A]$, continuum gauge shift `#EQ-06`, degree integrality `#CLAIM-01`, and $\frac{1}{16\pi^2}\int_{T^4} F\tilde F \in \mathbb{Z}$. *(Concrete finite-dimensional checks of the Chern–Simons shift and periodic face cancellation were formalized in `T001-29` and extended to $N\times N$ matrices and nonzero-winding $SU(2)$ maps in `2AH` / `T001-152`.)*
+- `Ai:2024vfa#EQ-08`, `#EQ-09`, `#EQ-10`, `#EQ-12`–`#EQ-16`, `#CLAIM-03` — Functional-integral inner product restricted to the gauge slice, continuum functional derivatives and $\delta W/\delta A = gB/(8\pi^2)$ (`#EQ-08`, `#EQ-10`, `#EQ-12`–`#EQ-14`), temporal-gauge Gauss law $(D\cdot E)^a\Psi = 0$, smeared Gauss generator with surface flux, and continuum Noether commutation $[H, Q(\Omega)]=0$ (`#CLAIM-03`). *(Algebraic/1D-line models for `#EQ-08`/`#EQ-10`/`#EQ-12`–`#EQ-14` were formalized in `T001-38`/`T001-49`/`T001-50`/`T001-124`, and finite-graph discrete IBP/kernel invariance for `#EQ-15`/`#EQ-16`/`#CLAIM-03` in `T001-39`/`41`/`51`/`53`/`54`; continuum functional operators, 4D gauge-orbit derivatives, physical Hamiltonian domains, gauge-fixing `#ASSUMP-06`/`#ASSUMP-07`, temporal-gauge physical inner products `#ASSUMP-08`/`#ASSUMP-09`, and non-normalizable gauge-field $\delta(\theta^{(i)} - \theta^{(j)})$ overlaps in `#EQ-11`/`#CLAIM-02`/`Ai:2024cnp#CLAIM-06`/`#CLAIM-07` from `T001-66`/`T001-67`/`T001-76`/`T001-77` remain deferred.)*
 
-### 3D. Instanton Backgrounds, Determinants & EFT Matching (`Ai:2020ptm`)
-- `Ai:2020ptm#EQ-20`, `#EQ-22`, `#DEF-01`, `#EQ-01` — BPST fields, their zero modes and regulated propagators, the collective-coordinate weight $\kappa$, and the dilute-gas fermion propagator. *(The instanton-gas sector sums enter `1S` and `1T` as inputs.)*
+### 3D. Instanton Backgrounds, Determinants & EFT Matching (`Ai:2020ptm`, `Ai:2025quf`)
+- `Ai:2020ptm#EQ-20`, `#EQ-22`, `#DEF-01`, `#EQ-01` — BPST fields, their zero modes and regulated propagators, the collective-coordinate weight $\kappa$, and the dilute-gas fermion propagator. *(The instanton-gas sector sums and physical operator/density identifications behind `#EQ-02`–`#EQ-07`, `#EQ-12`, `#EQ-13`, `#EQ-18`, `#EQ-19` enter Tier 1/2 tasks as inputs.)*
 - `Ai:2020ptm#EQ-24`, `#EQ-28`, `#DEF-02` — Chiral anomaly, determinant phases and their continuation to Minkowski space. *(`#DEF-02` supplies the total mass phase $\bar\alpha$ and determinant moduli, which enter Lean results as parameters.)*
-- `Ai:2020ptm#CLAIM-04` — Matching of the 't Hooft vertex to the chiral Lagrangian and proportionality of $m_{\eta'}^2$ to the subvolume susceptibility.
+- `Ai:2020ptm#CLAIM-04`, `#EQ-29`, `#EQ-31`, `Ai:2025quf#EQ-05`, `#EQ-09`, `#EQ-10`, `#EQ-12`, `#CLAIM-02` — QCD-to-chiral-EFT matching of the 't Hooft vertex and large-$N_c$ auxiliary Lagrangian (selecting $\xi = \theta$ vs $-\bar\alpha$), proportionality of $m_{\eta'}^2$ to the subvolume susceptibility, kinetic-term derivation from QCD, and one-loop neutron EDM conclusions (`Ai:2025quf#CLAIM-02`).
 - `Ai:2020ptm#DEF-06` — Chern–Simons functional and rephased wave functional on gauge fields. *(The functional-derivative operators and domains behind `#EQ-33`, `#EQ-34` and `#CLAIM-07` also remain here. `T001-38` covers only their algebra.)*
-- *(Also deferred: path-integral factorization behind `#EQ-08`, `#EQ-14` and `#EQ-15`; mode expansions, continuum spectrum and pole prescription behind `#EQ-23`, `#EQ-25`, `#EQ-27` and `#EQ-36`; $\theta$ superselection in `#CLAIM-06`; and the physical conclusions of `#CLAIM-01`, `#CLAIM-02`, `#CLAIM-03` and `#CLAIM-05` for QCD.)*
+- *(Also deferred: path-integral factorization behind `#EQ-08`, `#EQ-09`, `#EQ-11`, `#EQ-14`, `#EQ-15` and `#EQ-17`; continuum Dirac operator domains, gauge-background continuation, mode expansions, continuum spectrum and pole prescription behind `#EQ-21`, `#EQ-23`, `#EQ-25`, `#EQ-26`, `#EQ-27` and `#EQ-36`; semiclassical WKB/path-integral prefactor behind `#EQ-32` and $\theta$ superselection in `#CLAIM-06`; and the physical conclusions of `#CLAIM-01`, `#CLAIM-02`, `#CLAIM-03` and `#CLAIM-05` for QCD.)*
 
 ### 3E. Explicit BPST Fields and Zero Modes (audit proposal of 2026-12-22, no task seeded)
 - **Claims:** `Ai:2020ptm#EQ-20`, `#EQ-22`, `Ai:2024cnp#EQ-03`

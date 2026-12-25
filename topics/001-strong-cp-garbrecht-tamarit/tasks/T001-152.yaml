@@ -1,0 +1,13 @@
+id: T001-152
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Generalize the Chern-Simons gauge transgression identity to N x N matrices and construct nonzero-winding SU(2) maps on the unit cube (Ai:2024vfa#EQ-06, #CLAIM-01)"
+track: extension
+budget_tier: deep
+estimated_tokens: 20k-40k
+status: open
+github_issue: null
+depends_on:
+  - T001-29
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. torus.tex L194-195, L204, L239-260, L373-389. T001-29 proved the local Chern-Simons transgression identity only for 2x2 matrices and evaluated it on an Abelian diagonal SU(2) family U(t) = exp(i t sigma_3) whose winding density tr((U^{-1} dU)^3) vanishes identically. (1) Generalize the pointwise Chern-Simons gauge-shift identity (cs(A') - cs(A) = winding(U) + exact divergence term) from 2x2 matrices to general N x N complex matrices (Matrix (Fin N) (Fin N) C, or a unital C-algebra with cyclic trace) for arbitrary smooth invertible gauge maps U and gauge potentials A, verifying the exact sign of the divergence term under the consistent transition rule A' = U^{-1} A U + i U^{-1} dU and the exact discrepancy under the mixed rule of L253. (2) Construct an explicit non-Abelian smooth SU(2) map U_k : R^3 -> SU(2) on [0,1]^3 (for k in Z, e.g. spherical/radial hedgehog or stereographic degree-k map constant on the boundary of [0,1]^3) with nonzero Maurer-Cartan winding density tr((U^{-1} dU)^3), and prove that its normalized cube integral equals the integer k (and for periodic A, the full Chern-Simons shift W[A'] - W[A] equals k). (3) Prove additivity of the normalized winding integral under pointwise multiplication of boundary-constant/periodic matrix maps (W[U_1 U_2] = W[U_1] + W[U_2], identifying the exact boundary divergence term and showing it vanishes under periodic boundary conditions). Useful results: T001_29.wedge, T001_29.pair, T001_29.cube, T001_29.cs. Items (1) and (2)-(3) are independent, so either subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include source-linked ProvenanceRecords, sorry-free proofs, and links in claims.yaml with honest statuses."
