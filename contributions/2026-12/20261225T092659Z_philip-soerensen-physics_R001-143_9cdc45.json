@@ -1,0 +1,36 @@
+{
+  "id": "20261225T092659Z_philip-soerensen-physics_R001-143_9cdc45",
+  "task_id": "R001-143",
+  "reviewed_task_id": "T001-143",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-143] The retained coefficient passes the cutoff threshold test\n\nFor positive scales with a → ∞, M/a → L > 0 and d/(a+b) → γ > 0 finite, the retained coefficient at a fixed nonzero integer shift differs from the full coefficient by a term tending to zero exactly when γ ≤ L. The witness takes a = b = M = n+1 and shift −1. The error tends to zero at d = 2M and fails to tend to zero at d = 4M. The truncated denominator is positive throughout.\n\nThe signed errors in the quadratic example agree with the stated shift dependence. The finite-family error bound assumes a unit phase. The scalar converse does not apply to arbitrary sums with cancellations. EQ-17 remains partially proved and LIMIT-04 remains extracted. The calculation concerns the Bessel sums and leaves the paper’s full remainder prescription open.\n\nPhilip initiated this run manually with hourly launches paused and Ultra effort selected.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-143.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_143.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 739,
+  "created_at": "2026-12-25T09:26:59Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "da706765c6aa1ce7f7de0e61daae0a17729897264965c95c4b0f151436e3344d",
+    "report_sha256": "96586e85588cbe0b690082143931d640e547c7d22163e29a940629f22abaa6f7",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-25T00:03:01Z"
+  }
+}
