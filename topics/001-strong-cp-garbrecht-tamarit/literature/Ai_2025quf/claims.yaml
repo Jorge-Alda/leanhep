@@ -412,20 +412,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.PhaseLifts.covariant_of_expCovariant_orbitContinuous
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_44.lean
         declaration: LeanHEP.Topics.StrongCP.PhaseLifts.theta_option_not_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.option_change
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.rotation
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:44Z"
-    notes: >-
-      T001-34 (LeanHEP/Topics/StrongCP/Extensions/T001_34.lean) encodes the spurious rotation on real (theta,
-      alpha_bar) as theta -> theta + 2 N_f beta, alpha_bar -> alpha_bar - 2 N_f beta, with xi -> xi + 2 N_f beta
-      (SpurionCovariant). For N_f != 0 the invariant functions are exactly the functions of theta_bar = theta +
-      alpha_bar, and xi is covariant iff xi + alpha_bar is invariant.
-      T001-44 uses the same orbits t = 2 N_f beta. Under the exponential law, continuity of t -> xi(theta + t, alpha_bar - t) on a
-      preconnected set containing 0 makes the law exact on that set. Continuity on every whole orbit makes it exact
-      everywhere. Orbit continuity does not imply 2 pi-periodicity in theta, which moves between orbits. The
-      covariant option xi = theta has a 2 pi-periodic e^{-i xi} but is not itself periodic.
+    notes: "T001-34 (LeanHEP/Topics/StrongCP/Extensions/T001_34.lean) encodes the spurious rotation on real (theta, alpha_bar) as theta -> theta + 2 N_f beta, alpha_bar -> alpha_bar - 2 N_f beta, with xi -> xi + 2 N_f beta (SpurionCovariant). For N_f != 0 the invariant functions are exactly the functions of theta_bar = theta + alpha_bar, and xi is covariant iff xi + alpha_bar is invariant. T001-44 uses the same orbits t = 2 N_f beta. Under the exponential law, continuity of t -> xi(theta + t, alpha_bar - t) on a preconnected set containing 0 makes the law exact on that set. Continuity on every whole orbit makes it exact everywhere. Orbit continuity does not imply 2 pi-periodicity in theta, which moves between orbits. The covariant option xi = theta has a 2 pi-periodic e^{-i xi} but is not itself periodic. T001-151 takes constant rotations of the diagonal phase lifts and holds q and the velocities fixed. Both assignments shift by 2 n β. The combined kinetic, mass and auxiliary terms change by 2 n β q (s − 1)."
   - id: "Ai:2025quf#LIMIT-03"
     kind: validity_limit
     title: Auxiliary charge fluctuations in a subvolume
@@ -1010,12 +1006,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.AuxiliaryPhase.invariant_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_25.lean
         declaration: LeanHEP.Topics.StrongCP.AuxiliaryPhase.stationary_matches
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.covariant_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.negative_change
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:45Z"
-    notes: "T001-34 classifies, for N_f != 0, every real xi(theta, alpha_bar) with xi -> xi + 2 N_f beta: exactly xi = -alpha_bar + h(theta + alpha_bar) = theta + g(theta + alpha_bar) for arbitrary h or g. Both options theta and -alpha_bar are covariant and differ by theta_bar. An affine a theta + b alpha_bar + k is covariant iff a - b = 1. The invariant xi + alpha_bar equals theta_bar for the option theta and 0 for -alpha_bar. Status partially_proved: the covariance law is the one of the EQ-04 det term. T001-25 treats only the auxiliary-field sector (N_c/(a f_pi^2)) q^2 + s q sum phi_j − xi q of L225 on a local phase chart: invariant_iff shows invariance under all rotations iff s = +1, whereas the printed log term gives s = −1 (ANOM-001-05); for N_c, a, f_pi > 0 and s = +-1, stationary_matches equates the potential after eliminating q with (a f_pi^2/(4 N_c)) (sum phi − s xi)^2, the quadratic term of the determinant potential at |lambda| = a/(4 N_c f_pi^2). The kinetic and mass terms of L225 and the full matching statement of L249 are not formalized."
+    notes: "T001-34 classifies, for N_f != 0, every real xi(theta, alpha_bar) with xi -> xi + 2 N_f beta: exactly xi = -alpha_bar + h(theta + alpha_bar) = theta + g(theta + alpha_bar) for arbitrary h or g. Both options theta and -alpha_bar are covariant and differ by theta_bar. An affine a theta + b alpha_bar + k is covariant iff a - b = 1. The invariant xi + alpha_bar equals theta_bar for the option theta and 0 for -alpha_bar. Status partially_proved: the covariance law is the one of the EQ-04 det term. T001-25 treats only the auxiliary-field sector (N_c/(a f_pi^2)) q^2 + s q sum phi_j − xi q of L225 on a local phase chart: invariant_iff shows invariance under all rotations iff s = +1, whereas the printed log term gives s = −1 (ANOM-001-05); for N_c, a, f_pi > 0 and s = +-1, stationary_matches equates the potential after eliminating q with (a f_pi^2/(4 N_c)) (sum phi − s xi)^2, the quadratic term of the determinant potential at |lambda| = a/(4 N_c f_pi^2). T001-151 includes the diagonal kinetic and mass terms. For n ≥ 1 and either option, invariance of the full diagonal Lagrangian for every constant rotation and every q is equivalent to s = +1. The printed logarithms give s = −1 and a change of −4 n β q. These statements do not select a microscopic matching prescription."
   - id: "Ai:2025quf#EQ-10"
     kind: equation
     title: Matching prescriptions in the real-mass basis
@@ -1046,17 +1046,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.SpurionPhases.SpurionCovariant.at_real_mass
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
         declaration: LeanHEP.Topics.StrongCP.SpurionPhases.options_at_real_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.real_basis
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.cancelling
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:45Z"
-    notes: >-
-      For N_f != 0, T001-34 proves that the rotation by beta = alpha_bar/(2 N_f) sends (theta, alpha_bar) to
-      the real-mass point
-      (theta_bar, 0), where a covariant xi takes the value xi + alpha_bar. The options theta and -alpha_bar there
-      become theta_bar and 0, in the same order as in EQ-09. Status partially_proved: the basis-change consistency
-      is proved; the selection between the options is not formalized.
+    notes: "For N_f != 0, T001-34 proves that the rotation by beta = alpha_bar/(2 N_f) sends (theta, alpha_bar) to the real-mass point (theta_bar, 0), where a covariant xi takes the value xi + alpha_bar. The options theta and -alpha_bar there become theta_bar and 0, in the same order as in EQ-09. Status partially_proved: the basis-change consistency is proved; the selection between the options is not formalized. For s = +1 the argument t of the minimized energy in T001-151 is ξ + Σα. It equals θ + Σα for the first assignment and vanishes identically for the second. At fixed α the latter has no θ response. The curvature with respect to the independent target t is a separate quantity."
   - id: "Ai:2025quf#EQ-11"
     kind: equation
     title: Local phase after the complement is integrated out
@@ -1134,9 +1133,55 @@ items:
         declaration: LeanHEP.Topics.StrongCP.AuxiliaryPhase.det_curvature
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_25.lean
         declaration: LeanHEP.Topics.StrongCP.AuxiliaryPhase.stationary_matches
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.eliminate
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.stationary_q
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.coupling
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.minimum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.minimum_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.first_line
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.stationary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.second_line
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.kinetic_unit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.singlet
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.equal_mode
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.physical_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.error_bound
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.relaxed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.aligned
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.massless_response
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.zero_strength
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.fixed_physical
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.branches
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.quadratic_at_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.cosine_at_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.corner
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.different_corners
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-14T18:40:19Z"
-    notes: ANOM-001-05 and T001-25 concern the auxiliary phase sector only. For the transformation convention at L177 and L229 the working-copy replacement at L225 reverses the logarithmic coupling. With s = ±1 the stationary potential is a fπ² (Tr Φ − s ξ)²/(4N_c). The matching at L249 to the quadratic expansion with the same ξ requires s = +1 for general phases. See reports/ANOM-001-05.tex.
+    notes: "ANOM-001-05 and T001-25 concern the auxiliary phase sector only. For the transformation convention at L177 and L229 the working-copy replacement at L225 reverses the logarithmic coupling. With s = ±1 the stationary potential is a fπ² (Tr Φ − s ξ)²/(4N_c). The matching at L249 to the quadratic expansion with the same ξ requires s = +1 for general phases. See reports/ANOM-001-05.tex. T001-151 uses real diagonal lifts, n ≥ 1, A_i = f² B m_i, C = a f²/(2 N_c), x_i = α_i + φ_i and t = s ξ + Σα. Elimination takes a, f, N_c positive and s² = 1. At matching 2 |λ| f⁴ = C the cosine and quadratic terms have equal curvature at zero residual. After removing the constant, their difference is bounded by (5/96) |C| |t−Σx|⁴ for |t−Σx| ≤ 1. For a common displacement with speed sqrt(2/(n f²)), the kinetic coefficient is 1/2 and the aligned curvature is (2/f²)(ΣA_i/n + n C). This direction is an eigenmode at alignment exactly for equal A_i. For a working copy of clearingcomment.tex L249 replace the sentence beginning ‘Note that for either option’ by ‘At an aligned vacuum with equal quark masses \\(m\\), the canonically normalized diagonal singlet has \\(m_{\\eta'}^2=2B_0m+N_f a/N_c\\). For fixed \\(N_f,a,B_0,m\\), the anomaly contribution scales as \\(1/N_c\\). The full expression has this scaling in the chiral limit.’ The quadratic minimum over all real lifts exists exactly for C ≥ 0, and the cosine minimum exists for every C. Both minima are 2π-periodic in ξ for either sign since a lift absorbs any integer branch shift. The fixed quadratic potential is periodic in ξ only at C = 0. For A_i > 0 and C ≥ 0 the second derivative of either minimum at t = 0 equals χ = C/(1+C Σ 1/A_i). For C ≥ 0, a zero coefficient A_i or C makes the energy constant in t. For three positive A_i and C > 0 the quadratic minimum is differentiable at t = π exactly if some A_i ≤ 2χ. The cosine model also permits C ≤ 2χ. At a cusp the one-sided slopes are nonzero and opposite. These are results for the diagonal potentials only."
