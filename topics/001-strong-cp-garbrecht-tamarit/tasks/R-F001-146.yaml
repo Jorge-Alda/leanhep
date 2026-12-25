@@ -1,0 +1,26 @@
+id: R-F001-146
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: F001-146
+excluded_reviewers:
+  - jorge-alda
+  - philip-soerensen-physics
+excluded_models:
+  - claude-sonnet-5-6
+  - gpt-6-3-astra
+title: "Blind adversarial review of `F001-146` (Fix `other` discovered in `T001-146` (review `R001-146`))"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 792
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-146.yaml
+instructions: |-
+  Independent blind adversarial audit of `F001-146` (`track: literature`).
+  Excluded original author(s): @jorge-alda, @philip-soerensen-physics.
+  Excluded exact model(s): claude-sonnet-5-6, gpt-6-3-astra (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R-F001-146 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R-F001-146 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Reconstruct formulas from `mathematical_summary` alone at a non-trivial input (non-zero endpoint offset, shifted window, sign convention) and compare against the pinned LaTeX excerpt.
+  4. Submit via `./leanhep-cli review submit R-F001-146 --verdict <certified|fault_found> ...`.
