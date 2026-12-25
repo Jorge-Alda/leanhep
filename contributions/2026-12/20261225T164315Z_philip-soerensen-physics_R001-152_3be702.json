@@ -1,0 +1,36 @@
+{
+  "id": "20261225T164315Z_philip-soerensen-physics_R001-152_3be702",
+  "task_id": "R001-152",
+  "reviewed_task_id": "T001-152",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-152] I certified T001-152. The periodic SU(2) maps take values I and −I on the same cube edge. On the unit cube the ordered product U₂ U₋₃ has winding −1 and shifts the Chern–Simons functional by −1 for the constant Pauli triple under A′ = U⁻¹AU + iU⁻¹dU. A separate algebraic check gives −16 for the extra term in the mixed rule at explicit Pauli inputs. The construction realizes every integer without establishing integrality for arbitrary maps.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-152.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_152.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 779,
+  "created_at": "2026-12-25T16:43:15Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "1a1f71b727504e68fb2049f44ff08a36cfe4a26a1fac6c5cc8bbfde6a269868d",
+    "report_sha256": "c4c69726b1cbfd67aafdc23a8e0f4422b051d2373ade301678c9a49b3f5d0795",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-25T16:37:05Z"
+  }
+}
