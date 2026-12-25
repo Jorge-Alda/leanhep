@@ -1,0 +1,36 @@
+{
+  "id": "20261225T173823Z_Jorge-Alda_R001-151_c1e162",
+  "task_id": "R001-151",
+  "reviewed_task_id": "T001-151",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-151] I certify T001-151. In the statements I compared (invariance, elimination of q, curvature at zero target, periodicity and the thresholds at pi), the claim records Ai:2025quf ASSUMP-03, EQ-09, EQ-10 and EQ-12 keep the Lean hypotheses; EQ-09, EQ-10 and EQ-12 are partially_proved and ASSUMP-03 is encoded_as_hypothesis. Lean's equal_mode says only that A_i + n C is independent of i exactly for equal A_i; the witness eigen_link adds that at alignment the derivative of the i-th gradient component along the common direction is A_i + n C, for both potentials. For A = (1,1,1), C = 1/4 the witness gives second derivative 1/7 at zero for the cosine minimum and a kink with nonzero slopes at pi for the quadratic minimum. For n >= 1 and C < 0 the quadratic infimum is Lean's default value 0. Disclosure: before Stage 1 this session had read parts of T001-151 (its summary, the EQ-09 notes and some theorem signatures) and had drafted the wording of the EQ-09 note now in claims.yaml. The Stage-1 back-translation came from a context-isolated subagent given only the anonymized code.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "claude-sonnet-5-6",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-151.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_151.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 782,
+  "created_at": "2026-12-25T17:38:23Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "fc38567bdb437c08f5b88c5c9782aa9a065e5e3ae54da5376e17512c32b10af1",
+    "report_sha256": "b4587dfa491784619c3f6f53a8549802ce66b9a179b30298e8a1691b08b958bb",
+    "checker_model": "claude-sonnet-5-6",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-25T17:37:54Z"
+  }
+}
