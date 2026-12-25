@@ -1010,7 +1010,11 @@ items:
       latex_label: "eq:options2"
       snippet_sha256: 9cad0e11cb16cf783a4bd460d9e485bb354eb3e5cf2ea383e20ab791fc8e7a13
     latex_verbatim: "\\begin{align}\n    -\\theta q(x)\\rightarrow -\\xi q(x)\\,,\n\\end{align}\nwith the two options \n\\begin{align}\n\\label{eq:options2}\n    \\xi=\\begin{cases}\n        \\theta \\\\ -\\bar{\\alpha}\n    \\end{cases} \\quad (\\text{in the general basis where } M={\\rm diag}(m_1 e^{\\i\\alpha_1},...,m_{N_f} \\e^{\\i\\alpha_{N_f}}))\\,.\n\\end{align}"
-    mathematical_summary: For general mass phases, the replacement −θ q(x) ↦ −ξ q(x) admits ξ = θ or ξ = −ᾱ in the two matching prescriptions considered. Both prescriptions shift ξ by 2 N_f β. The sign of the logarithmic coupling determines whether the auxiliary sector is invariant.
+    mathematical_summary: >-
+      Lines 232–241 replace −θ q(x) by −ξ q(x) with ξ = θ or ξ = −ᾱ. On real
+      phase lifts both choices shift by 2 N_f β under L229. For N_f > 0
+      and φ_j ↦ φ_j + 2β, the printed logarithmic term at L225 gives −q Σφ_j
+      on a local chart. Invariance under all rotations at all q requires +q Σφ_j.
     assumptions:
       - "Ai:2025quf#ASSUMP-03"
     validity_limits: []
@@ -1033,7 +1037,17 @@ items:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_25.lean
         declaration: LeanHEP.Topics.StrongCP.AuxiliaryPhase.invariant_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_25.lean
+        declaration: LeanHEP.Topics.StrongCP.AuxiliaryPhase.printed_log
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_25.lean
+        declaration: LeanHEP.Topics.StrongCP.AuxiliaryPhase.det_curvature
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_25.lean
         declaration: LeanHEP.Topics.StrongCP.AuxiliaryPhase.stationary_matches
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.option_change
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.stationary_q
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.eliminate
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.covariant_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
@@ -1044,25 +1058,33 @@ items:
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:45Z"
     notes: |-
-      For N_f > 0, T001-34 classifies all real ξ(θ, ᾱ) that shift by 2 N_f β.
-      They have the form −ᾱ + h(θ + ᾱ), equivalently θ + g(θ + ᾱ), for arbitrary h or g.
-      An affine a θ + b ᾱ + k is covariant iff a − b = 1. The invariant ξ + ᾱ is θ̄
-      for ξ = θ and zero for ξ = −ᾱ. These are the two choices in L239.
-      On a local phase chart write P = Σφ_j. T001-25 treats the auxiliary part of
-      L225 with θ replaced by ξ, namely N_c q²/(a fπ²) + s q P − ξ q. For N_f > 0,
-      invariant_iff requires s = +1 for invariance under all rotations at all q.
-      The printed logarithms give s = −1. For N_c, a, fπ > 0 and s = ±1,
-      stationary_matches gives the static potential a fπ² (P − s ξ)²/(4 N_c)
-      after eliminating q. At |λ| = a/(4 N_c fπ²) this is the quadratic term of
-      the determinant potential with phase s ξ. Matching at the same ξ for general
-      phases requires s = +1. See EQ-12 and reports/ANOM-001-05.tex for the
-      working-copy replacements at L222–226 and the last sentence of L249.
-      T001-151 includes the diagonal kinetic and mass terms. For N_f ≥ 1 and either
-      option, invariance of the full diagonal Lagrangian under every constant
-      rotation at every q is equivalent to s = +1 (covariant_iff). With the printed
-      sign s = −1, a rotation by β changes it by −4 N_f β q (negative_change).
-      These statements do not select a microscopic matching prescription, and the
-      full L249 matching remains unproved.
+      Write ᾱ = Σα_j on real lifts. For N_f > 0, T001-34 classifies all real
+      ξ(θ, ᾱ) that shift by 2 N_f β under L229. They have the form −ᾱ + h(θ + ᾱ),
+      equivalently θ + g(θ + ᾱ), for arbitrary h or g. An affine a θ + b ᾱ + k
+      is covariant iff a − b = 1. The invariant ξ + ᾱ is θ̄ for ξ = θ and zero
+      for ξ = −ᾱ. These are the two choices in L239.
+
+      On a local chart let P = Σφ_j and write the auxiliary part of L225 as
+      D q² + s q P − ξ q. For logarithms with traces iP and −iP, printed_log
+      gives s = −1. Both options shift ξ by 2 N_f β (T001-151 option_change),
+      just as P shifts. For N_f > 0, invariance for all rotations and all q
+      is equivalent to s = +1 for both the auxiliary sector (T001-25 invariant_iff)
+      and the diagonal Lagrangian including kinetic and mass terms (T001-151
+      covariant_iff). The printed sign gives a change of −4 N_f β q in the
+      latter (negative_change). Testing q = 0 alone misses this change.
+
+      For N_c, a, fπ > 0, D = N_c/(a fπ²) and s = ±1, the stationary field is
+      q = (ξ − s P)/(2D) (stationary_q). The potential receives the negative of
+      the stationary auxiliary Lagrangian, V_s = a fπ² (P − s ξ)²/(4 N_c).
+      In the diagonal variables x_j = α_j + φ_j this gives the target s ξ + Σα_j
+      (eliminate). At |λ| = a/(4 N_c fπ²), det_curvature and stationary_matches
+      identify V_s with the quadratic term of the determinant potential about
+      P = s ξ. The difference V_{−1} − V_{+1} = a fπ² P ξ/N_c vanishes at
+      P = 0 or ξ = 0. Agreement at the same ξ for general phases requires s = +1.
+
+      See EQ-12 and reports/ANOM-001-05.tex for the working-copy replacements
+      at clearingcomment.tex L222–226 and the final sentence of L249. These
+      local results leave the microscopic choice of ξ at L249 open.
   - id: "Ai:2025quf#EQ-10"
     kind: equation
     title: Matching prescriptions in the real-mass basis
@@ -1102,7 +1124,18 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:45Z"
-    notes: "For N_f != 0, T001-34 proves that the rotation by beta = alpha_bar/(2 N_f) sends (theta, alpha_bar) to the real-mass point (theta_bar, 0), where a covariant xi takes the value xi + alpha_bar. The options theta and -alpha_bar there become theta_bar and 0, in the same order as in EQ-09. Status partially_proved: the basis-change consistency is proved; the selection between the options is not formalized. For s = +1 the argument t of the minimized energy in T001-151 is ξ + Σα. It equals θ + Σα for the first assignment and vanishes identically for the second. At fixed α the latter has no θ response. The curvature with respect to the independent target t is a separate quantity."
+    notes: |-
+      T001-34 acts on the pair of real angles (θ, ᾱ). For N_f > 0 the common
+      rotation β = ᾱ/(2 N_f) sends this pair to (θ + ᾱ, 0). A covariant ξ then
+      takes the value ξ + ᾱ, giving θ̄ and 0 for the two choices in EQ-09.
+      This sets the sum of the mass phases to zero. Individual phases become
+      α_j − ᾱ/N_f and can remain nonzero. The theorem concerns the aggregate
+      angle and leaves the microscopic choice of ξ open.
+
+      For s = +1 the argument t of the minimized energy in T001-151 is ξ + Σα_j.
+      It equals θ + Σα_j for the first assignment and vanishes identically for
+      the second. At fixed α the latter has no θ response. The curvature with
+      respect to the independent target t is a separate quantity.
   - id: "Ai:2025quf#EQ-11"
     kind: equation
     title: Local phase after the complement is integrated out

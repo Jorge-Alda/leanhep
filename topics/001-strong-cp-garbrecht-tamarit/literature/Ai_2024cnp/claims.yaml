@@ -381,16 +381,47 @@ items:
     assumptions: []
     validity_limits: []
     formalization_status: encoded_as_hypothesis
-    notes: "T001-55 encodes the ansatz on the ray Omega >= 0 as SmallVolumeAnsatz: g n Omega = Omega^|n| f_|n|(Omega^2). Analyticity is replaced by three weaker inputs. Each f_k is differentiable within [0, infinity) at 0, every slice n ↦ g n Omega is absolutely summable for Omega >= 0, and the difference quotients at Omega = 0 are dominated by a summable sequence. Under these three, the generator is 2 f_1(0) cos phi (genFunH_of_ansatz_cos). With the convolution law, absolute slice summability and f_0(0) = 1 the weights are I_n(2 f_1(0) Omega) for Omega >= 0 (sectors_eq_besselI_of_ansatz). The condition f_k(0) ≠ 0 is not used. T001-60 shows that the Bessel family meets these inputs: I_n(2 beta Omega) = Omega^|n| besselF beta |n| (Omega^2) with besselF beta 0 0 = 1 and each besselF beta k differentiable at 0, and the family is dominated (bessel_ansatz, besselF_hasDerivAt, bessel_slopeDominated). With the convolution law, absolute slice summability and f_0(0) = 1, these inputs hold for a real family g iff g n Omega = I_n(2 beta Omega) for Omega >= 0 and some real beta (bessel_iff). If the Omega^2 dependence is dropped at n = 0 (WeakAnsatz), the hypotheses of sectors_of_weakAnsatz force c = 0 or f_1(0) = 0 (weakAnsatz_hypotheses_degenerate). A complex, signed-index version (ComplexAnsatz, with f : Z -> R -> C, each f_n differentiable within [0, infinity) at 0 and f_0(0) = 1), together with absolute slice summability, domination of the difference quotients and the convolution law, gives weights of the EQ-02 phase form I_n(2 beta Omega) e^{i n theta} (real beta, theta) iff f_{-1}(0) = conj f_1(0) (phase_form_iff)."
+    notes: |-
+      L654 uses a signed index and requires f_n(0) ≠ 0. T001-55 imposes parity
+      directly in SmallVolumeAnsatz by writing g_n(Ω) = Ω^|n| f_|n|(Ω²) for Ω ≥ 0.
+      It assumes a right derivative of each f_k at zero, absolute summability of
+      each slice and a common bound |g_n(Ω) − g_n(0)| ≤ u_n Ω for 0 < Ω ≤ δ,
+      with δ > 0 and u summable over ℤ (SlopeDominated).
+
+      The bound controls the sum across sectors. To see the distinction from
+      sectorwise analyticity alone, take f₀ = 1 and f_k(t) = k^k exp(−k²t) for k ≥ 1.
+      For each fixed Ω > 0 the Gaussian decay in k makes the slice summable.
+      Yet g_k(1/k) = exp(−1) forces u_k ≥ k/e for all sufficiently large k.
+      This example tests the analytic assumptions alone, before imposing convolution.
+
+      Under the T001-55 assumptions above, genFunH_of_ansatz_cos gives the
+      generator 2 f₁(0) cos φ. Adding convolution and f₀(0) = 1 gives
+      g_n(Ω) = I_n(2 f₁(0) Ω) on Ω ≥ 0 (sectors_eq_besselI_of_ansatz).
+      Conversely, for each real β the family I_n(2βΩ) meets these hypotheses
+      (T001-60 bessel_iff). Its coefficients satisfy f_k(0) = β^k/k! (besselF_zero).
+      The choice β = 0 fails L654 for k > 0 but is allowed by the theorem.
+      If only the zero sector is allowed to depend directly on Ω with right
+      derivative c at zero, the remaining hypotheses force c = 0 or f₁(0) = 0
+      (weakAnsatz_hypotheses_degenerate).
+
+      For complex weights with signed f_n, ComplexAnsatz, f₀(0) = 1, right
+      differentiability at zero, absolute slice summability, domination and
+      convolution, phase_form_iff gives the phase form of Ai:2022htq#EQ-02
+      for some real β and angle exactly when f_{−1}(0) = conj(f₁(0)).
+      Taking the angle to be θ+α yields the phase at L650. See EQ-15.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_55.lean
         declaration: LeanHEP.Topics.StrongCP.SmallVolume.SmallVolumeAnsatz
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_55.lean
+        declaration: LeanHEP.Topics.StrongCP.SmallVolume.SlopeDominated
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_55.lean
         declaration: LeanHEP.Topics.StrongCP.SmallVolume.genFunH_of_ansatz_cos
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_55.lean
         declaration: LeanHEP.Topics.StrongCP.SmallVolume.sectors_eq_besselI_of_ansatz
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_60.lean
         declaration: LeanHEP.Topics.StrongCP.SmallVolumeConverse.bessel_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_60.lean
+        declaration: LeanHEP.Topics.StrongCP.SmallVolumeConverse.besselF_zero
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_60.lean
         declaration: LeanHEP.Topics.StrongCP.SmallVolumeConverse.weakAnsatz_hypotheses_degenerate
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_60.lean
@@ -1076,7 +1107,11 @@ items:
       \begin{align}\label{eq:Zclustering}
           Z_{\Delta n}(\Omega) = {\rm e}^{\ii(\theta+\alpha)}I_{\Delta n}(2\beta\Omega)\,,\quad \beta\equiv f_{\Delta n=1}(0)\in\mathbb{R}\,.
       \end{align}
-    mathematical_summary: The paper prints a factor exp(i(θ + α)) times I_Δn(2βΩ), with β = f₁(0) real. The phase from L650 is exp(i(θ + α)Δn), which preserves convolution for every angle.
+    mathematical_summary: >-
+      L658 prints Z_n(Ω) = exp(i(θ+α)) I_n(2βΩ), with n = Δn and β = f₁(0) real.
+      For the Bessel family this constant phase respects convolution on Ω ≥ 0
+      exactly when θ+α ∈ 2πℤ. The sector phase exp(i n(θ+α)) from L650
+      preserves convolution at every real angle.
     assumptions:
       - "Ai:2024cnp#ASSUMP-06"
     validity_limits: []
@@ -1090,12 +1125,22 @@ items:
         declaration: LeanHEP.Topics.StrongCP.PhaseConsistency.printed_eq15_const_phase_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_42.lean
         declaration: LeanHEP.Topics.StrongCP.GenFun.sectors_eq_besselI
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_42.lean
+        declaration: LeanHEP.Topics.StrongCP.GenFun.sectorZ_eq_besselI
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_42.lean
+        declaration: LeanHEP.Topics.StrongCP.GenFun.besselI_at_zero
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_55.lean
         declaration: LeanHEP.Topics.StrongCP.SmallVolume.sectors_eq_besselI_of_ansatz
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_60.lean
         declaration: LeanHEP.Topics.StrongCP.SmallVolumeConverse.bessel_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_60.lean
+        declaration: LeanHEP.Topics.StrongCP.SmallVolumeConverse.bessel_convolution
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_60.lean
         declaration: LeanHEP.Topics.StrongCP.SmallVolumeConverse.phase_form_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_60.lean
+        declaration: LeanHEP.Topics.StrongCP.SmallVolumeConverse.ratioModel_hypotheses
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_60.lean
+        declaration: LeanHEP.Topics.StrongCP.SmallVolumeConverse.ratioModel_phase_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_70.lean
         declaration: LeanHEP.Topics.StrongCP.LinearSmallVolume.expBessel_iff
     extracted_by:
@@ -1115,23 +1160,46 @@ items:
       printed constant exp(i(θ+α)) works iff θ+α ∈ 2πℤ. If g vanishes throughout
       that domain, every constant works. The sector twist exp(i(θ+α)Δn) preserves
       and reflects the law at every real angle without requiring parity.
-      R001-30 checks this distinction on asymmetric weights.
-      For absolutely summable real slices satisfying convolution, GenFun.sectors_eq_besselI
-      (T001-42) obtains I_n(2βΩ) for all integers n and Ω ≥ 0 assuming unit mass at
-      n = 0 initially, parity, differentiability of the generating function on [0,∞)
-      and only the ±1 Fourier modes in its right derivative at zero.
-      SmallVolume.sectors_eq_besselI_of_ansatz (T001-55) gets β = f₁(0) from
-      g_n(Ω) = Ω^|n| f_|n|(Ω²), f₀(0) = 1, right differentiability of each f_k at zero
-      and a summable bound on the difference quotients at zero, together with
-      convolution and absolute slice summability. SmallVolumeConverse.bessel_iff
-      (T001-60) proves the converse as well, allowing β = 0.
-      For complex slices with the analogous hypotheses and signed indices f_n,
-      SmallVolumeConverse.phase_form_iff gives I_n(2βΩ) exp(i n θ) for some real
-      β and θ exactly when f_{−1}(0) is the conjugate of f₁(0).
-      Replacing f_|n|(Ω²) by h_|n|(Ω) in the real case with the same normalization,
-      regularity and bounds gives exactly exp(cΩ) I_n(2βΩ) for real c and β
-      (LinearSmallVolume.expBessel_iff, T001-70). Coverage remains partial because
-      these hypotheses differ from L654–656 and L658 omits the sector index in the phase.
+      R001-30 checks this distinction on asymmetric weights. For the Bessel
+      family, bessel_convolution gives the law and besselI_at_zero gives unit
+      mass at n = 0 initially. At n = Ω₁ = Ω₂ = 0 the printed phase c would
+      require c = c² in L645. At θ+α = π/2 the two sides are i and −1.
+
+      GenFun.sectors_eq_besselI (T001-42) assumes convolution of real weights,
+      absolute slice summability on Ω ≥ 0, unit mass at n = 0 initially, parity,
+      differentiability of the generating function on [0,∞) and only the ±1
+      Fourier modes in its right derivative at zero. For a phase-factorized
+      model with the same conditions on the real weights except that convolution
+      is assumed for the complex weights at one angle, GenFun.sectorZ_eq_besselI
+      gives one real β with Z_n(φ,Ω) = I_n(2βΩ) exp(i n φ) for every real φ,
+      integer n and Ω ≥ 0. Taking φ = θ+α gives the working-copy formula.
+
+      SmallVolume.sectors_eq_besselI_of_ansatz (T001-55) identifies β = f₁(0)
+      under the symmetric hypotheses in ASSUMP-06. SmallVolumeConverse.bessel_iff
+      (T001-60) includes β = 0. For the complex signed-index hypotheses there,
+      phase_form_iff characterizes the indexed form by conjugate first slopes.
+      For example, 2^n I_n(2Ω) meets the signed ansatz, regularity, summability,
+      domination, normalization and convolution hypotheses. Its slopes at zero
+      are 2 and 1/2 for n = 1 and −1 respectively.
+      It admits no such real-angle Bessel representation (ratioModel_hypotheses
+      and ratioModel_phase_iff with ρ = 1 and r = 2).
+
+      In the real symmetric case replace f_|n|(Ω²) by h_|n|(Ω) at every n.
+      Under convolution, absolute slice summability, domination, h₀(0) = 1
+      and right differentiability of each h_k at zero, the resulting families
+      are exactly exp(cΩ) I_n(2βΩ) for real c and β on Ω ≥ 0
+      (LinearSmallVolume.expBessel_iff, T001-70). Coverage remains partial
+      because L658 lacks the index and L654–656 use different hypotheses.
+
+      The following replacement for cpconservation.tex L656 gives sufficient
+      hypotheses for the indexed solution in the working copy from R001-30.
+
+      Assume Eq.~\eqref{eq:Zidentities} for $\Omega_1,\Omega_2\geq0$,
+      $f_{-n}=f_n$, $f_0(0)=1$, and right differentiability of each $f_n$
+      at zero. Assume $\sum_n|\tilde g_n(\Omega)|<\infty$ for every $\Omega\geq0$
+      and $|\tilde g_n(\Omega)-\tilde g_n(0)|\leq u_n\Omega$ for $0<\Omega\leq\delta$,
+      for some $\delta>0$ and a summable sequence $(u_n)_{n\in\mathbb Z}$ with $u_n\geq0$.
+      Then $f_1(0)$ determines the weights on $\Omega\geq0$ as follows.
   - id: "Ai:2024cnp#EQ-01"
     kind: equation
     title: "Infinite-volume-first topological sector sum Z[eta, bar_eta]"

@@ -2104,7 +2104,14 @@ items:
       \left(\frac{{\rm e}\kappa\Omega_1}{\overline{\Delta n_1}}\right)^{\Delta n_1}\notag\\=&\frac{1}{\sqrt{2\pi \overline{\Delta n_1}}}\frac{\left(\frac{{\rm e}\kappa\Omega_1}{\overline{\Delta n_1}}\right)^{\overline{\Delta n_1}}}{1-\frac{{\rm e}\kappa\Omega_1}{\overline{\Delta n_1}}}\,,
       \label{est:sum:Omega1}
       \end{align}
-    mathematical_summary: "For fixed n = Delta n - Delta n_1 and kappa > 0, L2007 expands I_n(2 kappa Omega_2)/I_0(2 kappa Omega_2) as 1 - n^2/(4 kappa Omega_2) + O(1/Omega_2^2). At x = kappa Omega_1 > 0, L2022-2025 substitutes the large-order approximation for I_k(2x) in the tail starting at M. For M > e x the resulting surrogate sum is bounded by R = (e x/M)^M / (sqrt(2 pi M) (1 - e x/M)). Using R as a bound for the actual tail needs a separate argument."
+    mathematical_summary: >-
+      For fixed integer n = Δn − Δn₁ and fixed κ > 0, L2007 expands the ratio
+      I_n(2κΩ₂)/I₀(2κΩ₂) as 1 − n²/(4κΩ₂) + O(Ω₂⁻²) as Ω₂ → +∞. The factor
+      I_{Δn₁+m_r}(2κΩ₁) multiplies both sides of the product expansion.
+      For fixed x = κΩ₁ > 0, lines 2022–2025 replace I_k(2x) in the tail starting
+      at integer M by its large-order approximation. When M > e x the resulting
+      sum is bounded by R = (e x/M)^M / (√(2πM) (1 − e x/M)). Applying this
+      bound to the actual tail requires a separate argument.
     assumptions: []
     validity_limits:
       - "Ai:2020ptm#LIMIT-02"
@@ -2139,6 +2146,8 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_98.bessel_order_error
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_27.lean
         declaration: LeanHEP.Topics.StrongCP.AnalyticInsertion.normalized_asymptotic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_27.lean
+        declaration: LeanHEP.Topics.StrongCP.AnalyticInsertion.besselI_zero_pos
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_93.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_93.bessel_chernoff_tail
       - file: LeanHEP/Topics/StrongCP/Audits/R001_98.lean
@@ -2156,6 +2165,12 @@ items:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_147.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_147.rPoly_convolution
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_147.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_147.rPoly_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_147.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_147.rPoly_one_eval
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_147.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_147.rPoly_two_eval
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_147.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_147.rPoly_three_eval
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_147.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_147.tail_lt_printedBound_of
@@ -2170,7 +2185,40 @@ items:
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:34Z"
-    notes: "Write T = sum_{k>=M} I_k(2x) and f(A) = sqrt(A^2+4) - A arsinh(A/2). T001-98 proves log(T)/x -> f(A) for x -> infinity and natural M with M/x -> A. For A > e, log(R)/x -> A(1 - log A), R -> 0 and T/R -> infinity. The tail grows for e < A < Astar, where Astar is the positive zero of f, approximately 3.01776. R001-98 proves 0 < f(A) - A(1 - log A) < 1/A for A > 0 and (T/R)/exp(x/A) -> 0 in the regime A > e. Thus exp(x/A) overstates the fixed-ratio correction. For M > e x, T < R when 0 < x <= e - 1 and R < T when x > 0 and (x+1)(1 - e x/M) >= 6. At (11,30) one has 1 < T < R. The T001-98 tests leave some pairs unclassified; see the T001-147 results at the end. T001-93 bessel_chernoff_tail gives T < exp(x f(M/x)) for all x > 0 and natural M. For an integer shift m with |m| <= M the two tails outside |k| <= M start at M+1+m and M+1-m by order symmetry. For y > 0, T001-98 bounds 1 - I_n(y)/I_0(y) between 0 and 2 n^2/y. For fixed integer n, AnalyticInsertion.normalized_asymptotic gives y (I_n(y)/I_0(y) - 1) -> -n^2/2 as y -> infinity. This gives the coefficient in L2007 with an o(1/Omega_2) remainder for fixed kappa > 0. For each fixed integer n, BesselHigherOrder.bessel_order_two (T001-71) gives x^2 (I_n(x)/I_0(x) − 1 + n^2/(2x)) → n^2(n^2−2)/8 as x → +∞. Taking x = 2 kappa Omega_2 with fixed kappa > 0 gives the O(1/Omega_2^2) remainder in L2007. The estimate is for fixed order. T001-147 proves the expansion of L2000 as an asymptotic expansion for real x -> +infinity and integer n: for every K, sqrt(2 pi x) e^{-x} I_n(x) equals sum_{k<=K} a_k(n)/x^k up to O(x^{-(K+1)}), with a_0 = 1 and a_{k+1} = a_k ((k+1/2)^2 - n^2)/(2(k+1)); this a_k(n) is (-1)^k times the printed coefficient. The ratio I_n(x)/I_0(x) has the corresponding expansion to every order with coefficients polynomial in n^2. The implicit constants depend on n and K, so no uniformity in the index follows. For the tail, with x > 0 and natural M > e x: T < R holds for every such M iff x^2 - (e-1)x <= 1/12; R < T persists from M to M+1; and if x^2 - (e-1)x > 1/12 there is M0 > e x with R < T exactly for M >= M0 among M > e x. No closed form for M0 and no single-crossing statement at fixed ratio M/x = A > e is proved."
+    notes: |-
+      For real y, AnalyticInsertion.besselI_zero_pos gives I₀(y) > 0. For fixed
+      integer n and y → +∞, normalized_asymptotic gives y (I_n(y)/I₀(y) − 1) → −n²/2.
+      BesselHigherOrder.bessel_order_two (T001-71) gives the next coefficient,
+      y² (I_n(y)/I₀(y) − 1 + n²/(2y)) → n²(n²−2)/8. With y = 2κΩ₂ and fixed κ > 0,
+      this proves the O(Ω₂⁻²) remainder in L2007. T001-147 sharpens it to
+      n²(n²−2)/(32κ²Ω₂²) + O(Ω₂⁻³) by besselRatio_expansion at K = 2 and
+      rPoly_zero, rPoly_one_eval and rPoly_two_eval with polynomial argument n².
+      Multiplying by the second Bessel factor in L2005 requires no division by it.
+
+      For fixed n and each natural K, T001-147 proves L2000 for y → +∞.
+      The expansion of √(2πy) exp(−y) I_n(y) through y^(−K) has error O(y^(−K−1)).
+      Its coefficients satisfy a₀ = 1 and a_{k+1} = a_k ((k+1/2)² − n²)/(2(k+1)),
+      so a_k here includes the printed factor (−1)^k. The ratio coefficients are
+      polynomials in n². The error constants can depend on n and K. For a growing
+      window use the separate T001-98 bound 0 ≤ 1 − I_n(y)/I₀(y) ≤ 2n²/y for
+      y > 0. At |Δn₁| ≤ M the upper bound is at most (|Δn|+M)²/(κΩ₂) for Ω₂ > 0.
+
+      Write T = ∑_{k≥M} I_k(2x) and f(A) = √(A²+4) − A arsinh(A/2). For x > 0
+      and natural M, T001-93 gives T < exp(x f(M/x)). For an integer shift m with
+      |m| ≤ M, order symmetry puts the two tails outside |k| ≤ M at M+1+m and M+1−m.
+      As x → +∞ and M/x → A ≥ 0, T001-98 gives log(T)/x → f(A). For A > e,
+      log(R)/x → A(1 − log A), R → 0 and T/R → +∞. T grows for e < A < Astar,
+      where f(Astar) = 0 and 3 < Astar < 3.05. R001-98 proves that the rate gap
+      f(A) − A(1 − log A) lies strictly between 0 and 1/A for A > 0, and that
+      (T/R)/exp(x/A) → 0 for A > e.
+
+      For fixed x > 0 and natural M > e x, T001-98 gives T < R when x ≤ e − 1
+      and R < T when (x+1)(1 − e x/M) ≥ 6. At (x,M) = (11,30) one has 1 < T < R,
+      whereas at (10,30) one has R < T. T001-147 proves that T < R for every such
+      M iff x² − (e−1)x ≤ 1/12. Strict failure R < T persists from M to M+1.
+      If x² − (e−1)x > 1/12 there is M₀ > e x such that R < T exactly for M ≥ M₀
+      among admissible M. This gives neither a closed form for M₀ nor a single
+      crossing at fixed ratio M/x = A > e.
   - id: "Ai:2020ptm#EQ-17"
     kind: equation
     title: Finite-volume fixed-sector error bound and cluster-factorized expectation value
