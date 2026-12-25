@@ -1328,12 +1328,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.hasSum_poissonWeight
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_sectorZ
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_148.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_148.hasSum_sector
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_148.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_148.hasSum_sectors
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:57Z"
-    notes: "Uses (-1)^{N_f(n+nbar)} = (-1)^{N_f Delta n} since n + nbar = Delta n + 2 nbar. T001-101: hasSum_poissonWeight gives the Bessel resummation at fixed n - nbar for a real argument t in place of i kappa_{N_f} VT. The factors (-1)^{N_f Delta n} and exp(i Delta n (alphabar + theta)) are not in the Lean statement. T001-102 hasSum_sectorZ proves the resummation for complex y and V including the phases, (-1)^{Δn} exp(iΔn(alpha+theta)) I_{Δn}(2yV), with summand weight (-1)^{n+nbar}; y = i kappa and V = VT give the printed formula at N_f = 1. The general-N_f sign (-1)^{N_f(n+nbar)} is not written in the statement; it follows by taking y = (-1)^{N_f+1} i kappa_{N_f}, a substitution that is not itself stated as a Lean theorem."
+    notes: "Uses (-1)^{N_f(n+nbar)} = (-1)^{N_f Delta n} since n + nbar = Delta n + 2 nbar. T001-101: hasSum_poissonWeight gives the Bessel resummation at fixed n - nbar for a real argument t in place of i kappa_{N_f} VT. The factors (-1)^{N_f Delta n} and exp(i Delta n (alphabar + theta)) are not in the Lean statement. T001-102 hasSum_sectorZ proves the resummation for complex y and V including the phases, (-1)^{Δn} exp(iΔn(alpha+theta)) I_{Δn}(2yV), with summand weight (-1)^{n+nbar}; y = i kappa and V = VT give the printed formula at N_f = 1. The general-N_f sign (-1)^{N_f(n+nbar)} is not written in the statement; it follows by taking y = (-1)^{N_f+1} i kappa_{N_f}, a substitution that is not itself stated as a Lean theorem. T001-148 treats every natural flavour count f. For complex y and V, real s and integer d, put q = (-1)^f exp(i s). In the factorized dilute-gas model the sector sum is q^d I_d(2yV). Summing over d gives exp(2yV (-1)^f cos s). The one-instanton integral and factorized weight enter as inputs."
   - id: "Ai:2020ptm#EQ-07"
     kind: equation
     title: Non-analytic volume-first vs. analytic sum-first multi-flavour partition function
@@ -2455,12 +2459,20 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_100.printed_nonpositive
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_100.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_100.printed_ratio_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_148.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_148.density_real_and_imaginary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_148.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_148.sumFirst_densities
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_148.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_148.fluctuation_domain
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_148.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_148.sumFirst_fluctuation
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:35Z"
-    notes: "For integer charge d = Delta m and t = kappa Omega > 0, the conditioned Poisson model gives the Bessel expressions on L2177 and L2181. At fixed d, replacing the squared Bessel ratio by 1 on L2182 misses the (1−2d)/(2t) contribution. At fixed d the relative variance V is 1/(2t) − (2d−1)/(4t²) + O(t⁻³). T001-100 treats t → +∞ with varying d. If d/t → a real, then tV → z³/(1+z²), z = (√(a²+4)−a)/2. The law tV → 1/2 holds exactly for d/t → 0. For d/t → +∞, d³V/t² → 1. For d/t → −∞, t²V/|d| → 1. For positive integer d and t ≥ 4, √V ≤ √(5/8) √(d/t). For d ≤ 0 the printed real square root is zero in Lean while √V is positive. See ANOM-001-11 for the working-copy correction. The sum-first finite-volume expression on L2185–2187 lies outside these results."
+    notes: "For integer charge d = Delta m and t = kappa Omega > 0, the conditioned Poisson model gives the Bessel expressions on L2177 and L2181. At fixed d, replacing the squared Bessel ratio by 1 on L2182 misses the (1−2d)/(2t) contribution. At fixed d the relative variance V is 1/(2t) − (2d−1)/(4t²) + O(t⁻³). T001-100 treats t → +∞ with varying d. If d/t → a real, then tV → z³/(1+z²), z = (√(a²+4)−a)/2. The law tV → 1/2 holds exactly for d/t → 0. For d/t → +∞, d³V/t² → 1. For d/t → −∞, t²V/|d| → 1. For positive integer d and t ≥ 4, √V ≤ √(5/8) √(d/t). For d ≤ 0 the printed real square root is zero in Lean while √V is positive. See ANOM-001-11 for the working-copy correction. The sum-first finite-volume expression on L2185–2187 lies outside these results. T001-148 sums all sectors before forming the finite-volume means. For complex y and nonzero complex V, natural f and real s, let q = (-1)^f exp(i s). The particle, antiparticle and signed densities are yq, y/q and y(q - 1/q). The mean particle number is nonzero exactly when yV is nonzero. On that domain, using the principal square root of the bilinear centered moment, the relative fluctuation has magnitude 1/sqrt(|yV|). The discrepancy at L2182 concerns the fixed-sector calculation."
   - id: "Ai:2020ptm#CLAIM-01"
     kind: claim
     title: Order of limits selects aligned CP-conserving vs. theta-dependent CP-violating effective operator

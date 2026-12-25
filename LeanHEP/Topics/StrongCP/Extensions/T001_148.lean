@@ -65,7 +65,7 @@ theorem partition_ne_zero (u v : ℂ) : partition u v ≠ 0 := by
   rw [partition_eq]
   exact Complex.exp_ne_zero _
 
-private lemma expectation_eq {u v a : ℂ} {f : ℕ × ℕ → ℂ}
+lemma expectation_eq {u v a : ℂ} {f : ℕ × ℕ → ℂ}
     (h : HasSum (fun p => f p * pairWeight u v p) (a * Complex.exp (u + v))) :
     expectation u v f = a := by
   rw [expectation, h.tsum_eq, partition_eq, mul_div_cancel_right₀ _ (Complex.exp_ne_zero _)]
@@ -89,7 +89,7 @@ theorem meanDifference_eq (u v : ℂ) : meanDifference u v = u - v := by
   simpa only [sub_mul, Pi.sub_apply] using (hasSum_firstNumerator u v).sub (hasSum_antiNumerator u v)
 
 /-- The second falling-factorial moment follows from a shift of the first moment. -/
-private lemma hasSum_exp_factorialMoment (u : ℂ) :
+lemma hasSum_exp_factorialMoment (u : ℂ) :
     HasSum (fun n : ℕ => (n : ℂ) * (n - 1 : ℂ) * (u ^ n / (n.factorial : ℂ)))
       (u ^ 2 * Complex.exp u) := by
   let f := fun n : ℕ => (n : ℂ) * (n - 1 : ℂ) * (u ^ n / (n.factorial : ℂ))
@@ -218,7 +218,7 @@ theorem hasSum_gasWeight (f : ℕ) (y V : ℂ) (s : ℝ) :
   rw [← Complex.exp_add, ← mul_add, phase_add_inv] at h
   exact h.congr_fun fun p => gasWeight_eq_pairWeight f (y*V) s p
 
-private lemma exp_angle_eq_one (s : ℝ) :
+lemma exp_angle_eq_one (s : ℝ) :
     Complex.exp ((s : ℂ) * Complex.I) = 1 ↔ ∃ k : ℤ, s = k * (2 * Real.pi) := by
   rw [Complex.exp_eq_one_iff]
   apply exists_congr
@@ -304,7 +304,7 @@ theorem cutoff_density_from_weights (N f : ℕ) (y : ℂ) {V : ℂ} (s : ℝ)
   refine ⟨hZ, ?_⟩
   field_simp
 
-private lemma tendsto_windows : Tendsto (fun N : ℕ => Finset.Icc (-(N : ℤ)) (N : ℤ)) atTop atTop := by
+lemma tendsto_windows : Tendsto (fun N : ℕ => Finset.Icc (-(N : ℤ)) (N : ℤ)) atTop atTop := by
   refine tendsto_atTop_finset_of_monotone (fun a b hab => ?_) fun z => ⟨z.natAbs, ?_⟩
   · exact Finset.Icc_subset_Icc (by omega) (by omega)
   · rw [Finset.mem_Icc]; omega
@@ -607,7 +607,7 @@ open T001_130
 def axisScale (x : ℝ) : ℂ :=
   Real.pi * Complex.exp (-(Complex.I * x)) / root (Complex.I * x)
 
-private lemma axis_mode (d : ℤ) :
+lemma axis_mode (d : ℤ) :
     Tendsto (fun x : ℝ => axisScale x * besselIC d (Complex.I * x) -
       (1 + (-1 : ℂ) ^ d * second (Complex.I * x))) atTop (𝓝 0) := by
   have h := path_scaled (ε := fun _ => 0) (fun _ => le_rfl) (fun _ => by positivity) d.natAbs
@@ -637,7 +637,7 @@ theorem axis_shiftSum_error (N : ℕ) (q : ℂ) (σ : ℤ) :
   ring
 
 /-- Sample the large-volume limit at phases separated by one period in the volume. -/
-private lemma axis_sample (N : ℕ) (q : ℂ) (σ : ℤ) (a : ℝ) :
+lemma axis_sample (N : ℕ) (q : ℂ) (σ : ℤ) (a : ℝ) :
     Tendsto (fun k : ℕ => axisScale (k * Real.pi + a) *
       shiftSum N q σ (Complex.I * ((k * Real.pi + a : ℝ) : ℂ))) atTop
       (𝓝 (dirichletSum N q + (-1 : ℂ) ^ σ * dirichletSum N (-q) * second (Complex.I * a))) := by
@@ -656,7 +656,7 @@ def regularCutoffAxis (N : ℕ) (q : ℂ) : Filter ℝ :=
   atTop ⊓ 𝓟 {x : ℝ | shiftSum N q 0 (Complex.I * x) ≠ 0}
 
 /-- Every phase with nonvanishing leading denominator fixes the candidate limit. -/
-private lemma axis_limit_at_phase (N : ℕ) (q L : ℂ) (a : ℝ)
+lemma axis_limit_at_phase (N : ℕ) (q L : ℂ) (a : ℝ)
     (hL : Tendsto (fun x : ℝ => shiftSum N q (-1) (Complex.I * x) /
       shiftSum N q 0 (Complex.I * x)) (regularCutoffAxis N q) (𝓝 L))
     (ha : dirichletSum N q + dirichletSum N (-q) * second (Complex.I * a) ≠ 0) :
@@ -732,7 +732,7 @@ theorem axis_cutoff_no_limit (N : ℕ) (q : ℂ)
   · exact pair v a (bad w b)
   exact pair u a b
 
-private lemma axis_cancel_scale {N : ℕ} {q : ℂ} {s : ℝ → ℂ} {U V : ℂ} (hU : U ≠ 0)
+lemma axis_cancel_scale {N : ℕ} {q : ℂ} {s : ℝ → ℂ} {U V : ℂ} (hU : U ≠ 0)
     (hu : Tendsto (fun x : ℝ => s x * shiftSum N q 0 (Complex.I * x)) atTop (𝓝 U))
     (hv : Tendsto (fun x : ℝ => s x * shiftSum N q (-1) (Complex.I * x)) atTop (𝓝 V)) :
     (∀ᶠ x : ℝ in atTop, shiftSum N q 0 (Complex.I * x) ≠ 0) ∧
@@ -791,7 +791,7 @@ theorem axis_dirichlet_disjoint (N : ℕ) {q : ℂ} (hq : q ≠ 0) (hA : dirichl
   rw [Odd.neg_pow ⟨N, rfl⟩, ha] at hb
   norm_num at hb
 
-private lemma axis_good_multiple (K : ℕ) {s : ℂ} (hs : s ≠ 0)
+lemma axis_good_multiple (K : ℕ) {s : ℂ} (hs : s ≠ 0)
     (h : dirichletSum K s = 0) : ∃ N ≥ K, dirichletSum N s ≠ 0 ∧ dirichletSum N (-s) ≠ 0 := by
   let m := 2 * K + 1
   let N := m * (K + 1)
