@@ -1,0 +1,26 @@
+review_task_id: R001-147
+reviewed_task_id: T001-147
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For each fixed integer n and natural K, write A_n(x) for the cosine coefficient of exp(x cos t) with measure dt/π on [0,π]. As x tends to positive infinity the normalized coefficient sqrt(2πx) exp(−x) A_n(x) has a finite expansion through x^(−K) with remainder O(x^(−K−1)). Its coefficients start at one and multiply at step k by ((k+1/2)^2−n²)/(2(k+1)). Division by the zeroth-mode expansion gives A_n/A_0 through the same order. For m=n² the first three corrections are −m/2, m(m−2)/8, and −m(m²−8m+13)/48. The constants and lower cutoff in each O estimate may depend on n and K. The zeroth coefficient function A_0 is positive for positive x. The expansion asserts no convergence of the infinite formal series and no uniform estimate for growing n. Separately, fix x>0 and let M be a natural number with M>e x. Compare T, the one-sided sum of A_(M+k)(2x) for k≥0, with B=(ex/M)^M/[sqrt(2πM)(1−ex/M)]. Strict T<B for every admissible M is equivalent to x²−(e−1)x≤1/12, including equality. Above that boundary there exists a first admissible M0 such that, at each admissible M, B<T exactly when M≥M0. Before M0 this implies T≤B, with equality left open. The cutoff may depend on x. Strict reversal persists at the next cutoff. At M=e x or M=0 the denominator guard fails; those values are outside the comparison. The upstream unary choice and the binary coefficient share an alias in the packet and have different types."
+stage1_sha256: b5c707b9fe74c90f0e92c9a0619a1c3f7f570e3359db42eb4310c8b99fee5adf
+stage1_locked_at: "2026-12-25T17:48:50Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-25T17:48:52Z"
+edge_cases_tested: "Checked the parity in n, the positive cubic term at n = −2, the positive-x denominator I_0(x), and the admissibility condition M > e x. The quadratic boundary includes equality. At fixed x = 2 the Lean witness proves strict success at M = 6 and strict reversal from a later cutoff. A numerical sample of the truncated positive double series at x = 2 gives tail-to-bound ratios about 0.99979 at M = 42 and 1.00009 at M = 43. The theorem leaves the threshold implicit."
+summary: "I certify T001-147. For each fixed integer order n and natural truncation order K, the scaled Bessel function √(2πx) exp(−x) I_n(x) and the ratio I_n(x)/I_0(x) have expansions through order K with remainder O(x^(−K−1)) as x tends to positive infinity. At order −2 the ratio is 1 − 2/x + 1/x² + 1/(4x³) + O(x⁻⁴). For fixed x > 0, the actual one-sided Bessel tail is strictly below the printed bound at every natural cutoff M > e x exactly when x² − (e−1)x ≤ 1/12. At x = 2 the strict upper bound holds at M = 6, and the reverse strict inequality holds exactly from a threshold larger than six among admissible cutoffs."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_147.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_147.ratio_neg_two
+  - LeanHEP.Topics.StrongCP.Audits.R001_147.tail_crossing_at_two
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - claude-sonnet-5-6
+created_at: "2026-12-25T17:52:57Z"
