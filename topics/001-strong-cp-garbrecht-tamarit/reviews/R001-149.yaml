@@ -1,0 +1,26 @@
+review_task_id: R001-149
+reviewed_task_id: T001-149
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "On the nonnegative half-line assume summable convolution with the stated composition law, absolute summability of the modes at each time, and a uniform bound on the sum of norms of the positive-step slopes at zero. Prescribed right derivatives a_j at zero then give the derivative of mode d at x as the sum of a_j g_(d-j)(x). The endpoint derivative is one-sided and the derivative is ordinary in the interior. With impulse data the derivative law also recovers the initial coefficients. A common summable majorant for the increments divided by the step suffices for the uniform slope bound. A moving single spike at index ceil(1/h) separates those conditions for unrestricted families. Its convolution law is not assumed. With the symmetric power form t^|j| f_|j|(t^2) and differentiability of the factors at zero, the derivative is b(w_(d+1)+w_(d-1)), b=f_1(0). A separately differentiable zero sector contributes c w_d. With independently indexed complex factors the coefficients of w_(d-1) and w_(d+1) are f_1(0) and f_(-1)(0), respectively. A constant-coefficient recurrence gives componentwise smoothness on a unique-differentiability set. The symmetric half-line recurrence with impulse data admits a differentiable extension. The order-n right jet is b^n times choose(n,(n-d)/2) when |d|<=n and n-d is even, and zero otherwise. For every real x its Taylor series sums to the normalized cosine integral evaluated at 2 b x. Equality with the input family on x>=0 follows under the convolution, summability, normalized power form, factor regularity and increment majorant hypotheses. With b=0 each component is constant on the half-line. For every nonzero b a smooth perturbation flat near zero changes the central value at 2 while preserving impulse data and the recurrence. The separate reciprocal-spike example violates convolution at times 1 and 1. The anonymized slope alias has a conflicting upstream definition, but its three-argument uses unfold the usual difference quotient."
+stage1_sha256: 4e0876bb724b4342507425067ec52058d1b9b100c0898af1e5a45bb155275458
+stage1_locked_at: "2026-12-25T17:08:02Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-25T17:08:04Z"
+edge_cases_tested: Checked positive increments, the one-sided endpoint and ordinary interior derivative, zero rate, the signed neighbour order, and the normalization of the real power ansatz. Tested the d = −1 Taylor coefficients through order 12 with the CLI grid. Factorial denominators stay nonzero and the even-order zeros follow the parity rule. In Lean, the rate −2 Bessel family reconstructs at volume 2, and a second normalized solution with the same jets has a different central value there. The moving-spike separation uses no convolution hypothesis.
+summary: I certify T001-149. On the nonnegative half-line, the convolution law, absolute summability of each slice and a uniform bound on the sum of absolute difference quotients near zero propagate the coordinate right derivatives at zero to every volume. For real weights satisfying convolution, absolute slice summability, the normalized symmetric power ansatz, right differentiability of its factors at zero and a common summable majorant for the difference quotients, the Taylor series reconstructs the weights at every nonnegative volume. At rate −2 the Bessel family reconstructs at volume 2 and its third right derivative at zero in sector −1 is −24. A second solution of the same recurrence with the same impulse data has identical right derivatives of every order at zero in every sector and a different central value at volume 2. The argument for automatic domination given summable initial derivatives is informal.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_149.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_149.bessel_negative_rate
+  - LeanHEP.Topics.StrongCP.Audits.R001_149.equal_jets_distinct_values
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-25T17:26:25Z"
