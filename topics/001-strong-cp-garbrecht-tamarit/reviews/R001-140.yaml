@@ -1,0 +1,143 @@
+review_task_id: R001-140
+reviewed_task_id: T001-140
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Blind mathematical reading of Thm_1 through Thm_52
+
+  Notation and scope
+
+  Free parameters are universally quantified and real unless specified. Triples have indices 0,1,2. Vector inequalities against zero hold componentwise. Write
+    r(q,x) = q − Σ xᵢ,   B = (C,A₀,A₁,A₂),   T = (r(q,x),x₀,x₁,x₂),
+    F_A(x) = −Σ Aᵢ cos xᵢ,   W(q,x) = F_A(x) − C cos r(q,x),
+    E(q) = inf over x ∈ ℝ³ of W(q,x),   L(q,x) = C sin r(q,x).
+  E and W use fixed A,C unless varied explicitly. A W-minimizer is global over ℝ³ at the stated q. A constrained minimizer (Fn_4) minimizes F_A (Fn_6) over the exact plane Σ xᵢ = q. Write G_A(q) for its value (Fn_7). Write [u] for u modulo 2π and x ∼ y (Fn_2) for coordinatewise equality of angles, allowing independent integer shifts. U(q) (Fn_3) means every two W-minimizers are equivalent. This predicate alone asserts no existence.
+
+  Use D(a) = Σ 1/aᵢ, Pᵢ(a) = (1/aᵢ)/D(a) (Fn_1), and
+    H = C A₀A₁A₂ / (A₀A₁A₂ + C(A₀A₁ + A₀A₂ + A₁A₂)).
+  Let R mean that some j ∈ {0,1,2,3} has Bⱼ ≤ 2H. Repeated anonymized labels are read by argument and result types. In particular H uses the real triple-and-scalar definition. Only definitions entering these statements are used.
+
+  Linear estimates
+
+  1. For n natural, a,t ∈ ℝⁿ, a > 0, |tᵢ| ≤ |q| and aᵢ sin tᵢ = s for every i, and Σ tᵢ = q, each i satisfies |tᵢ − Pᵢ(a)q| ≤ (1+n)|q|³/6. The conclusion has no index at n = 0.
+
+  2. For A,C > 0 and |q| ≤ π/2 there exist a W-minimizer x and a constrained minimizer z such that simultaneously for every i,
+    |xᵢ − Pᵢ₊₁(B)q| ≤ 5|q|³/6,   |zᵢ − Pᵢ(A)q| ≤ 4|q|³/6.
+
+  3. For A,C > 0 each difference Pᵢ(A) − Pᵢ₊₁(B) equals δᵢ = Pᵢ(A)/(1 + C D(A)) > 0.
+  4. For μ > 0 a triple and k > 0, Pᵢ(kμ) = (1/D(μ))/μᵢ for every i.
+  5. Under 2's hypotheses the same existence and z bound hold with |(xᵢ − Pᵢ(A)q) + δᵢq| ≤ 5|q|³/6 for every i. These are selected representatives.
+
+  Differentiability in q
+
+  6. For A,C ≥ 0, E is differentiable at q exactly when at least one of the following holds. Some entry of B is zero, R holds, or q ≠ π + 2πk for every integer k.
+
+  7. For arbitrary A,C,q some global W-minimizer x in Q = [−π,π]³ has L(q,x) least among all global W-minimizers in Q.
+  8. Any W-minimizer x with L(q,x) ≤ L(q,y) for every W-minimizer y in Q gives right derivative L(q,x) within (q,∞). Membership of x in Q is unnecessary.
+  9. For A,C ≥ 0 and E nondifferentiable at q, some x as in 7 has ℓ = L(q,x) < 0, with derivatives −ℓ on (−∞,q] and ℓ on [q,∞) at q.
+
+  Uniqueness and changes of variables
+
+  10. Two reals differ by an integer multiple of 2π iff their cosines agree and their sines agree.
+  11. On any finite index set, two nonnegative families with equal sum q < π and equal sines coordinatewise coincide.
+  12. For A,C > 0, U(q) holds for 0 < q < π.
+  13. With arbitrary coefficients, U(q) implies differentiability of E at q.
+  14. For A,C > 0 at q = π, whenever Bⱼ ≤ 2H, every W-minimizer x satisfies Tᵢ ∈ 2πℤ for every i ≠ j.
+  15–16. For A,C > 0, U(π) iff R (15), and U(0) always holds (16).
+  17–18. With arbitrary coefficients, U(q + 2πk) iff U(q) for every integer k (17), and U(−q) iff U(q) (18).
+  19. For A,C > 0 and any q, U(q) iff cos q ≠ −1 or R.
+
+  20–21. Y(u,v) = (u,v,q−u−v) (the three-scalar Fn_5) sums to q (20). Every x summing to q equals Y(x₀,x₁) (21).
+  22–23. F_A(Y(u,v)) equals −(A₀ cos u + A₁ cos v) − A₂ cos(q−u−v) (22). Y(u,v) is a constrained minimizer iff (u,v) globally minimizes this expression on ℝ² (23).
+  24. At common q, Y(u,v) ∼ Y(x,y) iff each pair u,x and v,y agrees in both cosine and sine.
+  25. For A > 0 all constrained minimizers are equivalent iff the conjunction
+    cos q = −1 and |A₀−A₁| < A₀A₁/A₂ < A₀+A₁
+  fails. Both inequalities are strict.
+
+  Zeros and rescaling
+
+  26,29. For real t,u, cos t = 1 iff [t] = 0 (26), and t−u ∈ 2πℤ iff [t] = [u] (29).
+  27–28,30. Assume A ≥ 0, C > 0 and at least one Aᵢ = 0. For every q, x minimizes W iff [xᵢ] = 0 whenever Aᵢ > 0 and Σ [xᵢ] = [q] (27). Pairwise coordinatewise equality of minimizing angles (28), equivalently U(q) (30), holds iff exactly one Aᵢ vanishes.
+  31. For A ≥ 0, C = 0, any q, x minimizes W iff [xᵢ] = 0 wherever Aᵢ > 0, with no sum condition.
+
+  32. For A = kμ and μ,k,C > 0, E is differentiable at π iff C D(μ) ≤ k or some i satisfies k ≤ C(2/μᵢ − D(μ)).
+  33. For μ = (m,m,s), m,s,k,C > 0, the criterion is C(2/m + 1/s) ≤ k or k ≤ C(1/s − 2/m).
+
+  Comparison as C increases
+
+  34. Assume A,C > 0, |q| ≤ π/2, every |xᵢ|, |zᵢ| and |r(q,x)| ≤ |q|, Aᵢ sin xᵢ = L(q,x), Aᵢ sin zᵢ = s for every i, and Σ zᵢ = q. For every i,j,
+    |xᵢ−zᵢ| ≤ (π/2) Aⱼ |q| / C.
+  No minimization hypothesis occurs here.
+
+  35. For each fixed A > 0 there is one function z on ℝ selecting a constrained minimizer for every |q| ≤ π/2. For each ε > 0, for all sufficiently large real C, simultaneously at every such q and for every W-minimizer x with all |xᵢ| and |r(q,x)| ≤ |q|, each |xᵢ−zᵢ(q)| < ε. The selection is unrestricted outside the interval.
+
+  36–37. For arbitrary A,q a constrained minimizer exists (36). G_A(q) uses a chosen witness. Some z sums to q with G_A(q) = F_A(z) ≤ F_A(y) for every y summing to q (37).
+  38. For every A,x,q,j some y sums to q with F_A(y) − F_A(x) ≤ 2|Aⱼ| |sin(r(q,x)/2)|.
+  39. For any A,q, C > 0 and every j, 0 ≤ G_A(q) − (E(q)+C) ≤ Aⱼ²/(2C).
+  40. For fixed A,q, E(q)+C tends to G_A(q) as real C → +∞.
+
+  41. For A = (1,2,2), (π,0,0) sums to π and minimizes F_A at that sum.
+  42. For arbitrary A,q and C ≥ 0, every W-minimizer x satisfies
+    Σ Aᵢ cos(xᵢ) vᵢ² + C cos(r(q,x))(Σ vᵢ)² ≥ 0
+  for every real triple v. Strict positivity is not asserted.
+  43–44. With A = (1,2,2), q = π, C > 0, each W-minimizer satisfies 1+cos x₀ ≥ 1/(C+1) and (x₀−π)² ≥ 2/(C+1) (43). For every real K, eventually as C → +∞ all W-minimizers satisfy |x₀−π| > K/C (44). This is an ordinary real distance. The q range of 35 excludes π.
+
+  One-sided slopes and algebraic identities
+
+  Write Fn_8, Fn_9, Fn_10 respectively as
+    M = ((a²+b²)/(ab) + (c²+d²)/(cd))/(ab+cd),
+    N = ((ab)² M − a² − b²)/(2ab),
+    J₀(a,b,c,d) = √((1−N²)/M).
+
+  45. If a sin u = b sin v = J, set h = a cos u + b cos v. Then Jh = ab sin(u+v) and h² = a²+b²+2ab cos(u+v), without sign restrictions.
+  46. If a,b,c,d > 0 and a sin u = b sin v = c sin z = d sin w = J ≠ 0, with sin(u+v) = sin(z+w) and cos(u+v) = −cos(z+w), then J₀(a,b,c,d) = |J|.
+  47. For A,C ≥ 0 at any nondifferentiability point q of E, J₀(C,A₀,A₁,A₂) is strictly positive. At q the derivative within (−∞,q] equals this number and within [q,∞) equals its negative.
+
+  Limits of minimizing triples
+
+  48–50. Fix arbitrary A. For sequences indexed by natural n tending to infinity, suppose Cₙ → +∞, qₙ → q₀ ∈ ℝ and xₙ globally minimizes W with parameters Cₙ,qₙ for every n.
+  48. If xₙ → w in ℝ³, there exists a constrained minimizer z at q₀ with w ∼ z.
+  49. The same holds for any cluster point w of xₙ. Neither statement requires Σ wᵢ = q₀.
+  50. Suppose a fixed compact set contains every xₙ, z is a constrained minimizer at q₀, and all such minimizers are equivalent. For each i, (cos xₙᵢ, sin xₙᵢ) → (cos zᵢ, sin zᵢ). This conclusion concerns angle coordinates only.
+
+  Reciprocal formula and domain cautions
+
+  51. For positive p,q,r,s and S = p+q+r+s,
+    J₀(1/p,1/q,1/r,1/s)
+    = √(((S−2p)(S−2q)(S−2r)(S−2s))/(4(pq+rs)(pr+qs)(ps+qr))).
+  52. For a,b,c,d > 0 the same radical equals J₀(a,b,c,d) with (p,q,r,s) = (1/a,1/b,1/c,1/d).
+
+  Real inverse at zero and division by zero return zero here. Raw formulas such as H can thus have a formal value when ordinary division fails. Positive coefficients make the denominators in 51–52 positive, yet one reciprocal can exceed half of S. The real square root used here returns zero on negative inputs, and equality at half of S also gives zero. The radical identities alone do not ensure a nonzero derivative magnitude. Zero coefficients can likewise separate differentiability from uniqueness, as in 6 and 30.
+stage1_sha256: 1fbe40d389b2954d3b3d9d34378e07e36ac3a193e02cf4b7427193cf53567a6d
+stage1_locked_at: "2026-12-25T09:30:35Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-25T09:30:37Z"
+edge_cases_tested: |-
+  Checked CPlimits.tex lines 1630–1648 and 1663–1678, including the distinction between the constrained linear formula and the finite-strength correction. For positive A and C the cubic estimates on |q| ≤ π/2 are existential in the lifts. At A = (1,2,2) and q = π the lower bound (x₀−π)² ≥ 2/(C+1) for minimizing lifts rules out a fixed K/C bound on that distance for large C.
+
+  Compared the two equal-angle trial energies at rational angles and checked the one-sided slopes by numerical minimization. For reciprocal weights in {1,2,3,4,5}⁴, both radicands agreed in all 625 cases, including 40 zeros and 20 negative values. Lean’s real square root returns zero on negative inputs. The slope formula requires an actual cusp. For nonnegative weights a zero coefficient makes the minimum constant in q. With C > 0 and at least one Aᵢ = 0, uniqueness modulo periods holds exactly for a single vanishing Aᵢ.
+summary: |-
+  Equality at the susceptibility threshold preserves differentiability
+
+  For the diagonal potential with positive weights, the cusp and loss of uniqueness modulo periods occur at odd multiples of π exactly when every weight exceeds twice the susceptibility. At π the witness gives left and right derivatives √(1/2) and −√(1/2) for four unit weights. With (C,A₀,A₁,A₂) = (1,3,3,3), the first weight equals twice the susceptibility. The energy is differentiable and minimizing phases are unique modulo periods.
+
+  The central angle estimates compare selected lifts. The energy bound requires C > 0. EQ-29 and EQ-30 remain partially proved. The scope is the diagonal potential and its constrained limit.
+
+  Philip initiated this run manually with hourly launches paused and Ultra effort selected.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_140.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_140.equal_weights_cusp
+  - LeanHEP.Topics.StrongCP.Audits.R001_140.boundary_smooth
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-25T09:45:30Z"
