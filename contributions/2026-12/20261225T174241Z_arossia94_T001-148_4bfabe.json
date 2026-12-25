@@ -1,0 +1,34 @@
+{
+  "id": "20261225T174241Z_arossia94_T001-148_4bfabe",
+  "task_id": "T001-148",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For the factorized dilute-gas weights, take a natural flavour count f, complex y and V, a real angle sum s and q = (−1)^f exp(i s). The fixed-sector sum at integer charge d is q^d I_d(2yV). Summing over all sectors gives exp(2yV (−1)^f cos s). At nonzero V the particle, antiparticle and signed densities are yq, y/q and y(q − 1/q). For yV ≠ 0 the magnitude of the relative fluctuation from the bilinear centered moment is 1/sqrt(|yV|). For nonzero y along fixed open right-half-plane rays of 2yV, the volume-first limit followed by the cutoff limit agrees with the sum-first particle density exactly when q = 1. With y = iκ, κ > 0 and positive real volume tending to infinity, arbitrarily large symmetric cutoffs lack a volume limit even on the domain of nonzero denominators. EQ-06 and EQ-19 retain partial-proof status, including the fixed-sector discrepancy at source line 2182.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_148.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 66,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": true,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 762,
+  "created_at": "2026-12-25T17:42:41Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "b5c7458c5d1073d341c9cdbbc544dae2cc91e1dc6e9829f93b4cc9a38400a4b9",
+    "report_sha256": "cb90123f9ad4f7b878a00b1dc8ea0cf07e2f053c925d4f9b3554cad7f0b2164f",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-25T17:42:36Z"
+  }
+}
