@@ -1,0 +1,34 @@
+{
+  "id": "20261225T094256Z_arossia94_F001-141_4cf7b1",
+  "task_id": "F001-141",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For positive c and V in a Hausdorff complex algebra with continuous addition and scalar multiplication, the normalized fixed-sector ratio has no finite limit as m tends to zero from above when H • projR G is nonzero for d > 0 or H • projL G is nonzero for d < 0. The EQ-02 notes now distinguish this result from the scaled limits.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_141.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 69,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 749,
+  "created_at": "2026-12-25T09:42:56Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "b2c2083f1df0f83bc7385538ca5c2e26628c1fb888ab8d8aa6495475b07dd1c2",
+    "report_sha256": "dc0ecffa05cd470616795bb0516a665b83eaf4b89acc7961325f2307796fb00a",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2026-12-25T09:42:08Z"
+  }
+}

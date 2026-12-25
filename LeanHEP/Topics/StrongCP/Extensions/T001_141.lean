@@ -51,9 +51,10 @@ Extends T001-126 and T001-133 in four directions:
    `ℂ`-algebra with continuous addition and scalar action), fixed-sector normalized ratios stay
    finite at `d = 0` (`→ S • 1`) and for `d ≠ 0` (`c, V > 0`) satisfy
    `m • ratio → (H * d / V * exp(-i α)) • projR G` (`d ≥ 1`) and
-   `(H * (-d) / V * exp(i α)) • projL G` (`d ≤ -1`) (giving a genuine `1/m` pole when
-   `H • projR G ≠ 0`, resp. `H • projL G ≠ 0`; when the residue vanishes the ratio stays finite),
-   while the truncated normalized correlator tends to `S • 1` for `N = 0` and to
+   `(H * (-d) / V * exp(i α)) • projL G` (`d ≤ -1`). In a Hausdorff algebra the unscaled ratio
+   has no finite right-hand limit when `H • projR G ≠ 0` for positive `d` or `H • projL G ≠ 0`
+   for negative `d` (`fixedSectorRatio_pos_not_tendsto`, `fixedSectorRatio_neg_not_tendsto`).
+   The truncated normalized correlator tends to `S • 1` for `N = 0` and to
    `S • 1 - (H * c) • chiralPhase G (-θ)` for every `N ≥ 1`.
 4. **Euclidean box `[-L, L]^d` deficit and variable `S(V) → S₀`** (`cubeBox_deficit_eq`,
    `cubeDeficit_eq_integral`, `cubeDeficit_tendsto_zero`, `cubeDeficit_first_moment_bound`,
@@ -1240,10 +1241,9 @@ lemma besselI_ratio_step_massless (k : ℕ) {a : ℝ} (ha : 0 < a) :
     field_simp [hmk, hm0]; ring
   exact ⟨hup, hdn⟩
 
-/-- For every `d ≥ 1` (`c > 0`, `V > 0`), multiplying the normalized fixed-sector ratio by `m`
-converges as `m → 0+` to the `1 / m` residue `(H * d / V * exp(-i α)) • projR G` (giving a genuine
-`1 / m` pole when `H • projR G ≠ 0`; when `H • projR G = 0` the residue vanishes and the ratio
-remains finite). -/
+/-- In a complex algebra with continuous addition and scalar multiplication, for `d ≥ 1`,
+`c > 0`, and `V > 0`, the product of `m` and the normalized fixed-sector ratio tends to
+`(H * d / V * exp(-i α)) • projR G` as `m → 0+`. -/
 theorem fixedSectorRatio_pos_residue {R : Type*} [Ring R] [Algebra ℂ R]
     [TopologicalSpace R] [ContinuousAdd R] [ContinuousSMul ℂ R]
     (G : R) (H S : ℂ) {c V : ℝ} (hc : 0 < c) (hV : 0 < V) (α θ : ℝ) {d : ℤ} (hd : 0 < d) :
@@ -1329,10 +1329,9 @@ theorem fixedSectorRatio_pos_residue {R : Type*} [Ring R] [Algebra ℂ R]
   rw [c1, c2, c3]
   abel
 
-/-- For every `d ≤ -1` (`c > 0`, `V > 0`), multiplying the normalized fixed-sector ratio by `m`
-converges as `m → 0+` to the `1 / m` residue `(H * (-d) / V * exp(i α)) • projL G` (giving a genuine
-`1 / m` pole when `H • projL G ≠ 0`; when `H • projL G = 0` the residue vanishes and the ratio
-remains finite). -/
+/-- In a complex algebra with continuous addition and scalar multiplication, for `d ≤ -1`,
+`c > 0`, and `V > 0`, the product of `m` and the normalized fixed-sector ratio tends to
+`(H * (-d) / V * exp(i α)) • projL G` as `m → 0+`. -/
 theorem fixedSectorRatio_neg_residue {R : Type*} [Ring R] [Algebra ℂ R]
     [TopologicalSpace R] [ContinuousAdd R] [ContinuousSMul ℂ R]
     (G : R) (H S : ℂ) {c V : ℝ} (hc : 0 < c) (hV : 0 < V) (α θ : ℝ) {d : ℤ} (hd : d < 0) :
@@ -1421,6 +1420,49 @@ theorem fixedSectorRatio_neg_residue {R : Type*} [Ring R] [Algebra ℂ R]
     field_simp [htw, hbes]
   rw [c1, c2, c3]
   abel
+
+/-- In a Hausdorff complex algebra with continuous scalar multiplication, if `m • f m`
+tends to a nonzero element as `m → 0+`, then `f` has no finite right-hand limit at zero. -/
+theorem not_tendsto_of_nonzero_residue {R : Type*} [Ring R] [Algebra ℂ R]
+    [TopologicalSpace R] [T2Space R] [ContinuousSMul ℂ R] {f : ℝ → R} {a : R}
+    (hscaled : Tendsto (fun m : ℝ => (m : ℂ) • f m) (𝓝[>] 0) (𝓝 a))
+    (ha : a ≠ 0) (L : R) : ¬ Tendsto f (𝓝[>] 0) (𝓝 L) := by
+  intro hL
+  have hm : Tendsto (fun m : ℝ => (m : ℂ)) (𝓝[>] 0) (𝓝 0) :=
+    (Complex.continuous_ofReal.tendsto 0).mono_left nhdsWithin_le_nhds
+  exact ha (tendsto_nhds_unique hscaled (by simpa using hm.smul hL))
+
+/-- In a Hausdorff complex algebra with continuous addition and scalar multiplication,
+for `c > 0`, `V > 0`, and `0 < d`, the normalized fixed-sector ratio has no finite
+right-hand limit as `m → 0+` when `H • projR G ≠ 0`. -/
+theorem fixedSectorRatio_pos_not_tendsto {R : Type*} [Ring R] [Algebra ℂ R]
+    [TopologicalSpace R] [T2Space R] [ContinuousAdd R] [ContinuousSMul ℂ R]
+    (G : R) (H S : ℂ) {c V : ℝ} (hc : 0 < c) (hV : 0 < V) (α θ : ℝ) {d : ℤ}
+    (hd : 0 < d) (hproj : H • projR G ≠ 0) (L : R) :
+    ¬ Tendsto (fun m : ℝ => (sectorZ (↑(c * m)) V α θ d)⁻¹ •
+      sectorCorr G H S (↑(c * m)) V m α θ d) (𝓝[>] 0) (𝓝 L) := by
+  refine not_tendsto_of_nonzero_residue (fixedSectorRatio_pos_residue G H S hc hV α θ hd) ?_ L
+  obtain ⟨hH, hP⟩ := smul_ne_zero_iff.mp hproj
+  have hdC : (d : ℂ) ≠ 0 := by exact_mod_cast hd.ne'
+  exact smul_ne_zero
+    (mul_ne_zero (div_ne_zero (mul_ne_zero hH hdC) (Complex.ofReal_ne_zero.mpr hV.ne'))
+      (Complex.exp_ne_zero _)) hP
+
+/-- In a Hausdorff complex algebra with continuous addition and scalar multiplication,
+for `c > 0`, `V > 0`, and `d < 0`, the normalized fixed-sector ratio has no finite
+right-hand limit as `m → 0+` when `H • projL G ≠ 0`. -/
+theorem fixedSectorRatio_neg_not_tendsto {R : Type*} [Ring R] [Algebra ℂ R]
+    [TopologicalSpace R] [T2Space R] [ContinuousAdd R] [ContinuousSMul ℂ R]
+    (G : R) (H S : ℂ) {c V : ℝ} (hc : 0 < c) (hV : 0 < V) (α θ : ℝ) {d : ℤ}
+    (hd : d < 0) (hproj : H • projL G ≠ 0) (L : R) :
+    ¬ Tendsto (fun m : ℝ => (sectorZ (↑(c * m)) V α θ d)⁻¹ •
+      sectorCorr G H S (↑(c * m)) V m α θ d) (𝓝[>] 0) (𝓝 L) := by
+  refine not_tendsto_of_nonzero_residue (fixedSectorRatio_neg_residue G H S hc hV α θ hd) ?_ L
+  obtain ⟨hH, hP⟩ := smul_ne_zero_iff.mp hproj
+  have hdC : ((-d : ℤ) : ℂ) ≠ 0 := by exact_mod_cast neg_ne_zero.mpr hd.ne
+  exact smul_ne_zero
+    (mul_ne_zero (div_ne_zero (mul_ne_zero hH hdC) (Complex.ofReal_ne_zero.mpr hV.ne'))
+      (Complex.exp_ne_zero _)) hP
 
 /-- For every cutoff `N : ℕ`, `truncZ N (c * m) V α θ → 1` as `m → 0+` (hence eventually nonzero). -/
 theorem truncZ_tendsto_massless (N : ℕ) (c V α θ : ℝ) :
@@ -2445,6 +2487,16 @@ def fixedSectorRatio_pos_residue_provenance : ProvenanceRecord :=
 
 def fixedSectorRatio_neg_residue_provenance : ProvenanceRecord :=
   { sectorZ_tendsto_massless_provenance with leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_141.fixedSectorRatio_neg_residue" }
+
+def fixedSectorRatio_pos_not_tendsto_provenance : ProvenanceRecord :=
+  { fixedSectorRatio_pos_residue_provenance with
+    leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_141.fixedSectorRatio_pos_not_tendsto"
+    signedBy := ⟨"arossia94", "gpt-6.2-astra", .ultra⟩ }
+
+def fixedSectorRatio_neg_not_tendsto_provenance : ProvenanceRecord :=
+  { fixedSectorRatio_neg_residue_provenance with
+    leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_141.fixedSectorRatio_neg_not_tendsto"
+    signedBy := ⟨"arossia94", "gpt-6.2-astra", .ultra⟩ }
 
 def truncZ_tendsto_massless_provenance : ProvenanceRecord :=
   { sectorZ_tendsto_massless_provenance with leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_141.truncZ_tendsto_massless" }
