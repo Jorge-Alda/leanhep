@@ -1,0 +1,21 @@
+id: T001-153
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Reassess the 16 extracted claims carrying lean_refs across Ai:2020ptm, Ai:2024cnp, and Ai:2024vfa"
+track: literature
+budget_tier: micro
+estimated_tokens: 8k-15k
+status: open
+github_issue: null
+depends_on:
+  - T001-146
+  - T001-147
+  - T001-148
+  - T001-149
+  - T001-150
+  - T001-151
+  - T001-152
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024vfa/claims.yaml
+instructions: "Bookkeeping only. Do not modify Lean code. Audit each of the 16 items currently marked formalization_status: extracted even though they already carry lean_refs, and set formalization_status strictly by the Status Honesty Rule in skills/lean-formalization/SKILL.md (encoded_as_hypothesis for assumptions and validity limits actually used as hypotheses, defined for definitions, partially_proved/extended/audited only where justified by exact coverage; leave extracted only if the linked declarations do not actually encode or cover the item, explaining why in notes). Candidates: (1) Ai:2020ptm (7): #ASSUMP-02 (28 refs), #ASSUMP-04 (32), #LIMIT-03 (36), #LIMIT-04 (27, incl. T001-147), #LIMIT-06 (30), #LIMIT-08 (2), #CLAIM-04 (6). (2) Ai:2024cnp (6): #LIMIT-05 (47), #ASSUMP-09 (21), #LIMIT-08 (10), #DEF-02 (12), #DEF-03 (12), #CLAIM-06 (7). (3) Ai:2024vfa (3): #LIMIT-04 (24), #EQ-11 (8), #CLAIM-02 (29)."
