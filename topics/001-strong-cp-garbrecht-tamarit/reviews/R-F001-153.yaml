@@ -1,0 +1,24 @@
+review_task_id: R-F001-153
+reviewed_task_id: F001-153
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For a finite nonzero measure, the normalized average of h is its integral divided by the measure. Replacing an insertion by that average requires control of its weight. Omitting coincidences requires negligible diagonal contributions. At fixed integer orders the ratio of modified Bessel functions tends to one on the positive ray and on a fixed ray tilted into the right half-plane. Removing the tilt first can expose zeros or poles. A common finite geometric sum can vanish, for instance at N=1 and angle 2π/3. Cancellation there requires a limiting prescription. Finite-region integer labels approximate real labels when boundary contributions are negligible. For B=Aκu greater than |n|, the index-error scale is A²κu²/v. For B≤|n| the stipulated scale is v≫|n|/κ. A finite-volume analytic expansion fixes P(t₀)=0 and P′(t₀)=iQ(t₀), with no uniform remainder supplied. The squared-mass proportionality is conditional on the approximation. For positive a,b the two-variable expression has unequal one-sided limits at equal parameters and an odd multiple of π. In the three-variable linearization the common value is t/(1/a+1/b+1/c). The fixed-center correlation integral and the volume-averaged double integral can differ even for a separation-dependent kernel on a finite interval. Invariance under the whole transformation family is a premise. A transformation approaching the identity extends over the point at infinity. Connected-component invariance has this component as its domain. Preservation of nonzero overlaps constrains relative phases, and a common phase linear in the translation label shifts its conjugate parameter. The integer Fourier sum gives a distributional comb with a negative phase exponent and requires normalization within one fundamental cell for the stated Kronecker factor. A common real phase cancels from sesquilinear products. Tangential integration by parts requires regularity, decay and cancellation of the paired boundary fluxes."
+stage1_sha256: ff0092470139126df4979b16636ffd4baf797c72bf4e7ece90e829d0d0c605e6
+stage1_locked_at: "2026-12-26T17:19:24Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-26T17:19:35Z"
+edge_cases_tested: "I saw the fix description while checking the queue. Three fresh readers received only anonymized mathematics. The Stage 1 packet contained seven of the 16 relevant excerpts. I retrieved the other nine at their pinned source coordinates before locking the readings. I specialized T001_145.cube_exists_law and T001_145.cube_integer_mass in Lean. In dimension two with width 1 and intensity 1/l, the probability of integer charge is exp(-8) for every l ≥ 1. For the two susceptibility definitions, take the box [-1,1] × [-1/2,1/2]³ and the symmetric kernel max(0,1-|x₁-y₁|/2). With c=(16π²)⁻² the fixed-insertion integral is 3c/2 and the volume-averaged double integral is 4c/3. At angular difference π, cell coordinate 1/2 and sector 1, the signed phase is exp(-3πi/2)=i. The finite-volume expansion fixes zero mean at the reference angle and its first derivative there. For q=-exp(iπ/3) the CLI found zero denominators at cutoffs 1, 4, 7 and 10 through 12. The regular correlator theorem requires a nonzero phase sum. The two-point weighted-average example, the growing-index Bessel test, the positive-coefficient curvature inequality, the finite-graph projector criterion and the connected-family phase theorem all retain their stated hypotheses. All 328 distinct linked declarations in the 16 entries resolved in Lean and passed the kernel axiom check."
+summary: F001-153 resolves the scope errors in the 16 literature records. Nine entries were corrected in R001-153 and the present fix revises the other seven notes. The ten hypothesis entries identify model inputs, the four partial results state which model theorems apply, and the two extracted entries give the four-dimensional susceptibility definitions. In the cube model the overlap law fixes the characteristic function. The criterion for integer probability to tend to one is a theorem under the stated geometric and intensity hypotheses.
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-26T17:26:53Z"
