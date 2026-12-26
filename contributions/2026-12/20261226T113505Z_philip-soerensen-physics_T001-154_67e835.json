@@ -1,0 +1,34 @@
+{
+  "id": "20261226T113505Z_philip-soerensen-physics_T001-154_67e835",
+  "task_id": "T001-154",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For x > 0 and positive integer M > e x, take the Bessel tail starting at order M. As M increases along a fixed ray M/x = A > e, the ratio of this tail to the printed bound increases strictly and crosses 1 once, with at most one intervening equality. At fixed M = 30, equality occurs for some x in (1, 10) and another in (10, 11). For fixed x above the positive root r of x² − (e − 1)x = 1/12, explicit bounds put the first M where the tail exceeds the bound at e x + O(1) as x grows and on the scale 1/(x − r) as x decreases to r.\n\nThe order-k ratio coefficient has degree k in n² and leading coefficient (−1/2)^k/k!. Fix K and real c ≠ 0. For n = floor(c√x), the single ratio I_n(x)/I_0(x) tends to exp(−c²/2). Subtracting its expansion through order K gives an error tending to the nonzero degree-K Taylor remainder of exp at −c²/2. For n = floor(cx), the signed error tends to −1 at K = 0 and its magnitude grows on the scale x^K for K > 0. These statements concern the individual factor in the window estimate.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_154.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 35,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 797,
+  "created_at": "2026-12-26T11:35:05Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "3157b41c3cc49d2a156ecb43485d1f6f5a4ec6cc4a1198471e87862ee1baa84d",
+    "report_sha256": "43323d4d579d6ec0268910f8bde6d68948554cd1e4a9d408aa3b20921eff3aed",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2026-12-26T11:28:15Z"
+  }
+}
