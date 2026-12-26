@@ -1,0 +1,13 @@
+id: T001-154
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Analyze fixed-ratio Bessel tail crossings, explicit M_0(x) bounds, and growing-order Hankel behavior (Ai:2020ptm#EQ-16, #LIMIT-04)"
+track: extension
+budget_tier: standard
+estimated_tokens: 18k-35k
+status: open
+github_issue: null
+depends_on:
+  - T001-147
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CPlimits.tex L1999-2026. T001-147 proved all-order fixed-n Hankel expansions for sqrt(2 pi x) exp(-x) I_n(x) and I_n(x)/I_0(x), and for fixed x > 0 and natural M > e x proved that besselTail x M < printedBound x M holds for all admissible M iff x^2 - (e - 1)x <= 1/12, with an implicit persistence threshold M_0(x) above that boundary. (1) Along a fixed ratio M / x = A > e (with natural M and real x = M / A -> infinity, or general sequence M_k / x_k -> A > e), determine whether the inequality between besselTail x M and printedBound x M reverses once, finitely many times, or monotonically in M, and derive explicit sufficient conditions on (A, x) for each direction. (2) For fixed x > 0 with x^2 - (e - 1)x > 1/12, derive explicit lower and upper bounds on the threshold M_0(x) of T001_147.printedBound_threshold and determine its asymptotic scaling as x -> infinity and as x approaches the positive root of x^2 - (e - 1)x = 1/12 from above. (3) Determine whether exact equality besselTail x M = printedBound x M can occur for any x > 0 and admissible natural M > e x (in particular for M < M_0(x)). (4) For the ratio polynomials rPoly k of T001_147, determine the leading degree and leading coefficient in m = n^2 as a function of k, and test whether the order-K expansion error stays bounded when n grows with x (e.g., n = floor(c * sqrt(x)) vs n = floor(c * x)). Useful results: T001_147.aPoly, T001_147.rPoly, T001_147.scaledBessel_expansion, T001_147.besselRatio_expansion, T001_147.tail_lt_printedBound_iff_forall, T001_147.printedBound_lt_tail_succ, T001_147.printedBound_threshold. Items (1)-(3) and (4) are independent, so either subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity and nonzero-denominator hypothesis explicitly. Include 1-to-1 source-linked ProvenanceRecords matching every claims.yaml lean_ref, sorry-free proofs, and links in claims.yaml with honest statuses."

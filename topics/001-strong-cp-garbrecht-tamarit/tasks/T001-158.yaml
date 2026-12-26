@@ -1,0 +1,13 @@
+id: T001-158
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Generalize t = pi cusp criteria to N_f flavours, classify the full Hessian spectrum, and bound minimized-energy differences (Ai:2025quf#EQ-12, #EQ-09, #EQ-10, #ASSUMP-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 18k-35k
+status: open
+github_issue: null
+depends_on:
+  - T001-151
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. clearingcomment.tex L222-249. T001-151 proved the t = pi differentiability criteria (quadratic_at_pi, cosine_at_pi) only for n = 3, evaluated the Hessian only along a single common-phase direction (equal_mode), omitted a minimality sign condition on D in stationary_q, and bounded only the pointwise potential difference |V_cos + C - V_quad| with Mathlib's 5/96 constant. (1) For arbitrary flavour count n >= 1, positive mass coefficients A_i > 0, and C > 0, determine the exact necessary and sufficient condition for DifferentiableAt R (energy false A C) pi and for DifferentiableAt R (energy true A C) pi, check consistency with n = 1, n = 2 (T001-116), and n = 3 (T001-151), and express the one-sided slope / kink size at non-differentiable points (explicitly for equal masses and via the minimizing equation for general A_i). (2) For general n >= 1, positive A_i, and C >= 0, classify positive definiteness and eigenvalue interlacing/bounds of the full angular Hessian diag(A_i) + C * 1 1^T at alignment (and at general global minima), state the exact D > 0 / D < 0 global-minimum vs global-maximum criterion for stationary_q, and test whether the common phase mode stays close to an eigenvector when A_i are nearly equal. (3) Sharpen the pointwise residual bound of T001_151.error_bound (testing the optimal constant 1/24 and larger residual intervals), and bound the difference between the minimized energies |energy true A C t + C - energy false A C t| and between global minimizers |x_true(t) - x_false(t)| (as well as E''(t) near t = 0 and across t = pi) for all A_i > 0, C > 0. Useful results: T001_151.V, T001_151.energy, T001_151.stationary_q, T001_151.error_bound, T001_151.equal_mode, T001_151.quadratic_at_pi, T001_151.cosine_at_pi, T001_151.corner. Report whatever the calculation gives, including failure on part of the parameter range. State every positivity and nonzero-denominator hypothesis explicitly. Include 1-to-1 source-linked ProvenanceRecords matching every claims.yaml lean_ref, sorry-free proofs, and links in claims.yaml with honest statuses."

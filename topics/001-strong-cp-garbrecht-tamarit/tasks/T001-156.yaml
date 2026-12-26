@@ -1,0 +1,13 @@
+id: T001-156
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Formalize automatic slope domination for complex l1(Z) convolution semigroups and non-symmetric Taylor reconstruction (Ai:2020ptm#EQ-10, #EQ-11, #ASSUMP-05, #ASSUMP-06, #ASSUMP-07)"
+track: extension
+budget_tier: standard
+estimated_tokens: 18k-35k
+status: open
+github_issue: null
+depends_on:
+  - T001-149
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_156.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CPlimits.tex L1805-1854. T001-149 derived the differential recurrence directly from SubvolumeConvolution + BoundedSlopes and reconstructed normalized real symmetric weights via Taylor series, while leaving an informal proof sketch in its module header (L35-57) claiming automatic domination for complex l1(Z) convolution semigroups. (1) Test and formalize (or produce a counterexample to) the informal header claim: given complex slices g : Z -> R -> C on t >= 0 satisfying SubvolumeConvolution, absolute summability of each slice, unit initial mass g_d(0) = delta_{d,0}, and coordinate right derivatives A_j at 0 with Summable (fun j => ||A_j||), determine whether the Fourier series satisfies G_t(phi) = exp(t P(phi)) and whether the absolute difference quotients admit a common summable majorant (and bound its l1 norm on 0 < h <= 1, comparing with exp(||A||_1) - 1). (2) Within the class of families satisfying SubvolumeConvolution (not arbitrary families as in T001_149.bounds_differ), determine whether BoundedSlopes and a common summable majorant coincide or remain distinct. (3) Extend Taylor series reconstruction from normalized real symmetric weights (T001_149.reconstruction) to (a) WeakAnsatz with an independent real central slope c, and (b) the signed complex ansatz with distinct neighbour rates f_1(0), f_{-1}(0) in C, determining exact conditions and closed-form sums for all t >= 0. Useful results: T001_149.BoundedSlopes, T001_149.bounded_of_domination, T001_149.derivative_of_bounded_slopes, T001_149.neutral, T001_149.signed, T001_149.reconstruction. Report whatever the calculation gives, including failure on part of the parameter range. State every summability and differentiability hypothesis explicitly. Include 1-to-1 source-linked ProvenanceRecords matching every claims.yaml lean_ref, sorry-free proofs, and links in claims.yaml with honest statuses."
