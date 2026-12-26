@@ -1,0 +1,36 @@
+{
+  "id": "20261226T162832Z_Jorge-Alda_F001-153_d049e2",
+  "task_id": "F001-153",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "literature",
+  "status": "complete",
+  "summary": "Resolve R001-153 summary_drift across the 16 T001-153 claims in Ai:2020ptm, Ai:2024cnp, and Ai:2024vfa: confirm the R001-153 summary/note fixes already merged on main and tighten the remaining 7 status notes (Ai:2020ptm#ASSUMP-02, #LIMIT-04, #CLAIM-04; Ai:2024cnp#ASSUMP-09, #LIMIT-08, #CLAIM-06; Ai:2024vfa#CLAIM-02) to explicitly separate model hypotheses from proved theorems while keeping the 10 encoded_as_hypothesis, 4 partially_proved, and 2 extracted statuses unchanged",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024vfa/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 0,
+    "literature_items_extracted": 86,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 815,
+  "created_at": "2026-12-26T16:28:32Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "2ab5f4e3260dda5a902b443085ee784d3ec7d1929ea6067be6b0baccd9c459b8",
+    "report_sha256": "915a2346ea98994b44f6fc78b3824c7b3d2b47f1b94079b4d41030bfdbbfeefa",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-26T16:10:24Z"
+  }
+}
