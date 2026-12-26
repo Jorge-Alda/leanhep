@@ -4609,12 +4609,28 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_105.integer_window_orders
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_105.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_105.integer_odd_twist
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_177.lean
+        declaration: LeanHEP.Topics.StrongCP.AngleObservables.commutes_iff_multiplier
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_177.lean
+        declaration: LeanHEP.Topics.StrongCP.AngleObservables.superselection_of_commutation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_177.lean
+        declaration: LeanHEP.Topics.StrongCP.AngleObservables.Rotation.evolution_stronglyContinuous
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_177.lean
+        declaration: LeanHEP.Topics.StrongCP.AngleObservables.Rotation.halfTurn_symmetric
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_177.lean
+        declaration: LeanHEP.Topics.StrongCP.AngleObservables.Rotation.offDiagonal_halfTurn
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_177.lean
+        declaration: LeanHEP.Topics.StrongCP.AngleObservables.Rotation.finite_time_band_weight
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_177.lean
+        declaration: LeanHEP.Topics.StrongCP.AngleObservables.Rotation.nearZero_mass_pos
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_177.lean
+        declaration: LeanHEP.Topics.StrongCP.AngleObservables.halfTurn_not_commuting
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:23Z"
-    notes: "For a fixed finite set of sectors, termwise convergence and a nonzero limiting sum of denominator weights imply convergence of the normalized ratio. Two cancelling leading weights can give any finite ratio. On a periodic chain with positive hopping the ground-energy-subtracted kernel tends to zero at fixed displacement in both iterated limits. Integer sectors admit an escaping unit mass and, under the kernel hypotheses of T001-28, a total-charge regulator with no outer limit at angle 2π/3 for positive a and b and charge-one weight K.w a 1 ≠ 0. These results concern the quantum-mechanical models and the specified regulators. The gauge-theory superselection claim remains open here."
+    notes: "For a fixed finite set of sectors, termwise convergence and a nonzero limiting sum of denominator weights imply convergence of the normalized ratio. Two cancelling leading weights can give any finite ratio. On a periodic chain with positive hopping the ground-energy-subtracted kernel tends to zero at fixed displacement in both iterated limits. Integer sectors admit an escaping unit mass and, under the kernel hypotheses of T001-28, a total-charge regulator with no outer limit at angle 2π/3 for positive a and b and charge-one weight K.w a 1 ≠ 0. These results concern the quantum-mechanical models and the specified regulators. For the one-band lattice on the integers, a bounded observable commutes with the period shift exactly when it acts on Bloch packets by multiplication by an essentially bounded angular function. If all allowed observables commute with the shift, matrix elements between disjoint bands vanish. A strongly continuous angular rotation sends the indicator of one open band to the indicator of a disjoint band at time π. Its half-turn is a bounded self-adjoint observable that fails to commute with the shift. The gauge-theory superselection claim remains open here."
   - id: "Ai:2020ptm#CLAIM-07"
     kind: claim
     title: "Equivalence of H on theta'-eigenstates and H' on invariant states via canonical transformation"
