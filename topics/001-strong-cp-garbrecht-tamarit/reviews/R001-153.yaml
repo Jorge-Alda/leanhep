@@ -1,0 +1,38 @@
+review_task_id: R001-153
+reviewed_task_id: T001-153
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: |-
+  The excerpts supply formulas and prescriptions. Stage one contains no Lean declarations. I used the seven matching anonymized passages and supplemented them with the nine missing source passages at their pinned coordinates. Two isolated readers worked from neutral mathematical formulations.
+
+  (1–3) Replacing h by ∫h dμ/∫dμ requires integrability and finite nonzero total mass. Volume independence does not remove correlations with other factors. Coincident locations are excluded. For fixed integer orders the ratio of modified Bessel functions tends to one on the positive ray or a fixed ray tilted into the right half-plane. The tilt matters since I₁(ix)/I₀(ix) = iJ₁(x)/J₀(x) has poles. A common symmetric sum can cancel off its zeros. At a primitive cube root it vanishes for N = 3j+1. Continuing the leading ratio in angle after the large-volume limit does not evaluate the original quotient there. Leading linear mass scaling can cancel an inverse mass only by a limit. Sending the exterior volume to infinity before the integer sum is an order prescription. Integer counts in a finite subregion approximate away boundary contributions.
+
+  (4–8) With k positive and B = AkL₁ for large A, the quoted small-error scales are L₂ ≫ A²kL₁² for |n| < B and L₂ ≫ |n|/k otherwise. The latter is not uniform in n. The finite-volume analytic expansion assumes zero mean at the reference point and slope i times the second moment density. This inference need not survive the ordered limit. In the dominant-coupling approximation the sum of angles is constrained. For positive a,b the two-angle common value is sin T divided by √(a⁻²+b⁻²+2cos T/(ab)) on the selected branch, singular at equal masses and T = π. The three-angle small-branch value is abcT/(ab+bc+ca) to first order. The squared-mass proportionality is asserted within a dilute approximation including a large finite periodic fixed sector. Diluteness alone gives no quantitative error bound on rounding subregion counts.
+
+  (9–14) The projection uses all smearings, including those nonzero at infinity. Gaussian elimination presupposes a suitable quadratic form and measure. Based maps can be studied on the one-point compactification. Flux decay needs boundary control, and exponentiating one globally vanishing generator cannot sample disconnected components. With c = (16π²)⁻², the fixed-origin integral c∫K(x,0)dx differs in general from c∫∫K(x,y)dx dy/|D|, which for K = k(x−y) weights k by relative overlap. A common phase and its absorption by a parameter shift need compatible transformation laws. Invariance under the identity component is distinct from invariance under disconnected transformations.
+
+  (15–16) The factor exp(−id(W+n)) retains the offset W on the half-open cell. Summing over integers gives a distributional 2π-periodic delta comb, with a single diagonal on one period and a Kronecker factor only for orthonormal fibers. Phase matching across nonzero overlaps propagates along connected chains. Zeros or disconnected sectors leave freedom. Integration by parts needs invariant measure, decay and matching weighted cross products on paired faces. Equality of individual moduli alone controls diagonal products.
+stage1_sha256: c711aa64b8c6271b3b27036116701c4c4b80dc75bc43337b839e84ca99e3af19
+stage1_locked_at: "2026-12-26T13:08:00Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-26T13:08:02Z"
+edge_cases_tested: "I checked the 16 entries against their pinned passages and Lean references. With counting weights w = h = (0,1), the unweighted replacement gives 1/2 instead of 1. For q = −exp(iπ/3) the CLI found zeros of the symmetric sum at N = 1,4,7,10 through 12. A continued ratio there differs in meaning from division at a zero. For positive integers m → ∞, d = 2m² and b = m³, |d|/b → 0 but d²/b = 4m. At κ = 1 the sum-first mean 2i sin h is analytic, whereas no neighborhood supports the volume-first limit at every angle. For a = b = 1 the two-angle formula is singular at π and the error bound tends to 6 along s = π − 1/c. For three positive mass coefficients Aᵢ and positive frozen curvature C, the relaxed susceptibility lies strictly between 0 and C. With Aᵢ = C = 1 it equals 1/4. For a two-element group on one link, fixing one vertex preserves the full average and fixing both gives the identity. Commuting diagonal operators allow opposite phases. A nontrivial character can be trivial on the identity component. The earlier summaries alone did not fix the common normalization or the sign and offset of a single sector phase. With K(x,y) = 1 + (x₁−y₁)² on [0,2] × [0,1]³ the local and global integrals are 14/3 and 10/3 times (16π²)⁻². For d = π/2, W = 1/2 and ν = 1 the cell phase is exp(−3πi/4). The infinite sum is distributional."
+summary: |-
+  I reviewed all 16 status decisions in T001-153 and found a scope error in the notes. For Ai:2024cnp LIMIT-05 the model assumes an overlap law. The criterion for integer charge to have probability tending to one is a theorem. In two dimensions, unit width and intensity 1/l give probability exp(−8) for every side length l ≥ 1.
+
+  I corrected the distinction between hypotheses and conclusions in the regulator, boundary, response, angular and winding examples. I made the zero reference mean, the two susceptibility normalizations and the signed cell offset explicit in the summaries. The 10 hypothesis, 4 partial and 2 extracted statuses stand. The linked models do not establish the full field-theory statements.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-26T13:23:03Z"
