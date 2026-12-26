@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-26T19:55:29Z`
+- **Last Generated:** `2026-12-26T20:15:22Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -18,7 +18,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Partially Proved Claims | 83 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 17 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `1 / 1 / 0 / 372` |
+| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `19 / 1 / 0 / 372` |
 
 ## 2. Locked Literature Sources
 
@@ -529,7 +529,25 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`T001-158`](tasks/T001-158.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_158.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_158.lean) | — |
 | [`T001-159`](tasks/T001-159.yaml) | `extension` | `deep` | ✅ Audited & Completed | [`T001_159.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_159.lean) | — |
 | [`T001-16`](tasks/T001-16.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_16.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_16.lean) | Proved shifted and twisted Gaussian Poisson summation, the fixed-cutoff zero limit with a nonzero limiting denominator, and the nearest-image gap. Reduced the off-half-integer connected limit to two named analytic lemmas. _(@Jorge-Alda, `GPT-6.2-Sol`)_ |
+| [`T001-160`](tasks/T001-160.yaml) | `extension` | `standard` | ⚪ Open | [`T001_160.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_160.lean) | — |
+| [`T001-161`](tasks/T001-161.yaml) | `extension` | `standard` | ⚪ Open | [`T001_161.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_161.lean) | — |
+| [`T001-162`](tasks/T001-162.yaml) | `extension` | `standard` | ⚪ Open | [`T001_162.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_162.lean) | — |
+| [`T001-163`](tasks/T001-163.yaml) | `extension` | `standard` | ⚪ Open | [`T001_163.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_163.lean) | — |
+| [`T001-164`](tasks/T001-164.yaml) | `extension` | `standard` | ⚪ Open | [`T001_164.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_164.lean) | — |
+| [`T001-165`](tasks/T001-165.yaml) | `extension` | `deep` | ⚪ Open | [`T001_165.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_165.lean) | — |
+| [`T001-166`](tasks/T001-166.yaml) | `extension` | `standard` | ⚪ Open | [`T001_166.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_166.lean) | — |
+| [`T001-167`](tasks/T001-167.yaml) | `extension` | `standard` | ⚪ Open | [`T001_167.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_167.lean) | — |
+| [`T001-168`](tasks/T001-168.yaml) | `extension` | `standard` | ⚪ Open | [`T001_168.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_168.lean) | — |
+| [`T001-169`](tasks/T001-169.yaml) | `extension` | `standard` | ⚪ Open | [`T001_169.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_169.lean) | — |
 | [`T001-17`](tasks/T001-17.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_17.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_17.lean) | — |
+| [`T001-170`](tasks/T001-170.yaml) | `extension` | `standard` | ⚪ Open | [`T001_170.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_170.lean) | — |
+| [`T001-171`](tasks/T001-171.yaml) | `extension` | `standard` | ⚪ Open | [`T001_171.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_171.lean) | — |
+| [`T001-172`](tasks/T001-172.yaml) | `extension` | `standard` | ⚪ Open | [`T001_172.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_172.lean) | — |
+| [`T001-173`](tasks/T001-173.yaml) | `extension` | `standard` | ⚪ Open | [`T001_173.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_173.lean) | — |
+| [`T001-174`](tasks/T001-174.yaml) | `extension` | `standard` | ⚪ Open | [`T001_174.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_174.lean) | — |
+| [`T001-175`](tasks/T001-175.yaml) | `extension` | `standard` | ⚪ Open | [`T001_175.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_175.lean) | — |
+| [`T001-176`](tasks/T001-176.yaml) | `extension` | `deep` | ⚪ Open | [`T001_176.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_176.lean) | — |
+| [`T001-177`](tasks/T001-177.yaml) | `extension` | `micro` | ⚪ Open | [`T001_177.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_177.lean) | — |
 | [`T001-18`](tasks/T001-18.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`SubvolumeConvolution.lean`](../../LeanHEP/Topics/StrongCP/Claims/SubvolumeConvolution.lean) | — |
 | [`T001-19`](tasks/T001-19.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
 | [`T001-20`](tasks/T001-20.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
