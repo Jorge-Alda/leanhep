@@ -1,0 +1,29 @@
+review_task_id: R001-154
+reviewed_task_id: T001-154
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For I_n(x) = (1/pi) int_0^pi exp(x cos t) cos(n t) dt, tail sum T(x,M) = sum'_{k>=0} I_{M+k}(2x), and comparison function U(x,M) = (2 pi M)^{-1/2} (e x / M)^M / (1 - e x / M), the module proves three groups of results (using imported upstream properties of I_n, T, U, Q_k). First, with g(x) = x^2 - (e-1)x - 1/12 and h(x) = e x (1 + x^2 + x) + 1: for x > 0 and M in N with M > e x, M g(x) <= e x implies T(x,M) < U(x,M) and h(x) <= M g(x) implies U(x,M) < T(x,M); whenever x > 0 and g(x) > 0, there exists N in N with N > e x such that U(x,M) < T(x,M) iff N <= M for all M > e x, satisfying e x / g(x) < N <= ceil(h(x)/g(x)), sharpened to e x < N < e x + 31 for x >= 15 and 1/2 < N(x - r) < 45 for x in (r, 2] where r > 0 is the unique positive root of g; x -> T(x,M) - U(x,M) is continuous on [a,b] for 0 < a, 0 < b, e b < M; and at M = 30 there exist x in (1,10) and y in (10,11) with 0 < z, e z < 30, T(z,30) = U(z,30), and a cutoff N > 30. Second, along any linear ray M = A x with fixed A > e, M -> T(M/A, M)/U(M/A, M) is strictly increasing on N_{>0}, satisfies x <= e-1 => T < U and 6/(1-e/A) <= x+1 => U < T, and admits N > 1 such that for all M > 0, U(M/A, M) < T(M/A, M) iff N <= M and M + 1 < N => T(M/A, M) < U(M/A, M) (allowing at most one tie at M = N - 1). Third, for recursively defined polynomials Q_k of degree k with leading coefficient (-1/2)^k / k! != 0 and remainder E_K(n,x) = I_n(x)/I_0(x) - sum_{k=0}^K Q_k(n^2)/x^k: for x > 0 and 0 <= n <= N, log(I_0(x)/I_n(x)) satisfies explicit two-sided bounds giving I_{n(x)}(x)/I_0(x) -> exp(-s/2) whenever n : R -> Z has n(x)^2/x -> s as x -> +inf; for fixed K in N and c != 0, along n(x) = floor(c sqrt(x)), E_K -> exp(-c^2/2) - sum_{k=0}^K (-c^2/2)^k/k! != 0 and |E_K| x^{K+1} -> +inf, while along n(x) = floor(c x), I_{floor(cx)}(x)/I_0(x) -> 0, E_K/x^K -> -(-c^2/2)^K/K!, and for K >= 1, |E_K| -> +inf; at n = 0 and x > 0, E_K(0, x) = 0 for all K. All division-by-zero and log-of-nonpositive hazards are guarded in the theorem hypotheses."
+stage1_sha256: fd0cab17a1b6c9d3d6e42b7231d8537ab4679b0835b452366859d1597e1a6312
+stage1_locked_at: "2026-12-26T16:34:16Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-26T16:34:17Z"
+edge_cases_tested: "Tested fixed-ray crossing at A = 3 > e (M = 1 start below 1, strict step M = 1 to 2, finite crossing bracket 1 < N <= 192), fixed-x threshold uniqueness and explicit brackets at x = 20 (55 <= N <= 85) and near the unique positive gap root r in (7/4, 9/5) at x = 2 (1/2 < N*(2-r) < 45, 6 <= N <= 224), M = 30 admissible equalities strictly before threshold, degenerate slope c = 0 (remainder K 0 = 0 and err K 0 x = 0 for x > 0), K = 0 vs K = 1 linear-growth boundary at c = 1 as x -> +inf (err 0 floor(x) x -> -1 vs |err 1 floor(x) x| -> +inf and err 1 floor(x) x / x -> 1/2), square-root nonzero remainder at c = 1, K = 1 as x -> +inf (err 1 floor(sqrt(x)) x -> exp(-1/2) - 1/2 != 0), excluded zero-argument Lean junk value err 1 1 0 = -1 confirming x > 0 / atTop guards, and claims.yaml status honesty and line citations."
+summary: "Certified T001-154 after two-stage blind review (Blind Math Worker subagent Stage-1 back-translation matches Stage-2 docstrings, claims.yaml entries Ai:2020ptm#EQ-16 [partially_proved] and Ai:2020ptm#LIMIT-04 [encoded_as_hypothesis], and the public summary with zero scope drift). Witness module R001_154 proves threshold uniqueness, concrete ray A = 3 start below 1 at M = 1, strict step M = 1 to 2, and crossing bracket 1 < N <= 192, unique x = 20 threshold bracket 55 <= N <= 85, boundary root location 7/4 < r < 9/5 with unique x = 2 near-root bracket 6 <= N <= 224, and sharp c = 0 / K = 0 / K = 1 / x = 0 truncation-error boundary contrasts."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_154.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_154.threshold_unique
+  - LeanHEP.Topics.StrongCP.Audits.R001_154.ray_A3_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_154.threshold_x20_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_154.boundary_root_and_x2_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_154.sqrt_linear_boundary_witness
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: high
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-26T16:58:38Z"
