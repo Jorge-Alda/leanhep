@@ -248,6 +248,29 @@ end LeanHEP.Topics.X
         self.assertIn("eq:wrong", msgs)
         self.assertIn("missing_thm", msgs)
 
+    def test_stale_extracted_status_with_lean_refs(self) -> None:
+        self.write(
+            CLAIMS,
+            """inspire_key: "Paper:2026"
+items:
+  - id: "Paper:2026#LIMIT-01"
+    kind: validity_limit
+    source_ref:
+      file: paper.tex
+      line_start: 10
+      line_end: 20
+    mathematical_summary: "Regime bound."
+    formalization_status: extracted
+    lean_refs:
+      - file: LeanHEP/Topics/X/M.lean
+        declaration: LeanHEP.Topics.X.real_thm
+""",
+        )
+        self.write(LEAN, "namespace LeanHEP.Topics.X\ntheorem real_thm : True := trivial\nend LeanHEP.Topics.X\n")
+        info = prose.prepare_prose_check("T999-01", summary="check", root=self.root)
+        cats = [f["category"] for f in info["findings"]]
+        self.assertIn("stale_extracted_status", cats)
+
     def test_missing_decl_ref_in_module_doc_and_summary(self) -> None:
         self.write(
             LEAN,

@@ -162,6 +162,19 @@ def generate_topic_report(topic_query: str) -> Path:
     if not all_claims:
         lines.append("_No equations, assumptions, or validity limits recorded yet._")
     else:
+        stale_extracted = [
+            str(it.get("id", "?"))
+            for _, it in all_claims
+            if str(it.get("formalization_status", "extracted")) == "extracted" and (it.get("lean_refs") or [])
+        ]
+        if stale_extracted:
+            sample = ", ".join(f"`{cid}`" for cid in stale_extracted[:10])
+            more = f" (+{len(stale_extracted) - 10} more)" if len(stale_extracted) > 10 else ""
+            lines.append(
+                f"> **Status-drift note:** {len(stale_extracted)} item(s) remain `extracted` despite carrying `lean_refs`: "
+                f"{sample}{more}. Reassess `formalization_status` in `claims.yaml`."
+            )
+            lines.append("")
         lines.append("| ID | Kind | Paper & LaTeX Line | Assumptions & Limits | Lean Code | Status | Signed By |")
         lines.append("| :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
         for cpath, item in all_claims:

@@ -20,8 +20,8 @@ Use this skill for `track: statement`, `track: proof`, and `track: extension` mi
 - **Encode physics assumptions as `structure` hypothesis bundles:**
   Map each `ASSUMP-*` and `LIMIT-*` from `claims.yaml` to an explicit field of a `structure` (or explicit theorem hypothesis), so Lean verifies *exactly* which hypotheses imply a claimed `hep-ph` identity — and exposes any missing analytic hypothesis (such as uniform convergence when swapping limits and sums!).
 
-## 3. Mandatory Provenance Header & `ProvenanceRecord`
-Every formalized claim, definition, or extension file must import `LeanHEP.Common.Provenance`, include a docstring referencing the Inspire key + LaTeX line range, and attach a `ProvenanceRecord`:
+## 3. Provenance Header, Headline `ProvenanceRecord`, and `claims.yaml`
+`claims.yaml` (`lean_refs`, `notes`, and honest `formalization_status`) is the **single source of truth** for Lean-to-literature linkage. Every formalized claim, definition, or extension file must import `LeanHEP.Common.Provenance`, include a docstring referencing the Inspire key + LaTeX line range, and attach at least one `ProvenanceRecord` per formalized claim/module for its **headline declaration(s)** (no 1-to-1 per-lemma duplication is required; every `ProvenanceRecord` that is written must match `claims.yaml` verbatim):
 
 ```lean
 import LeanHEP.Common.Provenance
