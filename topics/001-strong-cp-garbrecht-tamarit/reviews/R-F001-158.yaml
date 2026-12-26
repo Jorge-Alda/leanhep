@@ -1,0 +1,26 @@
+review_task_id: R-F001-158
+reviewed_task_id: F001-158
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For a finite nonempty coordinate set, define E_p(t) as the infimum over all real coordinate vectors of -Σ A_i cos x_i+C h_p(t-Σx_i), where h_false(z)=z²/2 and h_true(z)=-cos z. For positive A_i and C write χ=(1/C+Σ 1/A_i)⁻¹. The last two theorems fix all coefficients. If A_j<2χ for a selected j, either choice of p gives first differentiability throughout some neighbourhood of π, first derivative zero at π and derivative of the first derivative at π equal to -A_j χ/(2χ-A_j). If C<2χ the same assertions hold for p=true with curvature -Cχ/(2χ-C). Each expression is finite and negative in its strict regime. No neighbourhood statement about the second derivative follows there. For A=(1,4), C=4 both curvatures at π are -2. For A=(2,4), C=1 the true curvature is -4. At equality the denominator vanishes and neither terminal statement gives that curvature. Separate results characterize first differentiability at π under non-strict thresholds: for the quadratic case some A_i≤2χ, and for the cosine case with n≥2 either such a coordinate or C≤2χ. In the one-coordinate cosine case differentiability holds exactly for A_0≠C, with opposite nonzero one-sided slopes for A_0=C. The right slope is minus the maximum absolute slope over global minimizers, and the left slope is its opposite. The earlier finite-sum, trigonometric, equality, Hessian and spectral lemmas describe global minimizing energies, opposite one-sided slopes, rank-one spectra and zero directions on threshold configurations. Polynomial determinant identities allow zeros that the factored identities exclude. A scalar quadratic has a unique minimum or maximum according to the sign of its leading coefficient, and an affine or constant limit when it vanishes. The small-angle comparison uses the offset Δ=E_false-(E_true+C). It is nonnegative, with π equality exactly when some A_i≤2χ. At |t|<π/2 normalized global minimizers obey principal arcsine equations. For each p first and second derivatives exist in a neighbourhood of zero. With parameters fixed the punctured limits of (E_true′-E_false′)/t³, Δ/t⁴, and (E_false″-E_true″)/t² are respectively -χ⁴/(6C³), χ⁴/(24C³), and χ⁴/(2C³). These limits concern zero, independently of the strict pointwise curvature conclusions at π."
+stage1_sha256: c6351f4560620e55538841ea75ffc8bd1e9115b73046fbacc329115e4c90eec9
+stage1_locked_at: "2026-12-26T19:33:52Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-26T19:33:59Z"
+edge_cases_tested: For weights (1,5) and coupling 2 the common Rayleigh quotient is 7, the second eigenvalue is at most 3, and the spectral-gap lower bound is 2. At the same weights the exact two-dimensional spectral gap is √(16+4C²). Setting C=1+cos θ gives g=2cos θ. The CLI grid found g=0 at π/2 and 3π/2 for all tested cutoffs 1 through 12, where the actual gap is √20. The cutoff is a dummy variable in this check. For the two-coordinate cosine model at t=π with unit coefficients, the witness combines a global minimum below the energy at the origin and axis vertices with the general second-variation inequality. The pinned EQ-09 and EQ-12 records retain partially_proved status.
+summary: F001-158 correctly identifies the positive stability parameter as a spectral-gap lower bound for sorted weights in dimension at least two with nonnegative coupling. The Hessian singularity and positive-definiteness tests at π concern the axis vertices in both models and the origin in the cosine model, under positive weights and coupling. At weights (1,5) and coupling 2, the bound is 2 and is strictly below the separation of the common Rayleigh quotient from the second eigenvalue. At π with two unit weights and unit coupling, a cosine global minimizer away from those configurations has nonnegative second variation in every direction.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_158.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_158.strict_lower_bound_at_unequal_weights
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_158.second_variation_away_from_vertices
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-26T19:39:49Z"
