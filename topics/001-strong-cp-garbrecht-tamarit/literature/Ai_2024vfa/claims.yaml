@@ -330,7 +330,7 @@ items:
     mathematical_summary: The paper concludes invariance under transformations connected to the identity. Vanishing derivatives imply constancy along admissible differentiable paths when the chain rule applies. Reaching the whole identity component by such paths and treating disconnected transformations require separate arguments.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
+    formalization_status: encoded_as_hypothesis
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_124.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_124.finite_unitary_continuous_iff
@@ -385,7 +385,7 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:50:29Z"
-    notes: "T001-114 shows the determinant on the identity component of U(2) takes every circle value. Under a surjective additive winding map n to the integers, the phase characters trivial on ker n are exactly z^n for a unique circle value z. They give the T001-38 multiplier exp(i n θ) for θ = arg z. Given W(gx) = W(x) + n(g), removing exp(i θ W) converts this transformation law to invariance. A continuous winding into discrete integers vanishes on the identity component, so the component alone cannot detect these characters. For n ≥ 2 the complex matrix groups SU(n) and U(n) are path connected. The determinant already takes the value −1 on the identity component of U(n). Given a continuous homomorphism to discrete integers with a nonzero value, T001-121 constructs a nontrivial continuous circle character that is trivial on the identity component. These are statements about the specified groups. The paper’s field-theory gauge group and its admissible paths would require a separate construction. T001-124 treats full products with the product topology. Continuous characters of U(n) products for n ≥ 2 and of discrete S₃ products have unique finitely supported integer exponents and Boolean sign choices respectively. For infinite domains, a nontrivial character of the factor gives a discontinuous product character trivial on every single site. The converse to commutator density as a sufficient condition fails for a Hausdorff abelian sign group. The discrete equivalence is unconditional. The compact and locally compact reductions explicitly use point separation for Hausdorff locally compact abelian groups. See reports/T001-124.md."
+    notes: "T001-114 shows the determinant on the identity component of U(2) takes every circle value. Under a surjective additive winding map n to the integers, the phase characters trivial on ker n are exactly z^n for a unique circle value z. They give the T001-38 multiplier exp(i n θ) for θ = arg z. Given W(gx) = W(x) + n(g), removing exp(i θ W) converts this transformation law to invariance. A continuous winding into discrete integers vanishes on the identity component, so the component alone cannot detect these characters. For n ≥ 2 the complex matrix groups SU(n) and U(n) are path connected. The determinant already takes the value −1 on the identity component of U(n). Given a continuous homomorphism to discrete integers with a nonzero value, T001-121 constructs a nontrivial continuous circle character that is trivial on the identity component. These are statements about the specified groups. The paper’s field-theory gauge group and its admissible paths would require a separate construction. T001-124 treats full products with the product topology. Continuous characters of U(n) products for n ≥ 2 and of discrete S₃ products have unique finitely supported integer exponents and Boolean sign choices respectively. For infinite domains, a nontrivial character of the factor gives a discontinuous product character trivial on every single site. The converse to commutator density as a sufficient condition fails for a Hausdorff abelian sign group. The discrete equivalence is unconditional. The compact and locally compact reductions explicitly use point separation for Hausdorff locally compact abelian groups. See reports/T001-124.md. Status encoded_as_hypothesis reflects that identity-component and winding-kernel invariance (connectedComponent 1, ker n, continuous characters) are explicitly encoded for matrix and topological groups in T001-114, T001-121, and T001-124, while the field-theory gauge group and admissible differentiable paths remain outside."
   - id: "Ai:2024vfa#LIMIT-05"
     kind: validity_limit
     title: Boundary condition on the Gauss generator
@@ -768,7 +768,7 @@ items:
     validity_limits:
       - "Ai:2024vfa#LIMIT-01"
       - "Ai:2024vfa#LIMIT-03"
-    formalization_status: extracted
+    formalization_status: partially_proved
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_89.lean
         declaration: LeanHEP.Topics.StrongCP.BlochBoundary.ContinuousFloquet.zakUnitary
@@ -793,8 +793,12 @@ items:
       T001-59 (LeanHEP/Topics/StrongCP/Extensions/T001_59.lean) proves only a discrete analogue in an
       arbitrary complex inner-product space. If U preserves the inner product, HU = UH, Uv = c v, Uw = d w
       and c ≠ d, then ⟪v, H w⟫ = 0, and with H = 1 the states are orthogonal. Self-adjointness of H is not
-      used. The continuum functional integral, the ν-sum and the non-normalizable δ(θ⁽ⁱ⁾ − θ⁽ʲ⁾) are not
-      modelled, so the status stays extracted.
+      used. T001-76 (single_mode, wave_packet, smeared_orthogonality) proves the L²-smeared
+      Fourier/Bloch-Floquet Parseval orthogonality over one angular period [0, 2π), and T001-89
+      (zakUnitary) establishes, for L > 0, the unitary Zak decomposition of L²(ℝ) over repeated
+      cells x + nL (n ∈ ℤ). Status partially_proved reflects these discrete, cyclic, and
+      L²-smeared 1D analogues, while the continuum functional integral and pointwise periodic
+      delta distribution δ(θ⁽ⁱ⁾ − θ⁽ʲ⁾) remain outside.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -822,7 +826,7 @@ items:
       - "Ai:2024vfa#ASSUMP-06"
       - "Ai:2024vfa#ASSUMP-07"
     validity_limits: []
-    formalization_status: extracted
+    formalization_status: partially_proved
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_89.lean
         declaration: LeanHEP.Topics.StrongCP.BlochBoundary.ContinuousFloquet.zakState_bloch
@@ -894,8 +898,11 @@ items:
       a common phase follows when a spanning family of U-eigenvectors has a connected
       Hamiltonian graph (edge i → j iff ⟪e i, H e j⟫ ≠ 0, with a path between each
       ordered pair), by eq_smul_of_connected. Restriction to one U-eigenspace fixes
-      the phase by definition. Status stays extracted because the discrete model
-      leaves the gauge slice, ASSUMP-06/07 and partial integration on 𝒜 open.
+      the phase by definition. T001-76 (maximal_iff, adjoint_domain, common_phase_iff,
+      separated_not_bloch, complete, bloch_eigenstate, weak_self_adjoint, weak_single_valued,
+      weak_twist_iff) classifies full self-adjoint extensions and common Bloch phases on L²(0,L),
+      and T001-89 (zakState_bloch) verifies the Bloch property for Zak states constructed from
+      compactly supported C² functions (L > 0).
 
       T001-77 adds a second commuting unitary. A vector fixed by U₂ = e^{−iγ}U₁ lies in the
       U₁-sector γ (twisted_fixed_iff). If U₂ = cU₁ and a nonzero vector has eigenphases
@@ -912,8 +919,9 @@ items:
       any real Peierls phase. For t ≠ 0 each point of the band gives a shifted
       operator with trivial kernel and dense, proper range, even at the edges.
       At t = 0 every nonzero vector has energy ε. The finite-ring plane waves
-      remain genuine eigenvectors on the ring. This discrete domain test leaves
-      the common-phase claim on the gauge slice open.
+      remain genuine eigenvectors on the ring. Status partially_proved reflects these discrete,
+      1D L²(0,L), two-unitary, and ℓ²(ℤ) common-phase criteria and counterexamples, while the 4D
+      gauge slice, ASSUMP-06/07, and partial integration on 𝒜 remain open.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra

@@ -1,0 +1,36 @@
+{
+  "id": "20261226T113130Z_Jorge-Alda_T001-153_cdde3a",
+  "task_id": "T001-153",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "literature",
+  "status": "complete",
+  "summary": "Reassessed all 16 extracted claims carrying lean_refs across Ai:2020ptm, Ai:2024cnp, and Ai:2024vfa under the Status Honesty Rule: updated 10 assumptions/validity limits (Ai:2020ptm#ASSUMP-02, #ASSUMP-04, #LIMIT-03, #LIMIT-04, #LIMIT-06, #LIMIT-08; Ai:2024cnp#LIMIT-05, #ASSUMP-09, #LIMIT-08; Ai:2024vfa#LIMIT-04) to encoded_as_hypothesis, updated 4 equations/claims (Ai:2020ptm#CLAIM-04; Ai:2024cnp#CLAIM-06; Ai:2024vfa#EQ-11, #CLAIM-02) to partially_proved with updated notes, and retained Ai:2024cnp#DEF-02 and #DEF-03 as extracted because their linked declarations only define or evaluate 1D toy-model analogues rather than the 4D field-strength susceptibility definitions.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024vfa/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 0,
+    "literature_items_extracted": 86,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 796,
+  "created_at": "2026-12-26T11:31:30Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "3e89756320bd398f1ec2cfb37b7485fc50ed1a053146783107a6b5ee1c234d8b",
+    "report_sha256": "6f95d2f726a528ac9820f12c3c943d686598aac26473df2b3a97f05d03ecf013",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 2,
+    "attested_at": "2026-12-26T11:11:16Z"
+  }
+}
