@@ -1,0 +1,36 @@
+{
+  "id": "20261226T193949Z_arossia94_R-F001-158_4f452c",
+  "task_id": "R-F001-158",
+  "reviewed_task_id": "F001-158",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-158] F001-158 correctly identifies the positive stability parameter as a spectral-gap lower bound for sorted weights in dimension at least two with nonnegative coupling. The Hessian singularity and positive-definiteness tests at π concern the axis vertices in both models and the origin in the cosine model, under positive weights and coupling. At weights (1,5) and coupling 2, the bound is 2 and is strictly below the separation of the common Rayleigh quotient from the second eigenvalue. At π with two unit weights and unit coupling, a cosine global minimizer away from those configurations has nonnegative second variation in every direction.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-158.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R_F001_158.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 828,
+  "created_at": "2026-12-26T19:39:49Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "b7663f5bf45d19e8d7c01f2b9171f3ad841f157651743ddacacf0802a5686156",
+    "report_sha256": "cd0a6f2a3772f5bc06a3b05adbc9161d1fa82056d945f5c09d4241dd96272c8b",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-26T19:39:29Z"
+  }
+}
