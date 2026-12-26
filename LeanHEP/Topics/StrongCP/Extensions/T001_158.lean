@@ -31,12 +31,14 @@ Extends `T001_151` across arbitrary flavour count `n ≥ 1` in three directions:
    `(∏ i, A i) * (1 + C * ∑ i, (A i)⁻¹)` (for `A_i ≠ 0`), exact secular polynomial `det (λ • 1 - H)`,
    Cauchy interlacing (for `Monotone A`, `C ≥ 0`; strict when `StrictMono A` and `0 < C`), and sharp
    top (`n ≥ 1`, `C ≥ 0`) and bottom (`n ≥ 2`, `Monotone A`, `C ≥ 0`) eigenvalue bounds for
-   `H = diag(A) + C • 1 1^T`. For `C > 0`, classifies Hessian degeneracy (`det = 0`) vs. `PosDef` at
-   `t = π` global minima; proves the exact `D > 0` (unique global minimum), `D < 0` (unique global
-   maximum, unbounded below), and `D = 0` (affine) criterion for `stationary_q`; and for `n ≥ 2`,
-   `Monotone A`, `C ≥ 0` proves Rayleigh/Temple eigenvalue bounds and Davis-Kahan eigenvector
-   stability for the common unit mode `e = (1 / √n) • 1` when `n * C > A_max - mean A`, contrasted
-   with failure at `C = 0` (`n ≥ 2`).
+   `H = diag(A) + C • 1 1^T`. For `A_i > 0, C > 0`, classifies Hessian singularity (`det = 0`,
+   explicit nullvector) vs. `PosDef` at the `t = π` axis vertices `π • axis j` (both `p = false,
+   true`) and at the origin `0` for `p = true` (while proving nonnegative second variation at
+   arbitrary global minimizers); proves the exact `D > 0` (unique global minimum), `D < 0` (unique
+   global maximum, unbounded below), and `D = 0` (affine) criterion for `stationary_q`; and for
+   `n ≥ 2`, `Monotone A`, `C ≥ 0` proves Rayleigh/Temple eigenvalue bounds and Davis-Kahan
+   eigenvector stability for the common unit mode `e = (1 / √n) • 1` when the spectral-gap lower
+   bound `g = n * C - (A_max - mean A) > 0`, contrasted with failure at `C = 0` (`n ≥ 2`).
 3. **Sharp `1 / 24` pointwise bound, minimized-energy/minimizer differences, and `E''(t)`:**
    Proves the global sharp bound `max 0 (z^4/24 - z^6/720) ≤ z^2/2 - 1 + cos z ≤ z^4/24` for all
    `z ∈ ℝ`, yielding `|V true + C - V false| ≤ |C| * (t - ∑ x_i)^4 / 24` for all residuals. For
@@ -2615,7 +2617,7 @@ theorem hessian_min_eigenvalue_bounds (hn : 2 ≤ n) {A : Fin n → ℝ} {C : �
     Finset.sum_ite_eq', Finset.mem_univ, ite_true] at h1
   exact h1
 
-/-! ### Hessian degeneracy vs. positive definiteness at `t = π` global minima -/
+/-! ### Hessian singularity vs. positive definiteness at `t = π` axis vertices and origin -/
 
 /-- At `t = π`, for `A_i > 0`, `C > 0`, and `j : Fin n`, at the vertex `x = π • axis j`:
 1. If `A j = 2 * susceptibility A C`, then `hessianAt p A C π x` is singular (`det = 0`) with
@@ -2988,15 +2990,14 @@ theorem hessian_common_rayleigh_and_residual (hn : 0 < n) (A : Fin n → ℝ) (C
 
 /-- **Temple quadratic eigenvalue bounds and Davis-Kahan eigenvector stability for `e = commonUnitVec n`:**
 For `n ≥ 2`, `Monotone A` (`A 0 ≤ ... ≤ A (n-1)`), and `C ≥ 0`, let `μ = meanWeight A + n * C`,
-`λ_max = hessianEigDesc A C 0`, `λ_2 = hessianEigDesc A C 1`, `λ_min = hessianEigAsc A C 0`,
+`λ_max = hessianEigDesc A C 0`, `λ_2 = hessianEigDesc A C 1`,
 and `v_max = hessianBasisDesc A C 0` (top unit eigenvector).
 1. Always (no gap condition): `0 ≤ λ_max - μ ≤ A (n-1) - meanWeight A`.
-2. Whenever the spectral gap `g := n * C - (A (n-1) - meanWeight A) > 0`:
-   - `λ_2 ≤ A (n-1) < μ ≤ λ_max`, so `g ≤ μ - λ_2`;
+2. Whenever the spectral-gap lower bound `g := n * C - (A (n-1) - meanWeight A) > 0`:
+   - `λ_2 ≤ A (n-1)` and `g ≤ μ - λ_2` (hence `g ≤ λ_max - λ_2`);
    - Temple bounds: `varWeight A / (n * C + (meanWeight A - A 0)) ≤ λ_max - μ ≤ varWeight A / g`;
-   - Sine-angle bound: `‖e - ⟨v_max, e⟩ • v_max‖ ≤ √(varWeight A) / g` (equivalently
-     `1 - ⟨v_max, e⟩^2 ≤ varWeight A / g^2`);
-   - Oriented eigenvector distance: choosing `s ∈ {1, -1}` with `0 ≤ ⟨s • v_max, e⟩`,
+   - Sine-angle bound: `‖e - ⟨v_max, e⟩ • v_max‖ ≤ √(varWeight A) / g`;
+   - Oriented eigenvector distance: there exists `s ∈ {1, -1}` with `0 ≤ ⟨s • v_max, e⟩` and
      `‖e - s • v_max‖ ≤ √2 * √(varWeight A) / g`. -/
 theorem hessian_common_eigenvector_stability (hn : 2 ≤ n) {A : Fin n → ℝ} {C : ℝ}
     (hA : Monotone A) (hc : 0 ≤ C) :
