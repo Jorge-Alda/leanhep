@@ -1,0 +1,36 @@
+{
+  "id": "20261226T165838Z_Jorge-Alda_R001-154_d2ad57",
+  "task_id": "R001-154",
+  "reviewed_task_id": "T001-154",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-154] Certified T001-154 after two-stage blind review (Blind Math Worker subagent Stage-1 back-translation matches Stage-2 docstrings, claims.yaml entries Ai:2020ptm#EQ-16 [partially_proved] and Ai:2020ptm#LIMIT-04 [encoded_as_hypothesis], and the public summary with zero scope drift). Witness module R001_154 proves threshold uniqueness, concrete ray A = 3 start below 1 at M = 1, strict step M = 1 to 2, and crossing bracket 1 < N <= 192, unique x = 20 threshold bracket 55 <= N <= 85, boundary root location 7/4 < r < 9/5 with unique x = 2 near-root bracket 6 <= N <= 224, and sharp c = 0 / K = 0 / K = 1 / x = 0 truncation-error boundary contrasts.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-154.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_154.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 5,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 810,
+  "created_at": "2026-12-26T16:58:38Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "136595777f615cb3b1567c57bc9f18e75f10117ffe2aaea6290de587efb7449a",
+    "report_sha256": "c93cdebd309c9cec1a78bf1469b7f54ecf09459a97084561bd0e6af744a431b7",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-26T16:58:13Z"
+  }
+}
