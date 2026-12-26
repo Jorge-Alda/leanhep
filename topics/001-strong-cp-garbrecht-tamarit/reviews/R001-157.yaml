@@ -1,0 +1,29 @@
+review_task_id: R001-157
+reviewed_task_id: T001-157
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Let W=-a cos u-b cos v-c cos(s-u-v), Q the sine quotient with denominator 2cos((u-v)/4), F(t) the reduced quotient, and S=a+b. Global minimality means comparison with every real pair. A principal minimizer in (-π,π]² exists for arbitrary real parameters. For positive a,b,c every such pair has u+v in (-π,π], |u-v|≤π, quarter-difference cosine ≥√2/2, Q=F(u+v), |Q|≤S/2. F is odd and |F(t)|≤S|sin(t/2)|/2 for |t|≤π. Even relative 2π lifts preserve Q. For odd lifts the denominator vanishes iff sin((u-v)/4)=0, at principal minima precisely when a=b or cos s=1 or (cos s=-1 and cS≤ab). On an aligned unequal pair with t=u+v, a sin u=b sin v, a cos u+b cos v=R(t), R(t)=sqrt(a²+b²+2ab cos t), |t|≤π and sin(t/2)≠0, the odd lift gives (S+R(t)cos(t/2))/(2sin(t/2)); its magnitude exceeds S/2 for |t|<π. When ab≤c(a-b) at π, (0,π) and (0,-π) minimize with values -S/2 and +S/2. In the strict intermediate regime ab<cS, c|b-a|<ab there exists an interior positive minimizer and its negative, giving opposite signs and a negative-branch gap from F(π) larger than S/2. For c>min(a,b) and -π<s<0 principal minima have negative angles and Q>0 with error ≤S arcsin(min(a,b)/c). At s=-π and ab≤c|b-a| the principal value is -S/2 and its gap from F(-π) is S. For 0<c≤min(a,b) the principal angles have magnitude <π/2 and at most arcsin(c/a), arcsin(c/b), |u+v|≤2π/3 and |Q|≤√3 S/4. Both latter bounds are attained for a=b=c>0, s=π, u=v=π/3. A nonsingular odd lift exceeds S/2 for (a,b,c,s)=(1,2,1/2,π/2).
+  For principal minimizing sequences a>0 fixed, b,c positive, b→a, c→∞, s→π, every cluster value belongs to {−a,+a}. Eventually s≤π and sin u≥0 gives Q→−a with |Q−F(s)|=o(1/c). Eventually s>π gives Q→+a, error o(1/c) relative to F(s−2π), while the absolute error relative to F(s) tends to 2a. At exact π write E_n=c|b−a|/a². Eventual E_n≥b/a fixes Q=F(π)=−S/2 eventually, without requiring c→∞ separately. Eventual E_n<b/a with c→∞ gives two selections of minimizers attaining opposite limits. On the lower selected branch even relative lifts tend to −a, odd lifts with b=a eventually are totalized zeros, and odd lifts with b≠a eventually tend to +a. These classifications require the indicated eventual conditions. If E_n→E and c|π−s|/a→D are finite, the same lower branch and c→∞ give signed c²(Q−F(s))→a³[g(x)−g(D)]/8, g(y)=y(2√(E²+y²)−y). The nonnegative maximizer x of √(E²+y²)−(y−D)²/2 over y≥0 exists uniquely for E,D≥0.
+  For the complex phase times real-part quotient, the exceptional locus is φ₁−φ₂=2π+4kπ, equivalently a vanishing exponential sum. If A+B=0, A≠0, P₀₁≠0, the stated Sylvester equation has no solution although the divided matrix formulas return zero in the specified off-diagonal entry. The scalar is exactly zero on the locus by total division. With H=(β+φ₁+φ₂)/2 and unequal masses, at cos H≠0 the fixed-sum transverse displacement ε gives εG→−2(m₁−m₂)cos H and divergent norm. For equal mass m the full nonsingular-side limit is m sin H. When 2H=(2n+1)π, sum displacement λ ε and difference displacement ε give finite limits (−1)^n[(m₁+m₂)/2+(m₁−m₂)λ]; for unequal masses sum displacement η and difference displacement η² give divergent norm. Point values do not supply a solution or select one of these limits.
+stage1_sha256: 026b85cfc3a2071dec972c9f7f9574c2d1a006b39afd8c73b0cad64beddc0d80
+stage1_locked_at: "2026-12-26T15:10:50Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-26T15:11:00Z"
+edge_cases_tested: Checked both parities of integer lifts, the half-open principal window, the weak-coupling equality case and both sides of s = π. The estimate above π compares K with Kstar(s − 2π). In a numerical grid with u = 2θ + 2πN and v = 0, the cosine denominator vanished within tolerance at odd N for θ = 0 and even N for θ = π. The equal-mass witness realizes E = D = 0 and a nonzero signed second-order correction. The unequal-mass witness realizes each real directional limit at a single point where Lean assigns zero to the quotient.
+summary: "The three Ai:2025quf registry entries accurately delimit the results of T001-157. For masses a = b = 2 at s = π, the explicit positive minimum u = v = arccos(1/c) with c = n + 2 gives c²(K − Kstar(π)) → 1. For masses 3 and 1 and β = π, the off-diagonal coefficient takes the value zero at (π, −π), and every real number occurs as a limit along a straight approach to that point."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_157.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_157.equal_mass_scaled_error
+  - LeanHEP.Topics.StrongCP.Audits.R001_157.singular_point_real_limits
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-26T15:19:19Z"

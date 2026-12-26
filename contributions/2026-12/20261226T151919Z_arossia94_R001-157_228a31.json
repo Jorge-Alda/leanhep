@@ -1,0 +1,36 @@
+{
+  "id": "20261226T151919Z_arossia94_R001-157_228a31",
+  "task_id": "R001-157",
+  "reviewed_task_id": "T001-157",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-157] The three Ai:2025quf registry entries accurately delimit the results of T001-157. For masses a = b = 2 at s = π, the explicit positive minimum u = v = arccos(1/c) with c = n + 2 gives c²(K − Kstar(π)) → 1. For masses 3 and 1 and β = π, the off-diagonal coefficient takes the value zero at (π, −π), and every real number occurs as a limit along a straight approach to that point.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-157.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_157.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 814,
+  "created_at": "2026-12-26T15:19:19Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "ae39f389edceb2d69f2f1604f7cee691f041f1a63314f1b54b445a9cf6a1e344",
+    "report_sha256": "5bf8b4068297830ce8c9d99da8cf08e567af3c9192b3bdfd5bf337d2923573e3",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-26T15:17:27Z"
+  }
+}
