@@ -919,9 +919,10 @@ items:
       any real Peierls phase. For t ≠ 0 each point of the band gives a shifted
       operator with trivial kernel and dense, proper range, even at the edges.
       At t = 0 every nonzero vector has energy ε. The finite-ring plane waves
-      remain genuine eigenvectors on the ring. Status partially_proved reflects these discrete,
-      1D L²(0,L), two-unitary, and ℓ²(ℤ) common-phase criteria and counterexamples, while the 4D
-      gauge slice, ASSUMP-06/07, and partial integration on 𝒜 remain open.
+      remain genuine eigenvectors on the ring. Status partially_proved covers these discrete,
+      1D L²(0,L), two-unitary, and ℓ²(ℤ) theorems and counterexamples under their explicit domain
+      and connectedness hypotheses; the 4D gauge slice, ASSUMP-06/07, and partial integration on 𝒜
+      remain outside.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
