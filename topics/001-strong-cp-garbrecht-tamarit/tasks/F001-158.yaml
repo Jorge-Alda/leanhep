@@ -1,0 +1,19 @@
+id: F001-158
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-158
+triggered_by_review: R001-158
+title: "Fix `summary_drift` discovered in `T001-158` (review `R001-158`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 824
+depends_on:
+  - R001-158
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-158` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-158.yaml`).
+  Reviewer finding: T001-158 needs two scope corrections. The EQ-12 note and the stability docstring call g = nC − (max A − mean A) the spectral gap. The theorem uses g as a lower bound. At A = (1,3) and C = 1, g = 1 while the two ordered eigenvalues differ by at least 2. The module overview describes a Hessian classification at the global minima at π. The singularity and positive-definiteness tests cover the axis vertices and, for the cosine model, the origin. With two unit weights and C = 1, a cosine global minimizer has energy strictly below the values at all three configurations. For arbitrary global minimizers the module proves nonnegative second variation. The detailed EQ-12 note specifies the configurations correctly.
+  Verify locally with `./leanhep-cli verify --task F001-158` and submit with `./leanhep-cli submit F001-158`.
