@@ -1,0 +1,28 @@
+review_task_id: R001-156
+reviewed_task_id: T001-156
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Assume each discrete convolution sum converges and equals the coefficient at the sum of any two nonnegative times. For each fixed R > 0, existence of a uniform bound on the sums of absolute coordinate slopes for 0 < h ≤ R is equivalent to existence of one summable coordinate envelope there. This equivalence requires neither unit initial data nor a separate derivative hypothesis. With delta initial data, absolutely summable slices at all nonnegative times and coordinate right derivatives a at zero in l¹, the Fourier function at every t ≥ 0 is exp(t times the Fourier series of a). Each coordinate is the sum of its within-half-line Taylor series at zero. An envelope at radius R can be chosen with mass at most (exp(R‖a‖₁) − 1)/R. Nonvanishing of the Fourier function imposes no such condition on individual coefficients. For real normalized convolution families with summable slices, w₀(t)=F(t) and w_j(t)=t^{|j|}f_{|j|}(t²) for j ≠ 0 on the half-line, assume F has right derivative c and all charged profiles have right derivatives at zero. Writing b=f₁(0), w_j(t)=exp(ct) times the jth cosine coefficient of exp(2bt cos v), with smooth half-line coordinates and Taylor reconstruction. Exactly c=0 or b=0 is realizable, including the origin. For the normalized complex ansatz w_j(t)=t^{|j|}f_j(t²) at all indices with right-differentiable profiles, analogous reconstruction yields the sum of (tA)^p(tB)^q/(p!q!) over p−q=j, p,q ≥ 0. Every ordered pair of complex rates A=f₁(0), B=f₋₁(0) occurs. If the off-zero initial modes vanish and the neutral initial value differs from one, convolution forces every coordinate and its Taylor sum to vanish for t ≥ 0. No assertion here fixes negative-time values."
+stage1_sha256: 024f15bd291527892944c7e7cb81e7433ba990ed63a8bec6b6408f81828c4863
+stage1_locked_at: "2026-12-26T13:20:07Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-26T13:20:08Z"
+edge_cases_tested: "For the central exponential family and R > 0, the endpoint h=R gives the lower bound on envelope mass and the generator has mass one. The signed witness realizes (i,0) under the convolution, absolute slice summability, normalized signed ansatz and right-differentiability hypotheses. Its zero backward rate removes the negative modes. For real weak-ansatz convolution families with absolutely summable slices, F(0)=1, neutral right derivative c and right-differentiable charged profiles at zero, the admissible pairs are precisely those with c=0 or β=f₁(0)=0. For a convolution family initially supported at zero, a nonunit initial central value forces every coefficient to vanish for t ≥ 0. The slope comparisons use positive increments, the root ratios use nonvanishing functions, and the Taylor denominators are factorials. The CLI grid tested truncations of exp(iw) through order 12 at eight rational multiples of π, with w the corresponding point on the unit circle. All 22 links from EQ-10, EQ-11 and ASSUMP-05 to ASSUMP-07 into the reviewed module resolve. Both equations retain partial status and the three assumptions remain hypotheses."
+summary: "Certified T001-156. For complex families obeying discrete convolution on nonnegative times, bounded total absolute slopes on a fixed interval (0,R] with R > 0 are equivalent to a common summable coordinate envelope there. If the initial slice is the unit mass and the slices and coordinate right derivatives at zero are absolutely summable, the Fourier function at every t ≥ 0 is exp(t times the Fourier series of those derivatives). Each coordinate is the sum of its right Taylor series at zero. For the family supported at index zero with central value exp(t), the least envelope mass is (exp(R) − 1)/R for every R > 0. A normalized signed convolution family with rates (i,0) realizes Taylor sums 2i and zero at time two in modes +1 and −1."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_156.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_156.least_envelope_mass
+  - LeanHEP.Topics.StrongCP.Audits.R001_156.cray_zero_rate
+  - LeanHEP.Topics.StrongCP.Audits.R001_156.forward_ray
+  - LeanHEP.Topics.StrongCP.Audits.R001_156.asymmetric_taylor
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-26T13:29:14Z"
