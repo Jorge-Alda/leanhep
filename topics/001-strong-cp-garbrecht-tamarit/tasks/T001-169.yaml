@@ -1,0 +1,13 @@
+id: T001-169
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Determine when classical SU(N) Yang-Mills evolution preserves the Gauss constraint and smeared gauge charges (Ai:2024vfa#CLAIM-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-168
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. torus.tex L580-622. Classical temporal-gauge field theory with C^2 matrix fields on [0,T] x [0,1]^3, including a theta-shifted momentum. (1) From Hamilton's equations compute d/dt of D.E pointwise. (2) Compute dQ(Omega)/dt for time-independent Omega, including all boundary terms, for periodic, Dirichlet and unrestricted data. (3) Compare the Poisson bracket {H,Q(Omega)} computed from the variational derivatives of T001-168 with (2). (4) Give an explicit solution or initial datum showing what fails when Omega or the fields do not satisfy the boundary condition. The quantum commutator on wave functionals stays outside. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."

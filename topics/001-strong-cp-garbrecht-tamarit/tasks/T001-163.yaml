@@ -1,0 +1,13 @@
+id: T001-163
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Analyze the zero-mode-dyad approximation of a dilute-gas propagator in a finite-dimensional chiral block model (Ai:2024cnp#EQ-03, #EQ-04, #EQ-05, #CLAIM-02, Ai:2020ptm#EQ-01)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-109
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+instructions: Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. cpconservation.tex L404-430; CPlimits.tex L945-958. Model the massive Dirac operator as D + m exp(i alpha G) on a finite chiral space, with D anti-Hermitian and off-diagonal, and a family of small eigenvalues standing for separated (anti-)instanton centres. (1) Derive the exact decomposition of the inverse into small-mode and complementary blocks by a Schur complement. (2) Bound the error of replacing it by S0 plus one dyad per centre divided by m exp(+/- i alpha), with explicit dependence on the mode overlaps and splittings; find the regimes of m versus splitting where the printed form holds or fails. (3) Determine which phase (alpha or a sector angle theta) multiplies the chirality-breaking term before any sector sum. (4) Give conditions under which matrix elements away from the mode supports reduce to S0. Saddle-point weighting and continuum modes stay outside. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses.

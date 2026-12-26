@@ -1,0 +1,13 @@
+id: T001-165
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Evaluate local observables with the exterior integrated out in the lattice gauge model under both limit orders (Ai:2024cnp#EQ-01, #EQ-02, #EQ-13, Ai:2020ptm#EQ-14, #EQ-15, #EQ-17)"
+track: extension
+budget_tier: deep
+estimated_tokens: 20k-40k
+status: open
+github_issue: null
+depends_on:
+  - T001-164
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+instructions: Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. cpconservation.tex L150-200 and L585-640; CPlimits.tex L1940-2080. In the model of T001-164 take a fixed finite window inside a growing region, with Wilson loops and local phase insertions as observables, and finitely many source parameters. (1) Compute the exact window expectation at fixed total charge and its large-exterior limit, including vanishing denominators. (2) Compute the sum-first expectation at finite volume and then the volume limit, and the volume-first expectation with symmetric sector cutoff; compare. (3) Determine whether source derivatives commute with each limit. (4) Compare the outcome with the exact full-volume answer of the unrestricted lattice integral. Say which features depend on abelian two-dimensional factorization. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses.

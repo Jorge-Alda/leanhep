@@ -1,0 +1,13 @@
+id: T001-175
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Model gauge-slice inner products and the delta normalization over repeated winding cells (Ai:2024vfa#ASSUMP-06, #ASSUMP-07, #ASSUMP-08, #ASSUMP-09, #EQ-09, #EQ-11)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-66
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. torus.tex L338-350, L395-412 and L500-510. (1) For a compact group acting freely on a product slice x group, derive the invariant inner product on a slice and the required Jacobian factor; give an example where two slices need different weights and one where an orbit meets a slice twice. (2) For a Z action with fundamental domain 0 <= W < 1, decompose Bloch states and prove the normalization sum_nu exp(i nu (theta - theta')) = 2 pi delta as a pairing against smooth periodic test functions. (3) Determine which normalization holds in one cell and which orthogonality fails there for unequal angles. (4) Determine when coordinates separate into gauge and transverse directions so that the Laplacian splits, with a counterexample when the metric has cross terms. Field-space measures stay outside. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."

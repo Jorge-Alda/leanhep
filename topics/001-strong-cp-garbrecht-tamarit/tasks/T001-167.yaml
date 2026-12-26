@@ -1,0 +1,13 @@
+id: T001-167
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Separate endpoint data from flux through timelike boundaries on a finite lattice strip (Ai:2024cnp#CLAIM-04, #CLAIM-05)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-40
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+instructions: Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. reply_to_recents.tex L99-104 and L155-165. Use U(1) link angles on a rectangle of lattice sites (one space, one time direction) and also the continuum abelian 2D analogue with C^1 potentials. (1) Express the total charge as initial and final Chern-Simons data plus the flux through the two timelike sides. (2) Classify which boundary data (full boundary, endpoint only, periodic in space, pure gauge) fix the charge modulo integers, and give explicit configurations with arbitrary real charge where they do not. (3) Determine which gauge transformations preserve each boundary prescription and how they shift the two endpoint terms. (4) Compare with the circle rotor of T001-40. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses.

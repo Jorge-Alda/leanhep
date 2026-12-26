@@ -1,0 +1,13 @@
+id: T001-164
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Derive sector weights and the subvolume convolution law from a two-dimensional compact U(1) lattice gauge model (Ai:2022htq#EQ-01, Ai:2020ptm#EQ-08, Ai:2024cnp#EQ-14)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-28
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+instructions: Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CP_proceedings_arxiv.tex L120-140; CPlimits.tex L1755-1800; cpconservation.tex L640-650. Take plaquette angles on a finite two-dimensional region with a positive even periodic plaquette weight (Wilson and Villain) and a theta term built from the principal plaquette angles. (1) With free (open) boundary and with periodic (torus) closure, compute Z at fixed integer charge where the charge is integral, and state exactly when the total of principal angles is an integer multiple of 2 pi. (2) Test the convolution law for two adjacent subregions under each boundary condition and under a boundary-constrained definition of sector. (3) Determine the phase and parity of the sector weights, and whether a Bessel form arises in a stated scaling limit. (4) Evaluate both orders of the volume limit and the sector-cutoff limit for theta-dependence. The result is a model statement; no claim about four-dimensional Yang-Mills. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses.

@@ -4,7 +4,7 @@ This document permanently records the triage of all unformalized `claim`, `equat
 
 It is stored under `notes/` so it is never overwritten when `./leanhep-cli report` regenerates `REPORT.md`.
 
-**Status on 2026-12-26:** every task through `T001-152` is completed and certified (`74c2a3d`, including `R001-148`, `F001-146`, and `R-F001-146`). Headings and labels such as "open" or "newly seeded" for Waves 8–15 describe the state when each entry was written. Wave 12 is summarized [below](#wave-12), Wave 13 [below](#wave-13), Wave 14 [below](#wave-14), and Wave 15 [below](#wave-15). Detailed Wave 15 audit findings are in [`reports/formalization-audit-T001-146-152.md`](../reports/formalization-audit-T001-146-152.md). Wave 16 (`T001-153`–`T001-159`) is open.
+**Status on 2026-12-26:** every task through `T001-152` is completed and certified (`74c2a3d`, including `R001-148`, `F001-146`, and `R-F001-146`). Headings and labels such as "open" or "newly seeded" for Waves 8–15 describe the state when each entry was written. Wave 12 is summarized [below](#wave-12), Wave 13 [below](#wave-13), Wave 14 [below](#wave-14), and Wave 15 [below](#wave-15). Detailed Wave 15 audit findings are in [`reports/formalization-audit-T001-146-152.md`](../reports/formalization-audit-T001-146-152.md). Wave 16 (`T001-153`–`T001-159`) has since been worked on; the task files hold each status. Wave 17 (`T001-160`–`T001-177`), promoted from Tier 3, is open and listed [below](#wave-17).
 
 ---
 
@@ -500,6 +500,37 @@ All seven Wave 15 tasks (`T001-146`–`T001-152`, with `T001-146` completed via 
 
 ---
 
+<a id="wave-17"></a>
+
+## Wave 17 — Promoted from Tier 3 (`T001-160`–`T001-177`)
+
+Seeded on 2026-12-26. Each task replaces part of a Tier 3 item by a finite-dimensional, one- or two-dimensional, lattice, or pointwise-calculus statement. The continuum statement stays deferred, so a completed task supports at most `partially_proved` for it.
+
+| From | Task | Claim IDs | Narrowed target |
+| :--- | :--- | :--- | :--- |
+| 3E | [`T001-160`](../tasks/T001-160.yaml) | `Ai:2020ptm#EQ-20` | 't Hooft symbols and pointwise duality |
+| 3E | [`T001-161`](../tasks/T001-161.yaml) | `Ai:2020ptm#EQ-20`, `#EQ-22` | Charge and zero-mode norm integrals |
+| 3E | [`T001-162`](../tasks/T001-162.yaml) | `Ai:2020ptm#EQ-22`, `Ai:2024cnp#EQ-03` | Zero-mode equation and leading mass singularity |
+| 3A | [`T001-163`](../tasks/T001-163.yaml) | `Ai:2024cnp#EQ-03`–`#EQ-05`, `#CLAIM-02`, `Ai:2020ptm#EQ-01` | Finite block model of the dilute-gas propagator |
+| 3A | [`T001-164`](../tasks/T001-164.yaml) | `Ai:2022htq#EQ-01`, `Ai:2020ptm#EQ-08`, `Ai:2024cnp#EQ-14` | Convolution law from 2D U(1) lattice gauge theory |
+| 3A / 3B | [`T001-165`](../tasks/T001-165.yaml) | `Ai:2024cnp#EQ-01`, `#EQ-02`, `#EQ-13`, `Ai:2020ptm#EQ-14`, `#EQ-15`, `#EQ-17` | Window observables and limit orders in that model |
+| 3B | [`T001-166`](../tasks/T001-166.yaml) | `Ai:2022htq#CLAIM-01`, `#EQ-07`, `#CLAIM-02` | Boundary data, large T and the vertex phase |
+| 3B | [`T001-167`](../tasks/T001-167.yaml) | `Ai:2024cnp#CLAIM-04`, `#CLAIM-05` | Endpoint data vs flux through timelike sides |
+| 3B / 3C | [`T001-168`](../tasks/T001-168.yaml) | `Ai:2024cnp#EQ-16`, `#EQ-17`, `Ai:2024vfa#EQ-15`, `#EQ-16` | Smeared Gauss generator with surface term |
+| 3C | [`T001-169`](../tasks/T001-169.yaml) | `Ai:2024vfa#CLAIM-03` | Classical preservation of the Gauss constraint |
+| 3B | [`T001-170`](../tasks/T001-170.yaml) | `Ai:2024cnp#EQ-18`, `#EQ-19` | Haar-averaged projector for compact groups |
+| 3C | [`T001-171`](../tasks/T001-171.yaml) | `Ai:2024vfa#EQ-07`, `#DEF-03`–`#DEF-05` | Topological density as a divergence, box integral |
+| 3C | [`T001-172`](../tasks/T001-172.yaml) | `Ai:2024vfa#CLAIM-01`, `#EQ-07` | Constant and twisted fluxes on T⁴ |
+| 3C / 3D | [`T001-173`](../tasks/T001-173.yaml) | `Ai:2024vfa#EQ-08`, `#EQ-10`, `#EQ-12`, `#EQ-14`, `Ai:2020ptm#DEF-06` | First variation of Chern–Simons and rephasing |
+| 3D | [`T001-174`](../tasks/T001-174.yaml) | `Ai:2020ptm#EQ-33`, `#EQ-34`, `#CLAIM-07` | 1D rephasing with operator domains |
+| 3C | [`T001-175`](../tasks/T001-175.yaml) | `Ai:2024vfa#ASSUMP-06`–`#ASSUMP-09`, `#EQ-09`, `#EQ-11` | Gauge-slice inner product and δ normalization |
+| 3D | [`T001-176`](../tasks/T001-176.yaml) | `Ai:2020ptm#EQ-21`, `#EQ-23`, `#EQ-25`, `#EQ-26`, `#EQ-36` | Torus Dirac modes and contour rotation |
+| 3D | [`T001-177`](../tasks/T001-177.yaml) | `Ai:2020ptm#CLAIM-06` | Which observables mix Bloch angles |
+
+**Not promoted** (no narrowed target chosen): the collective-coordinate weight `Ai:2020ptm#DEF-01`, the semiclassical WKB prefactor behind `#EQ-32`, determinants and the nonzero spectrum in instanton backgrounds, continuum path-integral measures, QCD-to-chiral-EFT matching, the kinetic term, and the one-loop neutron EDM conclusion. Items of 3A–3D that already have finite-model coverage from earlier waves were not seeded again.
+
+---
+
 ## Tier 3 — Deferred / Continuum QFT & Path-Integral Prose
 
 These extracted items belong to infinite-dimensional continuum QFT, 4D path integrals, or non-Abelian principal-bundle geometry and are **not** direct Lean 4 formalization targets unless narrowed to a specific finite-dimensional counterexample (as done in `T001-29`):
@@ -524,7 +555,7 @@ These extracted items belong to infinite-dimensional continuum QFT, 4D path inte
 - `Ai:2020ptm#DEF-06` — Chern–Simons functional and rephased wave functional on gauge fields. *(The functional-derivative operators and domains behind `#EQ-33`, `#EQ-34` and `#CLAIM-07` also remain here. `T001-38` covers only their algebra.)*
 - *(Also deferred: path-integral factorization behind `#EQ-08`, `#EQ-09`, `#EQ-11`, `#EQ-14`, `#EQ-15` and `#EQ-17`; continuum Dirac operator domains, gauge-background continuation, mode expansions, continuum spectrum and pole prescription behind `#EQ-21`, `#EQ-23`, `#EQ-25`, `#EQ-26`, `#EQ-27` and `#EQ-36`; semiclassical WKB/path-integral prefactor behind `#EQ-32` and $\theta$ superselection in `#CLAIM-06`; and the physical conclusions of `#CLAIM-01`, `#CLAIM-02`, `#CLAIM-03` and `#CLAIM-05` for QCD.)*
 
-### 3E. Explicit BPST Fields and Zero Modes (audit proposal of 2026-12-22, no task seeded)
+### 3E. Explicit BPST Fields and Zero Modes (audit proposal of 2026-12-22, seeded in Wave 17)
 - **Claims:** `Ai:2020ptm#EQ-20`, `#EQ-22`, `Ai:2024cnp#EQ-03`
 - **Proposed open-outcome formalization:** For the explicit rational fields of `CPlimits.tex` L500–510 and L593–629, compute the field strength and its duality, apply the Dirac operator to the printed zero mode, and evaluate the zero-mode norm and the charge integral over $\mathbb{R}^4$ with the stated conventions.
 - **Route out of Tier 3:** Split into separate tasks for the 't Hooft symbol algebra and pointwise duality, the zero-mode equation, and the two radial integrals. The regulated propagator, the spectrum of nonzero modes and the single-zero-mode property stay deferred.
