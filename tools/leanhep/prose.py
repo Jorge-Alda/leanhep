@@ -562,6 +562,14 @@ def lint_prose_findings(
             it = items.get(iid)
             if not it:
                 continue
+            lrefs = it.get("lean_refs") or []
+            if str(it.get("formalization_status") or "extracted") == "extracted" and isinstance(lrefs, list) and lrefs:
+                add(
+                    "stale_extracted_status",
+                    f"{cpath}#{iid}",
+                    f"`{iid}` is marked `formalization_status: extracted` but already has {len(lrefs)} `lean_refs` entry(ies). Reassess its status (`encoded_as_hypothesis`, `defined`, `partially_proved`, etc.) or explain in `notes` why the links do not cover it.",
+                    f"{iid} ({len(lrefs)} lean_refs)",
+                )
             combined = " ".join(str(it.get(k) or "") for k in ("mathematical_summary", "notes"))
             scan_text_patterns(combined, f"{cpath}#{iid}", any_div_code)
             if iid in lit_note_set.get(cpath, set()) and lit_count < MAX_LITERATURE_NOTE_ITEMS:

@@ -13,7 +13,7 @@ The sharpest **remaining technical gaps** are:
 6. **`T001-148`'s `q = 0` junk-value conventions**, `ε = 0, π` exclusion, and unformalized antiparticle/cross variances.
 
 The sharpest **report, registry, and extraction gaps** are:
-- **`ProvenanceRecord` parity:** all six Wave 15 Lean files omit `ProvenanceRecord`s for linked `claims.yaml` declarations (**26** `ProvenanceRecord`s vs **96** `claims.yaml` links at `74c2a3d`, after `F001-146` added 3 links on `T001_147` and 3 on `T001_151`; `T001_149` and `T001_151` omit entire claims including `ASSUMP-05/06/07` and `ASSUMP-03`).
+- **`ProvenanceRecord` parity (resolved by Option A):** the six Wave 15 Lean files carry **26** in-file `ProvenanceRecord`s vs **96** `claims.yaml` links at `74c2a3d`. Under Option A, `claims.yaml` is now the single source of truth for full `lean_refs` lists and `ProvenanceRecord`s cover headline declarations only (no backfill required); every `ProvenanceRecord` that is present continues to be validated by `prose.py`.
 - **Stale `extracted` statuses in `REPORT.md` / `claims.yaml`:** **16** items marked `extracted` across `Ai:2020ptm` (7), `Ai:2024cnp` (6), and `Ai:2024vfa` (3) already carry `lean_refs` (between 2 and 47 links each, including `Ai:2020ptm#LIMIT-04` with 27 links and `#CLAIM-04` with 6 links).
 - **`REPORT.md` status:** refreshed at `74c2a3d` (`2026-12-26T09:01:31Z`) to `0 / 0 / 0 / 356` micro-tasks once `R001-148`, `F001-146` (PR #791), and `R-F001-146` (PR #793) merged.
 - **Stale `BACKLOG.md` counts:** the reference footer previously listed `29 ASSUMP-*` and `27 LIMIT-*` without `lean_refs` (`12` and `9` in `Ai:2020ptm`); the live count is **`19 ASSUMP-*` and `17 LIMIT-*`** (`5` and `3` in `Ai:2020ptm`).
