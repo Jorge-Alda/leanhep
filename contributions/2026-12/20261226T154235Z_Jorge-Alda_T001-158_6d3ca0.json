@@ -1,0 +1,34 @@
+{
+  "id": "20261226T154235Z_Jorge-Alda_T001-158_6d3ca0",
+  "task_id": "T001-158",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Extend T001-151 to general n >= 1 (A_i > 0, C > 0, chi = C/(1 + C sum A_i^-1)): exact Danskin t = pi differentiability criteria (quadratic iff exists i with A_i <= 2 chi; cosine for n >= 2 iff C <= 2 chi or exists i with A_i <= 2 chi; cosine for n = 1 iff A_0 != C) and equal-weight kink formulas; full Hessian spectrum (PosDef for C >= 0, det for A_i != 0, secular polynomial, Cauchy interlacing for Monotone A and C >= 0, pi-minima degeneracy for C > 0, D > 0 / D < 0 / D = 0 criterion for stationary_q, Temple/Davis-Kahan common-mode eigenvector stability for n >= 2, Monotone A, C >= 0, n C > A_max - mean A, and n >= 2 C = 0 failure); sharp global 1/24 quartic residual bound, global and |t| < pi/2 minimized-energy difference bounds, finite-t minimizer/force/residual difference bounds on |t| < pi/2 with chi |t| <= min(C, A_i)/2, punctured t -> 0 asymptotics for E_q'' - E_c'' (O(t^2)), E_c' - E_q' (O(t^3)), and E_q - (E_c + C) (O(t^4)), and exact E''(pi) strictly below threshold (A_j < 2 chi or C < 2 chi)",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_158.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 85,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 801,
+  "created_at": "2026-12-26T15:42:35Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "82984982f0ecbda8fdd31f73568b215483595a3f5965ddf5103d4eb50b5dfcf0",
+    "report_sha256": "57a82162c999487b42ef70a69f26e90878391d805d9b8c05b30df79768499423",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-26T15:23:25Z"
+  }
+}

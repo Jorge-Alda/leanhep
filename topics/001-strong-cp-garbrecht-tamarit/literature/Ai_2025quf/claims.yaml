@@ -1052,6 +1052,8 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.covariant_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.negative_change
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.stationary_q_sign_classification
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1085,6 +1087,13 @@ items:
       See EQ-12 and reports/ANOM-001-05.tex for the working-copy replacements
       at clearingcomment.tex L222–226 and the final sentence of L249. These
       local results leave the microscopic choice of ξ at L249 open.
+
+      T001-158 stationary_q_sign_classification classifies q ↦ T001_151.lag f B D s ξ q m α φ v
+      for arbitrary real f, B, D, s, ξ and Fin n → ℝ vectors m, α, φ, v (with P = Σ φ_i and
+      q_* = (ξ − s P)/(2 D)): for D > 0, q_* is the unique strict global minimizer and lag is
+      unbounded above; for D < 0, q_* is the unique strict global maximizer and lag is unbounded
+      below; for D = 0, lag is affine in q, unbounded both above and below when s P ≠ ξ and
+      constant when s P = ξ.
   - id: "Ai:2025quf#EQ-10"
     kind: equation
     title: Matching prescriptions in the real-mass basis
@@ -1259,9 +1268,87 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.corner
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_151.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_151.different_corners
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.danskin_right_slope_at_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.quadratic_at_pi_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.cosine_at_pi_iff_n_ge_two
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.energy_true_n_one
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.cosine_at_pi_iff_n_one
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.quadratic_at_pi_n_one
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.at_pi_n_two
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.susceptibility_eq_T001_110
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.equal_weight_quadratic_kink_n_one
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.equal_weight_quadratic_kink_n_ge_two
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.equal_weight_cosine_kink_n_ge_two
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.equal_weight_cosine_kink_n_two
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.equal_weight_cosine_kink_n_three
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.equal_weight_cosine_kink_equal_C
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.hessian_posDef
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.trace_hessian
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.det_hessian
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.det_sub_hessian
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.det_sub_hessian_factored
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.hessian_eigenvalues_interlace
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.hessian_max_eigenvalue_bounds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.hessian_min_eigenvalue_bounds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.hessianAt_vertex_pi_classification
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.hessianAt_origin_pi_cosine_classification
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.hessian_common_rayleigh_and_residual
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.hessian_common_eigenvector_stability
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.hessian_common_stability_fails_at_C_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.cos_quartic_bounds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.cos_quartic_sharp_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.error_bound_sharp
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.quadratic_min_residual_bound
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.energy_diff_bounds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.energy_diff_eq_zero_at_pi_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.principal_branch_on_half_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.energy_diff_half_pi_bounds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.minimizer_diff_finite_bounds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.near_zero_asymptotics
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.energy_second_deriv_at_pi_light_A
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_158.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_158.energy_second_deriv_at_pi_light_C
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-14T18:40:19Z"
-    notes: "ANOM-001-05 and T001-25 concern the auxiliary phase sector only. For the transformation convention at L177 and L229 the working-copy replacement at L225 reverses the logarithmic coupling. With s = ±1 the stationary potential is a fπ² (Tr Φ − s ξ)²/(4N_c). The matching at L249 to the quadratic expansion with the same ξ requires s = +1 for general phases. See reports/ANOM-001-05.tex. T001-151 uses real diagonal lifts, n ≥ 1, A_i = f² B m_i, C = a f²/(2 N_c), x_i = α_i + φ_i and t = s ξ + Σα. Elimination takes a, f, N_c positive and s² = 1. At matching 2 |λ| f⁴ = C the cosine and quadratic terms have equal curvature at zero residual. After removing the constant, their difference is bounded by (5/96) |C| |t−Σx|⁴ for |t−Σx| ≤ 1. For a common displacement with speed sqrt(2/(n f²)), the kinetic coefficient is 1/2 and the aligned curvature is (2/f²)(ΣA_i/n + n C). This direction is an eigenmode at alignment exactly for equal A_i. For a working copy of clearingcomment.tex L249 replace the sentence beginning ‘Note that for either option’ by ‘At an aligned vacuum with equal quark masses \\(m\\), the canonically normalized diagonal singlet has \\(m_{\\eta'}^2=2B_0m+N_f a/N_c\\). For fixed \\(N_f,a,B_0,m\\), the anomaly contribution scales as \\(1/N_c\\). The full expression has this scaling in the chiral limit.’ The quadratic minimum over all real lifts exists exactly for C ≥ 0, and the cosine minimum exists for every C. Both minima are 2π-periodic in ξ for either sign since a lift absorbs any integer branch shift. The fixed quadratic potential is periodic in ξ only at C = 0. For A_i > 0 and C ≥ 0 the second derivative of either minimum at t = 0 equals χ = C/(1+C Σ 1/A_i). For C ≥ 0, a zero coefficient A_i or C makes the energy constant in t. For three positive A_i and C > 0 the quadratic minimum is differentiable at t = π exactly if some A_i ≤ 2χ. The cosine model also permits C ≤ 2χ. At a cusp the one-sided slopes are nonzero and opposite. These are results for the diagonal potentials only."
+    notes: "ANOM-001-05 and T001-25 concern the auxiliary phase sector only. For the transformation convention at L177 and L229 the working-copy replacement at L225 reverses the logarithmic coupling. With s = ±1 the stationary potential is a fπ² (Tr Φ − s ξ)²/(4N_c). The matching at L249 to the quadratic expansion with the same ξ requires s = +1 for general phases. See reports/ANOM-001-05.tex. T001-151 uses real diagonal lifts, n ≥ 1, A_i = f² B m_i, C = a f²/(2 N_c), x_i = α_i + φ_i and t = s ξ + Σα. Elimination takes a, f, N_c positive and s² = 1. At matching 2 |λ| f⁴ = C the cosine and quadratic terms have equal curvature at zero residual. After removing the constant, their difference is bounded by (5/96) |C| |t−Σx|⁴ for |t−Σx| ≤ 1. For a common displacement with speed sqrt(2/(n f²)), the kinetic coefficient is 1/2 and the aligned curvature is (2/f²)(ΣA_i/n + n C). This direction is an eigenmode at alignment exactly for equal A_i. For a working copy of clearingcomment.tex L249 replace the sentence beginning ‘Note that for either option’ by ‘At an aligned vacuum with equal quark masses \\(m\\), the canonically normalized diagonal singlet has \\(m_{\\eta'}^2=2B_0m+N_f a/N_c\\). For fixed \\(N_f,a,B_0,m\\), the anomaly contribution scales as \\(1/N_c\\). The full expression has this scaling in the chiral limit.’ The quadratic minimum over all real lifts exists exactly for C ≥ 0, and the cosine minimum exists for every C. Both minima are 2π-periodic in ξ for either sign since a lift absorbs any integer branch shift. The fixed quadratic potential is periodic in ξ only at C = 0. For A_i > 0 and C ≥ 0 the second derivative of either minimum at t = 0 equals χ = C/(1+C Σ 1/A_i). For C ≥ 0, a zero coefficient A_i or C makes the energy constant in t. For three positive A_i and C > 0 the quadratic minimum is differentiable at t = π exactly if some A_i ≤ 2χ. The cosine model also permits C ≤ 2χ. At a cusp the one-sided slopes are nonzero and opposite. T001-158 extends these diagonal-potential results to arbitrary n ≥ 1 with A_i > 0, C > 0 (and C ≥ 0 where noted), keeping χ = C/(1 + C Σ A_i⁻¹) (matching T001_110.susceptibility at n = 3 whenever ∀ i, A_i ≠ 0). (1) At t = π, danskin_right_slope_at_pi establishes one-sided derivatives r ≤ 0 (right) and −r (left) with −r = max |C force_p(π − Σ x_i)| over global minimizers of V_p at π, and differentiability iff force_p vanishes at every global minimizer. For all n ≥ 1, DifferentiableAt ℝ (energy false A C) π ↔ ∃ i, A_i ≤ 2χ (reducing at n = 1 to A_0 ≤ C). For n ≥ 2, DifferentiableAt ℝ (energy true A C) π ↔ C ≤ 2χ ∨ ∃ i, A_i ≤ 2χ. At n = 1, energy true A C t = −√((A_0 − C)² + 4 A_0 C cos²(t/2)), so DifferentiableAt ℝ (energy true A C) π ↔ A_0 ≠ C (strict min(C, A_0) < 2χ; at A_0 = C = 2χ the one-sided slopes are ∓A_0). Equal-weight (A_i = a > 0) kink equations and closed forms are proved for n = 1 quadratic (a > C), n ≥ 2 quadratic (all a, C > 0), and n ≥ 2 cosine (C > a/n, with closed forms at n = 2, n = 3, and C = a for all n ≥ 1). (2) For H = diag(A) + C 1 1ᵀ, hessian_posDef (A_i > 0, C ≥ 0), trace_hessian = Σ A_i + n C, det_hessian = (∏ A_i)(1 + C Σ A_i⁻¹) (A_i ≠ 0), secular determinants det_sub_hessian / det_sub_hessian_factored, and Cauchy interlacing (Monotone A, C ≥ 0; strict for StrictMono A, C > 0), with sharp max (n ≥ 1, C ≥ 0) and min (n ≥ 2, Monotone A, C ≥ 0) eigenvalue bounds, are proved. At t = π, hessianAt at π·e_j is singular with explicit nullvector when A_j = 2χ and PosDef when A_j < 2χ (both p); for p = true at x = 0, hessianAt is singular when C = 2χ and PosDef when C < 2χ. For the unit common vector e = (1/√n) 1 (n ≥ 2, Monotone A, C ≥ 0, μ = mean(A) + n C, ‖H e − μ e‖² = Var(A)), 0 ≤ λ_max − μ ≤ A_{n−1} − mean(A) holds unconditionally, and when the spectral gap g = n C − (A_{n−1} − mean(A)) > 0, Temple bounds and Davis-Kahan bounds ‖e − ⟨v_max, e⟩ v_max‖ ≤ √Var(A)/g and ‖e − s v_max‖ ≤ √2 √Var(A)/g for a sign s ∈ {±1} with ⟨s v_max, e⟩ ≥ 0 hold; at C = 0 with A = (a, …, a, a + δ) (δ > 0) this fails with constant error √(1 − 1/n). (3) Globally for all z ∈ ℝ, max(0, z⁴/24 − z⁶/720) ≤ z²/2 − 1 + cos z ≤ z⁴/24 with sharp limit 1/24 as z → 0, sharpening T001_151.error_bound to |V true + C − V false| ≤ |C| (t − Σ x_i)⁴/24 for all real C, t, x. For A_i > 0, C > 0: on |t| ≤ π every quadratic minimizer satisfies |t − Σ x_q| ≤ min((χ/C)|t|, A_i/C); globally 0 ≤ E_q(t) − (E_c(t) + C) ≤ C (wrap(t − Σ x_c))⁴/24 ≤ C π⁴/24 at any cosine minimizer x_c (and ≥ C(z_q⁴/24 − z_q⁶/720) at any quadratic minimizer x_q), with equality at t = π iff ∃ i, A_i ≤ 2χ; on |t| < π/2, E_q(t) − (E_c(t) + C) ≤ (π⁴/384)(χ⁴/C³) t⁴ (and ≤ (π⁴/384)(A_i⁴/C³)), tightening to (2/27)(χ⁴/C³) t⁴ when χ|t| ≤ C/2; when additionally χ|t| ≤ min(C, A_i)/2 for all i, explicit O(|t|³) bounds hold for |τ_c − τ_q|, |wrap(x_c i) − wrap(x_q i)|, and |wrap(t − Σ x_c) − (t − Σ x_q)|. As t → 0 (punctured), (E_c'(t) − E_q'(t))/t³ → −χ⁴/(6 C³), (E_q(t) − (E_c(t) + C))/t⁴ → χ⁴/(24 C³), and (E_q''(t) − E_c''(t))/t² → χ⁴/(2 C³). Strictly below threshold at t = π, E_p''(π) = −A_j χ/(2χ − A_j) when A_j < 2χ (both p = false, true), and E_c''(π) = −C χ/(2χ − C) when C < 2χ. These are results for the diagonal potentials only."
