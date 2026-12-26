@@ -1,0 +1,36 @@
+{
+  "id": "20261226T175253Z_arossia94_R001-158_06a61e",
+  "task_id": "R001-158",
+  "reviewed_task_id": "T001-158",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-158] T001-158 needs two scope corrections. The EQ-12 note and the stability docstring call g = nC − (max A − mean A) the spectral gap. The theorem uses g as a lower bound. At A = (1,3) and C = 1, g = 1 while the two ordered eigenvalues differ by at least 2. The module overview describes a Hessian classification at the global minima at π. The singularity and positive-definiteness tests cover the axis vertices and, for the cosine model, the origin. With two unit weights and C = 1, a cosine global minimizer has energy strictly below the values at all three configurations. For arbitrary global minimizers the module proves nonnegative second variation. The detailed EQ-12 note specifies the configurations correctly.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-158.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_158.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 818,
+  "created_at": "2026-12-26T17:52:53Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "acd2172b3b6f18140f8a25344055beb6e23daf78bdc76ed11ce4608583464d21",
+    "report_sha256": "94254f8cb5ef2b65c4fc740cdccbc524b9d7ca4bf4126d1197593d033f7a276e",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2026-12-26T17:51:28Z"
+  }
+}

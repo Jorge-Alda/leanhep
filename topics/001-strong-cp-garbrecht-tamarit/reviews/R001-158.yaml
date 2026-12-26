@@ -1,0 +1,26 @@
+review_task_id: R001-158
+reviewed_task_id: T001-158
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: "For nonempty finite dimension the two energies minimize the same diagonal cosine term, with either a quadratic residual or a negative cosine residual. At π the left slope is the maximum absolute parameter slope attained by a global minimizer and the right slope is its negative (positive coupling). With positive Aᵢ and C write χ=(C⁻¹+ΣAᵢ⁻¹)⁻¹. The quadratic energy is differentiable at π exactly when some Aᵢ≤2χ. In dimension at least two the cosine criterion also allows C≤2χ. For one coordinate the cosine criterion is A₀≠C. At A₀=C=1 it gives slopes +1 and −1 although both weak inequalities hold. The equal-weight formulas determine the slope through a scalar root in the specified interval. Positive strict smooth-branch inequalities yield the second derivative −aχ/(2χ−a) with a an eligible coefficient. The singular Hessian at equality has an explicit nullvector. The curvature formula excludes that equality. For diag(A)+C11ᵀ the polynomial characteristic identity holds at all diagonal entries, whereas the reciprocal formula requires λ≠Aᵢ for every i. The eigenbasis is orthonormal. Ascending eigenvalues interlace sorted A for C≥0, strictly for strictly increasing A and C>0. Positive diagonal and nonnegative update suffice for positive definiteness. For n≥2 the stronger top-eigenvector and variance estimates assume g=nC−(max A−mean A)>0. At zero update an arbitrarily small isolated increase of one diagonal entry already selects its coordinate line. The separate scalar quadratic has a unique minimum or maximum according to the sign of its leading coefficient, and a linear or constant degeneracy at zero. With positive coefficients the normalized gap Q−(K+C) lies between zero and Cπ⁴/24. At π it vanishes exactly when some Aᵢ≤2χ, without the alternative C≤2χ. Interior principal-angle and torque bounds use |t|<π/2 and global minimizers. The sharper cubic displacement bounds require the explicit half-margin hypotheses. At zero the punctured quartic gap coefficient is χ⁴/(24C³), the cosine-minus-quadratic first-derivative difference divided by t³ tends to −χ⁴/(6C³), and the quadratic-minus-cosine second-derivative difference divided by t² tends to χ⁴/(2C³). These are statements within the two specified scalar models."
+stage1_sha256: 2c3c610d1461a1af298c834673ba16dec53a1a936e22447764f62509283b1602
+stage1_locked_at: "2026-12-26T17:42:24Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-26T17:42:36Z"
+edge_cases_tested: The Lean witnesses use the ordered eigenvalue bounds at two distinct positive weights and compare the two-coordinate cosine potential at t = π. The trial (π/3,π/3) gives −3/2, while the origin and each axis vertex give −1. Existence of a minimizer therefore yields a minimum below all three. For a separate numerical check, set C=(1+cos θ)/2 at the same weights (1,3). The CLI detects g=0 at θ=π/2 and 3π/2 through cutoff 12. The two-by-two characteristic polynomial gives eigenvalue spacing 2√(1+C²), which is √5 at these angles. I also compared the one-coordinate equal-weight cusp, the strict hypotheses on the π curvature formulas, the pole exclusions of the reciprocal determinant identity, and the half-margin assumptions of the wrapped minimizer bounds with their types. Both source equations retain partially_proved status. The 100 target declarations passed the kernel axiom check.
+summary: T001-158 needs two scope corrections. The EQ-12 note and the stability docstring call g = nC − (max A − mean A) the spectral gap. The theorem uses g as a lower bound. At A = (1,3) and C = 1, g = 1 while the two ordered eigenvalues differ by at least 2. The module overview describes a Hessian classification at the global minima at π. The singularity and positive-definiteness tests cover the axis vertices and, for the cosine model, the origin. With two unit weights and C = 1, a cosine global minimizer has energy strictly below the values at all three configurations. For arbitrary global minimizers the module proves nonnegative second variation. The detailed EQ-12 note specifies the configurations correctly.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_158.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_158.stability_bound_below_eigenvalue_gap
+  - LeanHEP.Topics.StrongCP.Audits.R001_158.minimum_below_origin_and_vertices
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-26T17:52:53Z"
