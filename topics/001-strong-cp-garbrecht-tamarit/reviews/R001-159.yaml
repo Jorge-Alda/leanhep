@@ -1,0 +1,26 @@
+review_task_id: R001-159
+reviewed_task_id: T001-159
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For any integer k, including zero and negative k, the smooth degree-one scalar lift increases by one under unit translation and is constant on the open thirds around integers. Two explicit smooth SU(2) factors are periodic in coordinates 0,1 and antiperiodic in coordinate 2. Their product is periodic in every coordinate and equals 1 on an open union of slabs about the integer coordinate planes. At each point of a face plane its positive order derivatives vanish. With the indicated matrix trace the normalized cubic integral W on the unit cube is +k for that product. Each component of the arbitrary matrix field A need only be C¹ for the transformed functional minus its original value to equal +k. For N≥2, zero block extension preserves current products and trace, and adjoining an identity block preserves determinants, both currents under zero extension, and W on any box for a globally C² pointwise invertible map. Two resulting smooth periodic families take values in SU(N) and realize W=k. The first shift theorem requires C¹ periodic A, the boundary-constant family only C¹ A. The dimension-independent smoothness and periodicity statements include N<2. The constant noncommuting 3×3 example has functional 1/(2π²), shifted to 1/(2π²)+k. For two explicit smooth SU(2) maps with individual W=0, the mixed divergence integrates to −2 and the product has W=1/(4π²). With a periodic transformation alone, mixed flux 4πi gives shift −1/(2π); with a periodic field alone, flux 2i gives shift −1/(4π²), both at W=0. For a jointly real C² homotopy H into units of a complete complex normed algebra write L_i=H⁻¹∂iH and B=H⁻¹∂sH. Then ∂sL_i=∂iB+L_iB−BL_i. For a cyclic continuous complex-linear trace, the derivative of W on a closed box is the integrated divergence of the traced B times L×L divided by 8π². On the unit cube W agrees at the endpoints if all intermediate slices for s∈[0,1] are coordinatewise unit-periodic, or if both entire face planes in each coordinate are fixed pointwise in s. C² regularity and invertibility are global in s,x. Left multiplication by a fixed unit preserves W of a C² unit-valued map. Pointwise commuting currents suffice for zero W even with totalized derivatives and inverse. In the matrix trace case, nonvanishing determinant throughout suffices for periodic homotopy invariance in every natural dimension. A specified such homotopy from a displayed representative transfers its signed k to the other endpoint; existence for an arbitrary map is not proved. For SU(2), the linear segment from 1 to M avoids singularities when M≠−1, while M=−1 at the midpoint gives zero. A C² unit-periodic SU(2) map globally omitting one group element has W=0; nonzero W implies every group element has a preimage in ℝ³. No converse or general integrality of all periodic maps follows. Fixed nonzero normalizations cause no division singularity; a degenerate or empty coordinate box has zero volume."
+stage1_sha256: 88a12090fa3130f0ca0d28a51aa7957311d7291817701058c491a9663236010d
+stage1_locked_at: "2026-12-26T19:16:45Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-26T19:16:52Z"
+edge_cases_tested: "Checked the signed shifts on the unit cube in the convention A′ = U⁻¹AU + iU⁻¹dU. Translating the first component of the linear potential by one in the third coordinate changes its lower-left entry. The open slabs around the faces remove the boundary term for Vk at any signed k. The opposite-winding witness uses a smooth reparametrisation into [0,1] to localise the determinant zero. Checked the rank restriction N ≥ 2 for the block embedding, the omitted-point hypothesis for vanishing winding, and the fixed nonzero normalisations 8π² and 24π²."
+summary: "Certified the boundary-flux and winding statements of T001-159. On the same nonperiodic linear potential, the face-constant representative of winding −1 shifts the Chern–Simons functional by −1, while the periodic flux example shifts it by −1/(2π). A jointly C² matrix homotopy between the −1 and +1 representatives with spatially period-one slices for s ∈ [0,1] has a singular matrix somewhere on that interval. Both literature records retain partial status. Integrality for arbitrary smooth periodic SU(2) maps remains open in this formalisation."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_159.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_159.linear_potential_two_shifts
+  - LeanHEP.Topics.StrongCP.Audits.R001_159.opposite_windings_force_singular_matrix
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-26T19:25:21Z"
