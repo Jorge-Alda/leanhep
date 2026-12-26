@@ -1,0 +1,13 @@
+id: T001-162
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Test the printed zero mode against the Dirac equation in the explicit background (Ai:2020ptm#EQ-22, Ai:2024cnp#EQ-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-160
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CPlimits.tex L580-630; cpconservation.tex L404-416. (1) Write the Euclidean Dirac matrices in the chiral basis of the source and verify the Clifford relations. (2) Apply the Dirac operator with each of the two symbol backgrounds to the printed spinor and determine for which background, chirality and coupling sign it vanishes pointwise. (3) Test whether a normalizable solution of the other chirality of the same radial form exists. (4) For a finite-dimensional anti-Hermitian D with one chiral zero mode plus mass m exp(i alpha gamma5), evaluate the leading singular term of the inverse as m -> 0 and compare with the first term of EQ-03. The count of zero modes in the continuum and the nonzero spectrum stay outside. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."

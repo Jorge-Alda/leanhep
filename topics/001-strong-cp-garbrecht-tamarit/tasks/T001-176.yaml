@@ -1,0 +1,14 @@
+id: T001-176
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Analyze massive Dirac Fourier modes on a torus under a rotated time contour (Ai:2020ptm#EQ-21, #EQ-23, #EQ-25, #EQ-26, #EQ-36)"
+track: extension
+budget_tier: deep
+estimated_tokens: 20k-40k
+status: open
+github_issue: null
+depends_on:
+  - T001-95
+  - T001-106
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_176.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CPlimits.tex L545-562, L668-695, L762-800, L812-885 and L2441-2475. Free fermion with complex mass on a finite torus (Fourier modes), vartheta in (0, pi/2]. (1) Prove completeness and the spectrum of the Euclidean operator in L^2 of the torus, including zero momentum and zero mass. (2) Continue the modes and eigenvalues to angle vartheta and determine when the spectral sum for the inverse converges and in which sense (L^2, distributional). (3) Determine the limit vartheta -> 0+ of the time-momentum integral against test functions and compare with the Feynman i epsilon prescription. (4) Test the zero-norm and pseudo-Hermiticity statements under the Dirac adjoint. Gauge backgrounds and R^4 spectral theory stay outside unless obtained directly. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."

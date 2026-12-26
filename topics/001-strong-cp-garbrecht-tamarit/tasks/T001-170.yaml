@@ -1,0 +1,13 @@
+id: T001-170
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Construct the gauge projector by Haar averaging over a compact gauge group on a finite graph (Ai:2024cnp#EQ-18, #EQ-19)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-113
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_170.lean
+instructions: Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. reply_to_recents.tex L130-152. Lattice gauge theory on a finite graph with compact group U(1) and SU(2) (general compact group where Mathlib allows). (1) On L^2 of link variables, prove that Haar averaging over all, or boundary-trivial, gauge transformations is the orthogonal projector onto the invariant subspace. (2) For a gauge-invariant trace-class or finite-rank transfer operator, write tr(T^N P) as an integral with temporal links and determine which temporal links are fixed or free in each case. (3) Determine the large-N limit of normalized ratios, including degenerate top eigenvalue and vanishing denominator. (4) State which results of T001-113/T001-144 carry over and which used finiteness. The continuum measure stays outside. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses.

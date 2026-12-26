@@ -1,0 +1,13 @@
+id: T001-177
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Determine which observables can mix Bloch angles in periodic quantum systems (Ai:2020ptm#CLAIM-06)"
+track: extension
+budget_tier: micro
+estimated_tokens: 8k-15k
+status: open
+github_issue: null
+depends_on:
+  - T001-89
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_177.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CPlimits.tex L2096-2116. Using the Bloch-Floquet decomposition of T001-89 or its lattice version from T001-83: (1) Prove or refute that every bounded operator commuting with the period translation is decomposable over the angle, and that its matrix elements between disjoint angle supports vanish. (2) Give a bounded non-periodic observable or finite-window measurement with nonzero matrix elements between different angle supports, and a finite-time evolution that changes the angle distribution. (3) State precisely which algebraic assumption on observables makes the angle superselected. The gauge-theory assertion that all physical observables commute with large gauge transformations stays an input. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."

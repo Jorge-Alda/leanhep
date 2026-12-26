@@ -1,0 +1,12 @@
+id: T001-160
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Compute the algebra of the 't Hooft symbols and the duality of the explicit rational gauge fields (Ai:2020ptm#EQ-20)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CPlimits.tex L497-525. (1) Define eta_{amn} and bar-eta_{amn} on Fin 4 as printed and determine their antisymmetry, (anti-)self-duality under the epsilon symbol, and the contraction identities needed for (2)-(3). (2) For rho > 0, compute the SU(2) field strength of A^a_m = 2 eta_{amn} x_n/(x^2+rho^2) pointwise, fixing the covariant-derivative and structure-constant signs from the source and testing the alternatives. (3) Determine for which sign the field is self-dual or anti-self-dual, do the same for bar-eta, and compare with the winding sign the text assigns to each. Integrals, Dirac operators and the path integral are outside this task. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."

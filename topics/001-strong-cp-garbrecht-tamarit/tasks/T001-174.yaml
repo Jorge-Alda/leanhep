@@ -1,0 +1,13 @@
+id: T001-174
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Establish the unitary equivalence with domains for a rephased one-dimensional Schrodinger operator (Ai:2020ptm#EQ-33, #EQ-34, #CLAIM-07)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-83
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CPlimits.tex L2240-2295. One-dimensional model: period L, momentum -i d/dx + alpha W'(x) with W(x+L) = W(x)+1 and W in C^2, potential periodic. (1) Define the operators on explicit periodic and quasi-periodic domains and prove symmetry, or self-adjointness using T001-76/T001-83 graphs. (2) Prove the unitary equivalence implemented by exp(-i theta' W), transport domains, and compare spectra. (3) Determine the resulting coefficient alpha-shift and compare with the sign printed in the source. (4) Show by example which observables do and do not transform covariantly. The field-theory operators stay outside. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."

@@ -1,0 +1,13 @@
+id: T001-168
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Integrate the smeared SU(N) Gauss generator by parts on a box and track the surface term (Ai:2024cnp#EQ-16, #EQ-17, Ai:2024vfa#EQ-15, #EQ-16)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-152
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. reply_to_recents.tex L115-130; torus.tex L590-612. Matrix-valued C^2 fields on [0,1]^3. (1) Prove the covariant integration by parts for integral tr(Pi_i D_i omega) with every boundary face and sign, and D_i B_i = 0 for the field strength convention of the source (test both coupling signs). (2) Evaluate the surface term under omega = 0 on the boundary, periodic data, and boundary-constant omega. (3) For test functionals given by integrals of smooth densities of A, compute the first variation along D omega and show which smeared constraint is equivalent to the pointwise Gauss law; state what the distributional delta^3 commutator means against test functions and prove that pairing. (4) Show a transformation with nonzero boundary value that the bulk constraint does not control. Operator domains on field space stay outside. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."
