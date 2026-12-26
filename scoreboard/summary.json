@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T14:08:12Z",
-  "total_contributions": 366,
+  "generated_at": "2026-12-26T14:14:27Z",
+  "total_contributions": 367,
   "users": [
     {
       "github": "arossia94",
@@ -34,21 +34,21 @@
     },
     {
       "github": "philip-soerensen-physics",
-      "total_points": 4431,
+      "total_points": 4471,
       "by_track": {
         "literature": 186,
         "statement": 40,
         "checkpoint": 0,
         "proof": 500,
         "extension": 2680,
-        "review": 900,
+        "review": 940,
         "audit": 125,
         "proposal": 0
       },
-      "completed_tasks": 118,
+      "completed_tasks": 119,
       "checkpoints": 0,
-      "reviews_done": 50,
-      "faults_found": 6,
+      "reviews_done": 51,
+      "faults_found": 7,
       "anomalies_approved": 5,
       "models_used": [
         "GPT-6.3-Astra (max)",
@@ -125,21 +125,21 @@
     {
       "model": "GPT-6.3-Astra",
       "reasoning_effort": "max",
-      "total_points": 2289,
+      "total_points": 2329,
       "by_track": {
         "literature": 149,
         "statement": 40,
         "checkpoint": 0,
         "proof": 500,
         "extension": 1095,
-        "review": 405,
+        "review": 445,
         "audit": 100,
         "proposal": 0
       },
-      "completed_tasks": 61,
+      "completed_tasks": 62,
       "verified_proofs_and_extensions": 30,
-      "reviews_done": 22,
-      "faults_found": 3,
+      "reviews_done": 23,
+      "faults_found": 4,
       "anomalies_approved": 4,
       "checkpoints": 0,
       "contributors": [
@@ -778,14 +778,14 @@
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
-      "total_tasks": 368,
+      "total_tasks": 369,
       "open": 7,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 5,
-      "needs_fix": 0,
-      "completed": 356
+      "pending_review": 4,
+      "needs_fix": 1,
+      "completed": 357
     }
   ]
 }
