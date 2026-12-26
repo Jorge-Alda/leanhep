@@ -1,0 +1,36 @@
+{
+  "id": "20261226T132914Z_arossia94_R001-156_baa290",
+  "task_id": "R001-156",
+  "reviewed_task_id": "T001-156",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-156] Certified T001-156. For complex families obeying discrete convolution on nonnegative times, bounded total absolute slopes on a fixed interval (0,R] with R > 0 are equivalent to a common summable coordinate envelope there. If the initial slice is the unit mass and the slices and coordinate right derivatives at zero are absolutely summable, the Fourier function at every t ≥ 0 is exp(t times the Fourier series of those derivatives). Each coordinate is the sum of its right Taylor series at zero. For the family supported at index zero with central value exp(t), the least envelope mass is (exp(R) − 1)/R for every R > 0. A normalized signed convolution family with rates (i,0) realizes Taylor sums 2i and zero at time two in modes +1 and −1.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-156.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_156.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 809,
+  "created_at": "2026-12-26T13:29:14Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "fb7aace7f4b0b83b19cc622d257fd3c066816f3bc29c1fbdda8d7ea7fc2fa18d",
+    "report_sha256": "d86009c0111098a8c8ee957d119da00b96cfab7fe02b71c6b9600c7f66ee157c",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-26T13:29:00Z"
+  }
+}
