@@ -550,7 +550,13 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.matrix_cs_gauge
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.csFunctional_gauge_boundary
-    notes: "ANOM-001-09 exhibits a shift of −1/2 at winding zero under the printed rule and zero using A′ = U⁻¹ A U + i U⁻¹ dU. Apply the same convention at L389. See notes/ANOM-001-09.md and reports/ANOM-001-09.tex. T001-29 proves the two density coefficients, the integral, and both shifts for a periodic SU(2) family. For 2×2 matrices the corrected local shift uses the plus sign on the exact form. T001-152 proves the local shift in any complete normed unital complex algebra with a continuous cyclic functional tau (in particular N x N matrices with the trace), for U of class C^2 with invertible values and A of class C^1. For A' = U^{-1} A U + i U^{-1} dU it is cube(U^{-1} dU)/3 + i div flux(A, dU U^{-1}) pointwise (cs_gauge_consistent), so the integrated shift has +i/(8 pi^2) on the divergence term. Under the same hypotheses, for the order printed at L253, A' = U A U^{-1} + i U^{-1} dU, cs_mixedGauge_I gives cs(A') - cs(A) = cube(Y)/3 + i div flux(X, Y) + 2 pair(Y + Z, X wedge X) pointwise, with X = U A U^{-1}, Y = U^{-1} dU, Z = dU U^{-1}."
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.boundary_flux_winding_mul_nonzero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.boundary_flux_cs_nonperiodic_A
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.boundary_flux_cs_nonperiodic_U
+    notes: "ANOM-001-09 exhibits a shift of −1/2 at winding zero under the printed rule and zero using A′ = U⁻¹ A U + i U⁻¹ dU. Apply the same convention at L389. See notes/ANOM-001-09.md and reports/ANOM-001-09.tex. T001-29 proves the two density coefficients, the integral, and both shifts for a periodic SU(2) family. For 2×2 matrices the corrected local shift uses the plus sign on the exact form. T001-152 proves the local shift in any complete normed unital complex algebra with a continuous cyclic functional tau (in particular N x N matrices with the trace), for U of class C^2 with invertible values and A of class C^1. For A' = U^{-1} A U + i U^{-1} dU it is cube(U^{-1} dU)/3 + i div flux(A, dU U^{-1}) pointwise (cs_gauge_consistent), so the integrated shift has +i/(8 pi^2) on the divergence term. Under the same hypotheses, for the order printed at L253, A' = U A U^{-1} + i U^{-1} dU, cs_mixedGauge_I gives cs(A') - cs(A) = cube(Y)/3 + i div flux(X, Y) + 2 pair(Y + Z, X wedge X) pointwise, with X = U A U^{-1}, Y = U^{-1} dU, Z = dU U^{-1}. T001-159 exhibits explicit smooth SU(2)-valued maps and C^1 potentials on [0,1]^3 with strictly nonzero integrated boundary divergence: boundary_flux_winding_mul_nonzero gives two winding-zero maps with integrated flux -2 and product winding 1/(4 pi^2); boundary_flux_cs_nonperiodic_A gives a period-one winding-zero SU(2) map and linear potential A with integrated flux 4 pi i and Chern-Simons shift -1/(2 pi); boundary_flux_cs_nonperiodic_U gives a constant (periodic) potential A and non-periodic winding-zero SU(2) map with integrated flux 2 i and Chern-Simons shift -1/(4 pi^2)."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -587,7 +593,57 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.winding_Uk
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.csFunctional_shift_Uk
-    notes: "The quantization argument uses the corrected finite transformation in ANOM-001-09. This leaves the abstract winding-shift hypothesis in the parity calculation unchanged. T001-29 proves the normalized shift equals the winding integral for 2×2 matrix fields under differentiability, equal mixed partials of U, integrability and matching normal flux. Integrality of the degree and the four-dimensional charge argument remain outside this result. T001-152 extends the periodic statement to any complete normed unital complex algebra with a continuous cyclic functional: for C^2 invertible U and C^1 A, both of period one, W[A'] - W[A] equals the winding integral on the unit cube (csFunctional_gauge_periodic), and, for C^2, pointwise invertible, period-one U_1 and U_2, the winding integral on the unit cube is additive under their product (winding_mul). It constructs smooth period-one maps U_k into SU(2) with winding integral k for every integer k (winding_Uk, csFunctional_shift_Uk). Integrality of the winding integral for an arbitrary periodic map and the four-dimensional charge argument remain unproved."
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.contDiff_Vk
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.Vk_su
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.periodic_Vk
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.Vk_eq_one_and_derivs_zero_on_boundary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.winding_Vk
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.csFunctional_shift_Vk
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.embedBlock_su
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.winding_embedBlock
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.winding_UkN
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.winding_VkN
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.csFunctional_shift_UkN
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.csFunctional_shift_VkN
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.A3_nonAbelian_and_nonBlock
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.csFunctional_A3
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.csFunctional_shift_A3
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.hasDerivAt_cube_homotopy
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.hasDerivAt_winding_homotopy
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.winding_homotopy_invariant_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.winding_homotopy_invariant_rel_boundary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.matrix_winding_homotopy_invariant_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.winding_eq_int_of_homotopic_Vk
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.winding_eq_int_of_homotopic_VkN
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.winding_eq_zero_of_omits_point
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.surjective_of_winding_ne_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.winding_eq_zero_of_commute
+    notes: "The quantization argument uses the corrected finite transformation in ANOM-001-09. This leaves the abstract winding-shift hypothesis in the parity calculation unchanged. T001-29 proves the normalized shift equals the winding integral for 2×2 matrix fields under differentiability, equal mixed partials of U, integrability and matching normal flux. Integrality of the degree and the four-dimensional charge argument remain outside this result. T001-152 extends the periodic statement to any complete normed unital complex algebra with a continuous cyclic functional: for C^2 invertible U and C^1 A, both of period one, W[A'] - W[A] equals the winding integral on the unit cube (csFunctional_gauge_periodic), and, for C^2, pointwise invertible, period-one U_1 and U_2, the winding integral on the unit cube is additive under their product (winding_mul). It constructs smooth period-one maps U_k into SU(2) with winding integral k for every integer k (winding_Uk, csFunctional_shift_Uk). T001-159 constructs smooth period-one SU(2) maps Vk k (for all k in Z) equal to 1 with all iterated Frechet derivatives of order m >= 1 vanishing on all six faces of [0,1]^3 (Vk_eq_one_and_derivs_zero_on_boundary), proves winding_Vk = k and csFunctional_shift_Vk = k for every C^1 2x2 potential A (no periodicity of A needed), embeds Uk and Vk into SU(N) for every N >= 2 preserving SU(N) membership, smoothness, period-one periodicity, boundary constancy (for VkN), winding k, and N x N Chern-Simons shift k (for every C^1 A under VkN N k and every period-one C^1 A under UkN N k, with an explicit non-Abelian, non-block-diagonal N = 3 constant potential A3 of value 1/(2 pi^2) shifting to 1/(2 pi^2) + k), derives the exact homotopy variational derivative d/ds W[H_s] = (int div_x J)/(8 pi^2) for jointly C^2 pointwise-invertible homotopies H on R x R^3 in any complete normed unital complex algebra with cyclic continuous trace, proves invariance on [0,1]^3 when H_s is period-one on s in [0,1] or constant in s in [0,1] on all six boundary hyperplanes x_i in {0,1}, deduces W = k for matrix maps connected to Vk k or VkN N k (N >= 2) by a jointly C^2, pointwise-invertible (det H != 0), period-one homotopy on [0,1], and proves that any C^2 period-one SU(2) map omitting a single point of SU(2) has winding 0 (so nonzero winding implies surjectivity onto SU(2)). Unconditional integrality of the winding integral for an arbitrary smooth periodic map without a homotopy or point-omission hypothesis and the four-dimensional charge argument remain unproved."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra

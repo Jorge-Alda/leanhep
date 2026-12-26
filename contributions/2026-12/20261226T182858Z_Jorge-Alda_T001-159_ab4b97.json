@@ -1,0 +1,34 @@
+{
+  "id": "20261226T182858Z_Jorge-Alda_T001-159_ab4b97",
+  "task_id": "T001-159",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Constructed smooth period-one SU(2) maps Vk k (k in Z) equal to 1 with all iterated Frechet derivatives of order m >= 1 vanishing on all six faces of [0,1]^3, proving winding (traceCLM 2) (Vk k) 0 1 = k and Chern-Simons shift k for every C^1 2x2 potential A (no periodicity of A needed); embedded Uk k and Vk k into SU(N) for all N >= 2 via M |-> M (+) I_{N-2} preserving SU(N) membership, smoothness, period-one periodicity, boundary constancy (for VkN N k), winding k, and N x N Chern-Simons shift k for every C^1 A under VkN N k and every period-one C^1 A under UkN N k (with an explicit non-Abelian, non-block-diagonal N = 3 check A3 shifting from 1/(2 pi^2) to 1/(2 pi^2) + k); exhibited smooth SU(2) maps and C^1 potentials with strictly nonzero integrated boundary divergences in winding_mul_boundary (-2, product winding 1/(4 pi^2)) and csFunctional_gauge_boundary (4 pi i with periodic U and linear A; 2 i with constant A and non-periodic U); derived the exact homotopy variational derivative d/ds W[H_s] = (int div_x J)/(8 pi^2) for jointly C^2 pointwise-invertible homotopies on R x R^3 in any complete normed unital C-algebra with continuous cyclic trace, proved invariance on [0,1]^3 for such homotopies that are period-one on s in [0,1] or constant in s in [0,1] on all six boundary hyperplanes x_i in {0,1}, deduced integer winding k for matrix maps connected to Vk k or VkN N k (N >= 2) by a jointly C^2, pointwise-invertible (det H != 0), period-one homotopy on [0,1], and proved that any C^2 period-one SU(2) map omitting a point of SU(2) has winding 0 (nonzero winding implies surjectivity onto SU(2)).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_159.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 121,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 802,
+  "created_at": "2026-12-26T18:28:58Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "450f29369564472c9be9ce8e0ef1672c35bd64ac067302bdfa0619391fec8ae1",
+    "report_sha256": "f90fe79d124c3f7647d80c5ff327dd359955c45bed233e31a0d1f41bd7b4cde0",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-26T18:11:43Z"
+  }
+}
