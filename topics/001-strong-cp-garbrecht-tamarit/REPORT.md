@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-26T10:07:02Z`
+- **Last Generated:** `2026-12-26T10:24:28Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -31,6 +31,8 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`Ai:2025quf`](https://inspirehep.net/literature/3080491) | [`2511.04216v1`](https://arxiv.org/abs/2511.04216v1) | Reply to "Clearing up the Strong $CP$ problem" | 9 |
 
 ## 3. Literature-to-Lean Traceability Matrix
+
+> **Status-drift note:** 16 item(s) remain `extracted` despite carrying `lean_refs`: `Ai:2020ptm#ASSUMP-02`, `Ai:2020ptm#ASSUMP-04`, `Ai:2020ptm#LIMIT-03`, `Ai:2020ptm#LIMIT-04`, `Ai:2020ptm#LIMIT-06`, `Ai:2020ptm#CLAIM-04`, `Ai:2020ptm#LIMIT-08`, `Ai:2024cnp#LIMIT-05`, `Ai:2024cnp#ASSUMP-09`, `Ai:2024cnp#LIMIT-08` (+6 more). Reassess `formalization_status` in `claims.yaml`.
 
 | ID | Kind | Paper & LaTeX Line | Assumptions & Limits | Lean Code | Status | Signed By |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
