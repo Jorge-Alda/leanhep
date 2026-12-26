@@ -494,7 +494,7 @@ All seven Wave 15 tasks (`T001-146`–`T001-152`, with `T001-146` completed via 
 
 ### Wave 15 maintenance (no task seeded)
 
-- **`ProvenanceRecord` parity:** all six Wave 15 Extension files omit in-file `ProvenanceRecord`s for linked `claims.yaml` declarations (total **26** `ProvenanceRecord`s vs **96** `claims.yaml` links at `74c2a3d`: `T001_147` 5/14, `T001_148` 2/6, `T001_149` 2/19, `T001_150` 6/14, `T001_151` 5/32, `T001_152` 6/11).
+- **`ProvenanceRecord` contract (resolved by Option A):** `claims.yaml` is the single source of truth for full `lean_refs` lists; in-file `ProvenanceRecord`s cover headline declarations only (no 1-to-1 backfill needed for Wave 15's 26 records vs 96 `claims.yaml` links at `74c2a3d`). Updated `skills/lean-formalization/SKILL.md`, `skills/prose-verification/SKILL.md`, `tools/leanhep/prose.py` (`stale_extracted_status` finding), and `tools/leanhep/report.py` (status-drift note above the traceability matrix).
 - **Stale `extracted` statuses with `lean_refs`:** 16 items across `Ai:2020ptm` (7: `#ASSUMP-02`, `#ASSUMP-04`, `#LIMIT-03`, `#LIMIT-04`, `#LIMIT-06`, `#LIMIT-08`, `#CLAIM-04`), `Ai:2024cnp` (6: `#LIMIT-05`, `#ASSUMP-09`, `#LIMIT-08`, `#DEF-02`, `#DEF-03`, `#CLAIM-06`), and `Ai:2024vfa` (3: `#LIMIT-04`, `#EQ-11`, `#CLAIM-02`) remain `extracted` despite carrying 2–47 `lean_refs` each (queued in `T001-153`).
 - **Review disclosures (benign, recorded):** `R001-148` disclosed seeing `T001-148`'s one-line commit message before Stage 1, and `R001-151` disclosed reading parts of `T001-151` before Stage 1; both Stage-1 back-translations came from context-isolated subagents.
 
