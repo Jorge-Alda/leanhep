@@ -689,12 +689,18 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_147.tail_lt_printedBound_iff_forall
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_147.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_147.printedBound_threshold
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.gaussian_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.error_sqrt_scaled
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.error_linear_unbounded
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:29Z"
-    notes: "Let d = Delta n and x_i = kappa Omega_i > 0. For M <= |d| the single-factor bound (|d|+M)^2/x_2 lies between d^2/x_2 and 4 d^2/x_2. Thus d^2/x_2 -> 0 suffices to control the whole window. The linear condition |d|/x_2 -> 0 alone does not ensure this control. For example, take d -> +infinity, x_2 = d^(3/2) and k = 0. The generating function gives I_d(2x_2) <= exp(2x_2 cosh(s) - d s) at s = d/(2x_2). Relative to I_0(2x_2) this gives O(sqrt(x_2) exp(-sqrt(d)/4)) -> 0 by the fixed-order asymptotic and Taylor expansion. For x_1 -> infinity and M/x_1 -> A >= 0, T001-98 proves growth to infinity below the zero Astar of the tail rate and decay to zero above it. At Astar only the logarithmic rate follows from this classification. The strict comparison uses Astar itself, with 3 < Astar < 3.05. T001-93 linear_scaling_iff gives a separate criterion for all fixed shifts m. With X = x_1+x_2 > 0 along a sequence, I_{d+m}(2X)/I_d(2X) -> 1 for every fixed integer m exactly when X -> infinity and |d|/X -> 0. The printed scaling prescription remains extracted. For positive a = x₁ and b = x₂ and fixed finite shifts, a sufficient replacement for the scaling prescription at CPlimits.tex L2069 is \\(M\\to\\infty,\\ a/(M+1)^2\\to0,\\ (|d|+M)^2/b\\to0\\). For fixed a,d one may use M growing more slowly than √b. For a growing to infinity and M/a approaching a positive constant, M > |d| reduces the last condition to M²/b → 0, hence a²/b → 0. For M ≤ |d| use d²/b → 0. At a = 1, d = 0 and a single shift 1 with B = c = 1 the exact ratio minus the flattened ratio has a strictly positive limit as b grows through integers, for every fixed M. For d = 2(n+1)² and b = (n+1)³ the condition b/|d| → ∞ holds, yet I_d(2b)/I₀(2b) → 0 at k = 0. This failure concerns the individual factor. The full ratio can still converge by the addition formula. T001-129. For positive a, b and M → ∞ the window condition (|d|+M)²/b → 0 implies the direct conditions X = a+b → ∞ and |d|/X → 0. The converse fails for d = 2(n+1)², b = (n+1)³ at fixed a. Even there the two truncated quotients converge to one another for any sequence of cutoffs and to the exact quotient for growing cutoffs. The window condition reduces to M²/b → 0 if M > |d| eventually, equivalently a²/b → 0 if also M/a → A > 0. If M ≤ |d| eventually it reduces to d²/b → 0. T001-135. For positive a, b with a+b → ∞ and |d|/(a+b) → 0, the equal-cutoff truncated Bessel quotient tends to 1 for every fixed integer shift exactly when max(a, M) → ∞, for either exterior weight (dropping both a/(M+1)² → 0 and (|d|+M)²/b → 0). At fixed M with a → ∞, both omitted numerator and denominator masses tend to 1 while their quotient still tends to 1; with M = 0 and a → 0, shift 1 gives error −1. For a = 1, b = n+1, M = n and d = (n+1)²+n (where |d|/(a+b) → ∞), R001-135 shows the retained shift-1 quotient tends to 0 while the flattened one tends to 1. T001-147 concerns only the printed tail estimate of L2022-2025 (besselTail x M against printedBound x M, x > 0, M > e x): the estimate holds for all such M iff x^2 - (e-1)x <= 1/12, and otherwise R < T holds exactly from a threshold M0 on. It does not concern the scaling prescription of this item."
+    notes: "Let d = Delta n and x_i = kappa Omega_i > 0. For M <= |d| the single-factor bound (|d|+M)^2/x_2 lies between d^2/x_2 and 4 d^2/x_2. Thus d^2/x_2 -> 0 suffices to control the whole window. The linear condition |d|/x_2 -> 0 alone does not ensure this control. For example, take d -> +infinity, x_2 = d^(3/2) and k = 0. The generating function gives I_d(2x_2) <= exp(2x_2 cosh(s) - d s) at s = d/(2x_2). Relative to I_0(2x_2) this gives O(sqrt(x_2) exp(-sqrt(d)/4)) -> 0 by the fixed-order asymptotic and Taylor expansion. For x_1 -> infinity and M/x_1 -> A >= 0, T001-98 proves growth to infinity below the zero Astar of the tail rate and decay to zero above it. At Astar only the logarithmic rate follows from this classification. The strict comparison uses Astar itself, with 3 < Astar < 3.05. T001-93 linear_scaling_iff gives a separate criterion for all fixed shifts m. With X = x_1+x_2 > 0 along a sequence, I_{d+m}(2X)/I_d(2X) -> 1 for every fixed integer m exactly when X -> infinity and |d|/X -> 0. The printed scaling prescription remains extracted. For positive a = x₁ and b = x₂ and fixed finite shifts, a sufficient replacement for the scaling prescription at CPlimits.tex L2069 is \\(M\\to\\infty,\\ a/(M+1)^2\\to0,\\ (|d|+M)^2/b\\to0\\). For fixed a,d one may use M growing more slowly than √b. For a growing to infinity and M/a approaching a positive constant, M > |d| reduces the last condition to M²/b → 0, hence a²/b → 0. For M ≤ |d| use d²/b → 0. At a = 1, d = 0 and a single shift 1 with B = c = 1 the exact ratio minus the flattened ratio has a strictly positive limit as b grows through integers, for every fixed M. For d = 2(n+1)² and b = (n+1)³ the condition b/|d| → ∞ holds, yet I_d(2b)/I₀(2b) → 0 at k = 0. This failure concerns the individual factor. The full ratio can still converge by the addition formula. T001-129. For positive a, b and M → ∞ the window condition (|d|+M)²/b → 0 implies the direct conditions X = a+b → ∞ and |d|/X → 0. The converse fails for d = 2(n+1)², b = (n+1)³ at fixed a. Even there the two truncated quotients converge to one another for any sequence of cutoffs and to the exact quotient for growing cutoffs. The window condition reduces to M²/b → 0 if M > |d| eventually, equivalently a²/b → 0 if also M/a → A > 0. If M ≤ |d| eventually it reduces to d²/b → 0. T001-135. For positive a, b with a+b → ∞ and |d|/(a+b) → 0, the equal-cutoff truncated Bessel quotient tends to 1 for every fixed integer shift exactly when max(a, M) → ∞, for either exterior weight (dropping both a/(M+1)² → 0 and (|d|+M)²/b → 0). At fixed M with a → ∞, both omitted numerator and denominator masses tend to 1 while their quotient still tends to 1; with M = 0 and a → 0, shift 1 gives error −1. For a = 1, b = n+1, M = n and d = (n+1)²+n (where |d|/(a+b) → ∞), R001-135 shows the retained shift-1 quotient tends to 0 while the flattened one tends to 1. T001-147 concerns only the printed tail estimate of L2022-2025 (besselTail x M against printedBound x M, x > 0, M > e x): the estimate holds for all such M iff x^2 - (e-1)x <= 1/12, and otherwise R < T holds exactly from a threshold M0 on. It does not concern the scaling prescription of this item. T001-154 tests a single Bessel factor as its positive argument y tends to infinity. For integer n(y) with n(y)^2/y tending to s, the ratio to order zero tends to exp(-s/2). At n = floor(c sqrt(y)) for nonzero real c, multiplying the absolute order-K error by y^(K+1) gives divergence to infinity. At n = floor(c y) with c nonzero and K positive, even the absolute error diverges. The full window prescription remains extracted."
   - id: "Ai:2020ptm#LIMIT-05"
     kind: validity_limit
     title: Global topological susceptibility vs. IR-regulated finite-subvolume susceptibility
@@ -2180,6 +2186,44 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_147.printedBound_lt_tail_succ
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_147.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_147.printedBound_threshold
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.ray_strict
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.ray_tests
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.ray_crossing
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.below
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.above
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.threshold_exists
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.threshold_bounds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.threshold_large
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.boundary_root
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.threshold_near_root
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.equality_before_threshold
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.rPoly_top
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.gaussian_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.error_sqrt
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.remainder_ne
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.error_sqrt_scaled
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.error_linear
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.error_linear_unbounded
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_154.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_154.error_zero
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
@@ -2217,8 +2261,27 @@ items:
       whereas at (10,30) one has R < T. T001-147 proves that T < R for every such
       M iff x² − (e−1)x ≤ 1/12. Strict failure R < T persists from M to M+1.
       If x² − (e−1)x > 1/12 there is M₀ > e x such that R < T exactly for M ≥ M₀
-      among admissible M. This gives neither a closed form for M₀ nor a single
-      crossing at fixed ratio M/x = A > e.
+      among admissible M.
+
+      T001-154 proves that at fixed A = M/x > e, T/R increases strictly from
+      below 1 to above 1 as positive integer M grows. Equality can occur only
+      at the predecessor of the first strict reversal. For x > 0 on this ray,
+      x ≤ e − 1 suffices for T < R and x + 1 ≥ 6/(1 − e/A) suffices for R < T.
+      At fixed M = 30 there are equality points in both (1,10) and (10,11).
+      Each occurs before the strict failure threshold at that x.
+
+      For fixed x > 0 with P = x² − (e−1)x − 1/12 > 0, T001-154 gives
+      e x/P < M₀ ≤ ceil((e x (1+x²+x) + 1)/P). For x ≥ 15 one has
+      e x < M₀ < e x + 31. For the unique positive zero r of P and r < x ≤ 2,
+      1/2 < M₀(x−r) < 45, where the middle expression is a product.
+
+      T001-154 also proves that the coefficient of y^(−k) in the ratio has
+      degree k in n² and leading coefficient (−1/2)^k/k!. For real c ≠ 0 and
+      n = floor(c√y), the ratio tends to exp(−c²/2). The error after truncation
+      at order K tends to the nonzero remainder of the degree-K exponential
+      Taylor polynomial at −c²/2. For n = floor(c y) the signed error divided
+      by y^K tends to −(−c²/2)^K/K!, including −1 at K = 0. For n = 0 the
+      error vanishes at every positive argument.
   - id: "Ai:2020ptm#EQ-17"
     kind: equation
     title: Finite-volume fixed-sector error bound and cluster-factorized expectation value
