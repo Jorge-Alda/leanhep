@@ -1,0 +1,35 @@
+{
+  "id": "20261226T132303Z_philip-soerensen-physics_R001-153_d772d1",
+  "task_id": "R001-153",
+  "reviewed_task_id": "T001-153",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-153] I reviewed all 16 status decisions in T001-153 and found a scope error in the notes. For Ai:2024cnp LIMIT-05 the model assumes an overlap law. The criterion for integer charge to have probability tending to one is a theorem. In two dimensions, unit width and intensity 1/l give probability exp(−8) for every side length l ≥ 1.\n\nI corrected the distinction between hypotheses and conclusions in the regulator, boundary, response, angular and winding examples. I made the zero reference mean, the two susceptibility normalizations and the signed cell offset explicit in the summaries. The 10 hypothesis, 4 partial and 2 extracted statuses stand. The linked models do not establish the full field-theory statements.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-153.yaml"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 805,
+  "created_at": "2026-12-26T13:23:03Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "98c7f1b6b4a03357bc3488e284e1315be7e13522aeef2be8207686d95130b3e6",
+    "report_sha256": "4fce41a2716cb04cdc73bd41a0135396657f9f484501429331880d037221fffa",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 2,
+    "attested_at": "2026-12-26T13:18:14Z"
+  }
+}

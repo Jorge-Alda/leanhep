@@ -385,7 +385,7 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:50:29Z"
-    notes: "T001-114 shows the determinant on the identity component of U(2) takes every circle value. Under a surjective additive winding map n to the integers, the phase characters trivial on ker n are exactly z^n for a unique circle value z. They give the T001-38 multiplier exp(i n θ) for θ = arg z. Given W(gx) = W(x) + n(g), removing exp(i θ W) converts this transformation law to invariance. A continuous winding into discrete integers vanishes on the identity component, so the component alone cannot detect these characters. For n ≥ 2 the complex matrix groups SU(n) and U(n) are path connected. The determinant already takes the value −1 on the identity component of U(n). Given a continuous homomorphism to discrete integers with a nonzero value, T001-121 constructs a nontrivial continuous circle character that is trivial on the identity component. These are statements about the specified groups. The paper’s field-theory gauge group and its admissible paths would require a separate construction. T001-124 treats full products with the product topology. Continuous characters of U(n) products for n ≥ 2 and of discrete S₃ products have unique finitely supported integer exponents and Boolean sign choices respectively. For infinite domains, a nontrivial character of the factor gives a discontinuous product character trivial on every single site. The converse to commutator density as a sufficient condition fails for a Hausdorff abelian sign group. The discrete equivalence is unconditional. The compact and locally compact reductions explicitly use point separation for Hausdorff locally compact abelian groups. See reports/T001-124.md. Status encoded_as_hypothesis reflects that identity-component and winding-kernel invariance (connectedComponent 1, ker n, continuous characters) are explicitly encoded for matrix and topological groups in T001-114, T001-121, and T001-124, while the field-theory gauge group and admissible differentiable paths remain outside."
+    notes: "T001-114 shows the determinant on the identity component of U(2) takes every circle value. Under a surjective additive winding map n to the integers, the phase characters trivial on ker n are exactly z^n for a unique circle value z. They give the T001-38 multiplier exp(i n θ) for θ = arg z. Given W(gx) = W(x) + n(g), removing exp(i θ W) converts this transformation law to invariance. A continuous winding into discrete integers vanishes on the identity component, so the component alone cannot detect these characters. For n ≥ 2 the complex matrix groups SU(n) and U(n) are path connected. The determinant already takes the value −1 on the identity component of U(n). Given a continuous homomorphism to discrete integers with a nonzero value, T001-121 constructs a nontrivial continuous circle character that is trivial on the identity component. These are statements about the specified groups. The paper’s field-theory gauge group and its admissible paths would require a separate construction. T001-124 treats full products with the product topology. Continuous characters of U(n) products for n ≥ 2 and of discrete S₃ products have unique finitely supported integer exponents and Boolean sign choices respectively. For infinite domains, a nontrivial character of the factor gives a discontinuous product character trivial on every single site. The converse to commutator density as a sufficient condition fails for a Hausdorff abelian sign group. The discrete equivalence is unconditional. The compact and locally compact reductions explicitly use point separation for Hausdorff locally compact abelian groups. See reports/T001-124.md. The hypothesis status covers the winding model. T001-114 assumes an additive winding map and, in factor_iff, surjectivity. Triviality on its kernel is equivalent to factorization as z^n. Given a continuous additive map to ℤ with a nonzero value, T001-121 constructs a nontrivial continuous character trivial on the identity component. This construction does not impose that invariance on arbitrary characters or derive it for the field-theory wave functional."
   - id: "Ai:2024vfa#LIMIT-05"
     kind: validity_limit
     title: Boundary condition on the Gauss generator
@@ -762,7 +762,7 @@ items:
       =&2\pi\delta(\theta^{(i)}-\theta^{(j)}) \delta_{ab}\,,
       \label{prod:nonnormalizable}
       \end{align}
-    mathematical_summary: The integer sum of relative phases produces a periodic delta distribution, written as 2π δ(θ⁽ⁱ⁾ − θ⁽ʲ⁾) δ_ab on one angular period.
+    mathematical_summary: Write d = θ⁽ⁱ⁾ − θ⁽ʲ⁾. For 0 ≤ W < 1 the sector phase is exp(−i d (W + ν)), ν ∈ ℤ. Summing exp(−i d ν) gives the periodic delta comb with weight 2π in the distributional sense. On one angular period the remaining phase equals one on the diagonal, where orthonormality gives 2π δ(d) δ_ab.
     assumptions:
       - "Ai:2024vfa#ASSUMP-08"
     validity_limits:
@@ -797,8 +797,8 @@ items:
       Fourier/Bloch-Floquet Parseval orthogonality over one angular period [0, 2π), and T001-89
       (zakUnitary) establishes, for L > 0, the unitary Zak decomposition of L²(ℝ) over repeated
       cells x + nL (n ∈ ℤ). Status partially_proved reflects these discrete, cyclic, and
-      L²-smeared 1D analogues, while the continuum functional integral and pointwise periodic
-      delta distribution δ(θ⁽ⁱ⁾ − θ⁽ʲ⁾) remain outside.
+      L²-smeared 1D analogues. The continuum functional integral and the distributional
+      identity for the periodic delta remain outside the linked results.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
