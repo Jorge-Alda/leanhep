@@ -33,9 +33,10 @@ and instanton-weight model on `S¹ = ℝ / (2 π ℤ)` (matching to QCD stays ou
      (`tendsto_ZPer_div_eig0`), `ZFix β γ Δ T / (rotorEig β γ 0)^T → 1` for every `Δ : ℝ`
      (`tendsto_ZFix_div_eig0`), and `ZOpen β γ c T / (rotorEig β γ 0)^T → c 0` for summable `c`
      (`tendsto_ZOpen_div_eig0`). When the ground overlap vanishes (`c 0 = 0`) and `0 < γ < π`,
-     proves the subleading mode `n = 1` dominates: `ZOpen β γ c T / (rotorEig β γ 1)^T → c 1`
-     (`tendsto_ZOpen_subleading_of_vanishing_ground`), with strictly smaller eigenvalue
-     `rotorEig β γ 1 < rotorEig β γ 0` (`rotorEig_one_lt_zero_of_lt_pi`). At `γ = 0`, any
+     the limit at the next scale is `ZOpen β γ c T / (rotorEig β γ 1)^T → c 1`
+     (`tendsto_ZOpen_subleading_of_vanishing_ground`). Mode `1` gives the leading term when
+     `c 1 ≠ 0`. Its eigenvalue satisfies `rotorEig β γ 1 < rotorEig β γ 0`
+     (`rotorEig_one_lt_zero_of_lt_pi`). At `γ = 0`, any
      antisymmetric overlap (`c (-n) = -c n`) gives `ZOpen β 0 c T = 0` identically for `β > 0, T ≥ 1`
      (`ZOpen_eq_zero_of_antisym_at_zero`; the Lean signature omits `β > 0, T ≥ 1` because degenerate
      inputs also evaluate to `0` by pairwise cancellation / Lean's totalized `tsum` defaults).
@@ -43,9 +44,10 @@ and instanton-weight model on `S¹ = ℝ / (2 π ℤ)` (matching to QCD stays ou
      degenerate (`rotorEig β π 1 = rotorEig β π 0`). Proves `ZPer β π T / (rotorEig β π 0)^T → 2`
      (`tendsto_ZPer_div_eig0_pi`), `ZOpen β π c T / (rotorEig β π 0)^T → c 0 + c 1` for summable `c`
      (`tendsto_ZOpen_div_eig0_pi`), and `ZFix β π Δ T / (rotorEig β π 0)^T → 1 + exp(i Δ)`
-     (`tendsto_ZFix_div_eig0_pi`). When `c 0 + c 1 = 0` in open BC, the subleading pair `{-1, 2}`
-     governs: `ZOpen β π c T / (rotorEig β π (-1))^T → c (-1) + c 2`
-     (`tendsto_ZOpen_subleading_pi`). When `Δ = π` in fixed BC at `γ = π`, EVERY level pair
+     (`tendsto_ZFix_div_eig0_pi`). When `c 0 + c 1 = 0` in open BC,
+     `ZOpen β π c T / (rotorEig β π (-1))^T → c (-1) + c 2` (`tendsto_ZOpen_subleading_pi`).
+     The pair `{-1, 2}` gives the leading term when its combined overlap `c (-1) + c 2` is nonzero.
+     When `Δ = π` in fixed BC at `γ = π`, EVERY level pair
      cancels and `ZFix β π π T = 0` identically for `β > 0, T ≥ 1` (`ZFix_eq_zero_at_pi_pi`; the
      Lean signature holds for all `β : ℝ, T : ℕ` by pairwise cancellation / totalized `tsum` defaults).
 
@@ -719,8 +721,8 @@ theorem tendsto_ZOpen_div_eig0 {β : ℝ} (hβ : 0 < β) {γ : ℝ} (hlo : -Real
   simpa using h0.add_const (c 0)
 
 /-- **Open BC with vanishing ground overlap (`c 0 = 0`, `β > 0`, `0 < γ < π`, summable `c`):**
-the subleading mode `n = 1` dominates (`ZOpen β γ c T / (rotorEig β γ 1)^T → c 1`), giving a
-strictly steeper decay rate whenever `c 1 ≠ 0` (since `rotorEig β γ 1 < rotorEig β γ 0`). -/
+normalizing by `(rotorEig β γ 1)^T` gives the limit `c 1`. If `c 1 ≠ 0`, mode `1` gives the
+leading term of the open amplitude. -/
 theorem tendsto_ZOpen_subleading_of_vanishing_ground {β : ℝ} (hβ : 0 < β) {γ : ℝ}
     (hlo : 0 < γ) (hhi : γ < Real.pi) {c : ℤ → ℂ} (hc : Summable (fun n : ℤ => ‖c n‖))
     (hc0 : c 0 = 0) :
@@ -873,8 +875,8 @@ theorem tendsto_ZOpen_div_eig0_pi {β : ℝ} (hβ : 0 < β) {c : ℤ → ℂ}
   simpa using h0.add_const (c 0 + c 1)
 
 /-- **Open BC at degenerate `γ = π` with vanishing ground-pair overlap (`c 0 + c 1 = 0`, `β > 0`,
-summable `c`):** the subleading degenerate pair `{-1, 2}` dominates,
-`ZOpen β π c T / (rotorEig β π (-1))^T → c (-1) + c 2` as `T → ∞`. -/
+summable `c`):** normalizing by `(rotorEig β π (-1))^T` gives the limit `c (-1) + c 2`.
+The pair `{-1, 2}` gives the leading term if `c (-1) + c 2 ≠ 0`. -/
 theorem tendsto_ZOpen_subleading_pi {β : ℝ} (hβ : 0 < β) {c : ℤ → ℂ}
     (hc : Summable (fun n : ℤ => ‖c n‖)) (hc01 : c 0 + c 1 = 0) :
     Tendsto (fun T : ℕ => ZOpen β Real.pi c T / ((rotorEig β Real.pi (-1)) ^ T : ℂ))
