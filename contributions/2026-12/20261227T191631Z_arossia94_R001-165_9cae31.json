@@ -1,0 +1,36 @@
+{
+  "id": "20261227T191631Z_arossia94_R001-165_9cae31",
+  "task_id": "R001-165",
+  "reviewed_task_id": "T001-165",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-165] The overview and theorem comment in T001-165 call the normalized Dirichlet-root shift O(1/P2). For one window plaquette, β = 1, N = 1, γ = 2π/3 and exponential source c(0) = 1, the normalized expectation at κ = 0 minus its value at κ = -1 tends to exp(1/2) i √3/π as the exterior grows. The inverse-volume expansion is for the sector sums after their common Gaussian factor is removed. Taking their ratio leaves a finite shift.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-165.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_165.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 889,
+  "created_at": "2026-12-27T19:16:31Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "7a66331a2ea68ed9775b182b44b3a7c74f101bd6de1837bdfc210a191e19132b",
+    "report_sha256": "6a23ea09fa2fcd1a5b5580deb13352a9e143752082749f2c9d334facd0d22838",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T19:14:11Z"
+  }
+}
