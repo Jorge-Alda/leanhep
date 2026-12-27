@@ -138,11 +138,19 @@ and `Ai:2020ptm#EQ-17` (`CPlimits.tex` L2050–2079):
      denominator zeros in open-boundary Model B absent in Gaussian Model A.
    - **Dependence on 2D abelian factorization:** introduces a linear interface-coupling deformation
      `coupledSectorInt P1 P2 β κ q F` replacing `gExt P2 β (q - Q1)` by
-     `gExt P2 β (q - (1 + κ) Q1)` (`κ : ℝ`). Proves (`coupled_interface_factorization_comparison`)
-     that fixed-`q` collapse and away-from-Dirichlet-zero Order-2 collapse survive for all `κ : ℝ`,
-     whereas at every Dirichlet zero in `(0, 2 π)` (`N ≥ 1, 1 ≤ k ≤ 2 N`) the `O(1/P2)` anomaly is
-     scaled by `(1 + κ)`, showing that the bare-`Q1` anomaly formula (`κ = 0`) strictly depends on
-     2D abelian plaquette independence.
+     `gExt P2 β (q - (1 + κ) Q1)` (`κ : ℝ`). Proves (`coupled_interface_factorization_comparison`,
+     for `1 ≤ P1, β > 0, κ : ℝ, c : Fin P1 → ℂ` and `expObs c`, writing `T(c) = cSqSum c` and
+     `S(c) = cSum c`) that fixed-`q` collapse and away-from-Dirichlet-zero Order-2 collapse survive
+     for all `κ : ℝ`, whereas at every Dirichlet zero `γ = 2 π k / (2 N + 1)` in `(0, 2 π)`
+     (`N ≥ 1, 1 ≤ k ≤ 2 N`), where both the numerator and denominator sector sums (after dividing
+     out the common `q = 0` Gaussian factor) vanish at leading `O(1)` order and are `O(1/P2)` (with
+     the denominator surviving at nonzero `1/Pη` order, `Pη = P2 + (1 + κ)² P1`, while the
+     numerator's `1/Pη` coefficient vanishes iff `1 + (1 + κ) * I * S(c) / (π β) * tan(γ / 2) = 0`),
+     their normalized ratio `ECoupledTrunc` converges to a finite `O(1)` limit whose Dirichlet-zero
+     shift `exp(T(c)/(2β)) * ((1 + κ) * I * S(c) / (π β) * tan(γ / 2))` scales linearly with
+     `(1 + κ)` (nonzero whenever `(1 + κ) * S(c) ≠ 0`, and vanishing at the decoupled value
+     `κ = -1`), showing that the bare-`Q1` (`κ = 0`) Dirichlet-zero shift depends on 2D abelian
+     plaquette independence.
 
 Signed by @Jorge-Alda | model: gemini-4-neon | effort: high.
 -/
@@ -2184,7 +2192,8 @@ theorem window_order_of_limits_noncommute_pi_div_two {P1 : ℕ} (hP1 : 1 ≤ P1)
         -(P1 : ℝ) / (8 * Real.pi ^ 2 * β) - (P1 : ℝ) * Real.pi / (8 * Real.pi ^ 2 * β) := by ring
     linarith
 
-/-- `O(1/P)` expansion of `P * ZWindowTrunc / g_0` at a Dirichlet zero `D_N(γ) = 0` (`1 ≤ P1, β > 0`). -/
+/-- Leading `1/P` coefficient of `ZWindowTrunc / g_0` (as the `P2 → ∞` limit of
+`P * ZWindowTrunc / g_0`, where `P = P1 + P2`) at a Dirichlet zero `D_N(γ) = 0` (`1 ≤ P1, β > 0`). -/
 lemma tendsto_P_mul_ZWindowTrunc_at_root {P1 N : ℕ} (hP1 : 1 ≤ P1) {β γ : ℝ} (hβ : 0 < β)
     (hD : dirichletKernel N γ = 0) (c : Fin P1 → ℂ) :
     Tendsto (fun P2 : ℕ => ((P1 + P2 : ℕ) : ℂ) *
@@ -4909,10 +4918,16 @@ theorem coupledSectorInt_expObs {P1 P2 : ℕ} (hP1 : 1 ≤ P1) (hP2 : 1 ≤ P2) 
 under the interface-coupling deformation `gExt P2 β (q - (1 + κ) Q_1)`:
 1. Fixed-`q` collapse to `windowOpenExp P1 β 0 (expObs c)` SURVIVES for all `κ : ℝ`;
 2. Away-from-Dirichlet-zero Order-2 collapse (`D_N(γ) ≠ 0`) SURVIVES for all `κ : ℝ`;
-3. At every Dirichlet zero in `(0, 2 π)` (`γ = 2 π k / (2 N + 1)`, `N ≥ 1, 1 ≤ k ≤ 2 N`), the
-   `O(1/P2)` anomaly is explicitly rescaled by `(1 + κ)`:
-   `ECoupledTrunc → exp(T(c)/(2β)) * (1 + (1 + κ) * I * S(c) / (π β) * tan(γ / 2))`,
-   proving that the bare-`Q_1` anomaly formula (`κ = 0`) depends strictly on 2D abelian plaquette independence. -/
+3. At every Dirichlet zero in `(0, 2 π)` (`γ = 2 π k / (2 N + 1)`, `N ≥ 1, 1 ≤ k ≤ 2 N`), both
+   the numerator and denominator sector sums (after dividing out the common `q = 0` Gaussian
+   prefactor) vanish at leading `O(1)` order and are `O(1/Pη) = O(1/P2)`
+   (`Pη = P2 + (1 + κ)² P1`), with the denominator surviving at nonzero `1/Pη` order
+   (`-(2 π² β) * dirichletMom2 N γ ≠ 0`) while the numerator's `1/Pη` coefficient vanishes iff
+   `1 + (1 + κ) * I * S(c) / (π β) * tan(γ / 2) = 0`; taking their ratio leaves a finite `O(1)`
+   normalized-ratio limit whose Dirichlet-zero shift scales linearly with `(1 + κ)`:
+   `ECoupledTrunc → exp(T(c)/(2β)) * (1 + (1 + κ) * I * S(c) / (π β) * tan(γ / 2))`
+   (nonzero relative to the `κ = -1` decoupled limit whenever `(1 + κ) * S(c) ≠ 0`),
+   showing that the bare-`Q_1` (`κ = 0`) Dirichlet-zero shift depends on 2D abelian plaquette independence. -/
 theorem coupled_interface_factorization_comparison {P1 : ℕ} (hP1 : 1 ≤ P1) {β : ℝ} (hβ : 0 < β)
     (κ : ℝ) (c : Fin P1 → ℂ) :
     (∀ q : ℤ, Tendsto (fun P2 : ℕ => E_coupledFixedQ P1 P2 β κ q (expObs c)) atTop
