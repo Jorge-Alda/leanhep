@@ -1,0 +1,36 @@
+review_task_id: R001-168
+reviewed_task_id: T001-168
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  On Q=[0,1]³ let Dᶜᵢu=∂ᵢu+c[Aᵢ,u], LᶜH=ΣᵢDᶜᵢHᵢ, W=∫Σᵢτ(HᵢDᶜᵢu), V=∫τ((LᶜH)u), B the sum of upper minus lower face integrals of τ(Hᵢu). In a normed complex algebra with cyclic continuous complex-linear τ, the product rule at differentiability points cancels both commutators. Continuous A and C¹ u,H give continuous Dᶜᵢu and W=B−V, including matrix trace in every dimension. Paired face products with equal traces, joint unit periodicity or zero boundary u kill B. Constant boundary k only replaces u by k in B. Face identities alone need no regularity.
+
+  For a complete algebra, C² A and arbitrary complex s,t, put Fᵗⱼₖ=∂ⱼAₖ−∂ₖAⱼ+t[Aⱼ,Aₖ] and Cᵗ=(Fᵗ₁₂,Fᵗ₂₀,Fᵗ₀₁). Pointwise Σcyc DˢᵢFᵗⱼₖ=(s−t)Σcyc[Aᵢ,F⁰ⱼₖ]. Equal coefficients cancel, including both ±i matrix choices. Opposite signs give factor 2s. Smooth A=(P,0,x₁Y) at zero gives (s−t)[P,Y] for cycle 012. Pauli P=Z,Y=X give entry 01 equal to 2(s−t), nonzero iff s≠t. Commuting examples can vanish. Cᶜ is C¹ and Lᶜ(−E+κCᶜ)=−LᶜE for C¹ E and constant κ.
+
+  The open cube has closure Q. Continuous K traceless Hermitian on Q vanishes there iff ∫φ tr(TK)=0 for all traceless Hermitian T and smooth real compactly supported φ with closed support in the open cube. Under the first regularity conditions W(H,φT) is minus this integral for K=LᶜH, even for arbitrary T, and the equivalence uses the stated restrictions on K. Dimensions 0,1 degenerate. Despite LᶜH=0, A=0,H=(Z,0,0),u=x₀Z give W=2. At c=−i, A=(0,X,0), H=(−2x₀Z,Y,0), u=Z with Pauli X,Y,Z are traceless Hermitian with smooth H, LᶜH=0 and B=W=−4,V=0.
+
+  G(t)=cos(t)1+i sin(t)Z is a spatially constant SU(2) path, identity at zero but different at π/2, derivative iZ at zero. G(−t)⁻¹MG(−t) has derivative −i[M,Z] there. Joint continuity of integrand and pointwise time derivative permits differentiation under the integral at zero, including C¹ densities ρ(x,A+tH) for continuous fields and H=Dᶜu in the first regime. For continuous scalar A,g,h, index-match indicator δ, M(t)=∫g(A+tδh), Pψ=−iψ′(0)+vψ(0), differentiability at zero gives M(0)Pψ−P(Mψ)=iδψ(0)∫gh via Dirac evaluation. For real g≠0 and J=gP, W(P,u)/g=W(J,u)/g² without regularity. Undefined derivatives and nonintegrable integrals default to zero, relevant to unrestricted scaling and face identities.
+stage1_sha256: c2b027b5ec669d51493784dc66fa3446525ff9a719d7f16777747bf018cac956
+stage1_locked_at: "2026-12-27T17:06:55Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-27T17:06:56Z"
+edge_cases_tested: I checked commuting fields, the affine Pauli residual’s (0,1) entry 2(s−t) at the origin, both matched signs, periodic and zero boundary data, and the nonperiodic constant-smearing example. The Lean witness uses one field for the interior and boundary tests, then sets Π = J/2. With real g ≠ 0 and gΠ = J, the L605 and L606 pairings agree exactly for g² = 1 or zero J pairing. Substituting g for the grid angle in 2g/g² flagged only g = 0, excluded by the lemma. The rotation angle π/2 has a fixed nonzero denominator. Traceless tests miss scalar matrices, so I checked the traceless Hermitian hypothesis and continuity up to the boundary. I checked the index delta, the sign of i and the differentiability at zero required by the line commutator. No cutoff limit or operator domain is asserted.
+summary: |-
+  I certify T001-168 within its classical and test-function scope. The four registry entries remain partially proved. The same divergence-free field gives zero against every smooth interior bump and −4 against the constant Pauli test. With g = 2 and gΠ = J, the printed prefactor gives −1 instead. The original Lean normalization lemma accounts for this difference. I clarified the registry summary and supplied a one-line correction for torus.tex L605 that preserves L300 and L606–608. The pinned paper is unchanged.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_168.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_168.interior_and_boundary
+  - LeanHEP.Topics.StrongCP.Audits.R001_168.charge_at_two
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-27T17:26:41Z"
