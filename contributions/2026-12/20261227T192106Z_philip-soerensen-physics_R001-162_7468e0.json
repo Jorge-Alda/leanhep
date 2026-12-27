@@ -1,0 +1,36 @@
+{
+  "id": "20261227T192106Z_philip-soerensen-physics_R001-162_7468e0",
+  "task_id": "R001-162",
+  "reviewed_task_id": "T001-162",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-162] I certify T001-162 within its stated scope. At ρ = 1 and x = e₀ the printed left spinor has squared Frobenius norm 1/(4π²). In the barred background its Dirac image vanishes for c = −1 and is nonzero for c = +1. The source matrices give γ₁ᴱγ₂ᴱγ₃ᴱγ₄ᴱ = −γ⁵. The audit includes replacement LaTeX for CPlimits.tex line 542 in a working copy of 2001.07152v5.\n\nIn the three-dimensional model at ω = m = 1 and α = π/2 the inverse acts by +i on the left zero mode. At m = 0 the totalized pole is zero and the operator is singular. The inverse estimate assumes a finite-dimensional model with a one-dimensional chiral kernel. Both literature entries remain partially proved.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-162.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_162.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 882,
+  "created_at": "2026-12-27T19:21:06Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "45dae0f3a61aef1f912a1cea2a69ea50157d119b1f87a4acc8b3200cf6441c2a",
+    "report_sha256": "d43f9499388d765179d53b1a7859f0c56c271d5c33cf14f58816168245557549",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 4,
+    "attested_at": "2026-12-27T19:14:48Z"
+  }
+}
