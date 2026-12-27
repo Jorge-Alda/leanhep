@@ -1,0 +1,36 @@
+{
+  "id": "20261227T233010Z_philip-soerensen-physics_R-F001-165_4464a6",
+  "task_id": "R-F001-165",
+  "reviewed_task_id": "F001-165",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-165] F001-165 correctly distinguishes the inverse-volume terms in the two sector sums after removal of their common Gaussian factor from the finite limit of their ratio. At P₁ = β = N = 1 and γ = 2π/3, the Lean witness fixes c(0) = iπ/√3. As P₂ grows, the normalized expectation tends to −κ exp(cSqSum c / 2) for every fixed real κ. At κ = 0 the scaled numerator tends to zero while the first-order denominator coefficient is nonzero.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-165.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R_F001_165.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 5,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 909,
+  "created_at": "2026-12-27T23:30:10Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "89caf7a1f24b862b472e983f02556ddd654f1fe2a10236885142acd42d37378d",
+    "report_sha256": "33924572dc1712391d9a8cf4bfcbc7a81390f65bf5d12787459c66fa32c4e20d",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T23:12:52Z"
+  }
+}
