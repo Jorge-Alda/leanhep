@@ -1,0 +1,34 @@
+{
+  "id": "20261227T220546Z_Jorge-Alda_T001-176_84d332",
+  "task_id": "T001-176",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized free massive Dirac Fourier modes on the 4-torus T^4 under a rotated time contour (T001-176, Ai:2020ptm#EQ-21, #EQ-23, #EQ-25, #EQ-26, #EQ-36): proved Euclidean symbol normality, exact eigenvalue multiplicities, complete orthonormal L^2(T^4; C^4) eigenbasis, and bounded inverse of exact norm 1/sqrt(m_R^2+m_I^2) for m_R^2+m_I^2 > 0; proved oblique spectral projectors for v in (0, pi/2] when (p, m_I) != (0, 0) (scalar at (0, 0), hence zero Jordan blocks), Minkowski v = 0 non-diagonalizability on p_0^2 - ||p_vec||^2 = m_I^2 (p != 0), L^2 operator-norm convergence and pointwise l^1-Fourier absolute summability (for v in (0, pi/2], m_R^2+m_I^2 > 0), 4D Frobenius-squared divergence (for all v, m_R, m_I), discrete-Z^4 on-shell blowup and v = 0 off-shell inverse unboundedness; proved distributional equivalence of v -> 0+ (resp. v -> 0-) with Feynman +i*eps (resp. anti-Feynman -i*eps) via Sokhotski-Plemelj for C_c^1(R) tests at omega > 0, non-integrability at omega = 0 whenever phi is continuous at 0 with phi(0) != 0, and CPlimits.tex L2458 missing-alpha typo; and proved the Dirac-adjoint defect gamma^0 L_v - L_v^dag gamma^0 = 2i sin(v) p_0 I_4 plus all four v = 0 Dirac-norm regimes refuting the blanket bar(f_i) f_i = 0 claim at CPlimits.tex L2468.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_176.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 109,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 848,
+  "created_at": "2026-12-27T22:05:46Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "f551a857881db9df6ad8bc65bb4d323d8541a81fba51632620bc2460de003269",
+    "report_sha256": "fb947de55bc314f3e155cb9232dcaa5181ea0032f9f220b96eaf039ea1507c67",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 3,
+    "attested_at": "2026-12-27T22:04:41Z"
+  }
+}
