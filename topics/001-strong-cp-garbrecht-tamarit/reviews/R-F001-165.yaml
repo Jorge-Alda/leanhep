@@ -1,0 +1,41 @@
+review_task_id: R-F001-165
+reviewed_task_id: F001-165
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Let p=P₁, r=P₂, P=p+r. In the Gaussian formulas β>0, p≥1 and r≥1 for finite two-block identities. Unless specified, limits send r to infinity with p and all other data fixed. The definitions use total division, integration and infinite summation, which alone give no nonvanishing or convergence guarantee.
+
+  1–26. Put X=Σxⱼ/(2π), E=exp(Σcⱼxⱼ), S=Σcⱼ, Q=Σcⱼ² without conjugation and L=exp(Q/(2β)). B_M(u)=(2πβ)^(-(M-1)/2) exp(-2π²βu²/M)/√M is positive for M≥1 and admits a Gaussian Fourier integral. Integrate against ∏exp(-βxⱼ²/2)dxⱼ/(2π) with weight exp(iγX) or B_r(q-X), q integral. On E the respective normalized integrals are L exp(iγS/(2πβ)) and L exp(2πqS/P-S²/(2βP)). Their denominators are (2πβ)^(-p/2)exp(-pγ²/(8π²β)) and B_P(q). The latter ratio tends to L at fixed q, also for fixed finite affine coefficients. For ik on A≤p entries, zero elsewhere, and for its ±k average the limit is exp(-Ak²/(2β)). For exp(iλX) it is exp(-pλ²/(8π²β)). Inserting exp(iα(q-X)) before normalization yields the first limit formula at -α with nonzero denominator. A cosine insertion vanishes exactly when cos(pαq/P)=0. For a separate positive continuous even 2π-periodic weight assumed as data, the compact constrained product vanishes iff P≤2|q| for P≥1.
+
+  27–51. Sum the second integrals against exp(iγq) over |q|≤N or all integers. The full summable series for E equals L Σgₙ^P exp(-iSdₙ/β), dₙ=n-γ/(2π), gₙ=exp(-dₙ²/(2β))/√(2πβ), with denominator Z=Σgₙ^P. At fixed p,r the normalized truncation tends to that full ratio as N grows. The full ratio is 2π-periodic. A positive linear gap off a finite set controls exponentially bounded tails. Keeping n=0 for |γ|<π yields L exp(iγS/(2πβ)) as r grows, while keeping 0,1 at π yields L cos(S/(2β)). In contrast, with N fixed, D=Σ_{|q|≤N} exp(iγq)≠0 yields L. At π/2 this holds for all N and differs from the full limits for A=k=1 and for λ=1. When D=0 a first-order expansion uses the first and second weighted q moments. At γ=2πk/(2N+1), N≥1, 1≤k≤2N, t=tan(γ/2), the limit is L(1+iSt/(πβ)). The ±k observable average cancels the correction. At 2π/3 the 3j and 3j+1 cutoffs give L and L(1+iS√3/(πβ)). If S≠0 no sequence of these inner limits converges.
+
+  52–80. Real first derivatives on affine coefficient lines at fixed q tend to the derivative of L. For exp(JX) with real J, write C=p/(4π²β). At J=0 the fixed-q second derivative tends to C. Gaussian moment estimates support full-sum derivatives, whose first two limits are iCγ and C-C²γ² inside. At π the first vanishes at every positive r and the second tends to C-C²π². At J=2π²β(2j+1)/p the full numerator at π and the limiting expression vanish. The angular derivative of -log Z/P tends to γ/(4π²β) inside and vanishes at π for finite P≥1. The wrapped quadratic has opposite one-sided slopes there. The wrapped unit exponential has limits exp(-1/β) and 1, each distinct from the average. Truncated J derivatives are moment quotients with total division. Their limits are 0,C for D≠0 and 2iCt,C at the stated roots, where the second minus the squared first tends to C+4C²t². The characteristic insertion at λ=1/(2Ct) has zero limiting ratio. At 2π/3 the second derivative has the same limit for all N despite nonconvergence of inner limits for real J≠0. The root limit of the truncated angular derivative divided by its denominator and by P is -t/(2π²β).
+
+  81–88. An independent second factor cancels. Agreement with the full limit in the interior fails for the single unit coefficient i at π and 2π. For K(v)=∫_{-π}^π exp(β cos φ) cos(vφ)dφ/(2π), v=γ/(2π), the product quotients reduce to powers of K(v+k)/K(v) and K(v+μ)/K(v) under K(v)≠0. K is positive for |v|≤1/2 for all real β, with some zero above 1/2 for β≥0. Replacing X by ηX, η=1+κ, inside B_r changes the effective size to r+η²p except in the power of 2πβ and replaces S by ηS in the corrections. The fixed-q and regular fixed-N limits persist. The exceptional factor is 1+iηSt/(πβ), including cancellation at η=0. These statements do not give a joint scaling limit.
+stage1_sha256: a8066a4b2efe333169c8fd6fe4a342ad3bd91da7b1f7506c4c1f69091637d7c7
+stage1_locked_at: "2026-12-27T23:08:35Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-27T23:08:36Z"
+edge_cases_tested: The phase-sum grid detected zeros at N = 1, 4, 7, 10 through cutoff 12 for γ = 2π/3 and 4π/3. At γ = 2π/3 and P₁ = β = N = 1, the same nonzero source c(0) = iπ/√3 gives a zero limiting ratio at κ = 0 and a nonzero limit at κ = −1. I checked the first-order coefficients against the proof and the nonvanishing second Dirichlet moment at this root.
+summary: |-
+  F001-165 correctly distinguishes the inverse-volume terms in the two sector sums after removal of their common Gaussian factor from the finite limit of their ratio. At P₁ = β = N = 1 and γ = 2π/3, the Lean witness fixes c(0) = iπ/√3. As P₂ grows, the normalized expectation tends to −κ exp(cSqSum c / 2) for every fixed real κ. At κ = 0 the scaled numerator tends to zero while the first-order denominator coefficient is nonzero.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_165.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_165.tunedSource_sum_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_165.firstRoot_denominator
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_165.firstRoot_scaled_numerator
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_165.tuned_limit
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_165.cancellation_and_shift
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-27T23:30:10Z"
