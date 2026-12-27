@@ -1,0 +1,34 @@
+{
+  "id": "20261227T190209Z_Jorge-Alda_T001-171_1a1753",
+  "task_id": "T001-171",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized T001-171 in LeanHEP/Topics/StrongCP/Extensions/T001_171.lean (zero sorry, no custom axioms) for C² potentials on R^4 in any complete normed unital C-algebra with continuous cyclic trace (specialized to Matrix (Fin N) (Fin N) C; Parts 1-2 do not require completeness): (1) proved the exact total-derivative identity printedTopoDensity_eq_div4_printedK under eps4 0 1 2 3 = +1, s_dual = 1/2, kappa = -I, gamma = -I/3, together with convention mismatch theorems (topoDensity_noHalf_mismatch, topoDensity_wrongCoupling_mismatch, su2_coupling_mismatch_witness) and finite-basis generator expansion for differentiable components (csCurrent_generator_expansion, csCurrent_generator_match_L188 at lambda = 1/2, sigma = 1); (2) reduced the 4D box integral on [a, b] (a <= b) to eight 3D face integrals (box_integral_eq_eight_faces, box_topoCharge_eq_eight_faces) and identified C¹ face fluxes with T001_152.csFunctional (faceFlux_three_eq_csFunctional_diff, orientation_flip_signs); (3) under SpatialPeriodicFaces (U_1 = U_2 = U_3 = I, without needing A_3 = 0) and a <= b, reduced the box integral to W[A(., a 3)] - W[A(., b 3)] (box_topoCharge_eq_csFunctional_diff), and under temporal gluing with C² pointwise-invertible U_4 either constant on frontier (Set.Icc a3 b3) (with componentwise forall mu, a mu < b mu) or hyperplane-periodic together with all three components of A(., b 3) across x_i = a_i, b_i (with a <= b), reduced it to T001_152.winding (box_topoCharge_eq_winding_boundary_const, box_topoCharge_eq_winding_periodic), plus an explicit C² SU(2) realization su2_box_topoCharge_eq_int of every k : Z on [0, 1]^4 via T001_152.Uk; (4) defined corner composites and strict/central cocycle conditions (Omega, CocycleCentral, CocycleStrict), proved (z_{ls})^N = 1 when det U_l = 1 (cocycleCentral_su_root_of_unity) and corner gluing comparison on tangential components under FaceGlued for C² pointwise-invertible U (gluing_corner_comparison), proved on [a, b] (a <= b) for C² pointwise-invertible transitions satisfying FaceGlued the 3D winding + 2D edge decomposition (box_topoCharge_general_transitions_raw) and under CocycleCentral the exact van Baal formula (box_topoCharge_vanBaal), and verified a concrete U(1) constant-curvature bundle witness on [0, 1]^4 (abelian_constCurvature_vanBaal_witness) with vanishing 3D windings and charge m * n; linked Ai:2024vfa#EQ-07, #DEF-03, #DEF-04, #DEF-05 in claims.yaml.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_171.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 98,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 843,
+  "created_at": "2026-12-27T19:02:09Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "41a60dfb6ef0edf8350b02db0b7c207bb0f3322b45145e7c2e38595b8ab6280b",
+    "report_sha256": "be74296d714e32cff7f35e354ba519f054bc9e4a51eceec46ac2bc6871a4f1b8",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T18:42:54Z"
+  }
+}
