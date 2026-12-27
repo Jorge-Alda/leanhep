@@ -483,8 +483,30 @@ items:
     mathematical_summary: Each pair of faces is glued by a gauge transformation. For direction 1 the field at the near face is U₁⁻¹ A U₁ + i U₁⁻¹ ∂U₁ evaluated using the opposite face.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: defined
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.FaceGlued
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.FaceGluedAll
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.SpatialPeriodicFaces
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.Omega
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.CocycleCentral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.CocycleStrict
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.gluing_corner_comparison
+    notes: >-
+      T001-171 formalizes the printed opposite-face gluing rule on a 4D box [a, b] via FaceGlued
+      (tangential components using T001_152.gauge I) and FaceGluedAll (including the normal
+      component), together with the corner transition composites Omega, the strict and central
+      cocycle conditions CocycleStrict / CocycleCentral, and gluing_corner_comparison showing
+      (for C^2 pointwise-invertible U satisfying FaceGlued) that on every tangential component
+      alpha notin {l, s}, both gluing paths from (b_l, b_s) to (a_l, a_s) equal the Omega_{l,s}
+      and Omega_{s,l} gauge transforms.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -510,8 +532,26 @@ items:
     assumptions:
       - "Ai:2024vfa#ASSUMP-05"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: defined
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.winding
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_winding_boundary_const
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_winding_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.su2_box_topoCharge_eq_int
+    notes: >-
+      T001-152 defines T001_152.winding on any 3D box [a, b] and proves winding_Uk k = k for
+      periodic SU(2) maps Uk k. For any complete normed unital C-algebra with continuous cyclic
+      trace tau, C^2 potential A, SpatialPeriodicFaces (U_1 = U_2 = U_3 = 1), and temporal gluing
+      faceField A 3 (a 3) = gauge I U4 (faceField A 3 (b 3)) with C^2 pointwise-invertible U4,
+      T001-171 reduces the 4D box integral of printedTopoDensity to T001_152.winding under either
+      boundary-constant U4 on frontier (Set.Icc a3 b3) (with componentwise forall mu, a mu < b mu)
+      or hyperplane-periodic U4 and faceField A 3 (b 3) across x_i = a_i, b_i (with a <= b), and
+      realizes every integer k on [0, 1]^4 via su2_box_topoCharge_eq_int; homotopy-theoretic
+      integrality for arbitrary smooth maps S^3 -> SU(N) is not proved.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -536,8 +576,22 @@ items:
     mathematical_summary: "W[A] integrates the quadratic derivative and cubic gauge-potential terms on the three-surface in the paper’s trace convention."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: defined
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.csFunctional
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.printedK_face_eq_cs
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.faceIntegral_printedK_eq_csFunctional
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.faceFlux_three_eq_csFunctional_diff
+    notes: >-
+      T001-152 defines T001_152.csFunctional on a 3D box [a, b]. For C^1 potentials A, T001-171
+      proves pointwise (printedK_face_eq_cs) and integrated (faceIntegral_printedK_eq_csFunctional)
+      agreement with the 4D current printedK on each 3-face x_l = t up to the Levi-Civita sign
+      (-1)^l under eps4 0 1 2 3 = +1, giving faceFlux (printedK tau A) a b 3 = W[A(., a 3)] -
+      W[A(., b 3)].
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -750,7 +804,72 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.strict_box_rank_ge_three
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.central_box_range
-    notes: "T001-172 evaluates the box integral for a constant diagonal curvature with orientation 0123 and the ordinary fundamental trace. For positive side lengths, each Abelian colour contributes the Pfaffian of its six face fluxes in units of 2 pi. A single U(1) field with exact corner matching realizes every integer. With traceless diagonal curvature the strict range is 2Z at rank two and Z at rank three or greater. Allowing a scalar central defect on each face gives (1/N)Z for N >= 2. The calculation is restricted to this explicit family of linear connections."
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.div4_csCurrent
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.topoDensity_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.topoDensity_eq_div4_csCurrent
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.printedTopoDensity_eq_div4_printedK
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.matrix_printedTopoDensity_eq_div4_printedK
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.topoDensity_noHalf_mismatch
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.topoDensity_wrongCoupling_mismatch
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.su2_coupling_mismatch_witness
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.csCurrent_generator_expansion
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.csCurrent_generator_match_L188
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_integral_eq_eight_faces
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_eight_faces
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.faceFlux_three_eq_csFunctional_diff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_csFunctional_diff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_winding_boundary_const
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_winding_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.su2_box_topoCharge_eq_int
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.cocycleCentral_su_root_of_unity
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_general_transitions_raw
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_vanBaal
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.abelian_constCurvature_vanBaal_witness
+    notes: >-
+      T001-172 evaluates the box integral for a constant diagonal curvature with orientation 0123 and
+      the ordinary fundamental trace. For positive side lengths, each Abelian colour contributes the
+      Pfaffian of its six face fluxes in units of 2 pi. A single U(1) field with exact corner
+      matching realizes every integer. With traceless diagonal curvature the strict range is 2Z at
+      rank two and Z at rank three or greater. Allowing a scalar central defect on each face gives
+      (1/N)Z for N >= 2. The calculation is restricted to this explicit family of linear connections.
+      T001-171 proves on any complete normed unital C-algebra with continuous cyclic trace tau
+      (Parts 1-2 do not need completeness) the general C^2 total-derivative identity
+      printedTopoDensity = div4 printedK (fixing eps4 0 1 2 3 = +1, s_dual = 1/2, kappa = -I,
+      gamma = -I/3, and documenting the factor-of-2 dual mismatch, the kappa = +I mismatch with a
+      2x2 Pauli witness, and the finite-basis generator match for differentiable components at
+      lambda = 1/2, sigma = +1); reduces the box integral on [a, b] (a <= b) to eight 3D face
+      integrals; proves that SpatialPeriodicFaces (U_1 = U_2 = U_3 = I, without temporal gauge
+      A_3 = 0) reduces the box integral to W[A(., a 3)] - W[A(., b 3)] and, under temporal gluing
+      with C^2 pointwise-invertible U_4 that is either constant on frontier (Set.Icc a3 b3) (with
+      componentwise forall mu, a mu < b mu) or hyperplane-periodic together with all three
+      components of A(., b 3) across x_i = a_i, b_i (with a <= b), reduces it to
+      T001_152.winding tau U_4 a3 b3 (realizing every k in Z on [0, 1]^4 via T001_152.Uk k); and
+      derives on [a, b] (a <= b) for arbitrary C^2 pointwise-invertible face transitions satisfying
+      FaceGlued and CocycleCentral (forcing z_{ls}^N = 1 when det U_l = 1) the exact van Baal 3D
+      winding + 2D edge formula (verified on an abelian constant-curvature U(1) bundle on [0, 1]^4
+      with charge m*n). Homotopy-theoretic integrality of winding(U_4) for arbitrary smooth
+      S^3 -> SU(N) maps is not proved.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
