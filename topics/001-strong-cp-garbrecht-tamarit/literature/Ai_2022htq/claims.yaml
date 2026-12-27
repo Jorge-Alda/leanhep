@@ -267,8 +267,43 @@ items:
     validity_limits:
       - "Ai:2022htq#LIMIT-01"
       - "Ai:2022htq#LIMIT-02"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    notes: "T001-166 (compact-rotor Villain transfer model on S^1; matching to QCD stays outside): compares large-T amplitudes, winding integrality, finite-T sector decompositions, and 2 pi-periodicity in gamma across periodic, fixed (Delta = phi' - phi), and open (summable Fourier overlaps c : Z -> C) boundary data for beta > 0. For gamma in (-pi, pi), ZPer / eig0^T -> 1 (tendsto_ZPer_div_eig0), ZFix / eig0^T -> 1 for all Delta (tendsto_ZFix_div_eig0), and ZOpen / eig0^T -> c 0 (tendsto_ZOpen_div_eig0); when c 0 = 0 and 0 < gamma < pi, the subleading mode dominates (ZOpen / eig1^T -> c 1, tendsto_ZOpen_subleading_of_vanishing_ground, with eig1 < eig0 by rotorEig_one_lt_zero_of_lt_pi). At gamma = 0, antisymmetric overlaps c (-n) = -c n force ZOpen = 0 identically for beta > 0, T >= 1 (ZOpen_eq_zero_of_antisym_at_zero; the Lean signature omits beta > 0, T >= 1 because degenerate inputs also evaluate to 0 via pairwise cancellation / Lean totalized tsum defaults). At degenerate gamma = pi, ZPer / eig0^T -> 2 (tendsto_ZPer_div_eig0_pi), ZOpen / eig0^T -> c 0 + c 1 (tendsto_ZOpen_div_eig0_pi; with subleading pair {-1, 2} governing when c 0 + c 1 = 0 (ZOpen / eig(-1)^T -> c (-1) + c 2, tendsto_ZOpen_subleading_pi)), ZFix / eig0^T -> 1 + exp(i Delta) (tendsto_ZFix_div_eig0_pi), and at gamma = pi, Delta = pi every pair cancels so ZFix = 0 identically for beta > 0, T >= 1 (ZFix_eq_zero_at_pi_pi; Lean signature holds for all beta, T by pairwise cancellation / totalized tsum defaults). Discrete path winding pathWinding is an integer iff endpoint difference is in 2 pi Z (pathWinding_isInt_iff; always integer for periodic paths, pathWinding_periodic_isInt). For beta > 0, T >= 1, Poisson summation gives an exact finite-T integer sector decomposition for ZPer (ZPer_eq_tsum_sectors, 2 pi-periodic by ZPer_periodic_gamma), a shifted-integer decomposition for ZFix (ZFix_eq_tsum_shifted_sectors) that is Floquet quasi-periodic (ZFix_shift_gamma) and 2 pi-periodic iff Delta in 2 pi Z (ZFix_periodic_gamma_iff), and a continuous winding integral for ZOpen (ZOpen_eq_continuous_integral) that decays to 0 as gamma -> +infinity (tendsto_ZOpen_atTop_gamma) and is 2 pi-periodic iff identically 0 (ZOpen_periodic_gamma_iff_zero, with non-periodic witness ZOpen_const_not_periodic)."
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.tendsto_ZPer_div_eig0
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.tendsto_ZFix_div_eig0
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.tendsto_ZOpen_div_eig0
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.tendsto_ZOpen_subleading_of_vanishing_ground
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.ZOpen_eq_zero_of_antisym_at_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.tendsto_ZPer_div_eig0_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.tendsto_ZOpen_div_eig0_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.tendsto_ZOpen_subleading_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.tendsto_ZFix_div_eig0_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.ZFix_eq_zero_at_pi_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.pathWinding_isInt_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.ZPer_eq_tsum_sectors
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.ZFix_eq_tsum_shifted_sectors
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.ZFix_periodic_gamma_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.ZOpen_eq_continuous_integral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.ZOpen_periodic_gamma_iff_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.ZOpen_const_not_periodic
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -350,8 +385,23 @@ items:
       - "Ai:2022htq#ASSUMP-06"
     validity_limits:
       - "Ai:2022htq#LIMIT-03"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    notes: "T001-166 (compact-rotor Villain instanton-weight model; matching to QCD stays outside): models 2-point (m = 1) and 4-point (m = 2 for LL, m = 0 for LR) chiral-shift insertions with topological angle theta and source phase alpha for beta > 0. Under symmetric sector cutoff |q| <= N in the volume-first order (T -> infinity first at fixed N), whenever dirichletKernel N (theta + alpha) != 0, both periodic APerTrunc and fixed AFixTrunc ratios converge to exp(-i m alpha) (tendsto_APerTrunc_atTop_T_of_dirichlet_ne_zero, tendsto_AFixTrunc_atTop_T_of_dirichlet_ne_zero), giving effective vertex phase xi = -alpha with 4-point cluster factorization; for constant open boundary data (psi_L = psi_R = 1), AOpen1Trunc -> exp(-i m alpha) whenever dirichletKernel N (theta + alpha) != 0 and integral_{[-1/2, 1/2]} exp(i (theta + alpha) delta) d delta != 0 (tendsto_AOpen1Trunc_atTop_T_of_ne_zero). By contrast, summing all sectors first for periodic BC (N -> infinity at fixed T >= 1) or taking untruncated transfer amplitudes for T >= 1 with nonzero denominator (and summable overlaps c : Z -> C for open BC) yields exp(i m theta), i.e. xi = theta (APerFull_eq_cexp_theta, tendsto_APerTrunc_atTop_N, AFixFull_eq_cexp_theta, AOpenFull_eq_cexp_theta)."
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.tendsto_APerTrunc_atTop_T_of_dirichlet_ne_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.tendsto_AFixTrunc_atTop_T_of_dirichlet_ne_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.tendsto_AOpen1Trunc_atTop_T_of_ne_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.APerFull_eq_cexp_theta
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.tendsto_APerTrunc_atTop_N
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.AFixFull_eq_cexp_theta
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.AOpenFull_eq_cexp_theta
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -374,14 +424,34 @@ items:
       - "Ai:2022htq#ASSUMP-06"
     validity_limits:
       - "Ai:2022htq#LIMIT-03"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.order_of_limits_phase_noncommute
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.tendsto_APerTrunc_at_root
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.APerTrunc_root_neither_phase_and_cluster_fails
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.outer_phase_limit_oscillates_at_two_pi_div_three
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.tendsto_AFixTrunc_at_root
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.AFixTrunc_root_half_matches_two_pt_breaks_four_pt
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.tendsto_AOpen1Trunc_at_root
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.AOpen1Trunc_root_neither_phase
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.AFixFull_zero_over_zero_at_pi_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.AOpenFull_zero_over_zero_of_ZOpen_zero
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:48:35Z"
-    notes: "The comparison is the account in this paper. It does not independently establish a resolution of strong CP. ANOM-001-07 shows why matching from the stated full cutoff limit needs an additional restriction on the phase, even when the fixed-sector calculation is well defined."
+    notes: "The comparison is the account in this paper. It does not independently establish a resolution of strong CP. ANOM-001-07 shows why matching from the stated full cutoff limit needs an additional restriction on the phase, even when the fixed-sector calculation is well defined. T001-166 (compact-rotor Villain instanton-weight model; matching to QCD stays outside): classifies when xi = theta, xi = -alpha, or neither holds for beta > 0. At theta = pi/2, alpha = 0, dirichletKernel N (pi/2) != 0 for all N, so for periodic 2-point (m = 1) insertions, Order 1 (N -> infinity first at fixed T >= 1) gives I (xi = theta) while Order 2 (T -> infinity first at fixed N) gives 1 (xi = -alpha) for every N (order_of_limits_phase_noncommute). At every Dirichlet zero in (0, 2 pi), theta + alpha = 2 pi k / (2 N + 1) (N >= 1, 1 <= k <= 2 N), the Order-2 periodic limit is exp(-i m alpha) * (1 + 2 i m tan((theta + alpha)/2)) (tendsto_APerTrunc_at_root): for m = 1 its modulus is > 1 (neither exp(-i alpha) nor exp(i theta)) and 4-point cluster factorization fails by 4 exp(-2 i alpha) tan((theta + alpha)/2)^2 != 0 (APerTrunc_root_neither_phase_and_cluster_fails). At theta + alpha = 2 pi / 3, the periodic 2-point (m = 1) inner T -> infinity limit oscillates between exp(-i alpha) (N = 3 l) and exp(-i alpha) * (1 + 2 i sqrt(3)) (N = 3 l + 1), so the outer N -> infinity limit does not converge (outer_phase_limit_oscillates_at_two_pi_div_three). For fixed BC (delta = Delta / (2 pi)), the Dirichlet-zero limit is exp(-i m alpha) * (1 + 2 i (m - delta) tan((theta + alpha)/2)) / (1 - 2 i delta tan((theta + alpha)/2)) (tendsto_AFixTrunc_at_root): at Delta = pi (delta = 1/2), m = 1 equals exp(i theta) yet m = 2 has modulus > 1 and != exp(2 i theta) (AFixTrunc_root_half_matches_two_pt_breaks_four_pt). For constant open BC (psi_L = psi_R = 1), the Dirichlet-zero limit is exp(-i m alpha) * (1 + i m (theta + alpha)) (tendsto_AOpen1Trunc_at_root), with modulus > 1 for m != 0 (neither exp(-i m alpha) nor exp(i m theta), AOpen1Trunc_root_neither_phase). In the untruncated model (beta > 0, T >= 1), fixed BC at theta + alpha = pi, Delta = pi and open BC with summable c and ZOpen = 0 both have vanishing numerator and denominator (AFixFull_zero_over_zero_at_pi_pi, AOpenFull_zero_over_zero_of_ZOpen_zero), so the pointwise Lean ratios evaluate via totalized 0 / 0 = 0 (not exp(i m theta)); mathematically, since M = exp(i m theta) * Z, isolated denominator zeros are removable singularities with punctured limit exp(i m theta) along Z != 0, whereas ZOpen = 0 identically (e.g. c = 0) gives 0 / 0 everywhere with no punctured limit."
   - id: "Ai:2022htq#LIMIT-01"
     kind: validity_limit
     title: Infinite Euclidean spacetime limit required for integer topological sectors
