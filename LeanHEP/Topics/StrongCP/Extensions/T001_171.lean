@@ -52,7 +52,9 @@ to `x₁, x₂, x₃, x₄`, with `3` the fourth/temporal direction). The Levi-C
      `W[A(·, b 3)] - W[A(·, a 3)]` (`orientation_flip_signs`, matching the sign
      change under the opposite orientation `ε_{4123} = +1`).
 3. **Printed transition-function matching and winding reduction (`Part 3`):**
-   - `FaceGlued` / `FaceGluedAll` formalize `torus.tex` L194–195 (`#DEF-03`).
+   - `FaceGlued` gives the tangential face equations and `FaceGluedAll` adds the normal equation.
+     `GaugeFaceGluedAll` requires these equations with differentiable, pointwise-invertible
+     transitions (`torus.tex` L192–196, `#DEF-03`).
    - `box_topoCharge_eq_csFunctional_diff`: for continuous cyclic `τ`, `C²` `A`,
      `a ≤ b`, and `SpatialPeriodicFaces` (which follows from `FaceGlued` with
      `U₁ = U₂ = U₃ = 1` via `spatialPeriodicFaces_of_faceGlued_id`, without needing
@@ -1194,19 +1196,34 @@ section WindingReduction
 
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
 
-/-- **Printed face-gluing condition (`Ai:2024vfa#DEF-03`, `torus.tex` L194–195):**
+/-- **Tangential face equations (`Ai:2024vfa#DEF-03`, `torus.tex` L194–195):**
 On each opposite pair of 3-faces `x_l = a l` and `x_l = b l`, the tangential components match by
-`A_j|_{x_l = a l} = U_l⁻¹ A_j|_{x_l = b l} U_l + i U_l⁻¹ ∂_j U_l` (`T001_152.gauge I`). -/
+`A_j|_{x_l = a l} = U_l⁻¹ A_j|_{x_l = b l} U_l + i U_l⁻¹ ∂_j U_l` (`T001_152.gauge I`).
+This predicate uses the totalized inverse and Fréchet derivative. -/
 def FaceGlued (a b : Spacetime) (A : Fin 4 → Spacetime → R) (U : Fin 4 → Space → R) : Prop :=
   ∀ (l : Fin 4) (j : Fin 3) (y : Space),
     faceField A l (a l) j y = gauge I (U l) (faceField A l (b l)) j y
 
-/-- Full 4-component face-gluing condition including the normal component `A_l` (which transforms
-homogeneously since `U_l` is independent of `x_l`). -/
+/-- The four face equations. The normal component `A_l` transforms homogeneously since
+`U_l` depends only on the three face coordinates. -/
 def FaceGluedAll (a b : Spacetime) (A : Fin 4 → Spacetime → R) (U : Fin 4 → Space → R) : Prop :=
   FaceGlued a b A U ∧
     ∀ (l : Fin 4) (y : Space),
       A l (ins4 l (a l) y) = inv (U l) y * A l (ins4 l (b l) y) * U l y
+
+/-- Opposite faces related by differentiable, unit-valued transitions in the ambient algebra
+(`Ai:2024vfa#DEF-03`, `torus.tex` L192–196). -/
+structure GaugeFaceGluedAll (a b : Spacetime) (A : Fin 4 → Spacetime → R)
+    (U : Fin 4 → Space → R) : Prop where
+  differentiable : ∀ l, Differentiable ℝ (U l)
+  isUnit : ∀ l y, IsUnit (U l y)
+  matching : FaceGluedAll a b A U
+
+/-- Left multiplication by the transition intertwines the two normal components. -/
+theorem GaugeFaceGluedAll.normal_intertwines {a b : Spacetime} {A : Fin 4 → Spacetime → R}
+    {U : Fin 4 → Space → R} (h : GaugeFaceGluedAll a b A U) (l : Fin 4) (y : Space) :
+    U l y * A l (ins4 l (a l) y) = A l (ins4 l (b l) y) * U l y := by
+  rw [h.matching.2 l y, ← mul_assoc, ← mul_assoc, mul_inv (h.isUnit l) y, one_mul]
 
 /-- Spatial face matching (`U₁ = U₂ = U₃ = I`): tangential components match identically across
 each pair of opposite spatial 3-faces `x_0, x_1, x_2`. -/
@@ -2828,6 +2845,11 @@ def faceGlued_provenance : ProvenanceRecord where
     latexLabel := some "transition:cube"
   }
   signedBy := ⟨"Jorge-Alda", "gemini-4-neon", .high⟩
+
+def gaugeFaceGluedAll_provenance : ProvenanceRecord :=
+  { faceGlued_provenance with
+    leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_171.GaugeFaceGluedAll"
+    signedBy := ⟨"arossia94", "gpt-6.2-astra", .ultra⟩ }
 
 def winding_def_provenance : ProvenanceRecord where
   registryId := "Ai:2024vfa#DEF-04"

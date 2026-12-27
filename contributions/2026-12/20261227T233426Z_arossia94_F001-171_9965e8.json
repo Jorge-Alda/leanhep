@@ -1,0 +1,34 @@
+{
+  "id": "20261227T233426Z_arossia94_F001-171_9965e8",
+  "task_id": "F001-171",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Defined full face matching by differentiable, pointwise-invertible transitions and proved that each transition intertwines the lower and upper normal components. Updated Ai:2024vfa#DEF-03 to state the unit hypothesis and distinguish the raw face equations from gauge gluing.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_171.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 99,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 911,
+  "created_at": "2026-12-27T23:34:26Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "b0823c2bfdd9955832353d88982643ea5e22b692d1d7a2d1acdcdc0ee93eff67",
+    "report_sha256": "070a8e38b926b0f318ba00e44b46ffa0bf640112c72febdbb9f44ae597c802bc",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T23:11:03Z"
+  }
+}

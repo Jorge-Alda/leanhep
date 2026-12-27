@@ -480,11 +480,13 @@ items:
       A_\mu(\varepsilon,x_2,x_3,x_4)=&U_{1}^{-1}(x_2,x_3,x_4) A_\mu(a_1-\varepsilon,x_2,x_3,x_4) U_{1}(x_2,x_3,x_4)\notag\\
       &+{\rm i} U_{1}^{-1}(x_2,x_3,x_4)\partial_\mu U_{1}(x_2,x_3,x_4)\,,
       \end{align}
-    mathematical_summary: Each pair of faces is glued by a gauge transformation. For direction 1 the field at the near face is U₁⁻¹ A U₁ + i U₁⁻¹ ∂U₁ evaluated using the opposite face.
+    mathematical_summary: Each pair of faces is related by a gauge transformation with pointwise-invertible transition function. In direction 1 the field on the near face equals U₁⁻¹ A U₁ + i U₁⁻¹ ∂U₁, with A evaluated on the opposite face. The normal derivative vanishes because U₁ depends only on the face coordinates.
     assumptions: []
     validity_limits: []
     formalization_status: defined
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.GaugeFaceGluedAll
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.FaceGlued
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
@@ -500,10 +502,12 @@ items:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.gluing_corner_comparison
     notes: >-
-      T001-171 formalizes the printed opposite-face gluing rule on a 4D box [a, b] via FaceGlued
-      (tangential components using T001_152.gauge I) and FaceGluedAll (including the normal
-      component), together with the corner transition composites Omega, the strict and central
-      cocycle conditions CocycleStrict / CocycleCentral, and gluing_corner_comparison showing
+      GaugeFaceGluedAll requires each transition U_l on the face coordinates to be differentiable
+      over ℝ, each value U_l(y) to be a unit of the ambient algebra, and all four component
+      equations to hold. FaceGlued records the three tangential equations. FaceGluedAll adds the
+      normal equation. Both raw predicates admit singular transitions because Ring.inverse is
+      totalized. Corner compatibility is a separate condition on the products Omega, expressed by
+      CocycleStrict or CocycleCentral. The theorem gluing_corner_comparison shows
       (for C^2 pointwise-invertible U satisfying FaceGlued) that on every tangential component
       alpha notin {l, s}, both gluing paths from (b_l, b_s) to (a_l, a_s) equal the Omega_{l,s}
       and Omega_{s,l} gauge transforms.
