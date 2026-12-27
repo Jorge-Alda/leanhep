@@ -3365,14 +3365,50 @@ items:
     mathematical_summary: "Gives the eta = +1 BPST instanton A^E a_m(x) = 2 eta_{amn} x_n / ((x^E)^2 + rho^2) using the 't Hooft symbols eta_{amn}, and the eta = -1 anti-instanton by replacing eta_{amn} -> bar eta_{amn} (flipping the delta sign)."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.symbol
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.potential
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.symbol_skew
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.hodge_symbol
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.contraction_identity
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.rowPotential_hasDerivAt
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.covariant_generator_bracket
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.curvature_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.source_curvature
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.source_duality
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.source_mixed_ne_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.signed_dual_contraction_pos
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.flipped_duality_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.flipped_not_opposite
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:28Z"
-    notes: "Note: LaTeX label is A:antiinstanton although the text at L499 states eta = +1 instanton."
+    notes: >-
+      The LaTeX label is A:antiinstanton, although L499 assigns winding +1 to the
+      unbarred potential. For positive size and orientation ε₁₂₃₄ = +1,
+      T001-160 derives the curvature of both printed potentials from their
+      coordinate derivatives and the positive SU(2) bracket term. It proves
+      self-duality for η and anti-self-duality for the barred symbol. If only
+      the bracket sign is reversed, each colour has the original duality
+      exactly at the origin and has both Hodge components elsewhere.
+      The winding numbers are source labels here. T001-161 addresses the charge integral.
   - id: "Ai:2020ptm#EQ-21"
     kind: equation
     title: Analytic continuation of Euclidean massive Dirac operator to Minkowski space
