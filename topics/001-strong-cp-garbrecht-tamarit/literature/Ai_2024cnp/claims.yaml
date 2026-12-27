@@ -1988,6 +1988,10 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.shiftedMomentum_commutator
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.smearedCoordinate_shiftedMomentum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.dirac_commutator_pairing
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1997,8 +2001,12 @@ items:
       T001-38 (LeanHEP/Topics/StrongCP/Extensions/T001_38.lean) proves in an algebraic model (commutative C-algebra A,
       derivation D, W : A) that for every shift kappa and multiplication operator a,
       P_kappa(a Psi) - a P_kappa Psi = -i (D a) Psi with P_kappa Psi = -i D Psi - kappa (D W) Psi, so the commutator
-      does not depend on the shift. Status partially_proved: the distributional delta^3 relation and the Yang-Mills
-      fields are not formalized.
+      does not depend on the shift. That algebraic result leaves the spatial delta distribution and the Yang-Mills fields open.
+      T001-168 pairs the spatial Dirac kernel on the unit cube with two continuous complex tests. Matching
+      colour and spatial indices give i times the integral of their product. Distinct indices give zero. On a
+      field line the commutator of the smeared coordinate with −i times the directional derivative plus a
+      multiplicative shift gives this pairing times the state at the base field, provided the restriction of
+      the state is differentiable there. The result concerns the action of the commutator on these tests.
   - id: "Ai:2024cnp#EQ-17"
     kind: equation
     title: Gauge constraint including its surface term
@@ -2021,13 +2029,29 @@ items:
       - "Ai:2024cnp#ASSUMP-08"
       - "Ai:2024cnp#ASSUMP-09"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.covariant_integration_by_parts
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.faceFlux_zero_boundary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.boundary_charge_without_bulk
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.firstVariation_covariant
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:43Z"
+    notes: >-
+      T001-168 proves the classical trace identity for matrix fields on the unit cube with continuous
+      connection and C¹ momentum and smearing. The smeared gradient pairing equals the outward surface flux
+      minus the bulk pairing. The flux vanishes for smearing zero on all faces. A traceless two-by-two example
+      gives charge 2 for a nonperiodic smearing with zero covariant divergence of the momentum. For a jointly
+      C¹ local density, its first variation along the covariant gradient of a C¹ smearing is the cube integral
+      of its differential in that direction. Annihilation of physical wave functionals by the generator
+      requires a separate state constraint.
   - id: "Ai:2024cnp#EQ-18"
     kind: equation
     title: Formal projector onto gauge-invariant states
