@@ -1329,7 +1329,11 @@ items:
       +\int_{\partial V} {\rm d} a^i\, {\rm tr}\left[\Omega\left(-E^i+\frac{g^2}{8\pi^2}\theta B^i \right) \right]\,.
       \label{Q:Omega}
       \end{align}
-    mathematical_summary: Integration by parts in Q(Ω) produces a bulk covariant divergence of E − g²θ B/(8π²) and a surface flux with the opposite sign.
+    mathematical_summary: >-
+      Take a continuous matrix connection and C¹ matrix fields J = −E + g²θB/(8π²) and Ω
+      on the ambient space. On the closed unit cube, pairing J with DΩ gives the outward
+      flux of ΩJ minus the pairing of Ω with D·J. With gΠ = J and real g ≠ 0, the first
+      expression printed for Q(Ω) at L605 gives this result divided by g².
     assumptions: []
     validity_limits: []
     formalization_status: partially_proved
@@ -1345,6 +1349,10 @@ items:
       everywhere, while the constant smearing gives charge −4. The integration by parts applies directly to
       the density J=−E+g²θB/(8π²). If Π in L605 obeys gΠ=J as in L300 with real nonzero g, its pairing
       including the printed factor 1/g equals the J pairing divided by g².
+      R001-168 tests the same field against interior bumps and the constant smearing.
+      At g = 2 with Π = J/2, L605 gives −1 and L606 gives −4. To keep L300 and L606–608
+      unchanged in a working copy of torus.tex (2403.00747v1), replace L605 with
+      `=&g \int {\rm d}^3 x\,{\rm tr}\left[\Pi^i (D^i \Omega)\right]`.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.smearedCharge_eq_bulk_sub_boundary
@@ -1366,6 +1374,10 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.chargeRotation_tangent
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.momentum_normalization
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_168.interior_and_boundary
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_168.charge_at_two
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
