@@ -225,7 +225,8 @@ lemma euclidNormSq_eq_zero_iff (k : Fin 4 → ℝ) : euclidNormSq k = 0 ↔ k = 
   · rintro rfl
     simp [euclidNormSq]
 
-/-- Hermitian part `A(k) = ∑ μ, k_μ gE_μ + m_I γ⁵` of the Euclidean massive Dirac symbol. -/
+/-- Hermitian matrix `A(k) = ∑ μ, k_μ gE_μ + m_I γ⁵` in `L_E(k) = m_R I_4 + i A(k)`.
+The Hermitian part of `L_E(k)` is `m_R I_4`. -/
 def euclidHerm (D : DiracMatrices) (mI : ℝ) (k : Fin 4 → ℝ) : Matrix (Fin 4) (Fin 4) ℂ :=
   (∑ μ : Fin 4, (k μ : ℂ) • D.gE μ) + (mI : ℂ) • D.g5
 
@@ -1292,7 +1293,8 @@ def rotProj (D : DiracMatrices) (v mI : ℝ) (p : Fin 4 → ℝ) (sgn : ℂ) :
 /-- Complete spectral decomposition of `rotSymbol D v mR mI p` whenever `Δ_ϑ(p) ≠ 0`, and of
 `rotInv D v mR mI p` when additionally `Q_ϑ(p) ≠ 0` (for `ϑ ∈ (0, π / 2]`, `Δ_ϑ(p) ≠ 0` holds
 for every `(p, m_I) ≠ (0, 0)`, while at `(p, m_I) = (0, 0)` the symbol is scalar `-m_R I_4`).
-Hence `L_ϑ(p)` has ZERO Jordan blocks for every `ϑ ∈ (0, π / 2]`, `p ∈ ℝ⁴`, `m_R, m_I ∈ ℝ`. -/
+For `0 < ϑ ≤ π / 2` and real momenta and masses, all four Jordan blocks have size one.
+This includes the scalar case, where the projector formula has a zero discriminant. -/
 theorem rotSymbol_spectral_projectors (D : DiracMatrices) (v mR mI : ℝ) (p : Fin 4 → ℝ)
     (hΔ : rotDisc v mI p ≠ 0) :
     let Ppos := rotProj D v mI p 1
@@ -1530,7 +1532,7 @@ theorem rotSymbol_zero_not_diagonalizable (D : DiracMatrices) (mR mI : ℝ) (p :
       _ = 0 := by rw [hB0, Matrix.mul_zero, Matrix.zero_mul]
   exact hBne hBeq0
 
-/-! ### 2.2 Uniform Operator-Norm Bound on `rotInv` and Convergence Senses on `𝕋⁴` -/
+/-! ### 2.2 Fixed-Angle Bound on `rotInv` and Convergence on `𝕋⁴` -/
 
 /-- Unitarity `(D.g μ)ᴴ * D.g μ = 1` of the Minkowski gamma matrices. -/
 lemma DiracMatrices.g_unitary (D : DiracMatrices) (μ : Fin 4) :
@@ -1631,8 +1633,9 @@ lemma rotNum_mulVec_norm_le (D : DiracMatrices) (v mR mI : ℝ) (p : Fin 4 → �
     exact Real.sqrt_le_sqrt hcs
   exact htri.trans (mul_le_mul_of_nonneg_right hsqrt (norm_nonneg w))
 
-/-- Uniform `O((‖p‖² + m²)^{-1/2})` operator bound on `rotInv D v mR mI p` for `ϑ ∈ (0, π / 2]`
-and `‖p‖² + m_R² + m_I² > 0`. -/
+/-- For fixed `ϑ ∈ (0, π / 2]` and `T = ‖p‖² + m_R² + m_I² > 0`, the operator norm of
+`rotInv D v mR mI p` is at most `√6 / (sin ϑ √T)`. The dependence on the angle is essential
+by `torus_discrete_onshell_blowup`. -/
 theorem rotInv_mulVec_norm_le (D : DiracMatrices) (v mR mI : ℝ)
     (hv0 : 0 < v) (hv1 : v ≤ Real.pi / 2) (p : Fin 4 → ℝ)
     (hpos : 0 < euclidNormSq p + mR ^ 2 + mI ^ 2) (w : EuclideanSpace ℂ (Fin 4)) :
@@ -1772,7 +1775,7 @@ def rotResolventCLM (D : DiracMatrices) {v mR mI : ℝ}
     ((blockLpCLM (fun k => rotInv D v mR mI (fun μ => (k μ : ℝ))) C hC hM).comp
       torusStdBasis.repr.toContinuousLinearEquiv.toContinuousLinearMap)
 
-/-- Finite-box Fourier truncation `S^ϑ_N` retaining modes `k` with `‖k‖² ≤ N²`. -/
+/-- Radial Fourier truncation `S^ϑ_N` retaining modes `k` with `‖k‖² ≤ N²`. -/
 def rotResolventTrunc (D : DiracMatrices) {v mR mI : ℝ}
     (hv0 : 0 < v) (hv1 : v ≤ Real.pi / 2) (hm : 0 < mR ^ 2 + mI ^ 2) (N : ℕ) :
     Lp (EuclideanSpace ℂ (Fin 4)) 2 torusMeasure →L[ℂ]
@@ -1946,9 +1949,9 @@ lemma rotInv_frobenius_sq_lower (D : DiracMatrices) (v mR mI : ℝ)
         (fun _ _ => sq_nonneg _) (Finset.mem_univ (0 : Fin 4))
   exact hw_sq.trans hw_le_frob
 
-/-- **Sense 2 — Divergence of the 4D Hilbert-Schmidt / `L²(𝕋⁴ × 𝕋⁴)` kernel norm:**
-for every `ϑ, m_R, m_I ∈ ℝ`, the squared Frobenius norms `∑_{i,j} ‖L_ϑ(k)⁻¹_{ij}‖²`
-are NOT summable over `k ∈ ℤ⁴` (`∑ ‖L_ϑ(k)⁻¹‖_F² = ∞` in 4D). -/
+/-- **Sense 2 — Divergence of the 4D Hilbert-Schmidt norm.**
+For every `ϑ, m_R, m_I ∈ ℝ`, the squared Frobenius norms of `rotInv` fail to be summable
+over `k ∈ ℤ⁴`. The formula for `rotInv` assigns zero wherever `rotQuad` vanishes. -/
 theorem not_summable_rotInv_frobenius_sq (D : DiracMatrices) (v mR mI : ℝ) :
     ¬ Summable (fun k : Fin 4 → ℤ =>
       ∑ i : Fin 4, ∑ j : Fin 4, ‖rotInv D v mR mI (fun μ => (k μ : ℝ)) i j‖ ^ 2) := by
@@ -2288,13 +2291,13 @@ def feynmanTimeIntegral (D : DiracMatrices) (eps mR mI : ℝ) (pvec : Fin 3 → 
     Matrix (Fin 4) (Fin 4) ℂ :=
   Matrix.of fun i j => ∫ p0 : ℝ, φ p0 * feynmanInv D eps mR mI (fourMom p0 pvec) i j
 
-/-- Cauchy principal value of `φ` at `a ∈ ℝ` via split at `|u| ≤ 1` vs `|u| > 1`:
+/-- For `φ ∈ C_c¹(ℝ)`, the Cauchy principal value at `a ∈ ℝ` is given by the split formula
 `PV(φ, a) = ∫_{[-1, 1]} (φ(u + a) - φ(a)) / u du + ∫_{[-1, 1]ᶜ} φ(u + a) / u du`. -/
 def pvAt (φ : ℝ → ℂ) (a : ℝ) : ℂ :=
   (∫ u in Set.Icc (-1 : ℝ) 1, (φ (u + a) - φ a) / (u : ℂ)) +
     (∫ u in (Set.Icc (-1 : ℝ) 1)ᶜ, φ (u + a) / (u : ℂ))
 
-/-- Exact distributional limit expression `(1 / (2ω)) [PV(φ, ω) N₀(ω) - PV(φ, -ω) N₀(-ω)]
+/-- For `ω > 0` and `φ ∈ C_c¹(ℝ)`, the limit is `(1 / (2ω)) [PV(φ, ω) N₀(ω) - PV(φ, -ω) N₀(-ω)]
 + sgn · (i π / (2ω)) [φ(ω) N₀(ω) + φ(-ω) N₀(-ω)]` (`sgn = -1` for Feynman `+iε` and `ϑ → 0⁺`,
 `sgn = +1` for anti-Feynman `-iε` and `ϑ → 0⁻`). -/
 def diracPropagatorDistLimit (D : DiracMatrices) (mR mI : ℝ) (pvec : Fin 3 → ℝ)
@@ -3425,9 +3428,10 @@ theorem rotatedTimeIntegral_tendsto_eq_feynman (D : DiracMatrices) (mR mI : ℝ)
   · simpa using feynmanTimeIntegral_tendsto_signed D mR mI pvec hdiff hsupp hω (-1) (by norm_num) i j
 
 /-- **Deliverable 3 (Opposite rotation `ϑ → 0⁻` = anti-Feynman `-iε`):**
-rotating in the opposite direction (`v → 0⁻`, parameterized by `-t` as `t → 0⁺`) produces the
-anti-Feynman (`-iε`) limit `diracPropagatorDistLimit D mR mI pvec φ 1` (PV PLUS `iπ/(2ω)`
-on-shell delta), whose imaginary on-shell delta piece has the opposite sign from Feynman `+iε`. -/
+For `ω = dispersionEnergy mR mI pvec > 0` and `φ ∈ C_c¹(ℝ)`, rotating in the opposite
+direction (`v = -t` as `t → 0⁺`) gives the anti-Feynman (`-iε`) limit
+`diracPropagatorDistLimit D mR mI pvec φ 1`. The on-shell delta coefficient is
+`+iπ/(2ω)`, with the opposite sign from the Feynman `+iε` limit. -/
 theorem rotatedTimeIntegral_tendsto_neg_eq_antifeynman (D : DiracMatrices) (mR mI : ℝ)
     (pvec : Fin 3 → ℝ) {φ : ℝ → ℂ} (hdiff : ContDiff ℝ 1 φ) (hsupp : HasCompactSupport φ)
     (hω : 0 < dispersionEnergy mR mI pvec) (i j : Fin 4) :
@@ -4044,7 +4048,7 @@ theorem diracNorm_jordan_regime (D : DiracMatrices) (mR mI : ℝ) (p : Fin 4 →
             ((2 * diracInner D w v0)⁻¹ * (2 * diracInner D w v0)) := by ring
       _ = (r : ℂ) := by rw [inv_mul_cancel₀ h2c, mul_one]; ring
 
-/-- **Regime 4 (`p = 0, m_I = 0`):** `L_0(0) = -m_R I_4` (every vector is an eigenvector), and
+/-- **Regime 4 (`p = 0, m_I = 0`):** `L_0(0) = -m_R I_4` (every nonzero vector is an eigenvector), and
 in `diracWeyl`, `diracNorm` attains strictly positive (`+2`), zero (`0`), and strictly negative
 (`-2`) values. -/
 theorem diracNorm_zero_momentum_zero_mI (mR : ℝ) :
