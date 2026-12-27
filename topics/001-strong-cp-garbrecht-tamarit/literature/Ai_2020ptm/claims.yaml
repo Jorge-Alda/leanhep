@@ -3389,14 +3389,22 @@ items:
     assumptions:
       - "Ai:2020ptm#ASSUMP-12"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: defined
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_173.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_173.componentFunctional
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_173.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_173.csFunctional_color_components
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_173.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_173.componentFunctional_hasDerivAt
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_173.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_173.pauli_component_sign
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:27Z"
-    notes: "Blind math audit confirms delta W / delta A^{a,i} = +(g/(8 pi^2)) B_canon^{a,i} and W = +1 on unit-winding SU(2) pure gauge under the hybrid rescaling A_i = -A^i, D_j = partial_j - i A_j."
+    notes: "The earlier blind audit identifies the bulk derivative as +(g/(8 pi^2)) B_canon^{a,i} and gives W = +1 on unit-winding SU(2) pure gauge under the hybrid rescaling A_i = -A^i, D_j = partial_j - i A_j. T001-173 defines the real component functional on the unit cube. With tr(Ta Tb) = δab/2 and [Tb,Tc] = i s Σa f^{abc} Ta, the traced density has cubic coefficient s/6. Keeping the same spatial coefficients, s = −1 gives the printed functional. For C¹ fields and variations, with periodic data or variations zero on the six faces, its derivative is the integral of the variation paired with curl A minus half the colour cross product, divided by 8π². The colour tensor is antisymmetric in its last two indices."
   - id: "Ai:2020ptm#EQ-20"
     kind: equation
     title: Euclidean BPST instanton and anti-instanton gauge fields
