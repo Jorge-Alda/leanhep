@@ -1534,12 +1534,26 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/SubvolumeConvolution.lean
         declaration: LeanHEP.Topics.StrongCP.subvolume_convolution_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.sectorIntegral_convolution_fails_two_two
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.sectorIntegral_convolution_fails_one_one_wilson
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.gVillainPer_convolution_fails
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.ZVillainPer_interface_projection
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.ZVillainDecoupled_eq_convolution
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.order_of_limits_noncommute_pi_div_two
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.outer_limit_oscillates_at_two_pi_div_three
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:57Z"
-    notes: "T001-101: subvolume_convolution_iff proves, for weights Z_n(Omega) = exp(i n thetabar) g_n(Omega) with g real and even in n, that the convolution law for Z is equivalent to the law for g. Both laws are required for Omega_1, Omega_2 >= 0 and include summability. Neither law is proved from the path integral. The declaration uses thetabar = theta + alphabar and the even weights gtilde of L1778 and L1788."
+    notes: "T001-101: subvolume_convolution_iff proves, for weights Z_n(Omega) = exp(i n thetabar) g_n(Omega) with g real and even in n, that the convolution law for Z is equivalent to the law for g. Both laws are required for Omega_1, Omega_2 >= 0 and include summability. Neither law is proved from the path integral. The declaration uses thetabar = theta + alphabar and the even weights gtilde of L1778 and L1788. T001-164 (2D compact U(1) lattice gauge model; no claim about 4D Yang-Mills): tests discrete subvolume convolution and limit orders in explicit solvable 2D models. For the constrained-plaquette sector integral sectorIntegral W P q, discrete integer convolution fails for every PlaquetteWeight W at P1 = P2 = 2, q = 1 (sectorIntegral_convolution_fails_two_two: convolution sum is 0 while sectorIntegral W 4 1 > 0) and for Wilson at P1 = P2 = 1, q = 0 for all beta > 0 (sectorIntegral_convolution_fails_one_one_wilson). In the Villain-shifted model (beta > 0), discrete integer convolution also fails for gVillainPer for all P1, P2 >= 1 (gVillainPer_convolution_fails, gVillainPer_convolution_gt_one_one), whereas freezing the interface holonomy produces ZVillainDecoupled matching discrete convolution (ZVillainDecoupled_eq_convolution) and integrating over the interface holonomy projects onto the diagonal to recover ZVillainPer (ZVillainPer_interface_projection). For the Villain-shifted model (beta > 0), the normalized charge density RTrunc has opposite limit orders at theta = pi/2 (order_of_limits_noncommute_pi_div_two: N -> infinity first then P -> infinity gives i / (8 pi beta) != 0, while P -> infinity first at fixed N gives 0), and at theta = 2 pi / 3 the P -> infinity limit oscillates with N between 0 (for N = 3m) and i sqrt(3) / (2 pi^2 beta) != 0 (for N = 3m + 1) (outer_limit_oscillates_at_two_pi_div_three)."
   - id: "Ai:2020ptm#EQ-09"
     kind: equation
     title: Real sector-weight convolution equation

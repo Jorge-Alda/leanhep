@@ -477,12 +477,26 @@ items:
     validity_limits:
       - "Ai:2022htq#LIMIT-01"
     formalization_status: partially_proved
-    notes: "The model defines the sector weight with this phase. The linked theorem cancels a shared phase for a fixed observable and a nonzero sector weight. Deriving factorization and parity from the underlying theory remains separate."
+    notes: "The model defines the sector weight with this phase. The linked theorem cancels a shared phase for a fixed observable and a nonzero sector weight. Deriving factorization and parity from the underlying theory remains separate. T001-164 (2D compact U(1) lattice gauge model; no claim about 4D Yang-Mills): proves that on a periodic L1 x L2 torus (L1, L2 >= 1) the principal plaquette sum is always an integer multiple of 2 pi (torus_totalCharge_isInt), whereas on an open planar grid discrete Stokes' theorem gives integer total charge iff the boundary loop holonomy is in 2 pi Z (open_totalCharge_isInt_iff, with non-integer 1/2 witness open_totalCharge_not_int_witness for L1, L2 >= 1). For any positive even 2 pi-periodic continuous plaquette weight W (instantiated by Wilson and Villain weights), the constrained sector integral sectorIntegral W P q is nonnegative, vanishes for 2 |q| >= P (P >= 1), is strictly positive for 2 |q| < P (P >= 1), and is even in q (sectorIntegral_even). In the Villain-shifted heat-kernel model (P >= 1, beta > 0), Poisson summation yields ZVillainPer P beta theta = sum'_q exp(i theta q) gVillainPer P beta q with strictly positive, even, pure-Gaussian sector weights gVillainPer P beta q (ZVillainPer_eq_tsum_gVillainPer, gVillainPer_pos, gVillainPer_even), while villain_principal_eq_shifted_at_int and villain_principal_sub_shifted_bound relate literal principal-angle Villain mode coefficients to the shifted Gaussian modes. Open-boundary ZOpen W P theta is strictly smaller at theta = 2 pi than at theta = 0 for all P >= 1 (ZOpen_not_two_pi_periodic)."
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Defs/SectorPartition.lean
         declaration: LeanHEP.Topics.StrongCP.PhaseFactorizedSectorModel
       - file: LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean
         declaration: LeanHEP.Topics.StrongCP.single_sector_phase_cancels
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.torus_totalCharge_isInt
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.open_totalCharge_isInt_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.sectorIntegral_even
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.ZVillainPer_eq_tsum_gVillainPer
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.gVillainPer_even
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.ZOpen_not_two_pi_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.villain_principal_sub_shifted_bound
     extracted_by:
       github: Jorge-Alda
       model: Gemini 4 Carbon
