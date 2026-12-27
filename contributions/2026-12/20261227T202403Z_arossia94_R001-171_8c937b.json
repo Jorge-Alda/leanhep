@@ -1,0 +1,36 @@
+{
+  "id": "20261227T202403Z_arossia94_R001-171_8c937b",
+  "task_id": "R001-171",
+  "reviewed_task_id": "T001-171",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-171] Ai:2024vfa#DEF-03 describes gluing by gauge transformations. On the unit four-box, take every scalar field component to be the product of the four coordinates. The zero transition satisfies FaceGluedAll and the strict corner cocycle. The normal component is zero on each lower face and one at the upper corner, which rules out full face matching by any pointwise-invertible scalar transition. The registry should state the invertibility condition required for the face equations to describe a gauge transformation. The winding and edge theorems already assume pointwise invertibility.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-171.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_171.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "missing_hypothesis",
+    "witness_theorems": 11,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 897,
+  "created_at": "2026-12-27T20:24:03Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "6f4f8d2d648088f958c2ce2bad23da417a516fbaa66c5b09ea7dc586f6dac304",
+    "report_sha256": "c7416b8e2248a6022ec32941726889a1663588659577c415f990e56644098ee4",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T20:19:21Z"
+  }
+}
