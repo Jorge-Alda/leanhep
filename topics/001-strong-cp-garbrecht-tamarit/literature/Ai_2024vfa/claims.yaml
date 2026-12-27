@@ -643,7 +643,21 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.surjective_of_winding_ne_zero
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.winding_eq_zero_of_commute
-    notes: "The quantization argument uses the corrected finite transformation in ANOM-001-09. This leaves the abstract winding-shift hypothesis in the parity calculation unchanged. T001-29 proves the normalized shift equals the winding integral for 2×2 matrix fields under differentiability, equal mixed partials of U, integrability and matching normal flux. Integrality of the degree and the four-dimensional charge argument remain outside this result. T001-152 extends the periodic statement to any complete normed unital complex algebra with a continuous cyclic functional: for C^2 invertible U and C^1 A, both of period one, W[A'] - W[A] equals the winding integral on the unit cube (csFunctional_gauge_periodic), and, for C^2, pointwise invertible, period-one U_1 and U_2, the winding integral on the unit cube is additive under their product (winding_mul). It constructs smooth period-one maps U_k into SU(2) with winding integral k for every integer k (winding_Uk, csFunctional_shift_Uk). T001-159 constructs smooth period-one SU(2) maps Vk k (for all k in Z) equal to 1 with all iterated Frechet derivatives of order m >= 1 vanishing on all six faces of [0,1]^3 (Vk_eq_one_and_derivs_zero_on_boundary), proves winding_Vk = k and csFunctional_shift_Vk = k for every C^1 2x2 potential A (no periodicity of A needed), embeds Uk and Vk into SU(N) for every N >= 2 preserving SU(N) membership, smoothness, period-one periodicity, boundary constancy (for VkN), winding k, and N x N Chern-Simons shift k (for every C^1 A under VkN N k and every period-one C^1 A under UkN N k, with an explicit non-Abelian, non-block-diagonal N = 3 constant potential A3 of value 1/(2 pi^2) shifting to 1/(2 pi^2) + k), derives the exact homotopy variational derivative d/ds W[H_s] = (int div_x J)/(8 pi^2) for jointly C^2 pointwise-invertible homotopies H on R x R^3 in any complete normed unital complex algebra with cyclic continuous trace, proves invariance on [0,1]^3 when H_s is period-one on s in [0,1] or constant in s in [0,1] on all six boundary hyperplanes x_i in {0,1}, deduces W = k for matrix maps connected to Vk k or VkN N k (N >= 2) by a jointly C^2, pointwise-invertible (det H != 0), period-one homotopy on [0,1], and proves that any C^2 period-one SU(2) map omitting a single point of SU(2) has winding 0 (so nonzero winding implies surjectivity onto SU(2)). Unconditional integrality of the winding integral for an arbitrary smooth periodic map without a homotopy or point-omission hypothesis and the four-dimensional charge argument remain unproved."
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.transitionMatrix_mem_SU
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.corner_path_products
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.fractional_implies_corner_mismatch
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.charge_fixed_class_exact
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.fixed_class_integral_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.fixed_class_realize_ge_three
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.fixed_class_realize_two_odd
+    notes: "The quantization argument uses the corrected finite transformation in ANOM-001-09. This leaves the abstract winding-shift hypothesis in the parity calculation unchanged. T001-29 proves the normalized shift equals the winding integral for 2×2 matrix fields under differentiability, equal mixed partials of U, integrability and matching normal flux. Integrality of the degree and the four-dimensional charge argument remain outside this result. T001-152 extends the periodic statement to any complete normed unital complex algebra with a continuous cyclic functional: for C^2 invertible U and C^1 A, both of period one, W[A'] - W[A] equals the winding integral on the unit cube (csFunctional_gauge_periodic), and, for C^2, pointwise invertible, period-one U_1 and U_2, the winding integral on the unit cube is additive under their product (winding_mul). It constructs smooth period-one maps U_k into SU(2) with winding integral k for every integer k (winding_Uk, csFunctional_shift_Uk). T001-159 constructs smooth period-one SU(2) maps Vk k (for all k in Z) equal to 1 with all iterated Frechet derivatives of order m >= 1 vanishing on all six faces of [0,1]^3 (Vk_eq_one_and_derivs_zero_on_boundary), proves winding_Vk = k and csFunctional_shift_Vk = k for every C^1 2x2 potential A (no periodicity of A needed), embeds Uk and Vk into SU(N) for every N >= 2 preserving SU(N) membership, smoothness, period-one periodicity, boundary constancy (for VkN), winding k, and N x N Chern-Simons shift k (for every C^1 A under VkN N k and every period-one C^1 A under UkN N k, with an explicit non-Abelian, non-block-diagonal N = 3 constant potential A3 of value 1/(2 pi^2) shifting to 1/(2 pi^2) + k), derives the exact homotopy variational derivative d/ds W[H_s] = (int div_x J)/(8 pi^2) for jointly C^2 pointwise-invertible homotopies H on R x R^3 in any complete normed unital complex algebra with cyclic continuous trace, proves invariance on [0,1]^3 when H_s is period-one on s in [0,1] or constant in s in [0,1] on all six boundary hyperplanes x_i in {0,1}, deduces W = k for matrix maps connected to Vk k or VkN N k (N >= 2) by a jointly C^2, pointwise-invertible (det H != 0), period-one homotopy on [0,1], and proves that any C^2 period-one SU(2) map omitting a single point of SU(2) has winding 0 (so nonzero winding implies surjectivity onto SU(2)). Unconditional integrality of the winding integral for an arbitrary smooth periodic map without a homotopy or point-omission hypothesis and the four-dimensional charge argument remain unproved. T001-172 treats the four-dimensional charge directly for linear diagonal connections on a rectangular fundamental domain with positive side lengths. Traceless curvature gives SU(N)-valued face transitions. Nonintegral charge forces failure of the strict corner cocycle in the fundamental representation (torus.tex L202-207). If the six normalized face fluxes in colour a are n_a + t/N for integer arrays n_a and t, their colour sums vanish, and N > 0, the charge is the sum of Pf(n_a) minus Pf(t)/N. It is integral exactly when N divides Pf(t). The source's general winding-number argument remains open."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -670,8 +684,23 @@ items:
       - "Ai:2024vfa#ASSUMP-04"
       - "Ai:2024vfa#ASSUMP-05"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.transition_cocycle_iff_integer_flux
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.face_integral_eq_normalizedFlux
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.boxCharge_eq_charge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.abelian_box_range
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.strict_box_rank_two
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.strict_box_rank_ge_three
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.central_box_range
+    notes: "T001-172 evaluates the box integral for a constant diagonal curvature with orientation 0123 and the ordinary fundamental trace. For positive side lengths, each Abelian colour contributes the Pfaffian of its six face fluxes in units of 2 pi. A single U(1) field with exact corner matching realizes every integer. With traceless diagonal curvature the strict range is 2Z at rank two and Z at rank three or greater. Allowing a scalar central defect on each face gives (1/N)Z for N >= 2. The calculation is restricted to this explicit family of linear connections."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
