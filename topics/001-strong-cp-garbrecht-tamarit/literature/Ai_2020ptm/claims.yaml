@@ -1018,13 +1018,22 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2020ptm#LIMIT-01"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.chiral_dyad_error
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.inverseWeights_phases
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:55Z"
+    notes: >-
+      The finite Euclidean matrix model controls the error of adding one inverse-mass dyad
+      per centre. The bound assumes nonzero mass and nonsingular centre Gram matrix. This
+      compares the dyad weights and leaves the time-ordered propagator, its overall factors
+      of i and the gas average outside the formalization.
   - id: "Ai:2020ptm#EQ-02"
     kind: equation
     title: Fixed-sector single-flavour fermion two-point correlator in terms of modified Bessel functions
@@ -1525,12 +1534,26 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Claims/SubvolumeConvolution.lean
         declaration: LeanHEP.Topics.StrongCP.subvolume_convolution_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.sectorIntegral_convolution_fails_two_two
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.sectorIntegral_convolution_fails_one_one_wilson
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.gVillainPer_convolution_fails
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.ZVillainPer_interface_projection
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.ZVillainDecoupled_eq_convolution
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.order_of_limits_noncommute_pi_div_two
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.outer_limit_oscillates_at_two_pi_div_three
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:21:57Z"
-    notes: "T001-101: subvolume_convolution_iff proves, for weights Z_n(Omega) = exp(i n thetabar) g_n(Omega) with g real and even in n, that the convolution law for Z is equivalent to the law for g. Both laws are required for Omega_1, Omega_2 >= 0 and include summability. Neither law is proved from the path integral. The declaration uses thetabar = theta + alphabar and the even weights gtilde of L1778 and L1788."
+    notes: "T001-101: subvolume_convolution_iff proves, for weights Z_n(Omega) = exp(i n thetabar) g_n(Omega) with g real and even in n, that the convolution law for Z is equivalent to the law for g. Both laws are required for Omega_1, Omega_2 >= 0 and include summability. Neither law is proved from the path integral. The declaration uses thetabar = theta + alphabar and the even weights gtilde of L1778 and L1788. T001-164 (2D compact U(1) lattice gauge model; no claim about 4D Yang-Mills): tests discrete subvolume convolution and limit orders in explicit solvable 2D models. For the constrained-plaquette sector integral sectorIntegral W P q, discrete integer convolution fails for every PlaquetteWeight W at P1 = P2 = 2, q = 1 (sectorIntegral_convolution_fails_two_two: convolution sum is 0 while sectorIntegral W 4 1 > 0) and for Wilson at P1 = P2 = 1, q = 0 for all beta > 0 (sectorIntegral_convolution_fails_one_one_wilson). In the Villain-shifted model (beta > 0), discrete integer convolution also fails for gVillainPer for all P1, P2 >= 1 (gVillainPer_convolution_fails, gVillainPer_convolution_gt_one_one), whereas freezing the interface holonomy produces ZVillainDecoupled matching discrete convolution (ZVillainDecoupled_eq_convolution) and integrating over the interface holonomy projects onto the diagonal to recover ZVillainPer (ZVillainPer_interface_projection). For the Villain-shifted model (beta > 0), the normalized charge density RTrunc has opposite limit orders at theta = pi/2 (order_of_limits_noncommute_pi_div_two: N -> infinity first then P -> infinity gives i / (8 pi beta) != 0, while P -> infinity first at fixed N gives 0), and at theta = 2 pi / 3 the P -> infinity limit oscillates with N between 0 (for N = 3m) and i sqrt(3) / (2 pi^2 beta) != 0 (for N = 3m + 1) (outer_limit_oscillates_at_two_pi_div_three)."
   - id: "Ai:2020ptm#EQ-09"
     kind: equation
     title: Real sector-weight convolution equation
@@ -3395,6 +3418,18 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.flipped_duality_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.flipped_not_opposite
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.fieldSquare_radial
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.dualContraction_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.actionDensity_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.chargeDensity_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.tendsto_actionDensity
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.tendsto_chargeDensity
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
@@ -3408,7 +3443,11 @@ items:
       self-duality for η and anti-self-duality for the barred symbol. If only
       the bracket sign is reversed, each colour has the original duality
       exactly at the origin and has both Hodge components elsewhere.
-      The winding numbers are source labels here. T001-161 addresses the charge integral.
+      T001-161 integrates these centred fields over Euclidean four-space.
+      For every positive size, the normalized charge is +1 for the unbarred
+      symbol and −1 for the barred symbol. The pure gauge action is 8π²/g²
+      for nonzero g. Against bounded continuous real tests, the shrinking
+      charge and action densities tend to these masses times evaluation at zero.
   - id: "Ai:2020ptm#EQ-21"
     kind: equation
     title: Analytic continuation of Euclidean massive Dirac operator to Minkowski space
@@ -3516,6 +3555,22 @@ items:
     validity_limits: []
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.modeEntry
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.modeDensity_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.rowDensity_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.colDensity_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.entryDensity_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.modeVector_memLp
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.modeVector_L2_norm
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.tendsto_modeDensity
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_162.diracOp_printed_left_barred
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
@@ -3539,7 +3594,29 @@ items:
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:30Z"
-    notes: "Single zero mode assumed (n_+ + n_- = 1, eta = -1); for eta = +1 switch chiral block and replace alpha -> -alpha. T001-162 formally verifies the Euclidean Weyl Clifford algebra (noting γ₁^E γ₂^E γ₃^E γ₄^E = -γ⁵, opposite sign to CPlimits.tex L542); for ρ > 0, proves the printed radial profile solves both matched BPST Dirac equations for D_m = ∂_m - i A_m (while for +i A_m the Dirac action on the printed (η̄, left) profile is nonzero at x = e₀, and (x²+ρ²)^{3/2} solves both matched equations pointwise but its leftSpinor is not square-integrable (L²) on ℝ⁴); proves for ρ > 0, any c ≠ 0, and any f : ℝ → ℂ differentiable on (0, ∞) that any opposite-chirality radial solution satisfies f(u) = 0 for all u > 0; establishes for ρ > 0 exact 4D radial L² normalization = 1 and ℝ⁴ square-integrability (L²) of leftSpinor (printedProfile ρ); and in a finite-dimensional ChiralDiracModel (non-vacuity witnessed in 3D for ω ≠ 0) proves bijectivity iff m ≠ 0 for all real m, α, isolates the genuine simple pole (m e^{i s α})⁻¹ P₀ for real m ≠ 0 (P₀ ≠ 0 since ‖v₀‖ = 1; totalized poleTerm 0 α = 0 via 0⁻¹ = 0), and establishes the uniform operator-norm bound ‖M(m,α)⁻¹ - (m e^{i s α})⁻¹ P₀ - D_⊥⁻¹‖ ≤ |m|‖D_⊥⁻¹‖² for all real m ≠ 0 and α ∈ ℝ. Continuum index counting, continuum nonzero Dirac spectrum, and Minkowski analytic continuation remain outside scope."
+    notes: >-
+      The source assumes a single zero mode (n_+ + n_- = 1, eta = -1); for eta = +1 it
+      switches chiral block and replaces alpha by -alpha. T001-161 evaluates the printed
+      spinor at positive size on Euclidean four-space (L593–598, eq:zeromodeanti). Each row
+      or column contributes 1/2 to its squared norm. The four-entry vector has L² norm one.
+      As the size decreases to zero through positive values, its squared density converges
+      against bounded continuous real tests to evaluation at the origin. The Dirac equation,
+      multiplicity, regulated propagator and continuation remain outside this normalization
+      calculation. T001-162 formally verifies the Euclidean Weyl Clifford algebra (noting
+      γ₁^E γ₂^E γ₃^E γ₄^E = -γ⁵, opposite sign to CPlimits.tex L542); for ρ > 0, proves the
+      printed radial profile solves both matched BPST Dirac equations for D_m = ∂_m - i A_m
+      (while for +i A_m the Dirac action on the printed (η̄, left) profile is nonzero at x =
+      e₀, and (x²+ρ²)^{3/2} solves both matched equations pointwise but its leftSpinor is
+      not square-integrable (L²) on ℝ⁴); proves for ρ > 0, any c ≠ 0, and any f : ℝ → ℂ
+      differentiable on (0, ∞) that any opposite-chirality radial solution satisfies f(u) =
+      0 for all u > 0; establishes for ρ > 0 exact 4D radial L² normalization = 1 and ℝ⁴
+      square-integrability (L²) of leftSpinor (printedProfile ρ); and in a
+      finite-dimensional ChiralDiracModel (non-vacuity witnessed in 3D for ω ≠ 0) proves
+      bijectivity iff m ≠ 0 for all real m, α, isolates the genuine simple pole (m e^{i s
+      α})⁻¹ P₀ for real m ≠ 0 (P₀ ≠ 0 since ‖v₀‖ = 1; totalized poleTerm 0 α = 0 via 0⁻¹ =
+      0), and establishes the uniform operator-norm bound ‖M(m,α)⁻¹ - (m e^{i s α})⁻¹ P₀ -
+      D_⊥⁻¹‖ ≤ |m|‖D_⊥⁻¹‖² for all real m ≠ 0 and α ∈ ℝ. Continuum index counting, continuum
+      nonzero Dirac spectrum, and Minkowski analytic continuation remain outside scope.
   - id: "Ai:2020ptm#EQ-23"
     kind: equation
     title: Euclidean complex-mass 2x2 Dirac block, eigenvectors, and spectral propagator
@@ -4329,12 +4406,16 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.shiftedMomentum_commutator
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_174.rephase_source_coefficient
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_174.momentum_shift_unique
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:18Z"
-    notes: "T001-101: shiftedMomentum_commutator is an algebraic model with a derivation D on a commutative complex algebra and P_kappa = -i D - kappa (D W). It proves P_kappa a - a P_kappa = -i (D a) for multiplication by a, independently of kappa. With D W for (g/(8 pi^2)) B, the momentum on L2254 is P_kappa with kappa = -alpha, and the first commutator on L2246 follows with D A = 1. One derivation stands for one field component. The commutator [Pi, Pi] = 0, the delta functions and the Hamiltonian density are not covered."
+    notes: "T001-101: shiftedMomentum_commutator is an algebraic model with a derivation D on a commutative complex algebra and P_kappa = -i D - kappa (D W). It proves P_kappa a - a P_kappa = -i (D a) for multiplication by a, independently of kappa. With D W for (g/(8 pi^2)) B, the momentum on L2254 is P_kappa with kappa = -alpha, and the first commutator on L2246 follows with D A = 1. One derivation stands for one field component. The commutator [Pi, Pi] = 0, the delta functions and the Hamiltonian density are not covered. T001-174 takes the one-dimensional momentum −i d/dx + a W′, with kinetic coefficient one in its square. For C² profiles and states, conjugation by exp(−ibW) sends a to a+b. Writing a = α−θ gives a forward shift of +b in α at fixed θ. At a point where both W′ and the state are nonzero, equality of the two momentum actions fixes the new coefficient uniquely."
   - id: "Ai:2020ptm#EQ-34"
     kind: equation
     title: "Large gauge eigenvalue condition and rephased Hamiltonian H'"
@@ -4372,12 +4453,18 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.bloch_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_174.rephase_to_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_174.hamiltonian_intertwines
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_174.smoothDomain_rephase_iff
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:19Z"
-    notes: "L2271 sets alpha = theta before rephasing. Substituting Psi = exp(i theta' W) Psi' into L2261 shifts the coefficient of g^2 B/(8 pi^2) from alpha - theta to alpha - theta + theta', giving +theta' in L2282. With (G_n Psi)(A) = Psi(G_n^{-1} A) and W(G_n A) = W(A) + n, the phase cancels the character of Psi. T001-101: bloch_iff takes a bijection U of a configuration space and a real function W with W(U a) = W(a) + 1. It proves that Psi(U^n a) = exp(i n theta) Psi(a) for all integers n and all a exactly when exp(-i theta W) Psi is invariant under U. With (G_n Psi)(A) = Psi(U^{-n} A) and theta = theta' this is the eigenvalue condition on L2269 and the invariance of Psi' on L2280. If instead (G_n Psi)(A) = Psi(U^n A), the sign of theta' is reversed. The Hamiltonian H' is not part of this statement."
+    notes: "L2271 sets alpha = theta before rephasing. Substituting Psi = exp(i theta' W) Psi' into L2261 shifts the coefficient of g^2 B/(8 pi^2) from alpha - theta to alpha - theta + theta', giving +theta' in L2282. With (G_n Psi)(A) = Psi(G_n^{-1} A) and W(G_n A) = W(A) + n, the phase cancels the character of Psi. T001-101: bloch_iff takes a bijection U of a configuration space and a real function W with W(U a) = W(a) + 1. It proves that Psi(U^n a) = exp(i n theta) Psi(a) for all integers n and all a exactly when exp(-i theta W) Psi is invariant under U. With (G_n Psi)(A) = Psi(U^{-n} A) and theta = theta' this is the eigenvalue condition on L2269 and the invariance of Psi' on L2280. If instead (G_n Psi)(A) = Psi(U^n A), the sign of theta' is reversed. The Hamiltonian H' is not part of this statement. T001-174 computes the change of both endpoint traces on an interval of positive length L. For real C² W with W(x+L)=W(x)+1, the multiplier exp(−ibW) takes the C² domain of angle s onto that of angle s−b. Taking b=s makes the traces periodic and adds b to the derivative coupling."
   - id: "Ai:2020ptm#EQ-35"
     kind: equation
     title: Free Minkowski complex-mass Dirac eigenvalues and explicit spinor eigenvectors
@@ -4713,9 +4800,23 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_shiftedMomentum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.RephasedHilbert.twisted_to_periodic_spectrum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.RephasedHilbert.magneticGraph_self_adjoint
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.RephasedHilbert.magneticGraph_domain
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.RephasedHilbert.magneticGraph_shift
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_174.magneticGraph_smoothDomain_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.RephasedHilbert.position_expectation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_174.bare_momentum_counterexample
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:24Z"
-    notes: "In L2261 the coefficient of g^2 B/(8 pi^2) is alpha - theta. Matching +theta' in L2282 gives alpha = theta + theta', hence delta alpha = +theta' from the starting value in L2271. Unitary equivalence requires transporting the operator domain and observables by the same rephasing, including linear couplings to E. The operator inside the square at L2261 is -E, and that at L2282 is -E'. L2263 omits g and L2286 reverses the transported field. See reports/R001-101.md. Equality of spectra between different theta' sectors at fixed alpha is a separate assertion in L2271. T001-101: conj_shiftedMomentum proves E^{-1} P_kappa (E Psi) = P_{kappa-c} Psi for P_kappa = -i D - kappa (D W) in a commutative complex algebra, where E denotes a phase unit distinct from the electric field, with D E = i c (D W) E, as for E = exp(i c W). With D W for (g/(8 pi^2)) B, the operator inside the square on L2261 is g P_kappa with kappa = theta - alpha. At alpha = theta and c = theta' the result is P_{-theta'} = -i D + theta' (D W), as on L2282, so alpha changes by +theta'. Hilbert spaces, domains, spectra and observables are not covered."
+    notes: "In L2261 the coefficient of g^2 B/(8 pi^2) is alpha - theta. Matching +theta' in L2282 gives alpha = theta + theta', hence delta alpha = +theta' from the starting value in L2271. Unitary equivalence requires transporting the operator domain and observables by the same rephasing, including linear couplings to E. The operator inside the square at L2261 is -E, and that at L2282 is -E'. L2263 omits g and L2286 reverses the transported field. See reports/R001-101.md. Equality of spectra between different theta' sectors at fixed alpha is a separate assertion in L2271. T001-101: conj_shiftedMomentum proves E^{-1} P_kappa (E Psi) = P_{kappa-c} Psi for P_kappa = -i D - kappa (D W) in a commutative complex algebra, where E denotes a phase unit distinct from the electric field, with D E = i c (D W) E, as for E = exp(i c W). With D W for (g/(8 pi^2)) B, the operator inside the square on L2261 is g P_kappa with kappa = theta - alpha. At alpha = theta and c = theta' the result is P_{-theta'} = -i D + theta' (D W), as on L2282, so alpha changes by +theta'. Hilbert spaces, domains, spectra and observables are not covered. T001-174 establishes unitary equivalence on an interval of positive length with real continuous potential. For a real C² profile with unit increment over the interval, rephasing by exp(−ibW) transports the domain of coupling a and angle s to that of coupling a+b and angle s−b. The two self-adjoint graphs have equal spectra. A continuous real position multiplier has the same expectation in the transported state. For W(x)=x and b=1, bare momentum acting on a constant state gives an explicit failure of covariance. This comparison concerns the interval model."

@@ -479,6 +479,12 @@ items:
       - "Ai:2024cnp#LIMIT-02"
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.exact_chiral_dyads
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.inverse_chiral_blocks
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.complementary_inverse_perturbation
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_162.ChiralDiracModel.massOp_bijective_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
@@ -492,7 +498,20 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:08Z"
-    notes: "T001-162 establishes in a finite-dimensional ChiralDiracModel with 1D chiral kernel (‖v₀‖ = 1; non-vacuity witnessed by an explicit 3D instance for ω ≠ 0) that for all real m, α ∈ ℝ, M(m, α) is bijective iff m ≠ 0; for all nonzero real m ≠ 0 and real α, isolates the genuine simple pole (m e^{i s α})⁻¹ P₀ (giving (m e^{-i α})⁻¹ P₀ for s = -1; nonzero numerator P₀ since ‖v₀‖ = 1, while totalized poleTerm 0 α = 0 via 0⁻¹ = 0) and proves the uniform operator-norm error bound ‖M(m,α)⁻¹ - (m e^{i s α})⁻¹ P₀ - D_⊥⁻¹‖ ≤ |m|‖D_⊥⁻¹‖² (hence convergence to D_⊥⁻¹ along m → 0, m ≠ 0). Continuum unbounded Dirac operators and continuous-spectrum sums remain outside scope."
+    notes: >-
+      In the finite chiral model at nonzero mass, orthonormal exact modes give weighted
+      dyads when M S₀ = I − UU†, where M is the full massive matrix and U contains the
+      modes. For an invertible massless complementary block D and a perturbation E with
+      ‖D⁻¹‖ ‖E‖ < 1, the difference of the two complementary inverses admits an explicit
+      bound. The continuum spectral sum remains open. T001-162 establishes in a
+      finite-dimensional ChiralDiracModel with 1D chiral kernel (‖v₀‖ = 1; non-vacuity
+      witnessed by an explicit 3D instance for ω ≠ 0) that for all real m, α ∈ ℝ, M(m, α) is
+      bijective iff m ≠ 0; for all nonzero real m ≠ 0 and real α, isolates the genuine
+      simple pole (m e^{i s α})⁻¹ P₀ (giving (m e^{-i α})⁻¹ P₀ for s = -1; nonzero numerator
+      P₀ since ‖v₀‖ = 1, while totalized poleTerm 0 α = 0 via 0⁻¹ = 0) and proves the
+      uniform operator-norm error bound ‖M(m,α)⁻¹ - (m e^{i s α})⁻¹ P₀ - D_⊥⁻¹‖ ≤
+      |m|‖D_⊥⁻¹‖² (hence convergence to D_⊥⁻¹ along m → 0, m ≠ 0). Continuum unbounded Dirac
+      operators and continuous-spectrum sums remain outside scope.
   - id: "Ai:2024cnp#EQ-04"
     kind: equation
     title: Green function in the dilute gas
@@ -515,13 +534,30 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-01"
       - "Ai:2024cnp#LIMIT-02"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.chiral_dyad_error
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.weightedDyads_apply
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.splitPair_diag_defects
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.splitPair_small_splitting
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.splitPair_large_splitting
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:08Z"
+    notes: >-
+      For a finite chiral block at nonzero mass and centre columns with nonsingular Gram
+      matrix, the Euclidean operator-norm estimate separates the background residual, the
+      Gram defect and the action of the massless operator on the columns. For a pair with
+      splitting |t| and positive mass m, the relative diagonal error reaches one half at |t|
+      = m. The model supplies no relation between |t| and the separation of continuum
+      instantons.
   - id: "Ai:2024cnp#EQ-05"
     kind: equation
     title: Propagator away from the instanton centers
@@ -548,6 +584,10 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_95.dirac_product_eq
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_95.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_95.gammaE_anticomm
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.exact_chiral_entry_away
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.away_entry_of_vanishing_mixing
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -561,6 +601,13 @@ items:
       the partner numerator +iγ·p + m exp(−iαγ⁵) and scalar p² + m².
       Division requires p² + m² ≠ 0. The links cover the algebra, leaving the
       Fourier integral, Green function identity and spatial approximation open.
+      T001-163 treats the finite analogue of the spatial approximation. For orthonormal
+      exact modes U and a reference satisfying M S₀ = I − UU† at nonzero mass, a matrix
+      element equals its background value if every centre vanishes at one of its endpoints.
+      For an invertible complementary block and invertible Schur complement, a complementary
+      entry equals that of the inverse complementary block if its propagated mixing row or
+      column vanishes. Identifying that
+      entry with S₀ also requires agreement of the reference there.
   - id: "Ai:2024cnp#CLAIM-02"
     kind: claim
     title: Mass-phase alignment before the sector sum
@@ -579,13 +626,22 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-01"
       - "Ai:2024cnp#LIMIT-02"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.inverseWeights_phases
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.splitPair_no_splitting
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:08Z"
+    notes: >-
+      With negative chirality on the first summand, the inverse weights at nonzero real mass
+      are exp(iα)/m on the left and exp(−iα)/m on the right. Only the mass phase enters the
+      finite operator. Sector weighting and the CP properties of a summed correlator remain
+      open.
   - id: "Ai:2024cnp#EQ-06"
     kind: equation
     title: Fixed-sector Bessel weight in the gas
@@ -1068,7 +1124,7 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-04"
     formalization_status: partially_proved
-    notes: "The convolution law itself is encoded as the hypothesis structure SubvolumeConvolution (Claims/SubvolumeConvolution.lean). T001-37 derives its consequences for the Fourier generating function G(phi,Omega) = sum'_n g n Omega * exp(i n phi). Convolution and absolute slice summability give multiplicativity in the volume, G(phi,Omega1+Omega2) = G(phi,Omega1) G(phi,Omega2) (genFun_add). Multiplicativity does NOT by itself give G(phi,0)=1: the zero family g = 0 satisfies convolution and absolute summability for every slice yet has G(phi,0)=0 (genFun_zero_needs_normalization). The missing ingredient is the independent initial condition g(n,0) = delta_{n0}; assuming it also gives G(phi,0) = 1 (genFun_zero). The regrouping of the double sum along the antidiagonals is isolated as tsum_diagonal. With convolution, absolute slice summability, zero-volume normalization and differentiability within the nonnegative volume ray, genFun_exp_form proves the closed form G(phi,Omega) = exp(Omega * h(phi)) with h(phi) the one-sided volume derivative at Omega = 0 (genFunH), and sector parity gives G(-phi,Omega) = G(phi,Omega) and the evenness of h (genFun_even_of_parity, genFunH_even_of_parity). The theorem first_harmonic_eq_two_beta_cos gives h(phi) = 2 beta cos(phi) for real, even h of the form A e^{i phi} + B e^{-i phi}. This pure first-harmonic form excludes the constant term and higher modes. Under the convolution, summability, normalization, parity and differentiability hypotheses, genFun_exp_form_cos assumes that form and proves G(phi,Omega) = exp(2 beta Omega cos phi) for some real beta, every real phi and every Omega >= 0. Reality of h follows from parity and differentiability at Omega = 0 (genFunH_im_eq_zero_of_parity, genFunH_conj_eq_self). T001-55 derives the assumed harmonic form from the paper's ansatz under differentiability of each f_k at 0, absolute slice summability and domination of the difference quotients at Omega = 0 (genFunH_of_ansatz_cos). It also shows that, under the convolution law, absolute slice summability and zero-volume normalization (g n 0 = delta_{n0}), a right derivative of G at 0 already gives differentiability on the whole ray (hasDerivWithinAt_of_mul). T001-60 uses the law for complex weights: with absolute slice summability it makes the complex generating function multiplicative for nonnegative volumes, G(phi, Omega1 + Omega2) = G(phi, Omega1) G(phi, Omega2) for Omega1, Omega2 >= 0 (genFunC_add). The families exp(c Omega) I_n(2 beta Omega) and r^n I_n(2 rho Omega) (r ≠ 0) satisfy it (expBessel_convolution, ratioModel_convolution)."
+    notes: "The convolution law itself is encoded as the hypothesis structure SubvolumeConvolution (Claims/SubvolumeConvolution.lean). T001-37 derives its consequences for the Fourier generating function G(phi,Omega) = sum'_n g n Omega * exp(i n phi). Convolution and absolute slice summability give multiplicativity in the volume, G(phi,Omega1+Omega2) = G(phi,Omega1) G(phi,Omega2) (genFun_add). Multiplicativity does NOT by itself give G(phi,0)=1: the zero family g = 0 satisfies convolution and absolute summability for every slice yet has G(phi,0)=0 (genFun_zero_needs_normalization). The missing ingredient is the independent initial condition g(n,0) = delta_{n0}; assuming it also gives G(phi,0) = 1 (genFun_zero). The regrouping of the double sum along the antidiagonals is isolated as tsum_diagonal. With convolution, absolute slice summability, zero-volume normalization and differentiability within the nonnegative volume ray, genFun_exp_form proves the closed form G(phi,Omega) = exp(Omega * h(phi)) with h(phi) the one-sided volume derivative at Omega = 0 (genFunH), and sector parity gives G(-phi,Omega) = G(phi,Omega) and the evenness of h (genFun_even_of_parity, genFunH_even_of_parity). The theorem first_harmonic_eq_two_beta_cos gives h(phi) = 2 beta cos(phi) for real, even h of the form A e^{i phi} + B e^{-i phi}. This pure first-harmonic form excludes the constant term and higher modes. Under the convolution, summability, normalization, parity and differentiability hypotheses, genFun_exp_form_cos assumes that form and proves G(phi,Omega) = exp(2 beta Omega cos phi) for some real beta, every real phi and every Omega >= 0. Reality of h follows from parity and differentiability at Omega = 0 (genFunH_im_eq_zero_of_parity, genFunH_conj_eq_self). T001-55 derives the assumed harmonic form from the paper's ansatz under differentiability of each f_k at 0, absolute slice summability and domination of the difference quotients at Omega = 0 (genFunH_of_ansatz_cos). It also shows that, under the convolution law, absolute slice summability and zero-volume normalization (g n 0 = delta_{n0}), a right derivative of G at 0 already gives differentiability on the whole ray (hasDerivWithinAt_of_mul). T001-60 uses the law for complex weights: with absolute slice summability it makes the complex generating function multiplicative for nonnegative volumes, G(phi, Omega1 + Omega2) = G(phi, Omega1) G(phi, Omega2) for Omega1, Omega2 >= 0 (genFunC_add). The families exp(c Omega) I_n(2 beta Omega) and r^n I_n(2 rho Omega) (r ≠ 0) satisfy it (expBessel_convolution, ratioModel_convolution). T001-164 (2D compact U(1) lattice gauge model; no claim about 4D Yang-Mills): shows that discrete integer subvolume convolution fails in both the constrained-plaquette integral for any PlaquetteWeight W (sectorIntegral_convolution_fails_two_two at P1 = P2 = 2, q = 1; sectorIntegral_convolution_fails_one_one_wilson for Wilson at P1 = P2 = 1, q = 0, beta > 0) and the Villain-shifted periodic model for all P1, P2 >= 1, beta > 0 (gVillainPer_convolution_fails, ZVillainPer_lt_decoupled). Freezing the interior interface holonomy gives ZVillainDecoupled equal to the discrete-convolution generating series (ZVillainDecoupled_eq_convolution), whereas integrating over the interface holonomy recovers ZVillainPer (ZVillainPer_interface_projection); open-boundary ZOpen factorizes multiplicatively (ZOpen_add). In the Villain-shifted model (beta > 0), sector ratios for P >= 1 are pure Gaussian in continuum area A = P / beta (gVillainPer_ratio_eq_gaussian, gVillainPer_ratio_two_eq_pow_four), differing from the modified Bessel ratio besselINat 2 x / besselINat 0 x > (besselINat 1 x / besselINat 0 x)^4 for 0 < x <= 1 (besselINat_ratio_gt_pow_four); thermodynamic free-energy density converges to (1/2) log(2 pi beta) + theta^2 / (8 pi^2 beta) on (-pi, pi) (tendsto_freeEnergy_order1) and (1/2) log(2 pi beta) + 1 / (8 beta) at theta = pi (tendsto_freeEnergy_order1_pi). In the volume-first order (P -> infinity at fixed N, beta > 0), RTrunc -> 0 whenever dirichletKernel N theta != 0 (tendsto_RTrunc_atTop_P_of_dirichlet_ne_zero), RTrunc -> i tan(theta_k / 2) / (2 pi^2 beta) at every Dirichlet zero theta_k = 2 pi k / (2 N + 1) (1 <= k <= 2 N, N >= 1; tendsto_RTrunc_at_root), and the truncated partition function satisfies (ZTrunc P 1 beta pi).re < 0 eventually as P -> infinity (ZTrunc_real_neg_at_N1_pi)."
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_37.lean
         declaration: LeanHEP.Topics.StrongCP.GenFun.genFun_add
@@ -1096,6 +1152,34 @@ items:
         declaration: LeanHEP.Topics.StrongCP.SmallVolumeConverse.expBessel_convolution
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_60.lean
         declaration: LeanHEP.Topics.StrongCP.SmallVolumeConverse.ratioModel_convolution
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.gVillainPer_convolution_fails
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.ZVillainPer_lt_decoupled
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.ZVillainPer_interface_projection
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.ZVillainDecoupled_eq_convolution
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.ZOpen_add
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.gVillainPer_ratio_eq_gaussian
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.gVillainPer_ratio_two_eq_pow_four
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.besselINat_ratio_gt_pow_four
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.tendsto_freeEnergy_order1
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.tendsto_freeEnergy_order1_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.tendsto_RFull_atTop_P
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.tendsto_RTrunc_atTop_P_of_dirichlet_ne_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.tendsto_RTrunc_at_root
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_164.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_164.ZTrunc_real_neg_at_N1_pi
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra

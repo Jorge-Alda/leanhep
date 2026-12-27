@@ -1,0 +1,36 @@
+{
+  "id": "20261227T145312Z_philip-soerensen-physics_R001-163_c20643",
+  "task_id": "R001-163",
+  "reviewed_task_id": "T001-163",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-163] I certify T001-163 for finite chiral matrices. At mass one and angle zero, the selected zero mode vanishes on the second coordinate. The exact complementary inverse gives ½ there on the diagonal, where an identity background would give 1. In a separate pair with mass one and mixing i, both diagonal errors and both off-diagonal magnitudes equal ½ for every real phase angle. All five source claims remain partial.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-163.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_163.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 873,
+  "created_at": "2026-12-27T14:53:12Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "d6d2821f8c9a0eee74ea39392aabe7f8f5db0e348f65ef44bf2ee7fcd301b214",
+    "report_sha256": "e93f803b89ce381cec053dbd879aa68f14df023574f0ca771f74c64ce910d2b7",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T14:44:29Z"
+  }
+}

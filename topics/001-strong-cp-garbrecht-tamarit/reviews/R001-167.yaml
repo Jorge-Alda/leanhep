@@ -1,0 +1,39 @@
+review_task_id: R001-167
+reviewed_task_id: T001-167
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "NOTATION & UNPROVED INPUTS: Three parts plus upstream UpstreamFn_1 ti tf phi_i phi_f (endpoint difference gamma(tf)-gamma(ti) of continuous paths on [ti,tf] matching angles phi_i, phi_f) and unprinted UpstreamThm_1/UpstreamThm_2 used in Thm_33. (I) Discrete m x n grid over AddCommGroup G: row sums Fn_1, column sums Fn_2, cell curl Fn_3, total curl Fn_4, forward differences Fn_5/Fn_6, shifts Fn_7/Fn_8, side periodicity Fn_9/Fn_10, 4-edge agreement Struct_1, boundary exactness Fn_11; for R/Real.Angle: Fn_12 = Fn_4/(2pi), angle projection Fn_13, single-site bump Fn_14 at (m,0), principal-branch sum Fn_15. (II) Continuum unit square [0,1]^2: edge integrals Fn_1/Fn_16, 2D curl integral Fn_4, Fn_12 = Fn_4/(2pi), directional derivative Fn_17, with global ContDiff R 1 (a,b), ContDiff R 2 (u), or Continuous on R x R as explicit hypotheses. (III) 1D edge traces on [0,1]: Struct_2 (4 edges; Fn_18 restricts a,b to edges), Fn_19 = integral over [0,1], Fn_20 (circulation), Struct_3 (function, derivative, HasDerivAt on [0,1], IntervalIntegrable on [0,1], increment Fn_21), Struct_4 (4 edge potentials, slopes Fn_22, shift Fn_23), corner congruences mod 2pi (Fn_25, CircleCompatible Fn_26), exact corner matching (RealCompatible Fn_27), SameEndpoints Fn_28, 4-edge agreement Fn_29, PeriodicSides Fn_30, PureGauge Fn_33 (exists CircleCompatible g with A matching g.slopes on [0,1]). PROVED: (I) Discrete Stokes Thm_1, shift invariance of Fn_3/Fn_4 and vanishing on gradients (Thm_2-10), boundary rigidity and side-periodicity preservation (Thm_11-19), boundary determination and Fn_11 iff Fn_4 = 0 (Thm_20-23); real-lift/angle equivalences mod 2pi Z, surjectivity of Fn_12 onto R for 0<m, 0<n (including with Fn_9), exact lift set Fn_12 + Z, principal-branch range (-(mn)/2, (mn)/2] for 0<m, 0<n, and Thm_33 equivalence with UpstreamFn_1 for ti < tf iff right/left angle column sums match (Thm_24-36). (II) Continuum Stokes on [0,1]^2 for global C^1 (a,b), side-periodic reduction, unquantized surjectivity onto R (including 1-periodic in x), and C^2 gradient shift invariance and vanishing (Thm_37-49). (III) FTC circulation formulas for Struct_3/Struct_4, CircleCompatible implies circulation/(2pi) in Z, RealCompatible implies circulation = 0 and invariance for integrable A, edge-fixing iff vanishing slope on [0,1], PeriodicSides shift rules, PureGauge implies circulation/(2pi) in Z, and for Struct_4: (forall A, A.PureGauge -> (A.shift g).PureGauge) iff g.slopes.PureGauge iff g.slopes.circulation/(2pi) in Z (Thm_50-74). Bridge: for global C^1 (a,b), Fn_4 a b = (Fn_18 a b).circulation, (Fn_18 a b).PureGauge implies Fn_12 a b in Z, and every k in Z has a global C^1 witness with PureGauge boundary and Fn_12 = k (Thm_65-67, Thm_75-77). NOT PROVED: No continuum limit m,n -> infinity, no Riemann-sum bridge between Parts I and II, no variable rectangle [0,L]x[0,T] or infinite-volume/time limits; Part II requires global C^1/C^2 on R^2; PureGauge -> integer normalized circulation is one-way for general Struct_2 or C^1 traces (converse only for g.slopes and single witness per k); 1D boundary witnesses only (no 2D interior gauge extension); abelian 2D setting only; Thm_33 relies on unprinted UpstreamThm_1/2. DEGENERATE INPUTS: No division-by-zero hazards (divisors are 2pi > 0 and mn > 0 guarded by 0<m, 0<n); m=0 or n=0 makes discrete curls 0 and causes surjectivity/range theorems to fail (all guarded by 0<m, 0<n); ti=tf breaks Thm_33 (guarded by ti<tf); intervalIntegral and fderiv return junk 0 on non-integrable/non-differentiable inputs outside explicit regularity hypotheses."
+stage1_sha256: e71844519aad65eb978293107884fc57f12d85897b5d9c221b900c91e417509f
+stage1_locked_at: "2026-12-27T10:41:19Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-27T10:41:20Z"
+edge_cases_tested: "Checked degenerate grid m = 0 (charge identically 0, surjectivity fails), half-open principal-argument endpoints (-3 excluded, 3 attained on 2×3), degenerate time ti = tf = 0 (LiftedDisplacements 0 0 0 0 excludes 2π), nonzero real side difference 2π with zero angle difference vs half-turn π mismatch in flux_mem_rotor_iff, fractional charges 1/4 (discrete) and 2/3 (C¹ continuum) failing PureGauge/BoundaryPure, k = 1 witness for common_loop_increment with SamePhase along the full seam [0,1], converse PureGauge iff integer charge for every C¹ pair on ℝ², and absence of zero-denominator divisions."
+summary: "Certified T001-167. The discrete U(1) strip boundary-flux, gauge-shift, principal-argument range, and rotor-comparison theorems, together with the continuum C¹ unit-square and BoundaryLifts theorems, match the public summary, docstrings, and the partially_proved Ai:2024cnp#CLAIM-04 and #CLAIM-05 records. The witness R001_167 verifies non-vacuity on a 2×3 strip (fractional charge 1/4, principal range upper endpoint 3 attained and lower endpoint -3 excluded), necessity of m > 0 and failure at degenerate time ti = tf = 0 (showing ti ≠ tf is necessary, so ht : ti < tf cannot be dropped unconditionally), rotor membership under a 2π side difference versus exclusion under a π mismatch, a C¹ bulk field of fractional charge 2/3, a k = 1 witness for common_loop_increment, and the converse equivalence that a C¹ potential on ℝ² has a PureGauge boundary trace iff its normalized charge is an integer."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_167.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_167.sample_charge_eq
+  - LeanHEP.Topics.StrongCP.Audits.R001_167.sample_not_circle_pure
+  - LeanHEP.Topics.StrongCP.Audits.R001_167.zero_width_charge_eq_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_167.zero_width_not_surjective
+  - LeanHEP.Topics.StrongCP.Audits.R001_167.principal_upper_attained
+  - LeanHEP.Topics.StrongCP.Audits.R001_167.principal_lower_excluded
+  - LeanHEP.Topics.StrongCP.Audits.R001_167.rotor_mem_nonzero_real_side_diff
+  - LeanHEP.Topics.StrongCP.Audits.R001_167.rotor_not_mem_half_turn_side_diff
+  - LeanHEP.Topics.StrongCP.Audits.R001_167.rotor_degenerate_time_excludes_two_pi
+  - LeanHEP.Topics.StrongCP.Audits.R001_167.sampleContA_contDiff
+  - LeanHEP.Topics.StrongCP.Audits.R001_167.sampleContB_contDiff
+  - LeanHEP.Topics.StrongCP.Audits.R001_167.sampleCont_charge_eq
+  - LeanHEP.Topics.StrongCP.Audits.R001_167.sampleCont_not_pure_boundary
+  - LeanHEP.Topics.StrongCP.Audits.R001_167.loopLifts_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_167.pure_boundary_iff_integer_of_contDiff
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: high
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-27T10:59:51Z"

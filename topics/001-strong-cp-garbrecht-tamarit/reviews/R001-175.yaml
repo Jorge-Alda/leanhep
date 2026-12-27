@@ -1,0 +1,38 @@
+review_task_id: R001-175
+reviewed_task_id: T001-175
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For any X and group K, left multiplication in the second coordinate of X × K has trivial stabilizers and fibres as orbits. Each orbit meets every graph in a unique base point. Invariance of both factors makes their conjugate product constant on fibres. For s-finite base and probability fibre measures and an integrable product, its product integral equals any graph integral. Graph integrals agree even as total integrals without these hypotheses. An affine reparametrization of the line has weight |a| for nonzero slope a. The oriented interval formula uses |φ′| for continuous strictly positive derivative on the closed interval and a continuous reference integrand on the image. Two constant sections double the integral. The (0,1] indicator has norm squared one, but rescaling by two without a Jacobian gives one half on a distinct section when k ≠ 1.
+
+  Fractional part and floor split ℝ into [0,1) × ℤ. With E(t) = exp(it), E(ax)u(fract x) transforms by E(an) for every integer shift n, and every function with this law has this form. Conjugation gives the difference b−a. For every finite set of integers the sum of shifted cell pairings, including the version with fractional parts, is Σ E((b−a)n) times B = ∫₀¹ E((b−a)w) conj(u(w))v(w) dw. At a=b this preserves assumed Kronecker pairings. Unit constants 1 and −1 have mixed pairing −1. Constant profiles at 0 and π have unit diagonal pairings and nonzero cross pairing despite different characters. These integral identities alone do not imply integrability.
+
+  On the circle of length τ=2π, differentiating a function with continuous derivative and matching endpoint values gives the inverse factor 1/(in) for its original coefficient at n ≠ 0. Interval coefficients are bounded for each input under total integration. A continuous circle function with C² real lift has summable coefficients. Finite character sums tested against it converge to τ times its value at zero as finite subsets of ℤ increase by inclusion. With R in [−π,π), R(0)=0, the shifted pairing at b=a+R(x) factors into that kernel and B. For continuous real-line profiles u and v(x) and a continuous circle test h, assume B times h is continuous on the circle with C² real lift, including at the cut. The tested limit is τ h(0) times the cell pairing of u and v(0). For a family orthonormal at zero the last factor is δij. This gives no pointwise limit or automatic regularity for arbitrary profiles.
+
+  For positive r,s, density r(x)s(y) and diagonal coefficients r⁻²,s⁻², the divergence operator on uv gives (r r⁻² u′)′v/r + u(s s⁻² v′)′/s given global first derivatives and the indicated flux derivatives at the evaluation points. At unit density the positive determinant-one matrix with rows (2,1),(1,1) gives 2 on xy, excluding a separated expression at the origin. At positive density assume the x derivatives of ρgxx,ρgxy and y derivatives of ρgxy,ρgyy exist. Smooth products give the two pure second derivatives, first derivatives weighted by the respective column divergences of ρg divided by ρ, and 2gxy u′v′. Arbitrary smooth second jets are realizable. Thus a prescribed separated expression holds for all smooth products exactly when gxy vanishes and the two diagonal and two drift coefficients match. The global criterion requires those matches everywhere with x-only and y-only coefficients respectively. General matrix positivity is not assumed.
+stage1_sha256: a18d26ea7840e630b6b5bb34af8c59f4ecf6180ebabe3e043ab3f4dfc9e713a5
+stage1_locked_at: "2026-12-27T12:08:18Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-27T12:08:19Z"
+edge_cases_tested: For symmetric cutoffs N from 1 to 12 the kernel alternates at π and vanishes at 2π/3 for N = 1, 4, 7 and 10. Its zeros cause no division. With both profiles equal to one, the one-cell overlap tends to 2i/π as the real difference increases to π. At the circle cut the representative is −π and the overlap is −2i/π. A smooth test alone need not remove that jump. The witness uses exp(−i r w) at representative r so the overlap with the reference equals one even across the cut. The limit uses orthonormality at the reference angle. The cross-angle normalization at line 409 is an extra assumption. I checked the excluded zero Fourier mode in the integration by parts step, zero affine slope, repeated graph at the identity, the 1/2 weight for x = 2t, and the positive-density and flux hypotheses. The mixed metric gives 2 on xy at the origin.
+summary: |-
+  I checked T001-175 against the pinned source and the six linked claims. The slice theorem assumes pointwise invariant states, integrable overlap, an s-finite base and a probability measure on the group. For lifted states, the limit theorem assumes the cell overlap times the test is continuous on the circle with a C² lift. My Lean witness cancels the phase within the cell for every angular difference from a fixed reference. With the constant test one, the integrated overlap tends to 2π, even though cells 0 and 1 cancel at π. The metric criterion concerns smooth products in fixed coordinates. The two equations remain partially proved.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_175.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.WindingSlice.Review175.profile_zero
+  - LeanHEP.Topics.StrongCP.WindingSlice.Review175.profile_gram
+  - LeanHEP.Topics.StrongCP.WindingSlice.Review175.profile_limit
+  - LeanHEP.Topics.StrongCP.WindingSlice.Review175.two_cells_cancel
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-27T12:23:18Z"

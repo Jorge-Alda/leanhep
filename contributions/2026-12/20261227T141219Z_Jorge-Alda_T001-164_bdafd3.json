@@ -1,0 +1,34 @@
+{
+  "id": "20261227T141219Z_Jorge-Alda_T001-164_bdafd3",
+  "task_id": "T001-164",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized a 2D compact U(1) lattice gauge model (no claim about 4D Yang-Mills) in LeanHEP/Topics/StrongCP/Extensions/T001_164.lean (sorry-free), linked to Ai:2022htq#EQ-01, Ai:2020ptm#EQ-08, and Ai:2024cnp#EQ-14 (all kept partially_proved): (1) periodic L1xL2 torus (L1, L2 >= 1) integer charge theorem (torus_totalCharge_isInt), open planar discrete Stokes theorem (open_sum_plaquettes_eq_boundary, open_totalCharge_isInt_iff, and non-integer 1/2 witness open_totalCharge_not_int_witness for L1, L2 >= 1), and non-2pi-periodicity of open-boundary ZOpen W P theta for P >= 1 (ZOpen_not_two_pi_periodic); (2) universal failure of discrete integer subvolume convolution for sectorIntegral W P q at P1 = P2 = 2, q = 1 for any PlaquetteWeight W (sectorIntegral_convolution_fails_two_two), Wilson failure at P1 = P2 = 1, q = 0 for beta > 0 (sectorIntegral_convolution_fails_one_one_wilson), Villain-shifted failure for all P1, P2 >= 1, beta > 0 (gVillainPer_convolution_fails, ZVillainPer_lt_decoupled), and exact interface projection vs frozen-interface convolution for P1, P2 >= 1, beta > 0 (ZVillainPer_interface_projection, ZVillainDecoupled_eq_convolution); (3) real nonnegativity, support (P >= 1), and parity of sectorIntegral and Poisson-summation Gaussian weights gVillainPer for P >= 1, beta > 0 (ZVillainPer_eq_tsum_gVillainPer, gVillainPer_ratio_eq_gaussian, gVillainPer_ratio_two_eq_pow_four), contrasted with modified Bessel power-series ratios for 0 < x <= 1 (besselINat_ratio_gt_pow_four), plus Villain-shifted principal-vs-shifted error bound for beta > 0 (villain_principal_sub_shifted_bound) and quadratic Order-1 free-energy limits for beta > 0 on (-pi, pi) and at pi (tendsto_freeEnergy_order1, tendsto_freeEnergy_order1_pi); (4) both orders of P -> infinity and N -> infinity limits for RTrunc (beta > 0): Order 1 gives i theta / (4 pi^2 beta) on (-pi, pi) (tendsto_RFull_atTop_P) and 0 at pi (RFull_at_pi), while Order 2 gives 0 when dirichletKernel N theta != 0 (tendsto_RTrunc_atTop_P_of_dirichlet_ne_zero), i tan(theta_k / 2) / (2 pi^2 beta) at every Dirichlet zero theta_k = 2 pi k / (2 N + 1) (N >= 1, 1 <= k <= 2 N; tendsto_RTrunc_at_root), non-commutativity at pi/2 (order_of_limits_noncommute_pi_div_two), outer N-oscillation at 2 pi / 3 (outer_limit_oscillates_at_two_pi_div_three), and eventual negative real part of ZTrunc at N = 1, theta = pi (ZTrunc_real_neg_at_N1_pi).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_164.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 81,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 836,
+  "created_at": "2026-12-27T14:12:19Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "ccbb51ff3b1acbf8f4cb49cd7e51f65d3989a3a69a09c44b690fd54ccec191a6",
+    "report_sha256": "72c1ed13d5310066bd0d26fda56e15159e54d57ccc1d6388b256c2dafbe2ede7",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T13:57:37Z"
+  }
+}

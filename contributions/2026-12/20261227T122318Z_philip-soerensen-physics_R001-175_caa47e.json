@@ -1,0 +1,36 @@
+{
+  "id": "20261227T122318Z_philip-soerensen-physics_R001-175_caa47e",
+  "task_id": "R001-175",
+  "reviewed_task_id": "T001-175",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-175] I checked T001-175 against the pinned source and the six linked claims. The slice theorem assumes pointwise invariant states, integrable overlap, an s-finite base and a probability measure on the group. For lifted states, the limit theorem assumes the cell overlap times the test is continuous on the circle with a C² lift. My Lean witness cancels the phase within the cell for every angular difference from a fixed reference. With the constant test one, the integrated overlap tends to 2π, even though cells 0 and 1 cancel at π. The metric criterion concerns smooth products in fixed coordinates. The two equations remain partially proved.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-175.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_175.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 862,
+  "created_at": "2026-12-27T12:23:18Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "a2fc6f4840e7ded0a291e382f520ed879e7e029125181b4b07391a7cf0bd3e1c",
+    "report_sha256": "cc847b1f7b0fae0106ddaa9ddd0d79efb550e9310ef3bfe5b563f7f3848d589d",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": false,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T12:13:03Z"
+  }
+}
