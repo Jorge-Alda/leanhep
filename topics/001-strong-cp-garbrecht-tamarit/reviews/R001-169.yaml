@@ -1,0 +1,67 @@
+review_task_id: R001-169
+reviewed_task_id: T001-169
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "BlindModule_1.lean formalizes differential, algebraic, and integral identities on R^3 and [0,1]^3 for time-dependent triples A, E, P valued in a (complete) normed C-algebra R with continuous (usually cyclic) linear functional tau, scalars c, kappa in C, deformed derivative D_i(c,A)u = d_i u + c[A_i, u], curl-like Fn_1 c A, and curvature-like B = UpstreamFn_15 c A. Assuming global regularity on R^3 or R x R^3 (ContDiff and global C^1-in-time Struct_1) while enforcing d_t A = -E and d_t P = -Fn_1 c A (B + kappa E) with P = -E + kappa B on [0,1]^3, the module proves: (i) the kappa-shifted system reduces on [0,1]^3 to d_t E = Fn_1 c A B and leaves pointwise sum_i D_i(c,A)(E_i)(x) constant over [a,b] (Thm_6..10, Thm_55, Thm_64); (ii) for a test field u, d/ds|_t of Q(s) = int_{[0,1]^3} sum_i tau(P_i(s) D_i(c,A(s)) u) and minus the bilinear pairing Fn_8 both equal the face flux UpstreamFn_11 tau (dP t) u (assuming globally C^1 u and dP(t), Thm_25/30) and also equal Fn_5(Fn_4 tau (D(c,A(t))u) (B + kappa E)) (assuming globally C^2 u without C^1 dP(t), Thm_53/54); (iii) UpstreamFn_11 tau (dP t) u (and hence Q'(t), yielding constancy of abstract Q on [a,b] in Thm_65) vanishes under global 1-periodicity of P and u, u = 0 on d[0,1]^3, global-in-time fixing of normal P_i on d[0,1]^3 (Thm_26), or on [0,T] (T>0) under fixing all components of A on d[0,1]^3 which forces E = 0 and normal dP_i = 0 on d[0,1]^3 (Thm_59..63); (iv) an IBP formula for d/ds|_0 of (1/2) int_{[0,1]^3} sum_i (tau(E_i^2) + tau(B_i^2)) with E = kappa B - P (Thm_16..17, Thm_28..29); and (v) a smooth commuting diagonal 2x2-matrix solution with tau = tr_2 satisfying the global equations and sum_i D_i P_i = 0 for which Q(t) = -2t has constant nonzero derivative -2 for all c in C and k in R."
+stage1_sha256: 1732c9577eba2f913535ff54d6b4d4df787eee7c316392513a4699b8dab9dd4c
+stage1_locked_at: "2026-12-27T19:14:16Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-27T19:14:31Z"
+edge_cases_tested: "Checked division-by-zero (only constant /2 in energyDensity and cartanA/quad_deriv), degenerate parameters (c=0, kappa=0, tau=0, u=0, T<=0 guarded by hT : 0 < T in fixed_connection_flux_rate/shifted_normal_fixed/electric_zero_on_fixed_face), global vs cube-local PDE hypotheses, consistency of E = kappa*B - P and P = -E + kappa*B, agreement of faceFlux and outwardFlux (curlCurrent) on a non-abelian kappa-dependent solution (naA/naE/naP/naU at c=-I, kappa=1, t=pi/4 giving nonzero flux 4*I), periodic charge constancy, fixed-boundary non-abelian connection (for t in [0, 1]) with nonzero interior E at the cube center and fixed normal P = -2*I*kappa*E_+ on x2-faces (nonzero for kappa != 0), non-abelian firstVariation_energy, nonzero conserved Gauss density sigma3, and line-by-line summary/claims.yaml/torus.tex correspondence."
+summary: "Certified T001-169 after epistemically isolated two-stage blind review and non-abelian Lean witness construction (LeanHEP/Topics/StrongCP/Audits/R001_169.lean). Stage-1 blind back-translation matches the public contribution summary and the partially_proved status on Ai:2024vfa#CLAIM-03 (classical continuum temporal-gauge counterpart on the closed unit cube, with the quantum operator commutator explicitly outside scope). The audit witness instantiates canonical_gauss_on_box, canonical_charge_law, charge_rate_gauge_surface_on_cube, charge_conservation_cases, charge_eq_initial_of_zero_flux, firstVariation_energy, shifted_normal_fixed, and fixed_connection_flux_rate on genuinely non-abelian (c = -I, non-commuting M_2(C) matrices), kappa-dependent, and nonzero Gauss-density configurations with zero sorry and no custom axioms."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_169.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.sigma3_mul_ePlus
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.ePlus_mul_sigma3
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.ePlus_sq
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.sigma3_ePlus_comm
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.sigma3_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.trace_ePlus_mul_eMinus
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.naA_noncomm
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.naA_magnetic
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.naA_magnetic_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.naP_eq_shift
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.hasDerivAt_cos_two
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.hasDerivAt_sin_two
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.naA_hasDerivAt
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.naP_hasDerivAt
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.naDP_eq_neg_covCurl
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.naA_contDiff
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.naE_contDiff
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.naA_regular
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.naP_regular
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.naU_contDiff
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.witness_canonical_gauss_nonabelian
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.na_faceFlux_eval
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.witness_nonabelian_charge_law
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.witness_nonabelian_charge_rate_nonzero
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.witness_nonabelian_periodic_conserved
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.varB_eval
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.varB_regular
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.varL_eq_covCurl
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.witness_firstVariation_energy_nonabelian
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.cubeBump_eq_zero_of_onBoxFace
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.fixA_noncomm
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.fixA_fixed_faces
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.fixA_diff
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.fixA_hasDeriv
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.cubeBump_diff
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.pd_fixA0
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.fixP_affine
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.fixP_hasDeriv
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.witness_fixed_connection_nonabelian
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.pd_nzA
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.pd_nzE
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.nzA_magnetic
+  - LeanHEP.Topics.StrongCP.Audits.R001_169.witness_nonzero_gauss_conserved
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: high
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-27T19:43:23Z"
