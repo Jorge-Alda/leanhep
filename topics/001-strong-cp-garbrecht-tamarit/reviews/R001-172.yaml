@@ -1,0 +1,32 @@
+review_task_id: R001-172
+reviewed_task_id: T001-172
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "NOTATION & UNPROVED INPUTS: No custom structures, local axioms, sorrys, or BlindUpstreamDefs symbols. For d : Nat, x, f : Fin d -> Fin 6 -> Real, L, y : Fin 4 -> Real: Fn_1(v) = v 0 * v 5 - v 1 * v 4 + v 2 * v 3 (integer Fn_23), Fn_2(x) = sum_a Fn_1(x a), zero-sum Fn_3(x), integrality Fn_4(x), common-shift mod 1/d Fn_5(x) (x a j = n a j + t j / d). Strictly upper-triangular 4x4 Fn_8(f), skew-symmetric Fn_9(f) = Fn_8(f) - Fn_8(f)^T on the 6 ordered pairs (Fn_17 a, Fn_18 a); linear maps Fn_12, Fn_13; unit-modulus phases Fn_15(f,L,x,i) = exp(i Fn_13); cocycle ratio Fn_16(f,L,x,i,j); scaled flux Fn_19(f,L,a) = L_i L_j f_a / (2pi) and inverse Fn_20; dual Fn_21(f), pairing Fn_22(f) = 4 Fn_1(f), diagonal trace sum Fn_27(f), normalized 4D box integral Fn_28(f,L) = (int_{[0,L]} Fn_27(f))/(16 pi^2); diagonal SU(d) phases Fn_32, diagonal cocycle Fn_29 = Fn_26(Fn_19), identity predicate Fn_30, and scalar d-th root predicate Fn_31. PROVED: (1) Algebraic Fn_2 range (Thm_1-15, Thm_35-44): Fn_4 implies Fn_2 in Z; under Fn_3, d=1 gives {0}, d=2 with Fn_4 gives exactly 2Z, d>=3 with Fn_4 gives exactly Z; for d>0, Fn_3, and x a j = n a j + t j / d, Fn_2(x) = sum_a Fn_23(n a) - Fn_1(t)/d, so Fn_2(x) in Z iff d | Fn_23(t), and Fn_3 + Fn_5 implies Fn_2 in (1/d)Z; for d>=2, every k/d is realized; for fixed t and k in Z, k - Fn_1(t)/d is realized when d>=3, or d=2 with some Odd (t i). (2) Linear 4D cocycles and integrals (Thm_16-34): antisymmetric directional derivative of Fn_12 at s=0 equals Fn_9(f); denominator of Fn_16 is unconditionally nonzero and Fn_16 = exp(i L_i L_j Fn_9(f)_{i,j}) independent of x; Fn_16 = 1 on all 6 pairs iff Fn_19 in Z; for L > 0, Fn_19(Fn_20(q,L),L) = q and int_{[0,L]} Fn_22(f)/(16 pi^2) = Fn_1(Fn_19(f,L)). (3) Diagonal SU(d) lifting and exact value sets for fixed L > 0, y (Thm_45-65): Fn_3 implies Fn_32 in SU(d); Fn_30(Fn_26 x) iff Fn_4(x) and for d>0, Fn_31(Fn_26 x) iff Fn_5(x); Fn_29 is y-independent and satisfies the diagonal commutation relation with Fn_32; Fn_28(f,L) = Fn_2(Fn_19 f L); exact value sets of Fn_28 for fixed L > 0: scalar f with Fn_16=1 gives Z (Thm_59); d=1 with Fn_3 + Fn_30/31 gives {0} (Thm_65); d=2 with Fn_3 + Fn_30 gives 2Z (Thm_60); d>=3 with Fn_3 + Fn_30 gives Z (Thm_61); d>=2 with Fn_3 + Fn_31 gives (1/d)Z (Thm_62); contrapositive without Fn_3: Fn_28 not in Z implies some Fn_29 != 1 (Thm_63). NOT PROVED: Strictly constant abelian/diagonal f only (no non-constant fields, non-diagonal SU(d) matrices, commutators, general smooth T^4 connections/cocycles, or general gauge invariance); no action/self-duality/stability; fixed L > 0 and fixed d (no L->infty or d->infty limits); fixed-t realizability at d=2 omits all-even t (where Fn_2 in 2Z) and fixed-t results are at Fn_2/Fn_5 level; Thm_63 is one-way (Fn_28 in Z allows non-identity Fn_29 when d | Fn_23(t)); derivatives only at s=0; no uniqueness of (t,n). DEGENERATE INPUTS: d=0 makes (t j)/0=0 and Fn_3/4/5/30/31 vacuous with Fn_2=Fn_28=0 (guarded by 0<d / 2<=d / 3<=d in dividing theorems); d=1 with Fn_3 forces f=0 and Fn_28=0; L_i=0 makes Fn_20 divide by 0 -> 0 and Fn_16=1 trivially, while L_i<0 makes [0,L] empty so Fn_28=0 (all integral/value-set theorems guard forall i, 0 < L i); Fn_16 denominator is proved nonzero; 2pi, 16pi^2, 2 are nonzero."
+stage1_sha256: 8fbf6726e6daf6b6a2708ed77e72a4033d5b8aad394285ecb24da1cb28bbfd7d
+stage1_locked_at: "2026-12-27T11:03:05Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-27T11:03:06Z"
+edge_cases_tested: "Tested anisotropic positive box L = ![1, 2, 3, 5], degenerate zero-side box L = ![0, 1, 1, 1] (L 0 = 0, curvatureOfFlux hits (2*pi)/0 = 0 breaking normalizedFlux_of_flux at q 0 = 1), negative-side box L = ![-1, -1, 1, 1] (empty Icc forces boxCharge = 0 while charge of normalizedFlux is 2), rank-2 twisted fractional charge 1/2 and odd-integer charge 1 with -1 corner matrix on face 0, traceless rank-2 x = n + t/2 with integral n and all-even integer twist t forcing charge x in 2Z, rank-3 strict charge 1 and central charge 1/3, and absence of unguarded zero denominators in main theorems."
+summary: "Certified T001-172. The constant diagonal-flux classification on positive-side four-tori (∀ i, 0 < L i: Abelian Z; traceless rank-1 {0}, strict rank-2 2Z, strict rank>=3 Z, central rank>=2 (1/d)Z; fixed-class Pfaffian formula for d > 0 traceless x = n + t/d with integral n, t; and fractional-charge corner-mismatch contrapositive) matches the public summary, docstrings, ProvenanceRecords, and partially_proved Ai:2024vfa#CLAIM-01 and #EQ-07 records. The witness R001_172 verifies on anisotropic box L = ![1, 2, 3, 5] an SU(2) twisted configuration of charge 1/2 with corner matrix -1 on face 0, an SU(2) twisted configuration of odd integer charge 1 with corner matrix -1 on face 0 (showing fractional_implies_corner_mismatch is strictly one-way), even-integer quantization for traceless rank-2 configurations x = n + t/2 with integral n and all-even integer twists t, rank-3 strict charge 1 and twisted charge 1/3 witnesses, and failure of normalizedFlux_of_flux at L = ![0, 1, 1, 1] and of boxCharge_eq_charge at L = ![-1, -1, 1, 1]."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_172.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_172.sampleL_pos
+  - LeanHEP.Topics.StrongCP.Audits.R001_172.halfCurv_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_172.oddIntCurv_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_172.rank_two_even_twist_even_charge
+  - LeanHEP.Topics.StrongCP.Audits.R001_172.rank_three_strict_unit_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_172.rank_three_central_third_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_172.zero_side_breaks_normalizedFlux_of_flux
+  - LeanHEP.Topics.StrongCP.Audits.R001_172.negative_sides_break_boxCharge_eq_charge
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: high
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-27T11:21:54Z"
