@@ -1426,7 +1426,45 @@ items:
       T001-39 and T001-41 evolution invariance to the local interior kernel, and exhibits an
       unrestricted-boundary graph example where both kernel inclusion and local-kernel invariance
       fail. Continuum Gauss's law, field-operator domains, and Noether commutation remain separate.
+      T001-169 considers the classical temporal-gauge equations on the unit cube in normalized units.
+      For a connection A and an electric field E with jointly C² ambient extensions, the bulk
+      Hamilton equations for A and P = −E + κB, with constant κ, preserve the initial value of
+      D·E at each point of the closed cube. The equations are required on the box throughout
+      the time interval. For a fixed C¹ test Ω, the time derivative of Q is the outward flux of
+      tr(Ω Ṗ), and the ordered bulk bracket {H,Q} is its negative. This identity assumes jointly
+      continuous fields A, P and velocities with the stated time derivatives, spatially C² A,
+      spatially C¹ E and Ṗ, and the shifted momentum relation and bulk equations at that time.
+      Periodic momentum at every time with periodic Ω, or Ω vanishing on all faces, gives zero
+      flux. Holding every component of A fixed on the faces throughout [0,T], T > 0, fixes the
+      normal P there under the first Hamilton equation and the constant shift. The energy
+      variation retains its surface term on unrestricted data. An explicit smooth SU(2)
+      Cartan field obeys the bulk equations and D·E = 0 while the test Ω = x₃σ₃ gives Q(t) = −2t.
+      These statements concern the classical continuum counterpart of the operator claim.
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.canonical_gauss_on_box
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.electric_velocity_of_canonical_on_cube
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.canonical_charge_law
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.firstVariation_energy
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.firstVariation_charge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.bulkPoisson_add_gauge_surface
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.charge_rate_gauge_surface_on_cube
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.charge_conservation_cases
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.fixed_connection_flux_rate
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.cartan_charge_time
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.cartan_gauss
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.cartan_charge_flux
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_39.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.jointKernel_invariant
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_39.lean
