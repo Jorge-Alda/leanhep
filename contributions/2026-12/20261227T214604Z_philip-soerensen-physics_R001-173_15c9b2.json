@@ -1,0 +1,36 @@
+{
+  "id": "20261227T214604Z_philip-soerensen-physics_R001-173_15c9b2",
+  "task_id": "R001-173",
+  "reviewed_task_id": "T001-173",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-173] T001-173 computes the first variation on the unit cube. For periodic C¹ fields and variations with the matrix trace, opposite faces cancel. With generators −σᵢ/2 and the constant field Aᵢᵃ = δᵢᵃ, the witness gives −3/(8π²) for the derivative along A. A separate line example tests the ordered square with g = 2, c = 3, b(t) = t and zero potential. On the input exp(3i(t² + t)), the Hamiltonian with the shifted coefficient 13t + 6 gives i at zero. Freezing only the coefficient shift at its initial value gives t + 6 and changes the result to −11i on the same input.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-173.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_173.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 7,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 905,
+  "created_at": "2026-12-27T21:46:04Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "8333148a4e940a5219ae12217062aa2f138659482aa77ca218895088ad1b2efe",
+    "report_sha256": "e424bae91bf2ba5029ded3e4349f6ad24b2b3d6c18f9f644f075affd6dca2f44",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T21:36:53Z"
+  }
+}
