@@ -1,0 +1,35 @@
+review_task_id: R001-171
+reviewed_task_id: T001-171
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: missing_hypothesis
+blind_backtranslation: For a componentwise C² field on real four-space with continuous cyclic complex-linear trace, the curvature with commutator coefficient κ and the current with cubic coefficient κ/3 satisfy the pointwise divergence identity. With ε0123 = 1 and the half-dual, the density has normalization 1/(16π²). Omitting the half doubles it. Reversing only the commutator sign gives a density-minus-divergence difference of −2/π² in an explicit Pauli example. On a closed coordinate box a ≤ b, the l-face contribution has sign (−1)^l times the upper-minus-lower three-dimensional functional, so spatially matched tangential fields leave the lower-minus-upper temporal difference. For C² pointwise invertible transitions in a complete normed algebra, lower tangential faces must be the U⁻¹ A U + i U⁻¹dU transforms of the upper faces. If the two corner products differ by a nonzero complex factor constant in the corner coordinates, the integrated density is minus the alternating sum of face windings plus an ordered sum of edge integrals depending only on the transitions, scaled by 1/(8π²). Tangential gluing alone leaves a field-dependent edge term. Spatial face matching and either a constant temporal transition on the spatial frontier (strict sides) or matching opposite-plane values of that transition and all upper temporal tangential components (weak box order) give the positive temporal winding alone. In determinant-one N-dimensional matrices the corner factor has Nth power one, vacuous for N=0. One matrix family realizes every integer on the unit box. A scalar strict-cocycle family has all individual windings zero and integrated density mn. These are explicit examples. There is no general integer conclusion under arbitrary normalization of the trace.
+stage1_sha256: a4ce0cdaae5a4a6f779c23354a9169c728c61a71411c73229c3522dde2b276bc
+stage1_locked_at: "2026-12-27T19:57:12Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-27T19:57:13Z"
+edge_cases_tested: Checked the totalized inverse at the zero scalar transition and the normal equation at corresponding corners of opposite faces. For the smooth scalar constant-curvature family with the identity trace, the normalized ordered edge sum is mn. At flux indices 2 and −3 the four face windings vanish and both the bulk integral and the edge term equal −6. Setting the second index to zero gives zero edge term. Checked the ordered box bounds, the half-dual and orientation signs, the distinct-face condition on the central factors, and the partial status of general torus integrality.
+summary: "Ai:2024vfa#DEF-03 describes gluing by gauge transformations. On the unit four-box, take every scalar field component to be the product of the four coordinates. The zero transition satisfies FaceGluedAll and the strict corner cocycle. The normal component is zero on each lower face and one at the upper corner, which rules out full face matching by any pointwise-invertible scalar transition. The registry should state the invertibility condition required for the face equations to describe a gauge transformation. The winding and edge theorems already assume pointwise invertibility."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_171.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_171.polynomialPotential_C2
+  - LeanHEP.Topics.StrongCP.Audits.R001_171.lowerFace
+  - LeanHEP.Topics.StrongCP.Audits.R001_171.singularTransitions
+  - LeanHEP.Topics.StrongCP.Audits.R001_171.noInvertibleTransitions
+  - LeanHEP.Topics.StrongCP.Audits.R001_171.pd4_affine_component
+  - LeanHEP.Topics.StrongCP.Audits.R001_171.abelian_fieldStrength_components
+  - LeanHEP.Topics.StrongCP.Audits.R001_171.abelian_printedTopoDensity_pointwise
+  - LeanHEP.Topics.StrongCP.Audits.R001_171.abelian_unitBox_integral_direct
+  - LeanHEP.Topics.StrongCP.Audits.R001_171.abelianEdgeIntegral_eq_mul
+  - LeanHEP.Topics.StrongCP.Audits.R001_171.opposite_sign_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_171.abelianEdgeIntegral_zero_right
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-27T20:24:03Z"
