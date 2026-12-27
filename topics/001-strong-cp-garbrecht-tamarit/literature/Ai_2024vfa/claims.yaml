@@ -1282,13 +1282,28 @@ items:
       T001-51 models the local interior divergence constraint on a finite oriented graph with
       endomorphism-valued edge data and proves that its joint kernel coincides with the joint kernel
       of boundary-vanishing smeared charges (using interior point smearings for the converse and an
-      explicit interior magnetic-divergence vanishing hypothesis div B = 0). Continuum field
-      operators and continuum Gauss's law remain separate.
+      explicit interior magnetic-divergence vanishing hypothesis div B = 0). That result is specific to the graph.
+      T001-168 treats classical matrix fields on the closed unit cube. For a continuous connection and C¹
+      momenta with traceless Hermitian covariant divergence, vanishing of the generator against all smooth
+      compactly supported interior scalar bumps in each constant traceless Hermitian direction is equivalent
+      to pointwise vanishing of the divergence throughout the cube. For C² potentials the cyclic covariant
+      divergence of the curvature vanishes when the same commutator coefficient is used in both. The result
+      holds for either consistent sign. For distinct coefficients s and t a smooth two-by-two example gives
+      the off-diagonal entry 2(s−t) at the origin. With consistent signs and constant κ, the divergence of
+      −E+κB is −D·E for C¹ E, where B is the oriented spatial curvature.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.localInteriorKernel
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.smearedGaussKernel_eq_localElectricKernel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.gauss_generator_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.matrix_bianchi_both_signs
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.magnetic_sign_test_nonzero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.shifted_divergence
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1322,8 +1337,14 @@ items:
       T001-51 proves the discrete integration-by-parts identity Q(Ω) = bulkCharge(Ω) - boundaryFlux(Ω)
       with explicit edge orientations and boundary sign on a finite oriented graph for F = E - c • B,
       and shows that boundary-vanishing smearings kill boundaryFlux while unrestricted boundary data
-      on starBoundaryGraph can break both kernel inclusion and bulk-kernel invariance. Continuum
-      integration by parts and covariant derivatives remain separate.
+      on starBoundaryGraph can break both kernel inclusion and bulk-kernel invariance. That result is specific to the graph.
+      T001-168 derives the continuum identity on the closed unit cube for a continuous matrix connection, C¹
+      momentum density and C¹ smearing. Each upper face contributes positively and each lower face negatively.
+      Periodic fields give zero net flux. A common constant smearing value on the boundary retains its pairing
+      with the net normal flux. In the Hermitian traceless two-by-two example the bulk divergence vanishes
+      everywhere, while the constant smearing gives charge −4. The integration by parts applies directly to
+      the density J=−E+g²θB/(8π²). If Π in L605 obeys gΠ=J as in L300 with real nonzero g, its pairing
+      including the printed factor 1/g equals the J pairing divided by g².
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.smearedCharge_eq_bulk_sub_boundary
@@ -1331,6 +1352,20 @@ items:
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.smearedGaussCharge_eq_bulk_sub_boundary
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.unrestricted_boundary_example
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.matrix_covariant_integration_by_parts
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.faceFlux_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.faceFlux_constant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.constant_boundary_charge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.chargeRotation_mem
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.chargeRotation_tangent
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.momentum_normalization
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
