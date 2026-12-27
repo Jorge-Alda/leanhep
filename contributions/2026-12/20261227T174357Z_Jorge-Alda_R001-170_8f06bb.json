@@ -1,0 +1,36 @@
+{
+  "id": "20261227T174357Z_Jorge-Alda_R001-170_8f06bb",
+  "task_id": "R001-170",
+  "reviewed_task_id": "T001-170",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-170] Certified T001-170 after blind two-stage audit: verified zero-sorry, no-custom-axiom Haar projection theorems (haar_projection, graph_projection, circle_projection, su2_projection) and finite-rank temporal trace/limit theorems (temporal_trace, fraction_iff, hermitian_fraction_iff, positive_fraction, zero_no_fraction, balanced_no_fraction, damped_fraction, undamped_fraction_iff), confirmed honest partially_proved claims.yaml statuses and verbatim lean_refs for Ai:2024cnp#EQ-18 and #EQ-19, and proved concrete non-vacuity and non-degeneracy witnesses on L²(Unit → Circle) and L²(Unit → SU2) in LeanHEP/Topics/StrongCP/Audits/R001_170.lean.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-170.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_170.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 27,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 886,
+  "created_at": "2026-12-27T17:43:57Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "3a1369d27742a6681065ae7887440d3afddcba7fe1a90a9edc80f0dffe797b8a",
+    "report_sha256": "65d09f6a94497be663cb2a4cd42e3d7fe1394f399fb1a94b8c19aa757dded892",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T17:43:24Z"
+  }
+}
