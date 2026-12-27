@@ -1,0 +1,36 @@
+{
+  "id": "20261227T105951Z_Jorge-Alda_R001-167_ff926f",
+  "task_id": "R001-167",
+  "reviewed_task_id": "T001-167",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-167] Certified T001-167. The discrete U(1) strip boundary-flux, gauge-shift, principal-argument range, and rotor-comparison theorems, together with the continuum C¹ unit-square and BoundaryLifts theorems, match the public summary, docstrings, and the partially_proved Ai:2024cnp#CLAIM-04 and #CLAIM-05 records. The witness R001_167 verifies non-vacuity on a 2×3 strip (fractional charge 1/4, principal range upper endpoint 3 attained and lower endpoint -3 excluded), necessity of m > 0 and failure at degenerate time ti = tf = 0 (showing ti ≠ tf is necessary, so ht : ti < tf cannot be dropped unconditionally), rotor membership under a 2π side difference versus exclusion under a π mismatch, a C¹ bulk field of fractional charge 2/3, a k = 1 witness for common_loop_increment, and the converse equivalence that a C¹ potential on ℝ² has a PureGauge boundary trace iff its normalized charge is an integer.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-167.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_167.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 15,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 856,
+  "created_at": "2026-12-27T10:59:51Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "ce88904cb1452e86be7706083a989bc28564bfa2b677db336da8a6f2d5da3ed4",
+    "report_sha256": "7c2b5109bb56d049d32f978a7d24eda5c1e540975f0dcad31cb623159e057b22",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T10:58:54Z"
+  }
+}
