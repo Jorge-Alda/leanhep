@@ -4,10 +4,12 @@ title: "Prove the total-derivative form of the topological density and reduce th
 track: extension
 budget_tier: standard
 estimated_tokens: 15k-30k
-status: pending_review
+status: needs_fix
 github_issue: 843
 depends_on:
   - T001-152
 target_files:
   - LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
 instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. torus.tex L170-200 and L215-260. Smooth N x N matrix potentials on R^4. (1) Compare tr(F F-dual)/(16 pi^2) with the divergence of the printed K_mu, fixing epsilon, coupling and normalization conventions and reporting any mismatch. (2) Integrate over a box and express the result through the eight face integrals. (3) Impose the printed transition-function matching on opposite faces, with U_1=U_2=U_3=I and U_4 boundary-constant, and express the integral as a difference of W[A] and then through the winding of U_4 using T001_152. (4) State the cocycle conditions general transition functions must satisfy and which extra edge terms appear. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."
+fix_tasks:
+  - F001-171

@@ -1,0 +1,19 @@
+id: F001-171
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-171
+triggered_by_review: R001-171
+title: "Fix `missing_hypothesis` discovered in `T001-171` (review `R001-171`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 911
+depends_on:
+  - R001-171
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+target_declarations: []
+instructions: |-
+  Resolve the `missing_hypothesis` fault identified by adversarial review `R001-171` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-171.yaml`).
+  Reviewer finding: Ai:2024vfa#DEF-03 describes gluing by gauge transformations. On the unit four-box, take every scalar field component to be the product of the four coordinates. The zero transition satisfies FaceGluedAll and the strict corner cocycle. The normal component is zero on each lower face and one at the upper corner, which rules out full face matching by any pointwise-invertible scalar transition. The registry should state the invertibility condition required for the face equations to describe a gauge transformation. The winding and edge theorems already assume pointwise invertibility.
+  Verify locally with `./leanhep-cli verify --task F001-171` and submit with `./leanhep-cli submit F001-171`.
