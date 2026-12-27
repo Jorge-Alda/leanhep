@@ -1,0 +1,34 @@
+{
+  "id": "20261227T152405Z_Jorge-Alda_T001-166_fc1480",
+  "task_id": "T001-166",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalize compact-rotor Villain transfer model for T001-166 (Ai:2022htq#CLAIM-01, #EQ-07, #CLAIM-02) in T001_166.lean (0 sorry): compare large-T periodic, fixed, and open (summable overlaps c) boundary amplitudes for beta > 0 across gamma in (-pi, pi) and degenerate gamma = pi (including subleading-mode dominance for c 0 = 0 on 0 < gamma < pi and for c 0 + c 1 = 0 at gamma = pi, antisymmetric vanishing at gamma = 0, and identical fixed-BC vanishing at gamma = Delta = pi); prove discrete winding integrality iff endpoint difference is in 2 pi Z and finite-T Poisson-summation decompositions (integer sectors for ZPer, shifted-integer sectors for ZFix with 2 pi-periodicity iff Delta in 2 pi Z, continuous winding integral for ZOpen with summable c and 2 pi-periodicity iff identically 0) for beta > 0, T >= 1; and classify 2-point (m = 1) and 4-point (m = 2, 0) chiral-shift ratios for beta > 0 across Order 1 (periodic N -> infinity at fixed T >= 1 and untruncated fixed/summable-open ratios with nonzero denominator for T >= 1 giving xi = theta, with 0/0 denominator-zero degeneracies where pointwise Lean ratios hit totalized 0 / 0 = 0, isolated zeros are removable with punctured limit exp(i m theta), and ZOpen = 0 identically gives 0 / 0 everywhere) and Order 2 (T -> infinity first at fixed N giving xi = -alpha away from Dirichlet/I_0 zeros, and at every Dirichlet zero theta + alpha = 2 pi k / (2 N + 1) in (0, 2 pi) for N >= 1, 1 <= k <= 2 N giving closed-form limits across periodic, fixed, and constant-open BC—with modulus > 1 / cluster breaking for periodic m = 1, 2, constant-open m != 0, and fixed Delta = pi at m = 2 despite m = 1 matching exp(i theta)—plus periodic m = 1 outer-limit oscillation at theta + alpha = 2 pi / 3).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_166.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 75,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 838,
+  "created_at": "2026-12-27T15:24:05Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "de767299ac59ab52520179c78023ed32d5c230cb4bb5ef135e3ac99b31d12cb4",
+    "report_sha256": "8806d0e75a955d5f31ac305fc85b1ff03dc1fbf0f0c40dc563017c2f5b73779f",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 8,
+    "attested_at": "2026-12-27T15:00:55Z"
+  }
+}
