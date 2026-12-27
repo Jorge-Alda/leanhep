@@ -1,0 +1,43 @@
+review_task_id: R001-173
+reviewed_task_id: T001-173
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  On the unit cube let ⟨P,Q⟩ = Σ τ(PᵢQᵢ), B = curl A − i A×A and F = τ(A×a) componentwise, with ordered products. For cyclic continuous complex-linear τ, the pointwise density ⟨A,curl A⟩ − (2i/3)⟨A,A×A⟩ along A + t a is exactly cubic for complex t at differentiability points. The coefficients of t, t² and t³ are 2⟨a,B⟩ − div F, ⟨a,curl a⟩ − 2i⟨A,a×a⟩ and −(2i/3)⟨a,a×a⟩. Continuity and the cube divergence identity give the real derivative at zero of the integral W normalized by 8π² for C¹ fields in a complete complex normed algebra. It is (2∫⟨a,B⟩ − S(F))/(8π²), with S the sum of upper minus lower face integrals. The face term vanishes for two periodic fields or when a vanishes on all faces.
+
+  For real components, write P(u,v)ₐ = Σ fₐᵦ𝚌 uᵦv𝚌 and Cᵢ(A) = P(Aⱼ,Aₖ) − P(Aₖ,Aⱼ) cyclically. Antisymmetry in the last two indices doubles P in C. The representation assumptions τ(TₐTᵦ) = δₐᵦ/2 and [Tᵦ,T𝚌] = i s Σₐ fₐᵦ𝚌 Tₐ give the half dot product and bracket pairing i s u·P(v,w)/2. Here i is the imaginary unit and s is real. This yields density (A,curl A)/2 + (s/6)(A,C(A)) and field Bₛ = curl A + (s/2) C(A). The lift is real linear, preserves C¹ and commutes with curl at differentiability points. The integrated identity assumes differentiability and alone does not ensure integrability. With completeness, cyclicity and the C¹ face conditions above, the real derivative at zero is ∫(a,Bₛ)/(8π²). The explicit two-by-two triple traces at scales ±1/2 give ±i/2.
+
+  For C² A and C¹ h, pairing ∂h + z[A,h] with curl A + z A×A integrates to the face sum of the latter paired with h, for any complex z. With h also C² and z = −i, the affine derivative of W in this direction is the difference of twice that face sum and S(F), divided by 8π². It vanishes for periodic A,h or for h zero on all faces. A jointly C² path of invertibles U with U₀ = 1 and derivative −ih for differentiable h gives this direction as the pointwise derivative of U⁻¹AU + iU⁻¹∂U. The affine W derivative does not itself differentiate the nonlinear path.
+
+  For P = −gi d/dt − b, multiplication by exp(icw) intertwines P with the operator using b + gc w′ at points of differentiability of w and ψ. For g = 1 and b = 0 this gives a pointwise kernel equivalence. The analogous identity for (P² + v)/2 assumes differentiability of w and ψ along the line and of Pψ at the point. Finite sums at zero use a C² profile in finitely many linear coordinates, differentiable line restrictions of W and bⱼ differentiable at zero. With periodic C¹ fields, the first-order shift uses the variation at zero. With the representation above at s = −1, completeness, cyclicity and the C¹ face conditions for each direction, the squared identity uses ∫(a,B₋₁(A+t a))/(8π²) along each line. These are finite directional statements.
+
+  An increment n in W multiplies the exponential by exp(icn). For periodic C¹ A and periodic C² invertibles U, with a cyclic trace on a complete algebra, n is the integrated ordered cubic in U⁻¹∂U divided by 24π². The specified 2×2 family with ordinary trace gives multiplier exp(ick) for integer k. Invariance for the k = 1 member is equivalent to c ∈ 2πℤ. No general integrality or unit modulus for complex W is implied. The exponential never vanishes, and g = 0 or c = 0 trivializes the shift.
+stage1_sha256: a02a96708df411f2580bf94a8865a3f0b0690ddb2d224b56f55e0e0960b48bc4
+stage1_locked_at: "2026-12-27T21:30:49Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-27T21:30:50Z"
+edge_cases_tested: The trace metric is δ/2 and the commutator is −i times the alternating tensor contracted with the generators. The constant axes have zero curl and give integrated component pairing −3. The two shifted coefficients agree at zero while their derivatives differ. The finite cylinder result uses a C² profile in real linear coordinates, differentiable phase restrictions and original coefficients differentiable at the base point. For the explicit periodic SU(2) family with matrix trace and periodic C¹ potential, the multiplier is exp(i c k) in the convention U⁻¹ A U + i U⁻¹ dU documented in ANOM-001-09 for torus.tex lines 253 and 389. The rational-angle grid compares exp(i c k) with exp(i c)^k for k = 1 through 12.
+summary: |-
+  T001-173 computes the first variation on the unit cube. For periodic C¹ fields and variations with the matrix trace, opposite faces cancel. With generators −σᵢ/2 and the constant field Aᵢᵃ = δᵢᵃ, the witness gives −3/(8π²) for the derivative along A. A separate line example tests the ordered square with g = 2, c = 3, b(t) = t and zero potential. On the input exp(3i(t² + t)), the Hamiltonian with the shifted coefficient 13t + 6 gives i at zero. Freezing only the coefficient shift at its initial value gives t + 6 and changes the result to −11i on the same input.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_173.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_173.eps_swap
+  - LeanHEP.Topics.StrongCP.Audits.R001_173.generator_metric
+  - LeanHEP.Topics.StrongCP.Audits.R001_173.generator_bracket
+  - LeanHEP.Topics.StrongCP.Audits.R001_173.axes_pairing
+  - LeanHEP.Topics.StrongCP.Audits.R001_173.axes_variation
+  - LeanHEP.Topics.StrongCP.Audits.R001_173.shifted_square
+  - LeanHEP.Topics.StrongCP.Audits.R001_173.varying_vs_fixed
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-27T21:46:04Z"
