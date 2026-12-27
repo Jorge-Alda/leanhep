@@ -485,6 +485,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.inverse_chiral_blocks
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.complementary_inverse_perturbation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_162.ChiralDiracModel.massOp_bijective_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_162.ChiralDiracModel.resolvent_error_bound
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_162.ChiralDiracModel.tendsto_resolvent_sub_pole
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_162.ChiralDiracModel.poleTerm_left
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -495,7 +503,15 @@ items:
       dyads when M S₀ = I − UU†, where M is the full massive matrix and U contains the
       modes. For an invertible massless complementary block D and a perturbation E with
       ‖D⁻¹‖ ‖E‖ < 1, the difference of the two complementary inverses admits an explicit
-      bound. The continuum spectral sum remains open.
+      bound. The continuum spectral sum remains open. T001-162 establishes in a
+      finite-dimensional ChiralDiracModel with 1D chiral kernel (‖v₀‖ = 1; non-vacuity
+      witnessed by an explicit 3D instance for ω ≠ 0) that for all real m, α ∈ ℝ, M(m, α) is
+      bijective iff m ≠ 0; for all nonzero real m ≠ 0 and real α, isolates the genuine
+      simple pole (m e^{i s α})⁻¹ P₀ (giving (m e^{-i α})⁻¹ P₀ for s = -1; nonzero numerator
+      P₀ since ‖v₀‖ = 1, while totalized poleTerm 0 α = 0 via 0⁻¹ = 0) and proves the
+      uniform operator-norm error bound ‖M(m,α)⁻¹ - (m e^{i s α})⁻¹ P₀ - D_⊥⁻¹‖ ≤
+      |m|‖D_⊥⁻¹‖² (hence convergence to D_⊥⁻¹ along m → 0, m ≠ 0). Continuum unbounded Dirac
+      operators and continuous-spectrum sums remain outside scope.
   - id: "Ai:2024cnp#EQ-04"
     kind: equation
     title: Green function in the dilute gas

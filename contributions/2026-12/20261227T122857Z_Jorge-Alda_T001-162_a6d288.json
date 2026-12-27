@@ -1,0 +1,34 @@
+{
+  "id": "20261227T122857Z_Jorge-Alda_T001-162_a6d288",
+  "task_id": "T001-162",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalize Euclidean Weyl Clifford algebra (noting gammaE 0 * gammaE 1 * gammaE 2 * gammaE 3 = -gamma5), matched BPST radial Dirac zero modes and coupling-sign dependence (c = -1 vs c = +1, rho > 0), vanishing on u > 0 of mismatched radial solutions (c != 0, rho > 0, f differentiable on (0, infty)), exact 4D radial L^2 normalization = 1 and R^4 square-integrability (L^2) of the printed leftSpinor for rho > 0 (and L^2 non-integrability of the c = +1 growing leftSpinor solution), and a finite-dimensional ChiralDiracModel complex-mass resolvent expansion isolating the genuine simple pole (m e^{i s alpha})^{-1} P_0 (massInv guarded by m != 0; totalized poleTerm 0 alpha = 0 via 0^{-1} = 0) with uniform O(m) operator-norm error bound |m| * ||diracPerpInv||^2 for all nonzero real m != 0 and real alpha (non-vacuity witnessed in 3D for omega != 0); link Ai:2020ptm#EQ-22 and Ai:2024cnp#EQ-03 as partially_proved.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_162.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 105,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 834,
+  "created_at": "2026-12-27T12:28:57Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "ac0f3994d9b87f45869c8b9e6099547fd9c33252ee95438b2a6523cb84e24a22",
+    "report_sha256": "82d8147d6d1418c55bad6f1275b64845a1f277f4756ab0972c02c879a735d7d2",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 8,
+    "attested_at": "2026-12-27T12:28:32Z"
+  }
+}

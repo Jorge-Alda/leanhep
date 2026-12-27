@@ -3571,21 +3571,52 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.modeVector_L2_norm
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.tendsto_modeDensity
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_162.diracOp_printed_left_barred
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_162.diracOp_printed_right_unbarred
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_162.no_radial_left_in_unbarred
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_162.no_radial_right_in_barred
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_162.printed_radial_L2_norm_eq_one
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_162.printed_left_integrable
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_162.ChiralDiracModel.resolvent_error_bound
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_162.ChiralDiracModel.poleTerm_left
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_162.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_162.ChiralDiracModel.poleTerm_right
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:30Z"
     notes: >-
-      The source assumes a single zero mode (n_+ + n_- = 1, eta = -1);
-      for eta = +1 it switches chiral block and replaces alpha by -alpha.
-      T001-161 evaluates the printed spinor at positive size on Euclidean
-      four-space (L593–598, eq:zeromodeanti). Each row or column contributes
-      1/2 to its squared norm. The four-entry vector has L² norm one. As the
-      size decreases to zero through positive values, its squared density
-      converges against bounded continuous real tests to evaluation at the origin.
-      The Dirac equation, multiplicity, regulated propagator and continuation
-      remain outside this normalization calculation.
+      The source assumes a single zero mode (n_+ + n_- = 1, eta = -1); for eta = +1 it
+      switches chiral block and replaces alpha by -alpha. T001-161 evaluates the printed
+      spinor at positive size on Euclidean four-space (L593–598, eq:zeromodeanti). Each row
+      or column contributes 1/2 to its squared norm. The four-entry vector has L² norm one.
+      As the size decreases to zero through positive values, its squared density converges
+      against bounded continuous real tests to evaluation at the origin. The Dirac equation,
+      multiplicity, regulated propagator and continuation remain outside this normalization
+      calculation. T001-162 formally verifies the Euclidean Weyl Clifford algebra (noting
+      γ₁^E γ₂^E γ₃^E γ₄^E = -γ⁵, opposite sign to CPlimits.tex L542); for ρ > 0, proves the
+      printed radial profile solves both matched BPST Dirac equations for D_m = ∂_m - i A_m
+      (while for +i A_m the Dirac action on the printed (η̄, left) profile is nonzero at x =
+      e₀, and (x²+ρ²)^{3/2} solves both matched equations pointwise but its leftSpinor is
+      not square-integrable (L²) on ℝ⁴); proves for ρ > 0, any c ≠ 0, and any f : ℝ → ℂ
+      differentiable on (0, ∞) that any opposite-chirality radial solution satisfies f(u) =
+      0 for all u > 0; establishes for ρ > 0 exact 4D radial L² normalization = 1 and ℝ⁴
+      square-integrability (L²) of leftSpinor (printedProfile ρ); and in a
+      finite-dimensional ChiralDiracModel (non-vacuity witnessed in 3D for ω ≠ 0) proves
+      bijectivity iff m ≠ 0 for all real m, α, isolates the genuine simple pole (m e^{i s
+      α})⁻¹ P₀ for real m ≠ 0 (P₀ ≠ 0 since ‖v₀‖ = 1; totalized poleTerm 0 α = 0 via 0⁻¹ =
+      0), and establishes the uniform operator-norm bound ‖M(m,α)⁻¹ - (m e^{i s α})⁻¹ P₀ -
+      D_⊥⁻¹‖ ≤ |m|‖D_⊥⁻¹‖² for all real m ≠ 0 and α ∈ ℝ. Continuum index counting, continuum
+      nonzero Dirac spectrum, and Minkowski analytic continuation remain outside scope.
   - id: "Ai:2020ptm#EQ-23"
     kind: equation
     title: Euclidean complex-mass 2x2 Dirac block, eigenvectors, and spectral propagator
