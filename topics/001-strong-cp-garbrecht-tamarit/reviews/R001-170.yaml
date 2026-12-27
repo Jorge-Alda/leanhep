@@ -1,0 +1,51 @@
+review_task_id: R001-170
+reviewed_task_id: T001-170
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "On any compact Borel topological group D with normalized unimodular Haar probability measure, any strongly continuous linear-isometric representation U on a (possibly infinite-dimensional) complex Hilbert space H has orthogonal projection P onto its D-invariant subspace given by the Bochner Haar integral P x = integral_D U(g) x d mu_D(g); this is instantiated for the Koopman representation of D = (V \\ B -> K) on L^2(E -> K, mu_{E -> K}; C) for finite V, E, arbitrary B <= V, s, t : E -> V, and compact second-countable Borel topological group K, explicitly verified for K = Circle and K = SU(2). For any bounded operator T on H that is finite-rank with range in the span of a finite orthonormal family e : iota -> H (Struct_2 e T, not instantiated on L^2(E -> K) in this module) and commutes with every U(g) (Fn_9 U T), the frame-independent trace Tr_e((T P)^(n+1)) equals the (n+1)-fold iterated Haar integral of Tr_f(T^(n+1) U(g_1 ... g_{n+1})) (collapsing to a single Haar integral), and trace-ratio convergence ((eventually Tr_e(T^n) != 0) and lim Tr_e(T^n P)/Tr_e(T^n) = L) reduces identically to the finite matrix compression problem for P_mat = (<e_i, P e_j>) and S = (<e_i, T e_j>). In that finite-rank equivariant setting: (i) for Hermitian S with spectral radius rho > 0 and real L, convergence holds iff there is a largest positive radius r_1 with nonzero signed eigenvalue multiplicity, L is the unweighted average of Re((U_S^* P_mat U_S)_{ii}) over |lambda_i| = rho, and every r >= r_1 matches this ratio in signed sum; (ii) for PSD S with rho > 0, convergence holds unconditionally to the lambda_i = rho average; (iii) for T = 0 or Hermitian S with zero signed multiplicity at all r > 0, convergence fails for all L in C; (iv) for nonempty iota and S = exp((-eps - i) dt A) with Hermitian A, minimum eigenvalue E_0, dt > 0, eps > 0, convergence holds to the unweighted average of (U_A^* P_mat U_A)_{ii} over lambda_i = E_0; and (v) for nonempty iota and S = exp(-i dt A) (eps = 0, arbitrary real dt), convergence holds iff denominators are eventually nonzero, L = Tr(P_mat)/|iota| (all-state average), and every phase-eigenspace has that same average weight L."
+stage1_sha256: d23522ca57b4df830191da43808daa579a173e37174b178315a577a5ffa567f3
+stage1_locked_at: "2026-12-27T17:11:35Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-27T17:11:36Z"
+edge_cases_tested: "Verified 2-vertex 1-edge graph (V = Fin 2, E = Unit, src () = 0, tgt () = 1) on infinite-dimensional L²(Unit → Circle) and L²(Unit → SU2) with boundary B = {0} (freezing vertex 0, leaving vertex 1 free) vs B = Set.univ: proved circle_projection fixes constant e0 ≠ 0 and annihilates fundamental character e1 ≠ 0 under B = {0} while fixing e1 under B = Set.univ; proved graph_projection for SU2 fixes constant v0 ≠ 0 and annihilates matrix entry (0,0) v1 ≠ 0 via -I ∈ SU(2); instantiated temporal_trace and proved direct HasFraction witnesses on finite-rank equivariant diagOp a0 a1 matching the positive_fraction regime (a0 = 2, a1 = 1 -> 1; a0 = 1, a1 = 1 -> 1/2), the balanced_no_fraction regime (a0 = 1, a1 = -1 fails HasFraction for every L : ℂ), and Wick evolution with A = diag(0, 1) at dt = π (ε > 0 gives block = wickOp ha π ε and converges to 1; ε = 0 gives block frame (diagOp 1 (-1)) = wickOp ha π 0 and diagOp 1 (-1) fails HasFraction for every L : ℂ); checked HasFraction denominator nonvanishing guard, claims.yaml scope honesty, zero sorry, and no custom axioms."
+summary: "Certified T001-170 after blind two-stage audit: verified zero-sorry, no-custom-axiom Haar projection theorems (haar_projection, graph_projection, circle_projection, su2_projection) and finite-rank temporal trace/limit theorems (temporal_trace, fraction_iff, hermitian_fraction_iff, positive_fraction, zero_no_fraction, balanced_no_fraction, damped_fraction, undamped_fraction_iff), confirmed honest partially_proved claims.yaml statuses and verbatim lean_refs for Ai:2024cnp#EQ-18 and #EQ-19, and proved concrete non-vacuity and non-degeneracy witnesses on L²(Unit → Circle) and L²(Unit → SU2) in LeanHEP/Topics/StrongCP/Audits/R001_170.lean."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_170.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.linkRep_act_toLp_smul
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.negOneCircle_mul_coe
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.integral_charOne_eq_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.integral_freeVertex_eq_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.inner_e0_e0
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.inner_e1_e1
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.inner_e0_e1
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.inner_e1_e0
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.frame_orthonormal
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.e0_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.e1_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.shift_bdy_apply
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.circleRep_act_e0
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.circleRep_act_e1
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.witness_circle_projection_nontrivial
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.diagOp_apply
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.diagOp_e0
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.diagOp_e1
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.diagOp_supports
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.diagOp_equivariant
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.block_diagOp
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.block_circleProj
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.witness_temporal_trace
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.witness_positive_fraction
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.witness_damped_vs_undamped_and_balanced
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.continuous_entry00
+  - LeanHEP.Topics.StrongCP.Audits.R001_170.witness_su2_projection_nontrivial
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: high
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-27T17:43:57Z"
