@@ -1,0 +1,36 @@
+{
+  "id": "20261227T194323Z_Jorge-Alda_R001-169_a84f2b",
+  "task_id": "R001-169",
+  "reviewed_task_id": "T001-169",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-169] Certified T001-169 after epistemically isolated two-stage blind review and non-abelian Lean witness construction (LeanHEP/Topics/StrongCP/Audits/R001_169.lean). Stage-1 blind back-translation matches the public contribution summary and the partially_proved status on Ai:2024vfa#CLAIM-03 (classical continuum temporal-gauge counterpart on the closed unit cube, with the quantum operator commutator explicitly outside scope). The audit witness instantiates canonical_gauss_on_box, canonical_charge_law, charge_rate_gauge_surface_on_cube, charge_conservation_cases, charge_eq_initial_of_zero_flux, firstVariation_energy, shifted_normal_fixed, and fixed_connection_flux_rate on genuinely non-abelian (c = -I, non-commuting M_2(C) matrices), kappa-dependent, and nonzero Gauss-density configurations with zero sorry and no custom axioms.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "high"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-169.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_169.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 43,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 894,
+  "created_at": "2026-12-27T19:43:23Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "485459b0faeef10e3be666d4a0c0c49575a3238b7034cfcf892bc3d2f8d1a4a5",
+    "report_sha256": "f0a5ec8d34fd701ba8263d1194a8454df3fd8edb4bcf7ddd3c594488c6965801",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T19:42:14Z"
+  }
+}
