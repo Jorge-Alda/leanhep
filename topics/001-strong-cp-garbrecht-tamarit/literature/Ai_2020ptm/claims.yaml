@@ -3395,6 +3395,18 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.flipped_duality_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_160.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_160.flipped_not_opposite
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.fieldSquare_radial
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.dualContraction_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.actionDensity_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.chargeDensity_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.tendsto_actionDensity
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.tendsto_chargeDensity
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
@@ -3408,7 +3420,11 @@ items:
       self-duality for η and anti-self-duality for the barred symbol. If only
       the bracket sign is reversed, each colour has the original duality
       exactly at the origin and has both Hodge components elsewhere.
-      The winding numbers are source labels here. T001-161 addresses the charge integral.
+      T001-161 integrates these centred fields over Euclidean four-space.
+      For every positive size, the normalized charge is +1 for the unbarred
+      symbol and −1 for the barred symbol. The pure gauge action is 8π²/g²
+      for nonzero g. Against bounded continuous real tests, the shrinking
+      charge and action densities tend to these masses times evaluation at zero.
   - id: "Ai:2020ptm#EQ-21"
     kind: equation
     title: Analytic continuation of Euclidean massive Dirac operator to Minkowski space
@@ -3514,14 +3530,39 @@ items:
     assumptions:
       - "Ai:2020ptm#ASSUMP-09"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.modeEntry
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.modeDensity_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.rowDensity_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.colDensity_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.entryDensity_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.modeVector_memLp
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.modeVector_L2_norm
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.tendsto_modeDensity
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:11:30Z"
-    notes: "Single zero mode assumed (n_+ + n_- = 1, eta = -1); for eta = +1 switch chiral block and replace alpha -> -alpha."
+    notes: >-
+      The source assumes a single zero mode (n_+ + n_- = 1, eta = -1);
+      for eta = +1 it switches chiral block and replaces alpha by -alpha.
+      T001-161 evaluates the printed spinor at positive size on Euclidean
+      four-space (L593–598, eq:zeromodeanti). Each row or column contributes
+      1/2 to its squared norm. The four-entry vector has L² norm one. As the
+      size decreases to zero through positive values, its squared density
+      converges against bounded continuous real tests to evaluation at the origin.
+      The Dirac equation, multiplicity, regulated propagator and continuation
+      remain outside this normalization calculation.
   - id: "Ai:2020ptm#EQ-23"
     kind: equation
     title: Euclidean complex-mass 2x2 Dirac block, eigenvectors, and spectral propagator
