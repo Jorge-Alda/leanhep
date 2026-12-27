@@ -1,0 +1,36 @@
+{
+  "id": "20261227T142945Z_philip-soerensen-physics_R001-174_f4befc",
+  "task_id": "R001-174",
+  "reviewed_task_id": "T001-174",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-174] I certify T001-174 for the interval model. With W(x) = x on [0,1] and potential 2, multiplying the constant state 1 by exp(−iπx) gives an antiperiodic state. The graph at coupling π and angle −π pairs this state with twice itself. Testing momentum at zero fixes the new coefficient at +π. The linked field-theory claims remain partial.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-174.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_174.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 874,
+  "created_at": "2026-12-27T14:29:45Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "d3415ac0d0f6fa80ce2f9232b3dec9371b0b31aa6520e32ccb041a50040c3a0f",
+    "report_sha256": "f932ac148cbd9498e5abe9fe6ce0d550a273f46cc2d68baa32278804f0731a38",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T14:16:38Z"
+  }
+}
