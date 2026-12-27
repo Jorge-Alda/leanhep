@@ -1,0 +1,34 @@
+{
+  "id": "20261227T195159Z_arossia94_T001-173_cc5967",
+  "task_id": "T001-173",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "On the oriented unit cube, we derive the first variation of the Chern–Simons functional, including its surface term. For C¹ fields and variations, the bulk curvature pairing gives the derivative when both are periodic or the variation vanishes on all six faces. With trace metric δ/2 and [Tb,Tc] = −i Σa f^{abc} Ta, the real component derivative then pairs the variation with gB/(8π²). We conjugate the momentum and its ordered square along finitely many cylinder directions for C² profiles. For a periodic C¹ potential, exp(i c W) acquires the factor exp(i c k) under the explicit SU(2) family of winding k in the consistent gauge convention. For C² fields and gauge parameters, the variation along D_A h is a boundary integral.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_173.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 44,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 845,
+  "created_at": "2026-12-27T19:51:59Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "d31104c7154365faa4c5dff74a27cb25344d88d7e8bfe33a15e2ffd226c5c644",
+    "report_sha256": "426988cbed4736832949ef298138618b05b69f0b1cd71f82e3f28aef8a6987f6",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T19:47:11Z"
+  }
+}
