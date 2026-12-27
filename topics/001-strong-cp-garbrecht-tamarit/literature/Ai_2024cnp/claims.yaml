@@ -1758,13 +1758,38 @@ items:
       - "Ai:2024cnp#ASSUMP-07"
     validity_limits:
       - "Ai:2024cnp#LIMIT-06"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.flux_eq_of_sameBoundary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.charges_of_circle_boundary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.circle_pure_iff_integer
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.principal_charge_mem
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.principal_charge_attainable
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.Continuum.flux_eq_boundary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.Continuum.charge_of_pure_boundary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.Continuum.exists_pure_boundary_charge
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:53:43Z"
+    notes: >-
+      T001-167 treats a two-dimensional Abelian strip. Fixing the lifted boundary links fixes the
+      real plaquette sum. On a nonempty rectangle, fixing the boundary links as circle elements
+      fixes the lifted charge up to an arbitrary integer. Choosing the principal argument for each
+      plaquette instead gives the half-open interval (-mn/2, mn/2] across unconstrained boundary
+      data, already attained with zero horizontal links. For a potential of class C^1 on R^2, the oriented integral
+      of its curl over the unit square is the tangential boundary circulation. A boundary phase with
+      compatible circle values at the corners gives integer charge, and explicit polynomial fields realize
+      every integer. The four-dimensional Yang-Mills statement remains open here.
   - id: "Ai:2024cnp#CLAIM-05"
     kind: claim
     title: Endpoint data versus flux through a timelike surface
@@ -1777,7 +1802,7 @@ items:
       latex_label: null
       snippet_sha256: 56346026b534a3260beeeeb37f737032ea6ac4d407d5ab9c209b8e5ec51de230
     latex_verbatim: "given two configurations $\\mathbf A(t_i,\\mathbf x)$ and $\\mathbf A(t_f,\\mathbf x)$ at initial and final times, the winding number $(1/16\\pi^2)\\int_{t_i}^{t_f}{\\rm d}t\\int{\\rm d}^3 x F_{\\mu\\nu}\\tilde F^{\\mu\\nu}$ is not fixed modulo an integer since topological flux can go through the timelike surfaces, a situation different from the rotor where the winding number can only take values $\\varphi(t_f)-\\varphi(t_i)+2\\pi n$ ($n\\in\\mathbbm Z$)."
-    mathematical_summary: For the rotor, the possible lifted displacements between fixed endpoints are φ(t_f) − φ(t_i) + 2πn for n ∈ ℤ. Two such displacements differ by an integer multiple of 2π. In Yang–Mills theory, initial and final spatial configurations alone leave a possible flux through the timelike boundary.
+    mathematical_summary: For the rotor with t_i < t_f, the possible lifted displacements between fixed endpoints are φ(t_f) − φ(t_i) + 2πn for n ∈ ℤ. Two such displacements differ by an integer multiple of 2π. In Yang–Mills theory, initial and final spatial configurations alone leave a possible flux through the timelike boundary.
     assumptions:
       - "Ai:2024cnp#ASSUMP-07"
       - "Ai:2024cnp#ASSUMP-09"
@@ -1813,6 +1838,24 @@ items:
         declaration: LeanHEP.Topics.StrongCP.CubeWinding.ansatz_value_eq_of_lateral
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_52.lean
         declaration: LeanHEP.Topics.StrongCP.CubeWinding.epsContract_eq_pfaff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.endpoint_charge_surjective
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.periodic_charge_class
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.flux_mem_rotor_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.fix_endpoints_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.seam_gauge_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.Continuum.exists_charge_of_fixed_horizontal
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.Continuum.exists_spatially_periodic_charge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.Continuum.charge_add_gradient
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_167.lean
+        declaration: LeanHEP.Topics.StrongCP.Strip.Continuum.BoundaryLifts.common_loop_increment
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1824,7 +1867,7 @@ items:
       circle angles in Real.Angle. For ti < tf, the displacements of real paths continuous on [ti, tf] whose
       endpoints reduce to phi_i, phi_f mod 2 pi are exactly phi_f - phi_i + 2 pi Z; this inclusion uses only the
       endpoint conditions. Two lifts of the same circle path, continuous on [ti, tf], differ by one constant in
-      2 pi Z. For a C^1 lift the integral of gamma' lies in the same coset. As a 1D toy contrast, free boundary
+      2 pi Z. For a C^1 lift the integral of gamma' lies in the same coset. For t_i < t_f in the 1D model, free boundary
       values, or fixed circle endpoints plus an arbitrary real boundary flux, give every real value. T001-52
       (LeanHEP/Topics/StrongCP/Extensions/T001_52.lean) computes the flux for an explicit Abelian field on the
       unit cube [0,1]^4, A = f(t) dx + g(t) y dz. With sum of eps F F = 8 Pf(F), dA^dA = 2 f' g dt dx dy dz
@@ -1835,9 +1878,16 @@ items:
       value. For C^1 f, g, if K^y takes equal values at y = 0 and y = 1 for all t in [0,1] (all x, z), the
       integral reduces to the endpoint term f(1)g(1) - f(0)g(0). Agreement for t in [0,1] of the pullbacks
       (components t, x, z) to the face y = 1 fixes the integral for C^1 f. This is Abelian and restricted
-      to the ansatz, and the face decomposition is proved only for the ansatz. Status partially_proved: the
-      Yang-Mills side is only this toy model and the Abelian ansatz of T001-52, and ASSUMP-07, ASSUMP-09 and
-      LIMIT-08 are not formalized.
+      to the ansatz, and the face decomposition in T001-52 is proved only for that ansatz. The source
+      assumptions ASSUMP-07 and ASSUMP-09 and the regime LIMIT-08 remain outside these models.
+      T001-167 derives the side flux on a lattice of positive width and height and on the unit square for
+      potentials of class C^1 on R^2. Both constructions realize arbitrary lifted charge with the
+      entire horizontal component fixed. For t_i < t_f, the lattice flux in radians belongs to the
+      fixed-endpoint rotor displacement coset precisely when the side integrals agree modulo 2 pi, with endpoint
+      order set by the strip orientation. Equal real side integrals give exact cancellation.
+      The gauge-shift formulas distinguish fixing individual endpoint links from fixing their
+      sums and give the changes of the two spatial integrals under a global real C^2 gauge.
+      These results concern the Abelian strip.
   - id: "Ai:2024cnp#EQ-16"
     kind: equation
     title: Canonical translations with shifted momentum
