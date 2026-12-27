@@ -477,13 +477,25 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2024cnp#LIMIT-02"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.exact_chiral_dyads
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.inverse_chiral_blocks
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.complementary_inverse_perturbation
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:08Z"
+    notes: >-
+      In the finite chiral model at nonzero mass, orthonormal exact modes give weighted
+      dyads when M S₀ = I − UU†, where M is the full massive matrix and U contains the
+      modes. For an invertible massless complementary block D and a perturbation E with
+      ‖D⁻¹‖ ‖E‖ < 1, the difference of the two complementary inverses admits an explicit
+      bound. The continuum spectral sum remains open.
   - id: "Ai:2024cnp#EQ-04"
     kind: equation
     title: Green function in the dilute gas
@@ -506,13 +518,30 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-01"
       - "Ai:2024cnp#LIMIT-02"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.chiral_dyad_error
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.weightedDyads_apply
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.splitPair_diag_defects
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.splitPair_small_splitting
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.splitPair_large_splitting
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:08Z"
+    notes: >-
+      For a finite chiral block at nonzero mass and centre columns with nonsingular Gram
+      matrix, the Euclidean operator-norm estimate separates the background residual, the
+      Gram defect and the action of the massless operator on the columns. For a pair with
+      splitting |t| and positive mass m, the relative diagonal error reaches one half at |t|
+      = m. The model supplies no relation between |t| and the separation of continuum
+      instantons.
   - id: "Ai:2024cnp#EQ-05"
     kind: equation
     title: Propagator away from the instanton centers
@@ -539,6 +568,10 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_95.dirac_product_eq
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_95.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_95.gammaE_anticomm
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.exact_chiral_entry_away
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.away_entry_of_vanishing_mixing
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -552,6 +585,13 @@ items:
       the partner numerator +iγ·p + m exp(−iαγ⁵) and scalar p² + m².
       Division requires p² + m² ≠ 0. The links cover the algebra, leaving the
       Fourier integral, Green function identity and spatial approximation open.
+      T001-163 treats the finite analogue of the spatial approximation. For orthonormal
+      exact modes U and a reference satisfying M S₀ = I − UU† at nonzero mass, a matrix
+      element equals its background value if every centre vanishes at one of its endpoints.
+      For an invertible complementary block and invertible Schur complement, a complementary
+      entry equals that of the inverse complementary block if its propagated mixing row or
+      column vanishes. Identifying that
+      entry with S₀ also requires agreement of the reference there.
   - id: "Ai:2024cnp#CLAIM-02"
     kind: claim
     title: Mass-phase alignment before the sector sum
@@ -570,13 +610,22 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-01"
       - "Ai:2024cnp#LIMIT-02"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.inverseWeights_phases
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_163.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_163.splitPair_no_splitting
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:08Z"
+    notes: >-
+      With negative chirality on the first summand, the inverse weights at nonzero real mass
+      are exp(iα)/m on the left and exp(−iα)/m on the right. Only the mass phase enters the
+      finite operator. Sector weighting and the CP properties of a summed correlator remain
+      open.
   - id: "Ai:2024cnp#EQ-06"
     kind: equation
     title: Fixed-sector Bessel weight in the gas
