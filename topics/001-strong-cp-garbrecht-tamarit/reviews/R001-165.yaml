@@ -1,0 +1,32 @@
+review_task_id: R001-165
+reviewed_task_id: T001-165
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: |-
+  For p,m≥1, P=p+m, β>0, write S=Σcⱼ, U=Σcⱼ² (no conjugation), E=exp(U/(2β)). For exponential-linear insertions the normalized unwrapped integral at angle γ is E exp(iγS/(2πβ)). The raw fixed-q integral is B_P(q) E exp(2πqS/P−S²/(2βP)), where B_P is the positive Gaussian. At fixed q and p the ratio tends to E as m→∞, with specializations to loop, even loop, characteristic and affine sources. A phased insertion yields angle −α in the limit and a nonzero denominator; an even cosine insertion has zero raw integral exactly when cos(pαq/P)=0. Compact positive even periodic continuous weights separately give zero sectors exactly when P≤2|q| for P≥1.
+  The full integer sum at fixed p,m is summable for exponential-linear insertions. Its denominator is Z=Σvₙ^P>0, vₙ=(2πβ)^(-1/2)exp(−(n−γ/(2π))²/(2β)), and its numerator is EΣvₙ^P exp(−iS(n−γ/(2π))/β). Removing the symmetric cutoff first gives the full ratio, which is 2π-periodic. Taking m→∞ then gives E exp(iγS/(2πβ)) on |γ|<π, and E cos(S/(2β)) at π. A unit single-site loop gives (1+exp(−1/β))/2 at π. For fixed N, let D=Σ_{|q|≤N}exp(iγq). If D≠0 the normalized limit is E. At γ=2πk/(2N+1), N≥1, 1≤k≤2N, it is E(1+iS tan(γ/2)/(πβ)), via the first surviving order of the finite sums. The even-loop correction cancels. At π/2 the orders differ for specified unit-loop and uniform characteristic sources. At 2π/3, N=3j gives E and N=3j+1 gives E(1+iS√3/(πβ)); the cutoffwise limits cannot converge for S≠0. The statements fix the insertion, p, β and angle, without general joint scaling.
+  Along c=c₀+ta, the fixed-sector derivative equals the finite ratio times Σcⱼaⱼ/β+2πqΣa/P−SΣa/(βP), tending to the derivative of E. With uniform c=J/(2π), V=p/(4π²β), the fixed-sector second derivative at zero tends to V. For the full ratio the first and second derivatives are weighted moments of dₙ=−ip(n−γ/(2π))/(2πβ), namely ⟨d⟩ and V+⟨d²⟩. Their m→∞ limits on |γ|<π are iVγ and V−V²γ². At π the first derivative is zero and the second tends to V−p²/(16π²β²). At J=(2π²β/p)(2r+1) the unnormalized insertion vanishes at π. Finite free-energy slopes tend to γ/(4π²β) in the interior, and are zero at π. The separately defined wrapped quadratic has left/right slopes ±1/(4πβ) at π. The one-sided unit-loop limits there differ from the equal mixture.
+  At fixed cutoff, with w_q=B_P(q)e^(iγq), Z₀=Σw, μ_q=pq/P, the derivatives at zero are Σwμ_q/Z₀ and Σw[V(1−p/P)+μ_q²]/Z₀. These formulas allow totalized division at Z₀=0; for N=1, γ=π, β=P log(2)/(2π²) this finite denominator vanishes. For D≠0 the derivative limits are 0 and V. At the specified roots they are i p tan(γ/2)/(2π²β) and V, giving connected second limit V+p²tan²(γ/2)/(4π⁴β²). A tuned characteristic source has zero limiting ratio. At γ=2π/3 the second derivative tends to V for every cutoff despite failure of the outer limit at nonzero uniform real source. At roots (∂γZ_N/Z_N)/P tends to −tan(γ/2)/(2π²β).
+  Two independent unwrapped Gaussian integrals cancel the spectator on normalization at positive β. This agrees with the full large-m limit on |γ|<π for the specified exponential-linear insertions, but unit loops differ at π and 2π. For Cβ(ν)=(2π)⁻¹∫exp(βcos x)cos(νx) dx over [−π,π], normalized finite products simplify to powers of shifted Cβ ratios when the denominator is nonzero (A≤p for the loop). Cβ is positive for |ν|≤1/2 for all real β, with some zero ν>1/2 for each β≥0. For the modified Gaussian with η=1+κ and H=m+η²p, the raw fixed-q formula has prefactor (2πβ)^(-(P−1)/2)exp(−2π²βq²/H)/√H times E exp(2πηqS/H−η²S²/(2βH)). Its ratios again tend to E at fixed q or fixed D≠0. At the specified roots the correction to the E factor is ηiS tan(γ/2)/(πβ), which vanishes for η=0 or S=0. Positivity, summability, and domain restrictions apply where stated, and finite ratios at zero denominator use totalized division.
+stage1_sha256: ec841962b51f61036c19331e91e28f97a63c54dc38a04208b396738a51629025
+stage1_locked_at: "2026-12-27T19:09:19Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-27T19:09:21Z"
+edge_cases_tested: Compared κ = 0 and κ = -1 at the same nonzero source and root. Checked the first surviving terms of the bare numerator and denominator, the distinct finite-cutoff and eventual nonvanishing conditions, and the six partially_proved source records. The phase-sum grid at γ = 2π/3 gave zeros at N = 1, 4, 7 and 10.
+summary: The overview and theorem comment in T001-165 call the normalized Dirichlet-root shift O(1/P2). For one window plaquette, β = 1, N = 1, γ = 2π/3 and exponential source c(0) = 1, the normalized expectation at κ = 0 minus its value at κ = -1 tends to exp(1/2) i √3/π as the exterior grows. The inverse-volume expansion is for the sector sums after their common Gaussian factor is removed. Taking their ratio leaves a finite shift.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_165.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_165.rootExpectation_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_165.interface_difference_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_165.interface_difference_not_tendsto_zero
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-27T19:16:31Z"
