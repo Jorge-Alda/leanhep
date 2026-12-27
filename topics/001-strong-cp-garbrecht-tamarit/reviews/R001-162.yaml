@@ -1,0 +1,33 @@
+review_task_id: R001-162
+reviewed_task_id: T001-162
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  The explicit Hermitian matrices satisfy the Euclidean Clifford relations with G₀G₁G₂G₃ = −H and tr(JₐJᵦ) = δₐᵦ/2. Write u = ∑ xⱼ² and d = u + ρ². The derivative formulas require a derivative at u. The upper insertion with the minus choice and the lower insertion with the plus choice have H eigenvalues −1 and +1 respectively. Their images contain the factor 2f′ − 3cf/d. For ρ > 0 and c = −1 the profile ρ/(π d^(3/2)) solves both matched equations everywhere. The squared densities are 2|f|². The upper density is integrable on ℝ⁴ and the weighted radial integral equals one. These statements are separate from an equality for the full-space integral. For c = 1 the minus-choice upper profile fails at e₀, while d^(3/2) solves both matched equations and its upper density is nonintegrable. For either swapped choice, c ≠ 0, ρ > 0, differentiability for u > 0 and an everywhere solution force f(u) = 0 for u > 0. This leaves f(0) open and does not exclude other ansätze. Totalized division and deriv do not justify singular cases.
+  Separately a finite-dimensional complex Hilbert space, skew-adjoint A with kernel spanned by a unit v and an anticommuting self-adjoint involution B with Bv = sv, s = ±1, are assumed. For real m, α, F = A + m(cos α + i sin α B) satisfies ‖Fx‖² = ‖Ax‖² + m²‖x‖² and is bijective iff m ≠ 0. With P the projection onto v and R = (A + P)⁻¹(1 − P), the inverse minus e^(−isα)P/m differs from R by at most |m|‖R‖² in norm, hence converges to R at punctured zero for fixed α. A three-dimensional example has s = −1 for real ω ≠ 0. No kernel count or inverse expansion for the differential operator follows.
+stage1_sha256: e0d759522369497c7490c43bbf01561fee6e05f0a50b9688d0f41078fc743749
+stage1_locked_at: "2026-12-27T19:07:17Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-27T19:07:18Z"
+edge_cases_tested: "At ρ = 1 and x = e₀, u = ∑ⱼ xⱼ² = 1 and d = u + ρ² = 2. The printed profile has denominator π d^(3/2). On ρ ≥ 0 and u ≥ 0 this vanishes only at ρ = u = 0. For ρ > 0 the profile is differentiable at every u ≥ 0. The mismatched radial exclusion assumes ρ > 0, c ≠ 0, differentiability on u > 0 and an everywhere solution. It leaves the origin open. At c = 0 constant profiles solve the free equation. I distinguished the weighted radial integral from full-space integrability. I checked the order of the four matrices in CPlimits.tex lines 478–487 and 540–542 and the left phase in lines 605–610 and cpconservation.tex line 413. The rational-angle grid through N = 12 found no zero of the unit phase. At m = 0 the product of m with the phase vanished at every sampled angle. The ω = 1 example has a unit kernel vector and a nonzero complementary block. At ω = 0 the sample matrix would have a three-dimensional kernel. The bound applies to the finite model at nonzero real mass for either chirality, and the limit is punctured at fixed angle."
+summary: |-
+  I certify T001-162 within its stated scope. At ρ = 1 and x = e₀ the printed left spinor has squared Frobenius norm 1/(4π²). In the barred background its Dirac image vanishes for c = −1 and is nonzero for c = +1. The source matrices give γ₁ᴱγ₂ᴱγ₃ᴱγ₄ᴱ = −γ⁵. The audit includes replacement LaTeX for CPlimits.tex line 542 in a working copy of 2001.07152v5.
+
+  In the three-dimensional model at ω = m = 1 and α = π/2 the inverse acts by +i on the left zero mode. At m = 0 the totalized pole is zero and the operator is singular. The inverse estimate assumes a finite-dimensional model with a one-dimensional chiral kernel. Both literature entries remain partially proved.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_162.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_162.unit_radius_sign_test
+  - LeanHEP.Topics.StrongCP.Audits.R001_162.quarter_turn_pole
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-27T19:21:06Z"
