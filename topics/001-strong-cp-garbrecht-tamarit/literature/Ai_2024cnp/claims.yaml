@@ -1058,7 +1058,7 @@ items:
       \,.
       \end{align}
     mathematical_summary: The authors cancel a common exterior factor after the Ω₂ limit. The resulting local sums weight sector k by (−1)^(−N_f k) exp(−iαk), with no explicit θ.
-    notes: "This step needs control of the leading exterior sector sum as well as a nonzero local normalization. If the leading sum cancels, fixed-index asymptotics alone do not justify division. With a vanishing leading phase sum the first moments of the inner weights enter the ratio. ANOM-001-08 computes this term and also exhibits a separate discrepancy at nonvanishing leading sum. T001-62 proves that for finite local supports in the Kernel model, with nonzero local normalization and nonzero corrected denominator wherever the exterior sum cancels, the Ω₂-first diagonal limit equals the local ratio at every θ iff the two phase-weighted moment pairs satisfy M₁(O) M₀(Z) = M₀(O) M₁(Z). This leaves continuum factorization open."
+    notes: "This step needs control of the leading exterior sector sum as well as a nonzero local normalization. If the leading sum cancels, fixed-index asymptotics alone do not justify division. With a vanishing leading phase sum the first moments of the inner weights enter the ratio. ANOM-001-08 computes this term and also exhibits a separate discrepancy at nonvanishing leading sum. T001-62 proves that for finite local supports in the Kernel model, with nonzero local normalization and nonzero corrected denominator wherever the exterior sum cancels, the Ω₂-first diagonal limit equals the local ratio at every θ iff the two phase-weighted moment pairs satisfy M₁(O) M₀(Z) = M₀(O) M₁(Z). This leaves continuum factorization open. T001-165 (2D compact U(1) Villain/Gaussian lattice gauge model, 1 <= P1, beta > 0; 4D QCD is outside) proves that in Order 2 (P2 -> infinity at fixed N) away from Dirichlet zeros EWindowTrunc converges to windowOpenExp P1 beta 0 (expObs c) = exp(T(c)/(2*beta)), while at every Dirichlet zero gamma = 2*pi*k/(2*N+1) in (0, 2*pi) (1 <= N, 1 <= k <= 2*N) it shifts to exp(T(c)/(2*beta)) * (1 + I*S(c)/(pi*beta)*tan(gamma/2)) (with odd tan(gamma/2) cancellation for cosLoopObs and a real-axis limit zero at lam_* = 2*pi^2*beta/(P1*tan(gamma/2)) for localPhaseObs). For chargeSourceObs at J = 0, first and second J-derivatives commute with P2 -> infinity away from zeros (to 0 and P1/(4*pi^2*beta)), while at Dirichlet zeros E'(0) -> I*P1/(2*pi^2*beta)*tan(gamma/2), E''(0) -> P1/(4*pi^2*beta), and the connected second derivative E''(0) - (E'(0))^2 jumps upward by +P1^2/(4*pi^4*beta^2)*tan(gamma/2)^2. Under the interface-coupled deformation gExt P2 beta (q - (1+kappa)*Q_1), fixed-q and away-from-zero Order-2 collapse survive for all kappa : R while the Dirichlet-zero anomaly rescales by (1+kappa). Note EWindowTrunc/ECoupledTrunc use Lean totalized division (a/0 = 0); eventual denominator non-vanishing is guaranteed by dirichletKernel N gamma != 0 or dirichletMom2 N gamma != 0 at roots."
     assumptions:
       - "Ai:2024cnp#ASSUMP-02"
       - "Ai:2024cnp#ASSUMP-03"
@@ -1081,6 +1081,18 @@ items:
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12_iteratedLimit_regular
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.local_phase_agreement_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_EWindowTrunc_at_root_expObs
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_EWindowTrunc_at_root_cosLoop
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_deriv_and_secondDeriv_EWindowTrunc_away
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_deriv_and_secondDeriv_EWindowTrunc_at_root
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.order2_phaseSource_limit_zero_at_root
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.coupled_interface_factorization_comparison
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1299,13 +1311,24 @@ items:
     mathematical_summary: "Evaluates path integral over each topological sector thimble in the limit Omega -> infty prior to summing over integer sectors Delta n."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.window_order_of_limits_noncommute_pi_div_two
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_EWindowTrunc_atTop_P2_of_dirichlet_ne_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_EWindowTrunc_at_root_expObs
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.window_outer_limit_oscillates_at_two_pi_div_three
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_totalCharge_logDeriv_order2_at_root_div_P
     extracted_by:
       github: Jorge-Alda
       model: Gemini 4 Carbon
       reasoning_effort: medium
     recorded_at: "2026-12-13T09:27:19Z"
+    notes: "T001-165 evaluates the infinite-volume-first ordering (Order 2: P2 -> infinity at fixed charge cutoff N, then N -> infinity) for local window observables in the 2D compact U(1) Villain/Gaussian lattice gauge model (1 <= P1, beta > 0; 4D QCD and fermion determinants are outside). Whenever dirichletKernel N gamma != 0, EWindowTrunc converges as P2 -> infinity to the gamma-independent open-boundary value windowOpenExp P1 beta 0 (expObs c) = exp(T(c)/(2*beta)). At gamma = pi/2, dirichletKernel N (pi/2) != 0 for all N : N, so Order 2 gives exp(-1/(2*beta)) (wilsonLoopObs P1 1 1) and exp(-P1/(8*pi^2*beta)) (localPhaseObs P1 1), strictly distinct from Order 1 (exp(-1/(2*beta) - 1/(4*beta)) and exp(-P1*(1+pi)/(8*pi^2*beta))). At every Dirichlet zero gamma = 2*pi*k/(2*N+1) in (0, 2*pi) (1 <= N, 1 <= k <= 2*N), the inner limit is multiplied by (1 + I*S(c)/(pi*beta)*tan(gamma/2)), giving exp(T(c)/(2*beta)) * (1 + I*S(c)/(pi*beta)*tan(gamma/2)), and the total-charge log-derivative (deriv (t |-> ZTrunc P N beta t) gamma / ZTrunc P N beta gamma) / P converges to -(1/(2*pi^2*beta))*tan(gamma/2) (linear divergence in P). At gamma = 2*pi/3, for any c with cSum c != 0, EWindowTrunc oscillates between N = 3*m and N = 3*m + 1 so no outer N -> infinity limit exists. EWindowTrunc uses Lean totalized division (a/0 = 0); denominator non-vanishing for large P2 holds by dirichletKernel N gamma != 0 or dirichletMom2 N gamma != 0 at roots."
   - id: "Ai:2024cnp#EQ-02"
     kind: equation
     title: Conventional finite-volume pure-gauge-boundary limit ordering
@@ -1331,13 +1354,38 @@ items:
     mathematical_summary: "Imposes pure-gauge boundary conditions on finite partial_Omega to quantize Delta n in finite volume before taking Omega -> infty."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_EWindowFull_atTop_P2_expObs
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_EWindowFull_atTop_P2_expObs_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_deriv_EWindowFull_chargeSource
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_secondDeriv_EWindowFull_chargeSource
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_deriv_and_secondDeriv_EWindowFull_chargeSource_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.ZWindowFull_pi_chargeSource_eq_zero_at_odd_pole
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_deriv_freeEnergy_order1
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.hasDerivAt_freeEnergy_pi_eq_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.freeEnergy_limit_not_differentiableAt_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.wilsonLoop_order1_jump_at_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.openFull_vs_order1_vs_order2
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.wilson_modeCoeff_has_real_zero
     extracted_by:
       github: Jorge-Alda
       model: Gemini 4 Carbon
       reasoning_effort: medium
     recorded_at: "2026-12-13T09:27:19Z"
+    notes: "T001-165 evaluates the finite-volume sector-summed ordering (Order 1: N -> infinity at finite P1 + P2, then P2 -> infinity) and unrestricted open-boundary integrals in the 2D compact U(1) Villain/Gaussian lattice gauge model (1 <= P1, beta > 0) and open-boundary Wilson model (beta >= 0 for wilson_modeCoeff_has_real_zero; 4D QCD is outside). In Order 1, EWindowFull P1 P2 beta gamma (expObs c) -> windowOpenExp P1 beta gamma (expObs c) for gamma in (-pi, pi) and to the symmetric average (windowOpenExp P1 beta pi (expObs c) + windowOpenExp P1 beta (-pi) (expObs c)) / 2 at gamma = pi (with 2*pi-periodicity in gamma). Window-source J-derivatives of chargeSourceObs at J = 0 commute with P2 -> infinity on (-pi, pi) and at gamma = pi (first derivative 0 for all P2 >= 1, second derivative -> P1/(4*pi^2*beta) - P1^2/(16*pi^2*beta^2)), while at gamma = pi and nonzero real J_r = (2*pi^2*beta/P1)*(2*r+1) (r : Z), for every P2 >= 1, both finite-P2 ZWindowFull and the limiting expectation exp(P1*J_r^2/(8*pi^2*beta)) * cos(P1*J_r/(4*pi*beta)) vanish. For the total-charge source, deriv (freeEnergyPer P beta) gamma -> gamma/(4*pi^2*beta) on (-pi, pi), whereas at gamma = pi it is 0 for every P >= 1 and freeEnergyLimit beta has distinct one-sided derivatives +/- 1/(4*pi*beta) (non-differentiable), and the Order-1 unit Wilson loop has a jump discontinuity at pi. In unrestricted open-boundary Model A, exterior plaquettes cancel identically for all P2 : N, matching Order 1 on (-pi, pi) for every expObs c, but differing for wilsonLoopObs P1 1 1 at gamma = pi (exp(-1/beta) vs (1+exp(-1/beta))/2) and gamma = 2*pi (exp(-3/(2*beta)) vs exp(-1/(2*beta))). In unrestricted open-boundary Wilson Model B (beta >= 0), modeCoeff (wilsonWeight beta) nu has a real zero at some nu > 1/2."
   - id: "Ai:2024cnp#CLAIM-01"
     kind: claim
     title: Volume-first limit of the winding density for either sign of Δn

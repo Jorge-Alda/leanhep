@@ -2108,12 +2108,20 @@ items:
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12_iteratedLimit_regular
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12_no_outer_at_odd_root
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.window_outer_limit_oscillates_at_two_pi_div_three
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_EWindowTrunc_at_root_wilsonLoop
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_EWindowTrunc_at_root_localPhase
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.order2_outer_second_deriv_exists_while_limit_diverges
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:33Z"
-    notes: "The factor b^{-j} removes a matching determinant phase b^j when present. This does not exclude other dependence on the angles. T001-101: both declarations use an abstract exterior kernel with the Bessel-type properties of ChargeCutoff.Kernel, complex numbers O_j and Z_j for the sector integrals over Omega_1, a real exterior argument x -> +infinity first, and the diagonal cutoff N_1 = N. The paper takes N and N_1 to infinity separately. Put psi = theta + alpha + N_f pi and b = (-1)^{N_f} exp(i alpha), with alpha for alphabar. If sum_{|n|<=N} exp(i n psi) != 0 for all large N and the sums of b^{-j} O_j and b^{-j} Z_j converge unconditionally (HasSum) with a nonzero second sum, eq12_iteratedLimit_regular gives the local ratio of L1953 as the limit. At psi = 2 pi p/q with q >= 3 odd and gcd(p,q) = 1, eq12_no_outer_at_odd_root shows that the limit does not exist for O = delta_1 and Z = delta_0. Other choices can converge there. The path-integral factorization is an input."
+    notes: "The factor b^{-j} removes a matching determinant phase b^j when present. This does not exclude other dependence on the angles. T001-101: both declarations use an abstract exterior kernel with the Bessel-type properties of ChargeCutoff.Kernel, complex numbers O_j and Z_j for the sector integrals over Omega_1, a real exterior argument x -> +infinity first, and the diagonal cutoff N_1 = N. The paper takes N and N_1 to infinity separately. Put psi = theta + alpha + N_f pi and b = (-1)^{N_f} exp(i alpha), with alpha for alphabar. If sum_{|n|<=N} exp(i n psi) != 0 for all large N and the sums of b^{-j} O_j and b^{-j} Z_j converge unconditionally (HasSum) with a nonzero second sum, eq12_iteratedLimit_regular gives the local ratio of L1953 as the limit. At psi = 2 pi p/q with q >= 3 odd and gcd(p,q) = 1, eq12_no_outer_at_odd_root shows that the limit does not exist for O = delta_1 and Z = delta_0. Other choices can converge there. The path-integral factorization is an input. T001-165 (2D compact U(1) Villain/Gaussian lattice model, 1 <= P1, beta > 0; 4D QCD is outside) proves the analogous Order-2 Dirichlet-zero shift for wilsonLoopObs (A <= P1, m : Z) and localPhaseObs (lam : R) at every root gamma = 2*pi*k/(2*N+1) in (0, 2*pi) (1 <= N, 1 <= k <= 2*N), proves outer N -> infinity oscillation at gamma = 2*pi/3 for any c with cSum c != 0 (N = 3*m vs N = 3*m + 1), and shows in order2_outer_second_deriv_exists_while_limit_diverges that at gamma = 2*pi/3 the raw second J-derivative of EWindowTrunc for chargeSourceObs at J = 0 converges to P1/(4*pi^2*beta) for every N : N even though for every real J != 0 the inner P2 -> infinity limits fail to converge as N -> infinity."
   - id: "Ai:2020ptm#EQ-15"
     kind: equation
     title: Fixed-sector expectation value in a large finite total volume Omega = Omega_1 union Omega_2
@@ -2140,12 +2148,18 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_93.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_93.localRatio_eq_neumann
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.windowSectorInt_expObs
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.E_fixedQ_expObs
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.hasDerivAt_E_fixedQ_line
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: high
     recorded_at: "2026-12-18T23:22:34Z"
-    notes: "T001-101: localRatio is the EQ-15 ratio after inserting the Bessel forms on L1983-1995 for the Omega_1 integrals, with x_1 = kappa Omega_1 and x_2 = kappa Omega_2 real and c = exp(i alphabar). Its sum over Delta n_1 runs over all integers, while the sum over the operator shifts m_r is over a finite set. localRatio_eq_neumann proves that it equals sum_r B_r c^{m_r} I_{Delta n + m_r}(2(x_1+x_2))/I_{Delta n}(2(x_1+x_2)). General Omega_1 integrals are not covered. This identity uses Lean division, where a/0 = 0. For an ordinary normalized expectation require a nonzero denominator, as holds in this Bessel ratio for x_1+x_2 > 0. At x_1 = x_2 = 0, Delta n = 1, one shift -1 and B = c = 1, the numerator is 1 and the denominator 0."
+    notes: "T001-101: localRatio is the EQ-15 ratio after inserting the Bessel forms on L1983-1995 for the Omega_1 integrals, with x_1 = kappa Omega_1 and x_2 = kappa Omega_2 real and c = exp(i alphabar). Its sum over Delta n_1 runs over all integers, while the sum over the operator shifts m_r is over a finite set. localRatio_eq_neumann proves that it equals sum_r B_r c^{m_r} I_{Delta n + m_r}(2(x_1+x_2))/I_{Delta n}(2(x_1+x_2)). General Omega_1 integrals are not covered. This identity uses Lean division, where a/0 = 0. For an ordinary normalized expectation require a nonzero denominator, as holds in this Bessel ratio for x_1+x_2 > 0. At x_1 = x_2 = 0, Delta n = 1, one shift -1 and B = c = 1, the numerator is 1 and the denominator 0. T001-165 (2D compact U(1) Villain/Gaussian lattice gauge model, 1 <= P1, 1 <= P2, beta > 0; 4D QCD is outside) integrates out P2 exterior plaquettes exactly via Fubini and Gaussian Fourier transform to obtain windowSectorInt_expObs = gVillainPer (P1+P2) beta q * exp(T(c)/(2*beta) + (2*pi*q/(P1+P2))*S(c) - S(c)^2/(2*beta*(P1+P2))) and E_fixedQ_expObs (strictly positive denominator gVillainPer (P1+P2) beta q > 0), together with exact directional source derivatives hasDerivAt_E_fixedQ_line."
   - id: "Ai:2020ptm#EQ-16"
     kind: equation
     title: Hankel large-z Bessel ratio expansion and large-order tail bound
@@ -2495,6 +2509,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_119.relative_bound
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_119.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_119.cancelling_shifts
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_E_fixedQ_expObs
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_deriv_E_fixedQ_multiSource
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_secondDeriv_E_fixedQ_chargeSource
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.coupledSectorInt_expObs
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.coupled_interface_factorization_comparison
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
@@ -2542,6 +2566,17 @@ items:
       prescription, the approximation error for a prescribed finite family tends to zero exactly
       when its flattened value agrees with the leading sum at every finite subsequential limit of a
       with constant cutoff M (allowing cancellations among shifts).
+      T001-165. In the 2D compact U(1) Villain/Gaussian lattice gauge model (1 <= P1, beta > 0;
+      4D QCD is outside), at fixed integer total charge q : Z, tendsto_E_fixedQ_expObs proves
+      E_fixedQ P1 P2 beta q (expObs c) -> windowOpenExp P1 beta 0 (expObs c) as P2 -> infinity
+      (independent of q), and tendsto_deriv_E_fixedQ_multiSource /
+      tendsto_secondDeriv_E_fixedQ_chargeSource prove that directional first derivatives and the
+      second charge-source derivative at J = 0 commute with P2 -> infinity. Under the coupled-interface
+      deformation gExt P2 beta (q - (1+kappa)*Q_1), coupledSectorInt_expObs (requiring 1 <= P1,
+      1 <= P2, beta > 0) evaluates the fixed-q integral in closed form with effective area
+      P_eta = P2 + (1+kappa)^2 * P1, and coupled_interface_factorization_comparison proves that
+      fixed-q collapse to windowOpenExp P1 beta 0 (expObs c) as P2 -> infinity persists for every
+      kappa : R.
   - id: "Ai:2020ptm#EQ-18"
     kind: equation
     title: "Finite-subvolume topological susceptibility chi_{Omega_1} = 2 kappa"
