@@ -1,0 +1,19 @@
+id: F001-166
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-166
+triggered_by_review: R001-166
+title: "Fix `summary_drift` discovered in `T001-166` (review `R001-166`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 893
+depends_on:
+  - R001-166
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-166` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-166.yaml`).
+  Reviewer finding: For β > 0 and absolutely summable overlaps c, the compact-rotor results give ZOpen / λ₁^T → c(1) when 0 < γ < π and c(0) = 0. At γ = π they give ZOpen / λ₋₁^T → c(-1) + c(2) when c(0) + c(1) = 0. Calling either level dominant requires its coefficient to be nonzero. An overlap supported at mode 3 gives both normalized limits zero, although the open amplitude equals the positive mode-3 eigenvalue to the power T for every natural T. This is a scope error in the public summary and CLAIM-01 notes. The two Lean limits hold as stated.
+  Verify locally with `./leanhep-cli verify --task F001-166` and submit with `./leanhep-cli submit F001-166`.
