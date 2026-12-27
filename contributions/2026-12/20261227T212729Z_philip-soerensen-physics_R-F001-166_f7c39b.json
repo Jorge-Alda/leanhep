@@ -1,0 +1,36 @@
+{
+  "id": "20261227T212729Z_philip-soerensen-physics_R-F001-166_f7c39b",
+  "task_id": "R-F001-166",
+  "reviewed_task_id": "F001-166",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-166] F001-166 correctly distinguishes a normalized limit from a leading term for the open rotor with positive coupling and absolutely summable overlaps. The witness assigns coefficients (1, a, −2, d, 1) to modes −1 through 3 and zero elsewhere. At γ = π/2 with (a, d) = (0, 2), dividing the amplitude by λ₁^T gives the limit −2. At γ = π with a = 2, the ground pair cancels and division by λ₋₁^T gives the limit 1 + d. For d = −1 this limit vanishes even though the amplitude equals λ₃^T ≠ 0 at every natural T.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-166.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R_F001_166.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 903,
+  "created_at": "2026-12-27T21:27:29Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "2e0febbf88fa504c61670452bcc23283b1a134c3f19db775e6e8cf5b53651e44",
+    "report_sha256": "b2d17c8096017f01bac4a90af64eafd3f69b8c087af987f7a354ad8b7883d0ec",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T21:11:55Z"
+  }
+}

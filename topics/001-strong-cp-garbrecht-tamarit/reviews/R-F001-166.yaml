@@ -1,0 +1,40 @@
+review_task_id: R-F001-166
+reviewed_task_id: F001-166
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Write Aγ(n) for the shifted discrete Gaussian in Fn_1 and B for Fn_2. The finite limit and integral rules, telescoping, integer summability and exponential slope lemmas support the following statements. For β > 0 and natural T ≥ 1, Aγ and B are positive, Aγ^T and shifted samples of B are summable, and Z = Σ Aγ^T is positive. Write C and H for the same sum weighted by c(n) and exp(inΔ), respectively. A positive linear gap outside a finite set gives a vanishing normalized tail, also allowing bounded weights. As T grows with |γ| < π, dividing Z, H and C by Aγ(0)^T gives limits 1, 1 and c(0). For 0 < γ < π and c(0) = 0, C/Aγ(1)^T tends to c(1). At γ = π the corresponding first three limits are 2, 1 + exp(iΔ) and c(0) + c(1). If the last sum cancels, C/Aπ(−1)^T tends to c(−1) + c(2). These C limits require ℓ¹ coefficients. Odd c at zero angle and H at γ = Δ = π give exact cancellations. Unrestricted tsum identities alone give no convergence at T = 0.
+
+  The normalized increment sum equals the endpoint difference divided by 2π plus the integer sum. It is integral exactly for endpoint differences in 2πℤ. Gaussian transformation writes H on q + δ with δ = Δ/(2π), and Z on q. Increasing γ by 2π preserves Z, multiplies H by exp(iΔ), and shifts c(n) to c(n+1). For β > 0 and T ≥ 1 H is globally periodic iff Δ ∈ 2πℤ. The Gaussian integral at γ − 2πn yields Aγ(n)^T. For ℓ¹ coefficients the integral with negative Fourier modes gives C, which tends to zero as γ → +∞ at fixed T and is globally periodic iff identically zero. A single coefficient at zero breaks periodicity.
+
+  Set x = θ + α and shift the Gaussian and the α phase by integer m, leaving the θ phase unshifted. Full numerators on both lattices and in the ℓ¹ integral equal exp(imθ) times Z, H and C, respectively. Cancelling H or C requires nonvanishing. Total division gives zero at a common zero. At fixed T ≥ 1 the unshifted symmetric cutoff quotient tends to exp(imθ) as N grows. At fixed N and β > 0, as T grows both unshifted and displaced quotients tend to E = exp(−imα) if D = Σ_{−N}^N exp(ixq) ≠ 0. For θ = π/2, α = 0, m = 1 the two orders give i and 1.
+
+  At x = 2πk/(2N+1), N ≥ 1 and 1 ≤ k ≤ 2N, D vanishes. The first and second moments have ratio −i tan(x/2) with nonzero second moment. The first Gaussian correction yields the fixed-N limit E(1+2i(m−δ)t)/(1−2iδt), t = tan(x/2). At δ = 0 the m = 1 limit has modulus above one and its square differs from the m = 2 limit. At x = 2π/3 and m = 1 the T limits on N = 3l and 3l+1 differ. At δ = 1/2 the m = 1 limit is exp(iθ) while the m = 2 limit has modulus above one. Integrating numerator and denominator separately over [−1/2,1/2] gives T limit E when D and the phase integral are nonzero, and E(1+imx) at the specified roots, of modulus above one for m ≠ 0. No joint limit follows.
+stage1_sha256: 8d800edbe670aa262f2caea1a2413e27858df82a5b0861fd368b5536446860e7
+stage1_locked_at: "2026-12-27T21:07:04Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-27T21:07:05Z"
+edge_cases_tested: "At γ = π, the weights 2 and −2 cancel in the ground pair. Changing d from 2 to −1 changes the next pair’s combined coefficient from 3 to 0. The mode-3 term survives both cancellations, including at T = 0. For β > 0 both eigenvalue denominators are positive before the complex cast. Separately, the Dirichlet sum vanishes at N = 1, 4, 7, 10 on the 2π/3 grid through N = 12. This sum is absent from both eigenvalue normalizations. The linked claims retain their partial scope."
+summary: |-
+  F001-166 correctly distinguishes a normalized limit from a leading term for the open rotor with positive coupling and absolutely summable overlaps. The witness assigns coefficients (1, a, −2, d, 1) to modes −1 through 3 and zero elsewhere. At γ = π/2 with (a, d) = (0, 2), dividing the amplitude by λ₁^T gives the limit −2. At γ = π with a = 2, the ground pair cancels and division by λ₋₁^T gives the limit 1 + d. For d = −1 this limit vanishes even though the amplitude equals λ₃^T ≠ 0 at every natural T.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_166.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_166.overlap_summable
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_166.interior_limit
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_166.paired_limit
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_166.surviving_mode
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+  - gpt-6-2-astra
+created_at: "2026-12-27T21:27:29Z"
