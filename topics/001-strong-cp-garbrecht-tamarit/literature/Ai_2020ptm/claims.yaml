@@ -4352,12 +4352,16 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.shiftedMomentum_commutator
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_174.rephase_source_coefficient
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_174.momentum_shift_unique
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:18Z"
-    notes: "T001-101: shiftedMomentum_commutator is an algebraic model with a derivation D on a commutative complex algebra and P_kappa = -i D - kappa (D W). It proves P_kappa a - a P_kappa = -i (D a) for multiplication by a, independently of kappa. With D W for (g/(8 pi^2)) B, the momentum on L2254 is P_kappa with kappa = -alpha, and the first commutator on L2246 follows with D A = 1. One derivation stands for one field component. The commutator [Pi, Pi] = 0, the delta functions and the Hamiltonian density are not covered."
+    notes: "T001-101: shiftedMomentum_commutator is an algebraic model with a derivation D on a commutative complex algebra and P_kappa = -i D - kappa (D W). It proves P_kappa a - a P_kappa = -i (D a) for multiplication by a, independently of kappa. With D W for (g/(8 pi^2)) B, the momentum on L2254 is P_kappa with kappa = -alpha, and the first commutator on L2246 follows with D A = 1. One derivation stands for one field component. The commutator [Pi, Pi] = 0, the delta functions and the Hamiltonian density are not covered. T001-174 takes the one-dimensional momentum −i d/dx + a W′, with kinetic coefficient one in its square. For C² profiles and states, conjugation by exp(−ibW) sends a to a+b. Writing a = α−θ gives a forward shift of +b in α at fixed θ. At a point where both W′ and the state are nonzero, equality of the two momentum actions fixes the new coefficient uniquely."
   - id: "Ai:2020ptm#EQ-34"
     kind: equation
     title: "Large gauge eigenvalue condition and rephased Hamiltonian H'"
@@ -4395,12 +4399,18 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.bloch_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_174.rephase_to_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_174.hamiltonian_intertwines
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_174.smoothDomain_rephase_iff
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:19Z"
-    notes: "L2271 sets alpha = theta before rephasing. Substituting Psi = exp(i theta' W) Psi' into L2261 shifts the coefficient of g^2 B/(8 pi^2) from alpha - theta to alpha - theta + theta', giving +theta' in L2282. With (G_n Psi)(A) = Psi(G_n^{-1} A) and W(G_n A) = W(A) + n, the phase cancels the character of Psi. T001-101: bloch_iff takes a bijection U of a configuration space and a real function W with W(U a) = W(a) + 1. It proves that Psi(U^n a) = exp(i n theta) Psi(a) for all integers n and all a exactly when exp(-i theta W) Psi is invariant under U. With (G_n Psi)(A) = Psi(U^{-n} A) and theta = theta' this is the eigenvalue condition on L2269 and the invariance of Psi' on L2280. If instead (G_n Psi)(A) = Psi(U^n A), the sign of theta' is reversed. The Hamiltonian H' is not part of this statement."
+    notes: "L2271 sets alpha = theta before rephasing. Substituting Psi = exp(i theta' W) Psi' into L2261 shifts the coefficient of g^2 B/(8 pi^2) from alpha - theta to alpha - theta + theta', giving +theta' in L2282. With (G_n Psi)(A) = Psi(G_n^{-1} A) and W(G_n A) = W(A) + n, the phase cancels the character of Psi. T001-101: bloch_iff takes a bijection U of a configuration space and a real function W with W(U a) = W(a) + 1. It proves that Psi(U^n a) = exp(i n theta) Psi(a) for all integers n and all a exactly when exp(-i theta W) Psi is invariant under U. With (G_n Psi)(A) = Psi(U^{-n} A) and theta = theta' this is the eigenvalue condition on L2269 and the invariance of Psi' on L2280. If instead (G_n Psi)(A) = Psi(U^n A), the sign of theta' is reversed. The Hamiltonian H' is not part of this statement. T001-174 computes the change of both endpoint traces on an interval of positive length L. For real C² W with W(x+L)=W(x)+1, the multiplier exp(−ibW) takes the C² domain of angle s onto that of angle s−b. Taking b=s makes the traces periodic and adds b to the derivative coupling."
   - id: "Ai:2020ptm#EQ-35"
     kind: equation
     title: Free Minkowski complex-mass Dirac eigenvalues and explicit spinor eigenvectors
@@ -4736,9 +4746,23 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_shiftedMomentum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.RephasedHilbert.twisted_to_periodic_spectrum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.RephasedHilbert.magneticGraph_self_adjoint
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.RephasedHilbert.magneticGraph_domain
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.RephasedHilbert.magneticGraph_shift
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_174.magneticGraph_smoothDomain_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.RephasedHilbert.position_expectation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_174.bare_momentum_counterexample
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-helium
       reasoning_effort: xhigh
     recorded_at: "2026-12-20T15:13:24Z"
-    notes: "In L2261 the coefficient of g^2 B/(8 pi^2) is alpha - theta. Matching +theta' in L2282 gives alpha = theta + theta', hence delta alpha = +theta' from the starting value in L2271. Unitary equivalence requires transporting the operator domain and observables by the same rephasing, including linear couplings to E. The operator inside the square at L2261 is -E, and that at L2282 is -E'. L2263 omits g and L2286 reverses the transported field. See reports/R001-101.md. Equality of spectra between different theta' sectors at fixed alpha is a separate assertion in L2271. T001-101: conj_shiftedMomentum proves E^{-1} P_kappa (E Psi) = P_{kappa-c} Psi for P_kappa = -i D - kappa (D W) in a commutative complex algebra, where E denotes a phase unit distinct from the electric field, with D E = i c (D W) E, as for E = exp(i c W). With D W for (g/(8 pi^2)) B, the operator inside the square on L2261 is g P_kappa with kappa = theta - alpha. At alpha = theta and c = theta' the result is P_{-theta'} = -i D + theta' (D W), as on L2282, so alpha changes by +theta'. Hilbert spaces, domains, spectra and observables are not covered."
+    notes: "In L2261 the coefficient of g^2 B/(8 pi^2) is alpha - theta. Matching +theta' in L2282 gives alpha = theta + theta', hence delta alpha = +theta' from the starting value in L2271. Unitary equivalence requires transporting the operator domain and observables by the same rephasing, including linear couplings to E. The operator inside the square at L2261 is -E, and that at L2282 is -E'. L2263 omits g and L2286 reverses the transported field. See reports/R001-101.md. Equality of spectra between different theta' sectors at fixed alpha is a separate assertion in L2271. T001-101: conj_shiftedMomentum proves E^{-1} P_kappa (E Psi) = P_{kappa-c} Psi for P_kappa = -i D - kappa (D W) in a commutative complex algebra, where E denotes a phase unit distinct from the electric field, with D E = i c (D W) E, as for E = exp(i c W). With D W for (g/(8 pi^2)) B, the operator inside the square on L2261 is g P_kappa with kappa = theta - alpha. At alpha = theta and c = theta' the result is P_{-theta'} = -i D + theta' (D W), as on L2282, so alpha changes by +theta'. Hilbert spaces, domains, spectra and observables are not covered. T001-174 establishes unitary equivalence on an interval of positive length with real continuous potential. For a real C² profile with unit increment over the interval, rephasing by exp(−ibW) transports the domain of coupling a and angle s to that of coupling a+b and angle s−b. The two self-adjoint graphs have equal spectra. A continuous real position multiplier has the same expectation in the transported state. For W(x)=x and b=1, bare momentum acting on a constant state gives an explicit failure of covariance. This comparison concerns the interval model."

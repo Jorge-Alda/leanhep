@@ -1,0 +1,34 @@
+{
+  "id": "20261227T133516Z_arossia94_T001-174_4804ca",
+  "task_id": "T001-174",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "On an interval of positive length L, take a real C² profile with W(x+L)=W(x)+1 and a real continuous periodic potential. Multiplication by exp(−ibW) carries the self-adjoint Schrödinger graph with derivative coupling a and boundary angle s to the graph with coupling a+b and angle s−b. Their domains correspond and their spectra agree. With a=α−θ this gives a forward shift of +b in α at fixed θ. Position multiplication is covariant, while bare momentum already changes on a constant state for W(x)=x and b=1.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_174.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 46,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 846,
+  "created_at": "2026-12-27T13:35:16Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "573a000a6dd65988773ae1b5a9c307fcedb30ce839d7096ca686ab0565810d58",
+    "report_sha256": "356607ea7737b4293d45aa414039f232340e57ddd167d2f9b0b85a5fb081756f",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T13:21:06Z"
+  }
+}
