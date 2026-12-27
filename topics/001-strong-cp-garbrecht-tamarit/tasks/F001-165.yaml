@@ -1,0 +1,19 @@
+id: F001-165
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-165
+triggered_by_review: R001-165
+title: "Fix `summary_drift` discovered in `T001-165` (review `R001-165`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 899
+depends_on:
+  - R001-165
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-165` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-165.yaml`).
+  Reviewer finding: The overview and theorem comment in T001-165 call the normalized Dirichlet-root shift O(1/P2). For one window plaquette, β = 1, N = 1, γ = 2π/3 and exponential source c(0) = 1, the normalized expectation at κ = 0 minus its value at κ = -1 tends to exp(1/2) i √3/π as the exterior grows. The inverse-volume expansion is for the sector sums after their common Gaussian factor is removed. Taking their ratio leaves a finite shift.
+  Verify locally with `./leanhep-cli verify --task F001-165` and submit with `./leanhep-cli submit F001-165`.
