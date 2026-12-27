@@ -1,0 +1,36 @@
+review_task_id: R001-160
+reviewed_task_id: T001-160
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Fix either Boolean sign σ (true gives +1), any label a in {0,1,2} and x in ℝ⁴. Use ε₀₁₂ = E₀₁₂₃ = 1 with alternating signs, Hᵃᵢⱼ = εₐᵢⱼ for i,j < 3, Hᵃᵢ₃ = σδₐᵢ = −Hᵃ₃ᵢ and Hᵃ₃₃ = 0. J contracts an array with E over the last two indices with factor 1/2. Write q = x·x, yᵃ = Hᵃx, Mᵃᵢⱼ = yᵃᵢ xⱼ − yᵃⱼ xᵢ and Bᵃᵢⱼ = ∑bd εₐbd yᵇᵢ yᵈⱼ. For each a, 1–6 give antisymmetry of H, JH = σH, M+B = qH, JB = σM and ∑ⱼ₌₁³(M₀ⱼ−B₀ⱼ)² = q². Hence M = B entrywise forces x = 0, where both vanish.
+
+  For real u in ℝ⁴ and r > 0, 7–8 prove existence and value of the derivative of 2u·(x+t eᵢ)/(|x+t eᵢ|²+r²) at t = 0, namely (2uᵢ(q+r²)−4(u·x)xᵢ)/(q+r²)². Separately 9 assumes [u,v] = i w in a complex algebra and obtains [−iu,−iv] = −iw. It supplies no generators. Set D = q+ρ², Aᵃᵢ = 2yᵃᵢ/D and F(c)ᵃᵢⱼ = ∂ᵢAᵃⱼ−∂ⱼAᵃᵢ+c∑bd εₐbd Aᵇᵢ Aᵈⱼ via those coordinate derivatives. The sum is 4B/D² even for unrestricted real ρ (11). J is real linear on all arrays (14). Also σ²z = z for real z and Hᵃₐ₃ = σ (19–20).
+
+  For ρ > 0, D > 0 (10). For every real c, 12–13 and 15 give F(c) = (−4ρ²H+4(c−1)B)/D² and JF(c) = σ(−4ρ²H+4(c−1)M)/D². Hence F(1) = −4ρ²H/D² has JF(1) = σF(1), nonzero a3 entry and σ∑ᵢⱼ F(1)ᵢⱼ JF(1)ᵢⱼ > 0 for each a (16,21,24). For c = −1 the difference σJF−F equals −8(M−B)/D² and the sum σJF+F equals −8H/D (17–18). Entrywise JF = −σF never holds and JF = σF holds exactly at x = 0 (22–23).
+
+  The only zero denominator occurs at the zero vector with zero scale. There total division gives zero and the coordinate function for nonzero uᵢ behaves as 2uᵢ/t off zero, so a total derivative value cannot certify differentiability. The positive-scale hypotheses also omit negative scales and zero scale off the origin. No integral, limit or eigenvalue classification for all c follows as a stated theorem.
+stage1_sha256: 006ac39aea35e4db77174d7efdfc48d3499fbfdfd63948d83cda89afe2c0b1ca
+stage1_locked_at: "2026-12-27T10:07:19Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-27T10:07:20Z"
+edge_cases_tested: Compared CPlimits.tex L488–510 with the two mixed signs and the commutator hypothesis. The witness uses the coordinate derivative formula for both symbols at x = (0,0,0,1), ρ = 1 and arbitrary real c. It gives A⁰₀ = σ and (F⁰₀₃,F⁰₁₂) = (−σ,c−2). I also checked c = −1 at the centre and on that axis for colour zero. M = B in all entries requires x = 0. With θ as an axis coordinate, the grid found no zero of (θ²+1)² and detected θ = 0 for zero size. Only x = 0 and ρ = 0 together annul the real denominator. Positive size excludes that point. The generator sign lemma assumes the commutator relation printed at L496.
+summary: |-
+  I certify T001-160 for positive size. At unit size on the fourth unit vector, the 03 and 12 curvature entries for colour zero are −σ and c−2, where σ is the mixed symbol sign and c multiplies the bracket. Reversing the source bracket changes the spatial entry from −1 to −3. The flipped field retains the original duality at the centre and has neither duality at that unit vector. EQ-20 remains partially proved. The winding numbers are source labels here.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_160.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_160.unit_axis_components
+  - LeanHEP.Topics.StrongCP.Audits.R001_160.flipped_centre_and_axis
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-27T10:26:02Z"

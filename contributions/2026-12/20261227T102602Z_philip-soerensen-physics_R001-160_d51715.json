@@ -1,0 +1,36 @@
+{
+  "id": "20261227T102602Z_philip-soerensen-physics_R001-160_d51715",
+  "task_id": "R001-160",
+  "reviewed_task_id": "T001-160",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-160] I certify T001-160 for positive size. At unit size on the fourth unit vector, the 03 and 12 curvature entries for colour zero are −σ and c−2, where σ is the mixed symbol sign and c multiplies the bracket. Reversing the source bracket changes the spatial entry from −1 to −3. The flipped field retains the original duality at the centre and has neither duality at that unit vector. EQ-20 remains partially proved. The winding numbers are source labels here.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-160.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_160.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 855,
+  "created_at": "2026-12-27T10:26:02Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "9fa6b6667ffc6323ac5f0bbd57c057ae39e2446ccecf098e8cd0fe035739e0e8",
+    "report_sha256": "c1747ad352d0e0104326b812458757613caa89c325f78cec4bc91e7e0543aa37",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T10:12:47Z"
+  }
+}
