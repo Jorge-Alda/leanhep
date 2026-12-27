@@ -17,7 +17,7 @@ data. Its accuracy on the complement is a separate term in the estimate.
 
 For a pair of opposite chirality with mixing amplitude t, the massless
 eigenvalues are ±i‖t‖. At positive mass m the relative error in either
-diagonal entry is ‖t‖²/(m²+‖t‖²). For a finite family of independent pairs,
+diagonal entry is ‖t‖²/(m²+‖t‖²). For a finite family of independent massless pairs,
 the characteristic roots are the union of the roots of the pairs. The calculation precedes
 sector weighting. Matching the reference kernel to a continuum Green
 function requires further input.
@@ -66,7 +66,7 @@ theorem inverse_chiral_blocks (A : Matrix s s ℂ) (B : Matrix s c ℂ) (C : Mat
   simpa only [invOf_eq_nonsing_inv, smallSchur, Matrix.mul_assoc] using
     invOf_fromBlocks₂₂_eq A B C F
 
-/-- The complementary block error is bounded by the two propagated mixing norms
+/-- For invertible complementary and Schur blocks, the complementary block error is bounded by the two propagated mixing norms
 times the norm of the inverse Schur complement. -/
 theorem complementary_inverse_error_le (A : Matrix s s ℂ) (B : Matrix s c ℂ)
     (C : Matrix c s ℂ) (F : Matrix c c ℂ) (hF : IsUnit F)
@@ -77,7 +77,7 @@ theorem complementary_inverse_error_le (A : Matrix s s ℂ) (B : Matrix s c ℂ)
   exact (Matrix.l2_opNorm_mul _ _).trans
     (mul_le_mul_of_nonneg_right (Matrix.l2_opNorm_mul _ _) (norm_nonneg _))
 
-/-- The selected complementary entry equals its free value precisely when the Schur
+/-- With invertible complementary and Schur blocks, the selected complementary entry equals its free value precisely when the Schur
 correction at that entry vanishes. An independent reference propagator must agree with
 the complementary inverse at that entry. -/
 theorem away_entry_eq_iff (A : Matrix s s ℂ) (B : Matrix s c ℂ) (C : Matrix c s ℂ)
@@ -88,7 +88,7 @@ theorem away_entry_eq_iff (A : Matrix s s ℂ) (B : Matrix s c ℂ) (C : Matrix 
   rw [inverse_chiral_blocks A B C F hF hS, fromBlocks_apply₂₂, Matrix.add_apply]
   exact add_eq_left
 
-/-- Exact reduction holds when either observation point has zero propagated mixing
+/-- With invertible complementary and Schur blocks, exact reduction holds when either observation point has zero propagated mixing
 with the small sector. -/
 theorem away_entry_of_vanishing_mixing (A : Matrix s s ℂ) (B : Matrix s c ℂ)
     (C : Matrix c s ℂ) (F : Matrix c c ℂ) (hF : IsUnit F)
@@ -107,13 +107,13 @@ section InverseResidual
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Right residual identity for any proposed approximation to the inverse. -/
+/-- Right residual identity for any proposed approximation to the inverse of an invertible matrix. -/
 theorem inverse_error_eq_residual (M K : Matrix n n ℂ) (hM : IsUnit M) :
     M⁻¹ - K = M⁻¹ * (1 - M * K) := by
   rw [Matrix.mul_sub, Matrix.mul_one,
     Matrix.nonsing_inv_mul_cancel_left M K (M.isUnit_iff_isUnit_det.mp hM)]
 
-/-- A posteriori error bound in the Euclidean operator norm. -/
+/-- A posteriori error bound for an invertible matrix in the Euclidean operator norm. -/
 theorem inverse_error_le_residual (M K : Matrix n n ℂ) (hM : IsUnit M) :
     ‖M⁻¹ - K‖ ≤ ‖M⁻¹‖ * ‖1 - M * K‖ := by
   rw [inverse_error_eq_residual M K hM]
@@ -171,7 +171,7 @@ theorem block_mass_gram (W : Matrix (Fin a) (Fin b) ℂ) (m α : ℝ) :
   simp [block, fromBlocks_conjTranspose, fromBlocks_multiply, fromBlocks_add,
     Matrix.mul_smul, Matrix.smul_mul, smul_smul, hz, hz', add_comm]
 
-/-- At every mass phase the inverse has Euclidean operator norm at most the reciprocal mass magnitude. -/
+/-- For nonzero real mass and every mass phase, the inverse has Euclidean operator norm at most the reciprocal mass magnitude. -/
 theorem norm_block_mass_inv_le (W : Matrix (Fin a) (Fin b) ℂ) {m : ℝ} (hm : m ≠ 0) (α : ℝ) :
     ‖(block W (mass m α))⁻¹‖ ≤ 1 / |m| := by
   let B := block W (mass m α)
@@ -201,7 +201,7 @@ section Frame
 variable {n k : Type*} [Fintype n] [Fintype k] [DecidableEq n] [DecidableEq k]
 
 /-- Orthogonal projection onto independent columns, written using their Gram matrix.
-The projection statements below require the Gram determinant to be a unit. -/
+If the Gram determinant is a unit, this matrix fixes each column of U. -/
 def centreProjection (U : Matrix n k ℂ) : Matrix n n ℂ :=
   U * (Uᴴ * U)⁻¹ * Uᴴ
 
@@ -222,8 +222,9 @@ theorem centreProjection_idempotent (U : Matrix n k ℂ) (hG : IsUnit (Uᴴ * U)
   rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, centreProjection_fixes U hG]
   rfl
 
-/-- For unit columns, the off-diagonal entries of the Gram matrix are the pairwise
-overlaps. Near linear dependence the inverse Gram matrix can enlarge the error. -/
+/-- For a nonsingular Gram matrix the following estimate bounds the frame defect.
+For unit columns, the off-diagonal entries of the Gram matrix are the pairwise
+overlaps. The norm of the inverse Gram matrix enters the upper bound. -/
 theorem frameDefect_le (U : Matrix n k ℂ) (hG : IsUnit (Uᴴ * U).det) :
     ‖centreProjection U - U * Uᴴ‖ ≤
       ‖U‖ * ‖(Uᴴ * U)⁻¹‖ * ‖1 - Uᴴ * U‖ * ‖U‖ := by
@@ -243,8 +244,9 @@ theorem frameDefect_le (U : Matrix n k ℂ) (hG : IsUnit (Uᴴ * U).det) :
       gcongr
       exact Matrix.l2_opNorm_mul _ _
 
-/-- Residual estimate. The three terms measure the background inverse on the
-complement, the frame defect, and the failure of the columns to be exact modes. -/
+/-- For invertible M and columns satisfying M U R = U + V R, the inverse norm times the sum
+of the three residual terms bounds the inverse error. When P projects onto the centre space, these terms measure the
+background residual, the frame defect and the failure of the columns to be exact modes. -/
 theorem dyadError_le (M S₀ P : Matrix n n ℂ) (U V : Matrix n k ℂ)
     (R : Matrix k k ℂ) (hM : IsUnit M.det) (hcols : M * U * R = U + V * R) :
     ‖M⁻¹ - (S₀ + U * R * Uᴴ)‖ ≤ ‖M⁻¹‖ *
@@ -314,7 +316,7 @@ theorem inverseWeights_diagonal (z : ℂ) :
   simp only [inverseWeights, Matrix.smul_one_eq_diagonal, Matrix.fromBlocks_diagonal]
 
 omit [Fintype l] [Fintype r] in
-/-- At fixed mass phase the first (left) and second (right) summands carry
+/-- At nonzero real mass and fixed mass phase the first (left) and second (right) summands carry
 opposite inverse phases. These weights are evaluated before any sector sum. -/
 theorem inverseWeights_phases {m : ℝ} (hm : m ≠ 0) (α : ℝ) :
     IsUnit (mass m α) ∧ inverseWeights (l := l) (r := r) (mass m α) =
@@ -341,7 +343,8 @@ theorem chiralFrame_residual (W : Matrix (Fin a) (Fin b) ℂ) (z : ℂ) (hz : z 
   simp [block, chiralFrame, inverseWeights, Matrix.fromBlocks_multiply, Matrix.fromBlocks_add,
     Matrix.smul_mul, Matrix.mul_smul, smul_smul, hz, hc]
 
-/-- Finite chiral analogue of the dilute sum, with an arbitrary background kernel.
+/-- Finite chiral analogue of the dilute sum for nonzero real mass, a nonsingular
+centre Gram matrix and an arbitrary background kernel.
 The splitting term measures the action of the massless operator on the chosen
 columns. The Gram and background terms can be tested independently. -/
 theorem chiral_dyad_error (W : Matrix (Fin a) (Fin b) ℂ) {m : ℝ} (hm : m ≠ 0) (α : ℝ)
@@ -362,7 +365,7 @@ theorem chiral_dyad_error (W : Matrix (Fin a) (Fin b) ℂ) {m : ℝ} (hm : m ≠
   · exact frameDefect_le _ hG
   · exact norm_inverseWeights_le hm α
 
-/-- With orthonormal exact modes and an exact complementary inverse, the sum is exact. -/
+/-- At nonzero mass, with orthonormal exact zero modes and an exact complementary inverse, the sum is exact. -/
 theorem exact_chiral_dyads (W : Matrix (Fin a) (Fin b) ℂ) {m : ℝ} (hm : m ≠ 0) (α : ℝ)
     (L : Matrix (Fin a) l ℂ) (R : Matrix (Fin b) r ℂ)
     (S₀ : Matrix (Fin a ⊕ Fin b) (Fin a ⊕ Fin b) ℂ)
@@ -377,7 +380,8 @@ theorem exact_chiral_dyads (W : Matrix (Fin a) (Fin b) ℂ) {m : ℝ} (hm : m �
   simp [centreProjection, hcomp, horth, hzero] at h
   exact sub_eq_zero.mp h
 
-/-- Exact reduction to the background at a pair of sites. Each centre may vanish
+/-- At nonzero mass with orthonormal exact zero modes and an exact complementary inverse,
+the entry reduces to the background. Each centre may vanish
 at either endpoint, independently of the other centres. -/
 theorem exact_chiral_entry_away (W : Matrix (Fin a) (Fin b) ℂ) {m : ℝ} (hm : m ≠ 0) (α : ℝ)
     (L : Matrix (Fin a) l ℂ) (R : Matrix (Fin b) r ℂ)
@@ -398,10 +402,10 @@ section Pair
 /-- The positive chirality mass phase. Replacing `a` by `-a` gives the other phase. -/
 def pairPhase (a : ℝ) : ℂ := Complex.exp ((a : ℂ) * Complex.I)
 
-private theorem pairPhase_cancel (a : ℝ) : pairPhase a * pairPhase (-a) = 1 := by
+theorem pairPhase_cancel (a : ℝ) : pairPhase a * pairPhase (-a) = 1 := by
   simp [pairPhase, ← Complex.exp_add]
 
-private theorem pairPhase_norm (a : ℝ) : ‖pairPhase a‖ = 1 :=
+theorem pairPhase_norm (a : ℝ) : ‖pairPhase a‖ = 1 :=
   Complex.norm_exp_ofReal_mul_I a
 
 /-- Massive operator on a pair of opposite chirality centres, with mixing amplitude `t`. -/
@@ -436,13 +440,14 @@ theorem splitPair_mul_inv {m : ℝ} (a : ℝ) {t : ℂ} (h : m ≠ 0 ∨ t ≠ 0
   rw [splitPair_det, isUnit_iff_ne_zero, Complex.ofReal_ne_zero]
   exact (pairDen_pos h).ne'
 
-/-- The mass-normalized loss in either diagonal entry from the corresponding unsplit dyad. -/
+/-- For positive mass this is the relative loss in either diagonal entry with respect
+to the corresponding unsplit dyad. -/
 def pairDiagDefect (m : ℝ) (t : ℂ) : ℝ := ‖t‖ ^ 2 / pairDen m t
 
 /-- Mass-normalized norm of a mixed inverse entry for positive mass. -/
 def pairMixSize (m : ℝ) (t : ℂ) : ℝ := m * ‖t‖ / pairDen m t
 
-private theorem pairPhase_defect_norm {m : ℝ} {t : ℂ} (h : 0 < pairDen m t) (b : ℝ) :
+theorem pairPhase_defect_norm {m : ℝ} {t : ℂ} (h : 0 < pairDen m t) (b : ℝ) :
     ‖(m : ℂ) * ((pairDen m t : ℂ)⁻¹ * (m * pairPhase b)) - pairPhase b‖ =
       pairDiagDefect m t := by
   have hc : (pairDen m t : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr h.ne'
@@ -470,7 +475,7 @@ theorem splitPair_mixed_sizes {m : ℝ} (a : ℝ) {t : ℂ} (hm : 0 < m) :
   have hd : 0 ≤ pairDen m t := (pairDen_pos (.inl hm.ne')).le
   simp [hd, pairMixSize, div_eq_mul_inv, mul_comm, mul_assoc]
 
-/-- If the splitting is at most ε times the mass, the relative diagonal error is at most
+/-- For positive mass and ε ≥ 0, if the splitting is at most ε times the mass, the relative diagonal error is at most
 ε² and the mixed entries, measured in units of 1/m, are at most ε. -/
 theorem splitPair_small_splitting {m ε : ℝ} {t : ℂ} (hm : 0 < m) (hε : 0 ≤ ε)
     (ht : ‖t‖ ≤ ε * m) :
@@ -485,7 +490,7 @@ theorem splitPair_small_splitting {m ε : ℝ} {t : ℂ} (hm : 0 < m) (hε : 0 �
     unfold pairDen
     nlinarith [mul_le_mul_of_nonneg_left ht hm.le, mul_nonneg hε (sq_nonneg ‖t‖)]
 
-/-- If the splitting reaches the mass the relative diagonal loss is at least one half.
+/-- For positive mass, if the splitting reaches or exceeds the mass, the relative diagonal loss is at least one half.
 At this threshold and beyond, each mixed entry is at least as large as a diagonal entry. -/
 theorem splitPair_large_splitting {m : ℝ} (a : ℝ) {t : ℂ} (hm : 0 < m) (ht : m ≤ ‖t‖) :
     1 / 2 ≤ pairDiagDefect m t ∧ ‖(splitPair m a t)⁻¹ 0 0‖ ≤ ‖(splitPair m a t)⁻¹ 0 1‖ := by
@@ -520,7 +525,7 @@ theorem splitPair_massless_structure (a : ℝ) (t : ℂ) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [splitPair, Matrix.conjTranspose_apply]
 
-/-- The characteristic determinant of the massless pair. Its two roots are ±i‖t‖. -/
+/-- The characteristic determinant of the massless pair. Its roots are ±i‖t‖, coinciding at zero splitting. -/
 theorem splitPair_massless_char_det (a : ℝ) (t z : ℂ) :
     (z • (1 : Matrix (Fin 2) (Fin 2) ℂ) - splitPair 0 a t).det = z ^ 2 + (‖t‖ : ℂ) ^ 2 := by
   simp [Matrix.det_fin_two, splitPair, Complex.mul_conj', pow_two]
