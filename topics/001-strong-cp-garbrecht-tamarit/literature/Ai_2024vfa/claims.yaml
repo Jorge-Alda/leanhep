@@ -68,8 +68,16 @@ items:
     mathematical_summary: The gauge-fixed scalar product presumes a complete gauge choice with a single representative of each physical configuration. Existence of this choice is an input.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.graph_meets_orbit_once
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.two_graphs_meet_one_orbit
+    notes: >-
+      T001-175 takes the configuration space to be a product with the group acting by left
+      translation on its second factor. A graph over the first factor meets every orbit once. The
+      union of the graphs at two distinct group elements contains two representatives per orbit.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -91,8 +99,21 @@ items:
     assumptions:
       - "Ai:2024vfa#ASSUMP-06"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.product_pairing_eq_section
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.interval_section_jacobian
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.unequal_chart_weights
+    notes: >-
+      T001-175 assumes a product measure with an s-finite base and a probability measure on the
+      group. Invariant states with integrable overlap give the same pairing on every graph. A
+      nonzero real affine change contributes the absolute value of its slope. On a finite
+      interval, a map with continuous positive derivative contributes its pointwise Jacobian when
+      the overlap is continuous on the image. For x = 2t the same state gives unweighted squared
+      norms 1 and 1/2 in the two coordinates.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -118,8 +139,21 @@ items:
     mathematical_summary: The Bloch calculation normalizes the periodic factors on 0 ≤ W < 1 and uses an orthonormal basis for each fixed angle.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.normalized_cellGram
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.cell_normalization_phase_choice
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.unequal_angle_overlap
+    notes: >-
+      T001-175 takes orthonormality of the periodic cell factors at a fixed angle as input.
+      Multiplication by their common Bloch phase preserves the Gram matrix. Individual unit norms
+      allow independent choices of phase. The two constant factors 1 and −1 have mutual overlap
+      −1. With both factors equal to 1, the dressed states at angles 0 and π have nonzero overlap
+      on a single cell. The same-label cross-angle normalization at lines 408–409 is an additional
+      choice for the periodic factors.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -145,8 +179,24 @@ items:
     mathematical_summary: The product ansatz takes the invariant factor to be constant along gauge directions and the remaining phase to be constant along the tangent directions of the slice.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.coordinateLaplacian_product
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.coordinateLaplacian_splits_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.mixedMetric_product_split_fails
+    notes: >-
+      T001-175 takes a product u(x)v(y) in two coordinates and computes its divergence-form
+      Laplacian. For the metric r(x)² dx² + s(y)² dy², positive line factors and the stated
+      derivatives of the functions and their fluxes give the sum of the two one-dimensional
+      actions. For the positive-definite constant inverse metric with rows (2,1) and (1,1), the
+      mixed derivatives give Δ(xy) = 2 at the origin. More generally, suppose that the
+      density is positive and the four partial derivatives of the weighted coefficients exist.
+      Equality on every smooth product with a prescribed pair of one-dimensional operators
+      holds precisely when the mixed coefficient vanishes and the two diagonal and two
+      first-order coefficients match those operators.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -769,8 +819,23 @@ items:
       - "Ai:2024vfa#ASSUMP-06"
       - "Ai:2024vfa#ASSUMP-07"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.product_pairing_eq_section
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.interval_section_jacobian
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.unequal_chart_weights
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.two_sheet_pairing
+    notes: >-
+      T001-175 derives the slice pairing in a product model with an s-finite base measure, a
+      probability measure on the group and pointwise invariant states of integrable overlap.
+      Normalized Haar measure on a compact group is one instance. A nonzero real affine change
+      contributes the absolute value of its slope. On an interval the Jacobian formula assumes
+      continuous positive derivative and overlap continuous on the image. Counting two graphs with
+      equal base measures doubles the pairing. The general gauge-field measure remains open.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -855,6 +920,16 @@ items:
       - "Ai:2024vfa#LIMIT-03"
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.bloch_reconstruct
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.finite_lift_overlap
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.tendsto_integral_finiteWindingKernel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.tested_orthonormal_overlap
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.unequal_angle_overlap
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_89.lean
         declaration: LeanHEP.Topics.StrongCP.BlochBoundary.ContinuousFloquet.zakUnitary
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_76.lean
@@ -881,9 +956,15 @@ items:
       used. T001-76 (single_mode, wave_packet, smeared_orthogonality) proves the L²-smeared
       Fourier/Bloch-Floquet Parseval orthogonality over one angular period [0, 2π), and T001-89
       (zakUnitary) establishes, for L > 0, the unitary Zak decomposition of L²(ℝ) over repeated
-      cells x + nL (n ∈ ℤ). Status partially_proved reflects these discrete, cyclic, and
-      L²-smeared 1D analogues. The continuum functional integral and the distributional
-      identity for the periodic delta remain outside the linked results.
+      cells x + nL (n ∈ ℤ).
+      T001-175 treats integer translations on the real line with unit cells. For any finite set of
+      cells the overlap factors into an angular Fourier kernel times the one-cell overlap,
+      including the phase within the cell. With ordinary angular measure, these kernels converge
+      against each periodic test with a C² real lift to 2π times its value at zero. For continuous
+      cell factors, the same pairing for the lifted states requires the cell overlap times the
+      test to be continuous on the circle with C² lift across the chosen cut. Orthonormality at
+      the reference angle then gives the Kronecker delta in the state indices. The continuum
+      functional integral remains open.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra

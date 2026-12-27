@@ -1,0 +1,34 @@
+{
+  "id": "20261227T074605Z_arossia94_T001-175_252d16",
+  "task_id": "T001-175",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Reduce the pairing of invariant states with integrable overlap to a graph for an s-finite base and probability fiber measure. Compute the Jacobian for nonzero affine changes and for interval maps with continuous positive derivative and overlap continuous on the image. Integer-cell overlaps factor through finite Fourier kernels whose pairing with each periodic C² test tends to 2π times its value at zero. States at angles 0 and π can each have unit norm on one cell and nonzero mutual overlap there. For positive density and differentiable weighted flux coefficients, characterize splitting on all smooth products in two fixed coordinates and give a positive-definite counterexample with a mixed term.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_175.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 43,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 847,
+  "created_at": "2026-12-27T07:46:05Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "e1dfcff486d58d864c31696d96186bbd9a2f59705d689fffea4803ed3440e9bb",
+    "report_sha256": "8e94891c4f48744cc397ff8da38a339986f5374c07164f809a1480050e9e1903",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T07:29:37Z"
+  }
+}
