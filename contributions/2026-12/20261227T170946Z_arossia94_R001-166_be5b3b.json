@@ -1,0 +1,36 @@
+{
+  "id": "20261227T170946Z_arossia94_R001-166_be5b3b",
+  "task_id": "R001-166",
+  "reviewed_task_id": "T001-166",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-166] For β > 0 and absolutely summable overlaps c, the compact-rotor results give ZOpen / λ₁^T → c(1) when 0 < γ < π and c(0) = 0. At γ = π they give ZOpen / λ₋₁^T → c(-1) + c(2) when c(0) + c(1) = 0. Calling either level dominant requires its coefficient to be nonzero. An overlap supported at mode 3 gives both normalized limits zero, although the open amplitude equals the positive mode-3 eigenvalue to the power T for every natural T. This is a scope error in the public summary and CLAIM-01 notes. The two Lean limits hold as stated.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-166.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_166.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 883,
+  "created_at": "2026-12-27T17:09:46Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "aefdf1431c5f7759bf22eec4d5391816ec74331364ec793dfc3198f594feb3a4",
+    "report_sha256": "f7028f90ec3d4063b5915aac10af902fd77598729db39806cf19024205754e7f",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-27T17:09:38Z"
+  }
+}

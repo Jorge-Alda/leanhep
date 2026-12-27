@@ -1,0 +1,31 @@
+review_task_id: R001-166
+reviewed_task_id: T001-166
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: |-
+  For β>0 and natural T≥1 the shifted spectral Gaussian is positive and its Tth powers and shifted dual Gaussians are summable. The finite-sum, integration, summability, telescoping and exponential derivative lemmas support pointwise limits with other parameters fixed. Normalizing by the zeroth eigenvalue to power T gives trace, endpoint and ℓ¹ boundary-weight limits 1, 1, c₀ for −π<γ<π. When 0<γ<π and c₀=0, normalizing by mode 1 gives c₁. At γ=0 odd weights cancel. At γ=π the leading pair gives 2, 1+exp(iΔ), c₀+c₁, and if the last vanishes the next rescaling gives c₋₁+c₂, which can vanish again. The fixed kernel vanishes at γ=Δ=π. Path increments telescope to Δ/(2π)+Σk, integral exactly when Δ∈2πℤ. Poisson and Fourier Gaussian identities identify the three sums/integrals for β>0,T≥1 and ℓ¹ weights where used. A 2π shift fixes the trace, multiplies the endpoint kernel by exp(iΔ), and shifts c(n) to c(n+1). Endpoint periodicity as a function requires Δ∈2πℤ. The weighted amplitude decays at +∞ and is 2π-periodic exactly when identically zero; c supported at 0 witnesses nonperiodicity.
+
+  For integer m and real angles, at fixed T≥1 the symmetric cutoff periodic ratio tends as N→∞ to exp(imθ). The full fixed-endpoint and ℓ¹-weighted numerators factor as this phase times their respective denominator, and their ratios equal it under a nonzero denominator. Both entries vanish at endpoint γ=Δ=π or any open overlap zero. Totalized division there gives zero. At fixed N, x=θ+α, D=Σ exp(ixq), E=exp(−imα), the T→∞ limits of the periodic and displaced ratios are E if D≠0; for the cell-integrated ratio also require the cell integral of exp(ixδ) nonzero. The sine identity for D holds without division. At (θ,α,m)=(π/2,0,1) the two inner limits are i and 1 throughout their outer index ranges. At exact roots x=2πk/(2N+1), N≥1, 1≤k≤2N, D=0 and the second moment M₂ is nonzero with M₁/M₂=−i tan(x/2). The T-rescaled normalized sum for shift a tends at D=0 to −2π²β(M₂+2aM₁). With t=tan(x/2) and d=Δ/(2π), the displaced, periodic and cell-integrated limits on those root representatives are respectively E(1+2i(m−d)t)/(1−2idt), E(1+2imt), and E(1+imx). The last follows with the cell moment formulas and integrated first-order expansion. At fixed x=2π/3, m=1, N=3l versus 3l+1 give distinct inner limits E and E(1+2i√3). The periodic root values need not have unit modulus or multiply as characters. At d=1/2 the displaced m=1 root value equals exp(iθ), while m=2 differs from exp(2iθ). For m≠0 the cell-integrated root value has modulus greater than one. The cell integral equals one at x=0 and vanishes at nonzero multiples of 2π, which fall outside these cell-limit cases. No generic finite-cutoff denominator positivity follows. β≤0 or T=0 collapses the dual Gaussian; Lean totalizes division and nonsummable tsum. The theorems impose positivity, summability and nonvanishing where stated.
+stage1_sha256: 621c1a132cd6305e08371536f046258936c90f05c80104f5db2a076a60778301
+stage1_locked_at: "2026-12-27T17:04:40Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-27T17:04:42Z"
+edge_cases_tested: Used the same overlap c(n) = 1 for n = 3 and 0 otherwise in both angle regimes. Compared the exact finite-time amplitude with the two large-time limits. Checked the rational-angle Dirichlet denominator on N = 1 through 12, including zeros at 1, 4, 7 and 10 for 2π/3. Checked the separate nonvanishing hypotheses on fixed and open ratios, the winding offset Δ/(2π), and the partially_proved status of all three source records.
+summary: "For β > 0 and absolutely summable overlaps c, the compact-rotor results give ZOpen / λ₁^T → c(1) when 0 < γ < π and c(0) = 0. At γ = π they give ZOpen / λ₋₁^T → c(-1) + c(2) when c(0) + c(1) = 0. Calling either level dominant requires its coefficient to be nonzero. An overlap supported at mode 3 gives both normalized limits zero, although the open amplitude equals the positive mode-3 eigenvalue to the power T for every natural T. This is a scope error in the public summary and CLAIM-01 notes. The two Lean limits hold as stated."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_166.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_166.thirdMode_summable
+  - LeanHEP.Topics.StrongCP.Audits.R001_166.thirdMode_amplitude
+  - LeanHEP.Topics.StrongCP.Audits.R001_166.thirdMode_amplitude_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_166.thirdMode_subleading_limits
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-27T17:09:46Z"
