@@ -1,0 +1,40 @@
+review_task_id: R001-174
+reviewed_task_id: T001-174
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  T1–12, T18–19, T41–42. B_b = E(−bW), multiplication U_b, and differential expressions D_a, H_a are defined. For any real W, phases preserve magnitude, compose additively and invert by negating b. They commute with arbitrary complex potential multiplication. C^n inputs W,f give C^n output. Differentiability of W at x gives B_b′ = −ibW′B_b there. For differentiable W,f the discrepancy D_c U_b f − U_b D_a f is (c−a−b) W′ U_b f. Thus c = a+b works globally and is necessary wherever W′f ≠ 0. At its zeros equality imposes no constraint. With W(x)=x, f=1, b=1, unchanged D_0 fails at zero. For C² inputs D_a f is C¹ and H_(a+b) U_b f = U_b H_a f, including a = α−θ. For C² f, H_0 f = −f″ + Vf.
+
+  T13–17. A_s requires global C² regularity and matching endpoint values and first derivatives up to E(s). The endpoint unit increment gives the phase identity. The global increment J gives equal endpoint derivatives under the total derivative convention. With C² W and J, A_s(f) iff A_(s−b)(U_b f), including s=b. J excludes L=0.
+
+  T20–36, T45. Continuous multipliers are bounded on [0,L] and act on X = L²((0,L]). For continuous real W,V, phases give a unitary additive action by a.e. multiplication preserving the expectation of symmetric commuting M. K_t is defined by F-orthogonality to the specified test pairs. G transports K_(s+a) by S_a, which preserves F. Undoing U_a subtracts Mf from the second coordinate. For L>0, G equals its F-orthogonal relation, is single-valued and has precisely the domain where the squared basis coefficients of U_a⁻¹x at twist s+a are summable with weights 1+(2πn+s+a)^4. For L≤0, X is trivial.
+
+  T37–40, T46. Applying U_b to both components transports graph and domain under (a,s) ↦ (a+b,s−b). Unitary transport gives inclusion of the defined bounded-inverse sets R, hence equality both ways and equality of complements P, including (b,0) and (0,b).
+
+  T43–44. For L>0 and C² W,f, the a.e. pair (U_a f,H_a U_a f) belongs exactly for twist s+a on f,f′. With J and A_s(f), graph membership above f means precisely second component H_a f a.e.
+stage1_sha256: 9371d77c40675058bcf06300fbf6bab4619b9bee0e80abbb3c71eb60ec4d79e8
+stage1_locked_at: "2026-12-27T14:08:52Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-27T14:08:54Z"
+edge_cases_tested: "The witness checks both endpoint traces and rules out periodicity by the value at 1. For differentiable W and f, every trial coefficient satisfies the pointwise momentum intertwining identity wherever W′ or f vanishes. The phase stays nonzero on the root-of-unity grid through N = 12. There is no cutoff quotient here. The Sobolev domain characterization assumes L > 0. Graph domain transport holds for every L. The smooth comparison uses C² profiles and states with W(x+L) = W(x)+1 for all x. Comparing CPlimits.tex L2261 and L2282 gives the forward shift +θ′. The registry and the working-copy replacements in reports/R001-101.md already address the signs at L2284, L2286 and L2291."
+summary: |-
+  I certify T001-174 for the interval model. With W(x) = x on [0,1] and potential 2, multiplying the constant state 1 by exp(−iπx) gives an antiperiodic state. The graph at coupling π and angle −π pairs this state with twice itself. Testing momentum at zero fixes the new coefficient at +π. The linked field-theory claims remain partial.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_174.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_174.half_turn_traces
+  - LeanHEP.Topics.StrongCP.Audits.R001_174.half_turn_coefficient
+  - LeanHEP.Topics.StrongCP.Audits.R001_174.half_turn_graph
+  - LeanHEP.Topics.StrongCP.Audits.R001_174.coefficient_at_zero
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-27T14:29:45Z"
