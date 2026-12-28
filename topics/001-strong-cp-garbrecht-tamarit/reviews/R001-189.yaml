@@ -1,0 +1,39 @@
+review_task_id: R001-189
+reviewed_task_id: T001-189
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "BlindModule_1.lean establishes four formally disconnected analytic results: (1) on an arbitrary measurable space (X, mu) with measurable S : X -> R (S >= 0 a.e.) and z : X -> C, global L^1-integrability Integrable (x -> z(x) exp(-V0 S(x))) mu at some V0 in R implies via dominated convergence and countable partition additivity that the two iterated limits as V -> +infty and N -> infty of sum_{i < N} int_{s_i} z(x) exp(-V S(x)) dmu over any strict countable measurable partition s : N -> Set X of X both equal int_{S = 0} z dmu (which collapses to 0 whenever mu {S = 0} = 0), together with an unused N x X product-measure lift and null-set integral invariance (Thm_1..11); (2) partitioning R into [n, n+1) (n in Z) yields HasSum of Lebesgue integrals for g in L^1(R; C) (Thm_12..13), while multiplying 1_B g by a spatially constant factor exp(-V H) (V > 0 fixed) sends int (1_{B^c} g + exp(-V H) 1_B g) dmu -> int_{B^c} g dmu as H -> +infty (Thm_14); (3) for Fn_4 a u = a |2u - 1|, Fn_5 t a = int_0^1 exp(-t a |2u - 1|) du equals (1 - exp(-t a))/(t a) > 0 for t, a > 0, tends to 0 as a -> +infty or along any a_n -> +infty (without proving summability of sum_n Fn_5 t (a_n)), and diverges when summed constantly (Thm_15..23); and (4) for purely algebraic finite sums of constant-integrand intervalIntegrals built from Fn_6 t n = exp(-t/(n+1)), the telescoping sum Fn_9 t M N = (exp(-t/(N+1)) - exp(-t))/2 (independent of any positive M : N -> N) has non-commuting iterated limits lim_{t->+infty} lim_{N->infty} = 1/2 vs lim_{N->infty} lim_{t->+infty} = 0 (Thm_24..32, 40), non-summable unsigned half-sums (Thm_33..34), a sub-block remainder Fn_10 that vanishes as n -> infty when t >= 0 and M(n) -> +infty (Thm_35..37), and a 1/2-shifted oscillating subsequence when M = 1 (Thm_38..39), though Section 4 defines no global integrand on [0, infty) and no improper integral int_0^R f_t(x) dx, allows non-contiguous independent (a, b) in [0, 1]^2 and k <= m in Fn_10 (plus totalized m = 0 identities in Thm_24, 35), and never instantiates Group 1's Fn_1 or Thm_10."
+stage1_sha256: 85a123c9f1bb57df8ad83f256caf61cead6255a80dea375a09e6c7c7700c5c20
+stage1_locked_at: "2026-12-28T22:16:33Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-28T22:16:34Z"
+edge_cases_tested: "Tested (1) non-vacuity and nonzero limit (1 : C) != 0 of absolute_orders and integral (1 : C) of zeroDensity under disjoint_union_integral on (N, Measure.count) with S(n) = n, z = 1, V0 = 1, s(n) = {n}; (2) isolated-zero Lebesgue-null contrast on (R, volume) using centralWell 1 and 1_{[0,1]} giving integral and limit (0 : C) via null_separator_integral and density_integral_limit; (3) positive-measure barrier B = [0,1] on (R, volume) with g = 1_{[0,2]}, V = 1 in barrier_height_limit yielding limit (1 : C); (4) centralWellMass 1 1 = 1 - exp(-1) > 0 and linearly growing heights a(n) = n + 1 at t = 1 where centralWellMass 1 (n + 1) -> 0 yet fails to be summable over N; (5) paired_orders, pairedCell_halves_diverge, and pairedCutoff_with_fragment at t = 1, M(n) = n + 1, k(n) = n, a(n) = 1, b(n) = 0 vs M(n) = 1 endpoint/midpoint non-common limit in pairedCutoff_single_no_common_limit; (6) strict failure of pairedFragment_bound at t = -1, n = 0, m = 1, k = 0, a = 0, b = 1 showing ht : 0 <= t is needed; (7) m = 0 totalized-division/empty-sum behavior pairArea 1 0 0 0 = 0 and pairedCell 1 0 0 = 0 != (pairWeight 1 1 - pairWeight 1 0)/2 showing hm : 0 < m is needed in pairedCell_eq; (8) sorry/axiom grep, ProvenanceRecord source line/label match against cpconservation.tex L154-160 and L173-182, and lit verify --topic 001."
+summary: "Certified T001-189 after two-stage blind adversarial audit. Stage-1 blind back-translation matches Stage-2 docstrings, ProvenanceRecords (partitionOrders_provenance for Ai:2024cnp#EQ-01 L154-160 and pairedOrders_provenance for Ai:2024cnp#EQ-02 L173-182), public summary, and claims.yaml updates (both Ai:2024cnp#EQ-01 and Ai:2024cnp#EQ-02 remain partially_proved with verbatim lean_refs and honest scope notes). All 40 theorems in T001_189.lean are sorry-free, with explicit positivity guards (0 < m, 0 < M n, 0 < t, 0 < a) wherever denominator vanishing would break the identity. R001_189.lean verifies non-vacuity and nonzero limit (1 : C) != 0 for absolute_orders and integral (1 : C) for disjoint_union_integral on (N, Measure.count), an isolated-zero vanishing contrast on (R, volume) via null_separator_integral and density_integral_limit, a positive-measure barrier witness for barrier_height_limit with limit (1 : C), explicit evaluation of centralWellMass 1 1 = 1 - exp(-1) > 0 and non-summability of centralWellMass 1 (n + 1) despite convergence to 0, concrete witnesses for paired_orders, pairedCell_halves_diverge, pairedCutoff_with_fragment (M n = n + 1, t = 1, k n = n, a n = 1, b n = 0), and pairedCutoff_single_no_common_limit (M n = 1, t = 1), plus strict necessity witnesses for ht : 0 <= t in pairedFragment_bound (at t = -1, n = 0, m = 1, k = 0, a = 0, b = 1) and hm : 0 < m in pairedCell_eq (pairArea 1 0 0 0 = 0 and empty-sum pairedCell 1 0 0 = 0 != (pairWeight 1 1 - pairWeight 1 0)/2)."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_189.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_189.discrete_density_integrable
+  - LeanHEP.Topics.StrongCP.Audits.R001_189.discrete_zeroDensity_integral
+  - LeanHEP.Topics.StrongCP.Audits.R001_189.singletonCells_measurable
+  - LeanHEP.Topics.StrongCP.Audits.R001_189.singletonCells_pairwise_disjoint
+  - LeanHEP.Topics.StrongCP.Audits.R001_189.singletonCells_iUnion
+  - LeanHEP.Topics.StrongCP.Audits.R001_189.discrete_absolute_orders_nonzero
+  - LeanHEP.Topics.StrongCP.Audits.R001_189.discrete_disjoint_union_zeroDensity_eq_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_189.isolated_well_limit_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_189.positive_measure_barrier_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_189.centralWellMass_unit_eval
+  - LeanHEP.Topics.StrongCP.Audits.R001_189.centralWellMass_harmonic_tendsto_zero_not_summable
+  - LeanHEP.Topics.StrongCP.Audits.R001_189.paired_linear_orders_and_fragment_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_189.paired_single_pair_endpoint_vs_midpoint_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_189.pairedFragment_bound_fails_at_neg_time
+  - LeanHEP.Topics.StrongCP.Audits.R001_189.pairedCell_zero_pairs_junk_witness
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-28T22:36:47Z"

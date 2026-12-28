@@ -1,0 +1,36 @@
+{
+  "id": "20261228T223647Z_Jorge-Alda_R001-189_c948fb",
+  "task_id": "R001-189",
+  "reviewed_task_id": "T001-189",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-189] Certified T001-189 after two-stage blind adversarial audit. Stage-1 blind back-translation matches Stage-2 docstrings, ProvenanceRecords (partitionOrders_provenance for Ai:2024cnp#EQ-01 L154-160 and pairedOrders_provenance for Ai:2024cnp#EQ-02 L173-182), public summary, and claims.yaml updates (both Ai:2024cnp#EQ-01 and Ai:2024cnp#EQ-02 remain partially_proved with verbatim lean_refs and honest scope notes). All 40 theorems in T001_189.lean are sorry-free, with explicit positivity guards (0 < m, 0 < M n, 0 < t, 0 < a) wherever denominator vanishing would break the identity. R001_189.lean verifies non-vacuity and nonzero limit (1 : C) != 0 for absolute_orders and integral (1 : C) for disjoint_union_integral on (N, Measure.count), an isolated-zero vanishing contrast on (R, volume) via null_separator_integral and density_integral_limit, a positive-measure barrier witness for barrier_height_limit with limit (1 : C), explicit evaluation of centralWellMass 1 1 = 1 - exp(-1) > 0 and non-summability of centralWellMass 1 (n + 1) despite convergence to 0, concrete witnesses for paired_orders, pairedCell_halves_diverge, pairedCutoff_with_fragment (M n = n + 1, t = 1, k n = n, a n = 1, b n = 0), and pairedCutoff_single_no_common_limit (M n = 1, t = 1), plus strict necessity witnesses for ht : 0 <= t in pairedFragment_bound (at t = -1, n = 0, m = 1, k = 0, a = 0, b = 1) and hm : 0 < m in pairedCell_eq (pairArea 1 0 0 0 = 0 and empty-sum pairedCell 1 0 0 = 0 != (pairWeight 1 1 - pairWeight 1 0)/2).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-189.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_189.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 15,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 980,
+  "created_at": "2026-12-28T22:36:47Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "e8acc4ef7ec4d6dfb569a17af19da722c29904914569dc98a14084dd7e26bb6c",
+    "report_sha256": "6ac05cef6ca49a57ad205cf35b8c336b74f82afce86efcf87925d2369c1df635",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-28T22:35:48Z"
+  }
+}
