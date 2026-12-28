@@ -725,6 +725,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.twist_zpow
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.sectorZ_eq_realSectorModel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sectorWeight_printed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sectorWeight_ne_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sectorWeight_ratio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.both_neighbors_at_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sector_sums
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -737,6 +747,7 @@ items:
       sectorZ_eq_realSectorModel gives the weight at angle α + θ + π, exactly
       I_d(2κΩ)(−1)^d exp(i d(α + θ)) by twist_zpow. This proves the displayed
       identity within the gas model. The derivation of the gas weights remains an input.
+      T001-194 uses the signed weights at reply_to_recents.tex L226–244. For fixed integer d and shift s, as x = 2κΩ tends to infinity, the ratio of sector d+s to d tends to (−exp(iχ))^s. At χ = 0 both neighbouring ratios tend to −1, whereas L248 prints +1. The ordinary sum including the exterior phase is exp(−x cos(χ+φ)). The additional (−1)^d at L279 changes it to exp(+x cos(χ+φ)); the two exponentials coincide only when x cos(χ+φ) = 0. The previously audited identity at cpconservation.tex L539–542 supplies the signed sector weight.
   - id: "Ai:2024cnp#EQ-07"
     kind: equation
     title: Normalized correlator with the volume limit first
@@ -760,7 +771,7 @@ items:
       \end{align}
     mathematical_summary: The authors report the free contribution plus κ times the averaged overlap times exp(−iαγ⁵)/m after the volume limit followed by the cutoff limit.
     notes: "Take x = 2κΩ → +∞, for example at fixed κ > 0. The fixed-index asymptotic in ASSUMP-02 then gives this cancellation at a fixed cutoff if the leading denominator is nonzero. For w = −exp(i(α + θ)) = exp(2πi/3), the sum of w^n over |n| ≤ N vanishes at N = 3k + 1. Such windows occur infinitely often. Taking the outer limit requires a separate analysis of those ratios. T001-102 treats the one-flavour sector sums of the dilute gas with real y = kappa > 0 and real volume x → ∞ (tendsto_normCorr_euclidean; the factor (-1)^{n+nbar} is explicit in the summand, so the Bessel argument is 2yx with twist −e^{i(alpha+theta)}). For m != 0, at cutoffs with nonvanishing Dirichlet sum the volume limit is S + (kappa h/m) e^{-i alpha gamma^5}, matching L550–552. Exceptional cutoffs exist iff alpha + theta = pi p/r with p, r odd and r not dividing p. For h != 0 and m != 0 (nontrivial Hausdorff algebra) they give a different value, and the outer limit exists exactly off this set of angles. Here h, S, m are scalar coefficients and gamma^5 an abstract involution, not the spinor propagators of the source, and the averaging over overlaps is not formalized. Status partially_proved: the printed formula fails at the exceptional angles.
-      In the factorial matrix model of T001-191 with no paired blocks and scale x>0, a common source on the unpaired entries gives the coefficient x exp(i θd + i α(d−k)) times the Bessel weight of d−k, for k=+1 or −1. This also holds at m=0. At fixed positive mass and activity density, the normalized translated-weight ratio tends to exp(−i k α) as volume grows at a regular fixed cutoff. At finite positive volume the chiral limit depends on which charges the regulator includes. The matrix calculation isolates the vertex coefficient from the spinor overlaps of the correlator. T001-183 identifies the positive-activity gas coefficients with the integer Bessel weights. At a regular fixed cutoff a continuous scalar angular insertion samples its value at zero. At one third of a turn and cutoff one, an explicit trigonometric insertion with value one at zero gives minus one at every volume, with nonzero denominator. These are angular insertions in the gas model."
+      In the factorial matrix model of T001-191 with no paired blocks and scale x>0, a common source on the unpaired entries gives the coefficient x exp(i θd + i α(d−k)) times the Bessel weight of d−k, for k=+1 or −1. This also holds at m=0. At fixed positive mass and activity density, the normalized translated-weight ratio tends to exp(−i k α) as volume grows at a regular fixed cutoff. At finite positive volume the chiral limit depends on which charges the regulator includes. The matrix calculation isolates the vertex coefficient from the spinor overlaps of the correlator. T001-183 identifies the positive-activity gas coefficients with the integer Bessel weights. At a regular fixed cutoff a continuous scalar angular insertion samples its value at zero. At one third of a turn and cutoff one, an explicit trigonometric insertion with value one at zero gives minus one at every volume, with nonzero denominator. These are angular insertions in the gas model. T001-194 evaluates each matrix element in the one-flavour pointlike dilute gas at κ,m > 0 and χ+φ = α+θ. At fixed d the left and right terms have the plus sign of cpconservation.tex L551–552; reply_to_recents.tex L253 instead prints two minus signs at χ=0. At fixed cutoff the first correction enters when the signed phase w = −exp(i(α+θ)) has w ≠ 1 and w^(2N+1) = 1. For order 2r+1 > 1 this occurs at N congruent to r modulo 2r+1. The volume-first outer limit then fails unless the two phased coefficients of that matrix element coincide. Otherwise the regular volume-first coefficients are (κ/m)exp(±iα). With the same denominator in both orders, summing sectors first gives left and right coefficients −(κ/m)exp(∓iθ). Their factors relative to the regular volume-first coefficients are −exp(∓i(α+θ)). If only the denominator receives the extra sign printed at L279, the sum-first matrix element instead acquires a factor exp(−2x cos(α+θ)); its norm diverges when the cosine is negative and the ordinary sum-first element is nonzero. As m decreases to zero, κ(m)/m tends to a finite c precisely for κ(m)=cm+o(m). Positive inverse-mass activity as at reply_to_recents.tex L305 gives divergence."
     assumptions:
       - "Ai:2024cnp#ASSUMP-01"
       - "Ai:2024cnp#ASSUMP-02"
@@ -824,6 +835,32 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.exists_exceptional_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.outer_limit_exists_iff_angle
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.fixed_physical_value
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.source_volume_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.cutoffRatio_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.cutoff_exceptional_iff_residue
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.physical_outer_limit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.cutoffValue_tendsto_iff_angle
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.physical_sum_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.relative_factors
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.cutoff_values_agree_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.mixed_cutoff_sum_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.mixedValue_norm_diverges
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.mass_ratio_limit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.inverse_mass_ratio_diverges
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
