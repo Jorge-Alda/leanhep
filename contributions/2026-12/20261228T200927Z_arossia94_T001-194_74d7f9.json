@@ -1,0 +1,34 @@
+{
+  "id": "20261228T200927Z_arossia94_T001-194_74d7f9",
+  "task_id": "T001-194",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "From the signed one-flavour gas weights, both neighbouring fixed-sector ratios tend to −1 at zero internal phase. The regular volume-first two-point function contains both zero-mode terms with a plus sign. A nontrivial phase of odd order can make the cutoff limit fail when the two phased coefficients differ. The ordinary and extra-alternating sector sums have opposite exponents. Summing sectors first with the ordinary normalization gives relative chiral factors −exp(∓i(α+θ)) compared with the regular volume-first terms. A finite limit c of κ(m)/m as m decreases to zero is equivalent to κ(m)=cm+o(m).",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_194.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 43,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 958,
+  "created_at": "2026-12-28T20:09:27Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "1dc5adbd1cf08fb583f9148c7da042beee3dc052a9accdbd249fa559a41cd471",
+    "report_sha256": "fb46d938dd5eb29c11e56976deb2d49ece7ddc595487ea36b85b05c82a833667",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-28T19:58:59Z"
+  }
+}
