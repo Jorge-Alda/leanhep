@@ -1,0 +1,13 @@
+id: T001-192
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Bound the influence of boundary data and of a local angle term in lattice models with bounded complex interactions in d dimensions (Ai:2024cnp#EQ-01, #EQ-13, #LIMIT-04, #LIMIT-06)"
+track: extension
+budget_tier: deep
+estimated_tokens: 25k-50k
+status: open
+github_issue: null
+depends_on:
+  - T001-184
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_192.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. cpconservation.tex L261-287 and L585-640; reply_to_recents.tex L317-345. Take compact variables on a finite subset of Z^d, d >= 2, with a product reference measure and a sum of bounded, translation-invariant, finite-range complex interactions. One of them is i g times a real local density q_x with no quantization of the total. (1) For small enough interactions, bound the partition function away from zero and find how the expectation of a local observable depends on the boundary data as the volume grows. (2) Decide whether the infinite-volume limit exists for fixed, open and periodic data, and whether they agree. (3) Compute the derivative of the mean density with respect to g at g = 0 and determine when it is nonzero. (4) Instantiate with a compact gauge group and a gauge-invariant bounded local density that is odd under reflection. State the coupling range. No claim about the continuum or about integer-valued lattice charges is intended. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."

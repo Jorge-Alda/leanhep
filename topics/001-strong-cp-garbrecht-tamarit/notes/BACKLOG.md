@@ -4,7 +4,7 @@ This document permanently records the triage of all unformalized `claim`, `equat
 
 It is stored under `notes/` so it is never overwritten when `./leanhep-cli report` regenerates `REPORT.md`.
 
-**Status on 2026-12-26:** every task through `T001-152` is completed and certified (`74c2a3d`, including `R001-148`, `F001-146`, and `R-F001-146`). Headings and labels such as "open" or "newly seeded" for Waves 8–15 describe the state when each entry was written. Wave 12 is summarized [below](#wave-12), Wave 13 [below](#wave-13), Wave 14 [below](#wave-14), and Wave 15 [below](#wave-15). Detailed Wave 15 audit findings are in [`reports/formalization-audit-T001-146-152.md`](../reports/formalization-audit-T001-146-152.md). Wave 16 (`T001-153`–`T001-159`) has since been worked on; the task files hold each status. Wave 17 (`T001-160`–`T001-177`), promoted from Tier 3, is open and listed [below](#wave-17).
+**Status on 2026-12-28:** every task through `T001-177` is completed and certified except `T001-176`, whose fix `F001-176` waits for the review `R-F001-176` (snapshot `76603696`). Headings and labels such as "newly seeded" for earlier waves describe the state when each entry was written. Completed waves are summarized below: [12](#wave-12), [13](#wave-13), [14](#wave-14), [15](#wave-15), [16](#wave-16) and [17](#wave-17). **[Wave 18](#wave-18)** (`T001-178`–`T001-193`) is open; its literature tasks come first. The audit behind it is [`reports/formalization-audit-T001-153-177.md`](../reports/formalization-audit-T001-153-177.md). `ANOM-001-19` and `ANOM-001-20` are proposed and await approval.
 
 ---
 
@@ -205,27 +205,27 @@ These come from the `REPORT.md` `Partially Proved` audit on 2026-12-25 (covering
 
 These come from the Wave 15 audit on 2026-12-26 ([`reports/formalization-audit-T001-146-152.md`](../reports/formalization-audit-T001-146-152.md)).
 
-#### 1AR. Fixed-Ratio Tail Crossings, Explicit $M_0(x)$ Bounds & Uniform-in-$n$ Hankel Terms ([`T001-154`](../tasks/T001-154.yaml)) *(gap from `T001-147`; open)*
+#### 1AR. Fixed-Ratio Tail Crossings, Explicit $M_0(x)$ Bounds & Uniform-in-$n$ Hankel Terms ([`T001-154`](../tasks/T001-154.yaml)) *(gap from `T001-147`; completed, certified by `R001-154`)*
 - **Claims:** `Ai:2020ptm#EQ-16`, `#LIMIT-04`
 - **Proposed open-outcome formalization:** Along fixed ratio $M/x = A > e$ as $x$ varies, classify existence and uniqueness of the crossing between `besselTail x M` and `printedBound x M`; derive explicit lower/upper bounds and large-$x$ / near-$x_{\mathrm{crit}}$ asymptotics for $M_0(x)$ in `printedBound_threshold`; test whether equality $T = R$ can occur for $M < M_0$; and compute general-$k$ leading terms / growing-$n$ breakdown of `rPoly k`.
 
-#### 1AS. Explicit $q \neq 0$ Guards, Anti-Instanton/Charge Variances & Variable-Tilt Multi-Flavour Densities ([`T001-155`](../tasks/T001-155.yaml)) *(gap from `T001-148`; open)*
+#### 1AS. Explicit $q \neq 0$ Guards, Anti-Instanton/Charge Variances & Variable-Tilt Multi-Flavour Densities ([`T001-155`](../tasks/T001-155.yaml)) *(gap from `T001-148`; completed, certified by `R001-155`)*
 - **Claims:** `Ai:2020ptm#EQ-06`, `#EQ-19`
 - **Proposed open-outcome formalization:** Add explicit `q ≠ 0` wrappers for the imaginary-axis lemmas (`axis_shiftSum_error`, `axis_cutoff_no_limit`, etc.) to separate them from Lean's `0^0=1, 0^d=0` convention; compute sum-first variances for $\bar n$, $\Delta n = n - \bar n$, and $(n, \bar n)$ covariance; classify $\varepsilon = 0, \pi$ and variable tilts $w = ix e^{-i\varepsilon(x)}$; and link the `L2182` fixed-sector discrepancy note directly to `T001-100`.
 
-#### 1AT. Formalize Automatic Slope Domination for Complex $\ell^1(\mathbb{Z})$ Convolution Semigroups ([`T001-156`](../tasks/T001-156.yaml)) *(gap from `T001-149` / `R001-149`; open)*
+#### 1AT. Formalize Automatic Slope Domination for Complex $\ell^1(\mathbb{Z})$ Convolution Semigroups ([`T001-156`](../tasks/T001-156.yaml)) *(gap from `T001-149` / `R001-149`; completed, certified by `R001-156`)*
 - **Claims:** `Ai:2020ptm#EQ-10`, `#EQ-11`, `#ASSUMP-05`, `#ASSUMP-06`, `#ASSUMP-07`
 - **Proposed open-outcome formalization:** Formalize the informal proof in `T001_149.lean` L35–57 showing that complex $\ell^1(\mathbb{Z})$ slices satisfying `SubvolumeConvolution`, unit initial mass, and coordinate right derivatives $A \in \ell^1(\mathbb{Z})$ yield $G_t = \exp(tP)$ and satisfy a summable slope majorant of $\ell^1$ norm $\le e^{\|A\|_1}-1$ on $0 < h \le 1$; extend Taylor reconstruction to `WeakAnsatz` and the signed complex ansatz; and test whether `BoundedSlopes` implies `SlopeDominated` under `SubvolumeConvolution`.
 
-#### 1AU. Two-Dimensional Boundary Layer, Mirror Minima & $c \le \min(a,b)$ Regimes for Charged-Pion `Re K` ([`T001-157`](../tasks/T001-157.yaml)) *(gap from `T001-150` / `R001-150`; open)*
+#### 1AU. Two-Dimensional Boundary Layer, Mirror Minima & $c \le \min(a,b)$ Regimes for Charged-Pion `Re K` ([`T001-157`](../tasks/T001-157.yaml)) *(gap from `T001-150` / `R001-150`; completed, certified by `R001-157`)*
 - **Claims:** `Ai:2025quf#CLAIM-01`, `#EQ-06`, `#LIMIT-01`
 - **Proposed open-outcome formalization:** Extend `T001_150.K_min_error` to the full 2D $(E_n, D_n)$ boundary layer of `T001-142` around $(m_1=m_2, s=\pi, c\to\infty)$; cover $s \in (-\pi, 0)$, the mirror minimum $(-\pi, 0)$ at $s=\pi$, and $c \le \min(a,b)$; and state the explicit $\cos((\varphi_1-\varphi_2)/4)\neq 0$ pole/blow-up condition in the $U = U_0 e^{iP}$ parametrization (`scalar_offDiag_right`).
 
-#### 1AV. General-$N_f$ Cusp Thresholds, Full Hessian Spectrum & Minimized-Energy Comparison ([`T001-158`](../tasks/T001-158.yaml)) *(gap from `T001-151` / `R001-151`; open)*
+#### 1AV. General-$N_f$ Cusp Thresholds, Full Hessian Spectrum & Minimized-Energy Comparison ([`T001-158`](../tasks/T001-158.yaml)) *(gap from `T001-151` / `R001-151`; completed via `F001-158`, certified by `R-F001-158`)*
 - **Claims:** `Ai:2025quf#EQ-12`, `#EQ-09`, `#EQ-10`, `#ASSUMP-03`
 - **Proposed open-outcome formalization:** Generalize `quadratic_at_pi` and `cosine_at_pi` from `Fin 3` to arbitrary $N_f \ge 1$ (`∃ i, A_i ≤ 2χ` and `C ≤ 2χ ∨ ∃ i, A_i ≤ 2χ`), compute closed-form kink sizes at cusps, prove full Hessian positive-definiteness / eigenvalue bounds for unequal $A_i$ (plus `D > 0` global minimality of `stationary_q`), sharpen `error_bound` from `5/96` to `1/24`, and bound $|E_{\cos}(t)+C-E_{\mathrm{quad}}(t)|$ and minimizer shift $|x_{\cos}(t)-x_{\mathrm{quad}}(t)|$.
 
-#### 1AW. Reassess the 16 `extracted` Claims Carrying `lean_refs` ([`T001-153`](../tasks/T001-153.yaml)) *(bookkeeping; open)*
+#### 1AW. Reassess the 16 `extracted` Claims Carrying `lean_refs` ([`T001-153`](../tasks/T001-153.yaml)) *(bookkeeping; completed via `F001-153`, certified by `R-F001-153`)*
 - **Claims:** `Ai:2020ptm#ASSUMP-02`, `#ASSUMP-04`, `#LIMIT-03`, `#LIMIT-04`, `#LIMIT-06`, `#LIMIT-08`, `#CLAIM-04`, `Ai:2024cnp#LIMIT-05`, `#ASSUMP-09`, `#LIMIT-08`, `#DEF-02`, `#DEF-03`, `#CLAIM-06`, `Ai:2024vfa#LIMIT-04`, `#EQ-11`, `#CLAIM-02`
 - **Proposed work:** Bookkeeping only (`track: literature`, no Lean changes). Reassess `formalization_status` for the 16 `extracted` items that already carry 2–47 `lean_refs` each.
 
@@ -393,7 +393,7 @@ These come from the audit of Wave 13 on 2026-12-24.
 
 ### Newly Seeded Tier 2 Formalization Gaps (Wave 16 — `T001-159`)
 
-#### 2AI. Boundary-Constant $SU(2)$ Maps, $SU(N)$ Embeddings, Nonzero Boundary Flux & General Integrality ([`T001-159`](../tasks/T001-159.yaml)) *(gap from `T001-152` / `R001-152`; open)*
+#### 2AI. Boundary-Constant $SU(2)$ Maps, $SU(N)$ Embeddings, Nonzero Boundary Flux & General Integrality ([`T001-159`](../tasks/T001-159.yaml)) *(gap from `T001-152` / `R001-152`; completed, certified by `R001-159`)*
 - **Claims:** `Ai:2024vfa#EQ-06`, `#CLAIM-01`
 - **Proposed open-outcome formalization:** Construct explicit smooth maps $U_k : \mathbb{R}^3 \to SU(2)$ equal to $I$ on all of $\partial[0,1]^3$ (not merely periodic with $U_k(0,0,1/2)=-I$); embed $U_k$ into $SU(N)$ ($N \ge 3$) as $U_k \oplus I_{N-2}$ and prove `winding = k` and `csFunctional_shift = k` for periodic $N\times N$ potentials $A$; exhibit explicit nonzero boundary-flux witnesses for `winding_mul_boundary` / `csFunctional_gauge_boundary`; and establish $W[U] \in \mathbb{Z}$ for general smooth periodic $U : T^3 \to SU(2)$ (or prove homotopy invariance of $W[U]$).
 
@@ -495,45 +495,127 @@ All seven Wave 15 tasks (`T001-146`–`T001-152`, with `T001-146` completed via 
 ### Wave 15 maintenance (no task seeded)
 
 - **`ProvenanceRecord` contract (resolved by Option A):** `claims.yaml` is the single source of truth for full `lean_refs` lists; in-file `ProvenanceRecord`s cover headline declarations only (no 1-to-1 backfill needed for Wave 15's 26 records vs 96 `claims.yaml` links at `74c2a3d`). Updated `skills/lean-formalization/SKILL.md`, `skills/prose-verification/SKILL.md`, `tools/leanhep/prose.py` (`stale_extracted_status` finding), and `tools/leanhep/report.py` (status-drift note above the traceability matrix).
-- **Stale `extracted` statuses with `lean_refs`:** 16 items across `Ai:2020ptm` (7: `#ASSUMP-02`, `#ASSUMP-04`, `#LIMIT-03`, `#LIMIT-04`, `#LIMIT-06`, `#LIMIT-08`, `#CLAIM-04`), `Ai:2024cnp` (6: `#LIMIT-05`, `#ASSUMP-09`, `#LIMIT-08`, `#DEF-02`, `#DEF-03`, `#CLAIM-06`), and `Ai:2024vfa` (3: `#LIMIT-04`, `#EQ-11`, `#CLAIM-02`) remain `extracted` despite carrying 2–47 `lean_refs` each (queued in `T001-153`).
+- **Stale `extracted` statuses with `lean_refs`:** 16 items across `Ai:2020ptm` (7: `#ASSUMP-02`, `#ASSUMP-04`, `#LIMIT-03`, `#LIMIT-04`, `#LIMIT-06`, `#LIMIT-08`, `#CLAIM-04`), `Ai:2024cnp` (6: `#LIMIT-05`, `#ASSUMP-09`, `#LIMIT-08`, `#DEF-02`, `#DEF-03`, `#CLAIM-06`), and `Ai:2024vfa` (3: `#LIMIT-04`, `#EQ-11`, `#CLAIM-02`) were still `extracted` despite carrying 2–47 `lean_refs` each. *(Resolved by `T001-153`: 14 reassessed; `Ai:2024cnp#DEF-02` and `#DEF-03` stay `extracted`.)*
 - **Review disclosures (benign, recorded):** `R001-148` disclosed seeing `T001-148`'s one-line commit message before Stage 1, and `R001-151` disclosed reading parts of `T001-151` before Stage 1; both Stage-1 back-translations came from context-isolated subagents.
+
+---
+
+<a id="wave-16"></a>
+
+## Wave 16 — Audited Tasks (`T001-153`–`T001-159`)
+
+All seven tasks are certified, `T001-153` and `T001-158` after fixes. Findings are in [`reports/formalization-audit-T001-153-177.md`](../reports/formalization-audit-T001-153-177.md).
+
+| Task | Claim IDs | Scope and what remains |
+| :--- | :--- | :--- |
+| [`T001-153`](../tasks/T001-153.yaml) / [`F001-153`](../tasks/F001-153.yaml) | 16 items of `1AW` | 14 statuses reassessed. `Ai:2024cnp#DEF-02` and `#DEF-03` stay `extracted`, since only a rotor analogue is formalized. *(certified by `R-F001-153`)* |
+| [`T001-154`](../tasks/T001-154.yaml) | `Ai:2020ptm#EQ-16`, `#LIMIT-04` | Tail crossings on fixed rays, bounds on $M_0(x)$, equality cases, growing-order Bessel limits. The leading constant of $M_0$ near its root is open; no sequel seeded. *(certified by `R001-154`)* |
+| [`T001-155`](../tasks/T001-155.yaml) | `Ai:2020ptm#EQ-06`, `#EQ-19` | Variances, axis guards, full tilt classification at fixed cutoff. A regulator width growing with the volume moved to `T001-182`. *(certified by `R001-155`)* |
+| [`T001-156`](../tasks/T001-156.yaml) | `Ai:2020ptm#EQ-10`, `#EQ-11`, `#ASSUMP-05`–`#ASSUMP-07` | Automatic domination for complex $\ell^1(\mathbb{Z})$ semigroups, weak and signed reconstruction. Deriving convolution from a gauge model continues in `T001-190`. *(certified by `R001-156`)* |
+| [`T001-157`](../tasks/T001-157.yaml) | `Ai:2025quf#CLAIM-01`, `#EQ-06`, `#LIMIT-01` | Two-dimensional boundary layer for `Re K`, mirror minima, weak coupling, poles. The $c^2$ limit on the upper branch and $2\pi$ lifts for $s>\pi$ are not stated; no sequel seeded. *(certified by `R001-157`)* |
+| [`T001-158`](../tasks/T001-158.yaml) / [`F001-158`](../tasks/F001-158.yaml) | `Ai:2025quf#EQ-12`, `#EQ-09`, `#EQ-10`, `#ASSUMP-03` | General-$N_f$ cusps, eigenvalue bounds, constant $1/24$, global energy gap. Definiteness at arbitrary minimizers and minimizer shifts for $\lvert t\rvert\ge\pi/2$ are open; no sequel seeded. *(certified by `R-F001-158`)* |
+| [`T001-159`](../tasks/T001-159.yaml) | `Ai:2024vfa#EQ-06`, `#CLAIM-01` | Boundary-constant $SU(2)$ maps, $SU(N)$ embeddings, boundary flux, homotopy invariance. Integrality for a general smooth map is **not** proved (candidate below). *(certified by `R001-159`)* |
 
 ---
 
 <a id="wave-17"></a>
 
-## Wave 17 — Promoted from Tier 3 (`T001-160`–`T001-177`)
+## Wave 17 — Audited Tasks, Promoted from Tier 3 (`T001-160`–`T001-177`)
 
-Seeded on 2026-12-26. Each task replaces part of a Tier 3 item by a finite-dimensional, one- or two-dimensional, lattice, or pointwise-calculus statement. The continuum statement stays deferred, so a completed task supports at most `partially_proved` for it.
+Seeded on 2026-12-26. All are certified except `T001-176` (`R-F001-176` open); `T001-165`, `T001-166` and `T001-171` after fixes. Each task replaces part of a Tier 3 item by a finite-dimensional, one- or two-dimensional, lattice, or pointwise-calculus statement. The continuum statement stays deferred, so a completed task supports at most `partially_proved` for it.
 
-| From | Task | Claim IDs | Narrowed target |
-| :--- | :--- | :--- | :--- |
-| 3E | [`T001-160`](../tasks/T001-160.yaml) | `Ai:2020ptm#EQ-20` | 't Hooft symbols and pointwise duality |
-| 3E | [`T001-161`](../tasks/T001-161.yaml) | `Ai:2020ptm#EQ-20`, `#EQ-22` | Charge and zero-mode norm integrals |
-| 3E | [`T001-162`](../tasks/T001-162.yaml) | `Ai:2020ptm#EQ-22`, `Ai:2024cnp#EQ-03` | Zero-mode equation and leading mass singularity |
-| 3A | [`T001-163`](../tasks/T001-163.yaml) | `Ai:2024cnp#EQ-03`–`#EQ-05`, `#CLAIM-02`, `Ai:2020ptm#EQ-01` | Finite block model of the dilute-gas propagator |
-| 3A | [`T001-164`](../tasks/T001-164.yaml) | `Ai:2022htq#EQ-01`, `Ai:2020ptm#EQ-08`, `Ai:2024cnp#EQ-14` | Convolution law from 2D U(1) lattice gauge theory |
-| 3A / 3B | [`T001-165`](../tasks/T001-165.yaml) | `Ai:2024cnp#EQ-01`, `#EQ-02`, `#EQ-13`, `Ai:2020ptm#EQ-14`, `#EQ-15`, `#EQ-17` | Window observables and limit orders in that model |
-| 3B | [`T001-166`](../tasks/T001-166.yaml) | `Ai:2022htq#CLAIM-01`, `#EQ-07`, `#CLAIM-02` | Boundary data, large T and the vertex phase |
-| 3B | [`T001-167`](../tasks/T001-167.yaml) | `Ai:2024cnp#CLAIM-04`, `#CLAIM-05` | Endpoint data vs flux through timelike sides |
-| 3B / 3C | [`T001-168`](../tasks/T001-168.yaml) | `Ai:2024cnp#EQ-16`, `#EQ-17`, `Ai:2024vfa#EQ-15`, `#EQ-16` | Smeared Gauss generator with surface term |
-| 3C | [`T001-169`](../tasks/T001-169.yaml) | `Ai:2024vfa#CLAIM-03` | Classical preservation of the Gauss constraint |
-| 3B | [`T001-170`](../tasks/T001-170.yaml) | `Ai:2024cnp#EQ-18`, `#EQ-19` | Haar-averaged projector for compact groups |
-| 3C | [`T001-171`](../tasks/T001-171.yaml) | `Ai:2024vfa#EQ-07`, `#DEF-03`–`#DEF-05` | Topological density as a divergence, box integral |
-| 3C | [`T001-172`](../tasks/T001-172.yaml) | `Ai:2024vfa#CLAIM-01`, `#EQ-07` | Constant and twisted fluxes on T⁴ |
-| 3C / 3D | [`T001-173`](../tasks/T001-173.yaml) | `Ai:2024vfa#EQ-08`, `#EQ-10`, `#EQ-12`, `#EQ-14`, `Ai:2020ptm#DEF-06` | First variation of Chern–Simons and rephasing |
-| 3D | [`T001-174`](../tasks/T001-174.yaml) | `Ai:2020ptm#EQ-33`, `#EQ-34`, `#CLAIM-07` | 1D rephasing with operator domains |
-| 3C | [`T001-175`](../tasks/T001-175.yaml) | `Ai:2024vfa#ASSUMP-06`–`#ASSUMP-09`, `#EQ-09`, `#EQ-11` | Gauge-slice inner product and δ normalization |
-| 3D | [`T001-176`](../tasks/T001-176.yaml) | `Ai:2020ptm#EQ-21`, `#EQ-23`, `#EQ-25`, `#EQ-26`, `#EQ-36` | Torus Dirac modes and contour rotation |
-| 3D | [`T001-177`](../tasks/T001-177.yaml) | `Ai:2020ptm#CLAIM-06` | Which observables mix Bloch angles |
+| From | Task | Claim IDs | Narrowed target | What remains |
+| :--- | :--- | :--- | :--- | :--- |
+| 3E | [`T001-160`](../tasks/T001-160.yaml) | `Ai:2020ptm#EQ-20` | 't Hooft symbols and pointwise duality | Parity map between the two fields |
+| 3E | [`T001-161`](../tasks/T001-161.yaml) | `Ai:2020ptm#EQ-20`, `#EQ-22` | Charge and zero-mode norm integrals | Several centres, finite volume |
+| 3E | [`T001-162`](../tasks/T001-162.yaml) | `Ai:2020ptm#EQ-22`, `Ai:2024cnp#EQ-03` | Zero-mode equation and leading mass singularity | Continuum resolvent |
+| 3A | [`T001-163`](../tasks/T001-163.yaml) | `Ai:2024cnp#EQ-03`–`#EQ-05`, `#CLAIM-02`, `Ai:2020ptm#EQ-01` | Finite block model of the dilute-gas propagator | Splitting as a function of separation |
+| 3A | [`T001-164`](../tasks/T001-164.yaml) | `Ai:2022htq#EQ-01`, `Ai:2020ptm#EQ-08`, `Ai:2024cnp#EQ-14` | Convolution law from 2D U(1) lattice gauge theory | Size dependence of the convolution error, Wilson weight for all sizes, derivation from link integrals: `T001-190` |
+| 3A / 3B | [`T001-165`](../tasks/T001-165.yaml) | `Ai:2024cnp#EQ-01`, `#EQ-02`, `#EQ-13`, `Ai:2020ptm#EQ-14`, `#EQ-15`, `#EQ-17` | Window observables and limit orders in that model | Other regulators: `T001-182`; conditional weights: `T001-184`; two angles: `T001-185`; Wilson limits: `T001-190` |
+| 3B | [`T001-166`](../tasks/T001-166.yaml) | `Ai:2022htq#CLAIM-01`, `#EQ-07`, `#CLAIM-02` | Boundary data, large T and the vertex phase | Derivation of the vertex insertion and choice of cut index: `T001-191` |
+| 3B | [`T001-167`](../tasks/T001-167.yaml) | `Ai:2024cnp#CLAIM-04`, `#CLAIM-05` | Endpoint data vs flux through timelike sides | Non-Abelian case |
+| 3B / 3C | [`T001-168`](../tasks/T001-168.yaml) | `Ai:2024cnp#EQ-16`, `#EQ-17`, `Ai:2024vfa#EQ-15`, `#EQ-16` | Smeared Gauss generator with surface term | Torus-compatible fields with nonperiodic generators: `T001-187` |
+| 3C | [`T001-169`](../tasks/T001-169.yaml) | `Ai:2024vfa#CLAIM-03` | Classical preservation of the Gauss constraint | Hermitian torus example and the quantum constraint: `T001-187` |
+| 3B | [`T001-170`](../tasks/T001-170.yaml) | `Ai:2024cnp#EQ-18`, `#EQ-19` | Haar-averaged projector for compact groups | Transfer operators of infinite rank |
+| 3C | [`T001-171`](../tasks/T001-171.yaml) | `Ai:2024vfa#EQ-07`, `#DEF-03`–`#DEF-05` | Topological density as a divergence, box integral | Integrality for general non-Abelian transition functions (candidate below) |
+| 3C | [`T001-172`](../tasks/T001-172.yaml) | `Ai:2024vfa#CLAIM-01`, `#EQ-07` | Constant and twisted fluxes on T⁴ | Link to the density integral of `T001-171` |
+| 3C / 3D | [`T001-173`](../tasks/T001-173.yaml) | `Ai:2024vfa#EQ-08`, `#EQ-10`, `#EQ-12`, `#EQ-14`, `Ai:2020ptm#DEF-06` | First variation of Chern–Simons and rephasing | Nonperiodic transformations: `T001-187` |
+| 3D | [`T001-174`](../tasks/T001-174.yaml) | `Ai:2020ptm#EQ-33`, `#EQ-34`, `#CLAIM-07` | 1D rephasing with operator domains | Different angle sums with a nonconstant potential: `T001-186` |
+| 3C | [`T001-175`](../tasks/T001-175.yaml) | `Ai:2024vfa#ASSUMP-06`–`#ASSUMP-09`, `#EQ-09`, `#EQ-11` | Gauge-slice inner product and δ normalization | Nontrivial bundles, Faddeev–Popov determinant |
+| 3D | [`T001-176`](../tasks/T001-176.yaml) | `Ai:2020ptm#EQ-21`, `#EQ-23`, `#EQ-25`, `#EQ-26`, `#EQ-36` | Torus Dirac modes and contour rotation | Review `R-F001-176`; an $L^2$ operator with domain |
+| 3D | [`T001-177`](../tasks/T001-177.yaml) | `Ai:2020ptm#CLAIM-06` | Which observables mix Bloch angles | A physical evolution that changes the angle |
 
 **Not promoted** (no narrowed target chosen): the collective-coordinate weight `Ai:2020ptm#DEF-01`, the semiclassical WKB prefactor behind `#EQ-32`, determinants and the nonzero spectrum in instanton backgrounds, continuum path-integral measures, QCD-to-chiral-EFT matching, the kinetic term, and the one-loop neutron EDM conclusion. Items of 3A–3D that already have finite-model coverage from earlier waves were not seeded again.
+
+---
+
+<a id="wave-18"></a>
+
+## Wave 18 — Questions That Bear on a Verdict (`T001-178`–`T001-193`)
+
+Seeded on 2026-12-28 from the [audit of Waves 16 and 17](../reports/formalization-audit-T001-153-177.md). Earlier waves mostly tested consequences of the papers' arguments. This wave extracts the arguments themselves and tests their premises. The audit lists, for each question, which result would favour the papers and which would count against them.
+
+### 18A. Extract the missing arguments (first)
+
+The registry covers none of `cpconservation.tex` L207–319 and L690–1201, `reply_to_recents.tex` L168–379, and `torus.tex` L653–702 and L884–1016.
+
+| Task | Claim IDs | Question | Depends on |
+| :--- | :--- | :--- | :--- |
+| [`T001-178`](../tasks/T001-178.yaml) | new items | Extract the arguments on topological quantization, the contour and finite spacetimes | — |
+| [`T001-179`](../tasks/T001-179.yaml) | new items | Extract the arguments on changes of the transition function, Minkowski space and the appendix | — |
+| [`T001-180`](../tasks/T001-180.yaml) | new items | Extract the reply sections on factorization, the partition function and boundary data | — |
+| [`T001-181`](../tasks/T001-181.yaml) | new items | Extract the effective-theory and objections sections | — |
+
+### 18B. Order of limits and boundary data
+
+| Task | Claim IDs | Question | Depends on |
+| :--- | :--- | :--- | :--- |
+| [`T001-182`](../tasks/T001-182.yaml) | `Ai:2024cnp#EQ-01`, `#EQ-13`, `Ai:2020ptm#EQ-04`, `#EQ-14` | Window observables for general charge regulators, including widths that grow with the volume | `T001-165`, `T001-28` |
+| [`T001-183`](../tasks/T001-183.yaml) | `Ai:2024cnp#EQ-01`, `#EQ-02`, `#EQ-07`, `#CLAIM-03` | Fixed-charge and regulated expectations for a general free-energy density | `T001-102` |
+| [`T001-184`](../tasks/T001-184.yaml) | `Ai:2024cnp#EQ-08`, `#EQ-10`, `#EQ-13`, `#ASSUMP-04`, `#ASSUMP-05`, `Ai:2020ptm#EQ-14`, `#EQ-15` | Conditional weights of the window charge given the interface holonomy | `T001-165` |
+| [`T001-185`](../tasks/T001-185.yaml) | `Ai:2024cnp#DEF-02`, `#DEF-03`, `#CLAIM-03`, `Ai:2020ptm#EQ-18`, `#LIMIT-06` | Different angles inside and outside a region, and growing regions | `T001-165`, `T001-103` |
+| [`T001-188`](../tasks/T001-188.yaml) | `Ai:2024cnp#EQ-01`, `#EQ-02`, `Ai:2020ptm#CLAIM-01` | Weight of bounded charge, and exchange of the sector sum with a limit | `T001-178`, `T001-180`, `T001-164` |
+| [`T001-189`](../tasks/T001-189.yaml) | `Ai:2024cnp#EQ-01`, `#EQ-02` | Connected integration cycles and the order of limits in finite dimensions | `T001-178` |
+| [`T001-190`](../tasks/T001-190.yaml) | `Ai:2020ptm#EQ-08`, `#EQ-14`, `Ai:2024cnp#EQ-02`, `#EQ-14` | Wilson weight from link integrals, and the size dependence of the convolution law | `T001-164`, `T001-165` |
+| [`T001-191`](../tasks/T001-191.yaml) | `Ai:2022htq#EQ-07`, `#CLAIM-02`, `Ai:2024cnp#EQ-07` | Vertex phase from zero-mode counting, with different cut indices | `T001-166`, `T001-163` |
+| [`T001-192`](../tasks/T001-192.yaml) | `Ai:2024cnp#EQ-01`, `#EQ-13`, `#LIMIT-04`, `#LIMIT-06` | Boundary data and a local angle term in $d$-dimensional lattice models | `T001-184` |
+
+### 18C. Canonical quantization
+
+| Task | Claim IDs | Question | Depends on |
+| :--- | :--- | :--- | :--- |
+| [`T001-186`](../tasks/T001-186.yaml) | `Ai:2024vfa#CLAIM-02`, `#EQ-12`, `#EQ-13`, `#EQ-14`, `#LIMIT-04` | Invariant states and spectra in U(1) models with variable transition phase | `T001-179`, `T001-174` |
+| [`T001-187`](../tasks/T001-187.yaml) | `Ai:2024vfa#EQ-12`, `#EQ-14`, `#EQ-16`, `#CLAIM-03`, `#LIMIT-05` | Boundary-changing constraints and the Hamiltonian for SU(2) fields on a box | `T001-186`, `T001-173`, `T001-169` |
+
+### 18D. Maintenance
+
+| Task | Claim IDs | Question | Depends on |
+| :--- | :--- | :--- | :--- |
+| [`T001-193`](../tasks/T001-193.yaml) | registry | Correct notes and links that no longer match the Lean statements | — |
+
+**Suggested order:** `T001-178`–`T001-180`, then `T001-186`, `T001-184`, `T001-182` and `T001-183`. `T001-187` and `T001-192` are the hardest and may need to be split.
+
+### Proposed anomalies (awaiting approval)
+
+- [`ANOM-001-19`](../anomalies/ANOM-001-19.yaml): sign errors in the reply's fixed-sector limit, volume-first correlator and alternating sum (`reply_to_recents.tex` L203–305).
+- [`ANOM-001-20`](../anomalies/ANOM-001-20.yaml): the factor $(-1)^{N_f}$ per instanton needs a stated fermion regulator.
+
+Neither changes the volume-first limit of the correlator in `cpconservation.tex` L551–552. No follow-up task was seeded for them, since `admin approve-anomaly` creates one.
+
+### Audit candidates not seeded (2026-12-28)
+
+- **Winding of general maps:** integrality of the winding integral for every smooth periodic or boundary-constant map to $SU(2)$, and of the four-torus charge for general transition functions (`Ai:2024vfa#CLAIM-01`, gap from `T001-159` / `T001-171`). Both sides of the dispute accept it.
+- **Gauge step at `torus.tex` L671:** a possible derivation gap. Decide whether to file an anomaly after `T001-179`, `T001-186` and `T001-187`.
+- **Massive-correlator susceptibility:** `cpconservation.tex` L1121–1135 agrees with a constant subvolume susceptibility only for $m_K\to0$, and its printed cutoff has an inverted exponent. Revisit after `T001-181`.
+- The four candidates of 2026-12-24 above remain open.
 
 ---
 
 ## Tier 3 — Deferred / Continuum QFT & Path-Integral Prose
 
 These extracted items belong to infinite-dimensional continuum QFT, 4D path integrals, or non-Abelian principal-bundle geometry and are **not** direct Lean 4 formalization targets unless narrowed to a specific finite-dimensional counterexample (as done in `T001-29`):
+
+*(Wave 17 added finite-model or classical coverage for many items below, and Wave 18 adds more. An item stays here for its continuum statement; `claims.yaml` holds its status.)*
 
 ### 3A. Dilute Instanton Gas & Fermion Propagator Expansions (`Ai:2024cnp`)
 - `Ai:2024cnp#DEF-01` — Instanton/anti-instanton count constraint $n - \bar n = \Delta n$.
@@ -564,6 +646,6 @@ These extracted items belong to infinite-dimensional continuum QFT, 4D path inte
 
 ## Unformalized Assumptions & Validity Limits (Reference)
 
-Across the five papers (checked 2026-12-26), **19 `ASSUMP-*`** (`Ai:2020ptm`: 5, `Ai:2022htq`: 1, `Ai:2024cnp`: 5, `Ai:2024vfa`: 6, `Ai:2025quf`: 2) and **17 `LIMIT-*`** (`Ai:2020ptm`: 3, `Ai:2022htq`: 3, `Ai:2024cnp`: 6, `Ai:2024vfa`: 3, `Ai:2025quf`: 2) entries remain `extracted` without Lean references. Under LeanHEP's protocol (`AGENTS.md` §1.6), assumptions and validity limits are never proved as standalone theorems; instead, they are promoted to `encoded_as_hypothesis` as they are incorporated into `structure` fields or theorem hypotheses in future Tier 1 / Tier 2 tasks.
+Across the five papers (checked 2026-12-28), **15 `ASSUMP-*`** (`Ai:2020ptm`: 5, `Ai:2022htq`: 1, `Ai:2024cnp`: 5, `Ai:2024vfa`: 2, `Ai:2025quf`: 2) and **17 `LIMIT-*`** (`Ai:2020ptm`: 3, `Ai:2022htq`: 3, `Ai:2024cnp`: 6, `Ai:2024vfa`: 3, `Ai:2025quf`: 2) entries remain `extracted` without Lean references. Under LeanHEP's protocol (`AGENTS.md` §1.6), assumptions and validity limits are never proved as standalone theorems; instead, they are promoted to `encoded_as_hypothesis` as they are incorporated into `structure` fields or theorem hypotheses in future Tier 1 / Tier 2 tasks.
 
-Additionally, **16 `extracted` entries** (3 `ASSUMP-*`, 7 `LIMIT-*`, and 6 `EQ`/`DEF`/`CLAIM` entries across `Ai:2020ptm`, `Ai:2024cnp`, and `Ai:2024vfa`) already carry `lean_refs` and need status reassessment (`encoded_as_hypothesis`, `defined`, or `partially_proved`) — see [`reports/formalization-audit-T001-146-152.md`](../reports/formalization-audit-T001-146-152.md).
+Four definitions are also `extracted`: `Ai:2020ptm#DEF-01` and `Ai:2024cnp#DEF-01` without Lean references, and `Ai:2024cnp#DEF-02` and `#DEF-03` with links to a rotor analogue only (`T001-153`). These counts will grow when `T001-178`–`T001-181` extract the missing sections.

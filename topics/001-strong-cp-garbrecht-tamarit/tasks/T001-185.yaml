@@ -1,0 +1,14 @@
+id: T001-185
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Evaluate window observables when the angle takes different values inside and outside a region, including growing regions (Ai:2024cnp#DEF-02, #DEF-03, #CLAIM-03, Ai:2020ptm#EQ-18, #LIMIT-06)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-165
+  - T001-103
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_185.lean
+instructions: Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. reply_to_recents.tex L71-93; cpconservation.tex L1000-1030; CPlimits.tex L2120-2232. In the lattice model of T001-165 and in the dilute-gas model of T001-103, give the exterior the angle g_out and a region R the angle g_in. (1) Compute expectations inside R at fixed total charge as the exterior grows, then with the sector sum taken first, then with the volume taken first at a fixed cutoff. (2) State for which pairs (g_in, g_out) each result depends on g_in, on g_out, or on the difference. (3) Let R grow after the exterior limit and compare with one uniform angle. (4) Compute the derivative of the mean charge density in R with respect to g_in and compare it with the local and the global susceptibility in each order. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses.

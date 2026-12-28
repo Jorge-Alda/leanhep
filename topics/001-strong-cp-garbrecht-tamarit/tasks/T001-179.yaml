@@ -1,0 +1,12 @@
+id: T001-179
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Extract the argument on changes of the transition function, its Minkowski version and the path-integral appendix of Ai:2024vfa"
+track: literature
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024vfa/claims.yaml
+instructions: "Source: torus.tex L653-745 and L884-1016. The registry has no item in L653-702 (labels inv:Psi:g.f., g.t.:Psi:prime, eq:Psi_prime_gi, eq:conclusion, eq:Ztorusfinal) or in the appendix, and one definition in L703-745. Record separately: which transformations are admitted, on which configurations they act, what is imposed on the wave functional and in which basis, the connectedness statement, and the resulting phase and partition function. Run `./leanhep-cli lit sync --topic 001` first. Record each statement with exact 1-based line numbers through `./leanhep-cli lit record`, as claim, equation, assumption or validity limit. Quote what the text asserts and what it assumes, without judging it. Where the text says that something follows, record the premises and the conclusion as separate items. Do not duplicate items that exist; cite them in the notes instead. Verify with `./leanhep-cli lit verify --topic 001 --require-source`. No Lean changes."

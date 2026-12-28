@@ -1,0 +1,13 @@
+id: T001-189
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Determine what a connected integration cycle implies for the order of sector sums and volume limits in finite-dimensional integrals (Ai:2024cnp#EQ-01, #EQ-02)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-178
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_189.lean
+instructions: Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. cpconservation.tex L246-271. The source describes one cycle per sector, joined through configurations of infinite action. Study integrals over a real line or R^d of exp(-V S(x)) times a phase, with infinitely many minima, and integrals over a disjoint union of copies. (1) Decompose the integral into contributions of single minima when they are separated by finite barriers and when the barriers tend to infinity. (2) Decide whether joining the pieces at infinity restricts the order in which the sum over pieces and a limit in V are taken, for absolutely integrable and for conditionally convergent integrands. (3) Compare the connected and the disjoint case at finite V and in the limit. (4) State which hypothesis on the integrand, if any, selects one order. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses.
