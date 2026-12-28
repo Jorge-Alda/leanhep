@@ -1,0 +1,24 @@
+review_task_id: R001-178
+reviewed_task_id: T001-178
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "At fixed 0<v≤π/2 the tilted exponential has damping exp(−Ht sin v) and phase exp(−iHt cos v). The time limit precedes v↓0. For a self-adjoint semibounded operator shifted by its lowest spectral energy, the inner limit is a matrix element of the lowest eigenspace projector; this can vanish when there is no overlap or eigenstate there. An unshifted scalar amplitude retains its common energy factor. At finite time the later endpoint contributes the conjugate of P₂ and the earlier endpoint contributes P₁. Thus P₂=i and P₁=1 give −i. Both source products occur with a minus sign inside the exponent i∫(L−s̄y−zs). Integrating all boundary values on a subdomain and a closed-domain trace with β=1/T are other, separately specified prescriptions. Pure-gauge asymptotics apply to the stated minima on an infinite domain; maps from S³ with π₃(G)=ℤ label their homotopy classes. Neither the quadratic term (which needs g≠0) nor boundedness below alone proves those asymptotics or the separation and convergence properties of the proposed contours. Absence of one finite radius valid for a whole family at fixed n does not assert that every member has unbounded support. Finite-action separation and convergence after subtraction within each family supply no summable majorant across n. At fixed n, n/V→0. For a_n(V)=1 when n=floor(V) and zero otherwise, taking V→∞ termwise and then summing gives zero; reversing the order gives one. At fixed boundary data q∈δ+ℤ: for δ=1/3, q=1/3 and 4/3 are allowed but q=0 is not. Differences remain integral. Freely varying boundary data allow enclosed charge to change. Assertions about characters of disconnected transformations require the specified compact domain, admissible transformations and single-valuedness convention."
+stage1_sha256: 6ee1f170ad30877b39038f2309dc40070fe5860a0f3bc96ebec813033b3bf05c
+stage1_locked_at: "2026-12-28T17:58:28Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-28T17:58:30Z"
+edge_cases_tested: Compared all 64 entries with 35 pinned source spans and verified the stored excerpt hashes and condition links. For EQ-20, E=2 and ϑ=π/6 give exp(−t−i√3t). A positive common energy therefore damps the unnormalized amplitude. EQ-23 with later endpoint Ψ₂=i and earlier endpoint Ψ₁=1 gives −i and retains both source minus signs. At boundary offset 1/3 the allowed windings include 1/3 and 4/3. At unit fixed winding the numerical grid gives 1/10 through 1/13 for volumes 10 through 13, with positive denominators. Its tail-spread flag reflects monotone decay. Concentrating a unit weight on n=V gives zero after taking volume first at fixed integer n and one after summing first. This tests the interchange of limits as a mathematical example. CLAIM-13 attributes the inference from a lower bound to the paper, and CLAIM-17 records the prescribed subtractions for convergence within one sector. The three finite-domain alternatives retain their distinct endpoint, boundary integration and thermal trace requirements.
+summary: Certified the source extraction in cpconservation.tex lines 207–319. All 64 additions retain extracted status. The entries preserve the rotated-time prescription, the boundary condition at infinite-volume minima, the order of the sector and volume limits, and the three finite-spacetime alternatives.
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-28T18:01:01Z"

@@ -1,0 +1,29 @@
+{
+  "id": "20261228T180101Z_arossia94_R001-178_0409a6",
+  "task_id": "R001-178",
+  "reviewed_task_id": "T001-178",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-178] Certified the source extraction in cpconservation.tex lines 207–319. All 64 additions retain extracted status. The entries preserve the rotated-time prescription, the boundary condition at infinite-volume minima, the order of the sector and volume limits, and the three finite-spacetime alternatives.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-178.yaml"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 948,
+  "created_at": "2026-12-28T18:01:01Z",
+  "prose_check": {
+    "status": "not_required"
+  }
+}
