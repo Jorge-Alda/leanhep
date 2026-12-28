@@ -1,0 +1,47 @@
+review_task_id: R-F001-171
+reviewed_task_id: F001-171
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  With ε₀₁₂₃ = 1 and a continuous cyclic complex-linear functional τ, Thm_45–51 give div K(γ) = (M/2 + 3γT)/(4π²) for C² components, and Q(c,s,κ) = cs(4M + 8κT) algebraically. M and T are the alternating τ contractions of ∂A ∂A and ∂A A A. Thus c = 1/(16π²), s = 1/2 and κ = −i match γ = −i/3. Dropping the half doubles Q. Reversing κ at fixed K adds iT/(2π²), nonzero in the 2×2 example T = 4i. The component expansion assumes the trace pairing and commutator relations.
+
+  On a ≤ b the integral equals the sum of (−1)^l times upper minus lower three-dimensional functionals. Matching tangential components on the first three face pairs leaves lower minus upper at l = 3. The last transition gives a positive cubic integral divided by 24π² under the stated C² unit gluing and either strict widths with constant boundary data or the separate opposite-face equalities on the upper field and transition. Explicit unit-box fields realize each integer.
+
+  Fn_26 imposes the lower tangential values U⁻¹ P_upper U + i U⁻¹ ∂U for every face and every transverse point. Fn_27 adds the normal conjugation equation. Struct_1 assumes Fn_27, differentiability of every U and pointwise units. Thm_67 derives U A_lower = A_upper U for the normal component from these data. Tangential gluing alone leaves that component free. Neither Ring.inverse nor fderiv by itself guarantees its classical preconditions.
+
+  For C² fields and C² unit transitions in a complete normed complex algebra, Fn_26 gives the negative alternating sum of cubic integrals plus the mixed correction in Thm_93. Constant nonzero scalar compatibility of the two ordered products additionally gives Thm_95, with an ordered-pair sum of Fn_43 integrals divided by 8π². The cancellation is pairwise. Determinant one implies z^N = 1 for distinct faces, vacuous at N = 0. For the scalar integer example all cubic terms vanish and the integral is mn, including either sign and zero. These results imply no general integrality for arbitrary τ or degenerate boxes.
+stage1_sha256: 7b9125f7089e712411d3abcf380a727e401dfef64e99a9f9730b79e164570911
+stage1_locked_at: "2026-12-28T01:08:42Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-28T01:08:44Z"
+edge_cases_tested: "The raw face equations and strict corner-product identity accept the earlier zero transition. For S = [[0,1],[-1,0]] and X = diag(1,−1), the cosine field has normal values X and −X at transverse coordinate zero, with S X = (−X) S ≠ X S. The scalar normal equations hold for all integer pairs, including (0,0). The CLI grid found no zeros of w^N at the sampled rational angles for N from 1 through 12. I checked the half-dual, the lower-minus-upper temporal sign and the ordered edge sum. EQ-07 retains partial status."
+summary: |-
+  I verified the repair to Ai:2024vfa#DEF-03 against torus.tex lines 192–196. GaugeFaceGluedAll requires differentiable, pointwise-invertible transitions and all four component equations. With the tangential equations and those transition hypotheses fixed, I proved that full matching is equivalent to U A_lower = A_upper U on each normal component.
+
+  On the unit box, no transition family gives full gauge matching for the earlier polynomial field. For the cosine product field, a constant determinant-one matrix gives full matching even though the normal values differ at transverse coordinate zero on each face pair. The scalar constant-curvature family satisfies full matching for every pair of integer fluxes. The definition imposes no corner cocycle equation.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_171.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_171.full_iff_intertwines
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_171.singular_regression
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_171.turn_det
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_171.turn_anticommutes
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_171.wave_face
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_171.wave_intertwines
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_171.wave_glued
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_171.wave_noncommuting
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_171.scalar_glued
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+  - gpt-6-2-astra
+created_at: "2026-12-28T01:34:39Z"
