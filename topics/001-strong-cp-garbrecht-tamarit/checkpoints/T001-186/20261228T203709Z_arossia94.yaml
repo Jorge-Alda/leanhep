@@ -1,0 +1,46 @@
+task_id: T001-186
+topic: 001-strong-cp-garbrecht-tamarit
+created_at: "2026-12-28T20:37:09Z"
+signature:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+summary: Classified the orbits of continuous interval potentials and of pairs with a variable transition phase for unrestricted, integer-turn and zero endpoint differences. A normalized section identifies equivariant functions on pairs with stabilizer-equivariant functions and extends stabilizer cocycles. Continuous real characters realize every winding phase; strict translation invariance and rephasing give explicit restrictions. Smooth twisted plane waves have energies (n+φ/(2π)−b)²/2. For the separate maximal diagonal model on ℓ²(ℤ), the point spectrum is exactly the range of its energy sequence.
+completed_declarations:
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.representative_continuous"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.shift_iff"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.related_iff"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.pairRelated_iff"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.winding_iff"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.unrestricted_orbits"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.winding_orbits"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.zero_orbits"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.OrbitRestriction.step_fixes"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.OrbitRestriction.transport_identity"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.OrbitRestriction.isSliceCocycle_restrict"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.OrbitRestriction.stabilizerStep_mul"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.OrbitRestriction.isCocycle_extend"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.OrbitRestriction.restrict_extendCocycle"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.TranslationPhase.phase_continuous"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.TranslationPhase.phase_translate"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.TranslationPhase.full_turn_surjective"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.TranslationPhase.full_turn_eq_one_iff"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.TranslationPhase.full_turn_periodic_iff"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.TranslationPhase.invariant_under_all_translations_iff"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.TranslationPhase.rephase"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.TranslationPhase.rephase_same_multiplier_iff"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.ShiftedModes.mode_hasDerivAt"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.ShiftedModes.shiftedMomentum_mode_mul"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.ShiftedModes.shiftedMomentum_mode"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.ShiftedModes.hamiltonian_mode"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.ShiftedModes.mode_add"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.ShiftedModes.mode_twist_iff"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.DiagonalEnergy.isDiagonalEigenvalue_iff"
+  - "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean:LeanHEP.Topics.StrongCP.Extensions.T001_186.DiagonalEnergy.quadratic_pointSpectrum"
+remaining_subgoals:
+  - Identify the physical Hilbert spaces, domains, and spectra for the potential-only and pair actions under the different invariance hypotheses. Transfer the diagonal model to the relevant differential realization and distinguish full, point, and generalized spectra.
+  - Finish the premise-by-premise comparison with T001-179, including the boundary-changing transformations, Hermiticity, orbit representatives, and normalizability.
+failed_approaches:
+  - The differential equation on plane waves and the separate diagonal point-spectrum theorem do not identify the spectrum of a Hilbert-space realization without a domain and a unitary identification.
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_186.lean

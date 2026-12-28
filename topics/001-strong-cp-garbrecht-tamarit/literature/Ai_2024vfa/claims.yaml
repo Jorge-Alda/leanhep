@@ -430,12 +430,24 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_121.unitaryDet_nontrivial_on_component
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_121.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_121.integer_image_continuous_phase
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.pairRelated_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.unrestricted_orbits
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.winding_orbits
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.zero_orbits
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.TranslationPhase.full_turn_surjective
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.TranslationPhase.invariant_under_all_translations_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:50:29Z"
-    notes: "T001-114 shows the determinant on the identity component of U(2) takes every circle value. Under a surjective additive winding map n to the integers, the phase characters trivial on ker n are exactly z^n for a unique circle value z. They give the T001-38 multiplier exp(i n θ) for θ = arg z. Given W(gx) = W(x) + n(g), removing exp(i θ W) converts this transformation law to invariance. A continuous winding into discrete integers vanishes on the identity component, so the component alone cannot detect these characters. For n ≥ 2 the complex matrix groups SU(n) and U(n) are path connected. The determinant already takes the value −1 on the identity component of U(n). Given a continuous homomorphism to discrete integers with a nonzero value, T001-121 constructs a nontrivial continuous circle character that is trivial on the identity component. These are statements about the specified groups. The paper’s field-theory gauge group and its admissible paths would require a separate construction. T001-124 treats full products with the product topology. Continuous characters of U(n) products for n ≥ 2 and of discrete S₃ products have unique finitely supported integer exponents and Boolean sign choices respectively. For infinite domains, a nontrivial character of the factor gives a discontinuous product character trivial on every single site. The converse to commutator density as a sufficient condition fails for a Hausdorff abelian sign group. The discrete equivalence is unconditional. The compact and locally compact reductions explicitly use point separation for Hausdorff locally compact abelian groups. See reports/T001-124.md. The hypothesis status covers the winding model. T001-114 assumes an additive winding map and, in factor_iff, surjectivity. Triviality on its kernel is equivalent to factorization as z^n. Given a continuous additive map to ℤ with a nonzero value, T001-121 constructs a nontrivial continuous character trivial on the identity component. This construction does not impose that invariance on arbitrary characters or derive it for the field-theory wave functional."
+    notes: "T001-114 shows the determinant on the identity component of U(2) takes every circle value. Under a surjective additive winding map n to the integers, the phase characters trivial on ker n are exactly z^n for a unique circle value z. They give the T001-38 multiplier exp(i n θ) for θ = arg z. Given W(gx) = W(x) + n(g), removing exp(i θ W) converts this transformation law to invariance. A continuous winding into discrete integers vanishes on the identity component, so the component alone cannot detect these characters. For n ≥ 2 the complex matrix groups SU(n) and U(n) are path connected. The determinant already takes the value −1 on the identity component of U(n). Given a continuous homomorphism to discrete integers with a nonzero value, T001-121 constructs a nontrivial continuous circle character that is trivial on the identity component. These are statements about the specified groups. The paper’s field-theory gauge group and its admissible paths would require a separate construction. T001-124 treats full products with the product topology. Continuous characters of U(n) products for n ≥ 2 and of discrete S₃ products have unique finitely supported integer exponents and Boolean sign choices respectively. For infinite domains, a nontrivial character of the factor gives a discontinuous product character trivial on every single site. The converse to commutator density as a sufficient condition fails for a Hausdorff abelian sign group. The discrete equivalence is unconditional. The compact and locally compact reductions explicitly use point separation for Hausdorff locally compact abelian groups. See reports/T001-124.md. The hypothesis status covers the winding model. T001-114 assumes an additive winding map and, in factor_iff, surjectivity. Triviality on its kernel is equivalent to factorization as z^n. Given a continuous additive map to ℤ with a nonzero value, T001-121 constructs a nontrivial continuous character trivial on the identity component. This construction does not impose that invariance on arbitrary characters or derive it for the field-theory wave functional. T001-186 classifies continuous interval potentials and potential-phase pairs under derivative shifts. For all endpoint differences the potentials form one orbit and the pairs are classified by the phase times the exponential of the integrated potential. Restricting the difference to integer turns or to zero preserves the endpoint phase and respectively the exponential of the integral or the integral itself. Continuous real characters attain every winding phase; strict invariance under all translations forces the character parameter to vanish."
   - id: "Ai:2024vfa#LIMIT-05"
     kind: validity_limit
     title: Boundary condition on the Gauss generator
@@ -1194,6 +1206,22 @@ items:
         declaration: LeanHEP.Topics.StrongCP.RotorBand.flat_band
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_84.lean
         declaration: LeanHEP.Topics.StrongCP.RotorBand.ring_vs_line
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.OrbitRestriction.transport_identity
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.OrbitRestriction.restrictionEquiv
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.OrbitRestriction.isCocycle_extend
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.OrbitRestriction.restrict_extendCocycle
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.OrbitRestriction.cocycleClassEquiv
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.slice_pairing
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CellNormalization.memLp_iff_ae_zero_of_periodic_norm
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.QuadraticPhase.hamiltonian_equivariant_iff
     notes: >-
       T001-66 computes the boundary term for −d²/dx² on [0,L] with L > 0. Full Bloch
       domains are mutually symmetric iff their phases agree, since cubic interpolation realizes
@@ -1231,6 +1259,8 @@ items:
       1D L²(0,L), two-unitary, and ℓ²(ℤ) theorems and counterexamples under their explicit domain
       and connectedness hypotheses; the 4D gauge slice, ASSUMP-06/07, and partial integration on 𝒜
       remain outside.
+      T001-186 assumes a group-valued cocycle on a product with transitive second factor. A normalized choice of orbit representatives gives a bijection of equivariant functions with those on the stabilizer slice. Every stabilizer cocycle extends set-theoretically. Deducing a common phase from Hermiticity is a separate premise.
+      In the interval model the normalized section also gives an equivalence of cocycles modulo rephasing. The common character cancels from the mixed density on each representative. A fixed differential expression can fail to preserve a sector defined by a position-dependent cocycle, even when that cocycle is smooth.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1290,6 +1320,38 @@ items:
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.conj_momentum
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.conj_kinetic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.TranslationPhase.rephase
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.TranslationPhase.rephase_same_multiplier_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.ShiftedModes.hamiltonian_mode
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.ShiftedModes.mode_twist_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.DiagonalEnergy.quadratic_pointSpectrum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.scalar_spectrum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.pair_mode_energy
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CircleRealization.spectrum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.IntervalRealization.graph_domain
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.IntervalRealization.graph_smooth_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.IntervalRealization.spectrum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.equal_ladders_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.LineRealization.spectrum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.LineRealization.eigenvector_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.winding_pair_spectrum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.zero_pair_spectrum
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1312,6 +1374,8 @@ items:
       κ − c. Taking c = κ also removes the shift from the square with a smooth multiplication
       potential. This is a one-dimensional realization of the operator identities.
       T001-173 conjugates finitely many ordered directional kinetic squares and multiplication potentials. The cylinder profile is C², its coordinates are real linear, W is differentiable on the chosen lines, and the original magnetic coefficients are differentiable at the base point of each line. Multiplication by exp(i c W) intertwines gP − b with gP − (b + g c W′). For the real component functional with the negative cubic sign, the shift is the magnetic pairing at A + t a in each direction. This specialization uses trace-normalized generators obeying the stated commutator relation and C¹ fields and directions with periodic or fixed boundary data.
+      For the real character with momentum k in T001-186, multiplication by exp(−iba) replaces k by k−b. It preserves the full-turn multiplier exactly for integral b. The shifted differential expression gives energy (k−b)²/2 on this smooth mode. A twist exp(iφ) requires k=n+φ/(2π) for an integer n. Separately, on square-summable sequences indexed by the integers with maximal diagonal domain, the point spectrum of the diagonal entries (n+c)²/2 is their range.
+      For a fixed real translation character k and a real shift b, the one-point quotient gives the single energy (k−b)²/2. With the invariant angle and normalized Haar measure, or with a twisted Bloch interval domain, the full spectrum is the ladder (n+k−b)²/2. The maximal line realization on Lebesgue L² has spectrum [0,∞) and no eigenvalues. For integer turns and for zero endpoint difference, retaining the transition phase as a Haar spectator preserves the respective spectrum. These are one-dimensional operators on stated domains.
   - id: "Ai:2024vfa#EQ-13"
     kind: equation
     title: Vanishing gauge derivative in the diagonal basis
@@ -1344,6 +1408,10 @@ items:
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.phase_solution
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.bloch_not_constraint
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.strict_rephased_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.derivative_along_rephased_orbit
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1359,6 +1427,7 @@ items:
       In T001-50 the primed state exp(−i κ x) f has zero derivative for f(x) = exp(i κ x).
       The state exp(i (κ + 2π) x) has the same Bloch character but its primed derivative
       is nonzero. The translation law alone does not impose the derivative constraint.
+      On pairs with a common character k, the derivative along simultaneous translation of the potential and the inverse rotation of the transition phase is i(k−b) times the rephased state. Strict invariance of a state whose slice is nonzero selects k=b.
   - id: "Ai:2024vfa#EQ-14"
     kind: equation
     title: Gauge-direction constraint in the original basis
@@ -1403,6 +1472,8 @@ items:
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.constraint_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
         declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.constraint_solutions
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.rephase_lift
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1418,6 +1489,7 @@ items:
       of f′ − i κ f = 0 as complex multiples of exp(i κ x). The real line model does not
       establish vanishing for the field theory or identify its gauge directions.
       T001-173 computes the derivative of W along D_A h for C² fields and gauge parameter h as an oriented boundary integral. It is zero for periodic A and h, and also when h vanishes on all six faces. In the consistent gauge action the tangent is D_A h for a jointly C² pointwise invertible path through the identity with velocity −i h. The directional wave-functional constraint is an equivalence under rephasing for differentiable line restrictions.
+      For the interval pair action, multiplication of the lifted state by exp(−iba) sends the original character k to k−b and preserves the function of the invariant angle.
   - id: "Ai:2024vfa#EQ-15"
     kind: equation
     title: Gauss law for physical states
