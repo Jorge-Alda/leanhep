@@ -1,0 +1,25 @@
+id: R001-189
+topic: 001-strong-cp-garbrecht-tamarit
+reviews_task: T001-189
+excluded_reviewers:
+  - arossia94
+excluded_models:
+  - gpt-6-2-astra
+title: "Blind adversarial review of `T001-189` (Determine what a connected integration cycle implies for the order of sector sums and volume limits in finite-dimensional integrals (Ai:2024cnp#EQ-01, #EQ-02))"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 980
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/reviews/R001-189.yaml
+  - LeanHEP/Topics/StrongCP/Audits/R001_189.lean
+instructions: |-
+  Independent blind adversarial audit of `T001-189` (`track: extension`).
+  Excluded original author(s): @arossia94.
+  Excluded exact model(s): gpt-6-2-astra (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R001-189 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R001-189 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `LeanHEP/Topics/StrongCP/Audits/R001_189.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R001-189 --verdict <certified|fault_found> ...`.
