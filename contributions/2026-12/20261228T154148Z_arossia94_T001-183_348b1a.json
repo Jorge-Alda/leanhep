@@ -1,0 +1,24 @@
+{
+  "id": "20261228T154148Z_arossia94_T001-183_348b1a",
+  "task_id": "T001-183",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "checkpoint",
+  "status": "checkpoint",
+  "summary": "For continuous energy and insertion on the circle, every fixed Fourier sector samples the unique energy minimum as real volume grows. A fixed sharp cutoff gives the same limit when its Dirichlet kernel is nonzero there. At fixed volume, separate Fejér reconstruction of numerator and denominator samples the evaluation angle. Ordinary Fourier reconstruction also assumes absolute summability of both coefficient sequences. The checkpoint proves finite-volume error bounds, exceptional-cutoff and two-well examples, perturbation estimates and leading power-well moments. The common-scale quotient lemma scaled_local_ratio and its dependent result PowerWellPartition.centered_ratio remain open.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/checkpoints/T001-183/20261228T154148Z_arossia94.yaml",
+    "LeanHEP/Topics/StrongCP/Extensions/T001_183.lean"
+  ],
+  "metrics": {
+    "helper_declarations_proved": 113,
+    "remaining_subgoals_count": 1,
+    "documented_dead_ends": 3
+  },
+  "github_issue": 928,
+  "created_at": "2026-12-28T15:41:48Z"
+}
