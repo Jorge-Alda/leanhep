@@ -1,0 +1,26 @@
+review_task_id: R001-195
+reviewed_task_id: T001-195
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: "For arbitrary rectangular complex W of size a by b put k=b−a. With opposite off-diagonal signs and m nonzero the block determinant has phase (sm sgn m)^k exp(iαk) and strictly positive magnitude H_W(|m|), independently of the kinetic sign. An overall sign ε contributes ε^k. For common W and nonzero m,M the ratio has phase (ε1 ε2 sm sM sgn(mM))^k exp(i(α−β)k) and positive magnitude ratio. Common signs cancel at equal total dimension in the stated reference comparison. Finite products include the empty family. Reversing the relative off-diagonal sign admits the scalar block m²−s², which can vanish or change sign. For finite matrices with a>0, G†=G, G²=1, GDG=D† and GD+DG=aDGD, D is normal, I−aD is unitary, and Ĝ=G(I−aD) is a self-adjoint involution. Left and right ordered insertions satisfy an adjoint identity with reversed angle. There is a unitary decomposition into graded zero and 2/a eigenspaces and paired residual blocks. For graded differences ν,η, tr G=ν+η, tr Ĝ=ν−η, (a/2)tr(GD)=η. At tr G=0, η=−ν. The three modified determinants for nonzero mass have positive modulus and phase (sm sgn m)^ν sD^η exp(iαν). Their ratio and finite product formulas require nonzero masses. The reference comparison uses ν0=0 and equal tr G. For the unmodified insertion at nonzero mass its exceptional zeros require a nonempty 2/a eigenspace and sD·2/a+sm·m exp(iα)=0. At zero trace and positive masses the sign-reversed reference ratio at zero angle changes from sign (−1)^ν below threshold to positive above it, with a possible zero denominator at threshold. A two-dimensional example realizes ν=1,η=−1. For σ=±1 its phase is an angle shift by zero or π. Absolute scalar diagonal sums hold for complex y,V and integer d; algebra-valued series require V,m nonzero and the indicated continuity. For positive κ,V, the connected second moment per volume is 2κσ cos t and the raw second moment per volume subtracts 4κ²V sin² t. The exponential reaches exp(2κV) exactly at t=arg σ+2πk, equivalently where the normalized second moment is 2κ and the first vanishes. At a fixed cutoff with D_N(u)≠0 the normalized expression has an eventually nonzero denominator and the stated limit on the positive ray or tilted ray 0<ε<π. The sequence of explicit piecewise inner-limit values converges iff all D_N(u)≠0 under the nonzero and algebra hypotheses. Nontrivial odd order q causes zeros for q dividing 2N+1; u and −u cannot both be exceptional. The comparison of two explicit order values needs nonzero coefficients and involution and agrees exactly when exp(i(α+θ))=σ. Adjacent-weight ratios are fixed-index limits. The convolution identity is termwise; the even/odd quotient difference requires both denominators nonzero."
+stage1_sha256: 8c14bfebe81e64b3c1dd9b8376d43fd53ffe680ae48f71554e1ac821b8f4b1c7
+stage1_locked_at: "2026-12-28T22:19:10Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-28T22:19:12Z"
+edge_cases_tested: In the balanced two-dimensional matrix at a = m = 1 and zero angle, reversing the reference mass sign at M = 1, 2 and 3 gives denominators −1, 0 and 3, with numerator 3. In the scalar algebra take σ = −1, g5 = 0, h = y = m = 1, S = 0, α = θ = π and N = 0. The regular limit is −1 and the signed sum-first value is 1. Ordinary exponentiation would give 1 and −1, respectively. The cutoff is regular and its Euclidean denominator is eventually nonzero. The Dirichlet grid also gives zeros at N = 1, 4, 7 for twist exp(2πi/3).
+summary: The finite determinant signs and the regular-cutoff limit agree with their hypotheses. Two correlator docstrings identify the projector expression with an ordinary exponential for arbitrary g5. In the scalar algebra at g5 = 0 and angle π they give different values. State the projector expression for arbitrary g5 and reserve the exponential interpretation for an involution in a matrix algebra.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_195.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_195.scalar_regular_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_195.scalar_projector_versus_exponential
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-28T22:31:47Z"
