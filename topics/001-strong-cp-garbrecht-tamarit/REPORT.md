@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-28T11:27:30Z`
+- **Last Generated:** `2026-12-28T11:35:38Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -18,7 +18,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Partially Proved Claims | 98 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 17 |
-| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | `0 / 0 / 0 / 418` |
+| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `11 / 5 / 0 / 0 / 418` |
 
 ## 2. Locked Literature Sources
 
@@ -574,8 +574,24 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`T001-175`](tasks/T001-175.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_175.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_175.lean) | — |
 | [`T001-176`](tasks/T001-176.yaml) | `extension` | `deep` | ✅ Audited & Completed | [`T001_176.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_176.lean) | — |
 | [`T001-177`](tasks/T001-177.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T001_177.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_177.lean) | — |
+| [`T001-178`](tasks/T001-178.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
+| [`T001-179`](tasks/T001-179.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Ai_2024vfa/claims.yaml) | — |
 | [`T001-18`](tasks/T001-18.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`SubvolumeConvolution.lean`](../../LeanHEP/Topics/StrongCP/Claims/SubvolumeConvolution.lean) | — |
+| [`T001-180`](tasks/T001-180.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
+| [`T001-181`](tasks/T001-181.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml), [`claims.yaml`](literature/Ai_2022htq/claims.yaml) | — |
+| [`T001-182`](tasks/T001-182.yaml) | `extension` | `deep` | ⚪ Open | [`T001_182.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_182.lean) | — |
+| [`T001-183`](tasks/T001-183.yaml) | `extension` | `standard` | ⚪ Open | [`T001_183.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_183.lean) | — |
+| [`T001-184`](tasks/T001-184.yaml) | `extension` | `deep` | ⚪ Open | [`T001_184.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_184.lean) | — |
+| [`T001-185`](tasks/T001-185.yaml) | `extension` | `standard` | ⚪ Open | [`T001_185.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_185.lean) | — |
+| [`T001-186`](tasks/T001-186.yaml) | `extension` | `deep` | 🔒 Blocked (waits for `T001-179`) | [`T001_186.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_186.lean) | — |
+| [`T001-187`](tasks/T001-187.yaml) | `extension` | `deep` | 🔒 Blocked (waits for `T001-186`) | [`T001_187.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_187.lean) | — |
+| [`T001-188`](tasks/T001-188.yaml) | `extension` | `standard` | 🔒 Blocked (waits for `T001-178`, `T001-180`) | [`T001_188.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_188.lean) | — |
+| [`T001-189`](tasks/T001-189.yaml) | `extension` | `standard` | 🔒 Blocked (waits for `T001-178`) | [`T001_189.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_189.lean) | — |
 | [`T001-19`](tasks/T001-19.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
+| [`T001-190`](tasks/T001-190.yaml) | `extension` | `deep` | ⚪ Open | [`T001_190.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_190.lean) | — |
+| [`T001-191`](tasks/T001-191.yaml) | `extension` | `standard` | ⚪ Open | [`T001_191.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_191.lean) | — |
+| [`T001-192`](tasks/T001-192.yaml) | `extension` | `deep` | 🔒 Blocked (waits for `T001-184`) | [`T001_192.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_192.lean) | — |
+| [`T001-193`](tasks/T001-193.yaml) | `literature` | `micro` | ⚪ Open | [`claims.yaml`](literature/Ai_2020ptm/claims.yaml), [`claims.yaml`](literature/Ai_2024cnp/claims.yaml), [`claims.yaml`](literature/Ai_2024vfa/claims.yaml), [`claims.yaml`](literature/Ai_2022htq/claims.yaml), [`claims.yaml`](literature/Ai_2025quf/claims.yaml) | — |
 | [`T001-20`](tasks/T001-20.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
 | [`T001-21`](tasks/T001-21.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
 | [`T001-22`](tasks/T001-22.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
@@ -875,6 +891,8 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 
 | Anomaly ID | Kind | Source Task / Claims | Status | Discoverer (`Model`, `Effort`) | Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`ANOM-001-20`](anomalies/ANOM-001-20.yaml) | `missing_offset_or_regime` | `T001-109`, `Ai:2020ptm#EQ-02`, `Ai:2020ptm#EQ-06`, `Ai:2020ptm#DEF-03`, `Ai:2024cnp#EQ-06` | 💡 Proposed | @Jorge-Alda (`claude-opus-5-6`, `high`) | The factor (-1)^{N_f} per instanton needs a stated fermion regulator |
+| [`ANOM-001-19`](anomalies/ANOM-001-19.yaml) | `derivation_gap` | `T001-102`, `Ai:2024cnp#EQ-06`, `Ai:2024cnp#EQ-07` | 💡 Proposed | @Jorge-Alda (`claude-opus-5-6`, `high`) | Sign errors in the reply's fixed-sector limit, volume-first correlator and alternating sector sum |
 | [`ANOM-001-18`](anomalies/ANOM-001-18.yaml) | `derivation_gap` | `T001-114`, `Ai:2024vfa#ASSUMP-10`, `Ai:2024vfa#LIMIT-04` | 🏆 Approved → `T001-121` | @philip-soerensen-physics (`GPT-6.3-Astra`, `ultra`) | Noncommutativity alone does not force the phase in torus.tex L528 to be trivial |
 | [`ANOM-001-17`](anomalies/ANOM-001-17.yaml) | `paper_ambiguity` | `T001-90`, `Ai:2020ptm#EQ-07` | 🏆 Approved → `T001-107` | @philip-soerensen-physics (`GPT-6.3-Astra`, `max`) | Specify normalization and the sense of convergence for the periodic delta in EQ-07 |
 | [`ANOM-001-16`](anomalies/ANOM-001-16.yaml) | `missing_offset_or_regime` | `T001-90`, `Ai:2020ptm#EQ-10`, `Ai:2020ptm#EQ-04`, `Ai:2020ptm#ASSUMP-04`, `Ai:2020ptm#LIMIT-02` | 🏆 Approved → `T001-97` | @Jorge-Alda (`gemini-4-neon`, `high`) | Missing upper bound n - Delta n <= 2n in EQ-10, Minkowski Stokes-line sign flip in EQ-04, and minor index/sign typos |
