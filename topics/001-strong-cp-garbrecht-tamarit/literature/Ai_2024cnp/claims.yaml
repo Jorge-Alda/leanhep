@@ -2049,8 +2049,32 @@ items:
       F001-78 (periodic lattice, T001-78). Take m > 0, B ≥ 0 and a fixed window of W > 0 sites containing the insertion. Removing the symmetric sector cutoff first gives B locally and c = 1/(4π²m) globally for every twist outside the half-integers, including nontrivial odd-order roots of the phase exp(2πit).
       Taking volume first gives B locally and zero globally whenever the phase is outside the nontrivial odd-order roots, including at half-integer twists. Both formulas apply away from the union of the two exceptional sets.
       At a half-integer twist the sector-first local limit is B + W times the nonzero halfCoefficient(m,0), and the real part of the inner global limit tends to negative infinity with L. At a nontrivial odd-order root neither volume-first iterated limit exists for a fixed positive window. These results concern the circular lattice model.
-      T001-185 gives order-dependent results for two-angle Gaussian plaquette and dilute-gas models. In the unrestricted gas with positive activity and positive window volume, the local and exterior-limit global connected susceptibilities agree exactly when the cosines of the two angles agree. In a fixed Gaussian sector the raw total-charge second moment per volume tends to zero while the interior response tends to 1/(4π²β) for β>0. T001-183 obtains a vanishing large-volume connected global charge variance per volume at every fixed cutoff at zero angle in the positive-activity gas. At zero angle the physical-angle curvature of the fully reconstructed log partition, with the conventional minus sign and division by volume, is 2κ at each positive volume. The curvature is taken after Fejér reconstruction."
+      T001-185 gives order-dependent results for two-angle Gaussian plaquette and dilute-gas models. In the unrestricted gas with positive activity and positive window volume, the local and exterior-limit global connected susceptibilities agree exactly when the cosines of the two angles agree. In a fixed Gaussian sector the raw total-charge second moment per volume tends to zero while the interior response tends to 1/(4π²β) for β>0. T001-183 obtains a vanishing large-volume connected global charge variance per volume at every fixed cutoff at zero angle in the positive-activity gas. At zero angle the physical-angle curvature of the fully reconstructed log partition, with the conventional minus sign and division by volume, is 2κ at each positive volume. The curvature is taken after Fejér reconstruction.
+      T001-196 compares the raw and connected second moments per unit window volume in the factorized dilute gas at uniform angle θ, activity κ > 0 and fixed window volume V > 0. As the exterior volume grows, both tend to 2κ at every fixed total charge. Summing all sectors first gives 2κ cos θ − 4κ²V sin² θ for the raw moment and 2κ cos θ for the connected moment at every exterior volume. Thus either moment agrees with its fixed-sector limit precisely for θ ∈ 2πℤ. At every other angle this gas gives a counterexample to the inference at line 92 from a nonzero fixed-sector local susceptibility to order independence.
+      A nonzero multiplier at the conditioned charge cancels from the fixed-sector ratio. A character of the integer sectors shifts θ by an angle φ. An angle-dependent twist yields agreement at every θ precisely when exp(i(θ + φ(θ))) = 1 for every θ. For sector multipliers given by the Fourier coefficients of a nonzero finite positive circle measure μ, the full connected moment tends to 2κ at θ precisely when exp(−iθ) belongs to its support. Agreement at all angles is equivalent to full support. For bounded complex sector multipliers including the angular phase, and with eventually nonzero normalization, the connected moment approaches 2κ precisely when the explicit normalized finite difference of the shifted sector sums tends to zero (sectorDifferenceTest with η = 1). The corresponding raw test uses η = 0."
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_196.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_196.Gas.fixed_limits
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_196.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_196.Gas.full_values
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_196.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_196.Gas.full_raw_eq_connected_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_196.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_196.Gas.order_agreement_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_196.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_196.Gas.fixed_ratio_weight
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_196.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_196.Gas.twisted_normalized_moments
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_196.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_196.Gas.all_angles_twist_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_196.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_196.weightedNumerator_zero_ne
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_196.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_196.weighted_gas_connected_limit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_196.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_196.weighted_gas_all_angles_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_196.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_196.bounded_sectorMomentPerVolume_tendsto_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.gas_susceptibility_orders
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
