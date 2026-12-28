@@ -1,0 +1,15 @@
+id: T001-187
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Test the compatibility of boundary-changing gauge constraints with the Hamiltonian for SU(2) fields on a box (Ai:2024vfa#EQ-12, #EQ-14, #EQ-16, #CLAIM-03, #LIMIT-05)"
+track: extension
+budget_tier: deep
+estimated_tokens: 25k-50k
+status: open
+github_issue: null
+depends_on:
+  - T001-186
+  - T001-173
+  - T001-169
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+instructions: Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. torus.tex L589-702. Work with smooth SU(2) potentials on the closed unit cube and generators that need not vanish or be periodic on the boundary, on finitely many configuration lines or on polynomial functionals if needed. (1) Compute the change of the Chern-Simons functional along a path of gauge transformations from the identity to one of unit winding, with and without a compensating change of the transition functions. (2) For a real parameter s, impose on states the constraint obtained by conjugating strict gauge invariance with exp(i s W). Determine the values of s for which the constraint is preserved by the electric-energy term with and without the theta shift, for boundary-vanishing and for general generators. (3) Give a Hermitian example compatible with torus boundary conditions for each behaviour found. (4) State what remains of the state space in each case that can be computed. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses.

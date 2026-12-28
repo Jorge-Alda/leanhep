@@ -1,0 +1,14 @@
+id: T001-191
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Derive the phase of a chiral vertex from zero-mode counting in a sector model and vary the index that is cut off (Ai:2022htq#EQ-07, #CLAIM-02, Ai:2024cnp#EQ-07)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-166
+  - T001-163
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CP_proceedings_arxiv.tex L164-172; cpconservation.tex L500-553. T001-166 postulates the winding insertion and cuts the total charge. (1) Obtain the insertion from finite chiral block matrices whose index equals the sector charge and whose mass term has phase alpha, coupled to positive sector weights. (2) Compute the vertex phase for the full sum, for a cutoff on the total charge, for a cutoff on the charge left after removing the zero mode, and for summable regulators. (3) Repeat with open boundary data that are integrated without a sector decomposition. (4) Treat the limit m -> 0 at fixed volume and in both orders. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."

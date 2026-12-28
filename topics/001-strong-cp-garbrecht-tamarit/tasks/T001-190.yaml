@@ -1,0 +1,14 @@
+id: T001-190
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Derive both limit orders for the Wilson weight from link integrals and the large-volume rate of the convolution law (Ai:2020ptm#EQ-08, #EQ-14, Ai:2024cnp#EQ-02, #EQ-14)"
+track: extension
+budget_tier: deep
+estimated_tokens: 20k-40k
+status: open
+github_issue: null
+depends_on:
+  - T001-164
+  - T001-165
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_190.lean
+instructions: Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. CPlimits.tex L1751-1770 and L1940-1955; cpconservation.tex L173-182 and L640-646. T001-164 and T001-165 prove the limit orders for unwrapped Gaussian weights and define the open-boundary Wilson expectations by closed formulas. (1) Derive the torus and open-boundary partition functions and Wilson-loop expectations at fixed angle from the integral over link variables. (2) Compute the sum-first and the volume-first window expectations for a general positive even plaquette weight, and state the condition on its Fourier coefficients. (3) For the Gaussian weight, bound the ratio of the convolution of sector weights to the weight of the joined region when one or both volumes grow. (4) Do the same for the Wilson weight. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses.

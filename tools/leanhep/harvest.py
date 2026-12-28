@@ -857,6 +857,13 @@ def harvest_topic_sorrys(
         and not (load_yaml(ap, default={}) or {}).get("github_issue")
         for ap in ((topic_dir / "anomalies").glob("*.yaml") if (topic_dir / "anomalies").is_dir() else [])
     )
+    # Tasks whose last dependency has just been completed need an Issue even if nothing else was spawned.
+    has_unblocked_tasks = sync_issues and any(
+        sp.get("depends_on")
+        and not sp.get("github_issue")
+        and effective_task_status(topic_dir, sp, check_github=False)[0] == "open"
+        for _, _, sp in iter_all_tasks(topic_dir.name)
+    )
     synced_issues: list[dict[str, Any]] = []
     if sync_issues and (
         spawned_from_statements
@@ -864,6 +871,7 @@ def harvest_topic_sorrys(
         or spawned_reviews
         or spawned_fixes
         or has_unlinked_anomalies
+        or has_unblocked_tasks
     ):
         synced_issues = sync_topic_issues_to_github(topic_dir.name, dry_run=dry_run)
 

@@ -1,0 +1,16 @@
+id: T001-193
+topic: 001-strong-cp-garbrecht-tamarit
+title: Correct notes and links that no longer match the Lean statements of Waves 16 and 17
+track: literature
+budget_tier: micro
+estimated_tokens: 8k-15k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024vfa/claims.yaml
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2022htq/claims.yaml
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2025quf/claims.yaml
+instructions: "Bookkeeping only. Use the list in `reports/formalization-audit-T001-153-177.md` (section Registry corrections). For each entry, compare the note with the current Lean statement, then correct the note, add missing links, and state the scope in words. Do not change a status unless the Lean statement requires it. Do not edit Lean files; list docstring corrections in the submission summary."

@@ -52,6 +52,7 @@ When promoting an ordinary approved proposal, include `--proposal-issue NUMBER -
 On every merge to `main`, `.github/workflows/update-scoreboard.yml` automatically runs `./leanhep-cli admin harvest-sorrys --sync-issues` to:
 - Spawn one `track: proof` micro-task per `sorry` theorem from newly completed `statement` tasks.
 - Split checkpointed `proof` tasks that reduced their main theorem to **2–6 helper `sorry` lemmas** (up to depth 2) into parallel child micro-tasks (`T001-05a`, `T001-05b`, ...) and mark the parent `decomposed` until all children pass `#print axioms`.
+- Open GitHub Issues for tasks whose last `depends_on` entry has just been completed. Until then a task is `blocked`: not listed, not claimable, and without an Issue. Keep `status: open` in its YAML, since `blocked` is computed.
 
 You can also run it locally anytime:
 ```bash

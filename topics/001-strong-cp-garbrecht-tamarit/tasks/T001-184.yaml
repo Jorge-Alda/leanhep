@@ -1,0 +1,13 @@
+id: T001-184
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Find the conditional weights of the window charge given the interface holonomy under each prescription (Ai:2024cnp#EQ-08, #EQ-10, #EQ-13, #ASSUMP-04, #ASSUMP-05, Ai:2020ptm#EQ-14, #EQ-15)"
+track: extension
+budget_tier: deep
+estimated_tokens: 20k-40k
+status: open
+github_issue: null
+depends_on:
+  - T001-165
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. cpconservation.tex L585-660; CPlimits.tex L1705-1750 and L1934-2050. In the two-dimensional compact U(1) lattice model with a positive even plaquette weight, divide the plaquettes into a window and an exterior, and fix the holonomy of their common boundary. The window charge k then runs over a coset of the integers. Write the conditional weights as rho(k) exp(i g' k), with rho(k) the constrained window integral, whenever this is possible. (1) Determine g' for the unrestricted integral at angle g at finite volume. (2) Determine it at fixed total charge as the exterior grows. (3) Determine it for a cut or regulated sum over total charge with the exterior limit taken first, including vanishing leading sums. (4) Compare each g' with the phase factor that the source assigns to a subvolume before and after its exterior step. (5) Say which conclusions use two-dimensional factorization. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."

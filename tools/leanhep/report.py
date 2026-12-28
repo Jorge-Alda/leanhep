@@ -27,6 +27,7 @@ STATUS_BADGE = {
 
 TASK_BADGE = {
     "open": "⚪ Open",
+    "blocked": "🔒 Blocked",
     "claimed": "🟠 Claimed",
     "checkpointed": "🟡 Checkpointed",
     "decomposed": "🔀 Split into Sub-Tasks",
@@ -80,6 +81,7 @@ def generate_topic_report(topic_query: str) -> Path:
     tasks_info = iter_all_tasks(topic_dir.name)
     task_counts = {
         "open": 0,
+        "blocked": 0,
         "claimed": 0,
         "checkpointed": 0,
         "decomposed": 0,
@@ -132,8 +134,8 @@ def generate_topic_report(topic_query: str) -> Path:
     lines.append(f"| Proved Claims (Pending Audit) | {proved_pending_claims} |")
     lines.append(f"| Adversarially Audited / Extended Claims | {audited_claims} |")
     lines.append(
-        f"| Micro-Tasks (`Open / Pending Audit / Needs Fix / Audited`) | "
-        f"`{task_counts.get('open', 0)} / {task_counts.get('pending_review', 0)} / "
+        f"| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | "
+        f"`{task_counts.get('open', 0)} / {task_counts.get('blocked', 0)} / {task_counts.get('pending_review', 0)} / "
         f"{task_counts.get('needs_fix', 0)} / {task_counts.get('completed', 0)}` |"
     )
     lines.append("")
@@ -231,9 +233,12 @@ def generate_topic_report(topic_query: str) -> Path:
                     f"{sanitize_md_table_cell(latest_ck.get('summary', ''))} "
                     f"_(@{cksig.get('github', '?')}, `{sanitize_md_table_cell(cksig.get('model', '?'))}`)_"
                 )
+            badge = TASK_BADGE.get(st, st)
+            if meta["unmet_dependencies"]:
+                badge += " (waits for " + ", ".join(f"`{d}`" for d in meta["unmet_dependencies"]) + ")"
             lines.append(
                 f"| [`{tid}`]({tlink}) | `{spec.get('track')}` | `{spec.get('budget_tier', 'micro')}` | "
-                f"{TASK_BADGE.get(st, st)} | {tfiles} | {ck_note} |"
+                f"{badge} | {tfiles} | {ck_note} |"
             )
 
             # Also emit detailed per-task report when checkpoints exist

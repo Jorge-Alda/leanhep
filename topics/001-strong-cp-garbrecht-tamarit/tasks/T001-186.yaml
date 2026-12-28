@@ -1,0 +1,14 @@
+id: T001-186
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Classify invariant states and spectra when gauge transformations may change the transition function in one-dimensional U(1) models (Ai:2024vfa#CLAIM-02, #EQ-12, #EQ-13, #EQ-14, #LIMIT-04)"
+track: extension
+budget_tier: deep
+estimated_tokens: 25k-50k
+status: open
+github_issue: null
+depends_on:
+  - T001-179
+  - T001-174
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+instructions: "Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. torus.tex L439-702. Take potentials A on [0,1] and a transition phase t in U(1). A real function w acts by A -> A + w' and t -> t exp(-i(w(1)-w(0))). Let H = (1/2)(-i d/da - b)^2, with a the integral of A. (1) Describe the orbits when all w act on A alone, when all w act on pairs (A,t), and when w(1)-w(0) is restricted to 2 pi Z or to 0. (2) For a transitive action on the second factor, relate phase cocycles and equivariant functions of the large group on pairs to those of the stabiliser on the first factor. (3) Decide whether path-connectedness of the large group determines the phase of a state under unit winding, with and without strict invariance imposed, and in the basis with b and the basis with b removed. (4) Give the spectrum of H in every case and state on which combination of b and the phase it depends. (5) Match each case, as far as possible, to the premises recorded by T001-179, and list any premise that matches none. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."

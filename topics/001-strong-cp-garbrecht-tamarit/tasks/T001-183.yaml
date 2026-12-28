@@ -1,0 +1,13 @@
+id: T001-183
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Compute fixed-charge and cutoff-regulated expectations from a general free-energy density in the large-volume limit (Ai:2024cnp#EQ-01, #EQ-02, #EQ-07, #CLAIM-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-102
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+instructions: Work in a fresh context-isolated Blind Math Worker subagent on neutral formulas before consulting registry notes, reports or reviews. cpconservation.tex L150-200 and L539-553. Let Z(t,V) = exp(-V f(t)) with f real, 2 pi-periodic and C^2, and let an insertion multiply Z by a continuous periodic o(t). No Bessel form is assumed. (1) For a unique nondegenerate minimum, find the limit of the ratio of Fourier coefficients at fixed index, with an error bound. (2) Do the same for the sharply cut sector sum at an angle t, and for the full sum. (3) Treat several degenerate minima, a degenerate second derivative, and a minimum at a cusp. (4) Allow V-dependent corrections to exp(-V f) that vanish relative to the leading term, and state which are harmless. (5) Recover the dilute-gas and two-dimensional lattice results as special cases. The numbered items are independent, so any subset can be submitted as a checkpoint. Report whatever the calculation gives, including failure on part of the parameter range. State every differentiability, integrability and invertibility hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses.

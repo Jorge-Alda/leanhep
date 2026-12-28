@@ -14,7 +14,7 @@ from .latex import fetch_paper_into_topic, resolve_topic_dir
 from .onboard import augmented_env
 from .report import generate_topic_report
 from .session import get_admins, normalize_github_handle, utc_now_iso
-from .tasks import iter_all_tasks
+from .tasks import effective_task_status, iter_all_tasks
 
 
 def render_codeowners_content(admins: list[str]) -> str:
@@ -247,6 +247,12 @@ def sync_topic_issues_to_github(topic_query: str, dry_run: bool = False) -> list
             synced.append({"task_id": spec["id"], "github_issue": spec["github_issue"], "action": "already_linked"})
             continue
 
+        # Blocked tasks get their Issue on the first sync after their last dependency is completed.
+        eff_status, meta = effective_task_status(tdir, spec, check_github=False)
+        if eff_status == "blocked":
+            synced.append({"task_id": spec["id"], "waits_for": meta["unmet_dependencies"], "action": "blocked"})
+            continue
+
         is_review = spec.get("track") == "review"
         is_audit = spec.get("track") == "audit"
         prefix_tag = (
@@ -372,8 +378,6 @@ def seed_derivation_audits(
     include_completed: bool = True,
 ) -> list[str]:
     """Seed retrospective `D...` (`track: audit`) micro-tasks (including on tasks that ALREADY passed their second review!)."""
-    from .tasks import effective_task_status
-
     tdir = resolve_topic_dir(topic_query)
     all_entries = iter_all_tasks(tdir.name)
     existing_ids: set[str] = {str(sp["id"]) for _, _, sp in all_entries}

@@ -106,7 +106,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_tlist.add_argument(
         "--status",
         default="actionable",
-        choices=("actionable", "open", "checkpointed", "claimed", "decomposed", "pending_review", "needs_fix", "completed", "all"),
+        choices=("actionable", "open", "blocked", "checkpointed", "claimed", "decomposed", "pending_review", "needs_fix", "completed", "all"),
     )
     p_tlist.add_argument("--check-github", action="store_true", help="Query live GitHub Issue comments for 48h lease status")
     p_tlist.add_argument("--json", action="store_true", dest="as_json")
@@ -359,7 +359,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_atask.add_argument("--proposer-model")
     p_atask.add_argument("--proposer-effort", choices=REASONING_EFFORTS)
 
-    p_async = adm_sub.add_parser("sync-issues", help="Create GitHub Issues for unlinked tasks in a topic.")
+    p_async = adm_sub.add_parser("sync-issues", help="Create GitHub Issues for unlinked tasks in a topic (tasks with unmet dependencies are skipped).")
     p_async.add_argument("--topic", required=True)
     p_async.add_argument("--dry-run", action="store_true")
 
@@ -440,18 +440,31 @@ def main(argv: Sequence[str] | None = None) -> int:
                 for r in rows:
                     ck_tag = f" | {r['checkpoints']} ckpt(s)" if r["checkpoints"] else ""
                     iss_tag = f" | Issue #{r['github_issue']}" if r["github_issue"] else ""
+                    dep_tag = f" | waits for {', '.join(r['unmet_dependencies'])}" if r["unmet_dependencies"] else ""
                     print(
                         f"[{r['id']}] ({r['status']} | {r['track']} | budget:{r['budget_tier']} ~{r['estimated_tokens']}"
-                        f"{ck_tag}{iss_tag})\n  {r['title']}"
+                        f"{ck_tag}{iss_tag}{dep_tag})\n  {r['title']}"
                     )
                 return 0
 
             if args.tasks_cmd == "show":
                 tdir, fpath, spec = find_task(args.task_id)
-                from .tasks import load_task_checkpoints
+                from .tasks import effective_task_status, load_task_checkpoints
 
                 ckpts = load_task_checkpoints(tdir, str(spec["id"]))
-                print(json.dumps({"spec_file": str(fpath), "task": spec, "checkpoints": ckpts}, indent=2))
+                status, meta = effective_task_status(tdir, spec)
+                print(
+                    json.dumps(
+                        {
+                            "spec_file": str(fpath),
+                            "effective_status": status,
+                            "unmet_dependencies": meta["unmet_dependencies"],
+                            "task": spec,
+                            "checkpoints": ckpts,
+                        },
+                        indent=2,
+                    )
+                )
                 return 0
 
             if args.tasks_cmd == "claim":
