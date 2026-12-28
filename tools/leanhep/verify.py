@@ -495,8 +495,27 @@ def check_lean_axioms(
     return len(errors) == 0, axiom_map, errors
 
 
+def _verify_task_dependencies(depends_on: dict[str, list[str]], rel_paths: dict[str, str]) -> list[str]:
+    """Reject `depends_on` entries that could never be satisfied: unknown task IDs and dependency cycles."""
+    errors = [
+        f"{rel_paths[tid]}: depends_on names unknown task '{dep}'."
+        for tid, deps in depends_on.items()
+        for dep in deps
+        if dep not in depends_on
+    ]
+    # Repeatedly drop tasks whose known dependencies are all dropped; whatever remains contains a cycle.
+    remaining = {tid: {d for d in deps if d in depends_on} for tid, deps in depends_on.items()}
+    while ready := {tid for tid, deps in remaining.items() if not deps}:
+        remaining = {tid: deps - ready for tid, deps in remaining.items() if tid not in ready}
+    if remaining:
+        errors.append(f"Task dependency cycle involving or blocking: {', '.join(sorted(remaining))}.")
+    return errors
+
+
 def verify_task_schemas() -> tuple[bool, list[str]]:
     errors: list[str] = []
+    depends_on: dict[str, list[str]] = {}
+    rel_paths: dict[str, str] = {}
     for tdir in list_topic_dirs():
         tasks_dir = tdir / "tasks"
         if not tasks_dir.is_dir():
@@ -511,6 +530,14 @@ def verify_task_schemas() -> tuple[bool, list[str]]:
                 errors.append(f"{rel}: invalid track '{spec.get('track')}'.")
             if spec.get("status") not in TASK_STATUSES:
                 errors.append(f"{rel}: invalid status '{spec.get('status')}'.")
+            deps = spec.get("depends_on") or []
+            if not isinstance(deps, list):
+                errors.append(f"{rel}: 'depends_on' must be a list of task IDs.")
+                deps = []
+            tid = str(spec.get("id") or fpath.stem)
+            depends_on[tid] = [str(d) for d in deps]
+            rel_paths[tid] = rel
+    errors.extend(_verify_task_dependencies(depends_on, rel_paths))
     return len(errors) == 0, errors
 
 

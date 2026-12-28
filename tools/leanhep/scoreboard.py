@@ -319,6 +319,7 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
         tasks = iter_all_tasks(tdir.name)
         counts = {
             "open": 0,
+            "blocked": 0,
             "claimed": 0,
             "checkpointed": 0,
             "decomposed": 0,
@@ -416,11 +417,11 @@ def build_scoreboard(output_md: Path = SCOREBOARD_MD, output_json: Path = SCOREB
     if not topic_rows:
         md.append("_No active research topics configured yet. Admins can create topics via `./leanhep-cli admin add-topic`._")
     else:
-        md.append("| Topic | Open | Pending Audit | Needs Fix | Audited & Done | Report |")
-        md.append("| :--- | :---: | :---: | :---: | :---: | :--- |")
+        md.append("| Topic | Open | Blocked | Pending Audit | Needs Fix | Audited & Done | Report |")
+        md.append("| :--- | :---: | :---: | :---: | :---: | :---: | :--- |")
         for tr in topic_rows:
             md.append(
-                f"| **{sanitize_md_table_cell(tr['title'])}** (`{tr['id']}`) | {tr['open']} | {tr['pending_review']} | "
+                f"| **{sanitize_md_table_cell(tr['title'])}** (`{tr['id']}`) | {tr['open']} | {tr['blocked']} | {tr['pending_review']} | "
                 f"{tr['needs_fix']} | {tr['completed']} / {tr['total_tasks']} | [REPORT.md](topics/{tr['id']}/REPORT.md) |"
             )
     md.append("")

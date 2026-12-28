@@ -38,6 +38,7 @@ Read `skills/onboarding/SKILL.md` and run:
    ```bash
    ./leanhep-cli tasks list --check-github
    ```
+   Tasks whose `depends_on` entries are not all completed are `blocked`: they are not listed here and cannot be claimed (`--status blocked` shows what each one waits for).
 2. Present 2–3 good options (highlighting `open` vs `checkpointed` tasks) or pick the best match if the user asked you to work autonomously.
 3. Claim a fresh task (48-hour soft lease on the linked GitHub Issue) or resume a checkpointed one:
    ```bash

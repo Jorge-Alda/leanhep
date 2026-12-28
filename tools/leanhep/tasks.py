@@ -366,13 +366,41 @@ def latest_completed_contribution(task_id: str) -> dict[str, Any] | None:
     return matches[-1]
 
 
+def find_dependency_spec(topic_dir: Path, dep_id: str) -> tuple[Path, dict[str, Any]] | None:
+    """Return `(topic_dir, spec)` of a `depends_on` entry, looking in `topic_dir` first, or None if it does not exist."""
+    name = f"{dep_id.strip()}.yaml"
+    for tdir in [topic_dir, *(d for d in list_topic_dirs() if d != topic_dir)]:
+        fpath = tdir / "tasks" / name
+        if fpath.is_file():
+            spec = load_yaml(fpath, default={}) or {}
+            spec.setdefault("id", dep_id.strip())
+            return tdir, spec
+    return None
+
+
+def unmet_dependencies(topic_dir: Path, spec: dict[str, Any]) -> list[str]:
+    """Return the `depends_on` task IDs that are not `completed` yet (unknown IDs count as unmet)."""
+    unmet: list[str] = []
+    for dep in spec.get("depends_on") or []:
+        found = find_dependency_spec(topic_dir, str(dep))
+        if found is None or effective_task_status(*found, check_dependencies=False)[0] != "completed":
+            unmet.append(str(dep))
+    return unmet
+
+
 def effective_task_status(
     topic_dir: Path,
     spec: dict[str, Any],
     check_github: bool = False,
     *,
     strict_github: bool = False,
+    check_dependencies: bool = True,
 ) -> tuple[str, dict[str, Any]]:
+    """Derive the live status of a task from its YAML, contributions, reviews and checkpoints.
+
+    An `open` task with unmet `depends_on` entries is reported as `blocked`. This status is never stored, so the
+    task opens as soon as its last dependency is completed. Started (`checkpointed`) tasks are not blocked again.
+    """
     raw_status = str(spec.get("status", "open")).lower()
     tid = str(spec["id"])
     track = str(spec.get("track", "proof")).lower()
@@ -385,6 +413,7 @@ def effective_task_status(
         "latest_review": reviews[-1] if reviews else None,
         "lease": None,
         "child_tasks": spec.get("child_tasks") or [],
+        "unmet_dependencies": [],
     }
 
     # Review & Derivation-Audit tasks themselves complete directly upon submission (no infinite meta-review regress)
@@ -407,7 +436,7 @@ def effective_task_status(
                     if fix_file.is_file():
                         fspec = load_yaml(fix_file, default={}) or {}
                         fspec.setdefault("id", last_fix_id)
-                        fst, _ = effective_task_status(topic_dir, fspec, check_github=False)
+                        fst, _ = effective_task_status(topic_dir, fspec, check_dependencies=False)
                         if fst == "completed":
                             return "completed", meta
                 return "needs_fix", meta
@@ -423,7 +452,7 @@ def effective_task_status(
                         break
                     cspec = load_yaml(cfile, default={}) or {}
                     cspec.setdefault("id", cid)
-                    cst, _ = effective_task_status(topic_dir, cspec, check_github=False)
+                    cst, _ = effective_task_status(topic_dir, cspec, check_dependencies=False)
                     if cst != "completed":
                         all_done = False
                         break
@@ -446,6 +475,10 @@ def effective_task_status(
 
     if checkpoints or raw_status == "checkpointed":
         return "checkpointed", meta
+    if raw_status == "open" and check_dependencies:
+        meta["unmet_dependencies"] = unmet_dependencies(topic_dir, spec)
+        if meta["unmet_dependencies"]:
+            return "blocked", meta
     return raw_status, meta
 
 
@@ -515,6 +548,7 @@ def list_tasks(
                 "checkpoints": meta["checkpoint_count"],
                 "lease": meta["lease"],
                 "depends_on": deps,
+                "unmet_dependencies": meta["unmet_dependencies"],
                 "target_files": spec.get("target_files", []),
                 "spec_file": str(fpath.relative_to(REPO_ROOT)),
             }
@@ -550,6 +584,15 @@ def claim_task(task_id: str, post_github_comment: bool = True) -> dict[str, Any]
             f"Task {spec['id']} was decomposed into parallel sub-lemma micro-tasks ({children}). "
             f"Claim one of those child tasks instead!"
         )
+
+    # Recomputed here because a GitHub lease reports `claimed` and would hide unmet dependencies.
+    if status != "checkpointed" and not meta["checkpoint_count"]:
+        unmet = unmet_dependencies(tdir, spec)
+        if unmet:
+            raise RuntimeError(
+                f"Task {spec['id']} is blocked: it depends on {', '.join(unmet)}, which must be completed "
+                f"(certified by an independent review) first."
+            )
 
     # Strict anti-self-review & exact-model diversity rules
     if str(spec.get("track", "")) == "review":

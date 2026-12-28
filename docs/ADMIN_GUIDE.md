@@ -112,6 +112,13 @@ This enforces built-in anti-spam rules:
 - **Checkpointed `proof` tasks:** Spawns parallel child `proof` micro-tasks (`T001-05a`, `T001-05b`, ..., worth `split_sublemma_points: 25` each) **only** when the parent theorem itself is `sorry`-free and reduced to **2–6 compilable helper `sorry` lemmas** at decomposition depth $\le 2$. Single-`sorry` checkpoints stay on the existing task to prevent 1-to-1 wrapper farming.
 - **Parent auto-completion:** Once all child sub-lemma tasks are completed, `harvest-sorrys` verifies `#print axioms` (`0 sorryAx`) on the parent theorem, marks the parent task `completed`, and closes its GitHub Issue.
 
+### Task Dependencies
+List prerequisite task IDs with `admin add-task --depends-on T001-178,T001-180` (stored as `depends_on`). A task is **blocked** until every prerequisite is `completed`, that is, certified by its review:
+- Blocked tasks are left out of `tasks list`, cannot be claimed, and get no GitHub Issue. `tasks list --status blocked` shows what each one waits for.
+- `blocked` is computed, never stored: keep `status: open` in the YAML. When the PR that completes the last prerequisite is merged, the workflow above opens the Issue.
+- A task that already has a checkpoint stays available. To unblock a task by hand, remove the entry from `depends_on`.
+- `verify` rejects unknown task IDs and dependency cycles.
+
 You can also sync manually created tasks anytime:
 ```bash
 # Dry-run preview:
