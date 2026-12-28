@@ -40,8 +40,11 @@ and therefore also applies to a flat minimum and to a cusp.
 At fixed volume, absolute summability gives ordinary Fourier reconstruction.
 Cesàro summation of the numerator and denominator separately recovers every
 continuous insertion. For several minima the leading denominator can cancel.
-We give an exactly soluble two-well example and a formula in terms of local
-basin weights. We also compare fixed and growing volume in the ideal gas and
+For a finite partition into one-sided power-law arcs, the largest exponent
+determines the leading scale. Each side at that exponent contributes its
+endpoint value multiplied by the one-sided Laplace coefficient. For a fixed
+sector or sharp cutoff the resulting quotient requires a nonzero leading
+denominator. We also give an exactly soluble two-well example. We compare fixed and growing volume in the ideal gas and
 in the Villain-shifted Gaussian lattice sectors for character insertions.
 
 At zero angle in the positive-activity gas, the connected global charge variance
@@ -72,7 +75,7 @@ def mass (V : ℝ) (f : Circle → ℝ) : ℝ :=
 /-- Haar probability measure on the circle with angle measured in turns. -/
 abbrev circleHaar : Measure Circle := AddCircle.haarAddCircle
 
-private lemma circle_integrable {E : Type*} [NormedAddCommGroup E] {k : Circle → E}
+lemma circle_integrable {E : Type*} [NormedAddCommGroup E] {k : Circle → E}
     (hk : Continuous k) : Integrable k circleHaar := by
   simpa only [integrableOn_univ] using hk.continuousOn.integrableOn_compact
     (μ := circleHaar) (K := (univ : Set Circle)) isCompact_univ
@@ -82,7 +85,7 @@ theorem mass_pos (V : ℝ) {f : Circle → ℝ} (hf : Continuous f) : 0 < mass V
   exact integral_pos_of_integrable_nonneg_ne_zero hw (circle_integrable hw)
     (fun x => (Real.exp_pos _).le) (x := (0 : Circle)) (Real.exp_ne_zero _)
 
-private lemma mass_lower {V a : ℝ} (hV : 0 ≤ V) {f : Circle → ℝ} (hf : Continuous f)
+lemma mass_lower {V a : ℝ} (hV : 0 ≤ V) {f : Circle → ℝ} (hf : Continuous f)
     {S : Set Circle} (hS : MeasurableSet S) (hfa : ∀ x ∈ S, f x ≤ a) :
     circleHaar.real S * Real.exp (-V * a) ≤ mass V f := by
   have hw : Continuous (fun x => Real.exp (-V * f x)) := by fun_prop
@@ -95,7 +98,7 @@ private lemma mass_lower {V a : ℝ} (hV : 0 ≤ V) {f : Circle → ℝ} (hf : C
     _ ≤ mass V f := setIntegral_le_integral (circle_integrable hw)
       (.of_forall fun x => (Real.exp_pos _).le)
 
-private lemma centered_moment_bound {V b ε M : ℝ} (hV : 0 ≤ V)
+lemma centered_moment_bound {V b ε M : ℝ} (hV : 0 ≤ V)
     {f : Circle → ℝ} {g : Circle → ℂ} {x₀ : Circle} (hf : Continuous f) (hg : Continuous g)
     {U : Set Circle} (hε : 0 ≤ ε) (hM : 0 ≤ M)
     (hnear : ∀ x ∈ U, ‖g x - g x₀‖ ≤ ε) (hbound : ∀ x, ‖g x - g x₀‖ ≤ M)
@@ -157,8 +160,9 @@ theorem moment_div_mass_error_le {V a b ε M : ℝ} (hV : 0 ≤ V)
           (circleHaar.real S * Real.exp (-V * a)) := by rw [he]; field_simp
     _ ≤ _ := by rw [add_mul]; exact add_le_add le_rfl htail
 
-/-- Local observables concentrate even if the free-energy density converges only modulo
-volume-dependent additive constants. The residual error is uniform in the angle. -/
+/-- Let the continuous energies converge uniformly to f after subtracting volume-dependent
+constants. If f x > f x₀ wherever the continuous insertion g differs from g x₀, its
+normalized moment tends to g x₀. -/
 theorem varying_potential_moment_tendsto {f : Circle → ℝ} {F : ℝ → Circle → ℝ}
     {g : Circle → ℂ} {x₀ : Circle} (hf : Continuous f)
     (hmin : ∀ x, g x ≠ g x₀ → f x₀ < f x) (hg : Continuous g)
@@ -501,17 +505,17 @@ def fejerSum (h : Circle → ℂ) (N : ℕ) (t : Circle) : ℂ :=
   (∑ j ∈ Finset.range (N+1), ∑ k ∈ Finset.range (N+1),
      fourier ((j : ℤ)-k) t * fourierCoeff h ((j : ℤ)-k)) / (N+1 : ℂ)
 
-private def fejerNumerator (N : ℕ) (t x : Circle) : ℂ :=
+def fejerNumerator (N : ℕ) (t x : Circle) : ℂ :=
   ∑ j ∈ Finset.range (N+1), fourier (j : ℤ) t * fourier (-(j : ℤ)) x
 
-private def fejerKernel (N : ℕ) (t x : Circle) : ℝ :=
+def fejerKernel (N : ℕ) (t x : Circle) : ℝ :=
   ‖fejerNumerator N t x‖ ^ 2 / (N+1 : ℝ)
 
-private lemma fejer_continuous (N : ℕ) (t : Circle) : Continuous (fejerKernel N t) := by
+lemma fejer_continuous (N : ℕ) (t : Circle) : Continuous (fejerKernel N t) := by
   unfold fejerKernel fejerNumerator
   fun_prop
 
-private lemma fejer_expansion (N : ℕ) (t x : Circle) :
+lemma fejer_expansion (N : ℕ) (t x : Circle) :
     (‖fejerNumerator N t x‖ ^ 2 : ℝ) =
       (∑ j ∈ Finset.range (N+1), ∑ k ∈ Finset.range (N+1),
         fourier ((j : ℤ)-k) t * fourier (-((j : ℤ)-k)) x : ℂ) := by
@@ -526,7 +530,7 @@ private lemma fejer_expansion (N : ℕ) (t x : Circle) :
   simp only [sub_eq_add_neg, neg_add, neg_neg, fourier_add]
   ring
 
-private lemma fejerSum_eq_integral {h : Circle → ℂ}
+lemma fejerSum_eq_integral {h : Circle → ℂ}
     (hi : Integrable h AddCircle.haarAddCircle) (N : ℕ) (t : Circle) :
     fejerSum h N t = ∫ x, fejerKernel N t x • h x ∂AddCircle.haarAddCircle := by
   let F (j k : ℕ) (x : Circle) := fourier ((j : ℤ)-k) t * (fourier (-((j : ℤ)-k)) x * h x)
@@ -549,7 +553,7 @@ private lemma fejerSum_eq_integral {h : Circle → ℂ}
       rw [div_mul_eq_mul_div, Finset.sum_mul]
       simp only [Finset.sum_mul, F, mul_assoc]
 
-private lemma fejer_mass (N : ℕ) (t : Circle) :
+lemma fejer_mass (N : ℕ) (t : Circle) :
     ∫ x, fejerKernel N t x ∂AddCircle.haarAddCircle = 1 := by
   have hint := fejerSum_eq_integral (h := fun _ => 1) (integrable_const _) N t
   have hdelta (j k : ℕ) : fourier ((j : ℤ)-k) t *
@@ -570,10 +574,10 @@ private lemma fejer_mass (N : ℕ) (t : Circle) :
   exact_mod_cast hint.symm
 
 
-private lemma fejer_nonneg (N : ℕ) (t x : Circle) : 0 ≤ fejerKernel N t x :=
+lemma fejer_nonneg (N : ℕ) (t x : Circle) : 0 ≤ fejerKernel N t x :=
   div_nonneg (sq_nonneg _) (by positivity)
 
-private lemma fejer_uniform_off (t : Circle) (u : Set Circle) (hu : IsOpen u) (htu : t ∈ u) :
+lemma fejer_uniform_off (t : Circle) (u : Set Circle) (hu : IsOpen u) (htu : t ∈ u) :
     TendstoUniformlyOn (fun N => fejerKernel N t) 0 atTop uᶜ := by
   let z := phaseDifference t
   have hc : Continuous z :=
@@ -648,7 +652,7 @@ theorem fejerRatio_tendsto_full (V : ℝ) {f : Circle → ℝ} {g : Circle → �
   simpa [weighted, Complex.real_smul] using ht
 
 
-private lemma symmetric_shell (F : ℤ → ℂ) (m : ℕ) :
+lemma symmetric_shell (F : ℤ → ℂ) (m : ℕ) :
     ∑ q ∈ Finset.Icc (-(m : ℤ)) m, F q =
       (∑ j ∈ Finset.range m, F ((j : ℤ) - m)) +
         ∑ k ∈ Finset.range (m+1), F ((m : ℤ) - k) := by
@@ -675,7 +679,7 @@ private lemma symmetric_shell (F : ℤ → ℂ) (m : ℕ) :
         congr 1
         omega
 
-private lemma sector_pair_sum (F : ℤ → ℂ) (m : ℕ) :
+lemma sector_pair_sum (F : ℤ → ℂ) (m : ℕ) :
     (∑ j ∈ Finset.range m, ∑ k ∈ Finset.range m, F ((j : ℤ)-k)) =
       ∑ n ∈ Finset.range m, ∑ q ∈ Finset.Icc (-(n : ℤ)) n, F q := by
   induction m with
@@ -770,7 +774,7 @@ theorem halfPeriod_ne_zero : halfPeriod ≠ 0 := by
   exact fun h => (by norm_num : (1 / 2 : ℝ) ≠ 0)
     ((AddCircle.coe_eq_zero_iff_of_mem_Ico (p := (1 : ℝ)) (by constructor <;> norm_num)).mp h)
 
-private lemma fourier_mul_translate (n : ℤ) (x y : Circle) :
+lemma fourier_mul_translate (n : ℤ) (x y : Circle) :
     fourier n (x + y) = fourier n x * fourier n y := by
   simp only [fourier_apply, smul_add, AddCircle.toCircle_add, _root_.Circle.coe_mul]
 
@@ -960,6 +964,15 @@ theorem twoWell_even_limit {g : Circle → ℂ} (hg : Continuous g) {n : ℤ} (h
 def basinMoment (s : Set Circle) (V : ℝ) (f : Circle → ℝ) (g : Circle → ℂ) : ℂ :=
   ∫ x in s, Real.exp (-V * f x) • g x ∂AddCircle.haarAddCircle
 
+theorem common_factor_ratio {N D c : ℝ → ℂ} {a b : ℂ}
+    (hn : Tendsto (fun V => c V * N V) atTop (𝓝 a))
+    (hd : Tendsto (fun V => c V * D V) atTop (𝓝 b)) (hb : b ≠ 0) :
+    (∀ᶠ V in atTop, D V ≠ 0) ∧ Tendsto (fun V => N V / D V) atTop (𝓝 (a / b)) := by
+  have hNZ : ∀ᶠ V : ℝ in atTop, c V * D V ≠ 0 := hd.eventually_ne hb
+  refine ⟨hNZ.mono (fun V h => (mul_ne_zero_iff.mp h).2), ?_⟩
+  apply (hn.div hd hb).congr'
+  exact hNZ.mono fun V h => mul_div_mul_left (N V) (D V) (mul_ne_zero_iff.mp h).1
+
 /-- Local Laplace asymptotics on a finite partition imply the corresponding global
 ratio when the weighted denominator survives. The hypothesis on each restricted integral
 carries the local shape information, including any curvature factors. -/
@@ -985,11 +998,7 @@ theorem finiteBasin_ratio {ι : Type*} [Fintype ι] (s : ι → Set Circle)
       (HasCompactSupport.of_compactSpace _)
     simpa only [basinMoment, moment, hcover, setIntegral_univ] using
       (integral_iUnion_fintype hs hd (fun _ => hi.integrableOn)).symm
-  have hNZ := (limit d hdc).eventually_ne hD
-  refine ⟨hNZ.mono fun V h => (mul_ne_zero_iff.mp h).2, ?_⟩
-  apply ((limit g hg).div (limit d hdc) hD).congr'
-  filter_upwards [hNZ] with V h
-  exact mul_div_mul_left _ _ (mul_ne_zero_iff.mp h).1
+  exact common_factor_ratio (limit g hg) (limit d hdc) hD
 
 /-- A perturbation bounded by ε on the support of the probability weight changes
 the unnormalized moment of a test bounded by B by at most ε B times the mass. -/
@@ -1022,8 +1031,8 @@ theorem moment_perturbation_bound (V : ℝ) {f : Circle → ℝ} (hf : Continuou
         ((norm_nonneg _).trans (he x))) (Real.exp_pos _).le
     _ = _ := integral_const_mul _ _
 
-/-- Uniformly small relative corrections give an o(1) change in each moment
-after scaling by the *unperturbed* partition mass. -/
+/-- If the continuous relative factor tends uniformly to one, the change in each continuous
+insertion's moment divided by the positive unperturbed mass tends to zero. -/
 theorem normalized_perturbation_tendsto {f : Circle → ℝ} (hf : Continuous f)
     {g : Circle → ℂ} (hg : Continuous g) {r : ℝ → Circle → ℂ}
     (hr : ∀ V, Continuous (r V)) {ε : ℝ → ℝ} (hε : Tendsto ε atTop (𝓝 0))
@@ -1038,8 +1047,9 @@ theorem normalized_perturbation_tendsto {f : Circle → ℝ} (hf : Continuous f)
     div_le_iff₀ (hpos V)]
   exact moment_perturbation_bound V hf (hr V) hg he (fun x => hB x (Set.mem_univ _))
 
-/-- Uniform relative errors in the weight preserve any noncancelling limiting
-ratio of moments. The two limiting moments are measured in units of the same mass. -/
+/-- Suppose both unperturbed moments converge after division by the same positive mass,
+with a nonzero denominator limit. A continuous relative factor tending uniformly to one
+preserves the limiting ratio and gives an eventually nonzero perturbed denominator. -/
 theorem perturbed_ratio_tendsto {f : Circle → ℝ} (hf : Continuous f)
     {g h : Circle → ℂ} (hg : Continuous g) (hh : Continuous h)
     {r : ℝ → Circle → ℂ} (hr : ∀ V, Continuous (r V)) {ε : ℝ → ℝ}
@@ -1073,7 +1083,7 @@ def gasDensity (κ : ℝ) (x : Circle) : ℝ := -(2 * κ) * (fourier 1 x).re
 theorem gasDensity_continuous (κ : ℝ) : Continuous (gasDensity κ) :=
   continuous_const.mul (Complex.continuous_re.comp (fourier 1).continuous)
 
-private theorem character_re_lt_one {x : Circle} (hx : x ≠ 0) : (fourier 1 x).re < 1 := by
+theorem character_re_lt_one {x : Circle} (hx : x ≠ 0) : (fourier 1 x).re < 1 := by
   let z : ℂ := fourier 1 x
   have hn : ‖z‖ = 1 := _root_.Circle.norm_coe _
   have hle : z.re ≤ 1 := hn ▸ Complex.re_le_norm z
@@ -1132,7 +1142,7 @@ theorem lattice_shifted_cutoff_tendsto {β : ℝ} (hβ : 0 < β) (s : Finset ℤ
   simp only [Complex.ofReal_div, ← mul_div_assoc, ← Finset.sum_div, id_eq]
   exact div_div_div_cancel_right₀ h0 _ _
 
-private theorem fourier_at_turns (q : ℤ) (x : ℝ) :
+theorem fourier_at_turns (q : ℤ) (x : ℝ) :
     fourier q (x : Circle) = OddRootOfUnityClassification.phaseExp (2 * Real.pi * x) ^ q := by
   rw [fourier_coe_apply, OddRootOfUnityClassification.phaseExp_zpow]
   congr 1; push_cast; ring
@@ -1160,7 +1170,7 @@ theorem gas_fourierCoeff (V κ : ℝ) :
     rw [hc]
     ring
 
-private theorem fourierCoeff_character_mul (a : Circle → ℂ) (q k : ℤ) :
+theorem fourierCoeff_character_mul (a : Circle → ℂ) (q k : ℤ) :
     fourierCoeff (fun x => fourier k x * a x) q = fourierCoeff a (q-k) := by
   unfold fourierCoeff
   apply integral_congr_ae
@@ -1206,7 +1216,7 @@ theorem lattice_fourier_ratio_tendsto {β : ℝ} (hβ : 0 < β) (q k : ℤ) :
   filter_upwards [eventually_ge_atTop (1 : ℕ)] with P hP
   rw [fourierCoeff_character_mul, latticeSeries_fourierCoeff hP hβ, Complex.ofReal_div]
 
-private lemma tsum_shift_character (k : ℤ) (t : Circle) (c : ℤ → ℂ) :
+lemma tsum_shift_character (k : ℤ) (t : Circle) (c : ℤ → ℂ) :
     (∑' q : ℤ, fourier q t * c (q-k)) = ∑' q : ℤ, fourier (q+k) t * c q := by
   simpa only [Equiv.coe_addRight, add_sub_cancel_right] using
     ((Equiv.addRight k).tsum_eq (fun q : ℤ => fourier q t * c (q-k))).symm
@@ -1261,23 +1271,23 @@ theorem gas_cutoff_limit {κ : ℝ} (hκ : 0 < κ) {g : Circle → ℂ} (hg : Co
 
 /-! ### A sharp three-mode sum at an exceptional angle -/
 
-private abbrev modeOne (x : Circle) : ℂ := fourier 1 x
+abbrev modeOne (x : Circle) : ℂ := fourier 1 x
 
 /-- One third of a turn in the unit-period coordinate. -/
 def thirdTurn : Circle := ((1 / 3 : ℝ) : Circle)
 
-private lemma third_root : IsPrimitiveRoot (modeOne thirdTurn) 3 := by
+lemma third_root : IsPrimitiveRoot (modeOne thirdTurn) 3 := by
   convert Complex.isPrimitiveRoot_exp 3 (by decide) using 1
   unfold modeOne thirdTurn
   rw [fourier_coe_apply]
   congr 1; push_cast; ring
 
-private lemma modeOne_neg (x : Circle) : modeOne (-x) = (modeOne x)⁻¹ := by
+lemma modeOne_neg (x : Circle) : modeOne (-x) = (modeOne x)⁻¹ := by
   simp only [modeOne, fourier_one, AddCircle.toCircle_neg, _root_.Circle.coe_inv]
 
-private lemma modeOne_nonzero (x : Circle) : modeOne x ≠ 0 := _root_.Circle.coe_ne_zero _
+lemma modeOne_nonzero (x : Circle) : modeOne x ≠ 0 := _root_.Circle.coe_ne_zero _
 
-private lemma sharpKernel_one (t x : Circle) :
+lemma sharpKernel_one (t x : Circle) :
     sharpKernel 1 t x = 1 + modeOne t * (modeOne x)⁻¹ + (modeOne t)⁻¹ * modeOne x := by
   have hh : Finset.Icc (-(1 : ℤ)) 1 = {-1, 0, 1} := by decide
   unfold sharpKernel
@@ -1300,7 +1310,7 @@ theorem exceptionalTest_zero : exceptionalTest 0 = 1 := by
   have hn := third_root.ne_one (by decide)
   rw [exceptionalTest, neg_zero, show modeOne 0 = 1 from fourier_eval_zero _, mul_one, div_self (sub_ne_zero.mpr hn.symm)]
 
-private theorem thirdTurn_identities (x : Circle) :
+theorem thirdTurn_identities (x : Circle) :
     let K := sharpKernel 1 thirdTurn
     K x + K (-x) = 2 * ((1 - (modeOne x).re : ℝ) : ℂ) ∧
     K x * exceptionalTest x + K (-x) * exceptionalTest (-x) = -(K x + K (-x)) := by
@@ -1337,7 +1347,7 @@ private theorem thirdTurn_identities (x : Circle) :
   · field_simp [sub_ne_zero.mpr hzne.symm]
     linear_combination (u+v)*(1-z)*hq - 2*(u*v)*hc + 2*(z-1)*huv
 
-private lemma moment_reflected_sum (V : ℝ) {f : Circle → ℝ} (hf : Continuous f)
+lemma moment_reflected_sum (V : ℝ) {f : Circle → ℝ} (hf : Continuous f)
     (he : ∀ x, f (-x) = f x) {g : Circle → ℂ} (hg : Continuous g) :
     moment V f (fun x => g x + g (-x)) = 2 * moment V f g := by
   have h (u : Circle → ℂ) (hc : Continuous u) :
@@ -1471,10 +1481,10 @@ def powerWellWeight (p c : ℝ) : ℝ := c ^ (-1 / p) * Real.Gamma (1 / p + 1)
 theorem powerWellWeight_pos {p c : ℝ} (hp : 0 < p) (hc : 0 < c) : 0 < powerWellWeight p c :=
   mul_pos (Real.rpow_pos_of_pos hc _) (Real.Gamma_pos_of_pos (by positivity))
 
-private def scaledProfile (p R t : ℝ) (q : ℝ → ℝ) (g : ℝ → ℂ) (y : ℝ) : ℂ :=
+def scaledProfile (p R t : ℝ) (q : ℝ → ℝ) (g : ℝ → ℂ) (y : ℝ) : ℂ :=
   (Iic (t * R)).indicator (fun z => Real.exp (-q (z / t) * z ^ p) • g (z / t)) y
 
-private lemma scaledProfile_integral {p R V : ℝ} (hp : 0 < p) (hR : 0 < R) (hV : 0 < V)
+lemma scaledProfile_integral {p R V : ℝ} (hp : 0 < p) (hR : 0 < R) (hV : 0 < V)
     (q : ℝ → ℝ) (g : ℝ → ℂ) :
     (∫ y in Ioi (0 : ℝ), scaledProfile p R (V ^ (1 / p)) q g y) =
       V ^ (1 / p) • powerWellMoment V p R q g := by
@@ -1501,7 +1511,7 @@ private lemma scaledProfile_integral {p R V : ℝ} (hp : 0 < p) (hR : 0 < R) (hV
         (intervalIntegral.smul_integral_comp_mul_left (a := 0) (b := R) F t).symm
     _ = _ := congrArg (fun z : ℂ => t • z) heq
 
-private lemma scaledProfile_limit {p R : ℝ} (hp : 0 < p) (hR : 0 < R)
+lemma scaledProfile_limit {p R : ℝ} (hp : 0 < p) (hR : 0 < R)
     {q : ℝ → ℝ} (hq : Continuous q) (hpos : ∀ x ∈ Icc 0 R, 0 < q x)
     {g : ℝ → ℂ} (hg : Continuous g) :
     Tendsto (fun t : ℝ => ∫ y in Ioi (0 : ℝ), scaledProfile p R t q g y) atTop
@@ -1590,23 +1600,23 @@ theorem finitePowerWells_scaled {ι : Type*} [Fintype ι] (P : ℝ) (p R : ι �
   have H (i : ι) := powerWellMoment_dominant_scale (hp i) (hpP i) (hR i) (hq i) (hpos i) (hu i)
   simpa only [Finset.smul_sum] using tendsto_finsetSum Finset.univ (fun i _ => H i)
 
-/-- Outstanding quotient step for a common real scale. The direct division of the
-finite sums, the same cancellation after factoring out the real scale, and a
-separate complex-product cancellation each reached the default 200000-heartbeat
-limit at `whnf`. The finite-sum and circle moment limits are independent of this
-lemma. -/
+/-- A nonzero limit of the scaled denominator makes both factors eventually nonzero.
+The common real scale therefore cancels in the ratio. -/
 theorem scaled_local_ratio {N D : ℝ → ℂ} {s : ℝ → ℝ} {a b : ℂ}
     (hn : Tendsto (fun V => s V • N V) atTop (𝓝 a))
     (hd : Tendsto (fun V => s V • D V) atTop (𝓝 b)) (hb : b ≠ 0) :
     (∀ᶠ V in atTop, D V ≠ 0) ∧ Tendsto (fun V => N V / D V) atTop (𝓝 (a / b)) := by
-  sorry
+  apply common_factor_ratio (c := fun V => (s V : ℂ)) (a := a) (b := b)
+  · simpa only [Complex.real_smul] using hn
+  · simpa only [Complex.real_smul] using hd
+  · exact hb
 
 /-- The parameter measures distance from the lower-energy endpoint of an arc.
 Either orientation is allowed. -/
 def powerArcPoint (a b : ℝ) (fromRight : Bool) (x : ℝ) : Circle :=
   ((if fromRight then b - x else a + x : ℝ) : Circle)
 
-private lemma powerArcPoint_continuous (a b : ℝ) (r : Bool) : Continuous (powerArcPoint a b r) := by
+lemma powerArcPoint_continuous (a b : ℝ) (r : Bool) : Continuous (powerArcPoint a b r) := by
   cases r
   · exact (AddCircle.continuous_mk' (1 : ℝ)).comp (continuous_const.add continuous_id)
   · exact (AddCircle.continuous_mk' (1 : ℝ)).comp (continuous_const.sub continuous_id)
@@ -1633,8 +1643,8 @@ namespace PowerWellPartition
 
 variable {f : Circle → ℝ} {n : ℕ} (A : PowerWellPartition f n)
 
-private abbrev radius (i : Fin n) : ℝ := A.cut (i + 1 : ℕ) - A.cut i
-private abbrev point (i : Fin n) := powerArcPoint (A.cut i) (A.cut (i + 1 : ℕ)) (A.fromRight i)
+abbrev radius (i : Fin n) : ℝ := A.cut (i + 1 : ℕ) - A.cut i
+abbrev point (i : Fin n) := powerArcPoint (A.cut i) (A.cut (i + 1 : ℕ)) (A.fromRight i)
 
 /-- Sum of endpoint coefficients for the sides with exponent exactly P. For P greater than every side
 exponent this sum is zero. -/
@@ -1642,7 +1652,7 @@ def leading (P : ℝ) (u : Circle → ℂ) : ℂ :=
   ∑ i, if A.exponent i = P then
     powerWellWeight (A.exponent i) (A.factor i 0) • u (A.point i 0) else 0
 
-private lemma arc_integral (i : Fin n) (V : ℝ) (u : Circle → ℂ) :
+lemma arc_integral (i : Fin n) (V : ℝ) (u : Circle → ℂ) :
     (∫ x in A.cut i..A.cut (i + 1 : ℕ), Real.exp (-V * (f (x : Circle) - A.level)) • u (x : Circle)) =
       powerWellMoment V (A.exponent i) (A.radius i) (A.factor i) (fun x => u (A.point i x)) := by
   let G := fun z : Circle => Real.exp (-V * (f z - A.level)) • u z
@@ -1661,7 +1671,7 @@ private lemma arc_integral (i : Fin n) (V : ℝ) (u : Circle → ℂ) :
   dsimp only [G]
   rw [A.profile i x hx, mul_assoc]
 
-private lemma centered_moment_eq_sum (V : ℝ) (hf : Continuous f) {u : Circle → ℂ}
+lemma centered_moment_eq_sum (V : ℝ) (hf : Continuous f) {u : Circle → ℂ}
     (hu : Continuous u) :
     moment V (fun z => f z - A.level) u =
       ∑ i, powerWellMoment V (A.exponent i) (A.radius i) (A.factor i) (fun x => u (A.point i x)) := by
@@ -1688,8 +1698,8 @@ theorem centered_moment_scaled (P : ℝ) (hP : ∀ i, A.exponent i ≤ P)
     (fun i x => u (A.point i x)) (fun i => hu.comp (powerArcPoint_continuous _ _ _))
 
 
-/-- Checkpoint consequence of the common-scale quotient lemma. The underlying
-two scaled moment limits are already proved in `centered_moment_scaled`. -/
+/-- On a finite partition into power-law arcs, the centered moment ratio tends to the
+quotient of the leading coefficients when the leading denominator is nonzero. -/
 theorem centered_ratio (P : ℝ) (hP : ∀ i, A.exponent i ≤ P)
     (hf : Continuous f) {g d : Circle → ℂ} (hg : Continuous g) (hd : Continuous d)
     (hb : A.leading P d ≠ 0) :
@@ -1697,6 +1707,51 @@ theorem centered_ratio (P : ℝ) (hP : ∀ i, A.exponent i ≤ P)
     Tendsto (fun V : ℝ => moment V (fun x => f x - A.level) g /
       moment V (fun x => f x - A.level) d) atTop (𝓝 (A.leading P g / A.leading P d)) :=
   scaled_local_ratio (A.centered_moment_scaled P hP hf hg) (A.centered_moment_scaled P hP hf hd) hb
+
+theorem moment_sub_const (V c : ℝ) (u : Circle → ℂ) :
+    moment V (fun z => f z - c) u = Real.exp (V * c) • moment V f u := by
+  unfold moment
+  rw [← integral_smul]
+  apply integral_congr_ae
+  filter_upwards with z
+  rw [smul_smul, ← Real.exp_add, show -V * (f z - c) = V * c + -V * f z by ring]
+
+/-- Suppose P bounds every arc exponent from above. At the original energy level the
+leading quotient uses the arcs with exponent P, provided their combined denominator
+coefficient is nonzero. -/
+theorem moment_ratio (P : ℝ) (hP : ∀ i, A.exponent i ≤ P)
+    (hf : Continuous f) {g d : Circle → ℂ} (hg : Continuous g) (hd : Continuous d)
+    (hb : A.leading P d ≠ 0) :
+    (∀ᶠ V : ℝ in atTop, moment V f d ≠ 0) ∧
+    Tendsto (fun V : ℝ => moment V f g / moment V f d) atTop
+      (𝓝 (A.leading P g / A.leading P d)) := by
+  have scaled (u : Circle → ℂ) (hu : Continuous u) :
+      Tendsto (fun V : ℝ => (V ^ (1 / P) * Real.exp (V * A.level)) • moment V f u)
+        atTop (𝓝 (A.leading P u)) := by
+    simpa only [moment_sub_const, smul_smul] using A.centered_moment_scaled P hP hf hu
+  exact scaled_local_ratio (scaled g hg) (scaled d hd) hb
+
+/-- Fixed Fourier sector on a finite partition into power-law arcs. -/
+theorem fixedRatio_limit (P : ℝ) (hP : ∀ i, A.exponent i ≤ P) (hf : Continuous f)
+    {g : Circle → ℂ} (hg : Continuous g) (q : ℤ)
+    (hb : A.leading P (fourier (-q)) ≠ 0) :
+    (∀ᶠ V : ℝ in atTop, fourierCoeff (weighted V f (fun _ => 1)) q ≠ 0) ∧
+    Tendsto (fun V => fixedRatio V f g q) atTop
+      (𝓝 (A.leading P (fun x => fourier (-q) x * g x) / A.leading P (fourier (-q)))) := by
+  simpa only [fourierCoeff_weighted, mul_one, fixedRatio_eq_moments] using
+    A.moment_ratio P hP hf (g := fun x => fourier (-q) x * g x) (d := fun x => fourier (-q) x)
+      ((fourier (-q)).continuous.mul hg) (fourier (-q)).continuous hb
+
+/-- Fixed sharp cutoff on a finite partition into power-law arcs. -/
+theorem sharpRatio_limit (P : ℝ) (hP : ∀ i, A.exponent i ≤ P) (hf : Continuous f)
+    {g : Circle → ℂ} (hg : Continuous g) (K : ℕ) (t : Circle)
+    (hb : A.leading P (sharpKernel K t) ≠ 0) :
+    (∀ᶠ V : ℝ in atTop, sharpSum (weighted V f (fun _ => 1)) K t ≠ 0) ∧
+    Tendsto (fun V => sharpRatio V f g K t) atTop
+      (𝓝 (A.leading P (fun x => sharpKernel K t x * g x) / A.leading P (sharpKernel K t))) := by
+  simpa only [sharpSum_weighted _ hf continuous_const, mul_one, sharpRatio_eq_moments _ hf hg] using
+    A.moment_ratio P hP hf (g := fun x => sharpKernel K t x * g x) (d := sharpKernel K t)
+      ((sharpKernel_continuous K t).mul hg) (sharpKernel_continuous K t) hb
 
 end PowerWellPartition
 
@@ -1793,7 +1848,7 @@ theorem fullSusceptibility_turns {V : ℝ} (hV : 0 < V) {f : Circle → ℝ} (hf
     iteratedDeriv_comp_const_mul h2 c]
   simp only [c, div_eq_mul_inv, inv_pow, mul_comm]
 
-private theorem gas_physical_angle (κ θ : ℝ) :
+theorem gas_physical_angle (κ θ : ℝ) :
     gasDensity κ ((θ / (2*Real.pi) : ℝ) : Circle) = -(2*κ) * Real.cos θ := by
   unfold gasDensity
   rw [fourier_coe_apply]
@@ -1802,7 +1857,7 @@ private theorem gas_physical_angle (κ θ : ℝ) :
       ((θ / (2*Real.pi) : ℝ) : ℂ) / (1 : ℂ) = (θ : ℂ) * Complex.I := by
     push_cast
     field_simp
-  simp only [Complex.ofReal_one] 
+  simp only [Complex.ofReal_one]
   rw [he, Complex.exp_ofReal_mul_I_re]
 
 theorem gas_fullSusceptibility {V : ℝ} (hV : 0 < V) (κ θ : ℝ) :
