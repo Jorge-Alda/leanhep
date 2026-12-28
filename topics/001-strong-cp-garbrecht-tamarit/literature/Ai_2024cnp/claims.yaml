@@ -313,8 +313,42 @@ items:
       - "Ai:2024cnp#ASSUMP-03"
     validity_limits:
       - "Ai:2024cnp#LIMIT-04"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part5_part1_of_conditional_factorization
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part5_part2_without_factorization
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part5_part3a_without_factorization
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part5_counterexample_hidden_mode
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part5_counterexample_weak_coupling
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part5_counterexample_weak_coupling_cancels_root
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part5_counterexample_O1_coupling
+    notes: >-
+      T001-184 encodes conditional factorization J(n, Q) = rho_W(n) * E(Q - n) and weak exterior
+      scaling hypotheses (Weak-FixQ) / dominated (Weak-Reg) explicitly on general joint weights
+      J : Nat -> Int -> Int -> Real (no 4D continuum cluster decomposition is claimed). Part (1)
+      uses only conditional factorization (part5_part1_of_conditional_factorization); Parts (2)
+      and (3a) use neither conditional factorization nor 2D convolution, only finite window support
+      and weak exterior scaling with nonzero normalization (and dominated (Weak-Reg) plus
+      nonnegative summable r with regMom r g 0 != 0 for 3a; part5_part2_without_factorization,
+      part5_part3a_without_factorization). Three explicit non-factorized counterexamples separate
+      what breaks: hidden interface mode J_hid preserves Parts (2) and (3a) while breaking Part (1)
+      at g = pi/2 for every even M2 >= 2 (part5_counterexample_hidden_mode); weak O(1/M2)
+      cross-coupling J_weak (for M1 >= 1, phi in (-pi, pi]) preserves Part (2) and Part (3a) for
+      sharpReg N away from Dirichlet zeros while rescaling the Dirichlet-root affine slope (at
+      1 <= N, 1 <= p <= 2*N) by 1 + lam * varW W / (4 * pi^2) (part5_counterexample_weak_coupling)
+      and canceling it at lam = -4 * pi^2 / varW W (part5_counterexample_weak_coupling_cancels_root);
+      and O(1) cross-coupling J_O1 breaks both Part (2) (distinct Q = 0 vs Q = 1 limits) and Part
+      (3a) for sharpReg 1 (distinct g = 0 vs g = pi/2 limits, part5_counterexample_O1_coupling).
+      Normalized ratios use Lean totalized division (a / 0 = 0); all limit theorems prove or
+      assume nonzero limiting denominators (hence eventually nonzero as M2 -> infinity; finite-M2
+      denominators can vanish at M2 = 0 or small M2).
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -349,6 +383,10 @@ items:
         declaration: LeanHEP.Topics.StrongCP.SectorWeights.SectorMultiplicative.norm_eq_one_iff_exists
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_73.lean
         declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.Charges.unit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part1_fails_at_pi_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part3_sharpReg_at_root_exp_classification
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -360,6 +398,19 @@ items:
       multiplicative f : Z -> C. Unit modulus at one k0 != 0 already gives unit modulus at every k, and
       |f(1)| = 1 alone forces f(0) = 1, so the separate f(0) normalization is redundant. Unit modulus at k0 = 0
       alone is not enough (2^k). For f not identically zero, unit modulus is equivalent to boundedness of f on Z.
+      T001-184 (2D compact U(1) lattice model on coset C_phi = Z + phi/(2*pi) with phi in (-pi, pi]
+      for general PlaquetteWeight W; 4D QCD is outside) tests real-angle unit-modulus phase form
+      HasRealExpConditionalForm (C * rho(k) * exp(i * g' * k), C != 0, g' : R) directly against
+      conditional weights: in Part (1) it fails at (g, phi) = (pi, pi) for all M1 >= 2 and M2 >= 2
+      because extFactor W M2 pi pi = 0 makes condWeightUnrestricted vanish identically in n
+      (part1_fails_at_pi_pi), and in Part (3) for sharpReg N at every Dirichlet root
+      g_p = 2*pi*p/(2*N+1) (1 <= N, 1 <= p <= 2*N) it fails for all g' : C when M1 >= 4 or
+      (M1 = 3 and phi < pi), fails for all real g' when M1 = 2 and phi in (-pi, pi) \ {0}, and
+      holds with real g' = g_p when M1 in {2, 3} and phi = pi (the unique real-angle case among
+      all (M1, phi) with support size |S_{M1}(phi)| >= 2, since every other |S_{M1}(phi)| >= 2
+      case is excluded by part3_sharpReg_at_root_exp_classification; general angle non-uniqueness
+      on the 1-point support M1 = 1 given an existing HasExpConditionalForm is proved separately
+      in expConditionalForm_nonunique_single_support).
   - id: "Ai:2024cnp#ASSUMP-06"
     kind: assumption
     title: Analytic subvolume ansatz
@@ -765,6 +816,22 @@ items:
       EQ-12 bounded-total cutoffs in both limit orders, and odd-root-of-unity oscillation for the
       single pair (O₁, Z₁) = (δ₁, δ₀). The ratio limits assume nonzero local denominators.
       Continuum 4D path-integral factorization remains separate.
+      T001-184 (2D compact U(1) lattice model with general positive even 2*pi-periodic continuous
+      PlaquetteWeight W, window size M1 >= 1, and fixed interface holonomy phi in (-pi, pi]; 4D QCD
+      is outside) proves that for any nonnegative summable regulator r with regMom r g 0 != 0,
+      taking M2 -> infinity first sends normCondReg to p0Cond (g' = 0, part3a_normCondReg_tendsto);
+      when r is nonnegative summable with summable r(Q) * Q^4, regMom r g 0 = 0, and
+      regMom r g 2 - 2 * regMom r g 1 * meanChargeZero W M1 phi != 0, it converges to
+      p0Cond * (S2 - 2*S1*k_n)/(S2 - 2*S1*<k>_0) (part3b_normCondReg_tendsto). For sharpReg N,
+      taking N -> infinity first at fixed M1, M2 >= 1 eventually stabilizes identically to Part (1)
+      (part3_sharpReg_N_first_stabilizes), whereas taking M2 -> infinity first at g = 2*pi/3
+      oscillates in N for some n : Z whenever 3 <= M1 or (M1 = 2 and phi != 0)
+      (part3_sharpReg_outer_oscillates_two_pi_div_three). Normalized weights use Lean totalized
+      division (a / 0 = 0): the M2 -> infinity limit theorems prove or assume explicit nonzero
+      limiting denominators, while part3_sharpReg_N_first_stabilizes holds unconditionally as a
+      totalized-division identity (comparing 0 / 0 = 0 when extFactor W M2 g phi = 0, e.g. at
+      g = pi, phi = pi, M2 >= 2, or nonzero / 0 = 0 on the support when extFactor W M2 g phi != 0
+      and extFactor W M1 g (-phi) = 0, e.g. at M2 = 1, M1 >= 2, g = pi, phi = pi).
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_61.lean
         declaration: LeanHEP.Topics.StrongCP.BesselKernel.cutoff_disagreement
@@ -772,6 +839,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12Sum
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
         declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12_ratio_N_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part3a_normCondReg_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part3b_normCondReg_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part3_sharpReg_N_first_stabilizes
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part3_sharpReg_outer_oscillates_two_pi_div_three
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -886,6 +961,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.Charges.coupled_iff
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_73.lean
         declaration: LeanHEP.Topics.StrongCP.ClusterCancellation.Charges.unit_admissible
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.condWeightUnrestricted_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.extFactor_eq_dual_tsum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part1_fails_at_pi_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.antiferro_wilson_extFactor_zero_away_from_pi
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -924,6 +1007,15 @@ items:
       classification as in T001-64 holds when both nonnegative weights are in ℓ¹ and we test
       only absolutely convergent sums with nonzero denominators. These statements concern
       the algebraic tests. Continuum cluster decomposition remains an assumption.
+      T001-184 (2D compact U(1) lattice model with general PlaquetteWeight W and fixed interface
+      holonomy phi, where window charge runs over coset C_phi = Z + phi/(2*pi); 4D QCD is outside)
+      proves the finite-volume unrestricted factorization for M2 >= 1, condWeightUnrestricted =
+      extFactor * rho_{M1}(k_n) * exp(i*g*k_n) (condWeightUnrestricted_eq, matching pre-exterior
+      phase g whenever extFactor != 0) and Poisson dual sum for M2 >= 2 (extFactor_eq_dual_tsum),
+      and exposes finite-volume zeros of extFactor: universally at (g, phi) = (pi, pi) for all W
+      and M2 >= 2, where the exponential form fails for all M1 >= 2 (part1_fails_at_pi_pi), and at
+      some phi in (0, pi) for antiferromagnetic wilsonWeight (-15) at M2 = 2, g = pi
+      (antiferro_wilson_extFactor_zero_away_from_pi).
   - id: "Ai:2024cnp#EQ-11"
     kind: equation
     title: Reindexing the two cutoff sums
@@ -1074,7 +1166,7 @@ items:
       \,.
       \end{align}
     mathematical_summary: The authors cancel a common exterior factor after the Ω₂ limit. The resulting local sums weight sector k by (−1)^(−N_f k) exp(−iαk), with no explicit θ.
-    notes: "This step needs control of the leading exterior sector sum as well as a nonzero local normalization. If the leading sum cancels, fixed-index asymptotics alone do not justify division. With a vanishing leading phase sum the first moments of the inner weights enter the ratio. ANOM-001-08 computes this term and also exhibits a separate discrepancy at nonvanishing leading sum. T001-62 proves that for finite local supports in the Kernel model, with nonzero local normalization and nonzero corrected denominator wherever the exterior sum cancels, the Ω₂-first diagonal limit equals the local ratio at every θ iff the two phase-weighted moment pairs satisfy M₁(O) M₀(Z) = M₀(O) M₁(Z). This leaves continuum factorization open. T001-165 (2D compact U(1) Villain/Gaussian lattice gauge model, 1 <= P1, beta > 0; 4D QCD is outside) proves that in Order 2 (P2 -> infinity at fixed N) away from Dirichlet zeros EWindowTrunc converges to windowOpenExp P1 beta 0 (expObs c) = exp(T(c)/(2*beta)), while at every Dirichlet zero gamma = 2*pi*k/(2*N+1) in (0, 2*pi) (1 <= N, 1 <= k <= 2*N) it shifts to exp(T(c)/(2*beta)) * (1 + I*S(c)/(pi*beta)*tan(gamma/2)) (with odd tan(gamma/2) cancellation for cosLoopObs and a real-axis limit zero at lam_* = 2*pi^2*beta/(P1*tan(gamma/2)) for localPhaseObs). For chargeSourceObs at J = 0, first and second J-derivatives commute with P2 -> infinity away from zeros (to 0 and P1/(4*pi^2*beta)), while at Dirichlet zeros E'(0) -> I*P1/(2*pi^2*beta)*tan(gamma/2), E''(0) -> P1/(4*pi^2*beta), and the connected second derivative E''(0) - (E'(0))^2 jumps upward by +P1^2/(4*pi^4*beta^2)*tan(gamma/2)^2. Under the interface-coupled deformation gExt P2 beta (q - (1+kappa)*Q_1), fixed-q and away-from-zero Order-2 collapse survive for all kappa : R while the Dirichlet-zero anomaly rescales by (1+kappa). Note EWindowTrunc/ECoupledTrunc use Lean totalized division (a/0 = 0); eventual denominator non-vanishing is guaranteed by dirichletKernel N gamma != 0 or dirichletMom2 N gamma != 0 at roots."
+    notes: "This step needs control of the leading exterior sector sum as well as a nonzero local normalization. If the leading sum cancels, fixed-index asymptotics alone do not justify division. With a vanishing leading phase sum the first moments of the inner weights enter the ratio. ANOM-001-08 computes this term and also exhibits a separate discrepancy at nonvanishing leading sum. T001-62 proves that for finite local supports in the Kernel model, with nonzero local normalization and nonzero corrected denominator wherever the exterior sum cancels, the Ω₂-first diagonal limit equals the local ratio at every θ iff the two phase-weighted moment pairs satisfy M₁(O) M₀(Z) = M₀(O) M₁(Z). This leaves continuum factorization open. T001-165 (2D compact U(1) Villain/Gaussian lattice gauge model, 1 <= P1, beta > 0; 4D QCD is outside) proves that in Order 2 (P2 -> infinity at fixed N) away from Dirichlet zeros EWindowTrunc converges to windowOpenExp P1 beta 0 (expObs c) = exp(T(c)/(2*beta)), while at every Dirichlet zero gamma = 2*pi*k/(2*N+1) in (0, 2*pi) (1 <= N, 1 <= k <= 2*N) it shifts to exp(T(c)/(2*beta)) * (1 + I*S(c)/(pi*beta)*tan(gamma/2)) (with odd tan(gamma/2) cancellation for cosLoopObs and a real-axis limit zero at lam_* = 2*pi^2*beta/(P1*tan(gamma/2)) for localPhaseObs). For chargeSourceObs at J = 0, first and second J-derivatives commute with P2 -> infinity away from zeros (to 0 and P1/(4*pi^2*beta)), while at Dirichlet zeros E'(0) -> I*P1/(2*pi^2*beta)*tan(gamma/2), E''(0) -> P1/(4*pi^2*beta), and the connected second derivative E''(0) - (E'(0))^2 jumps upward by +P1^2/(4*pi^4*beta^2)*tan(gamma/2)^2. Under the interface-coupled deformation gExt P2 beta (q - (1+kappa)*Q_1), fixed-q and away-from-zero Order-2 collapse survive for all kappa : R while the Dirichlet-zero anomaly rescales by (1+kappa). Note EWindowTrunc/ECoupledTrunc use Lean totalized division (a/0 = 0); eventual denominator non-vanishing is guaranteed by dirichletKernel N gamma != 0 or dirichletMom2 N gamma != 0 at roots. T001-184 (2D compact U(1) lattice model for general PlaquetteWeight W, window size M1 >= 1, and fixed interface holonomy phi in (-pi, pi]; 4D QCD is outside) compares each prescription's effective angle with the source subvolume phase before and after exterior removal under uniform intrinsic phase exp(i*beta*k) (part4_source_phase_comparison; unequal phases (beta_W, beta_E) leave net angle beta_W - beta_E under Z_tilt != 0 in normCondFixedQPhased_general_tendsto): Parts (2) and (3a) (for nonnegative summable r with regMom r (g + beta) 0 != 0), together with unphased even-order vanishing (3b-even, for nonnegative summable r with summable r(Q)*Q^4, S_0 = S_1 = 0, S_2 != 0 in part3b_even_order_recovers_zero_angle, witnessed by binomialReg at g = pi and shifted to g + beta = pi via normCondRegPhased_eq_of_equal_phase), yield net angle 0, canceling both g and beta via the compensating factor exp(-i*beta*k) (whereas naive g = 0 without compensation disagrees when beta not in 2*pi*Z and (3 <= M1 or (M1 = 2 and phi != 0)), part4_naive_zero_angle_disagrees_with_post_exterior); odd-order vanishing for sharpReg N at shifted Dirichlet roots g + beta = 2*pi*p/(2*N+1) (1 <= N, 1 <= p <= 2*N) matches neither g + beta nor 0 when M1 >= 4 or (M1 = 3 and phi < pi) (and matches g + beta when M1 in {2, 3}, phi = pi); and degenerateEvenReg at g = 5*pi/6, phi = 0, M1 >= 3 witnesses vanishing O(1/M2) denominator (scaledNum -> c != 0, scaledDen -> 0) with unbounded norm blowup whenever the denominator is nonzero (part3b_vanishing_leading_denom_blowup). Normalized ratios use Lean totalized division (a / 0 = 0) with explicit denominator conditions."
     assumptions:
       - "Ai:2024cnp#ASSUMP-02"
       - "Ai:2024cnp#ASSUMP-03"
@@ -1109,6 +1201,16 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.order2_phaseSource_limit_zero_at_root
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.coupled_interface_factorization_comparison
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part4_source_phase_comparison
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.normCondFixedQPhased_general_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part4_naive_zero_angle_disagrees_with_post_exterior
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part3b_even_order_recovers_zero_angle
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_184.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_184.part3b_vanishing_leading_denom_blowup
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra

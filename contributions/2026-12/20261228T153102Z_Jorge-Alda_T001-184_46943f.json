@@ -1,0 +1,34 @@
+{
+  "id": "20261228T153102Z_Jorge-Alda_T001-184_46943f",
+  "task_id": "T001-184",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalize all five parts of T001-184 (sorry-free, standard axioms only) for conditional window-charge weights given window size M1 >= 1 and interface holonomy phi in (-pi, pi] in the 2D compact U(1) lattice model with general PlaquetteWeight W (no 4D QCD claim): (1) finite-volume unrestricted factorization for M2 >= 1 (g' = g when extFactor W M2 g phi != 0) and Poisson dual sum (M2 >= 2), universal (g, phi) = (pi, pi) zero for M2 >= 2 causing exponential-form failure for M1 >= 2, M2 >= 2, M2 = 1 non-vanishing on (-pi, pi], positive real part and non-vanishing at g = 0 (M2 >= 1) and even M2 >= 2 at phi = 0, plus an antiferromagnetic wilsonWeight (-15) zero at M2 = 2, g = pi for some phi in (0, pi); (2) quantitative O(M2^(-1)) LCLT (M >= 2) and fixed-Q M2 -> infty limit p0Cond (independent of g, Q; effective angle g' = 0; strictly positive denominator windowNormZero W M1 phi > 0) with exact O(M2^(-1)) correction; (3) M2 -> infty first regulated sums: g' = 0 for nonnegative summable r with regMom r g 0 != 0 or even vanishing order regMom r g 0 = regMom r g 1 = 0, regMom r g 2 != 0 (summable r(Q)*Q^4; binomialReg witness at g = pi), affine limit at S0 = 0, S2 != 2*S1*<k>_0 (nonnegative summable r with summable r(Q)*Q^4), sharpReg N at Dirichlet roots g_p = 2*pi*p/(2*N+1) (1 <= N, 1 <= p <= 2*N) with exponential classification (no g' : C when M1 >= 4 or (M1 = 3 and phi < pi); real g' = g_p when M1 in {2, 3} and phi = pi; no real g' when M1 = 2 and phi in (-pi, pi) \\ {0}), N-first stabilization (M1, M2 >= 1) vs M2-first g = 2*pi/3 oscillation for some n : Z when 3 <= M1 or (M1 = 2 and phi != 0), plus vanishing-denominator witnesses (asymTwoPointReg at g = pi, M1 = 1, phi = pi, M2 >= 2 where condWeightReg = 0 identically giving totalized 0/0 = 0, and degenerateEvenReg at g = 5*pi/6, phi = 0, M1 >= 3 with scaledNum -> c != 0, scaledDen -> 0, and unbounded norm blowup whenever the denominator is nonzero); (4) source phase comparison with uniform intrinsic phase beta showing Part (1) (M2 >= 1) matches pre-exterior g + beta when extFactor W M2 (g + beta) phi != 0, Parts (2)/(3a) (for nonnegative summable r with regMom r (g + beta) 0 != 0) match post-exterior net angle 0 via compensating exp(-i*beta*k) (and naive g = 0 without compensation disagrees when beta not in 2*pi*Z and (3 <= M1 or (M1 = 2 and phi != 0))), and sharpReg N at shifted Dirichlet roots g + beta = 2*pi*p/(2*N+1) (1 <= N, 1 <= p <= 2*N) matches neither g + beta nor 0 when M1 >= 4 or (M1 = 3 and phi < pi) while matching g + beta when M1 in {2, 3} and phi = pi; (5) separation of conditional factorization from 2D i.i.d. convolution via weak-scaling sufficiency theorems without factorization (finite window support, nonzero normalization, weak scaling / dominated weak scaling) and explicit non-factorized counterexamples J_hid, J_weak, and J_O1.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_184.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 130,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 929,
+  "created_at": "2026-12-28T15:31:02Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "2b55c79f16f3486ebcf834480a51b18768ce2569f2d45736a994d7692325a96b",
+    "report_sha256": "33c70b6c9dacd2c156a3dcba2acb2391ada1a8a7793cdc4dad0b95e6a6143500",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 5,
+    "attested_at": "2026-12-28T15:30:28Z"
+  }
+}
