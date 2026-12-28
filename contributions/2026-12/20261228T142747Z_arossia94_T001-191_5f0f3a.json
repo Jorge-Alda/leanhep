@@ -1,0 +1,34 @@
+{
+  "id": "20261228T142747Z_arossia94_T001-191_5f0f3a",
+  "task_id": "T001-191",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Derived the single-mode insertion from finite chiral block determinants. For factorial sector weights, compared the vertex with a regulator on total or residual charge and evaluated fixed-volume massless and volume-first limits. Integrated open-boundary matrix examples give additional phase and limit behavior.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_191.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 115,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 932,
+  "created_at": "2026-12-28T14:27:47Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "f3a2c7d25e036a86c95222a5837519a09c604bb67eec0413969eef26af877ce8",
+    "report_sha256": "1aa57fb7e7d74d90c77b375a355ab7012f70a676271a8e1dbb995f046cf08f36",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2026-12-28T14:20:39Z"
+  }
+}

@@ -706,7 +706,8 @@ items:
       \bar h(x,x^\prime) m^{-1} {\rm e}^{-{\rm i}\alpha \gamma^5}\label{correlation:function}\,.
       \end{align}
     mathematical_summary: The authors report the free contribution plus κ times the averaged overlap times exp(−iαγ⁵)/m after the volume limit followed by the cutoff limit.
-    notes: "Take x = 2κΩ → +∞, for example at fixed κ > 0. The fixed-index asymptotic in ASSUMP-02 then gives this cancellation at a fixed cutoff if the leading denominator is nonzero. For w = −exp(i(α + θ)) = exp(2πi/3), the sum of w^n over |n| ≤ N vanishes at N = 3k + 1. Such windows occur infinitely often. Taking the outer limit requires a separate analysis of those ratios. T001-102 treats the one-flavour sector sums of the dilute gas with real y = kappa > 0 and real volume x → ∞ (tendsto_normCorr_euclidean; the factor (-1)^{n+nbar} is explicit in the summand, so the Bessel argument is 2yx with twist −e^{i(alpha+theta)}). For m != 0, at cutoffs with nonvanishing Dirichlet sum the volume limit is S + (kappa h/m) e^{-i alpha gamma^5}, matching L550–552. Exceptional cutoffs exist iff alpha + theta = pi p/r with p, r odd and r not dividing p. For h != 0 and m != 0 (nontrivial Hausdorff algebra) they give a different value, and the outer limit exists exactly off this set of angles. Here h, S, m are scalar coefficients and gamma^5 an abstract involution, not the spinor propagators of the source, and the averaging over overlaps is not formalized. Status partially_proved: the printed formula fails at the exceptional angles."
+    notes: "Take x = 2κΩ → +∞, for example at fixed κ > 0. The fixed-index asymptotic in ASSUMP-02 then gives this cancellation at a fixed cutoff if the leading denominator is nonzero. For w = −exp(i(α + θ)) = exp(2πi/3), the sum of w^n over |n| ≤ N vanishes at N = 3k + 1. Such windows occur infinitely often. Taking the outer limit requires a separate analysis of those ratios. T001-102 treats the one-flavour sector sums of the dilute gas with real y = kappa > 0 and real volume x → ∞ (tendsto_normCorr_euclidean; the factor (-1)^{n+nbar} is explicit in the summand, so the Bessel argument is 2yx with twist −e^{i(alpha+theta)}). For m != 0, at cutoffs with nonvanishing Dirichlet sum the volume limit is S + (kappa h/m) e^{-i alpha gamma^5}, matching L550–552. Exceptional cutoffs exist iff alpha + theta = pi p/r with p, r odd and r not dividing p. For h != 0 and m != 0 (nontrivial Hausdorff algebra) they give a different value, and the outer limit exists exactly off this set of angles. Here h, S, m are scalar coefficients and gamma^5 an abstract involution, not the spinor propagators of the source, and the averaging over overlaps is not formalized. Status partially_proved: the printed formula fails at the exceptional angles.
+      In the factorial matrix model of T001-191 with no paired blocks and scale x>0, a common source on the unpaired entries gives the coefficient x exp(i θd + i α(d−k)) times the Bessel weight of d−k, for k=+1 or −1. This also holds at m=0. At fixed positive mass and activity density, the normalized translated-weight ratio tends to exp(−i k α) as volume grows at a regular fixed cutoff. At finite positive volume the chiral limit depends on which charges the regulator includes. The matrix calculation isolates the vertex coefficient from the spinor overlaps of the correlator."
     assumptions:
       - "Ai:2024cnp#ASSUMP-01"
       - "Ai:2024cnp#ASSUMP-02"
@@ -716,6 +717,32 @@ items:
       - "Ai:2024cnp#LIMIT-03"
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Sums.bessel_root_all
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Sums.bessel_root_eventually_nonzero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Counting.full_vertex_density
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Mass.fixed_charge_massless_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Mass.fixed_charge_massless_pole
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Mass.volume_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Counting.cofactor_sector
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Counting.partition_sector
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Mass.finite_massless
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Mass.summable_massless
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Mass.root_volume_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.OpenIntegral.oneMode_ratio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.OpenIntegral.singular_oneMode
       - file: LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean
         declaration: LeanHEP.Topics.StrongCP.SubleadingRootOfUnity.shiftedRatio_tendsto_zero_mod_three
       - file: LeanHEP/Topics/StrongCP/Extensions/SubleadingRootOfUnityRatio.lean
