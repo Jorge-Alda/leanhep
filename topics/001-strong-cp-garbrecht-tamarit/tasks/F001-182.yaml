@@ -1,0 +1,19 @@
+id: F001-182
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-182
+triggered_by_review: R001-182
+title: "Fix `summary_drift` discovered in `T001-182` (review `R001-182`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 978
+depends_on:
+  - R001-182
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_182.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-182` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-182.yaml`).
+  Reviewer finding: The regulator limits have the stated moment and normalization conditions. At angle π, the Bessel exponent has two maximizers for 0 < α < 1. They merge at π as α approaches one from below, and π is the unique maximizer for α ≥ 1. The public description calls the transition second order, but the reviewed declarations do not establish the order through regularity of the maximized exponent. The review witness gives three limits for the same insertion and two explicit scores with identical maximizers and different differentiability of their maximal values.
+  Verify locally with `./leanhep-cli verify --task F001-182` and submit with `./leanhep-cli submit F001-182`.
