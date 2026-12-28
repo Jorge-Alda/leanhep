@@ -1,0 +1,24 @@
+{
+  "id": "20261228T203709Z_arossia94_T001-186_b419b6",
+  "task_id": "T001-186",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "checkpoint",
+  "status": "checkpoint",
+  "summary": "Classified the orbits of continuous interval potentials and of pairs with a variable transition phase for unrestricted, integer-turn and zero endpoint differences. A normalized section identifies equivariant functions on pairs with stabilizer-equivariant functions and extends stabilizer cocycles. Continuous real characters realize every winding phase; strict translation invariance and rephasing give explicit restrictions. Smooth twisted plane waves have energies (n+φ/(2π)−b)²/2. For the separate maximal diagonal model on ℓ²(ℤ), the point spectrum is exactly the range of its energy sequence.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/checkpoints/T001-186/20261228T203709Z_arossia94.yaml",
+    "LeanHEP/Topics/StrongCP/Extensions/T001_186.lean"
+  ],
+  "metrics": {
+    "helper_declarations_proved": 30,
+    "remaining_subgoals_count": 2,
+    "documented_dead_ends": 1
+  },
+  "github_issue": 970,
+  "created_at": "2026-12-28T20:37:09Z"
+}
