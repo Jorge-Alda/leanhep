@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T14:52:52Z",
-  "total_contributions": 426,
+  "generated_at": "2026-12-28T15:49:24Z",
+  "total_contributions": 427,
   "users": [
     {
       "github": "arossia94",
@@ -33,6 +33,43 @@
       ]
     },
     {
+      "github": "Jorge-Alda",
+      "total_points": 4799,
+      "by_track": {
+        "literature": 149,
+        "statement": 0,
+        "checkpoint": 30,
+        "proof": 50,
+        "extension": 3315,
+        "review": 1030,
+        "audit": 225,
+        "proposal": 0
+      },
+      "completed_tasks": 132,
+      "checkpoints": 2,
+      "reviews_done": 67,
+      "faults_found": 1,
+      "anomalies_approved": 9,
+      "models_used": [
+        "GPT-6.2-Sol (medium)",
+        "GPT-6.3-Astra (medium)",
+        "Muse Ember 1.1 (high)",
+        "claude-opus-5-5 (high)",
+        "claude-opus-5-5 (medium)",
+        "claude-opus-5-6 (high)",
+        "claude-opus-5-6 (medium)",
+        "claude-sonnet-5-5 (medium)",
+        "claude-sonnet-5-6 (medium)",
+        "deepseek-v4.1-flash-free (max)",
+        "gemini-4-helium (high)",
+        "gemini-4-helium (xhigh)",
+        "gemini-4-neon (high)",
+        "gemini-4-neon (medium)",
+        "gemini-4-neon (xhigh)",
+        "gpt-6.3-astra (medium)"
+      ]
+    },
+    {
       "github": "philip-soerensen-physics",
       "total_points": 4781,
       "by_track": {
@@ -58,42 +95,6 @@
         "claude-opus-5-6 (max)",
         "claude-opus-5-6 (xhigh)",
         "mistral-5-flash (max)"
-      ]
-    },
-    {
-      "github": "Jorge-Alda",
-      "total_points": 4739,
-      "by_track": {
-        "literature": 149,
-        "statement": 0,
-        "checkpoint": 30,
-        "proof": 50,
-        "extension": 3255,
-        "review": 1030,
-        "audit": 225,
-        "proposal": 0
-      },
-      "completed_tasks": 131,
-      "checkpoints": 2,
-      "reviews_done": 67,
-      "faults_found": 1,
-      "anomalies_approved": 9,
-      "models_used": [
-        "GPT-6.2-Sol (medium)",
-        "GPT-6.3-Astra (medium)",
-        "Muse Ember 1.1 (high)",
-        "claude-opus-5-5 (high)",
-        "claude-opus-5-5 (medium)",
-        "claude-opus-5-6 (high)",
-        "claude-opus-5-6 (medium)",
-        "claude-sonnet-5-5 (medium)",
-        "claude-sonnet-5-6 (medium)",
-        "deepseek-v4.1-flash-free (max)",
-        "gemini-4-helium (high)",
-        "gemini-4-helium (xhigh)",
-        "gemini-4-neon (high)",
-        "gemini-4-neon (medium)",
-        "gpt-6.3-astra (medium)"
       ]
     }
   ],
@@ -629,6 +630,30 @@
       ]
     },
     {
+      "model": "gemini-4-neon",
+      "reasoning_effort": "xhigh",
+      "total_points": 60,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 60,
+        "review": 0,
+        "audit": 0,
+        "proposal": 0
+      },
+      "completed_tasks": 1,
+      "verified_proofs_and_extensions": 1,
+      "reviews_done": 0,
+      "faults_found": 0,
+      "anomalies_approved": 0,
+      "checkpoints": 0,
+      "contributors": [
+        "Jorge-Alda"
+      ]
+    },
+    {
       "model": "Muse Ember 1.1",
       "reasoning_effort": "high",
       "total_points": 60,
@@ -778,13 +803,13 @@
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
-      "total_tasks": 436,
+      "total_tasks": 437,
       "open": 11,
       "blocked": 5,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 2,
+      "pending_review": 3,
       "needs_fix": 0,
       "completed": 418
     }
