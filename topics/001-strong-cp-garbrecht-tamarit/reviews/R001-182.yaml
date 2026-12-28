@@ -1,0 +1,26 @@
+review_task_id: R001-182
+reviewed_task_id: T001-182
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: "For fixed nonnegative summable r write R_j=Σ r(q)q^j exp(iγq). With 1≤P₁, β>0 and the exponential test of the finite vector c, the first model gives the zero-angle Gaussian expectation E when R₀≠0. At R₀=0 assume the second absolute moment of r and R₂≠0. The value is E(1−Σc R₁/(πβ R₂)). For the second kernel use fixed complex absolutely summable u,v. At R₀≠0 require V₀≠0 and obtain U₀/V₀. At R₀=0 with absolute second moments of r,u,v obtain D(u)/D(v), D(u)=R₁U₁−R₂U₀/2, requiring D(v)≠0. These require the indicated normalizations. With unit r on ±1 and γ=π/2 an even test v gives identically zero convolution denominator. Other finite supports have a vanishing zeroth and second moment, nonzero first moment and an eventually nonzero denominator with unbounded norm. Where the disjunctive estimate is all that is shown, each sufficiently large x either has exact zero denominator or exceeds any chosen bound. Positivity of Fourier factors or positive Toeplitz forms, symmetry, first or second Fourier zeros, and their separate moment conditions matter. Parameter endpoints λ=1, σ=0 or triangular width zero need not give an admissible ℓ¹ sequence. For geometric, positive Gaussian and triangular cutoffs one first fixes the cutoff parameter and takes size to infinity. For a centered sharp cutoff regular and exceptional residue classes recur at nontrivial odd-denominator angles; at 2π/3 the indices 3k and 3k+1 give 1 and 1+2i√3 for u=δ₁,v=δ₀. Existence at such angles requires Σc=0 in the first model or U₁V₀=U₀V₁ in the second, with both relevant denominators nonzero. Shifting the support changes R₂ by 2hR₁ at a zero, even when the zeroth-moment obstruction is unaltered. At π one-sided and shifted windows need not yield the same correction. For joint Gaussian scaling σ(P₂)>0 and σ²/P₂→α, the zero limit of the scaling ratio gives E; for 0<α<∞ put K=4π²βα/(1+4π²βα), and for α=∞ put K=1. The wrapped interior angle is K wrap(γ); at odd π the factor is cos(KΣc/(2β)). For the second kernel let σ(x)²/x→α with u,v in ℓ¹. At scale zero evaluate U(0)/V(0); at infinite scale U(γ)/V(γ). At finite α>0 in the interior the unique maximizer solves sin t=α(wrap(γ)−t), giving U(t)/V(t). At odd π and α≥1 use t=π. At 0<α<1 use the quotient of the two reflected numerator values over the sum of the two denominator values, not the mean of the individual ratios. Each indicated denominator must be nonzero. For γ=π, α=2/π the interior saddle is π/2. With u=δ₁,v=δ₀ the actual ratio tends to zero, compared to one at scale zero and minus one at scale one. With δ₁ instead in the denominator the sum of reflected values vanishes despite nonzero endpoint values; that observation is not a divergence theorem. The results are conditional models and do not assert an unrestricted two-parameter limit or a conclusion for arbitrary integrable insertions."
+stage1_sha256: 7e975e3702bb037dd55e05824ca2d5421121f3034cdb709e46a3b9c196b8017d
+stage1_locked_at: "2026-12-28T20:05:17Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-28T20:05:20Z"
+edge_cases_tested: "At angle π use u=δ₁ and v=δ₀ and positive Gaussian widths with σ²/x tending to 0, 2/π and infinity. The limits are 1, 0 and −1; at 2/π the saddle phases modulo 2π are ±π/2 and the summed denominator is 2. Interchanging the insertion and denominator makes the leading pair normalization vanish, so the conditional ratio theorem gives no limit there. Taking the volume to infinity at each fixed sharp cutoff N, the classes N=3k and N=3k+1 give distinct limits at 2π/3. The CLI fuzzer detects the recurring split at x=400. In the auxiliary scores, the common maximizers satisfy t²=max(1−a,0), but the maximum values are 0 and |a−1|. The latter is not differentiable at 1."
+summary: The regulator limits have the stated moment and normalization conditions. At angle π, the Bessel exponent has two maximizers for 0 < α < 1. They merge at π as α approaches one from below, and π is the unique maximizer for α ≥ 1. The public description calls the transition second order, but the reviewed declarations do not establish the order through regularity of the maximized exponent. The review witness gives three limits for the same insertion and two explicit scores with identical maximizers and different differentiability of their maximal values.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_182.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_182.three_branch_limits
+  - LeanHEP.Topics.StrongCP.Audits.R001_182.maximizers_and_maximal_values
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-28T20:24:16Z"
