@@ -1,0 +1,36 @@
+{
+  "id": "20261228T175125Z_arossia94_R001-184_f94bf0",
+  "task_id": "R001-184",
+  "reviewed_task_id": "T001-184",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-184] Certified the five-part conditional-weight calculation within the stated two-dimensional lattice model. The review witness proves that at g = φ = π, with two window plaquettes and one exterior plaquette, every admissible weight has a nonzero exterior factor and a nonzero n = 0 entry. The unnormalized weights admit the real angle π. Their sector sum vanishes and Lean assigns zero to every normalized quotient.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-184.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_184.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 942,
+  "created_at": "2026-12-28T17:51:25Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "aadc5c645c694e0583e09f44e0fbef3dc4c73c71a6688ae4c20ffe4a69d66567",
+    "report_sha256": "8242f4dd727dee42b97d736e5f18df09b3de8ff24b0f8d5e8a19725e4a69fc02",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-28T17:19:47Z"
+  }
+}
