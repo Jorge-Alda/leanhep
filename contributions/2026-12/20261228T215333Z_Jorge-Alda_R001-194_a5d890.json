@@ -1,0 +1,36 @@
+{
+  "id": "20261228T215333Z_Jorge-Alda_R001-194_a5d890",
+  "task_id": "R001-194",
+  "reviewed_task_id": "T001-194",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-194] Certified T001-194: all 56 declarations (43 theorems, 11 definitions, and 2 ProvenanceRecords) compile sorry-free with no custom axioms, both ProvenanceRecords and all 18 claims.yaml lean_refs match verbatim, Ai:2024cnp#EQ-06 (previously audited) and #EQ-07 (partially_proved) have honest scopes, and all totalized-division/mass-scaling caveats are explicitly stated. Independent witness LeanHEP/Topics/StrongCP/Audits/R001_194.lean proves non-vacuity and boundary behavior across regular, exceptional, mixed-denominator, zero-denominator, and small-mass regimes: at kappa = m = b = L = 1, R = alpha = chi = 0, theta = phi = pi/3 (orderOf (-phase (pi/3)) = 3 proved in neg_phase_pi_div_three_props), fixed-d and N = 0 volume limits tend to 2 while N = 1 tends to 2 + 2*sqrt(3)*I, the outer cutoff limit fails to exist, sum-first tends to 1/2 + (sqrt(3)/2)*I, and mixed-denominator sum-first decays to 0; at kappa = m = b = L = 1, R = alpha = chi = 0, theta = phi = 2*pi/3 (orderOf (-phase (2*pi/3)) = 6 proved), every cutoff is regular, the outer volume-first limit is 2, sum-first is 3/2 + (sqrt(3)/2)*I != 0, and mixed-denominator norm diverges; at w = -phase(pi/3) with b = 0, h = w, j = 1, the regular volume-first and sum-first values agree while cutoffValue still fails to converge (h != j and dirichletSum 1 w = 0); at N = 1, w = -1, IVT gives x0 > 0 with cutoffDen 1 (-1) x0 = 0 and cutoffNum 1 (-1) 0 1 0 x0 != 0 (totalized cutoffRatio 1 (-1) 0 1 0 x0 = 0) while cutoffDen 1 (-1) x is eventually nonzero; and (m + m^2)/m -> 1 vs (1/m)/m -> +infty as m -> 0+.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-194.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_194.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 10,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 975,
+  "created_at": "2026-12-28T21:53:33Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "943b83293ed5b5a1189273e7d78c20403d26e0a5d66104bfb81b03aaecd826cf",
+    "report_sha256": "1f90ef91cded79dfc9d7b6ca3f7345980865dd97f056871a042eb704bff45aa8",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-28T21:51:58Z"
+  }
+}

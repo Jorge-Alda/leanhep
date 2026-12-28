@@ -1,0 +1,34 @@
+review_task_id: R001-194
+reviewed_task_id: T001-194
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "BlindModule_1 analyzes ratios of symmetric truncated sums Fn_6(N, w, b, u, j, x) = (sum_{d=-N}^N w^d (b I_d(x) + u I_{d+1}(x) + j I_{d-1}(x))) / (sum_{d=-N}^N w^d I_d(x)) built from the integral-defined real functions I_d(x) = (1/pi) int_0^pi exp(x cos t) cos(d t) dt (with an equivalent phase-weighted formulation Fn_8 at w = -exp(i(chi+phi)), u = p exp(i chi), j = q/exp(i chi), and a stipulated algebraic specialization p = (kappa/m) L exp(i(alpha-chi)), q = (kappa/m) R exp(i(chi-alpha)) whose kappa/m factor uses Lean unguarded real division and therefore vanishes identically when m = 0 or kappa = 0). It establishes three main limit behaviors: (i) for fixed d (Thm_11, Thm_28), the single-term ratio tends to b + u + j as x -> +inf; (ii) taking x -> +inf first at fixed N (Thm_17-Thm_23, Thm_26, Thm_29) for w != 0 (and kappa > 0 under x = 2 kappa Omega) yields the piecewise value Fn_7(N, w, b, u, j), equal to b + u + j when sum_{d=-N}^N w^d != 0 and shifted by -2(u-j)(w-1)/(w+1) when sum_{d=-N}^N w^d = 0 (which occurs periodically iff w != 1 has odd multiplicative order, or for w = -exp(i(alpha+theta)) iff alpha+theta = pi p/r with odd p in Z, odd r in N, r not dividing p), so lim_{N->inf} Fn_7 exists iff it equals b+u+j and either u = j or no N zeros sum_{d=-N}^N w^d; and (iii) taking N -> inf first at fixed x in R for w = -exp(i t) (Thm_34-Thm_36, Thm_43) yields the x-independent constant b + u/(-exp(i t)) + j(-exp(i t)) (which under the explicit hypothesis chi+phi = alpha+theta simplifies to b - (kappa/m) L exp(-i theta) - (kappa/m) R exp(i theta), and equals b+u+j iff w = 1 or u = j w by Thm_24, noting that at odd-order roots of unity with u = j w != j the algebraic values match while lim_N Fn_7 still diverges), while replacing the denominator weight by +exp(i t) (Thm_37-Thm_42) yields (b + u/(-exp(i t)) + j(-exp(i t))) exp((-2 cos t) x), which as x -> +inf vanishes identically when j(exp(i t))^2 - b exp(i t) + u = 0, decays to 0 when cos t > 0, stays constant when cos t = 0, and diverges in norm when cos t < 0 and the prefactor is nonzero. Two standalone right-hand 0+ lemmas (Thm_12-Thm_13) on kappa(m)/m and (c/m)/m (c > 0) are proved without being composed into the ratio theorems, and all finite-(N,x) quotients inherit Lean a/0 = 0 totalized-division behavior on the nonempty zero locus of Fn_4 (Thm_14)."
+stage1_sha256: 340733b6cd03e91d14d868877ed109425d0b7a1ae76ea1dacbdf4fe0119cfc9e
+stage1_locked_at: "2026-12-28T21:31:45Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-28T21:31:46Z"
+edge_cases_tested: "Tested neighbouring sector-weight ratios sectorWeight 0 (d ± 1) x / sectorWeight 0 d x at chi = 0 (both tending to -1 via both_neighbors_at_zero; even shifts tend to +1), odd-order root of unity w = -phase(pi/3) at kappa = m = b = L = 1, R = alpha = chi = 0, theta = phi = pi/3 (orderOf w = 3 proved: dirichletSum 0 w = 1, dirichletSum 1 w = 0, cutoffValue at b = 1, h = 1, j = 0 jumping from 2 at N = 0 to 2 + 2*sqrt(3)*I at N = 1 and outer limit failing, confirmed by CLI fuzzer at N=10, x=400), even-order root w = -phase(2*pi/3) at kappa = m = b = L = 1, R = alpha = chi = 0, theta = phi = 2*pi/3 (orderOf w = 6 proved: all cutoffs regular, outer limit 2, sum-first coefficient 3/2 + (sqrt(3)/2)*I != 0, and mixed-denominator norm diverging to +infty since cos(2*pi/3) = -1/2 < 0 and the sum-first coefficient is nonzero), aligned coefficients b = 0, h = w, j = 1 at w = -phase(pi/3) (regular and sum-first values agree while cutoffValue N w 0 w 1 still fails to converge because h != j and dirichletSum 1 w = 0), finite-volume zero denominator at N = 1, w = -1 (IVT witness x0 > 0 with cutoffDen 1 (-1) x0 = 0 and cutoffNum 1 (-1) 0 1 0 x0 != 0 where totalized cutoffRatio 1 (-1) 0 1 0 x0 returns 0, versus eventual nonvanishing), m = 0 totalized kappa/0 = 0 behavior inspected in T001_194.leftEvent/rightEvent, and m -> 0+ scaling (m + m^2)/m -> 1 versus (1/m)/m -> +infty."
+summary: "Certified T001-194: all 56 declarations (43 theorems, 11 definitions, and 2 ProvenanceRecords) compile sorry-free with no custom axioms, both ProvenanceRecords and all 18 claims.yaml lean_refs match verbatim, Ai:2024cnp#EQ-06 (previously audited) and #EQ-07 (partially_proved) have honest scopes, and all totalized-division/mass-scaling caveats are explicitly stated. Independent witness LeanHEP/Topics/StrongCP/Audits/R001_194.lean proves non-vacuity and boundary behavior across regular, exceptional, mixed-denominator, zero-denominator, and small-mass regimes: at kappa = m = b = L = 1, R = alpha = chi = 0, theta = phi = pi/3 (orderOf (-phase (pi/3)) = 3 proved in neg_phase_pi_div_three_props), fixed-d and N = 0 volume limits tend to 2 while N = 1 tends to 2 + 2*sqrt(3)*I, the outer cutoff limit fails to exist, sum-first tends to 1/2 + (sqrt(3)/2)*I, and mixed-denominator sum-first decays to 0; at kappa = m = b = L = 1, R = alpha = chi = 0, theta = phi = 2*pi/3 (orderOf (-phase (2*pi/3)) = 6 proved), every cutoff is regular, the outer volume-first limit is 2, sum-first is 3/2 + (sqrt(3)/2)*I != 0, and mixed-denominator norm diverges; at w = -phase(pi/3) with b = 0, h = w, j = 1, the regular volume-first and sum-first values agree while cutoffValue still fails to converge (h != j and dirichletSum 1 w = 0); at N = 1, w = -1, IVT gives x0 > 0 with cutoffDen 1 (-1) x0 = 0 and cutoffNum 1 (-1) 0 1 0 x0 != 0 (totalized cutoffRatio 1 (-1) 0 1 0 x0 = 0) while cutoffDen 1 (-1) x is eventually nonzero; and (m + m^2)/m -> 1 vs (1/m)/m -> +infty as m -> 0+."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_194.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_194.phase_pi_div_three
+  - LeanHEP.Topics.StrongCP.Audits.R001_194.phase_neg_pi_div_three
+  - LeanHEP.Topics.StrongCP.Audits.R001_194.phase_two_pi_div_three
+  - LeanHEP.Topics.StrongCP.Audits.R001_194.phase_neg_two_pi_div_three
+  - LeanHEP.Topics.StrongCP.Audits.R001_194.dirichletSum_zero_eq_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_194.neg_phase_pi_div_three_props
+  - LeanHEP.Topics.StrongCP.Audits.R001_194.nonvacuous_regular_and_exceptional_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_194.nonvacuous_convergent_and_mixed_divergence_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_194.agreed_regular_value_still_oscillates_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_194.finite_volume_zero_denominator_and_mass_scaling_witness
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-28T21:53:33Z"
