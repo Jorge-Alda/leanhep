@@ -1,0 +1,36 @@
+{
+  "id": "20261228T202416Z_arossia94_R001-182_076e45",
+  "task_id": "R001-182",
+  "reviewed_task_id": "T001-182",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-182] The regulator limits have the stated moment and normalization conditions. At angle π, the Bessel exponent has two maximizers for 0 < α < 1. They merge at π as α approaches one from below, and π is the unique maximizer for α ≥ 1. The public description calls the transition second order, but the reviewed declarations do not establish the order through regularity of the maximized exponent. The review witness gives three limits for the same insertion and two explicit scores with identical maximizers and different differentiability of their maximal values.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-182.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_182.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 963,
+  "created_at": "2026-12-28T20:24:16Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "50e74ccb063b2e3bf65d5f73f4c107c69bc32990050ca0c5bcbaeafa49067283",
+    "report_sha256": "10d34d2b804f2c470e76e2d7f43f55dc0f5cc14f8de465d0bf0993fafd88a3de",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-28T20:17:43Z"
+  }
+}

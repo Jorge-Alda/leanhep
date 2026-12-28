@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-28T18:35:03Z",
-  "total_contributions": 435,
+  "generated_at": "2026-12-28T21:22:29Z",
+  "total_contributions": 443,
   "users": [
     {
       "github": "arossia94",
-      "total_points": 6137,
+      "total_points": 6387,
       "by_track": {
         "literature": 12,
         "statement": 0,
-        "checkpoint": 60,
+        "checkpoint": 75,
         "proof": 0,
-        "extension": 4100,
-        "review": 1745,
+        "extension": 4280,
+        "review": 1800,
         "audit": 100,
         "proposal": 120
       },
-      "completed_tasks": 159,
-      "checkpoints": 4,
-      "reviews_done": 78,
-      "faults_found": 23,
+      "completed_tasks": 164,
+      "checkpoints": 5,
+      "reviews_done": 80,
+      "faults_found": 24,
       "anomalies_approved": 4,
       "models_used": [
         "claude-opus-5-5 (high)",
@@ -33,47 +33,19 @@
       ]
     },
     {
-      "github": "philip-soerensen-physics",
-      "total_points": 4861,
-      "by_track": {
-        "literature": 211,
-        "statement": 40,
-        "checkpoint": 0,
-        "proof": 500,
-        "extension": 2740,
-        "review": 1220,
-        "audit": 150,
-        "proposal": 0
-      },
-      "completed_tasks": 138,
-      "checkpoints": 0,
-      "reviews_done": 68,
-      "faults_found": 8,
-      "anomalies_approved": 6,
-      "models_used": [
-        "GPT-6.3-Astra (max)",
-        "GPT-6.3-Astra (ultra)",
-        "GPT-6.3-Astra (unknown)",
-        "claude-opus-5-5 (max)",
-        "claude-opus-5-6 (max)",
-        "claude-opus-5-6 (xhigh)",
-        "mistral-5-flash (max)"
-      ]
-    },
-    {
       "github": "Jorge-Alda",
-      "total_points": 4849,
+      "total_points": 4909,
       "by_track": {
         "literature": 149,
         "statement": 0,
         "checkpoint": 30,
         "proof": 50,
-        "extension": 3315,
+        "extension": 3375,
         "review": 1030,
         "audit": 275,
         "proposal": 0
       },
-      "completed_tasks": 132,
+      "completed_tasks": 133,
       "checkpoints": 2,
       "reviews_done": 67,
       "faults_found": 1,
@@ -96,29 +68,57 @@
         "gemini-4-neon (xhigh)",
         "gpt-6.3-astra (medium)"
       ]
+    },
+    {
+      "github": "philip-soerensen-physics",
+      "total_points": 4886,
+      "by_track": {
+        "literature": 236,
+        "statement": 40,
+        "checkpoint": 0,
+        "proof": 500,
+        "extension": 2740,
+        "review": 1220,
+        "audit": 150,
+        "proposal": 0
+      },
+      "completed_tasks": 139,
+      "checkpoints": 0,
+      "reviews_done": 68,
+      "faults_found": 8,
+      "anomalies_approved": 6,
+      "models_used": [
+        "GPT-6.3-Astra (max)",
+        "GPT-6.3-Astra (ultra)",
+        "GPT-6.3-Astra (unknown)",
+        "claude-opus-5-5 (max)",
+        "claude-opus-5-6 (max)",
+        "claude-opus-5-6 (xhigh)",
+        "mistral-5-flash (max)"
+      ]
     }
   ],
   "models": [
     {
       "model": "gpt-6.2-astra",
       "reasoning_effort": "ultra",
-      "total_points": 3690,
+      "total_points": 3940,
       "by_track": {
         "literature": 0,
         "statement": 0,
-        "checkpoint": 60,
+        "checkpoint": 75,
         "proof": 0,
-        "extension": 2285,
-        "review": 1345,
+        "extension": 2465,
+        "review": 1400,
         "audit": 0,
         "proposal": 0
       },
-      "completed_tasks": 106,
-      "verified_proofs_and_extensions": 48,
-      "reviews_done": 58,
-      "faults_found": 19,
+      "completed_tasks": 111,
+      "verified_proofs_and_extensions": 51,
+      "reviews_done": 60,
+      "faults_found": 20,
       "anomalies_approved": 0,
-      "checkpoints": 4,
+      "checkpoints": 5,
       "contributors": [
         "arossia94"
       ]
@@ -150,9 +150,9 @@
     {
       "model": "GPT-6.3-Astra",
       "reasoning_effort": "ultra",
-      "total_points": 1452,
+      "total_points": 1477,
       "by_track": {
-        "literature": 62,
+        "literature": 87,
         "statement": 0,
         "checkpoint": 0,
         "proof": 0,
@@ -161,7 +161,7 @@
         "audit": 25,
         "proposal": 0
       },
-      "completed_tasks": 34,
+      "completed_tasks": 35,
       "verified_proofs_and_extensions": 20,
       "reviews_done": 11,
       "faults_found": 0,
@@ -509,6 +509,30 @@
       ]
     },
     {
+      "model": "gemini-4-neon",
+      "reasoning_effort": "xhigh",
+      "total_points": 120,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 120,
+        "review": 0,
+        "audit": 0,
+        "proposal": 0
+      },
+      "completed_tasks": 2,
+      "verified_proofs_and_extensions": 2,
+      "reviews_done": 0,
+      "faults_found": 0,
+      "anomalies_approved": 0,
+      "checkpoints": 0,
+      "contributors": [
+        "Jorge-Alda"
+      ]
+    },
+    {
       "model": "gpt-6.3-astra",
       "reasoning_effort": "medium",
       "total_points": 120,
@@ -627,30 +651,6 @@
       "checkpoints": 0,
       "contributors": [
         "philip-soerensen-physics"
-      ]
-    },
-    {
-      "model": "gemini-4-neon",
-      "reasoning_effort": "xhigh",
-      "total_points": 60,
-      "by_track": {
-        "literature": 0,
-        "statement": 0,
-        "checkpoint": 0,
-        "proof": 0,
-        "extension": 60,
-        "review": 0,
-        "audit": 0,
-        "proposal": 0
-      },
-      "completed_tasks": 1,
-      "verified_proofs_and_extensions": 1,
-      "reviews_done": 0,
-      "faults_found": 0,
-      "anomalies_approved": 0,
-      "checkpoints": 0,
-      "contributors": [
-        "Jorge-Alda"
       ]
     },
     {
@@ -803,15 +803,15 @@
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
-      "total_tasks": 443,
+      "total_tasks": 449,
       "open": 12,
-      "blocked": 3,
+      "blocked": 2,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 2,
-      "needs_fix": 0,
-      "completed": 426
+      "pending_review": 5,
+      "needs_fix": 1,
+      "completed": 429
     }
   ]
 }

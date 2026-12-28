@@ -1,0 +1,34 @@
+{
+  "id": "20261228T193552Z_arossia94_T001-192_faf4f5",
+  "task_id": "T001-192",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Proved exponential decay of boundary dependence and a common limit for bounded measurable local observables on centered cubes. The model translates a finite family of finite-range perturbations of a homogeneous product probability measure and imposes an explicit degree-dependent smallness bound. The partition norm is at least 2^(-m) for m ordinary labels. Under uniform smallness on a complex disk about zero, the bulk real-angle derivative at zero is i times the limit of finite open-box connected correlations with the total charge. For parallel U(1) plaquettes with independent Haar links the weak-coupling limit is the normalized one-face Haar mean, with real-angle derivative i/2 at zero.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_192.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 195,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": true,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 953,
+  "created_at": "2026-12-28T19:35:52Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "1ae84c8d8314b0e9947e55faa14cd96c8e8d49a320460c1d54ab353a4b7fa41f",
+    "report_sha256": "caf09e50fd35e38e45bdb761c36d46bd00826a8c243bb20511e32a915a148937",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-28T19:35:10Z"
+  }
+}

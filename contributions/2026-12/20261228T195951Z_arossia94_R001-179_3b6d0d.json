@@ -1,0 +1,30 @@
+{
+  "id": "20261228T195951Z_arossia94_R001-179_3b6d0d",
+  "task_id": "R001-179",
+  "reviewed_task_id": "T001-179",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-179] Certified the 77 literature entries introduced by T001-179 against the pinned source. The extraction preserves the distinction between the two transformation classes, the orientation of the conjugate endpoint, and the time-slice products as printed. A two-state example isolates a missing final kernel in the source formula.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-179.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-22.yaml"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 965,
+  "created_at": "2026-12-28T19:59:51Z",
+  "prose_check": {
+    "status": "not_required"
+  }
+}
