@@ -1,0 +1,26 @@
+review_task_id: R001-184
+reviewed_task_id: T001-184
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "W is continuous, strictly positive, even and 2π-periodic. Antitonicity on [0,π] is separate, verified for 1 and exp(β cos x), β≥0. Write kₙ=n+φ/(2π), vₙ=F_m(kₙ), pₙ=vₙ/Σv, μ=Σpₙkₙ. The two finite-sum constraints imply the split kₙ and Q−kₙ. F₀=0; F₁ cuts W down to (−1/2,1/2], so evenness is only a.e. there. For m≥2 convolution is continuous, even, positive for |y|<m/2, and zero at and beyond both endpoints. Integer sampling matches the box integral; Fourier transform H(s)^m and inversion (m≥2), strict |H(s)|<H(0) away from zero, and uniform Edgeworth error O_W((1+y⁴)/m²) follow. With V the W-weighted second moment of the angle, σ=√V>0 and γ its excess kurtosis, the normalized density σ√m F_m(y)/(√(2π)H(0)^m) has first correction (γ/8−2π²y²/V)/m, asymptotic to one at fixed y. Finite support makes the n sums finite. For positive sizes, summing over Q factors exactly into vₙ exp(igkₙ) times a common Fourier sum A. A≠0 permits cancellation and a fit with nonzero prefactor, but the remaining normalization may vanish. At (g,φ)=(π,π), M₂≥2 the prefactor is zero; an interior zero also exists for exp(−15cos x). Fits on two adjacent positive sites identify real slopes modulo 2π; on a singleton every complex slope fits if one does. For m≥1 and −π<φ≤π, Σv>0. At fixed Q,g,n and M₂→∞ the normalized fixed-Q weights tend to pₙ, independent of g,Q, with first correction pₙ[4π²Q(kₙ−μ)−2π²(kₙ²−Σpⱼkⱼ²)]/V. A nonnegative summable r with S₀=Σr(Q)exp(igQ)≠0 has the same limit. At S₀=0 with finite fourth moment and S₂−2S₁μ≠0 the limit is pₙ(S₂−2S₁kₙ)/(S₂−2S₁μ), where Sⱼ includes Qʲ. In particular S₁=0,S₂≠0 gives pₙ. For fixed N≥1,1≤h≤2N and g₀=2πh/(2N+1), the sharp-cutoff root limit is pₙ(1+2i tan(g₀/2)kₙ)/(1+2i tan(g₀/2)μ). Three adjacent positive sites exclude any complex fit. For m=2 or 3,φ=π a real root-angle fit exists; at m=2,−π<φ<π,φ≠0 only real fits are excluded. At g=2π/3 and with two positive sites some n has no outer N limit after M₂, whereas N first stabilizes to the finite-volume uncut ratio. One example has an exactly zero numerator family; another with S₀=S₂=0 gives a nonzero rescaled numerator limit and zero rescaled denominator limit, with only the eventual alternative original denominator zero or norm exceeding any threshold. Unequal phases a,b yield the exact split exp[i(a−b)kₙ]exp[i(g+b)Q]. Equal phases shift g by their value; for fixed Q the unequal-phase limit is normalized vₙexp[i(a−b)kₙ] assuming a nonzero sum. For general arrays the fixed-Q and regular weighted conclusions require common finite n-support, nonzero limiting sum and scaled pointwise convergence, plus uniform domination for the weighted case. An explicit row mixture defeats a finite-size complex slope at g=π/2 and even M₂ without changing fixed-Q and regular weighted limiting pₙ. For the factor exp[(λ/M₂)kₙ(Q−kₙ)] the fixed-Q and nonsingular finite-cutoff limits remain pₙ, but at fixed sharp roots tan(g₀/2) is multiplied by κ=1+λV/(4π²), giving pₙ at λ=−4π²/V. Doubling only (n,Q)=(0,0) for flat W,m=4,φ=0 gives distinct limits at n=0 for Q=0 and 1, namely 2p₀/(1+p₀) and p₀. At cutoff N=1, g=0 and π/2 yield (4/3)p₀/(1+p₀/3) and 2p₀/(1+p₀), with both cutoff sums nonzero. These are pointwise or explicitly ordered limits with the other parameters fixed. Quotients and infinite sums use Lean totalization; finite-size identities alone need not define probability weights."
+stage1_sha256: 2b1ee906e84200dfc33529d4be55fdbfe1c64b2953c7e3f0e830b605b3181cea
+stage1_locked_at: "2026-12-28T17:11:33Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-28T17:11:41Z"
+edge_cases_tested: At (g, φ) = (π, π), the witness separates the nonzero n = 0 numerator from the zero normalization for M1 = 2 and M2 = 1. The CLI grid for the first sharp-cutoff moment divided by the zeroth moment flagged the zeroth moment at 2π/3 and 4π/3 for N = 1, 4, 7, 10 through N = 12. The source checks distinguish the fixed-sector limit from the regulated exterior-first limit and retain the compensating local phase.
+summary: Certified the five-part conditional-weight calculation within the stated two-dimensional lattice model. The review witness proves that at g = φ = π, with two window plaquettes and one exterior plaquette, every admissible weight has a nonzero exterior factor and a nonzero n = 0 entry. The unnormalized weights admit the real angle π. Their sector sum vanishes and Lean assigns zero to every normalized quotient.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_184.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_184.extFactor_neg_pi
+  - LeanHEP.Topics.StrongCP.Audits.R001_184.oneExterior_zeroWindowSum
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-28T17:51:25Z"
