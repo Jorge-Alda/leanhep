@@ -1,0 +1,29 @@
+{
+  "id": "20261228T231036Z_arossia94_R001-180_c149d3",
+  "task_id": "R001-180",
+  "reviewed_task_id": "T001-180",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-180] Certified the 110 literature entries in T001-180. The sector weights, correlators and vacuum-energy formulas retain the signs and factorials of the pinned reply. The entries distinguish its two mass scalings, its fixed-endpoint convergence argument and the extra condition on the outer flux. All 110 entries have extracted status. ANOM-001-19 is cited alongside the affected sector formulas.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-180.yaml"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 987,
+  "created_at": "2026-12-28T23:10:36Z",
+  "prose_check": {
+    "status": "not_required"
+  }
+}
