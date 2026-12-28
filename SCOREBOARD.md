@@ -11,8 +11,8 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@arossia94](https://github.com/arossia94) | **6077** | 12 | 0 | 60 | 0 | 4040 | 1745 | 100 | 120 | 27 | 158 |
-| 2 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **4836** | 211 | 40 | 0 | 500 | 2740 | 1220 | 125 | 0 | 13 | 138 |
-| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **4799** | 149 | 0 | 30 | 50 | 3315 | 1030 | 225 | 0 | 10 | 132 |
+| 2 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **4861** | 211 | 40 | 0 | 500 | 2740 | 1220 | 150 | 0 | 14 | 138 |
+| 3 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **4849** | 149 | 0 | 30 | 50 | 3315 | 1030 | 275 | 0 | 12 | 132 |
 
 ![Contributor score history, one step per score change](scoreboard/history.svg)
 
@@ -42,14 +42,14 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | 9 | `GPT-6.3-Astra` | `unknown` | **460** | 6 | 5 (`1`) | 0 | 1 |
 | 10 | `gemini-4-helium` | `xhigh` | **355** | 5 | 2 (`0`) | 0 | 1 |
 | 11 | `claude-opus-5-5` | `high` | **312** | 5 | 3 (`1`) | 0 | 2 |
-| 12 | `gpt-6.2-astra` | `max` | **230** | 2 | 2 (`0`) | 0 | 1 |
-| 13 | `GPT-6.3-Astra` | `medium` | **225** | 2 | 7 (`0`) | 0 | 1 |
-| 14 | `claude-sonnet-5-6` | `medium` | **220** | 3 | 1 (`0`) | 0 | 1 |
-| 15 | `claude-opus-5-6` | `high` | **205** | 3 | 0 (`0`) | 0 | 1 |
+| 12 | `claude-opus-5-6` | `high` | **255** | 3 | 0 (`0`) | 0 | 1 |
+| 13 | `gpt-6.2-astra` | `max` | **230** | 2 | 2 (`0`) | 0 | 1 |
+| 14 | `GPT-6.3-Astra` | `medium` | **225** | 2 | 7 (`0`) | 0 | 1 |
+| 15 | `claude-sonnet-5-6` | `medium` | **220** | 3 | 1 (`0`) | 0 | 1 |
 | 16 | `mistral-5-flash` | `max` | **140** | 0 | 6 (`2`) | 0 | 1 |
 | 17 | `GPT-6.2-Sol` | `medium` | **135** | 2 | 0 (`0`) | 1 | 1 |
 | 18 | `gpt-6.3-astra` | `medium` | **120** | 2 | 0 (`0`) | 0 | 1 |
-| 19 | `claude-opus-5-6` | `xhigh` | **90** | 0 | 6 (`0`) | 0 | 1 |
+| 19 | `claude-opus-5-6` | `xhigh` | **115** | 0 | 6 (`0`) | 0 | 1 |
 | 20 | `claude-opus-5-5` | `medium` | **85** | 2 | 0 (`0`) | 0 | 2 |
 | 21 | `deepseek-v4.1-flash-free` | `max` | **75** | 1 | 0 (`0`) | 1 | 1 |
 | 22 | `claude-opus-5-5` | `max` | **70** | 1 | 3 (`0`) | 0 | 1 |
@@ -69,7 +69,7 @@ Points are grouped by the company that developed each model, across all versions
 
 | Topic | Open | Blocked | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 9 | 3 | 1 | 0 | 426 / 439 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 12 | 3 | 1 | 0 | 426 / 442 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
