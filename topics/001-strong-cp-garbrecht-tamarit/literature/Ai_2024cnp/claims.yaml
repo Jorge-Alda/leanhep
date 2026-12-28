@@ -717,7 +717,7 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-01"
       - "Ai:2024cnp#LIMIT-03"
-    formalization_status: audited
+    formalization_status: partially_proved
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_sectorZ
@@ -725,6 +725,22 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.twist_zpow
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.sectorZ_eq_realSectorModel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_195.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_195.GWData.trace_identities
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_195.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_195.GWData.gwOp1_det_polar
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_195.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_195.GWData.gwOp1_regulated_ratio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_195.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_195.GWData.gwOp1_regulated_product_nf
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_195.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_195.GWData.gwOp1_reference_ratio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_195.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_195.GWData.gwOp2_det_and_singular_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_195.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_195.GWData.gwOp2_pos_and_sign_jump
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_195.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_195.gwWitness_balanced_index_one_props
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sectorWeight_printed
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
@@ -747,6 +763,26 @@ items:
       sectorZ_eq_realSectorModel gives the weight at angle α + θ + π, exactly
       I_d(2κΩ)(−1)^d exp(i d(α + θ)) by twist_zpow. This proves the displayed
       identity within the gas model. The derivation of the gas weights remains an input.
+      T001-195 establishes the finite-dimensional Ginsparg-Wilson determinant sign/phase
+      classification (GWData N with a > 0, G^H = G, G^2 = 1, G*D*G = D^H, G*D + D*G = a*D*G*D):
+      trace_identities proves trace G = nu0 + nu2, (a/2)*trace(G*D) = nu2, and trace G = 0 ->
+      nu2 = -nu0 and Even N (witnessed at N = 2, nu0 = 1 by gwWitness_balanced_index_one_props).
+      For projected-mass Form B1 (gwOp1a/1b/1c, all three having identical nonzero determinant for
+      m != 0, gwOp1_det_polar), for m != 0 and M != 0, gwOp1_regulated_ratio gives same-operator
+      ratio (eps1*eps2)^{nu0+nu2} * (sD1*sD2)^{nu2} * (sm*sM*realSignUnit(m*M))^{nu0} *
+      exp(i(alpha-beta)nu0) times a strictly positive real modulus (so nu2 cancels when sD1 = sD2 and
+      eps1 = eps2, the overall-sign factor (eps1*eps2)^{nu0+nu2} equals +1 whenever trace G = 0, and
+      N_f-flavour products for m_j, M_j != 0 with matching eps, sD and beta = 0 follow in
+      gwOp1_regulated_product_nf), whereas dividing by a nu0 = 0 reference operator with matching
+      trace G and shared eps, sD, sm, m != 0, alpha retains nu2 - nu2_0 = -nu0 to produce
+      (sD * sm * realSignUnit m)^{nu0} * exp(i*alpha*nu0) times a strictly positive real modulus
+      (gwOp1_reference_ratio). For unprojected-mass Form B2 (gwOp2), gwOp2_det_and_singular_iff
+      proves det = 0 iff n2 > 0 and sD*(2/a) + sm*m*exp(i*alpha) = 0 (for m != 0), and
+      gwOp2_pos_and_sign_jump shows that for trace G = 0, alpha = 0, sD = sm = 1, m > 0,
+      det(eps • gwOp2 1 1 m 0) > 0 for both eps = ±1, while the ratio against gwOp2 1 (-1) M 0
+      equals (-1)^{nu0} times a strictly positive real number for 0 < M < 2/a, vanishes in the
+      denominator at M = 2/a when n2 > 0, and becomes strictly positive for M > 2/a. All results are
+      finite-dimensional matrix theorems; no continuum QCD claim is made.
       T001-194 uses the signed weights at reply_to_recents.tex L226–244. For fixed integer d and shift s, as x = 2κΩ tends to infinity, the ratio of sector d+s to d tends to (−exp(iχ))^s. At χ = 0 both neighbouring ratios tend to −1, whereas L248 prints +1. The ordinary sum including the exterior phase is exp(−x cos(χ+φ)). The additional (−1)^d at L279 changes it to exp(+x cos(χ+φ)); the two exponentials coincide only when x cos(χ+φ) = 0. The previously audited identity at cpconservation.tex L539–542 supplies the signed sector weight.
   - id: "Ai:2024cnp#EQ-07"
     kind: equation
