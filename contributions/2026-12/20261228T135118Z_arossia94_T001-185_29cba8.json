@@ -1,0 +1,34 @@
+{
+  "id": "20261228T135118Z_arossia94_T001-185_29cba8",
+  "task_id": "T001-185",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Computed exponential window expectations for Gaussian plaquettes and a factorized dilute gas with distinct interior and exterior angles. Compared fixed charge, the unrestricted sector sum and finite symmetric cutoffs, including cancellation of the leading cutoff weight. Derived growing-window limits and compared the interior density response with local and global charge moments in the two models.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_185.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 263,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 930,
+  "created_at": "2026-12-28T13:51:18Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "92d0d9967e32f4e14763bc790a5a93c31932f9b56e86d6405b339f4ef81e356e",
+    "report_sha256": "ce2fc9ae01d94c691729124a3ee250bd58b2cf080331b6381c7daf9b0f6c72db",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2026-12-28T13:51:01Z"
+  }
+}
