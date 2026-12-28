@@ -1,0 +1,25 @@
+review_task_id: R001-179
+reviewed_task_id: T001-179
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: Write α=u−v. If the primed state is invariant under a unit shift of W, the original state gains exp(iα); its conjugate gains exp(−iα). Vanishing infinitesimal orbit derivatives implies constancy along their connected paths. With a generator zero on the boundary the divergence constraints remove the bulk charge, whereas for boundary-changing generators the surface flux survives. A commuting charge alone need not annihilate the state. Restriction to transformations constant at infinity does not itself connect distinct winding components. Invariance on the enlarged paths is an additional condition. The conjugated kernel with bra B and ket C has factor exp(iα(W(C)−W(B))). The thermal bra is endpoint 1; the real-time bra is endpoint 2. At α=π/2, W1=1/4 and W2=5/4 the two factors are i and −i, respectively. The trace sums a complete basis of the specified subspace; the first coordinate expansion prints a sum over n with superscript (a). The slice projector and correspondingly normalized measure reduce the trace to diagonal kernels over the slice. One intersection per orbit alone does not remove stabilizers or guarantee a regular Jacobian. Each printed intermediate slice has the absolute Jacobian times a delta of the defining constraint. There are N+1 times and N−1 intermediate integrations. The displayed product i=1,…,N−1 connects t_(i−1) to t_i and omits the final kernel to t_N=β; at N=2 it contains only the first of two time steps. The continuum expression stipulates a common endpoint at 0 and β and integrates over it. Under the given boundary identification the integer-sector sum assigns numerical coefficient one to each sector; its integrals need not coincide. The continuum measure and normalization are premises of the representation.
+stage1_sha256: a06172af77f37536c96b27b163b92d175808bbfb2990f6d3fefb45f20f5eda64
+stage1_locked_at: "2026-12-28T19:53:11Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-28T19:53:24Z"
+edge_cases_tested: At θ−θΠ=π/2 and W(A₂)−W(A₁)=1, the conjugating factors are i in the thermal orientation and −i in the reversed real-time orientation. At N=2 there is one intermediate integration and two evolution steps. For the identity projector and K=diag(1,1/2), the printed one-factor expression gives endpoint values 1 and 1/2. The two-step diagonal gives 1 and 1/4. The projector and unique representative were treated as premises, and an orbit with a stabilizer distinguishes a unique representative from a unique group element.
+summary: Certified the 77 literature entries introduced by T001-179 against the pinned source. The extraction preserves the distinction between the two transformation classes, the orientation of the conjugate endpoint, and the time-slice products as printed. A two-state example isolates a missing final kernel in the source formula.
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-28T19:59:50Z"
+paper_anomaly_id: ANOM-001-22
