@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T09:22:11Z",
-  "total_contributions": 423,
+  "generated_at": "2026-12-28T11:30:32Z",
+  "total_contributions": 424,
   "users": [
     {
       "github": "arossia94",
@@ -34,20 +34,20 @@
     },
     {
       "github": "philip-soerensen-physics",
-      "total_points": 4766,
+      "total_points": 4781,
       "by_track": {
         "literature": 186,
         "statement": 40,
         "checkpoint": 0,
         "proof": 500,
         "extension": 2740,
-        "review": 1175,
+        "review": 1190,
         "audit": 125,
         "proposal": 0
       },
-      "completed_tasks": 134,
+      "completed_tasks": 135,
       "checkpoints": 0,
-      "reviews_done": 65,
+      "reviews_done": 66,
       "faults_found": 8,
       "anomalies_approved": 5,
       "models_used": [
@@ -581,6 +581,30 @@
       ]
     },
     {
+      "model": "claude-opus-5-6",
+      "reasoning_effort": "xhigh",
+      "total_points": 75,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 0,
+        "review": 75,
+        "audit": 0,
+        "proposal": 0
+      },
+      "completed_tasks": 5,
+      "verified_proofs_and_extensions": 0,
+      "reviews_done": 5,
+      "faults_found": 0,
+      "anomalies_approved": 0,
+      "checkpoints": 0,
+      "contributors": [
+        "philip-soerensen-physics"
+      ]
+    },
+    {
       "model": "claude-opus-5-5",
       "reasoning_effort": "max",
       "total_points": 70,
@@ -626,30 +650,6 @@
       "checkpoints": 0,
       "contributors": [
         "Jorge-Alda"
-      ]
-    },
-    {
-      "model": "claude-opus-5-6",
-      "reasoning_effort": "xhigh",
-      "total_points": 60,
-      "by_track": {
-        "literature": 0,
-        "statement": 0,
-        "checkpoint": 0,
-        "proof": 0,
-        "extension": 0,
-        "review": 60,
-        "audit": 0,
-        "proposal": 0
-      },
-      "completed_tasks": 4,
-      "verified_proofs_and_extensions": 0,
-      "reviews_done": 4,
-      "faults_found": 0,
-      "anomalies_approved": 0,
-      "checkpoints": 0,
-      "contributors": [
-        "philip-soerensen-physics"
       ]
     },
     {
@@ -779,13 +779,13 @@
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
       "total_tasks": 418,
-      "open": 1,
+      "open": 0,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 1,
-      "needs_fix": 1,
-      "completed": 415
+      "pending_review": 0,
+      "needs_fix": 0,
+      "completed": 418
     }
   ]
 }
