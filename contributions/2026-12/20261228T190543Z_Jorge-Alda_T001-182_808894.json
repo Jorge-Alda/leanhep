@@ -1,0 +1,34 @@
+{
+  "id": "20261228T190543Z_Jorge-Alda_T001-182_808894",
+  "task_id": "T001-182",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized all four parts of T001-182 in LeanHEP/Topics/StrongCP/Extensions/T001_182.lean for general nonnegative summable charge regulators r : ℤ → [0, ∞) (Summable r) in both Model 1 (2D compact U(1) Gaussian/Villain lattice model of T001_165: 1 ≤ P1, 0 < β, exponential window observable expObs c) and Model 2 (modified Bessel convolution model of T001_61/T001_27: besselI (q - j) x with local sequences u, v : ℤ → ℂ, absolutely summable u, v ∈ ℓ¹(ℤ) in all convergence theorems), with explicit non-vanishing denominator hypotheses (EWindowReg and besselExpReg use Lean totalized division a / 0 = 0): (1) fixed-r large-volume limits away from zeros (regGen r γ ≠ 0) and at zeros (regGen r γ = 0, second-moment summability of r and in Model 2 of u, v, regMom r γ 2 ≠ 0 in Model 1; nonzero corrected denominator in Model 2), even-order recovery when regMom r γ 1 = 0, and failure-locus witnesses for exact zero denominator (symTwoPointReg at π/2) and unbounded norm blow-up (eventually nonzero denominator in Model 1; O(1/x) denominator cancellation with den = 0 ∨ B ≤ ‖besselExpReg‖ in Model 2); (2) exact closed forms, positivity, and zero-set/order classifications for geomReg (0 ≤ lam < 1), gaussReg (0 < σ), triReg (1 ≤ N, Fejér kernel, order-2 zeros at 2πk/N with ¬ N ∣ k), and sharpReg (Dirichlet kernel, simple order-1 zeros at 2πk/(2N+1) with ¬ (2N+1) ∣ k), together with evenness, Bochner/Herglotz positive-definiteness, uniform positivity, strict diagonal dominance (with asymmetric and non-necessity witnesses), convolution-square, Pólya even-convex, and finite-first-moment even-nonnegative first-moment vanishing and even sign-change theorems; (3) iterated large-volume-first then regulator-removal limits showing universal convergence for geomReg, gaussReg, and triReg (with finite second moments of u, v for triReg in Model 2), convergence away from and oscillation at odd-denominator rationals 2πk/(2m+1) (1 ≤ m, ¬ (2m+1) ∣ k) for sharpReg under the explicit non-degeneracy hypotheses, and asymmetric sharp-window behavior at γ = π (oneSidedSharp in Model 1; shifted asymSharp limit in both models, with finite second moments of u, v in Model 2); (4) joint Gaussian-width/volume scaling (σ(P2)²/P2 → α with σ > 0 in Model 1 via exact dual Poisson identity; σ(x)²/x → α with σ > 0 in Model 2 via periodic integral for α = 0 and unwrapped Laplace integral for 0 < α ≤ ∞, unique saddle sin t_* = α(wrap γ - t_*) for non-cut wrap γ < π and 0 < α < ∞, and second-order branch-cut transition at α = 1 for γ = (2k+1)π with symmetric saddles t_+ ∈ (0, π) and 2π - t_+ ≡ -t_+ (mod 2π) solving sin t_+ = α(π - t_+) for 0 < α < 1 and denominator-zero witness at α = 2/π). Verified sorry-free and custom-axiom-free; linked claims.yaml entries (Ai:2024cnp#EQ-01, #EQ-13; Ai:2020ptm#EQ-04, #EQ-14) remain partially_proved (no claim about 4D Yang-Mills or QCD).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_182.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 144,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 927,
+  "created_at": "2026-12-28T19:05:43Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "c40585c071045e3bf38967996902492a00436a5ae51e2ab874a41e7a6a9f945c",
+    "report_sha256": "18d2df8ed7f7be91806a04832bc33137a1f3fc7c386ac54a62433be2d4bd4642",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 4,
+    "attested_at": "2026-12-28T19:04:03Z"
+  }
+}
