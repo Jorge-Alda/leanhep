@@ -11,6 +11,8 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.FDeriv.Extend
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
@@ -29,20 +31,21 @@ in BOTH:
   with local sector sequences `u, v : ℤ → ℂ` and growing exterior volume `x → ∞`.
 
 Both normalized expectations `EWindowReg` and `besselExpReg` use Lean totalized complex division
-(`a / 0 = 0`); every convergence theorem below requires explicit non-vanishing of the limiting
-denominator (`regGen r γ ≠ 0`, `regMom r γ 2 ≠ 0`, `localMom v 0 ≠ 0`, `localGen v t ≠ 0`, etc.),
-and explicit witnesses demonstrate exact zero-denominator (`symTwoPointReg` at `π / 2`) and
-unbounded norm blow-up failure loci (eventually nonzero denominator in Model 1; `O(1/x)`
-denominator cancellation with `den = 0 ∨ B ≤ ‖besselExpReg‖` in Model 2) when those hypotheses fail.
+(`a / 0 = 0`). The ratio limits either prove that the leading denominator is nonzero
+or assume it explicitly (for example, `regGen r γ ≠ 0` or `localGen v t ≠ 0`).
+The two-point regulator gives exact denominator zeros at `π / 2` in the witnesses below.
+A second lattice example has an eventually nonzero denominator and a ratio whose norm tends
+to infinity. In the Bessel example, `x * den / I₀(x) → 0`. For each bound `B`, eventually
+either `den = 0` or `B ≤ ‖besselExpReg‖`.
 
 ### Summary of Formalized Parts
-- **Part (1) — General regulator `r ≥ 0` fixed-`r` large-volume limit:**
+- **Part (1) — Fixed summable regulator `r ≥ 0` in the large-volume limit:**
   - Away from zeros (`regGen r γ ≠ 0`, with `Summable r` and in Model 2 `Summable (‖u j‖)`,
     `Summable (‖v j‖)`, `localMom v 0 ≠ 0`): `EWindowReg → windowOpenExp P1 β 0 (expObs c)` and
     `besselExpReg → localMom u 0 / localMom v 0`.
-  - At a zero (`regGen r γ = 0`) with `Summable (fun q => r q * q^2)` and `regMom r γ 2 ≠ 0`:
-    Model 1 shifts by `1 - S * regMom r γ 1 / (π β * regMom r γ 2)` (and recovers
-    `windowOpenExp P1 β 0 (expObs c)` when `regMom r γ 1 = 0`); Model 2 shifts to
+  - At a zero (`regGen r γ = 0`) with `Summable (fun q => r q * q^2)`,
+    Model 1 requires `regMom r γ 2 ≠ 0` and shifts by `1 - S * regMom r γ 1 / (π β * regMom r γ 2)` (and recovers
+    `windowOpenExp P1 β 0 (expObs c)` when `regMom r γ 1 = 0`); Model 2 with absolutely summable `u, v` shifts to
     `(-M₂ U₀ + 2 M₁ U₁) / (-M₂ V₀ + 2 M₁ V₁)` (requiring `Summable (‖u j‖ * j^2)`,
     `Summable (‖v j‖ * j^2)`, and nonzero corrected denominator).
   - Failure-locus witnesses (`witness1A_lattice_exact_zero_den`, `witness1B_lattice_O_P2_blowup`,
@@ -73,26 +76,31 @@ denominator cancellation with `den = 0 ∨ B ≤ ‖besselExpReg‖` in Model 2)
     (Model 1) / `U₁, V₁`-dependent (Model 2, requiring finite 2nd moments and
     `2 * localMom v 1 - localMom v 0 ≠ 0`) limit.
 - **Part (4) — Joint scaling of positive Gaussian width `σ > 0` with volume (`σ² / P2 → α` or `σ² / x → α`):**
-  - **Model 1:** exact finite-`M` dual Poisson identity `EWindowReg_gauss_eq_dual`; subcritical
+  - **Model 1:** exact finite-`M` dual Poisson identity `EWindowReg_gauss_eq_dual` for `1 ≤ P2`; subcritical
     `α = 0` (`∀ γ`); non-cut `wrap γ < π` for `0 < α < ∞` (effective angle `kappaEff α β * wrap γ`)
     and `α = +∞` (effective angle `wrap γ`); branch cut `γ = (2k + 1) π` for `0 < α < ∞` and
     `α = +∞` (`exp(T/(2β)) * cos(κ S / (2β))`, plus zero-numerator witness at `γ = π`).
   - **Model 2 (`Summable (‖u j‖)`, `Summable (‖v j‖)`):** subcritical `α = 0` via the periodic
     integral `besselNumReg_eq_integral` (`∀ γ`, `localMom v 0 ≠ 0`); for `0 < α ≤ ∞`, exact
     unwrapped integral identity `besselNumReg_gauss_eq_unwrapped_integral`: supercritical `α = +∞`
-    (`∀ γ`, `localGen v γ ≠ 0`); non-cut `wrap γ < π`, `0 < α < ∞` (unique saddle
-    `sin t_* = α(wrap γ - t_*)`, requiring `localGen v t_* ≠ 0`, and for `γ ∈ (0, π)` strict
+    (`∀ γ`, `localGen v γ ≠ 0`); non-cut `wrap γ < π`, `0 < α < ∞` (unique root `t_* ∈ (-π, π)` of
+    `sin t_* = α(wrap γ - t_*)`, with the ratio limit requiring `localGen v t_* ≠ 0`, and for `γ ∈ (0, π)` strict
     comparison `(α/(1+α)) γ < t_*` and endpoint limits `α → 0⁺, +∞`); branch cut
-    `γ = (2k + 1) π` showing the second-order phase transition at `α = 1` (`t_* = π` for `α ≥ 1`
-    including quartic `α = 1`, requiring `localGen v π ≠ 0`, vs. symmetric saddle pair
-    `t_+ ∈ (0, π)` and `2π - t_+ ≡ -t_+ (mod 2π)` where `sin t_+ = α(π - t_+)` for `0 < α < 1`,
-    requiring `localGen v t_+ + localGen v (-t_+) ≠ 0`, with endpoint limits `α → 0⁺, 1⁻` and
-    denominator-zero witness at `α = 2 / π`).
+    `γ = (2k + 1) π`. In coordinates centred on the reduced angle `π`, for `α ≥ 1` the unique saddle is `π` and the ratio limit requires
+    `localGen v π ≠ 0`. For `0 < α < 1` the two saddles are `t_+ ∈ (0, π)` and
+    `2π - t_+`, with `sin t_+ = α(π - t_+)`. The ratio limit requires
+    `localGen v t_+ + localGen v (-t_+) ≠ 0`. The two saddles meet at `π` as `α → 1⁻`.
+    At `α = 2 / π`, the leading sum in the denominator vanishes for `v = δ₁`.
+  - **Branch-cut exponent (F001-182).** Let `M(α)` be the global maximum of
+    `cos t - (α/2)(t-π)²` for `α > 0`. Its derivative is continuous at `1` and
+    `M′(1) = 0`. The left and right slopes of `M′` at `1` are `3` and `0`,
+    respectively. Hence `M` has no second derivative there.
 
 No claim is made about four-dimensional Yang–Mills or QCD; all results are proved for the two
 explicit models above.
 
-Signed by @Jorge-Alda | model: gemini-4-neon | effort: xhigh.
+T001-182 signed by @Jorge-Alda | model: gemini-4-neon | effort: xhigh.
+F001-182 signed by @arossia94 | model: gpt-6.2-astra | effort: ultra.
 -/
 
 namespace LeanHEP.Topics.StrongCP.Extensions.T001_182
@@ -141,8 +149,8 @@ def besselNumReg (x γ : ℝ) (r : ℤ → ℝ) (u : ℤ → ℂ) : ℂ :=
 def besselExpReg (x γ : ℝ) (r : ℤ → ℝ) (u v : ℤ → ℂ) : ℂ :=
   besselNumReg x γ r u / besselNumReg x γ r v
 
-/-- Continuous `2π`-periodic generating function `U(t) = ∑'_{j : ℤ} u(j) exp(i j t)` of a local
-sector sequence `u : ℤ → ℂ`. -/
+/-- The `2π`-periodic generating function of a local sector sequence.
+It is continuous when `u` is absolutely summable (`continuous_localGen`). -/
 def localGen (u : ℤ → ℂ) (t : ℝ) : ℂ :=
   ∑' j : ℤ, u j * Complex.exp (Complex.I * (j : ℂ) * (t : ℂ))
 
@@ -299,7 +307,7 @@ lemma norm_exp_latExpArg_le {M : ℕ} (hM : 1 ≤ M) {β : ℝ} (hβ : 0 < β) (
   have hden : 2 * β ≤ 2 * β * (M : ℝ) := by nlinarith
   exact div_le_div_of_nonneg_left (sq_nonneg _) (by positivity) hden
 
-/-- Uniform `O(1/M)` bound on `‖(M : ℂ) * (exp (latExpArg M β S q) - 1)‖` for `1 ≤ M, 0 < β`. -/
+/-- Bound uniform in `M` on `‖(M : ℂ) * (exp (latExpArg M β S q) - 1)‖` for `1 ≤ M, 0 < β`. -/
 lemma norm_mul_exp_latExpArg_sub_one_le {M : ℕ} (hM : 1 ≤ M) {β : ℝ} (hβ : 0 < β) (S : ℂ) (q : ℤ) :
     ‖(M : ℂ) * (Complex.exp (latExpArg M β S q) - 1)‖ ≤
       (2 * Real.pi ^ 2 * β * (q : ℝ) ^ 2 + 2 * Real.pi * ‖S‖ * |(q : ℝ)|) *
@@ -1416,13 +1424,8 @@ def symTwoPointReg (q : ℤ) : ℝ :=
 
 /-- **Witness 1A (Model 1 exact denominator vanishing for ALL `P1 ≥ 1, P2 ≥ 1, β > 0`):**
 for `symTwoPointReg` (`r(±1) = 1`) at `γ = π / 2`, the denominator `ZWindowReg P1 P2 β (π/2)
-symTwoPointReg (fun _ => 1)` vanishes identically (consequently, for `EWindowReg` at `γ = π / 2`:
-whenever `Complex.sinh (2 * π * cSum c / (P1 + P2)) = 0` — e.g. `cSum c = 0`, or more generally
-`cSum c = i * k * (P1 + P2) / 2` for `k ∈ ℤ` — Lean evaluates to totalized `0 / 0 = 0` even though
-`γ → π / 2` (`γ ≠ π / 2`) is a removable singularity with finite nonzero punctured limit
-`(-1)^k * exp(cSqSum c / (2 β) - (cSum c)^2 / (2 β (P1 + P2)))`, equaling `exp(cSqSum c / (2 β))`
-when `cSum c = 0`; whenever `Complex.sinh (2 * π * cSum c / (P1 + P2)) ≠ 0`, e.g. real `cSum c ≠ 0`,
-Lean evaluates to `nonzero / 0 = 0` at a simple pole in `γ`). -/
+symTwoPointReg (fun _ => 1)` vanishes. At this angle the totalized quotient is zero
+for every numerator. With the constant observable one, the numerator also vanishes. -/
 theorem witness1A_lattice_exact_zero_den {P1 P2 : ℕ} (hP1 : 1 ≤ P1) (hP2 : 1 ≤ P2)
     {β : ℝ} (hβ : 0 < β) :
     ZWindowReg P1 P2 β (Real.pi / 2) symTwoPointReg (fun _ => 1) = 0 := by
@@ -1782,13 +1785,9 @@ theorem witness1B_lattice_O_P2_blowup {P1 : ℕ} (hP1 : 1 ≤ P1) {β : ℝ} (h�
 
 /-- **Witness 2A (Model 2 exact denominator vanishing for ALL `x : ℝ`):**
 for `symTwoPointReg` (`r(±1) = 1`) at `γ = π / 2` and any even `v : ℤ → ℂ` (`∀ j, v (-j) = v j`),
-`besselNumReg x (π / 2) symTwoPointReg v = 0` identically for all `x : ℝ` (consequently, for
-`besselExpReg` at `γ = π / 2`: when `u` is also even, Lean returns totalized `0 / 0 = 0` even
-though `γ → π / 2` (`γ ≠ π / 2`) is a removable singularity with finite punctured limit
-`(∑'_j u j * I_{1-j}(x)) / (∑'_j v j * I_{1-j}(x))` whenever the latter denominator is nonzero;
-when `besselNumReg x (π / 2) symTwoPointReg u ≠ 0` — e.g. `u = δ_1` or odd `u = δ_1 - δ_{-1}` for
-any `x : ℝ` — Lean returns `nonzero / 0 = 0`, at a simple pole in `γ` whenever
-`∑'_j v j * I_{1-j}(x) ≠ 0`). -/
+`besselNumReg x (π / 2) symTwoPointReg v = 0` for every real `x`. Hence the totalized
+ratio is zero at this angle. If the numerator sequence `u` is even, applying the same
+theorem to `u` gives zero for the numerator as well. -/
 theorem witness2A_bessel_exact_zero_den (x : ℝ) {v : ℤ → ℂ} (hv_even : ∀ j : ℤ, v (-j) = v j) :
     besselNumReg x (Real.pi / 2) symTwoPointReg v = 0 := by
   unfold besselNumReg
@@ -5786,8 +5785,8 @@ lemma regGen_gaussReg_uniform_pos_le_one :
       linarith [hpos_ge, hneg_ge]
     exact (min_le_left _ _).trans h12
 
-/-- Helper for `part4_lattice_gauss_zero_alpha`: uniform dual-sum ratio bound in the large-`σ`
-branch (`1 < σ`, `κ < κ_small`). -/
+/-- Bound on the dual-sum ratio in terms of `C` and `κ`.
+The large-width branch of `part4_lattice_gauss_zero_alpha` uses this bound. -/
 lemma part4_lattice_gauss_large_sigma_ratio_bound {β γ C κ : ℝ} (hβ : 0 < β) (S : ℂ)
     (hκ_pos : 0 < κ)
     (hC_ge : 1 / (2 * (1 + 4 * Real.pi ^ 2 * β)) ≤ C)
@@ -6514,9 +6513,8 @@ theorem part4_lattice_gauss_zero_alpha {P1 : ℕ} (hP1 : 1 ≤ P1) {β : ℝ} (h
 /-- **Part (4) Model 1 — Branch-cut zero-numerator witness (`γ = π`):**
 for `1 ≤ P1, 0 < β, 0 < α`, and positive `σ : ℕ → ℝ` with `(σ P2)² / P2 → α`, choosing `c` with
 `cSum c = ((Real.pi * β / kappaEff α β : ℝ) : ℂ)` makes
-`EWindowReg P1 P2 β π (gaussReg (σ P2)) (expObs c) → 0` while the normalized dual denominator
-converges to `2 > 0` (the limiting expectation vanishes due to numerator cancellation `cos(π/2) = 0`,
-not denominator vanishing). -/
+`EWindowReg P1 P2 β π (gaussReg (σ P2)) (expObs c) → 0` through the numerator factor
+`cos(π/2) = 0` in the branch-cut limit. -/
 theorem part4_lattice_gauss_branch_cut_zero_num_witness {P1 : ℕ} (hP1 : 1 ≤ P1) {β α : ℝ}
     (hβ : 0 < β) (hα : 0 < α) {σ : ℕ → ℝ} (hσ_pos : ∀ P2, 0 < σ P2)
     (hscale : Tendsto (fun P2 : ℕ => (σ P2) ^ 2 / (P2 : ℝ)) atTop (𝓝 α))
@@ -7396,7 +7394,7 @@ theorem existsUnique_besselSaddle_noncut {α γ : ℝ} (hα : 0 < α)
   · obtain ⟨t0, ht0_mem, ht0_sin, ht0_uniq, ht0_max⟩ := hpos_case hpos hhi
     exact ⟨t0, ⟨by linarith [Real.pi_pos, ht0_mem.1], ht0_mem.2.trans hhi⟩, ht0_sin, ht0_uniq, ht0_max⟩
 
-/-- **Part (4) Model 2 — Branch-cut `α ≥ 1` unique maximizer (`γ = π`, including quartic critical `α = 1`):**
+/-- **Part (4) Model 2 — Branch-cut `α ≥ 1` unique maximizer (`γ = π`, including `α = 1`):**
 for all `1 ≤ α` and all `s ≠ π`, `phiBessel α π s < phiBessel α π π`. -/
 theorem besselSaddle_pi_unique_of_ge_one {α : ℝ} (hα : 1 ≤ α) {s : ℝ} (hs : s ≠ Real.pi) :
     phiBessel α Real.pi s < phiBessel α Real.pi Real.pi := by
@@ -7749,7 +7747,7 @@ theorem part4_bessel_gauss_noncut_finite {α γ : ℝ} (hα : 0 < α) (hnc : wra
   simp_rw [hrew, MeasureTheory.setIntegral_univ]
   rw [div_div_div_cancel_right₀ (integral_exp_bessel_gauss_ne_zero x (wrap γ) (hσ_pos x))]
 
-/-- **Part (4) Model 2 — Branch-cut `α ≥ 1` (including quartic critical `α = 1`, `γ = (2 k + 1) π`):**
+/-- **Part (4) Model 2 — Branch-cut `α ≥ 1` (including `α = 1`, `γ = (2 k + 1) π`):**
 for `1 ≤ α`, `k : ℤ`, positive `σ : ℝ → ℝ` with `σ(x)² / x → α`, and `u, v ∈ ℓ¹(ℤ)` with
 `localGen v π ≠ 0`, `besselExpReg x ((2 k + 1) π) (gaussReg (σ x)) u v → localGen u π / localGen v π`. -/
 theorem part4_bessel_gauss_pi_ge_one {α : ℝ} (hα : 1 ≤ α) (k : ℤ)
@@ -7790,7 +7788,7 @@ theorem part4_bessel_gauss_pi_ge_one {α : ℝ} (hα : 1 ≤ α) (k : ℤ)
   simp_rw [hrew, MeasureTheory.setIntegral_univ]
   rw [div_div_div_cancel_right₀ (integral_exp_bessel_gauss_ne_zero x Real.pi (hσ_pos x))]
 
-/-- **Part (4) Model 2 — Branch-cut `0 < α < 1` spontaneous symmetry-breaking (`γ = (2 k + 1) π`):**
+/-- **Part (4) Model 2 — Branch-cut `0 < α < 1` symmetric saddle pair (`γ = (2 k + 1) π`):**
 for `0 < α < 1`, `k : ℤ`, positive `σ : ℝ → ℝ` with `σ(x)² / x → α`, and `u, v ∈ ℓ¹(ℤ)`:
 there exists a unique `t_+ ∈ (0, π)` solving `Real.sin t_+ = α * (π - t_+)` (and strictly
 maximizing `phiBessel α π` on `Set.Iic π`), and whenever `localGen v t_+ + localGen v (-t_+) ≠ 0`,
@@ -8393,3 +8391,266 @@ def part4_gaussian_scaling_provenance : ProvenanceRecord where
 end
 
 end LeanHEP.Topics.StrongCP.Extensions.T001_182
+
+namespace LeanHEP.Topics.StrongCP.Extensions.T001_182.MaximalExponent
+
+noncomputable section
+
+open Filter Topology Set
+
+/-! ## Regularity of the maximal exponent at the branch cut
+
+The local ratio in Ai:2020ptm, `CPlimits.tex` L1944–1955 (EQ-14), motivates the modified
+Bessel model above. Here the object of study is the real exponent at angle π. Its maximum
+is defined independently of the sector sequences used in the normalized observable. -/
+
+/-- Left saddle in the two-maximizer regime, extended by π outside that interval. -/
+def leftSaddle (a : ℝ) : ℝ :=
+  if h : 0 < a ∧ a < 1 then
+    (existsUnique_besselSaddle_pi_of_lt_one h.1 h.2).exists.choose
+  else Real.pi
+
+theorem leftSaddle_spec {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) :
+    leftSaddle a ∈ Ioo 0 Real.pi ∧
+    Real.sin (leftSaddle a) = a * (Real.pi - leftSaddle a) ∧
+    (∀ x ∈ Ioo 0 Real.pi, Real.sin x = a * (Real.pi - x) → x = leftSaddle a) ∧
+    ∀ x ∈ Iic Real.pi, x ≠ leftSaddle a →
+      phiBessel a Real.pi x < phiBessel a Real.pi (leftSaddle a) := by
+  simpa only [leftSaddle, dite_eq_left (And.intro ha0 ha1)] using
+    (existsUnique_besselSaddle_pi_of_lt_one ha0 ha1).exists.choose_spec
+
+theorem leftSaddle_mem {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) :
+    leftSaddle a ∈ Ioo 0 Real.pi := (leftSaddle_spec ha0 ha1).1
+
+theorem leftSaddle_eq {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) :
+    Real.sin (leftSaddle a) = a * (Real.pi - leftSaddle a) := (leftSaddle_spec ha0 ha1).2.1
+
+theorem leftSaddle_max {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) :
+    ∀ s ∈ Iic Real.pi, s ≠ leftSaddle a →
+      phiBessel a Real.pi s < phiBessel a Real.pi (leftSaddle a) :=
+  (leftSaddle_spec ha0 ha1).2.2.2
+
+theorem leftSaddle_eq_pi {a : ℝ} (ha : 1 ≤ a) : leftSaddle a = Real.pi := by
+  simp [leftSaddle, not_lt.mpr ha]
+
+theorem leftSaddle_tendsto_one : Tendsto leftSaddle (𝓝[<] 1) (𝓝 Real.pi) :=
+  (besselSaddle_pi_endpoint_limits leftSaddle_mem leftSaddle_eq).2
+
+/-- Value of the exponent at the selected saddle. -/
+def maximumValue (a : ℝ) : ℝ := phiBessel a Real.pi (leftSaddle a)
+
+theorem maximumValue_eq_of_ge_one {a : ℝ} (ha : 1 ≤ a) : maximumValue a = -1 := by
+  simp [maximumValue, leftSaddle_eq_pi ha, phiBessel]
+
+/-- On the open branch the saddle is locally the inverse of `x ↦ sin x / (π - x)`. -/
+theorem differentiableAt_leftSaddle {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) :
+    DifferentiableAt ℝ leftSaddle a := by
+  let t := leftSaddle a
+  let f := fun x : ℝ => Real.sin x / (Real.pi - x)
+  have ht : t ∈ Ioo 0 Real.pi := leftSaddle_mem ha0 ha1
+  have hd : 0 < Real.pi - t := sub_pos.mpr ht.2
+  have hfa : f t = a := (div_eq_iff hd.ne').2 (leftSaddle_eq ha0 ha1)
+  obtain ⟨c, hc, hsec⟩ := exists_hasDerivAt_eq_slope Real.sin Real.cos ht.2
+    Real.continuous_sin.continuousOn (fun x _ => Real.hasDerivAt_sin x)
+  rw [Real.sin_pi, zero_sub, eq_div_iff hd.ne'] at hsec
+  have hcos := Real.strictAntiOn_cos (show t ∈ Icc 0 Real.pi from ⟨ht.1.le, ht.2.le⟩)
+    (show c ∈ Icc 0 Real.pi from ⟨ht.1.le.trans hc.1.le, hc.2.le⟩) hc.1
+  let d := (Real.cos t * (Real.pi - t) - Real.sin t * (-1)) / (Real.pi - t)^2
+  have hdpos : 0 < d := by
+    apply div_pos _ (sq_pos_of_pos hd)
+    linarith [mul_lt_mul_of_pos_right hcos hd]
+  have hder : HasStrictDerivAt f d t :=
+    (Real.hasStrictDerivAt_sin t).fun_div ((hasStrictDerivAt_id t).const_sub Real.pi) hd.ne'
+  have hinv : ∀ᶠ x in 𝓝 t, leftSaddle (f x) = x := by
+    have hfmem : ∀ᶠ x in 𝓝 t, f x ∈ Ioo 0 1 :=
+      hder.hasDerivAt.continuousAt (isOpen_Ioo.mem_nhds (hfa ▸ And.intro ha0 ha1))
+    filter_upwards [isOpen_Ioo.mem_nhds ht, hfmem] with x hx hfx
+    exact ((leftSaddle_spec hfx.1 hfx.2).2.2.1 x hx
+      ((div_eq_iff (sub_ne_zero.mpr hx.2.ne')).1 (rfl : Real.sin x / (Real.pi - x) = f x))).symm
+  rw [← hfa]
+  exact (hder.to_local_left_inverse hdpos.ne' hinv).hasDerivAt.differentiableAt
+
+/-- In the derivative of the maximum, stationarity cancels the derivative of the saddle. -/
+theorem hasDerivAt_maximumValue {a : ℝ} (ha0 : 0 < a) (ha1 : a < 1) :
+    HasDerivAt maximumValue (-((Real.pi - leftSaddle a)^2) / 2) a := by
+  have ht := (differentiableAt_leftSaddle ha0 ha1).hasDerivAt
+  have hc := ht.cos.sub (((hasDerivAt_id a).div_const 2).mul ((ht.sub_const Real.pi).pow 2))
+  convert hc using 1
+  · ext x
+    simp [maximumValue, phiBessel]
+  · dsimp
+    rw [leftSaddle_eq ha0 ha1]
+    ring
+
+/-- The nonzero solution of the sine equation has squared displacement
+asymptotic to six times the distance to the critical parameter. -/
+theorem tendsto_displacement_sq_div (p : ℝ → ℝ)
+    (hpos : ∀ a, 0 < a → a < 1 → 0 < p a)
+    (hsin : ∀ a, 0 < a → a < 1 → Real.sin (p a) = a * p a)
+    (hp : Tendsto p (𝓝[<] 1) (𝓝 0)) :
+    Tendsto (fun a => (p a)^2 / (1 - a)) (𝓝[<] 1) (𝓝 6) := by
+  have ha₀ : ∀ᶠ a : ℝ in 𝓝[<] 1, 0 < a :=
+    mem_nhdsWithin_of_mem_nhds (lt_mem_nhds (by norm_num))
+  have ha₁ : ∀ᶠ a : ℝ in 𝓝[<] 1, a < 1 := self_mem_nhdsWithin
+  have hsmall := hp.eventually (gt_mem_nhds (show (0 : ℝ) < 1 by norm_num))
+  have herror : Tendsto (fun a => (p a)^2 / 100) (𝓝[<] 1) (𝓝 0) := by
+    simpa using (hp.pow 2).div_const 100
+  have hlim : Tendsto (fun a => (1 - a) / (p a)^2) (𝓝[<] 1) (𝓝 (1 / 6 : ℝ)) := by
+    rw [Metric.tendsto_nhds]
+    intro ε hε
+    filter_upwards [ha₀, ha₁, hsmall, herror.eventually (gt_mem_nhds hε)] with a ha ha' hx hxε
+    have h := hpos a ha ha'
+    have hb := Real.sin_bound (x := p a) (by simpa only [abs_of_pos h] using le_of_lt hx)
+    rw [abs_of_pos h, hsin a ha ha'] at hb
+    have heq : (1 - a) / (p a)^2 - 1 / 6 =
+        -(a * p a - (p a - (p a)^3 / 6)) / (p a)^3 := by
+      field_simp [h.ne']
+      ring
+    rw [Real.dist_eq, heq, abs_div, abs_neg, abs_of_pos (pow_pos h 3)]
+    apply lt_of_le_of_lt _ hxε
+    apply (div_le_iff₀ (pow_pos h 3)).mpr
+    convert hb using 1
+    ring
+  simpa [inv_div] using hlim.inv₀ (by norm_num : (1 / 6 : ℝ) ≠ 0)
+
+/-- At the endpoint of a constant branch, the derivative extends continuously by zero.
+If the squared amplitude vanishes with limiting ratio six, the derivative has unequal
+one-sided slopes at the endpoint. -/
+theorem critical_gluing {f p : ℝ → ℝ} (hc : ContinuousAt f 1)
+    (hl : ∀ a, 0 < a → a < 1 → HasDerivAt f (-(p a) ^ 2 / 2) a)
+    (hr : ∀ a, 1 ≤ a → f a = f 1) (hp : Tendsto p (𝓝[<] 1) (𝓝 0))
+    (hratio : Tendsto (fun a => (p a) ^ 2 / (1 - a)) (𝓝[<] 1) (𝓝 6)) :
+    HasDerivAt f 0 1 ∧ ContinuousAt (deriv f) 1 ∧
+    Tendsto (slope (deriv f) 1) (𝓝[<] 1) (𝓝 3) ∧
+    Tendsto (slope (deriv f) 1) (𝓝[>] 1) (𝓝 0) ∧
+    ¬ DifferentiableAt ℝ (deriv f) 1 := by
+  have hI : Ioo (0 : ℝ) 1 ∈ 𝓝[<] 1 := Ioo_mem_nhdsLT zero_lt_one
+  have hleft : deriv f =ᶠ[𝓝[<] 1] fun a => -(p a) ^ 2 / 2 := by
+    filter_upwards [hI] with a ha using (hl a ha.1 ha.2).deriv
+  have hlim : Tendsto (deriv f) (𝓝[<] 1) (𝓝 0) := by
+    apply Tendsto.congr' hleft.symm
+    simpa using ((hp.pow 2).neg.div_const 2)
+  have hright : deriv f =ᶠ[𝓝[>] 1] fun _ => 0 := by
+    filter_upwards [self_mem_nhdsWithin] with a ha
+    have ha' : 1 < a := ha
+    apply HasDerivAt.deriv
+    apply (hasDerivAt_const a (f 1)).congr_of_eventuallyEq
+    filter_upwards [Ioi_mem_nhds ha'] with b hb using hr b hb.le
+  have hd : HasDerivAt f 0 1 := by
+    have hL : HasDerivWithinAt f 0 (Iic 1) 1 :=
+      hasDerivWithinAt_Iic_of_tendsto_deriv
+        (fun a (ha : a ∈ Ioo 0 1) => (hl a ha.1 ha.2).differentiableAt.differentiableWithinAt)
+        hc.continuousWithinAt hI hlim
+    have hR : HasDerivWithinAt f 0 (Ici 1) 1 :=
+      (hasDerivAt_const (1 : ℝ) (f 1)).hasDerivWithinAt.congr hr rfl
+    simpa using hL.union hR
+  have hcont : ContinuousAt (deriv f) 1 := by
+    rw [continuousAt_iff_punctured_nhds, hd.deriv, ← nhdsLT_sup_nhdsGT, tendsto_sup]
+    exact ⟨hlim, tendsto_const_nhds.congr' hright.symm⟩
+  have hsl : Tendsto (slope (deriv f) 1) (𝓝[<] 1) (𝓝 3) := by
+    have h := hratio.div_const 2
+    norm_num at h
+    apply h.congr'
+    filter_upwards [hleft] with a ha
+    rw [slope_fun_def_field]
+    dsimp only
+    rw [ha, hd.deriv, sub_zero, show a - 1 = -(1 - a) by ring]
+    simp only [div_neg, neg_div, neg_neg]
+    ring
+  have hsr : Tendsto (slope (deriv f) 1) (𝓝[>] 1) (𝓝 0) := by
+    apply tendsto_const_nhds.congr'
+    filter_upwards [hright] with a ha
+    simp [slope_fun_def_field, ha, hd.deriv]
+  refine ⟨hd, hcont, hsl, hsr, ?_⟩
+  intro h₂
+  obtain ⟨hL, hR⟩ := hasDerivAt_iff_tendsto_slope_left_right.mp h₂.hasDerivAt
+  have h₃₀ := (tendsto_nhds_unique hsl hL).trans (tendsto_nhds_unique hR hsr)
+  norm_num at h₃₀
+
+/-- For each positive parameter, the selected saddle attains the supremum of the exponent
+over the whole real line. -/
+theorem maximumValue_eq_iSup {a : ℝ} (ha : 0 < a) :
+    maximumValue a = ⨆ t : ℝ, phiBessel a Real.pi t := by
+  apply Eq.symm
+  apply ciSup_eq_of_forall_le_of_forall_lt_exists_gt
+  · intro t
+    by_cases h : a < 1
+    · have hleft (s : ℝ) (hs : s ≤ Real.pi) : phiBessel a Real.pi s ≤ maximumValue a := by
+        rcases eq_or_ne s (leftSaddle a) with rfl | hne
+        · exact le_rfl
+        · exact (leftSaddle_max ha h s hs hne).le
+      rcases le_total t Real.pi with ht | ht
+      · exact hleft t ht
+      · have href : phiBessel a Real.pi (2 * Real.pi - t) = phiBessel a Real.pi t := by
+          unfold phiBessel
+          rw [Real.cos_two_pi_sub]
+          ring
+        rw [← href]
+        exact hleft _ (by linarith)
+    · rw [maximumValue, leftSaddle_eq_pi (le_of_not_gt h)]
+      rcases eq_or_ne t Real.pi with rfl | hne
+      · exact le_rfl
+      · exact (besselSaddle_pi_unique_of_ge_one (le_of_not_gt h) hne).le
+  · intro b hb
+    exact ⟨leftSaddle a, hb⟩
+
+/-- At the critical parameter the maximal exponent has continuous first derivative.
+The left and right slopes of this derivative tend to three and zero, respectively. -/
+theorem maximumValue_critical_regularity :
+    HasDerivAt maximumValue 0 1 ∧ ContinuousAt (deriv maximumValue) 1 ∧
+    Tendsto (slope (deriv maximumValue) 1) (𝓝[<] 1) (𝓝 3) ∧
+    Tendsto (slope (deriv maximumValue) 1) (𝓝[>] 1) (𝓝 0) ∧
+    ¬ DifferentiableAt ℝ (deriv maximumValue) 1 := by
+  have ht : ContinuousAt leftSaddle 1 := by
+    rw [continuousAt_iff_punctured_nhds, leftSaddle_eq_pi (le_refl 1),
+      ← nhdsLT_sup_nhdsGT, tendsto_sup]
+    refine ⟨leftSaddle_tendsto_one, tendsto_const_nhds.congr' ?_⟩
+    filter_upwards [self_mem_nhdsWithin] with a ha using (leftSaddle_eq_pi (le_of_lt ha)).symm
+  have hc : ContinuousAt maximumValue 1 := by
+    unfold maximumValue phiBessel
+    fun_prop
+  let p := fun a => Real.pi - leftSaddle a
+  have hp : Tendsto p (𝓝[<] 1) (𝓝 0) := by
+    simpa [p] using (tendsto_const_nhds (x := Real.pi)).sub leftSaddle_tendsto_one
+  apply critical_gluing (p := p) hc
+  · exact fun a ha ha' => hasDerivAt_maximumValue ha ha'
+  · intro a ha
+    rw [maximumValue_eq_of_ge_one ha, maximumValue_eq_of_ge_one (le_refl 1)]
+  · exact hp
+  · apply tendsto_displacement_sq_div p _ _ hp
+    · exact fun a ha ha' => sub_pos.mpr (leftSaddle_mem ha ha').2
+    · intro a ha ha'
+      simpa only [p, Real.sin_pi_sub] using leftSaddle_eq ha ha'
+
+/-- The regulator model extends the setting of Ai:2020ptm#EQ-14. The regularity result
+concerns its real maximal exponent at angle π. -/
+def maximumValue_critical_regularity_provenance : ProvenanceRecord where
+  registryId := "Ai:2020ptm#EQ-14"
+  leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_182.MaximalExponent.maximumValue_critical_regularity"
+  kind := .equation
+  source := {
+    inspireKey := "Ai:2020ptm"
+    arxivEprint := "2001.07152v5"
+    file := "CPlimits.tex"
+    lineStart := 1944
+    lineEnd := 1955
+    latexLabel := some "exp:val:local"
+  }
+  assumptions := [
+    "Ai:2020ptm#ASSUMP-03",
+    "Ai:2020ptm#ASSUMP-05",
+    "Ai:2020ptm#ASSUMP-06"
+  ]
+  validityLimits := [
+    "Ai:2020ptm#LIMIT-02",
+    "Ai:2020ptm#LIMIT-03"
+  ]
+  signedBy := {
+    github := "arossia94"
+    model := "gpt-6.2-astra"
+    reasoningEffort := .ultra
+  }
+
+end
+
+end LeanHEP.Topics.StrongCP.Extensions.T001_182.MaximalExponent
