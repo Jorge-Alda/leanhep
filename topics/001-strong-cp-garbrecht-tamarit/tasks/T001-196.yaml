@@ -1,0 +1,12 @@
+id: T001-196
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Compare the two orders of limits for local second moments of the window charge in the dilute gas (Ai:2024cnp, reply_to_recents.tex L92)"
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_196.lean
+instructions: "Promoted from paper anomaly `ANOM-001-21` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-21.yaml`). Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting the anomaly record, registry notes, reports or audit files. Use the factorized dilute gas of T001-185 with activity kappa > 0, one uniform angle and window volume V > 0. (1) Compare the fixed-sector large-exterior limit with the full sector sum for both the raw and the connected second moment of the window charge divided by V. (2) Determine for which sector weights the connected quantity agrees in both orders at every uniform angle. (3) State what the result implies for the argument at L92 and on which angles. Report whatever the calculation gives, including failure on part of the parameter range. State every hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."

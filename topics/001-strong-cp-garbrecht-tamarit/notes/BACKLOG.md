@@ -4,7 +4,7 @@ This document permanently records the triage of all unformalized `claim`, `equat
 
 It is stored under `notes/` so it is never overwritten when `./leanhep-cli report` regenerates `REPORT.md`.
 
-**Status on 2026-12-28:** every task through `T001-177` is completed and certified except `T001-176`, whose fix `F001-176` waits for the review `R-F001-176` (snapshot `76603696`). Headings and labels such as "newly seeded" for earlier waves describe the state when each entry was written. Completed waves are summarized below: [12](#wave-12), [13](#wave-13), [14](#wave-14), [15](#wave-15), [16](#wave-16) and [17](#wave-17). **[Wave 18](#wave-18)** (`T001-178`–`T001-193`) is open; its literature tasks come first. The audit behind it is [`reports/formalization-audit-T001-153-177.md`](../reports/formalization-audit-T001-153-177.md). `ANOM-001-19` and `ANOM-001-20` are proposed and await approval.
+**Status on 2026-12-28:** every task through `T001-177` is completed and certified except `T001-176`, whose fix `F001-176` waits for the review `R-F001-176` (snapshot `76603696`). Headings and labels such as "newly seeded" for earlier waves describe the state when each entry was written. Completed waves are summarized below: [12](#wave-12), [13](#wave-13), [14](#wave-14), [15](#wave-15), [16](#wave-16) and [17](#wave-17). **[Wave 18](#wave-18)** (`T001-178`–`T001-193`) is open; its literature tasks come first. The audit behind it is [`reports/formalization-audit-T001-153-177.md`](../reports/formalization-audit-T001-153-177.md). `ANOM-001-19`, `-20` and `-21` are approved as `T001-194`–`T001-196`.
 
 ---
 
@@ -595,12 +595,11 @@ The registry covers none of `cpconservation.tex` L207–319 and L690–1201, `re
 
 **Suggested order:** `T001-178`–`T001-180`, then `T001-186`, `T001-184`, `T001-182` and `T001-183`. `T001-187` and `T001-192` are the hardest and may need to be split.
 
-### Proposed anomalies (awaiting approval)
+### Approved anomalies
 
-- [`ANOM-001-19`](../anomalies/ANOM-001-19.yaml): sign errors in the reply's fixed-sector limit, volume-first correlator and alternating sum (`reply_to_recents.tex` L203–305).
-- [`ANOM-001-20`](../anomalies/ANOM-001-20.yaml): the factor $(-1)^{N_f}$ per instanton needs a stated fermion regulator.
-
-Neither changes the volume-first limit of the correlator in `cpconservation.tex` L551–552. No follow-up task was seeded for them, since `admin approve-anomaly` creates one.
+- [`ANOM-001-19`](../anomalies/ANOM-001-19.yaml) → [`T001-194`](../tasks/T001-194.yaml): sector weights, sector sums and both limit orders (`reply_to_recents.tex` L187–305).
+- [`ANOM-001-20`](../anomalies/ANOM-001-20.yaml) → [`T001-195`](../tasks/T001-195.yaml): sign of the regulated determinant ratio and the reference angle.
+- [`ANOM-001-21`](../anomalies/ANOM-001-21.yaml) → [`T001-196`](../tasks/T001-196.yaml): both limit orders for local second moments in the dilute gas (`reply_to_recents.tex` L92).
 
 ### Audit candidates not seeded (2026-12-28)
 
