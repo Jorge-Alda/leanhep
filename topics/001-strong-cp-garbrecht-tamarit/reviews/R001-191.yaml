@@ -1,0 +1,39 @@
+review_task_id: R001-191
+reviewed_task_id: T001-191
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For a finite block diagonal matrix with p entries m exp(iα), q entries m exp(−iα) and paired blocks with off-diagonal entries z and −conj z, the determinant is m^(p+q) ∏(m²+|z|²) exp(i(p−q)α). Its positively weighted normalization has this phase for m ≥ 0 and nonzero determinant. At m = 0 the determinant survives exactly for p = q = 0 with all z nonzero. The off-diagonal map from the p side to the q side has nullity minus adjoint nullity p−q. Differentiating a common diagonal shift counts the selected entries. With no paired blocks and the specified factorial weights x^(p+q)/(p!q!), the sum at difference d is exp(i(θ+α)d) I_d(2xm). Summing individual derivatives gives x exp(iθd+iα(d−k)) I_{d−k}(2xm) for k = ±1.
+
+  Put t = θ+α and Z(r,w) = Σ r(j)w(j)exp(itj). The ratio with numerator exp(−iαk) Z(r,w(·−k)) equals exp(iθk) Z(r(·+k),w)/Z(r,w). Reindexing alone guarantees neither summability nor nonzero denominators. Co-shifting the numerator cutoff gives the pure positive phase for Z ≠ 0. Removing an eventually uniformly bounded cutoff pointwise with fixed absolutely summable w and nonzero full denominator also gives exp(iθk). At fixed summable r, pointwise flattening of w/w(0) with an eventual uniform bound, nonvanishing scale and Z(r,1) ≠ 0 gives exp(−iαk). Finite windows need no uniform bound. At a Fourier zero the first scaled deviations, with summable domination for both shifts on infinite support and nonzero scales, give the shifted over unshifted first coefficient times exp(−iαk) if the latter coefficient is nonzero. In finite windows a vanishing denominator coefficient and nonzero numerator coefficient instead give norm divergence if actual denominators are eventually nonzero. For Bessel weights at a Dirichlet zero and for positive-β Gaussian weights at the listed nontrivial roots, the fixed-window large-parameter answer gains the factor 1+2ik tan(t/2). At θ = π/2, α = 0, k = 1 the Gaussian limits are i with cutoff removed first and 1 with Gaussian width sent to infinity first.
+
+  For w(j) = I_j(2cVm) the full denominator is exp(2cVm cos t). At fixed c,V > 0, m → 0+ gives exp(iθk)r(k)/r(0) for summable r with r(0) ≠ 0, including zero outside a fixed symmetric window. Taking V → ∞ first at positive c,m gives exp(−iαk) off Fourier zeros. At fixed d, increasing |d| by one gives a zero small-m limit and decreasing it by one gives residue exp(−iαk)|d|/(cV). These cases exhaust unit shifts. Multiplying the numerator by cV and dividing by V > 0 scales the ratio by c.
+
+  On the real line translation moves both the remaining weight and the interval endpoints. An invariant weight, integrable product and nonzero transform suffice for the full-line phase. A fixed interval can lose all the mass. For a scalar matrix s(x)m exp(iα) the adjugate is one even at a zero. The ratio of integrated adjugate to determinant for integrable r and sr is exp(−iα)/m times the transform of r divided by that of sr when both denominators are nonzero. Taking s = R(·−a)/R for positive R with nonzero transform adds exp(−ita). A Gaussian instance gives −1. A separate scalar example yields 1/(1+mV) with nonzero integrated weight, tending to 1 with m → 0+ first and 0 with V → ∞ first. Totalized division, sums and integrals alone cannot justify cancellation.
+stage1_sha256: 5002f5bc3798214787e578d5040322e2e43459131d9e1a2b73a51744e17c87b2
+stage1_locked_at: "2026-12-28T16:08:34Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-28T16:08:35Z"
+edge_cases_tested: At the third root the flat sum vanished for N = 1, 4, 7, 10 on the grid through 12. The shifted Bessel quotient at argument 400 and N = 10 was about 0.9966 + 3.4582i. The witness proves the two subsequence limits with the same insertion and total-charge cutoff. I also checked the residual cutoff reindexing at nonzero normalization, the m = 0 determinant with and without a remaining mode, the fixed-volume limit when the window omits the removed charge, and the shifted Gaussian boundary example with ratio −1. The source derivatives are summed term by term. The regulator and factorial weights are model inputs.
+summary: |-
+  With no paired blocks and factorial weights, summing the individual determinant derivatives for removed charges +1 and −1 gives coefficients with residual indices d−1 and d+1. The three registry entries correctly mark the connection to the source as partial.
+
+  I checked the volume-first limit at unit activity density, mass and removed charge, with α = 0 and θ = 2π/3 in the model’s angle convention. The inner limits are 1 for N = 3n and 1 + 2i√3 for N = 3n + 1. For each fixed n on the second subsequence the Bessel denominator is eventually nonzero as volume grows. These limits rule out an outer cutoff limit at this angle. The sector sign in cpconservation.tex L541 shifts the angle by π when comparing conventions.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_191.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_191.regular
+  - LeanHEP.Topics.StrongCP.Audits.R001_191.exceptional
+  - LeanHEP.Topics.StrongCP.Audits.R001_191.no_volume_first_limit
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-28T16:26:38Z"

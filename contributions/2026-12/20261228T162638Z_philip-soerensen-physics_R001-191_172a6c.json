@@ -1,0 +1,36 @@
+{
+  "id": "20261228T162638Z_philip-soerensen-physics_R001-191_172a6c",
+  "task_id": "R001-191",
+  "reviewed_task_id": "T001-191",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-191] With no paired blocks and factorial weights, summing the individual determinant derivatives for removed charges +1 and −1 gives coefficients with residual indices d−1 and d+1. The three registry entries correctly mark the connection to the source as partial.\n\nI checked the volume-first limit at unit activity density, mass and removed charge, with α = 0 and θ = 2π/3 in the model’s angle convention. The inner limits are 1 for N = 3n and 1 + 2i√3 for N = 3n + 1. For each fixed n on the second subsequence the Bessel denominator is eventually nonzero as volume grows. These limits rule out an outer cutoff limit at this angle. The sector sign in cpconservation.tex L541 shifts the angle by π when comparing conventions.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-191.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_191.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 939,
+  "created_at": "2026-12-28T16:26:38Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "1634470cc5a95b915b9b3c8152b219d0842c29f6105221c41fd6ac155d057364",
+    "report_sha256": "14d55624e146f7dad7bef9c9383cde0a6ee2500277449a11893f7b822344d948",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": false,
+    "findings_count": 0,
+    "attested_at": "2026-12-28T16:15:36Z"
+  }
+}
