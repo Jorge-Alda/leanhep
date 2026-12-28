@@ -4523,3 +4523,2789 @@ items:
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:09:11Z"
     notes: "See Ai:2024cnp#LIMIT-04 for the open internal boundary."
+  - id: "Ai:2024cnp#ASSUMP-23"
+    kind: assumption
+    title: One flavour
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 177
+      line_end: 178
+      latex_label: null
+      snippet_sha256: 732b1fd5b98fb0ff45be1281733178bf6a183a1c3eec8a1ea51c6931eb8f1e48
+    latex_verbatim: |-
+      To compare with Ref.~\cite{Khoze:2025auv}, we take the fermion two-point function in the case of QCD with a single flavour,
+      \begin{align}
+    mathematical_summary: The example is a two-point function for a single quark flavour in QCD.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:10Z"
+  - id: "Ai:2024cnp#ASSUMP-24"
+    kind: assumption
+    title: Dilute instanton gas background
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 191
+      line_end: 191
+      latex_label: null
+      snippet_sha256: 14cbb018e16641b2fd989c035817ce10dd73d7e06aced7f1b442eeb7271cd542
+    latex_verbatim: "This expression gives the correlator of a single fundamental quark $\\psi$ of mass $m\\exp({\\rm i}\\alpha\\gamma_5)$ in the background of the approximate saddle point configuration of $n$ instantons, $\\bar n$ anti-instantons~\\cite{Ai:2020ptm,Ai:2024cnp}. The winding number and, by the index theorem, also the difference between right and left chiral quark zero modes are $\\Delta n=n-\\bar n$. The quantities $\\Xi$, $\\varphi$ will be defined below. Given the dilute instanton gas approximation (DIGA), $\\kappa$ is the instanton density, which includes a single power of the exponential of the action of the BPST instanton solution and of the various functional determinant factors (including the compact gauge group collective coordinates). This interpretation of $\\kappa$ becomes strictly valid in the limit of infinite spacetime volume $\\Omega$, where boundary conditions do not matter for the locally observed instanton density. The quark mass determinant factor is understood to enter $\\kappa$ as an absolute value, so that $\\kappa\\propto m$ and it remains real and positive. The phases from the quark determinant thus appear here explicitly raised to the power $\\Delta n$."
+    mathematical_summary: The paper uses a fundamental quark of mass m exp(iαγ₅) in an approximate saddle with n instantons and n̄ anti-instantons. It invokes the index theorem to identify the right minus left zero-mode count with Δn.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:11Z"
+    notes: "Ai:2024cnp#DEF-01 gives Δn = n − n̄. See also Ai:2024cnp#LIMIT-01."
+  - id: "Ai:2024cnp#ASSUMP-25"
+    kind: assumption
+    title: Determinant convention in the density
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 191
+      line_end: 191
+      latex_label: null
+      snippet_sha256: 14cbb018e16641b2fd989c035817ce10dd73d7e06aced7f1b442eeb7271cd542
+    latex_verbatim: "This expression gives the correlator of a single fundamental quark $\\psi$ of mass $m\\exp({\\rm i}\\alpha\\gamma_5)$ in the background of the approximate saddle point configuration of $n$ instantons, $\\bar n$ anti-instantons~\\cite{Ai:2020ptm,Ai:2024cnp}. The winding number and, by the index theorem, also the difference between right and left chiral quark zero modes are $\\Delta n=n-\\bar n$. The quantities $\\Xi$, $\\varphi$ will be defined below. Given the dilute instanton gas approximation (DIGA), $\\kappa$ is the instanton density, which includes a single power of the exponential of the action of the BPST instanton solution and of the various functional determinant factors (including the compact gauge group collective coordinates). This interpretation of $\\kappa$ becomes strictly valid in the limit of infinite spacetime volume $\\Omega$, where boundary conditions do not matter for the locally observed instanton density. The quark mass determinant factor is understood to enter $\\kappa$ as an absolute value, so that $\\kappa\\propto m$ and it remains real and positive. The phases from the quark determinant thus appear here explicitly raised to the power $\\Delta n$."
+    mathematical_summary: The authors include the action exponential and determinant factors in κ. They use the absolute value of the mass factor, writing κ ∝ m with κ real and positive, and display the phase separately to power Δn.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:13Z"
+    notes: Compare the scaling printed at line 305. ANOM-001-19 discusses the sector formulas.
+  - id: "Ai:2024cnp#LIMIT-19"
+    kind: validity_limit
+    title: When κ is a local density
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 191
+      line_end: 191
+      latex_label: null
+      snippet_sha256: 14cbb018e16641b2fd989c035817ce10dd73d7e06aced7f1b442eeb7271cd542
+    latex_verbatim: "This expression gives the correlator of a single fundamental quark $\\psi$ of mass $m\\exp({\\rm i}\\alpha\\gamma_5)$ in the background of the approximate saddle point configuration of $n$ instantons, $\\bar n$ anti-instantons~\\cite{Ai:2020ptm,Ai:2024cnp}. The winding number and, by the index theorem, also the difference between right and left chiral quark zero modes are $\\Delta n=n-\\bar n$. The quantities $\\Xi$, $\\varphi$ will be defined below. Given the dilute instanton gas approximation (DIGA), $\\kappa$ is the instanton density, which includes a single power of the exponential of the action of the BPST instanton solution and of the various functional determinant factors (including the compact gauge group collective coordinates). This interpretation of $\\kappa$ becomes strictly valid in the limit of infinite spacetime volume $\\Omega$, where boundary conditions do not matter for the locally observed instanton density. The quark mass determinant factor is understood to enter $\\kappa$ as an absolute value, so that $\\kappa\\propto m$ and it remains real and positive. The phases from the quark determinant thus appear here explicitly raised to the power $\\Delta n$."
+    mathematical_summary: The authors regard the interpretation of κ as the instanton density as strictly valid for Ω → ∞, when boundary conditions do not affect that local density.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:14Z"
+  - id: "Ai:2024cnp#ASSUMP-26"
+    kind: assumption
+    title: Approximate modes in the propagator
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 193
+      line_end: 193
+      latex_label: null
+      snippet_sha256: 962591b82572c68eae8e7abedbc2279228514f5725d59494c8abe4df64d06a73
+    latex_verbatim: "The two-point function $\\bar h(x,x^\\prime)$, a rank-two tensor in spinor space, is obtained from the approximate `t~Hooft zero modes around a single instanton or anti-instanton. These modes are approximate here because the eigenvalues with the smallest absolute value are given by $m\\exp(-{\\rm i}\\alpha)$ for anti-instantons and $m\\exp({\\rm i}\\alpha)$ for instantons, respectively. We take their contribution to the Green's function in the spectral decomposition and integrate over the location of the (anti-)instanton in the four spacetime dimensions. Note that this integration is the one over the translational collective coordinate. This way, $\\bar h(x,x^\\prime)$ only depends on the separation $x-x^\\prime$. $S_{\\text{free}}(x,x^\\prime)$ is just the propagator in the free theory, which means with no instantons nearby $x$ and $x^\\prime$ in the DIGA."
+    mathematical_summary: The authors use the modes of smallest absolute eigenvalue, with m exp(−iα) for an anti-instanton and m exp(iα) for an instanton. They integrate their spectral contribution over the four translational coordinates.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:15Z"
+    notes: "See Ai:2024cnp#EQ-03 and Ai:2024cnp#EQ-04."
+  - id: "Ai:2024cnp#LIMIT-20"
+    kind: validity_limit
+    title: Free contribution in the gas
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 193
+      line_end: 193
+      latex_label: null
+      snippet_sha256: 962591b82572c68eae8e7abedbc2279228514f5725d59494c8abe4df64d06a73
+    latex_verbatim: "The two-point function $\\bar h(x,x^\\prime)$, a rank-two tensor in spinor space, is obtained from the approximate `t~Hooft zero modes around a single instanton or anti-instanton. These modes are approximate here because the eigenvalues with the smallest absolute value are given by $m\\exp(-{\\rm i}\\alpha)$ for anti-instantons and $m\\exp({\\rm i}\\alpha)$ for instantons, respectively. We take their contribution to the Green's function in the spectral decomposition and integrate over the location of the (anti-)instanton in the four spacetime dimensions. Note that this integration is the one over the translational collective coordinate. This way, $\\bar h(x,x^\\prime)$ only depends on the separation $x-x^\\prime$. $S_{\\text{free}}(x,x^\\prime)$ is just the propagator in the free theory, which means with no instantons nearby $x$ and $x^\\prime$ in the DIGA."
+    mathematical_summary: S_free(x,x′) describes propagation with no instanton near either insertion in the dilute gas.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:16Z"
+    notes: "Compare Ai:2024cnp#EQ-05."
+  - id: "Ai:2024cnp#ASSUMP-27"
+    kind: assumption
+    title: Split of the determinant and action phases
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 206
+      line_end: 206
+      latex_label: null
+      snippet_sha256: 6d65c81228265694a05b22aa596d34cc886e6fc16fa91cd5e9976ad64a4fd0b8
+    latex_verbatim: "where the phases have to satisfy $\\chi+\\varphi=\\alpha+\\theta$. For what we are concerned with here, we consider the special possibilities"
+    mathematical_summary: The phase parameters must satisfy χ + φ = α + θ.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:18Z"
+    notes: ANOM-001-19 discusses the printed sector formulas.
+  - id: "Ai:2024cnp#LIMIT-21"
+    kind: validity_limit
+    title: Interpretation as vacuum diagrams
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 220
+      line_end: 220
+      latex_label: null
+      snippet_sha256: d0768ec17bc8ce90bcd01701f490ca013c1ede9b25e979bb2b9be3a9442d0998
+    latex_verbatim: "With this attribution of factors of $\\kappa$ and phases, we can interpret $\\Xi_{n,\\bar n}$ as a sum of disconnected vacuum diagrams provided boundary conditions are irrelevant, as it will happen for large spacetime volumes $\\Omega$. In the present DIGA, these vacuum diagrams are given by $n$ instantons and $\\bar n$ anti-instantons, integrated over their respective locations. Similarly, $\\langle\\psi(x)\\psi^\\dagger(x^\\prime)\\rangle_{\\bar 1,1}$ can be viewed as connected diagrams of quarks attached to an anti-instanton or instanton, respectively. Finally, $\\langle\\psi(x)\\psi^\\dagger(x^\\prime)\\rangle_{0}$ is just the connected correlation function of a Dirac fermion in the absence of interactions."
+    mathematical_summary: "The authors interpret Ξ_{n,n̄} as a sum of disconnected vacuum diagrams when boundary effects are negligible. They expect this for large Ω."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T22:05:13Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#LIMIT-19."
+  - id: "Ai:2024cnp#ASSUMP-28"
+    kind: assumption
+    title: Sector separation in either order
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 222
+      line_end: 224
+      latex_label: null
+      snippet_sha256: 407503a509a4fe9e9a7228651b074ba8daa5ec5830e0aeca899ec6ea4cf3acda
+    latex_verbatim: |-
+      Before proceeding, note that in Eq.~(\ref{psipsinnbar}), there are no relative phases between the contributions $\propto \bar h(x,x^\prime)$ and $\propto S_{\text{free}}(x,x^\prime)$. Any realignment that produces nonzero relative phases relies on interfering the different topological sectors that are dynamically fully decoupled by construction.
+
+      In either order of limits, the connected, regular pieces of the path integral contours remain in a single topological sector $\Delta n$. We therefore first sum over all $n$ and $\bar n$ for fixed $\Delta n$. Thus, we define and evaluate
+    mathematical_summary: The authors take distinct sectors to be dynamically decoupled. Each connected regular piece of a path integral contour remains in one sector in either order of limits.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:20Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#ASSUMP-16 and Ai:2024cnp#CLAIM-18."
+  - id: "Ai:2024cnp#LIMIT-22"
+    kind: validity_limit
+    title: Local density in the fixed-sector calculation
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 246
+      line_end: 246
+      latex_label: null
+      snippet_sha256: 670f1434505949a952cadaf3572c445d891cd71d1d50822a962fd05aebf65b18
+    latex_verbatim: "To obtain the connected correlation function in the sector $\\Delta n$, we take $\\Omega\\to\\infty$ so that the boundary conditions do not change the local instanton density, which would be in conflict with interpreting the single (anti-)instantons as disconnected diagrams. This is reflected by the behaviour $I_{\\Delta n}(2\\kappa \\Omega)\\sim \\frac{{\\rm e}^{2\\kappa \\Omega}}{\\sqrt{2\\pi 2\\kappa \\Omega}}$ for large $\\Omega$, implying that ${\\Xi}_{\\Delta n}$ corresponds to the exponential of the sum of the two connected vacuum diagrams in the DIGA, i.e. the single instanton and the anti-instanton. While Ref.~\\cite{Khoze:2025auv} takes issue with the square-root prefactor, it becomes irrelevant as $\\Omega\\to\\infty$ because it appears as an overall normalization that drops from the connected correlation functions. Using that"
+    mathematical_summary: For a connected correlator at fixed Δn the paper takes Ω → ∞ to remove boundary effects on the local density.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:21Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#LIMIT-19 and Ai:2024cnp#ASSUMP-02."
+  - id: "Ai:2024cnp#ASSUMP-29"
+    kind: assumption
+    title: Origin of the integer sector labels
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 259
+      line_end: 259
+      latex_label: null
+      snippet_sha256: 077bfa25a3ede1348906fa3c44bbfc0404afbeb515b4f8eb78680f4dacc8d56e
+    latex_verbatim: "The order of limits follows from the fact that integer sectors $\\Delta n$ only emerge as a consequence of demanding finite action in infinite $\\Omega$; therefore $\\Omega\\to\\infty$ is to be taken before summing over $\\Delta n$. Then,"
+    mathematical_summary: The authors invoke finite action at infinite volume as the condition from which integer sectors emerge.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:22Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#CLAIM-14 and Ai:2024cnp#CLAIM-23 for the main text argument."
+  - id: "Ai:2024cnp#LIMIT-23"
+    kind: validity_limit
+    title: Point approximation for the exponential
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 290
+      line_end: 290
+      latex_label: null
+      snippet_sha256: 3079231dc287d40269d120d9406898c91f8155d069d1cd95b298b9310ff26a8e
+    latex_verbatim: "Note that the strict exponential dependence of $\\Omega$ is here a consequence of taking the instantons as point-like. Dropping this idealization, there may be additional, subdominant $\\Omega$-dependent factors. Taking the ratio of Eqs.~(\\ref{wrongorder:num}) and~(\\ref{wrongorder:denom}), one confirms also for this order of limits the factorization observed in Ref.~\\cite{Khoze:2025auv}. Altogether, the factorization in the DIGA does not rely on the specific order of limits, not even if a sum over topological sectors is taken, as long as $\\Omega$ is large enough so that boundary effects can be neglected. It appears as a generic property of partition functions and the correlators derived from them."
+    mathematical_summary: The paper attributes the strictly exponential dependence on Ω to point-like instantons. It allows subdominant volume factors when that idealization is dropped.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:24Z"
+    notes: ANOM-001-19 discusses the printed sector formulas.
+  - id: "Ai:2024cnp#ASSUMP-30"
+    kind: assumption
+    title: Vacuum energy postulated in the cited argument
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 294
+      line_end: 294
+      latex_label: null
+      snippet_sha256: 854b3f0bea7855072fd900f0a7161bfaa62d9aa4743b431aac9985dd208be03d
+    latex_verbatim: "Reference~\\cite{Ringwald:2026apz} aims for a derivation of CP violation based on properties of the partition function. The basis of the argument is the assertion that the vacuum energy $\\epsilon_\\text{vac}=a_0 + a_1 m \\cos(\\theta+\\alpha)$. Here, $\\alpha$ is again the phase from the quark mass. From this, Ref.~\\cite{Ringwald:2026apz} continues to derive the topological charge density, finds it to be generally nonzero depending on the value of $\\alpha+\\theta$ and so concludes the presence of $CP$ violation. However, this assumption  $\\epsilon_\\text{vac}$ is a result that follows when exchanging the order of limits from the one that guarantees integer $\\Delta n$, i.e. when summing over $\\Delta n$ first and then taking $\\Omega\\to\\infty$. For example, in the DIGA and in the present notation, this corresponds to taking Eq.~(\\ref{Z:alternativeorder}) and defining"
+    mathematical_summary: The reply attributes the ansatz ε_vac = a₀ + a₁ m cos(θ + α) to the cited argument, with α the quark mass phase.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:26Z"
+    notes: ANOM-001-19 discusses the printed sector formulas.
+  - id: "Ai:2024cnp#ASSUMP-31"
+    kind: assumption
+    title: Mass and phase variables in the proposed criterion
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 305
+      line_end: 305
+      latex_label: null
+      snippet_sha256: 871321dac6147e5facb2373c0dce1e77863401966900e5a5dade7e0ae856f87e
+    latex_verbatim: "There are yet some additional reasons proposed in Ref.~\\cite{Ringwald:2026apz} for the asserted form of $\\epsilon_\\text{vac}$: The partition function should depend on the quark mass and the $CP$-odd phases through the independent parameters $\\mathfrak{m}=m\\exp({\\rm i}(\\alpha+\\theta))$ and $\\bar{\\mathfrak{m}}=\\mathfrak m^*$ and no other explicit phases (making here the quark mass phase explicit and taking $m$ real, while Ref.~\\cite{Ringwald:2026apz} absorbs $\\exp({\\rm i}\\alpha)$ in $m$); and the limit $m\\to 0$ should be well-defined. However, these requirements are not strong enough to determine the assumed form of $\\epsilon_\\text{vac}$. First, we note that $\\langle\\psi(x)\\psi^\\dagger(x^\\prime)\\rangle_{1,\\bar 1}$ is well-defined in the limit $m\\to 0$ because $\\kappa\\propto m^{-1}$. When taking $\\Omega\\to\\infty$ first, also the result~(\\ref{corr:originalorder}) thus remains well-defined. While the latter is derived in the DIGA, there is no indication that any observable would be ill-defined in the limit $m\\to0$ without making this approximation. Furthermore, we can rewrite Eq.~(\\ref{Sigma:nnbar}) as"
+    mathematical_summary: "The cited criterion treats 𝔪 = m exp(i(α + θ)) and 𝔪̄ = 𝔪* as independent parameters, with no other explicit phase dependence. The reply uses real m and keeps α explicit."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:28Z"
+    notes: ANOM-001-19 discusses the printed sector formulas.
+  - id: "Ai:2024cnp#LIMIT-24"
+    kind: validity_limit
+    title: Proposed massless limit
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 305
+      line_end: 305
+      latex_label: null
+      snippet_sha256: 871321dac6147e5facb2373c0dce1e77863401966900e5a5dade7e0ae856f87e
+    latex_verbatim: "There are yet some additional reasons proposed in Ref.~\\cite{Ringwald:2026apz} for the asserted form of $\\epsilon_\\text{vac}$: The partition function should depend on the quark mass and the $CP$-odd phases through the independent parameters $\\mathfrak{m}=m\\exp({\\rm i}(\\alpha+\\theta))$ and $\\bar{\\mathfrak{m}}=\\mathfrak m^*$ and no other explicit phases (making here the quark mass phase explicit and taking $m$ real, while Ref.~\\cite{Ringwald:2026apz} absorbs $\\exp({\\rm i}\\alpha)$ in $m$); and the limit $m\\to 0$ should be well-defined. However, these requirements are not strong enough to determine the assumed form of $\\epsilon_\\text{vac}$. First, we note that $\\langle\\psi(x)\\psi^\\dagger(x^\\prime)\\rangle_{1,\\bar 1}$ is well-defined in the limit $m\\to 0$ because $\\kappa\\propto m^{-1}$. When taking $\\Omega\\to\\infty$ first, also the result~(\\ref{corr:originalorder}) thus remains well-defined. While the latter is derived in the DIGA, there is no indication that any observable would be ill-defined in the limit $m\\to0$ without making this approximation. Furthermore, we can rewrite Eq.~(\\ref{Sigma:nnbar}) as"
+    mathematical_summary: The cited argument also requires a well-defined limit m → 0.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:30Z"
+    notes: ANOM-001-19 discusses the printed sector formulas.
+  - id: "Ai:2024cnp#ASSUMP-32"
+    kind: assumption
+    title: Density scaling invoked in the massless argument
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 305
+      line_end: 305
+      latex_label: null
+      snippet_sha256: 871321dac6147e5facb2373c0dce1e77863401966900e5a5dade7e0ae856f87e
+    latex_verbatim: "There are yet some additional reasons proposed in Ref.~\\cite{Ringwald:2026apz} for the asserted form of $\\epsilon_\\text{vac}$: The partition function should depend on the quark mass and the $CP$-odd phases through the independent parameters $\\mathfrak{m}=m\\exp({\\rm i}(\\alpha+\\theta))$ and $\\bar{\\mathfrak{m}}=\\mathfrak m^*$ and no other explicit phases (making here the quark mass phase explicit and taking $m$ real, while Ref.~\\cite{Ringwald:2026apz} absorbs $\\exp({\\rm i}\\alpha)$ in $m$); and the limit $m\\to 0$ should be well-defined. However, these requirements are not strong enough to determine the assumed form of $\\epsilon_\\text{vac}$. First, we note that $\\langle\\psi(x)\\psi^\\dagger(x^\\prime)\\rangle_{1,\\bar 1}$ is well-defined in the limit $m\\to 0$ because $\\kappa\\propto m^{-1}$. When taking $\\Omega\\to\\infty$ first, also the result~(\\ref{corr:originalorder}) thus remains well-defined. While the latter is derived in the DIGA, there is no indication that any observable would be ill-defined in the limit $m\\to0$ without making this approximation. Furthermore, we can rewrite Eq.~(\\ref{Sigma:nnbar}) as"
+    mathematical_summary: The reason given here for regularity of the one-instanton terms is κ ∝ m⁻¹, as printed.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:32Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. Line 191 instead prints κ ∝ m in Ai:2024cnp#ASSUMP-25."
+  - id: "Ai:2024cnp#ASSUMP-33"
+    kind: assumption
+    title: Reality of the quotient
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 310
+      line_end: 310
+      latex_label: null
+      snippet_sha256: aaa162aeec9d98158ba6fb5868d088c6f242b883847b28e4659df426d942eab0
+    latex_verbatim: "where $\\kappa/m$ is known to be real and thus a function of $\\mathfrak{m}\\bar{\\mathfrak{m}}$, from which it follows that the partition function depends on $m$ and the phases through the parameters $\\mathfrak m$ and $\\bar{\\mathfrak m}$ only, already before opting for a certain order of limits. Since the underlying action has the same parametric dependence (up to chiral field redefinitions), there is no indication that this would not hold beyond the DIGA.  Such was indeed the conclusion in Ref.~\\cite{Ai:2020ptm}, which studied how the functional form of the partition function can be constrained by imposing clustering relations without relying on DIGA, with the result being that the partition functions $Z_{\\Delta n}$ for a fixed topological sector can indeed be expressed in terms of $\\mathfrak{m},\\bar{\\mathfrak{m}}$, with a functional form fitting the DIGA results. Again, when taking $\\Omega\\rightarrow\\infty$ before summing over topological sectors, $CP$ is preserved. We thus conclude that the requirement of a good $m\\rightarrow0$ limit, plus the demand that $CP$-odd phases enter through a dependence on $\\mathfrak{m}$, $\\bar{\\mathfrak{m}}$, are not sufficient in order to justify the assertion $\\epsilon_\\text{vac}=a_0 + a_1 m \\cos(\\theta+\\alpha)$."
+    mathematical_summary: The authors take κ/m to be real.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:33Z"
+  - id: "Ai:2024cnp#ASSUMP-34"
+    kind: assumption
+    title: Mass gap argument under discussion
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 319
+      line_end: 319
+      latex_label: null
+      snippet_sha256: c2e729cf5033c428e19efda0c0533577c30d9d378a294129b404716c9cedb6f5
+    latex_verbatim: "In Ref.~\\cite{Bhattacharya:2025qsk} it is asserted that boundary conditions are irrelevant, referring to the mass gap as the reason. In particular, it is stated that effects from the boundary conditions decay exponentially with the distance from the boundary. This is in direct contradiction with the observation that the calculation based on taking the spacetime volume $\\Omega$ to infinity before summing over topological sectors and carrying out this procedure the other way around yields different results. The reason is that since $1/(16\\pi^2){\\rm tr}F_{\\mu\\nu}\\tilde F_{\\mu\\nu}=\\partial_\\mu K_\\mu$ is a total derivative, within a given topological sector, any local topological charge density $\\Delta n/\\Omega$ can be selected by the boundary conditions without an exponential suppression inside $\\Omega$. To understand further why  the argument about the exponential decay of boundary effects can fail, consider a theory with generic fields $\\phi$, and a Euclidean transition amplitude between field eigenstates,"
+    mathematical_summary: The reply attributes to the cited work the premise that a mass gap makes boundary effects decay exponentially with distance from the boundary.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:35Z"
+  - id: "Ai:2024cnp#ASSUMP-35"
+    kind: assumption
+    title: Spectral resolution
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 323
+      line_end: 323
+      latex_label: null
+      snippet_sha256: 46a1eeae6a86f1ba6c0d1153989711914b630082a99284ab00890bd997f34761
+    latex_verbatim: "In the last equality, we inserted the spectral resolution of the identity into eigenstates $|n\\rangle$ of the Hamiltonian with energies $E_n$. Keeping the boundary conditions $\\phi_i,\\phi_f$ fixed, it is reasonable to expect overlaps $\\langle\\phi_{i/f}|n\\rangle$ that decrease with $n$ when the latter is large enough. Then the series"
+    mathematical_summary: The authors insert a resolution of the identity in Hamiltonian eigenstates ∣n⟩ with energies Eₙ.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:36Z"
+  - id: "Ai:2024cnp#LIMIT-25"
+    kind: validity_limit
+    title: Fixed field data
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 323
+      line_end: 323
+      latex_label: null
+      snippet_sha256: 46a1eeae6a86f1ba6c0d1153989711914b630082a99284ab00890bd997f34761
+    latex_verbatim: "In the last equality, we inserted the spectral resolution of the identity into eigenstates $|n\\rangle$ of the Hamiltonian with energies $E_n$. Keeping the boundary conditions $\\phi_i,\\phi_f$ fixed, it is reasonable to expect overlaps $\\langle\\phi_{i/f}|n\\rangle$ that decrease with $n$ when the latter is large enough. Then the series"
+    mathematical_summary: The estimate of high-energy overlaps holds the two endpoint configurations φᵢ and φ_f fixed.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:38Z"
+  - id: "Ai:2024cnp#ASSUMP-36"
+    kind: assumption
+    title: Large-index overlaps
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 323
+      line_end: 323
+      latex_label: null
+      snippet_sha256: 46a1eeae6a86f1ba6c0d1153989711914b630082a99284ab00890bd997f34761
+    latex_verbatim: "In the last equality, we inserted the spectral resolution of the identity into eigenstates $|n\\rangle$ of the Hamiltonian with energies $E_n$. Keeping the boundary conditions $\\phi_i,\\phi_f$ fixed, it is reasonable to expect overlaps $\\langle\\phi_{i/f}|n\\rangle$ that decrease with $n$ when the latter is large enough. Then the series"
+    mathematical_summary: For fixed endpoints the authors expect the overlaps ⟨φᵢ/f∣n⟩ to decrease for sufficiently large n.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-25"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:40Z"
+  - id: "Ai:2024cnp#ASSUMP-37"
+    kind: assumption
+    title: Gap for ground state projection
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 327
+      line_end: 327
+      latex_label: null
+      snippet_sha256: 00e7454cd962161eedb9037aed4288126b1fa5c4c652303d33b459611a7c2a0d
+    latex_verbatim: "is expected to converge uniformly. Hence,  under the assumption of a gapped spectrum, when sending $T\\rightarrow\\infty$ the path integral $\\langle\\phi_f|e^{- HT}|\\phi_i\\rangle$ becomes proportional to the ground state transition amplitude, regardless of the boundary conditions. The convergence is expected to be exponential, which fits the argumentation of Ref.~\\cite{Bhattacharya:2025qsk}. However, when summing over topological sectors one does not keep the boundary conditions fixed, but rather sums over classes of boundary conditions. For example, in a given sector characterized by some integer $\\Delta n$, one would have $\\phi_f$ related to $\\phi_i$ by a mapping  $\\phi_f=\\Phi_{\\Delta n}(\\phi_i)$. Carrying out the sum over sectors is equivalent to computing"
+    mathematical_summary: The authors assume a gapped spectrum in the large-T ground state argument.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:42Z"
+  - id: "Ai:2024cnp#ASSUMP-38"
+    kind: assumption
+    title: Endpoint map for a sector
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 327
+      line_end: 327
+      latex_label: null
+      snippet_sha256: 00e7454cd962161eedb9037aed4288126b1fa5c4c652303d33b459611a7c2a0d
+    latex_verbatim: "is expected to converge uniformly. Hence,  under the assumption of a gapped spectrum, when sending $T\\rightarrow\\infty$ the path integral $\\langle\\phi_f|e^{- HT}|\\phi_i\\rangle$ becomes proportional to the ground state transition amplitude, regardless of the boundary conditions. The convergence is expected to be exponential, which fits the argumentation of Ref.~\\cite{Bhattacharya:2025qsk}. However, when summing over topological sectors one does not keep the boundary conditions fixed, but rather sums over classes of boundary conditions. For example, in a given sector characterized by some integer $\\Delta n$, one would have $\\phi_f$ related to $\\phi_i$ by a mapping  $\\phi_f=\\Phi_{\\Delta n}(\\phi_i)$. Carrying out the sum over sectors is equivalent to computing"
+    mathematical_summary: "The example relates the final field to the initial one by φ_f = Φ_{Δn}(φᵢ) for integer Δn. The sector sum runs over classes of boundary data."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:43Z"
+  - id: "Ai:2024cnp#LIMIT-26"
+    kind: validity_limit
+    title: Exchange of the time limit with two sums
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 331
+      line_end: 331
+      latex_label: null
+      snippet_sha256: 6c1171e23062b927f331e3a060d9f2b04302d52cab2a8212baf40552057b7032
+    latex_verbatim: "In order to conclude that there is again an exponential suppression of the contribution from gapped states, one would need again uniform convergence in order to commute the limit of $T\\rightarrow\\infty$ with both sums. But with the additional sum, there is a distinct possibility that uniform convergence can be lost. For example, increasing $\\Delta n$ may lead to larger overlaps with excited states,  which may spoil uniform convergence of the sum over $\\Delta n$. Then it would no longer be true that, regardless of $\\phi_i$, for large $T$ one recovers the ground state transition amplitude up to exponentially suppressed effects."
+    mathematical_summary: To commute T → ∞ with both the energy and sector sums in the suppression argument, the reply calls for uniform convergence.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:45Z"
+  - id: "Ai:2024cnp#ASSUMP-39"
+    kind: assumption
+    title: Reservoir in the ensemble analogy
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 350
+      line_end: 350
+      latex_label: null
+      snippet_sha256: 0ce93a89da38f3dceb3f6233a85debae5a8163e800890247862eec94c488ba33
+    latex_verbatim: "Finally, Ref.~\\cite{Bhattacharya:2025qsk} proposes to use a fixed, volume-dependent topological charge to recover strong $CP$ violation. While it appeals to the grand canonical statistical ensemble, no justification of this analogy is made. We recall here that a grand canonical ensemble is an open system that can exchange charge with a large reservoir, where the system and reservoir together respect charge conservation. It is left without explanation why we should identify the present system of Yang--Mills theory in four spacetime dimensions with an equilibrium ensemble, how one should interpret the exchange of topological charge given that common derivations lock it in by assuming vanishing physical boundary conditions on an either finite or infinite surface and what entity should fix the total charge of the reservoir and system in first place."
+    mathematical_summary: A grand canonical system can exchange charge with a large reservoir while their combined charge is conserved.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:46Z"
+  - id: "Ai:2024cnp#ASSUMP-40"
+    kind: assumption
+    title: Subvolume and its boundary
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 355
+      line_end: 355
+      latex_label: null
+      snippet_sha256: 951862b52134f15872d691cca4d767472e1b5bd067c8f7eb7316c493abda1aa0
+    latex_verbatim: "Let $\\Omega^\\prime\\subset\\mathbbm R^4=\\Omega$ be some simply connected subvolume so that $S=\\partial\\Omega^\\prime\\cong S^3$, i.e. its  boundary is homeomorphic to the three-sphere. Further, let $A$ be a gauge potential defined on $\\Omega^\\prime$ and $\\cal A$ a further potential defined on $\\Omega\\setminus\\Omega^\\prime$. Let as assume that they are both compatible, i.e., there is a transition function $t$ defined on $S$ taking values in the structure group (i.e. ${\\rm SU}(3)$ for the strong interactions) so that"
+    mathematical_summary: The authors take a simply connected Ω′ inside Ω = ℝ⁴ with S = ∂Ω′ homeomorphic to S³.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:48Z"
+  - id: "Ai:2024cnp#ASSUMP-41"
+    kind: assumption
+    title: Potentials and transition data
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 355
+      line_end: 355
+      latex_label: null
+      snippet_sha256: 951862b52134f15872d691cca4d767472e1b5bd067c8f7eb7316c493abda1aa0
+    latex_verbatim: "Let $\\Omega^\\prime\\subset\\mathbbm R^4=\\Omega$ be some simply connected subvolume so that $S=\\partial\\Omega^\\prime\\cong S^3$, i.e. its  boundary is homeomorphic to the three-sphere. Further, let $A$ be a gauge potential defined on $\\Omega^\\prime$ and $\\cal A$ a further potential defined on $\\Omega\\setminus\\Omega^\\prime$. Let as assume that they are both compatible, i.e., there is a transition function $t$ defined on $S$ taking values in the structure group (i.e. ${\\rm SU}(3)$ for the strong interactions) so that"
+    mathematical_summary: A is defined on Ω′ and 𝒜 on its complement. Compatibility is imposed through a transition t on S valued in the structure group, given as SU(3) for strong interactions.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:49Z"
+  - id: "Ai:2024cnp#ASSUMP-42"
+    kind: assumption
+    title: Group topology invoked for winding
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 359
+      line_end: 359
+      latex_label: null
+      snippet_sha256: 89d83b51587e5f77a1d42cf5b72fc2f7d95fcb24c8d9fb7bdcfc2e118db7039a
+    latex_verbatim: "Further, $F$ is the field strength tensor associated with $A$ and ${\\cal F}$ the one associated with ${\\cal A}$. Since ${\\rm SU}(2)\\cong S^3$, the functions $t$ make up homotopy classes characterized by the winding number"
+    mathematical_summary: In the homotopy argument the reply invokes SU(2) ≅ S³.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:53Z"
+    notes: "Ai:2024cnp#ASSUMP-41 records the structure group named at line 355."
+  - id: "Ai:2024cnp#ASSUMP-43"
+    kind: assumption
+    title: Normal and current conventions
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 363
+      line_end: 363
+      latex_label: null
+      snippet_sha256: 81e1d7c9f23ed23851c67294732a701c3cf9004c17d88c886e6e4fb1c99ad73f
+    latex_verbatim: "where $n_\\mu$ is a normal unit vector pointing outside of $S$ and $K_\\mu[A]$ (and accordingly $K_\\mu[{\\cal A}]$) can be defined as in Eq.~(87) of the main part of this document \\texttt{arXiv:2404.16026 [hep-ph]}. One may view $\\Omega'$ as a subvolume the observer lives in. To argue for strong $CP$ violation, Ref.~\\cite{Kobakhidze:2026ymc} contains the proposal to evaluate the path integral with an action without $\\theta$-term on $\\Omega^\\prime$ to which the phase ${\\rm i}\\theta \\nu(S)$ is added. "
+    mathematical_summary: "The unit normal points out of Ω′. The currents K_μ[A] and K_μ[𝒜] use the convention of equation (87) in the main text."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:56Z"
+  - id: "Ai:2024cnp#ASSUMP-44"
+    kind: assumption
+    title: Transformation properties in the surface argument
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 365
+      line_end: 365
+      latex_label: null
+      snippet_sha256: 9bfb96c76c78c010bc45feb9431672460e7d6360223f7d9fabcfd963a1907055
+    latex_verbatim: "However, $\\nu(S)$ is actually gauge dependent. One can see this from the first equality in Eq.~\\eqref{eq:nuS}, and the fact that while $ {\\rm tr}F\\tilde F$ is manifestly gauge invariant, $K_\\mu[{\\cal A}]$ is not. Gauge invariance would hold if the surface integral of  $K_\\mu[{\\cal A}]$ could be related to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$. As ${\\cal A}$ is in principle defined over $\\Omega\\setminus \\Omega'$, it is natural to consider a volume integral over the latter, but this would be related to a sum of two surface integrals, one over $S=\\partial\\Omega'$, present in Eq.~\\eqref{eq:nuS}, and one over $\\partial\\Omega$, which is missing in Eq.~\\eqref{eq:nuS}, thus precluding gauge invariance. Alternatively, if one were to assume that ${\\cal A}$ is also defined over $\\Omega'$, one could relate the surface integral of $K_\\mu[{\\cal A}]$  to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$ over $\\Omega'$. But if the mapping between ${\\cal A}$ and $A$ is defined over the whole of $\\Omega'$, then they are gauge equivalent over the whole volume and one would have ${\\rm tr} {\\cal F}\\tilde {\\cal F}={\\rm tr} {F}\\tilde { F}$ and consequently $\\nu(S)=0$. Note that $\\nu(S)$ neither corresponds to the gauge-independent winding numbers $(1/16\\pi^2)\\int_{\\Omega^\\prime}{\\rm d}^4 x F\\tilde F$ in the subvolume, or $(1/16\\pi^2)\\int_{\\Omega}{\\rm d}^4 x F\\tilde F$ in the full volume, or the corresponding integral over $\\Omega\\setminus\\Omega'$. The quantity $\\nu(S)$ does correspond to the winding over $\\Omega$ only if $\\int_{\\partial\\Omega}{\\rm d}^3 x\\, n_\\mu K_\\mu[{\\cal A}]=0$, i.e. if the topological flux vanishes at infinity, which is not a gauge-invariant condition."
+    mathematical_summary: "The paper takes tr F F̃ to be gauge invariant and K_μ[𝒜] to be gauge dependent."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:19:58Z"
+  - id: "Ai:2024cnp#LIMIT-27"
+    kind: validity_limit
+    title: Extension of the exterior potential
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 365
+      line_end: 365
+      latex_label: null
+      snippet_sha256: 9bfb96c76c78c010bc45feb9431672460e7d6360223f7d9fabcfd963a1907055
+    latex_verbatim: "However, $\\nu(S)$ is actually gauge dependent. One can see this from the first equality in Eq.~\\eqref{eq:nuS}, and the fact that while $ {\\rm tr}F\\tilde F$ is manifestly gauge invariant, $K_\\mu[{\\cal A}]$ is not. Gauge invariance would hold if the surface integral of  $K_\\mu[{\\cal A}]$ could be related to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$. As ${\\cal A}$ is in principle defined over $\\Omega\\setminus \\Omega'$, it is natural to consider a volume integral over the latter, but this would be related to a sum of two surface integrals, one over $S=\\partial\\Omega'$, present in Eq.~\\eqref{eq:nuS}, and one over $\\partial\\Omega$, which is missing in Eq.~\\eqref{eq:nuS}, thus precluding gauge invariance. Alternatively, if one were to assume that ${\\cal A}$ is also defined over $\\Omega'$, one could relate the surface integral of $K_\\mu[{\\cal A}]$  to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$ over $\\Omega'$. But if the mapping between ${\\cal A}$ and $A$ is defined over the whole of $\\Omega'$, then they are gauge equivalent over the whole volume and one would have ${\\rm tr} {\\cal F}\\tilde {\\cal F}={\\rm tr} {F}\\tilde { F}$ and consequently $\\nu(S)=0$. Note that $\\nu(S)$ neither corresponds to the gauge-independent winding numbers $(1/16\\pi^2)\\int_{\\Omega^\\prime}{\\rm d}^4 x F\\tilde F$ in the subvolume, or $(1/16\\pi^2)\\int_{\\Omega}{\\rm d}^4 x F\\tilde F$ in the full volume, or the corresponding integral over $\\Omega\\setminus\\Omega'$. The quantity $\\nu(S)$ does correspond to the winding over $\\Omega$ only if $\\int_{\\partial\\Omega}{\\rm d}^3 x\\, n_\\mu K_\\mu[{\\cal A}]=0$, i.e. if the topological flux vanishes at infinity, which is not a gauge-invariant condition."
+    mathematical_summary: The alternative construction assumes that 𝒜 is also defined throughout Ω′ so its flux can be expressed using an interior volume integral.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:00Z"
+  - id: "Ai:2024cnp#LIMIT-28"
+    kind: validity_limit
+    title: Extension of the transition
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 365
+      line_end: 365
+      latex_label: null
+      snippet_sha256: 9bfb96c76c78c010bc45feb9431672460e7d6360223f7d9fabcfd963a1907055
+    latex_verbatim: "However, $\\nu(S)$ is actually gauge dependent. One can see this from the first equality in Eq.~\\eqref{eq:nuS}, and the fact that while $ {\\rm tr}F\\tilde F$ is manifestly gauge invariant, $K_\\mu[{\\cal A}]$ is not. Gauge invariance would hold if the surface integral of  $K_\\mu[{\\cal A}]$ could be related to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$. As ${\\cal A}$ is in principle defined over $\\Omega\\setminus \\Omega'$, it is natural to consider a volume integral over the latter, but this would be related to a sum of two surface integrals, one over $S=\\partial\\Omega'$, present in Eq.~\\eqref{eq:nuS}, and one over $\\partial\\Omega$, which is missing in Eq.~\\eqref{eq:nuS}, thus precluding gauge invariance. Alternatively, if one were to assume that ${\\cal A}$ is also defined over $\\Omega'$, one could relate the surface integral of $K_\\mu[{\\cal A}]$  to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$ over $\\Omega'$. But if the mapping between ${\\cal A}$ and $A$ is defined over the whole of $\\Omega'$, then they are gauge equivalent over the whole volume and one would have ${\\rm tr} {\\cal F}\\tilde {\\cal F}={\\rm tr} {F}\\tilde { F}$ and consequently $\\nu(S)=0$. Note that $\\nu(S)$ neither corresponds to the gauge-independent winding numbers $(1/16\\pi^2)\\int_{\\Omega^\\prime}{\\rm d}^4 x F\\tilde F$ in the subvolume, or $(1/16\\pi^2)\\int_{\\Omega}{\\rm d}^4 x F\\tilde F$ in the full volume, or the corresponding integral over $\\Omega\\setminus\\Omega'$. The quantity $\\nu(S)$ does correspond to the winding over $\\Omega$ only if $\\int_{\\partial\\Omega}{\\rm d}^3 x\\, n_\\mu K_\\mu[{\\cal A}]=0$, i.e. if the topological flux vanishes at infinity, which is not a gauge-invariant condition."
+    mathematical_summary: For the gauge equivalence argument the mapping between 𝒜 and A is itself defined on all of Ω′.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:01Z"
+  - id: "Ai:2024cnp#LIMIT-29"
+    kind: validity_limit
+    title: Condition at infinity
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 365
+      line_end: 365
+      latex_label: null
+      snippet_sha256: 9bfb96c76c78c010bc45feb9431672460e7d6360223f7d9fabcfd963a1907055
+    latex_verbatim: "However, $\\nu(S)$ is actually gauge dependent. One can see this from the first equality in Eq.~\\eqref{eq:nuS}, and the fact that while $ {\\rm tr}F\\tilde F$ is manifestly gauge invariant, $K_\\mu[{\\cal A}]$ is not. Gauge invariance would hold if the surface integral of  $K_\\mu[{\\cal A}]$ could be related to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$. As ${\\cal A}$ is in principle defined over $\\Omega\\setminus \\Omega'$, it is natural to consider a volume integral over the latter, but this would be related to a sum of two surface integrals, one over $S=\\partial\\Omega'$, present in Eq.~\\eqref{eq:nuS}, and one over $\\partial\\Omega$, which is missing in Eq.~\\eqref{eq:nuS}, thus precluding gauge invariance. Alternatively, if one were to assume that ${\\cal A}$ is also defined over $\\Omega'$, one could relate the surface integral of $K_\\mu[{\\cal A}]$  to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$ over $\\Omega'$. But if the mapping between ${\\cal A}$ and $A$ is defined over the whole of $\\Omega'$, then they are gauge equivalent over the whole volume and one would have ${\\rm tr} {\\cal F}\\tilde {\\cal F}={\\rm tr} {F}\\tilde { F}$ and consequently $\\nu(S)=0$. Note that $\\nu(S)$ neither corresponds to the gauge-independent winding numbers $(1/16\\pi^2)\\int_{\\Omega^\\prime}{\\rm d}^4 x F\\tilde F$ in the subvolume, or $(1/16\\pi^2)\\int_{\\Omega}{\\rm d}^4 x F\\tilde F$ in the full volume, or the corresponding integral over $\\Omega\\setminus\\Omega'$. The quantity $\\nu(S)$ does correspond to the winding over $\\Omega$ only if $\\int_{\\partial\\Omega}{\\rm d}^3 x\\, n_\\mu K_\\mu[{\\cal A}]=0$, i.e. if the topological flux vanishes at infinity, which is not a gauge-invariant condition."
+    mathematical_summary: "The reply requires ∫_{∂Ω} d³x n_μ K_μ[𝒜] = 0 for ν(S) to agree with the winding over Ω. It calls this condition gauge dependent."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:02Z"
+  - id: "Ai:2024cnp#EQ-25"
+    kind: equation
+    title: Two-point function at fixed counts
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 177
+      line_end: 187
+      latex_label: null
+      snippet_sha256: 6af1a56d99fe1039a5f717fffd2c484e6f0f0ff9615b5e310eac77bfe999b140
+    latex_verbatim: |-
+      To compare with Ref.~\cite{Khoze:2025auv}, we take the fermion two-point function in the case of QCD with a single flavour,
+      \begin{align}
+      &\nonumber\langle\psi(x)\psi^\dagger(x^\prime)\rangle_{n,\bar n}\\
+      %%%%
+      &=
+      \frac{1}{n!\bar n!}\Big[
+      {\,\bar h(x,x^\prime)}(\frac{\bar n}{m} {\rm e}^{{\rm i}\alpha} P_{\rm L}+\frac{n}{m} {\rm e}^{-{\rm i}\alpha} P_{\rm R}) \left(\Omega\right)^{\bar n+n -1}
+      \!\!+ S_{{\rm free}}(x,x^\prime) \left(\Omega\right)^{\bar n+n}\!
+      \Big]
+      (-\kappa)^{\bar n +n}
+      {\rm e}^{{\rm i}\Delta n(\alpha + \theta)}\notag\\
+    mathematical_summary: "Writing s = n + n̄, the paper gives [h̄(x,x′)(n̄ exp(iα) P_L/m + n exp(−iα) P_R/m) Ω^(s−1) + S_free(x,x′) Ω^s] (−κ)^s exp(i Δn(α + θ))/(n! n̄!)."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-23"
+      - "Ai:2024cnp#ASSUMP-24"
+      - "Ai:2024cnp#ASSUMP-25"
+      - "Ai:2024cnp#ASSUMP-26"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-20"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:29Z"
+    notes: "The first line uses ψ†. See Ai:2024cnp#DEF-01 and Ai:2024cnp#EQ-04."
+  - id: "Ai:2024cnp#EQ-26"
+    kind: equation
+    title: Connected factors for the two chiralities and the free field
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 195
+      line_end: 200
+      latex_label: null
+      snippet_sha256: 86c22af4ab07087fc2cd122b0f4f6c5c0a41d5de5fb6be82e8e473886304481c
+    latex_verbatim: |-
+      In the first line of Eq.~(\ref{psipsinnbar}), we see that each term entails $n+\bar n$ integrations over collective coordinates, with one integration absorbed in the definition of $\bar h(x,x^\prime)$. To write the second line, we have defined
+      \begin{align}
+      \langle\psi(x)\psi^\dagger(x^\prime)\rangle_{\bar 1}=&\bar h(x,x^\prime) P_{\rm L}\, \kappa m^{-1} {\rm e}^{{\rm i}\alpha} {\rm e}^{-{\rm i}\chi}\,,\\
+      \langle\psi(x)\psi^\dagger(x^\prime)\rangle_1=&\bar h(x,x^\prime) P_{\rm R}\, \kappa m^{-1} {\rm e}^{-{\rm i}\alpha} {\rm e}^{{\rm i}\chi}\,,\\
+      \langle\psi(x)\psi^\dagger(x^\prime)\rangle_0=&S_{\rm free}(x,x^\prime)
+      \end{align}
+    mathematical_summary: "The three two-point factors are C_{1̄} = h̄ P_L (κ/m) exp(iα) exp(−iχ), C₁ = h̄ P_R (κ/m) exp(−iα) exp(iχ), and C₀ = S_free, with arguments x,x′."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-23"
+      - "Ai:2024cnp#ASSUMP-25"
+      - "Ai:2024cnp#ASSUMP-26"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-20"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:32Z"
+    notes: "C denotes the corresponding two-point function throughout these entries. Compare Ai:2024cnp#ASSUMP-32 for the scaling printed at line 305. ANOM-001-19 concerns the sector factors."
+  - id: "Ai:2024cnp#EQ-27"
+    kind: equation
+    title: Weight for n instantons and n̄ anti-instantons
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 202
+      line_end: 205
+      latex_label: "Sigma:nnbar"
+      snippet_sha256: a2794182023770f05f88e1135e3964647019db2deca940ac82d8fa58c9800a11
+    latex_verbatim: |-
+      \begin{align}
+       \Xi_{n,\bar n}=\frac{1}{n!\bar n!}(\Omega)^{n+\bar n}(-\kappa)^{\bar n +n} {\rm e}^{{\rm i}\Delta n\chi}\,,
+       \label{Sigma:nnbar}
+      \end{align}
+    mathematical_summary: "Ξ_{n,n̄} = Ω^(n+n̄) (−κ)^(n̄+n) exp(i Δn χ)/(n! n̄!), where Δn = n − n̄."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-24"
+      - "Ai:2024cnp#ASSUMP-25"
+      - "Ai:2024cnp#ASSUMP-27"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:34Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. Compare Ai:2024cnp#DEF-01."
+  - id: "Ai:2024cnp#EQ-28"
+    kind: equation
+    title: Two allocations of the common phase
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 206
+      line_end: 219
+      latex_label: phasechoices
+      snippet_sha256: f0d4d5618e66df1b30fec17f26dbeaaba7320f27a08c86e54d02f18317a423e1
+    latex_verbatim: |-
+      where the phases have to satisfy $\chi+\varphi=\alpha+\theta$. For what we are concerned with here, we consider the special possibilities
+      \begin{align}
+      \begin{array}{rl}
+      \chi=&0\\
+      \varphi=&\alpha+\theta
+      \end{array}
+      \quad\text{or}\quad
+      \begin{array}{rl}
+      \chi=&\alpha+\theta\\
+      \varphi=&0
+      \end{array}
+      \,.
+      \label{phasechoices}
+      \end{align}
+    mathematical_summary: The paper considers (χ,φ) = (0,α + θ) and (χ,φ) = (α + θ,0).
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-27"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:35Z"
+    notes: ANOM-001-19 discusses the printed sector formulas.
+  - id: "Ai:2024cnp#EQ-29"
+    kind: equation
+    title: Connected factors times shifted vacuum weights
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 188
+      line_end: 190
+      latex_label: psipsinnbar
+      snippet_sha256: a07a5239e6b84e1205b6af1ee42ffbb8f4e72bdb05141ce60de705d8e5f8b6d3
+    latex_verbatim: |-
+      &=\left(-\langle\psi(x)\bar\psi(x^\prime)\rangle_{\bar 1}\, {\Xi}_{n,\bar n-1}-\langle\psi(x)\bar\psi(x^\prime)\rangle_{1}\, {\Xi}_{n-1,\bar n}+\langle\psi(x)\bar\psi(x^\prime)\rangle_0\, {\Xi}_{n,\bar n}\right){\rm e}^{{\rm i}\Delta n\varphi}\,.
+      \label{psipsinnbar}
+      \end{align}
+    mathematical_summary: "The second form is (−C_{1̄} Ξ_{n,n̄−1} − C₁ Ξ_{n−1,n̄} + C₀ Ξ_{n,n̄}) exp(i Δn φ)."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-23"
+      - "Ai:2024cnp#ASSUMP-24"
+      - "Ai:2024cnp#ASSUMP-25"
+      - "Ai:2024cnp#ASSUMP-27"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:36Z"
+    notes: "Line 188 uses ψ̄ at x′. Ai:2024cnp#EQ-26 defines the factors with ψ†. See Ai:2024cnp#EQ-27 and ANOM-001-19."
+  - id: "Ai:2024cnp#EQ-30"
+    kind: equation
+    title: Sum at fixed difference with the phase split
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 224
+      line_end: 227
+      latex_label: null
+      snippet_sha256: 6c87294fb75509eeeec688cdac8602baaa203fe5b7c3df57ed2b9a04c425b407
+    latex_verbatim: |-
+      In either order of limits, the connected, regular pieces of the path integral contours remain in a single topological sector $\Delta n$. We therefore first sum over all $n$ and $\bar n$ for fixed $\Delta n$. Thus, we define and evaluate
+      \begin{align}
+      \Xi_{\Delta n}&=\!\!\!\!\!\!\sum\limits_{\bar n,n\geq 0 \atop n-\bar n=\Delta n}\!\!\!\! \Xi_{n,\bar n}=(-1)^{\Delta n}{\rm e}^{{\rm i}\Delta n\chi} I_{\Delta n}(2\kappa \Omega)\,.
+      \end{align}
+    mathematical_summary: "For k = Δn, summing Ξ_{n,n̄} over n,n̄ ≥ 0 with n − n̄ = k gives Ξ_k = (−1)^k exp(i k χ) I_k(2κΩ)."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-24"
+      - "Ai:2024cnp#ASSUMP-27"
+      - "Ai:2024cnp#ASSUMP-28"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:37Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. Ai:2024cnp#EQ-06 gives the main text weight with the full phase. Here χ is variable as in Ai:2024cnp#EQ-28."
+  - id: "Ai:2024cnp#EQ-31"
+    kind: equation
+    title: The two shifted sector sums
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 229
+      line_end: 233
+      latex_label: "eq:XiDeltan"
+      snippet_sha256: b9a32d6cde7d795ff9c9ca262a995b684a8fcfc5c6e3d8cf8716e94f700344d3
+    latex_verbatim: |-
+      This definition also applies to the other sums that appear, as
+      \begin{align}\label{eq:XiDeltan}
+      \Xi_{\Delta n +1}&=\!\!\!\!\!\!\sum\limits_{\bar n,n\geq 0 \atop n-\bar n=\Delta n}\!\!\!\! \Xi_{n,\bar n-1}=(-1)^{\Delta n +1}{\rm e}^{{\rm i}(\Delta n+1)\chi} I_{\Delta n+1}(2\kappa \Omega)\,,\\
+      \Xi_{\Delta n-1}&=\!\!\!\!\!\!\sum\limits_{\bar n,n\geq 0 \atop n-\bar n=\Delta n}\!\!\!\! \Xi_{n-1,\bar n}=(-1)^{\Delta n -1}{\rm e}^{{\rm i}(\Delta n-1)\chi} I_{\Delta n-1}(2\kappa \Omega)\,.
+      \end{align}
+    mathematical_summary: "At n − n̄ = k with n,n̄ ≥ 0, the paper sums Ξ_{n,n̄−1} to Ξ_{k+1} and Ξ_{n−1,n̄} to Ξ_{k−1}. The respective values are (−1)^(k±1) exp(i(k±1)χ) I_{k±1}(2κΩ)."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-24"
+      - "Ai:2024cnp#ASSUMP-27"
+      - "Ai:2024cnp#ASSUMP-28"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:39Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. The summation bounds are as printed. See Ai:2024cnp#EQ-30."
+  - id: "Ai:2024cnp#EQ-32"
+    kind: equation
+    title: Definition of the fixed-sector two-point sum
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 238
+      line_end: 241
+      latex_label: null
+      snippet_sha256: 421e97453e41338df0f7f7df7e5338b6167f7cffc65d39886aa43dcfaf132723
+    latex_verbatim: |-
+      \begin{align}
+      &\langle \psi(x) \psi^\dagger(x^\prime)\rangle_{\!\Delta n}
+      =\!\!\!\!
+      \sum\limits_{\bar n,n\geq 0 \atop n-\bar n=\Delta n}\!\!\!\frac{1}{\bar n! n!}\langle \psi(x)\bar \psi(x)\rangle_{n,\bar n}\notag\\
+    mathematical_summary: "The printed first equality sums ⟨ψ(x)ψ̄(x)⟩_{n,n̄}/(n̄! n!) at n − n̄ = Δn to give ⟨ψ(x)ψ†(x′)⟩_{Δn}."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-24"
+      - "Ai:2024cnp#ASSUMP-28"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:43Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. The repeated x and factorial on line 241 are transcribed as printed. Ai:2024cnp#EQ-25 records the prefactor at fixed counts."
+  - id: "Ai:2024cnp#EQ-33"
+    kind: equation
+    title: Two-point function in terms of adjacent sector weights
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 243
+      line_end: 245
+      latex_label: null
+      snippet_sha256: 5dfe9771b53fa31b8c8ea9720228e2e2c2585cace8aabd21fa7221b907ef1739
+    latex_verbatim: |-
+      &=\left(-\langle\psi(x)\psi^\dagger(x^\prime)\rangle_{\bar 1}\,{\Xi}_{\Delta n+1}-\langle\psi(x)\psi^\dagger(x^\prime)\rangle_{1}\,\Xi_{\Delta n-1}+
+      \langle\psi(x)\psi^\dagger(x^\prime)\rangle_{0}\,\Xi_{\Delta n}\right){\rm e}^{{\rm i}\Delta n \varphi}\,.
+      \end{align}
+    mathematical_summary: "For k = Δn the second equality gives ⟨ψ(x)ψ†(x′)⟩_k = (−C_{1̄} Ξ_{k+1} − C₁ Ξ_{k−1} + C₀ Ξ_k) exp(i k φ), with the three C factors on the right denoting the connected pieces."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-23"
+      - "Ai:2024cnp#ASSUMP-24"
+      - "Ai:2024cnp#ASSUMP-27"
+      - "Ai:2024cnp#ASSUMP-28"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:44Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-26 and Ai:2024cnp#EQ-31. Line 242 is a TeX comment."
+  - id: "Ai:2024cnp#EQ-34"
+    kind: equation
+    title: Large-volume asymptotic used at fixed winding
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 246
+      line_end: 246
+      latex_label: null
+      snippet_sha256: 670f1434505949a952cadaf3572c445d891cd71d1d50822a962fd05aebf65b18
+    latex_verbatim: "To obtain the connected correlation function in the sector $\\Delta n$, we take $\\Omega\\to\\infty$ so that the boundary conditions do not change the local instanton density, which would be in conflict with interpreting the single (anti-)instantons as disconnected diagrams. This is reflected by the behaviour $I_{\\Delta n}(2\\kappa \\Omega)\\sim \\frac{{\\rm e}^{2\\kappa \\Omega}}{\\sqrt{2\\pi 2\\kappa \\Omega}}$ for large $\\Omega$, implying that ${\\Xi}_{\\Delta n}$ corresponds to the exponential of the sum of the two connected vacuum diagrams in the DIGA, i.e. the single instanton and the anti-instanton. While Ref.~\\cite{Khoze:2025auv} takes issue with the square-root prefactor, it becomes irrelevant as $\\Omega\\to\\infty$ because it appears as an overall normalization that drops from the connected correlation functions. Using that"
+    mathematical_summary: "The reply writes I_{Δn}(2κΩ) ∼ exp(2κΩ)/√(2π·2κΩ) for large Ω."
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-22"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:25:19Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. Ai:2024cnp#ASSUMP-02 gives the fixed-index ratio premise."
+  - id: "Ai:2024cnp#EQ-35"
+    kind: equation
+    title: Printed ratio of adjacent sector weights
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 247
+      line_end: 251
+      latex_label: "Sigma:ratio"
+      snippet_sha256: 7de173917ed232e299fc73f259622ae7a9f9c5ca54be91c8e4c661c1257f3a99
+    latex_verbatim: |-
+      \begin{align}
+      \lim_{\Omega\to\infty}\frac{{\Xi}_{\Delta n\pm 1}}{{\Xi}_{\Delta n}}\bigg|_{\footnotesize\begin{array}{rl}\chi&=0\\[-2mm]\varphi&=\alpha+\theta\end{array}}=1
+      \label{Sigma:ratio}
+      \end{align}
+      (which derives from the fact that the modified Bessel functions for large arguments become independent of their index), we find the connected contributions to the two-point function in large volumes and fixed $\Delta n$:
+    mathematical_summary: "With χ = 0 and φ = α + θ, the paper gives lim_{Ω→∞} Ξ_{Δn±1}/Ξ_{Δn} = 1, citing index independence of the Bessel functions at large argument."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-02"
+      - "Ai:2024cnp#ASSUMP-27"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-22"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:50Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. The signed weights appear in Ai:2024cnp#EQ-30 and Ai:2024cnp#EQ-31. The value here is transcribed from line 248."
+  - id: "Ai:2024cnp#EQ-36"
+    kind: equation
+    title: Normalized two-point limit in a fixed sector
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 251
+      line_end: 256
+      latex_label: "corr:fixedtopology"
+      snippet_sha256: 073ec612954f4e1cc17601f2a0e411a5ecc8f7ec21eb6cbc5504967e8b767074
+    latex_verbatim: |-
+      (which derives from the fact that the modified Bessel functions for large arguments become independent of their index), we find the connected contributions to the two-point function in large volumes and fixed $\Delta n$:
+      \begin{align}
+       \lim_{\Omega\to\infty}\!\!\!\frac{\langle \psi(x) \psi^\dagger(x^\prime)\rangle_{\!\Delta n}}{{\Xi}_{\Delta n} {\rm e}^{{\rm i}\Delta n \varphi}}=-\langle\psi(x)\psi^\dagger(x^\prime)\rangle_{\bar 1}-\langle\psi(x)\bar\psi(x^\prime)\rangle_{1}+
+      \langle\psi(x)\psi^\dagger(x^\prime)\rangle_{0}\bigg|_{\footnotesize\begin{array}{rl}\chi&=0\\[-2mm]\varphi&=\alpha+\theta\end{array}}\label{corr:fixedtopology}
+      \,.
+      \end{align}
+    mathematical_summary: "At fixed k = Δn, χ = 0 and φ = α + θ, the paper writes lim_{Ω→∞} ⟨ψ(x)ψ†(x′)⟩_k/(Ξ_k exp(i k φ)) = −C_{1̄} − C₁ + C₀."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-23"
+      - "Ai:2024cnp#ASSUMP-27"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-22"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:52Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-26, Ai:2024cnp#EQ-33 and Ai:2024cnp#EQ-35. The term indexed by 1 uses ψ̄ at x′ in line 253."
+  - id: "Ai:2024cnp#EQ-37"
+    kind: equation
+    title: Volume limit before removing the symmetric cutoff
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 259
+      line_end: 266
+      latex_label: "corr:originalorder"
+      snippet_sha256: 9d850433a9b2779f886ae0f50d61a93a39cda914babc7b8f0658d6a4cda5c422
+    latex_verbatim: |-
+      The order of limits follows from the fact that integer sectors $\Delta n$ only emerge as a consequence of demanding finite action in infinite $\Omega$; therefore $\Omega\to\infty$ is to be taken before summing over $\Delta n$. Then,
+      \begin{align}\begin{aligned}
+       &\lim_{N\to\infty \atop N\in \mathbbm N} \lim_{\Omega\to\infty}\!\!\!\frac{\sum_{\Delta n=-N}^{N}\langle \psi(x) \psi^\dagger(x^\prime)\rangle_{\!\Delta n}}{\sum_{\Delta n=-N}^{N} {\Xi}_{\Delta n} {\rm e}^{{\rm i}\Delta n \varphi}}=\\
+       %%
+       &=-\langle\psi(x)\psi^\dagger(x^\prime)\rangle_{\bar 1}-\langle\psi(x)\bar\psi(x^\prime)\rangle_{1}+
+      \langle\psi(x)\psi^\dagger(x^\prime)\rangle_{0}\bigg|_{\footnotesize\begin{array}{rl}\chi&=0\\[-2mm]\varphi&=\alpha+\theta\end{array}}\,,
+      \label{corr:originalorder}
+      \end{aligned}\end{align}
+    mathematical_summary: "The paper sums the two-point function and Ξ_k exp(i k φ) separately over k = −N,…,N. For their ratio it gives lim_{N→∞, N∈ℕ} lim_{Ω→∞} = −C_{1̄} − C₁ + C₀ with χ = 0 and φ = α + θ."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-23"
+      - "Ai:2024cnp#ASSUMP-27"
+      - "Ai:2024cnp#ASSUMP-29"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-22"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:54Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. The signs and ψ̄ in the term indexed by 1 follow line 263. Compare Ai:2024cnp#EQ-07 and Ai:2024cnp#EQ-36."
+  - id: "Ai:2024cnp#EQ-38"
+    kind: equation
+    title: Sum-first numerator
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 269
+      line_end: 276
+      latex_label: "wrongorder:num"
+      snippet_sha256: 0e47347b95234fec26431539455d83097f4e0ac89b6dbe776d06a1b91a2f6aff
+    latex_verbatim: |-
+      Exchanging the order of limits, one sums over $\Delta n$ first and obtains
+      \begin{align}\begin{aligned}
+      &\sum\limits_{\Delta n=-\infty}^\infty \langle \psi(x) \psi^\dagger(x^\prime)\rangle_{\!\Delta n}=\\
+      %%%
+      &=\left(-\langle\psi(x)\psi^\dagger(x^\prime)\rangle_{\bar 1}-\langle\psi(x)\bar\psi(x^\prime)\rangle_{1}+
+      \langle\psi(x)\psi^\dagger(x^\prime)\rangle_{0}\right){\rm e}^{-2\kappa \Omega\cos\chi}\bigg|_{\footnotesize\begin{array}{rl}\chi&=\alpha+\theta\\[-2mm]\varphi&=0\end{array}}
+      \label{wrongorder:num}
+      \end{aligned}\end{align}
+    mathematical_summary: "With χ = α + θ and φ = 0, the sum of ⟨ψ(x)ψ†(x′)⟩_k over all integer k is written as (−C_{1̄} − C₁ + C₀) exp(−2κΩ cos χ)."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-23"
+      - "Ai:2024cnp#ASSUMP-27"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-23"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:56Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-26. Line 273 uses ψ̄ at x′ in the term indexed by 1."
+  - id: "Ai:2024cnp#EQ-39"
+    kind: equation
+    title: Sum-first expression with an explicit alternating factor
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 277
+      line_end: 282
+      latex_label: "Z:alternativeorder"
+      snippet_sha256: d6e2a79c74bd4552fbf5029b250312de95cc61aeb06e9e6d311a0cc8d089ba7c
+    latex_verbatim: |-
+      and
+      \begin{align}
+      \sum\limits_{\Delta n=-\infty}^\infty \Xi_{\Delta n} (-1)^{\Delta n} {\rm e}^{{\rm i}\Delta n \varphi}
+      ={\rm e}^{-2\kappa \Omega\cos\chi}\bigg|_{\footnotesize\begin{array}{rl}\chi&=\alpha+\theta\\[-2mm]\varphi&=0\end{array}}\,.
+      \label{Z:alternativeorder}
+      \end{align}
+    mathematical_summary: "At χ = α + θ and φ = 0 the paper writes ∑_{k∈ℤ} Ξ_k (−1)^k exp(i k φ) = exp(−2κΩ cos χ)."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-27"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-23"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:20:59Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. Line 279 prints (−1)^k in addition to the sign in Ai:2024cnp#EQ-30."
+  - id: "Ai:2024cnp#EQ-40"
+    kind: equation
+    title: Generating function invoked in the summation
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 283
+      line_end: 285
+      latex_label: null
+      snippet_sha256: 4186999b20bff28069683cfd5a465c5219ea4490f50bfe9c81fd1845e63a7838
+    latex_verbatim: |-
+      To sum over the $\Xi_{\Delta n}$, we have used that
+      \begin{align}
+      {\rm e}^{\frac{x}{2}(t+\frac1t)}=\sum\limits_{n=-\infty}^\infty t^n I_n(x)\;\Rightarrow\quad
+    mathematical_summary: "The text uses exp((x/2)(t + 1/t)) = ∑_{n∈ℤ} tⁿ I_n(x)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:21:00Z"
+    notes: ANOM-001-19 discusses the printed sector formulas. This is the premise on line 285.
+  - id: "Ai:2024cnp#EQ-41"
+    kind: equation
+    title: Alternating Bessel series
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 286
+      line_end: 289
+      latex_label: "wrongorder:denom"
+      snippet_sha256: f2a4a8dbdb6561f3daf9451e0a4089328db2f5125c341c6f0d6781858a4e679a
+    latex_verbatim: |-
+      \sum\limits_{\Delta n=-\infty}^\infty{\rm e}^{{\rm i}\Delta n\alpha} (-1)^{\Delta n} I_{\Delta n}(2\kappa \Omega)={\rm e}^{-2\kappa \Omega\cos\alpha}
+      \,.%\quad\sum\limits_{\nu=-\infty}^\infty{\rm e}^{{\rm i}\nu\alpha} (-1)^\nu I_{\nu\mp 1}(2\kappa \Omega)=-{\rm e}^{\pm{\rm i}\alpha}{\rm e}^{-2\kappa \Omega\cos\alpha}
+      \label{wrongorder:denom}
+      \end{align}
+    mathematical_summary: "The reply gives ∑_{k∈ℤ} exp(i k α) (−1)^k I_k(2κΩ) = exp(−2κΩ cos α)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:21:02Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. The implication uses Ai:2024cnp#EQ-40. The printed angle is α. The shifted sum after the percent sign on line 287 is commented out."
+  - id: "Ai:2024cnp#EQ-42"
+    kind: equation
+    title: Energy from the sum-first prescription
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 294
+      line_end: 298
+      latex_label: null
+      snippet_sha256: b32cbc62ced76c5fb6852b423d8063e3f8010d495a41aef876c4660707cda721
+    latex_verbatim: |-
+      Reference~\cite{Ringwald:2026apz} aims for a derivation of CP violation based on properties of the partition function. The basis of the argument is the assertion that the vacuum energy $\epsilon_\text{vac}=a_0 + a_1 m \cos(\theta+\alpha)$. Here, $\alpha$ is again the phase from the quark mass. From this, Ref.~\cite{Ringwald:2026apz} continues to derive the topological charge density, finds it to be generally nonzero depending on the value of $\alpha+\theta$ and so concludes the presence of $CP$ violation. However, this assumption  $\epsilon_\text{vac}$ is a result that follows when exchanging the order of limits from the one that guarantees integer $\Delta n$, i.e. when summing over $\Delta n$ first and then taking $\Omega\to\infty$. For example, in the DIGA and in the present notation, this corresponds to taking Eq.~(\ref{Z:alternativeorder}) and defining
+      \begin{align}
+      \epsilon_\text{vac}=\log\left(
+      \sum\limits_{\Delta n=-\infty}^\infty \Xi_{\Delta n} (-1)^{\Delta n} {\rm e}^{{\rm i}\Delta n \varphi}\right)\Big/\Omega=-2\kappa\cos(\alpha+\theta)\,.
+      \end{align}
+    mathematical_summary: "The authors define ε_vac as log(∑_{k∈ℤ} Ξ_k (−1)^k exp(i k φ))/Ω and print −2κ cos(α + θ) for the result."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-27"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-23"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:21:03Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-39. The logarithm has a positive prefactor in the definition."
+  - id: "Ai:2024cnp#EQ-43"
+    kind: equation
+    title: Partition function with volume taken first
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 299
+      line_end: 302
+      latex_label: null
+      snippet_sha256: 377757ddbe8c3f07c3a63873728d3d174e50f24bf0086510908479d1819740b2
+    latex_verbatim: |-
+      In contrast, taking $\Omega\to\infty$ first so that $\Delta n\in\mathbbm Z$ follows without further assumptions, Eq.~(\ref{Sigma:ratio}) implies
+      \begin{align}
+      Z=\sum\limits_{\Delta n=-\infty}^\infty\lim_{\Omega\to\infty}\Xi_{\Delta n}\exp{{\rm i}\Delta n \varphi}\propto \sum\limits_{\Delta n=-\infty}^\infty{\rm e}^{{\rm i}\Delta n (\alpha+\theta)}\,.
+      \end{align}
+    mathematical_summary: "The reply writes Z = ∑_{k∈ℤ} lim_{Ω→∞} Ξ_k exp(i k φ) ∝ ∑_{k∈ℤ} exp(i k (α + θ))."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-27"
+      - "Ai:2024cnp#ASSUMP-29"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:21:04Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. The authors invoke Ai:2024cnp#EQ-35. Line 301 gives proportionality without an explicit alternating factor on the right."
+  - id: "Ai:2024cnp#EQ-44"
+    kind: equation
+    title: Weight rewritten with complex mass variables
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 305
+      line_end: 309
+      latex_label: null
+      snippet_sha256: 7ac9393d429de78d6170060aa6cf01ad3f034fe317d44bdf406e2a6bcc309312
+    latex_verbatim: |-
+      There are yet some additional reasons proposed in Ref.~\cite{Ringwald:2026apz} for the asserted form of $\epsilon_\text{vac}$: The partition function should depend on the quark mass and the $CP$-odd phases through the independent parameters $\mathfrak{m}=m\exp({\rm i}(\alpha+\theta))$ and $\bar{\mathfrak{m}}=\mathfrak m^*$ and no other explicit phases (making here the quark mass phase explicit and taking $m$ real, while Ref.~\cite{Ringwald:2026apz} absorbs $\exp({\rm i}\alpha)$ in $m$); and the limit $m\to 0$ should be well-defined. However, these requirements are not strong enough to determine the assumed form of $\epsilon_\text{vac}$. First, we note that $\langle\psi(x)\psi^\dagger(x^\prime)\rangle_{1,\bar 1}$ is well-defined in the limit $m\to 0$ because $\kappa\propto m^{-1}$. When taking $\Omega\to\infty$ first, also the result~(\ref{corr:originalorder}) thus remains well-defined. While the latter is derived in the DIGA, there is no indication that any observable would be ill-defined in the limit $m\to0$ without making this approximation. Furthermore, we can rewrite Eq.~(\ref{Sigma:nnbar}) as
+      \begin{align}
+      \Xi_{n,\bar n}=\frac{1}{n!\bar n!}(\Omega)^{n+\bar n}\left(-\frac{\kappa}{m}\right)^{n+\bar n}
+      \mathfrak{m}^n{\bar{\mathfrak{m}}}^{\bar n}\,,
+      \end{align}
+    mathematical_summary: "The paper writes Ξ_{n,n̄} = Ω^(n+n̄) (−κ/m)^(n+n̄) 𝔪ⁿ 𝔪̄^(n̄)/(n! n̄!)."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-27"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:25:16Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-27 and the choice χ = α + θ in Ai:2024cnp#EQ-28. Ai:2024cnp#ASSUMP-31 supplies the notation 𝔪 and 𝔪̄."
+  - id: "Ai:2024cnp#EQ-45"
+    kind: equation
+    title: Total derivative used in the boundary argument
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 319
+      line_end: 319
+      latex_label: null
+      snippet_sha256: c2e729cf5033c428e19efda0c0533577c30d9d378a294129b404716c9cedb6f5
+    latex_verbatim: "In Ref.~\\cite{Bhattacharya:2025qsk} it is asserted that boundary conditions are irrelevant, referring to the mass gap as the reason. In particular, it is stated that effects from the boundary conditions decay exponentially with the distance from the boundary. This is in direct contradiction with the observation that the calculation based on taking the spacetime volume $\\Omega$ to infinity before summing over topological sectors and carrying out this procedure the other way around yields different results. The reason is that since $1/(16\\pi^2){\\rm tr}F_{\\mu\\nu}\\tilde F_{\\mu\\nu}=\\partial_\\mu K_\\mu$ is a total derivative, within a given topological sector, any local topological charge density $\\Delta n/\\Omega$ can be selected by the boundary conditions without an exponential suppression inside $\\Omega$. To understand further why  the argument about the exponential decay of boundary effects can fail, consider a theory with generic fields $\\phi$, and a Euclidean transition amplitude between field eigenstates,"
+    mathematical_summary: "The authors use (1/(16π²)) tr F_{μν} F̃_{μν} = ∂_μ K_μ."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:21:07Z"
+  - id: "Ai:2024cnp#EQ-46"
+    kind: equation
+    title: Euclidean amplitude for specified endpoints
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 319
+      line_end: 323
+      latex_label: null
+      snippet_sha256: 46d6a378e0c859cd6c05004c90b7868b7a4a5a901460b976daec66bf145b5cc5
+    latex_verbatim: |-
+      In Ref.~\cite{Bhattacharya:2025qsk} it is asserted that boundary conditions are irrelevant, referring to the mass gap as the reason. In particular, it is stated that effects from the boundary conditions decay exponentially with the distance from the boundary. This is in direct contradiction with the observation that the calculation based on taking the spacetime volume $\Omega$ to infinity before summing over topological sectors and carrying out this procedure the other way around yields different results. The reason is that since $1/(16\pi^2){\rm tr}F_{\mu\nu}\tilde F_{\mu\nu}=\partial_\mu K_\mu$ is a total derivative, within a given topological sector, any local topological charge density $\Delta n/\Omega$ can be selected by the boundary conditions without an exponential suppression inside $\Omega$. To understand further why  the argument about the exponential decay of boundary effects can fail, consider a theory with generic fields $\phi$, and a Euclidean transition amplitude between field eigenstates,
+      \begin{align}
+      \langle\phi_f|{\rm e}^{- HT}|\phi_i\rangle=\int_{\phi_i}^{\phi_f} {\cal D}\phi\, {\rm e}^{-S[\phi]}=\sum_n {\rm e}^{- E_n T} \langle\phi_f|n\rangle\langle n|\phi_i\rangle.
+      \end{align}
+      In the last equality, we inserted the spectral resolution of the identity into eigenstates $|n\rangle$ of the Hamiltonian with energies $E_n$. Keeping the boundary conditions $\phi_i,\phi_f$ fixed, it is reasonable to expect overlaps $\langle\phi_{i/f}|n\rangle$ that decrease with $n$ when the latter is large enough. Then the series
+    mathematical_summary: "⟨φ_f∣exp(−HT)∣φᵢ⟩ = ∫_{φᵢ}^{φ_f} Dφ exp(−S[φ]) = ∑ₙ exp(−EₙT) ⟨φ_f∣n⟩⟨n∣φᵢ⟩."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-35"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:21:08Z"
+  - id: "Ai:2024cnp#EQ-47"
+    kind: equation
+    title: Ground energy removed at fixed endpoints
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 323
+      line_end: 326
+      latex_label: null
+      snippet_sha256: 3a6d22267b8a670f0d0aef5e402a07a6b6ed2d2c6fb6588bde603fe14d6bcdbb
+    latex_verbatim: |-
+      In the last equality, we inserted the spectral resolution of the identity into eigenstates $|n\rangle$ of the Hamiltonian with energies $E_n$. Keeping the boundary conditions $\phi_i,\phi_f$ fixed, it is reasonable to expect overlaps $\langle\phi_{i/f}|n\rangle$ that decrease with $n$ when the latter is large enough. Then the series
+      \begin{align}
+       \sum_n {\rm e}^{- (E_n-E_0) T} \langle\phi_f|n\rangle\langle n|\phi_i\rangle={\rm e}^{E_0 T}\langle\phi_f|{\rm e}^{- HT}|\phi_i\rangle
+      \end{align}
+    mathematical_summary: The spectral sum with exp(−(Eₙ − E₀)T) and the same two overlaps is exp(E₀T) ⟨φ_f∣exp(−HT)∣φᵢ⟩.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-35"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-25"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:21:09Z"
+    notes: "See Ai:2024cnp#EQ-46."
+  - id: "Ai:2024cnp#EQ-48"
+    kind: equation
+    title: Sector and energy sums
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 327
+      line_end: 330
+      latex_label: null
+      snippet_sha256: 1d96de2ccef4c960235c41e4340239e5189459c246f170e6725987466291262f
+    latex_verbatim: |-
+      is expected to converge uniformly. Hence,  under the assumption of a gapped spectrum, when sending $T\rightarrow\infty$ the path integral $\langle\phi_f|e^{- HT}|\phi_i\rangle$ becomes proportional to the ground state transition amplitude, regardless of the boundary conditions. The convergence is expected to be exponential, which fits the argumentation of Ref.~\cite{Bhattacharya:2025qsk}. However, when summing over topological sectors one does not keep the boundary conditions fixed, but rather sums over classes of boundary conditions. For example, in a given sector characterized by some integer $\Delta n$, one would have $\phi_f$ related to $\phi_i$ by a mapping  $\phi_f=\Phi_{\Delta n}(\phi_i)$. Carrying out the sum over sectors is equivalent to computing
+      \begin{align}
+       \sum_{\Delta n}\sum_n {\rm e}^{-E_n T} \langle\Phi_{\Delta n}(\phi_i)|n\rangle\langle n|\phi_i\rangle.
+      \end{align}
+    mathematical_summary: "The paper writes ∑_{Δn} ∑ₙ exp(−EₙT) ⟨Φ_{Δn}(φᵢ)∣n⟩⟨n∣φᵢ⟩."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-35"
+      - "Ai:2024cnp#ASSUMP-38"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:21:10Z"
+    notes: "The exponent here uses Eₙ as in Ai:2024cnp#EQ-46."
+  - id: "Ai:2024cnp#EQ-49"
+    kind: equation
+    title: Infrared contraction of the current correlator
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 334
+      line_end: 339
+      latex_label: null
+      snippet_sha256: 51f8afe99608070d0cbe595a6aea9e41a7ec3f89936f4203a457ba8c0e9d35ed
+    latex_verbatim: |-
+      Furthermore, there is no evidence that for either order of limits or even in fixed topological sectors, the spectrum would not be gapped.  It is well known that (see, e.g., the discussion in Section~8 of the main part of this document \texttt{arXiv:2404.16026 [hep-ph]})
+      \begin{align}
+      \lim_{p\to 0}
+      p_\mu p_\nu \int{\rm d}^4 x\, {\rm e}^{{\rm i}p\cdot x} \langle K_\mu(x) K_\nu(0)\rangle
+      =\lim_{p\to 0}\int{\rm d}^4 x\, {\rm e}^{{\rm i}p\cdot x} \langle{F_{\mu\nu}(x)\tilde F_{\mu\nu}(x) F_{\rho\sigma}(0)\tilde F_{\rho\sigma}(0)}\rangle=\chi
+      \end{align}
+    mathematical_summary: "The p → 0 limit of p_μ p_ν times the Fourier transform of ⟨K_μ(x) K_ν(0)⟩ equals the same limit of the transform of ⟨F_{μν}(x) F̃_{μν}(x) F_{ρσ}(0) F̃_{ρσ}(0)⟩, denoted χ."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:21:11Z"
+    notes: Both transforms use exp(i p·x) d⁴x. Here χ denotes the susceptibility.
+  - id: "Ai:2024cnp#EQ-50"
+    kind: equation
+    title: Small-momentum current correlator
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 340
+      line_end: 343
+      latex_label: null
+      snippet_sha256: 502d3efdeacd96c28a36e12b8871587810bbcd421c15fd07c710fc1c23871727
+    latex_verbatim: |-
+      so that for small $p$
+      \begin{align}
+      \int{\rm d}^4 x\, {\rm e}^{{\rm i}p\cdot x} \langle K_\mu(x) K_\nu(0)\rangle=\frac{\chi p_\mu p_\nu}{p^4}+{\cal O}(p^2)\,.
+      \end{align}
+    mathematical_summary: For small p the authors write ∫ d⁴x exp(i p·x) ⟨K_μ(x) K_ν(0)⟩ = χ p_μ p_ν/p⁴ + O(p²).
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:21:12Z"
+    notes: "The preceding contraction is Ai:2024cnp#EQ-49."
+  - id: "Ai:2024cnp#EQ-51"
+    kind: equation
+    title: Matching on the surface
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 355
+      line_end: 358
+      latex_label: null
+      snippet_sha256: d6eef5010b90ba675f5dcca020868bbebfb72d0beaae8b1c0b19c780afc67f6d
+    latex_verbatim: |-
+      Let $\Omega^\prime\subset\mathbbm R^4=\Omega$ be some simply connected subvolume so that $S=\partial\Omega^\prime\cong S^3$, i.e. its  boundary is homeomorphic to the three-sphere. Further, let $A$ be a gauge potential defined on $\Omega^\prime$ and $\cal A$ a further potential defined on $\Omega\setminus\Omega^\prime$. Let as assume that they are both compatible, i.e., there is a transition function $t$ defined on $S$ taking values in the structure group (i.e. ${\rm SU}(3)$ for the strong interactions) so that
+      \begin{align}
+      A_\mu=t^{-1}{\cal A}_\mu t+{\rm i}t^{-1}\partial_\mu t\,.
+      \end{align}
+    mathematical_summary: The compatibility relation on S is A_μ = t⁻¹ 𝒜_μ t + i t⁻¹ ∂_μ t.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-40"
+      - "Ai:2024cnp#ASSUMP-41"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:21:13Z"
+  - id: "Ai:2024cnp#EQ-52"
+    kind: equation
+    title: Surface winding as a flux difference
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 359
+      line_end: 363
+      latex_label: "eq:nuS"
+      snippet_sha256: 3db40c7fdac66fe2e2d2f5bd43e74ab3fc74f9f884e00cd30d75e6afb04fc7cd
+    latex_verbatim: "Further, $F$ is the field strength tensor associated with $A$ and ${\\cal F}$ the one associated with ${\\cal A}$. Since ${\\rm SU}(2)\\cong S^3$, the functions $t$ make up homotopy classes characterized by the winding number\n\\begin{align}\\label{eq:nuS}\n\\nu(S)=\\frac{1}{16\\pi^2}\\int_{\\Omega^\\prime}{\\rm d}^4x\\,{\\rm tr}F\\tilde F-\\int_{S}{\\rm d}^3 x\\, n_\\mu K_\\mu[{\\cal A}] =\\int_{S}{\\rm d}^3 x\\, n_\\mu K_\\mu[A]-\\int_{S}{\\rm d}^3 x\\, n_\\mu K_\\mu[{\\cal A}]\\in\\mathbbm Z\\,,\n\\end{align}\nwhere $n_\\mu$ is a normal unit vector pointing outside of $S$ and $K_\\mu[A]$ (and accordingly $K_\\mu[{\\cal A}]$) can be defined as in Eq.~(87) of the main part of this document \\texttt{arXiv:2404.16026 [hep-ph]}. One may view $\\Omega'$ as a subvolume the observer lives in. To argue for strong $CP$ violation, Ref.~\\cite{Kobakhidze:2026ymc} contains the proposal to evaluate the path integral with an action without $\\theta$-term on $\\Omega^\\prime$ to which the phase ${\\rm i}\\theta \\nu(S)$ is added. "
+    mathematical_summary: "Writing Φ[B] = ∫_S d³x n_μ K_μ[B], the paper states ν(S) = (1/(16π²)) ∫_{Ω′} d⁴x tr F F̃ − Φ[𝒜] = Φ[A] − Φ[𝒜] ∈ ℤ."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-40"
+      - "Ai:2024cnp#ASSUMP-41"
+      - "Ai:2024cnp#ASSUMP-42"
+      - "Ai:2024cnp#ASSUMP-43"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:21:14Z"
+    notes: "F is associated with A and ℱ with 𝒜. The matching condition is Ai:2024cnp#EQ-51."
+  - id: "Ai:2024cnp#CLAIM-44"
+    kind: claim
+    title: Factorization question
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 174
+      line_end: 174
+      latex_label: null
+      snippet_sha256: c9731f86f00747231397559c7eedc62e90752ad795a17ae69fc85c32ed25c3e0
+    latex_verbatim: "In Ref.~\\cite{Khoze:2025auv}, it is suggested that taking the limit of infinite spacetime volume before summing over topological sectors would not lead to amplitudes that factorize into connected parts times vacuum diagrams. Note that no reasons are given for why such a requirement would be necessary in order to predict observables consistent with the symmetries of the theory. While it is shown in Ref.~\\cite{Khoze:2025auv} that the factorization property holds when summing over topological sectors before taking the spacetime volume to infinity, a demonstration whether or not it holds when taking the volume to infinity first---a prerequisite for the emergence of integer winding numbers---is omitted. It is therefore of interest to check this here."
+    mathematical_summary: The reply says the cited objection demonstrates factorization when sectors are summed first and leaves the volume-first case untested. The authors question why factorization would be necessary for predictions consistent with the symmetries.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:21:56Z"
+  - id: "Ai:2024cnp#CLAIM-45"
+    kind: claim
+    title: Dependence of the averaged mode contribution
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 193
+      line_end: 193
+      latex_label: null
+      snippet_sha256: 962591b82572c68eae8e7abedbc2279228514f5725d59494c8abe4df64d06a73
+    latex_verbatim: "The two-point function $\\bar h(x,x^\\prime)$, a rank-two tensor in spinor space, is obtained from the approximate `t~Hooft zero modes around a single instanton or anti-instanton. These modes are approximate here because the eigenvalues with the smallest absolute value are given by $m\\exp(-{\\rm i}\\alpha)$ for anti-instantons and $m\\exp({\\rm i}\\alpha)$ for instantons, respectively. We take their contribution to the Green's function in the spectral decomposition and integrate over the location of the (anti-)instanton in the four spacetime dimensions. Note that this integration is the one over the translational collective coordinate. This way, $\\bar h(x,x^\\prime)$ only depends on the separation $x-x^\\prime$. $S_{\\text{free}}(x,x^\\prime)$ is just the propagator in the free theory, which means with no instantons nearby $x$ and $x^\\prime$ in the DIGA."
+    mathematical_summary: The authors infer that the spinor tensor h̄(x,x′) obtained by integrating the mode contribution depends only on x − x′.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-26"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:21:57Z"
+  - id: "Ai:2024cnp#CLAIM-46"
+    kind: claim
+    title: Counting collective-coordinate integrations
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 195
+      line_end: 195
+      latex_label: null
+      snippet_sha256: e6ffc939052efafca1b413bc953c314514b9460de86b4319791b9072e0606de6
+    latex_verbatim: "In the first line of Eq.~(\\ref{psipsinnbar}), we see that each term entails $n+\\bar n$ integrations over collective coordinates, with one integration absorbed in the definition of $\\bar h(x,x^\\prime)$. To write the second line, we have defined"
+    mathematical_summary: The paper counts n + n̄ collective-coordinate integrations per term, with one absorbed into h̄ for the mode contribution.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-24"
+      - "Ai:2024cnp#ASSUMP-26"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:21:58Z"
+    notes: "The two powers of Ω are shown in Ai:2024cnp#EQ-25."
+  - id: "Ai:2024cnp#CLAIM-47"
+    kind: claim
+    title: Connected and disconnected factors
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 220
+      line_end: 220
+      latex_label: null
+      snippet_sha256: d0768ec17bc8ce90bcd01701f490ca013c1ede9b25e979bb2b9be3a9442d0998
+    latex_verbatim: "With this attribution of factors of $\\kappa$ and phases, we can interpret $\\Xi_{n,\\bar n}$ as a sum of disconnected vacuum diagrams provided boundary conditions are irrelevant, as it will happen for large spacetime volumes $\\Omega$. In the present DIGA, these vacuum diagrams are given by $n$ instantons and $\\bar n$ anti-instantons, integrated over their respective locations. Similarly, $\\langle\\psi(x)\\psi^\\dagger(x^\\prime)\\rangle_{\\bar 1,1}$ can be viewed as connected diagrams of quarks attached to an anti-instanton or instanton, respectively. Finally, $\\langle\\psi(x)\\psi^\\dagger(x^\\prime)\\rangle_{0}$ is just the connected correlation function of a Dirac fermion in the absence of interactions."
+    mathematical_summary: "The authors identify Ξ_{n,n̄} with vacuum diagrams of n instantons and n̄ anti-instantons integrated over position, C_{1̄} and C₁ with quarks attached to an anti-instanton and instanton respectively, and C₀ with the free connected correlator."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-24"
+      - "Ai:2024cnp#ASSUMP-25"
+      - "Ai:2024cnp#ASSUMP-27"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-21"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:21:59Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-26, Ai:2024cnp#EQ-27 and Ai:2024cnp#EQ-29."
+  - id: "Ai:2024cnp#CLAIM-48"
+    kind: claim
+    title: Realignment through interference
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 222
+      line_end: 222
+      latex_label: null
+      snippet_sha256: c678ecff877f633aa29e2042e7459caa94e47abf9f60f8af12de5c921115c4ef
+    latex_verbatim: "Before proceeding, note that in Eq.~(\\ref{psipsinnbar}), there are no relative phases between the contributions $\\propto \\bar h(x,x^\\prime)$ and $\\propto S_{\\text{free}}(x,x^\\prime)$. Any realignment that produces nonzero relative phases relies on interfering the different topological sectors that are dynamically fully decoupled by construction."
+    mathematical_summary: The authors say a realignment producing nonzero relative phases would require interference between different sectors.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-28"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:01Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. For the starting alignment of the h̄ and free terms compare Ai:2024cnp#CLAIM-02 and Ai:2024cnp#EQ-25."
+  - id: "Ai:2024cnp#CLAIM-49"
+    kind: claim
+    title: Grouping at a fixed difference
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 224
+      line_end: 228
+      latex_label: null
+      snippet_sha256: 179812275b779f46ba5ed4861f24612ec772121a160e6cff28eb20a4e578edec
+    latex_verbatim: |-
+      In either order of limits, the connected, regular pieces of the path integral contours remain in a single topological sector $\Delta n$. We therefore first sum over all $n$ and $\bar n$ for fixed $\Delta n$. Thus, we define and evaluate
+      \begin{align}
+      \Xi_{\Delta n}&=\!\!\!\!\!\!\sum\limits_{\bar n,n\geq 0 \atop n-\bar n=\Delta n}\!\!\!\! \Xi_{n,\bar n}=(-1)^{\Delta n}{\rm e}^{{\rm i}\Delta n\chi} I_{\Delta n}(2\kappa \Omega)\,.
+      \end{align}
+      Given the DIGA, we can view this as the sum of all instanton and anti-instanton configurations with fixed $\Delta n$.
+    mathematical_summary: The authors first sum over all counts at each fixed Δn and interpret the result as the sum of all configurations in that sector in the dilute gas.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-24"
+      - "Ai:2024cnp#ASSUMP-28"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:02Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-30."
+  - id: "Ai:2024cnp#CLAIM-50"
+    kind: claim
+    title: Where the phase is placed
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 235
+      line_end: 235
+      latex_label: null
+      snippet_sha256: accf14edf7c40cf941a2b3f82aea5c594e988d55a5dc6c12fb382504a6586805
+    latex_verbatim: "To comment on the options given in Eq.~(\\ref{phasechoices}), setting the phases $\\chi=0$, $\\varphi=\\alpha+\\theta$ does not tag a phase to the instanton, rather the phase $\\exp({\\rm i}\\Delta n\\varphi)$ occurs globally for each amplitude in the topological sector. In contrast,  $\\chi=\\alpha+\\theta$, $\\varphi=0$ tags the phase $\\theta$ from the topological term together with $\\alpha$ from the quark determinant to the instantons. Both options are mathematically equivalent, but since all amplitudes come with the same phase in a given sector, the first one is perhaps more minimal."
+    mathematical_summary: For χ = 0 the phase exp(i Δn φ) multiplies the whole sector amplitude. For φ = 0 the authors attach the determinant and topological phases to the instantons.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-27"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:04Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-28."
+  - id: "Ai:2024cnp#CLAIM-51"
+    kind: claim
+    title: Equivalence of the two allocations
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 235
+      line_end: 235
+      latex_label: null
+      snippet_sha256: accf14edf7c40cf941a2b3f82aea5c594e988d55a5dc6c12fb382504a6586805
+    latex_verbatim: "To comment on the options given in Eq.~(\\ref{phasechoices}), setting the phases $\\chi=0$, $\\varphi=\\alpha+\\theta$ does not tag a phase to the instanton, rather the phase $\\exp({\\rm i}\\Delta n\\varphi)$ occurs globally for each amplitude in the topological sector. In contrast,  $\\chi=\\alpha+\\theta$, $\\varphi=0$ tags the phase $\\theta$ from the topological term together with $\\alpha$ from the quark determinant to the instantons. Both options are mathematically equivalent, but since all amplitudes come with the same phase in a given sector, the first one is perhaps more minimal."
+    mathematical_summary: The reply calls the two allocations mathematically equivalent and favours the first because every amplitude in the sector has the same phase.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-27"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:05Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#CLAIM-50."
+  - id: "Ai:2024cnp#CLAIM-52"
+    kind: claim
+    title: Exponential of connected vacuum diagrams
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 246
+      line_end: 246
+      latex_label: null
+      snippet_sha256: 670f1434505949a952cadaf3572c445d891cd71d1d50822a962fd05aebf65b18
+    latex_verbatim: "To obtain the connected correlation function in the sector $\\Delta n$, we take $\\Omega\\to\\infty$ so that the boundary conditions do not change the local instanton density, which would be in conflict with interpreting the single (anti-)instantons as disconnected diagrams. This is reflected by the behaviour $I_{\\Delta n}(2\\kappa \\Omega)\\sim \\frac{{\\rm e}^{2\\kappa \\Omega}}{\\sqrt{2\\pi 2\\kappa \\Omega}}$ for large $\\Omega$, implying that ${\\Xi}_{\\Delta n}$ corresponds to the exponential of the sum of the two connected vacuum diagrams in the DIGA, i.e. the single instanton and the anti-instanton. While Ref.~\\cite{Khoze:2025auv} takes issue with the square-root prefactor, it becomes irrelevant as $\\Omega\\to\\infty$ because it appears as an overall normalization that drops from the connected correlation functions. Using that"
+    mathematical_summary: "The authors associate Ξ_{Δn} with the exponential of the sum of the two connected vacuum diagrams, a single instanton and a single anti-instanton."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-24"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-22"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:06Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. The large-volume expression is Ai:2024cnp#EQ-34."
+  - id: "Ai:2024cnp#CLAIM-53"
+    kind: claim
+    title: Square-root normalization
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 246
+      line_end: 246
+      latex_label: null
+      snippet_sha256: 670f1434505949a952cadaf3572c445d891cd71d1d50822a962fd05aebf65b18
+    latex_verbatim: "To obtain the connected correlation function in the sector $\\Delta n$, we take $\\Omega\\to\\infty$ so that the boundary conditions do not change the local instanton density, which would be in conflict with interpreting the single (anti-)instantons as disconnected diagrams. This is reflected by the behaviour $I_{\\Delta n}(2\\kappa \\Omega)\\sim \\frac{{\\rm e}^{2\\kappa \\Omega}}{\\sqrt{2\\pi 2\\kappa \\Omega}}$ for large $\\Omega$, implying that ${\\Xi}_{\\Delta n}$ corresponds to the exponential of the sum of the two connected vacuum diagrams in the DIGA, i.e. the single instanton and the anti-instanton. While Ref.~\\cite{Khoze:2025auv} takes issue with the square-root prefactor, it becomes irrelevant as $\\Omega\\to\\infty$ because it appears as an overall normalization that drops from the connected correlation functions. Using that"
+    mathematical_summary: The reply treats the square-root prefactor as an overall normalization that cancels in connected correlators as Ω → ∞.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-22"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:07Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-34."
+  - id: "Ai:2024cnp#CLAIM-54"
+    kind: claim
+    title: Identification of the connected pieces
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 257
+      line_end: 257
+      latex_label: null
+      snippet_sha256: 88485dd3c0c10819aa19e7e7f71f364c3d3805e19633cc3c9c455c580ec72c9c
+    latex_verbatim: "These connected pieces are the ones that multiply the sums of the vacuum diagrams $\\Xi$ in Eq.~(\\ref{psipsinnbar}). Hence, the interpretation of $\\langle \\psi(x) \\psi^\\dagger(x^\\prime)\\rangle_{\\!\\Delta n}$ in terms of connected diagrams multiplied by disconnected vacuum diagrams holds before summing over the topological sectors $\\Delta n$ and therefore is independent of the order of limits. The factorization thus also applies to the correlators calculated following the arguments of Ref.~\\cite{Kaplan:2024ezz}, which studies Yang--Mills theory in a fixed topological sector."
+    mathematical_summary: The paper identifies the fixed-sector connected pieces with the coefficients multiplying Ξ in the count expansion.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-22"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:08Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. Compare Ai:2024cnp#EQ-36 with Ai:2024cnp#EQ-29."
+  - id: "Ai:2024cnp#CLAIM-55"
+    kind: claim
+    title: Factorization before summing sectors
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 257
+      line_end: 257
+      latex_label: null
+      snippet_sha256: 88485dd3c0c10819aa19e7e7f71f364c3d3805e19633cc3c9c455c580ec72c9c
+    latex_verbatim: "These connected pieces are the ones that multiply the sums of the vacuum diagrams $\\Xi$ in Eq.~(\\ref{psipsinnbar}). Hence, the interpretation of $\\langle \\psi(x) \\psi^\\dagger(x^\\prime)\\rangle_{\\!\\Delta n}$ in terms of connected diagrams multiplied by disconnected vacuum diagrams holds before summing over the topological sectors $\\Delta n$ and therefore is independent of the order of limits. The factorization thus also applies to the correlators calculated following the arguments of Ref.~\\cite{Kaplan:2024ezz}, which studies Yang--Mills theory in a fixed topological sector."
+    mathematical_summary: The authors infer factorization into connected and disconnected diagrams before the sector sum, in either order. They extend that interpretation to the cited fixed-sector calculation.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-22"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:09Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. The premise is Ai:2024cnp#CLAIM-54."
+  - id: "Ai:2024cnp#CLAIM-56"
+    kind: claim
+    title: Choice of limit order
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 259
+      line_end: 259
+      latex_label: null
+      snippet_sha256: 077bfa25a3ede1348906fa3c44bbfc0404afbeb515b4f8eb78680f4dacc8d56e
+    latex_verbatim: "The order of limits follows from the fact that integer sectors $\\Delta n$ only emerge as a consequence of demanding finite action in infinite $\\Omega$; therefore $\\Omega\\to\\infty$ is to be taken before summing over $\\Delta n$. Then,"
+    mathematical_summary: The authors infer that Ω → ∞ should precede the sum over Δn.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-29"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:10Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. Ai:2024cnp#EQ-01 records the main text prescription. Ai:2024cnp#ASSUMP-29 gives the premise used here."
+  - id: "Ai:2024cnp#CLAIM-57"
+    kind: claim
+    title: Volume-first numerator
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 267
+      line_end: 267
+      latex_label: null
+      snippet_sha256: c8328c2b46b115eefb7ece2e5d5da81e0c125c87df574e5356f1f1958dbf77c2
+    latex_verbatim: and again, the numerator can be viewed as connected pieces multiplied by disconnected vacuum graphs.
+    mathematical_summary: The reply again interprets the numerator as connected contributions times disconnected vacuum graphs.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-29"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-22"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:12Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-37."
+  - id: "Ai:2024cnp#CLAIM-58"
+    kind: claim
+    title: Factorization after the sum-first calculation
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 290
+      line_end: 290
+      latex_label: null
+      snippet_sha256: 3079231dc287d40269d120d9406898c91f8155d069d1cd95b298b9310ff26a8e
+    latex_verbatim: "Note that the strict exponential dependence of $\\Omega$ is here a consequence of taking the instantons as point-like. Dropping this idealization, there may be additional, subdominant $\\Omega$-dependent factors. Taking the ratio of Eqs.~(\\ref{wrongorder:num}) and~(\\ref{wrongorder:denom}), one confirms also for this order of limits the factorization observed in Ref.~\\cite{Khoze:2025auv}. Altogether, the factorization in the DIGA does not rely on the specific order of limits, not even if a sum over topological sectors is taken, as long as $\\Omega$ is large enough so that boundary effects can be neglected. It appears as a generic property of partition functions and the correlators derived from them."
+    mathematical_summary: Taking the ratio referenced in the text, the authors report factorization for the sum-first order as well.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-21"
+      - "Ai:2024cnp#LIMIT-23"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:13Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. Line 290 cites the numerator in Ai:2024cnp#EQ-38 and the series labelled wrongorder:denom in Ai:2024cnp#EQ-41. Ai:2024cnp#EQ-39 has a separate label."
+  - id: "Ai:2024cnp#CLAIM-59"
+    kind: claim
+    title: Scope of the factorization conclusion
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 290
+      line_end: 290
+      latex_label: null
+      snippet_sha256: 3079231dc287d40269d120d9406898c91f8155d069d1cd95b298b9310ff26a8e
+    latex_verbatim: "Note that the strict exponential dependence of $\\Omega$ is here a consequence of taking the instantons as point-like. Dropping this idealization, there may be additional, subdominant $\\Omega$-dependent factors. Taking the ratio of Eqs.~(\\ref{wrongorder:num}) and~(\\ref{wrongorder:denom}), one confirms also for this order of limits the factorization observed in Ref.~\\cite{Khoze:2025auv}. Altogether, the factorization in the DIGA does not rely on the specific order of limits, not even if a sum over topological sectors is taken, as long as $\\Omega$ is large enough so that boundary effects can be neglected. It appears as a generic property of partition functions and the correlators derived from them."
+    mathematical_summary: The authors conclude that factorization in the gas is independent of the order, even with a sector sum, for volumes large enough to neglect boundary effects. They suggest this property is generic.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-21"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:14Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#CLAIM-55, Ai:2024cnp#CLAIM-57 and Ai:2024cnp#CLAIM-58."
+  - id: "Ai:2024cnp#CLAIM-60"
+    kind: claim
+    title: Charge density attributed to the vacuum energy ansatz
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 294
+      line_end: 294
+      latex_label: null
+      snippet_sha256: 854b3f0bea7855072fd900f0a7161bfaa62d9aa4743b431aac9985dd208be03d
+    latex_verbatim: "Reference~\\cite{Ringwald:2026apz} aims for a derivation of CP violation based on properties of the partition function. The basis of the argument is the assertion that the vacuum energy $\\epsilon_\\text{vac}=a_0 + a_1 m \\cos(\\theta+\\alpha)$. Here, $\\alpha$ is again the phase from the quark mass. From this, Ref.~\\cite{Ringwald:2026apz} continues to derive the topological charge density, finds it to be generally nonzero depending on the value of $\\alpha+\\theta$ and so concludes the presence of $CP$ violation. However, this assumption  $\\epsilon_\\text{vac}$ is a result that follows when exchanging the order of limits from the one that guarantees integer $\\Delta n$, i.e. when summing over $\\Delta n$ first and then taking $\\Omega\\to\\infty$. For example, in the DIGA and in the present notation, this corresponds to taking Eq.~(\\ref{Z:alternativeorder}) and defining"
+    mathematical_summary: The reply says the cited argument derives a generally nonzero topological charge density depending on α + θ from the proposed energy.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-30"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:15Z"
+    notes: ANOM-001-19 discusses the printed sector formulas.
+  - id: "Ai:2024cnp#CLAIM-61"
+    kind: claim
+    title: CP conclusion attributed to the cited work
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 294
+      line_end: 294
+      latex_label: null
+      snippet_sha256: 854b3f0bea7855072fd900f0a7161bfaa62d9aa4743b431aac9985dd208be03d
+    latex_verbatim: "Reference~\\cite{Ringwald:2026apz} aims for a derivation of CP violation based on properties of the partition function. The basis of the argument is the assertion that the vacuum energy $\\epsilon_\\text{vac}=a_0 + a_1 m \\cos(\\theta+\\alpha)$. Here, $\\alpha$ is again the phase from the quark mass. From this, Ref.~\\cite{Ringwald:2026apz} continues to derive the topological charge density, finds it to be generally nonzero depending on the value of $\\alpha+\\theta$ and so concludes the presence of $CP$ violation. However, this assumption  $\\epsilon_\\text{vac}$ is a result that follows when exchanging the order of limits from the one that guarantees integer $\\Delta n$, i.e. when summing over $\\Delta n$ first and then taking $\\Omega\\to\\infty$. For example, in the DIGA and in the present notation, this corresponds to taking Eq.~(\\ref{Z:alternativeorder}) and defining"
+    mathematical_summary: The reply reports that the cited work infers CP violation from that charge density.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-30"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:16Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#CLAIM-60."
+  - id: "Ai:2024cnp#CLAIM-62"
+    kind: claim
+    title: Order implicit in the energy assumption
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 294
+      line_end: 294
+      latex_label: null
+      snippet_sha256: 854b3f0bea7855072fd900f0a7161bfaa62d9aa4743b431aac9985dd208be03d
+    latex_verbatim: "Reference~\\cite{Ringwald:2026apz} aims for a derivation of CP violation based on properties of the partition function. The basis of the argument is the assertion that the vacuum energy $\\epsilon_\\text{vac}=a_0 + a_1 m \\cos(\\theta+\\alpha)$. Here, $\\alpha$ is again the phase from the quark mass. From this, Ref.~\\cite{Ringwald:2026apz} continues to derive the topological charge density, finds it to be generally nonzero depending on the value of $\\alpha+\\theta$ and so concludes the presence of $CP$ violation. However, this assumption  $\\epsilon_\\text{vac}$ is a result that follows when exchanging the order of limits from the one that guarantees integer $\\Delta n$, i.e. when summing over $\\Delta n$ first and then taking $\\Omega\\to\\infty$. For example, in the DIGA and in the present notation, this corresponds to taking Eq.~(\\ref{Z:alternativeorder}) and defining"
+    mathematical_summary: The authors attribute the assumed energy dependence to summing over sectors before taking Ω → ∞.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-30"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:17Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. The dilute gas example is Ai:2024cnp#EQ-42."
+  - id: "Ai:2024cnp#CLAIM-63"
+    kind: claim
+    title: Normalization in the volume-first prescription
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 303
+      line_end: 303
+      latex_label: null
+      snippet_sha256: c0749440324911bfd8e7c448255c2e9b64cd0a23935e80fb0ef20c3f8eb9c37f
+    latex_verbatim: "In the latter case, the dependence on $\\theta$ is not analytic, but it only amounts to an overall normalization that cancels when calculating expectation values, cf. Eq.~(\\ref{corr:originalorder}). Therefore, Ref.~\\cite{Ringwald:2026apz} concludes the validity of the exchanged order of limits based on postulating a partition function that already assumes this order. It thus presents circular reasoning, not leading to a sound conclusion on strong $CP$."
+    mathematical_summary: The authors describe the volume-first θ dependence as nonanalytic and confined to an overall normalization that cancels from expectation values.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-29"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:18Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-43 and Ai:2024cnp#EQ-37."
+  - id: "Ai:2024cnp#CLAIM-64"
+    kind: claim
+    title: Objection to inferring the order from the energy
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 303
+      line_end: 303
+      latex_label: null
+      snippet_sha256: c0749440324911bfd8e7c448255c2e9b64cd0a23935e80fb0ef20c3f8eb9c37f
+    latex_verbatim: "In the latter case, the dependence on $\\theta$ is not analytic, but it only amounts to an overall normalization that cancels when calculating expectation values, cf. Eq.~(\\ref{corr:originalorder}). Therefore, Ref.~\\cite{Ringwald:2026apz} concludes the validity of the exchanged order of limits based on postulating a partition function that already assumes this order. It thus presents circular reasoning, not leading to a sound conclusion on strong $CP$."
+    mathematical_summary: The reply calls the argument circular because it takes the proposed partition function to presuppose the exchanged order. It says this reasoning cannot settle strong CP.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-30"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:20Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#CLAIM-62 and Ai:2024cnp#CLAIM-63."
+  - id: "Ai:2024cnp#CLAIM-65"
+    kind: claim
+    title: One-instanton factors as the mass vanishes
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 305
+      line_end: 305
+      latex_label: null
+      snippet_sha256: 871321dac6147e5facb2373c0dce1e77863401966900e5a5dade7e0ae856f87e
+    latex_verbatim: "There are yet some additional reasons proposed in Ref.~\\cite{Ringwald:2026apz} for the asserted form of $\\epsilon_\\text{vac}$: The partition function should depend on the quark mass and the $CP$-odd phases through the independent parameters $\\mathfrak{m}=m\\exp({\\rm i}(\\alpha+\\theta))$ and $\\bar{\\mathfrak{m}}=\\mathfrak m^*$ and no other explicit phases (making here the quark mass phase explicit and taking $m$ real, while Ref.~\\cite{Ringwald:2026apz} absorbs $\\exp({\\rm i}\\alpha)$ in $m$); and the limit $m\\to 0$ should be well-defined. However, these requirements are not strong enough to determine the assumed form of $\\epsilon_\\text{vac}$. First, we note that $\\langle\\psi(x)\\psi^\\dagger(x^\\prime)\\rangle_{1,\\bar 1}$ is well-defined in the limit $m\\to 0$ because $\\kappa\\propto m^{-1}$. When taking $\\Omega\\to\\infty$ first, also the result~(\\ref{corr:originalorder}) thus remains well-defined. While the latter is derived in the DIGA, there is no indication that any observable would be ill-defined in the limit $m\\to0$ without making this approximation. Furthermore, we can rewrite Eq.~(\\ref{Sigma:nnbar}) as"
+    mathematical_summary: The authors say the connected one-instanton and one-anti-instanton factors have a well-defined m → 0 limit.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-32"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-24"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:21Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See the printed premise in Ai:2024cnp#ASSUMP-32 and the factors in Ai:2024cnp#EQ-26."
+  - id: "Ai:2024cnp#CLAIM-66"
+    kind: claim
+    title: Massless limit of the volume-first result
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 305
+      line_end: 305
+      latex_label: null
+      snippet_sha256: 871321dac6147e5facb2373c0dce1e77863401966900e5a5dade7e0ae856f87e
+    latex_verbatim: "There are yet some additional reasons proposed in Ref.~\\cite{Ringwald:2026apz} for the asserted form of $\\epsilon_\\text{vac}$: The partition function should depend on the quark mass and the $CP$-odd phases through the independent parameters $\\mathfrak{m}=m\\exp({\\rm i}(\\alpha+\\theta))$ and $\\bar{\\mathfrak{m}}=\\mathfrak m^*$ and no other explicit phases (making here the quark mass phase explicit and taking $m$ real, while Ref.~\\cite{Ringwald:2026apz} absorbs $\\exp({\\rm i}\\alpha)$ in $m$); and the limit $m\\to 0$ should be well-defined. However, these requirements are not strong enough to determine the assumed form of $\\epsilon_\\text{vac}$. First, we note that $\\langle\\psi(x)\\psi^\\dagger(x^\\prime)\\rangle_{1,\\bar 1}$ is well-defined in the limit $m\\to 0$ because $\\kappa\\propto m^{-1}$. When taking $\\Omega\\to\\infty$ first, also the result~(\\ref{corr:originalorder}) thus remains well-defined. While the latter is derived in the DIGA, there is no indication that any observable would be ill-defined in the limit $m\\to0$ without making this approximation. Furthermore, we can rewrite Eq.~(\\ref{Sigma:nnbar}) as"
+    mathematical_summary: The reply infers a well-defined m → 0 limit for the volume-first correlator in the gas. It reports no indication of ill-defined observables in this limit beyond the approximation.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-32"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-24"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:24Z"
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#CLAIM-65 and Ai:2024cnp#EQ-37."
+  - id: "Ai:2024cnp#CLAIM-67"
+    kind: claim
+    title: Mass dependence assigned to κ/m
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 310
+      line_end: 310
+      latex_label: null
+      snippet_sha256: aaa162aeec9d98158ba6fb5868d088c6f242b883847b28e4659df426d942eab0
+    latex_verbatim: "where $\\kappa/m$ is known to be real and thus a function of $\\mathfrak{m}\\bar{\\mathfrak{m}}$, from which it follows that the partition function depends on $m$ and the phases through the parameters $\\mathfrak m$ and $\\bar{\\mathfrak m}$ only, already before opting for a certain order of limits. Since the underlying action has the same parametric dependence (up to chiral field redefinitions), there is no indication that this would not hold beyond the DIGA.  Such was indeed the conclusion in Ref.~\\cite{Ai:2020ptm}, which studied how the functional form of the partition function can be constrained by imposing clustering relations without relying on DIGA, with the result being that the partition functions $Z_{\\Delta n}$ for a fixed topological sector can indeed be expressed in terms of $\\mathfrak{m},\\bar{\\mathfrak{m}}$, with a functional form fitting the DIGA results. Again, when taking $\\Omega\\rightarrow\\infty$ before summing over topological sectors, $CP$ is preserved. We thus conclude that the requirement of a good $m\\rightarrow0$ limit, plus the demand that $CP$-odd phases enter through a dependence on $\\mathfrak{m}$, $\\bar{\\mathfrak{m}}$, are not sufficient in order to justify the assertion $\\epsilon_\\text{vac}=a_0 + a_1 m \\cos(\\theta+\\alpha)$."
+    mathematical_summary: The paper infers that κ/m is a function of 𝔪 𝔪̄ from its reality.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-33"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:25:17Z"
+    notes: "Ai:2024cnp#ASSUMP-31 gives the notation for the two mass variables."
+  - id: "Ai:2024cnp#CLAIM-68"
+    kind: claim
+    title: Phase dependence before choosing an order
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 310
+      line_end: 310
+      latex_label: null
+      snippet_sha256: aaa162aeec9d98158ba6fb5868d088c6f242b883847b28e4659df426d942eab0
+    latex_verbatim: "where $\\kappa/m$ is known to be real and thus a function of $\\mathfrak{m}\\bar{\\mathfrak{m}}$, from which it follows that the partition function depends on $m$ and the phases through the parameters $\\mathfrak m$ and $\\bar{\\mathfrak m}$ only, already before opting for a certain order of limits. Since the underlying action has the same parametric dependence (up to chiral field redefinitions), there is no indication that this would not hold beyond the DIGA.  Such was indeed the conclusion in Ref.~\\cite{Ai:2020ptm}, which studied how the functional form of the partition function can be constrained by imposing clustering relations without relying on DIGA, with the result being that the partition functions $Z_{\\Delta n}$ for a fixed topological sector can indeed be expressed in terms of $\\mathfrak{m},\\bar{\\mathfrak{m}}$, with a functional form fitting the DIGA results. Again, when taking $\\Omega\\rightarrow\\infty$ before summing over topological sectors, $CP$ is preserved. We thus conclude that the requirement of a good $m\\rightarrow0$ limit, plus the demand that $CP$-odd phases enter through a dependence on $\\mathfrak{m}$, $\\bar{\\mathfrak{m}}$, are not sufficient in order to justify the assertion $\\epsilon_\\text{vac}=a_0 + a_1 m \\cos(\\theta+\\alpha)$."
+    mathematical_summary: The authors conclude that the mass and phases enter the partition function through 𝔪 and 𝔪̄ alone, already before an order is chosen.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-33"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:25:17Z"
+    notes: "The argument uses Ai:2024cnp#EQ-44 and Ai:2024cnp#CLAIM-67. Ai:2024cnp#ASSUMP-31 gives the notation and states the criterion being examined."
+  - id: "Ai:2024cnp#CLAIM-69"
+    kind: claim
+    title: Evidence beyond the gas
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 310
+      line_end: 310
+      latex_label: null
+      snippet_sha256: aaa162aeec9d98158ba6fb5868d088c6f242b883847b28e4659df426d942eab0
+    latex_verbatim: "where $\\kappa/m$ is known to be real and thus a function of $\\mathfrak{m}\\bar{\\mathfrak{m}}$, from which it follows that the partition function depends on $m$ and the phases through the parameters $\\mathfrak m$ and $\\bar{\\mathfrak m}$ only, already before opting for a certain order of limits. Since the underlying action has the same parametric dependence (up to chiral field redefinitions), there is no indication that this would not hold beyond the DIGA.  Such was indeed the conclusion in Ref.~\\cite{Ai:2020ptm}, which studied how the functional form of the partition function can be constrained by imposing clustering relations without relying on DIGA, with the result being that the partition functions $Z_{\\Delta n}$ for a fixed topological sector can indeed be expressed in terms of $\\mathfrak{m},\\bar{\\mathfrak{m}}$, with a functional form fitting the DIGA results. Again, when taking $\\Omega\\rightarrow\\infty$ before summing over topological sectors, $CP$ is preserved. We thus conclude that the requirement of a good $m\\rightarrow0$ limit, plus the demand that $CP$-odd phases enter through a dependence on $\\mathfrak{m}$, $\\bar{\\mathfrak{m}}$, are not sufficient in order to justify the assertion $\\epsilon_\\text{vac}=a_0 + a_1 m \\cos(\\theta+\\alpha)$."
+    mathematical_summary: The authors invoke the same dependence in the action up to chiral field redefinitions and cite a clustering calculation yielding fixed-sector functions of 𝔪 and 𝔪̄ consistent with the gas.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:25:18Z"
+    notes: "For the notation see Ai:2024cnp#ASSUMP-31. Compare Ai:2024cnp#EQ-14 and Ai:2024cnp#EQ-15."
+  - id: "Ai:2024cnp#CLAIM-70"
+    kind: claim
+    title: Volume-first CP statement
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 310
+      line_end: 310
+      latex_label: null
+      snippet_sha256: aaa162aeec9d98158ba6fb5868d088c6f242b883847b28e4659df426d942eab0
+    latex_verbatim: "where $\\kappa/m$ is known to be real and thus a function of $\\mathfrak{m}\\bar{\\mathfrak{m}}$, from which it follows that the partition function depends on $m$ and the phases through the parameters $\\mathfrak m$ and $\\bar{\\mathfrak m}$ only, already before opting for a certain order of limits. Since the underlying action has the same parametric dependence (up to chiral field redefinitions), there is no indication that this would not hold beyond the DIGA.  Such was indeed the conclusion in Ref.~\\cite{Ai:2020ptm}, which studied how the functional form of the partition function can be constrained by imposing clustering relations without relying on DIGA, with the result being that the partition functions $Z_{\\Delta n}$ for a fixed topological sector can indeed be expressed in terms of $\\mathfrak{m},\\bar{\\mathfrak{m}}$, with a functional form fitting the DIGA results. Again, when taking $\\Omega\\rightarrow\\infty$ before summing over topological sectors, $CP$ is preserved. We thus conclude that the requirement of a good $m\\rightarrow0$ limit, plus the demand that $CP$-odd phases enter through a dependence on $\\mathfrak{m}$, $\\bar{\\mathfrak{m}}$, are not sufficient in order to justify the assertion $\\epsilon_\\text{vac}=a_0 + a_1 m \\cos(\\theta+\\alpha)$."
+    mathematical_summary: The reply reiterates that taking Ω → ∞ before the sector sum preserves CP.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-29"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:30Z"
+    notes: "See Ai:2024cnp#CLAIM-63."
+  - id: "Ai:2024cnp#CLAIM-71"
+    kind: claim
+    title: Sufficiency of the mass and phase criteria
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 310
+      line_end: 310
+      latex_label: null
+      snippet_sha256: aaa162aeec9d98158ba6fb5868d088c6f242b883847b28e4659df426d942eab0
+    latex_verbatim: "where $\\kappa/m$ is known to be real and thus a function of $\\mathfrak{m}\\bar{\\mathfrak{m}}$, from which it follows that the partition function depends on $m$ and the phases through the parameters $\\mathfrak m$ and $\\bar{\\mathfrak m}$ only, already before opting for a certain order of limits. Since the underlying action has the same parametric dependence (up to chiral field redefinitions), there is no indication that this would not hold beyond the DIGA.  Such was indeed the conclusion in Ref.~\\cite{Ai:2020ptm}, which studied how the functional form of the partition function can be constrained by imposing clustering relations without relying on DIGA, with the result being that the partition functions $Z_{\\Delta n}$ for a fixed topological sector can indeed be expressed in terms of $\\mathfrak{m},\\bar{\\mathfrak{m}}$, with a functional form fitting the DIGA results. Again, when taking $\\Omega\\rightarrow\\infty$ before summing over topological sectors, $CP$ is preserved. We thus conclude that the requirement of a good $m\\rightarrow0$ limit, plus the demand that $CP$-odd phases enter through a dependence on $\\mathfrak{m}$, $\\bar{\\mathfrak{m}}$, are not sufficient in order to justify the assertion $\\epsilon_\\text{vac}=a_0 + a_1 m \\cos(\\theta+\\alpha)$."
+    mathematical_summary: The authors conclude that a good massless limit and phase dependence through 𝔪 and 𝔪̄ do not suffice to justify ε_vac = a₀ + a₁ m cos(θ + α).
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-31"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-24"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:25:18Z"
+    notes: "Ai:2024cnp#ASSUMP-30 states the disputed ansatz. See Ai:2024cnp#CLAIM-66 and Ai:2024cnp#CLAIM-68. ANOM-001-19 concerns the preceding formulas."
+  - id: "Ai:2024cnp#CLAIM-72"
+    kind: claim
+    title: Boundary selection of the density
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 319
+      line_end: 319
+      latex_label: null
+      snippet_sha256: c2e729cf5033c428e19efda0c0533577c30d9d378a294129b404716c9cedb6f5
+    latex_verbatim: "In Ref.~\\cite{Bhattacharya:2025qsk} it is asserted that boundary conditions are irrelevant, referring to the mass gap as the reason. In particular, it is stated that effects from the boundary conditions decay exponentially with the distance from the boundary. This is in direct contradiction with the observation that the calculation based on taking the spacetime volume $\\Omega$ to infinity before summing over topological sectors and carrying out this procedure the other way around yields different results. The reason is that since $1/(16\\pi^2){\\rm tr}F_{\\mu\\nu}\\tilde F_{\\mu\\nu}=\\partial_\\mu K_\\mu$ is a total derivative, within a given topological sector, any local topological charge density $\\Delta n/\\Omega$ can be selected by the boundary conditions without an exponential suppression inside $\\Omega$. To understand further why  the argument about the exponential decay of boundary effects can fail, consider a theory with generic fields $\\phi$, and a Euclidean transition amplitude between field eigenstates,"
+    mathematical_summary: From the total derivative the authors infer that boundary conditions can select the density Δn/Ω in a sector without exponential suppression in the interior.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:25:19Z"
+    notes: "See Ai:2024cnp#EQ-45 and Ai:2024cnp#CLAIM-04."
+  - id: "Ai:2024cnp#CLAIM-73"
+    kind: claim
+    title: Comparison with the mass gap argument
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 319
+      line_end: 319
+      latex_label: null
+      snippet_sha256: c2e729cf5033c428e19efda0c0533577c30d9d378a294129b404716c9cedb6f5
+    latex_verbatim: "In Ref.~\\cite{Bhattacharya:2025qsk} it is asserted that boundary conditions are irrelevant, referring to the mass gap as the reason. In particular, it is stated that effects from the boundary conditions decay exponentially with the distance from the boundary. This is in direct contradiction with the observation that the calculation based on taking the spacetime volume $\\Omega$ to infinity before summing over topological sectors and carrying out this procedure the other way around yields different results. The reason is that since $1/(16\\pi^2){\\rm tr}F_{\\mu\\nu}\\tilde F_{\\mu\\nu}=\\partial_\\mu K_\\mu$ is a total derivative, within a given topological sector, any local topological charge density $\\Delta n/\\Omega$ can be selected by the boundary conditions without an exponential suppression inside $\\Omega$. To understand further why  the argument about the exponential decay of boundary effects can fail, consider a theory with generic fields $\\phi$, and a Euclidean transition amplitude between field eigenstates,"
+    mathematical_summary: The authors say the difference between the two limit orders conflicts with the asserted irrelevance of the boundary.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-34"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:34Z"
+    notes: "See Ai:2024cnp#CLAIM-72."
+  - id: "Ai:2024cnp#CLAIM-74"
+    kind: claim
+    title: Expected uniform convergence with fixed data
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 323
+      line_end: 327
+      latex_label: null
+      snippet_sha256: 6f2dd271e92dca3e7737245d602cbb5897544f933189ea7517d4872f461fc3fa
+    latex_verbatim: |-
+      In the last equality, we inserted the spectral resolution of the identity into eigenstates $|n\rangle$ of the Hamiltonian with energies $E_n$. Keeping the boundary conditions $\phi_i,\phi_f$ fixed, it is reasonable to expect overlaps $\langle\phi_{i/f}|n\rangle$ that decrease with $n$ when the latter is large enough. Then the series
+      \begin{align}
+       \sum_n {\rm e}^{- (E_n-E_0) T} \langle\phi_f|n\rangle\langle n|\phi_i\rangle={\rm e}^{E_0 T}\langle\phi_f|{\rm e}^{- HT}|\phi_i\rangle
+      \end{align}
+      is expected to converge uniformly. Hence,  under the assumption of a gapped spectrum, when sending $T\rightarrow\infty$ the path integral $\langle\phi_f|e^{- HT}|\phi_i\rangle$ becomes proportional to the ground state transition amplitude, regardless of the boundary conditions. The convergence is expected to be exponential, which fits the argumentation of Ref.~\cite{Bhattacharya:2025qsk}. However, when summing over topological sectors one does not keep the boundary conditions fixed, but rather sums over classes of boundary conditions. For example, in a given sector characterized by some integer $\Delta n$, one would have $\phi_f$ related to $\phi_i$ by a mapping  $\phi_f=\Phi_{\Delta n}(\phi_i)$. Carrying out the sum over sectors is equivalent to computing
+    mathematical_summary: With the stated decay of the overlaps the authors expect uniform convergence of the series after removing the ground energy.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-35"
+      - "Ai:2024cnp#ASSUMP-36"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-25"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:34Z"
+    notes: "See Ai:2024cnp#EQ-47."
+  - id: "Ai:2024cnp#CLAIM-75"
+    kind: claim
+    title: Projection with a gap and fixed data
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 327
+      line_end: 327
+      latex_label: null
+      snippet_sha256: 00e7454cd962161eedb9037aed4288126b1fa5c4c652303d33b459611a7c2a0d
+    latex_verbatim: "is expected to converge uniformly. Hence,  under the assumption of a gapped spectrum, when sending $T\\rightarrow\\infty$ the path integral $\\langle\\phi_f|e^{- HT}|\\phi_i\\rangle$ becomes proportional to the ground state transition amplitude, regardless of the boundary conditions. The convergence is expected to be exponential, which fits the argumentation of Ref.~\\cite{Bhattacharya:2025qsk}. However, when summing over topological sectors one does not keep the boundary conditions fixed, but rather sums over classes of boundary conditions. For example, in a given sector characterized by some integer $\\Delta n$, one would have $\\phi_f$ related to $\\phi_i$ by a mapping  $\\phi_f=\\Phi_{\\Delta n}(\\phi_i)$. Carrying out the sum over sectors is equivalent to computing"
+    mathematical_summary: The reply expects the transition amplitude to become proportional to the ground state amplitude as T → ∞ for any fixed endpoints, with exponential convergence.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-37"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-25"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:36Z"
+    notes: "The convergence premise is Ai:2024cnp#CLAIM-74."
+  - id: "Ai:2024cnp#CLAIM-76"
+    kind: claim
+    title: Possible loss of uniform convergence
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 331
+      line_end: 331
+      latex_label: null
+      snippet_sha256: 6c1171e23062b927f331e3a060d9f2b04302d52cab2a8212baf40552057b7032
+    latex_verbatim: "In order to conclude that there is again an exponential suppression of the contribution from gapped states, one would need again uniform convergence in order to commute the limit of $T\\rightarrow\\infty$ with both sums. But with the additional sum, there is a distinct possibility that uniform convergence can be lost. For example, increasing $\\Delta n$ may lead to larger overlaps with excited states,  which may spoil uniform convergence of the sum over $\\Delta n$. Then it would no longer be true that, regardless of $\\phi_i$, for large $T$ one recovers the ground state transition amplitude up to exponentially suppressed effects."
+    mathematical_summary: The authors suggest that increasing Δn may enlarge overlaps with excited states and spoil uniform convergence of the extra sum.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-38"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-26"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:37Z"
+    notes: "The double sum is Ai:2024cnp#EQ-48."
+  - id: "Ai:2024cnp#CLAIM-77"
+    kind: claim
+    title: Limitation on the projection argument
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 331
+      line_end: 331
+      latex_label: null
+      snippet_sha256: 6c1171e23062b927f331e3a060d9f2b04302d52cab2a8212baf40552057b7032
+    latex_verbatim: "In order to conclude that there is again an exponential suppression of the contribution from gapped states, one would need again uniform convergence in order to commute the limit of $T\\rightarrow\\infty$ with both sums. But with the additional sum, there is a distinct possibility that uniform convergence can be lost. For example, increasing $\\Delta n$ may lead to larger overlaps with excited states,  which may spoil uniform convergence of the sum over $\\Delta n$. Then it would no longer be true that, regardless of $\\phi_i$, for large $T$ one recovers the ground state transition amplitude up to exponentially suppressed effects."
+    mathematical_summary: In that case the authors say ground state dominance up to exponentially small effects need no longer hold for arbitrary φᵢ at large T.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-37"
+      - "Ai:2024cnp#ASSUMP-38"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-26"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:38Z"
+    notes: "See Ai:2024cnp#CLAIM-76 and the fixed-data comparison in Ai:2024cnp#CLAIM-75."
+  - id: "Ai:2024cnp#CLAIM-78"
+    kind: claim
+    title: Status of the spectral gap
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 334
+      line_end: 334
+      latex_label: null
+      snippet_sha256: 3e793d5307e25202c117efc18359f6763d70f74e5dc543be3a4dc87920418e05
+    latex_verbatim: "Furthermore, there is no evidence that for either order of limits or even in fixed topological sectors, the spectrum would not be gapped.  It is well known that (see, e.g., the discussion in Section~8 of the main part of this document \\texttt{arXiv:2404.16026 [hep-ph]})"
+    mathematical_summary: The reply reports no evidence against a gap for either order of limits or at fixed topology.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:39Z"
+  - id: "Ai:2024cnp#CLAIM-79"
+    kind: claim
+    title: Infrared correlations and propagation
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 344
+      line_end: 344
+      latex_label: null
+      snippet_sha256: 071187942468ff4fa4caa76d0abffc07712179f48afdf1530dff1d082ded331b
+    latex_verbatim: "Hence, the topological boundary conditions given by the surface flux of $K_\\mu$ can lead to nonvanishing correlations in the infrared while not inducing a massless, propagating degree of freedom~\\cite{Kogut:1974kt,Dvali:2005an,Kaplan:2024ezz}."
+    mathematical_summary: The authors conclude that the surface flux of K_μ can support nonvanishing infrared correlations without a propagating massless degree of freedom.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:40Z"
+    notes: "See Ai:2024cnp#EQ-49 and Ai:2024cnp#EQ-50."
+  - id: "Ai:2024cnp#CLAIM-80"
+    kind: claim
+    title: Open boundary conditions at finite volume
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 347
+      line_end: 347
+      latex_label: null
+      snippet_sha256: 3c3174fca803b61065b9a5587fa06451f6d304acc5bba84c9f13106d7bb31ecc
+    latex_verbatim: "Reference~\\cite{Bhattacharya:2025qsk} then appears to argue that based on the asserted independence of boundary conditions, it does not matter whether one imposes these on a finite volume or not, i.e. one may just use open boundary conditions.  Notwithstanding that Section~S5.1 of Ref.~\\cite{Ai:2020ptm} contains the derivation of an effective action with open boundary conditions in a finite volume from integrating out the fluctuations in the volume complement, Ref.~\\cite{Bhattacharya:2025qsk} states that this calculation is not carried out in that paper. See also Section~6 and in particular Eq.~(50) in the main part of the present document \\texttt{arXiv:2404.16026 [hep-ph]}."
+    mathematical_summary: The reply attributes the proposed use of open boundaries to the asserted irrelevance of boundary data. It points to an earlier calculation integrating out the complement to obtain an effective action for a finite open region.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-34"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:41Z"
+    notes: "The authors cite section S5.1 of Ai:2020ptm and section 6 of their main text. Compare Ai:2024cnp#EQ-13."
+  - id: "Ai:2024cnp#CLAIM-81"
+    kind: claim
+    title: Proposed volume-dependent charge
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 350
+      line_end: 350
+      latex_label: null
+      snippet_sha256: 0ce93a89da38f3dceb3f6233a85debae5a8163e800890247862eec94c488ba33
+    latex_verbatim: "Finally, Ref.~\\cite{Bhattacharya:2025qsk} proposes to use a fixed, volume-dependent topological charge to recover strong $CP$ violation. While it appeals to the grand canonical statistical ensemble, no justification of this analogy is made. We recall here that a grand canonical ensemble is an open system that can exchange charge with a large reservoir, where the system and reservoir together respect charge conservation. It is left without explanation why we should identify the present system of Yang--Mills theory in four spacetime dimensions with an equilibrium ensemble, how one should interpret the exchange of topological charge given that common derivations lock it in by assuming vanishing physical boundary conditions on an either finite or infinite surface and what entity should fix the total charge of the reservoir and system in first place."
+    mathematical_summary: The reply describes a proposal to recover strong CP violation by fixing a volume-dependent topological charge and appealing to a grand canonical ensemble.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:42Z"
+  - id: "Ai:2024cnp#CLAIM-82"
+    kind: claim
+    title: Objection to the ensemble analogy
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 350
+      line_end: 350
+      latex_label: null
+      snippet_sha256: 0ce93a89da38f3dceb3f6233a85debae5a8163e800890247862eec94c488ba33
+    latex_verbatim: "Finally, Ref.~\\cite{Bhattacharya:2025qsk} proposes to use a fixed, volume-dependent topological charge to recover strong $CP$ violation. While it appeals to the grand canonical statistical ensemble, no justification of this analogy is made. We recall here that a grand canonical ensemble is an open system that can exchange charge with a large reservoir, where the system and reservoir together respect charge conservation. It is left without explanation why we should identify the present system of Yang--Mills theory in four spacetime dimensions with an equilibrium ensemble, how one should interpret the exchange of topological charge given that common derivations lock it in by assuming vanishing physical boundary conditions on an either finite or infinite surface and what entity should fix the total charge of the reservoir and system in first place."
+    mathematical_summary: The authors question the equilibrium interpretation, how charge exchange is possible under the assumed boundary restrictions, and what fixes the combined charge.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-39"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:44Z"
+    notes: "See Ai:2024cnp#CLAIM-81."
+  - id: "Ai:2024cnp#CLAIM-83"
+    kind: claim
+    title: Classification of the transition functions
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 359
+      line_end: 362
+      latex_label: "eq:nuS"
+      snippet_sha256: 176bf8e143bc923e09ec50ca8d5ff6dc45131f2442d7a65f5389bc89371b08b0
+    latex_verbatim: |-
+      Further, $F$ is the field strength tensor associated with $A$ and ${\cal F}$ the one associated with ${\cal A}$. Since ${\rm SU}(2)\cong S^3$, the functions $t$ make up homotopy classes characterized by the winding number
+      \begin{align}\label{eq:nuS}
+      \nu(S)=\frac{1}{16\pi^2}\int_{\Omega^\prime}{\rm d}^4x\,{\rm tr}F\tilde F-\int_{S}{\rm d}^3 x\, n_\mu K_\mu[{\cal A}] =\int_{S}{\rm d}^3 x\, n_\mu K_\mu[A]-\int_{S}{\rm d}^3 x\, n_\mu K_\mu[{\cal A}]\in\mathbbm Z\,,
+      \end{align}
+    mathematical_summary: The authors describe homotopy classes of t characterized by the surface winding ν(S).
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-40"
+      - "Ai:2024cnp#ASSUMP-41"
+      - "Ai:2024cnp#ASSUMP-42"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:45Z"
+    notes: "The displayed winding is Ai:2024cnp#EQ-52."
+  - id: "Ai:2024cnp#CLAIM-84"
+    kind: claim
+    title: Surface term in the proposed action
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 363
+      line_end: 363
+      latex_label: null
+      snippet_sha256: 81e1d7c9f23ed23851c67294732a701c3cf9004c17d88c886e6e4fb1c99ad73f
+    latex_verbatim: "where $n_\\mu$ is a normal unit vector pointing outside of $S$ and $K_\\mu[A]$ (and accordingly $K_\\mu[{\\cal A}]$) can be defined as in Eq.~(87) of the main part of this document \\texttt{arXiv:2404.16026 [hep-ph]}. One may view $\\Omega'$ as a subvolume the observer lives in. To argue for strong $CP$ violation, Ref.~\\cite{Kobakhidze:2026ymc} contains the proposal to evaluate the path integral with an action without $\\theta$-term on $\\Omega^\\prime$ to which the phase ${\\rm i}\\theta \\nu(S)$ is added. "
+    mathematical_summary: The cited proposal treats Ω′ as the observer’s region and adds iθ ν(S) to an action without a θ term on Ω′.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-40"
+      - "Ai:2024cnp#ASSUMP-41"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:46Z"
+    notes: "See Ai:2024cnp#EQ-52."
+  - id: "Ai:2024cnp#CLAIM-85"
+    kind: claim
+    title: Volume representation of the exterior current flux
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 365
+      line_end: 365
+      latex_label: null
+      snippet_sha256: 9bfb96c76c78c010bc45feb9431672460e7d6360223f7d9fabcfd963a1907055
+    latex_verbatim: "However, $\\nu(S)$ is actually gauge dependent. One can see this from the first equality in Eq.~\\eqref{eq:nuS}, and the fact that while $ {\\rm tr}F\\tilde F$ is manifestly gauge invariant, $K_\\mu[{\\cal A}]$ is not. Gauge invariance would hold if the surface integral of  $K_\\mu[{\\cal A}]$ could be related to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$. As ${\\cal A}$ is in principle defined over $\\Omega\\setminus \\Omega'$, it is natural to consider a volume integral over the latter, but this would be related to a sum of two surface integrals, one over $S=\\partial\\Omega'$, present in Eq.~\\eqref{eq:nuS}, and one over $\\partial\\Omega$, which is missing in Eq.~\\eqref{eq:nuS}, thus precluding gauge invariance. Alternatively, if one were to assume that ${\\cal A}$ is also defined over $\\Omega'$, one could relate the surface integral of $K_\\mu[{\\cal A}]$  to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$ over $\\Omega'$. But if the mapping between ${\\cal A}$ and $A$ is defined over the whole of $\\Omega'$, then they are gauge equivalent over the whole volume and one would have ${\\rm tr} {\\cal F}\\tilde {\\cal F}={\\rm tr} {F}\\tilde { F}$ and consequently $\\nu(S)=0$. Note that $\\nu(S)$ neither corresponds to the gauge-independent winding numbers $(1/16\\pi^2)\\int_{\\Omega^\\prime}{\\rm d}^4 x F\\tilde F$ in the subvolume, or $(1/16\\pi^2)\\int_{\\Omega}{\\rm d}^4 x F\\tilde F$ in the full volume, or the corresponding integral over $\\Omega\\setminus\\Omega'$. The quantity $\\nu(S)$ does correspond to the winding over $\\Omega$ only if $\\int_{\\partial\\Omega}{\\rm d}^3 x\\, n_\\mu K_\\mu[{\\cal A}]=0$, i.e. if the topological flux vanishes at infinity, which is not a gauge-invariant condition."
+    mathematical_summary: "The reply says gauge invariance would follow if the surface integral of K_μ[𝒜] could be related to a volume integral of tr ℱ ℱ̃."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-44"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:47Z"
+  - id: "Ai:2024cnp#CLAIM-86"
+    kind: claim
+    title: Two boundaries of the exterior region
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 365
+      line_end: 365
+      latex_label: null
+      snippet_sha256: 9bfb96c76c78c010bc45feb9431672460e7d6360223f7d9fabcfd963a1907055
+    latex_verbatim: "However, $\\nu(S)$ is actually gauge dependent. One can see this from the first equality in Eq.~\\eqref{eq:nuS}, and the fact that while $ {\\rm tr}F\\tilde F$ is manifestly gauge invariant, $K_\\mu[{\\cal A}]$ is not. Gauge invariance would hold if the surface integral of  $K_\\mu[{\\cal A}]$ could be related to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$. As ${\\cal A}$ is in principle defined over $\\Omega\\setminus \\Omega'$, it is natural to consider a volume integral over the latter, but this would be related to a sum of two surface integrals, one over $S=\\partial\\Omega'$, present in Eq.~\\eqref{eq:nuS}, and one over $\\partial\\Omega$, which is missing in Eq.~\\eqref{eq:nuS}, thus precluding gauge invariance. Alternatively, if one were to assume that ${\\cal A}$ is also defined over $\\Omega'$, one could relate the surface integral of $K_\\mu[{\\cal A}]$  to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$ over $\\Omega'$. But if the mapping between ${\\cal A}$ and $A$ is defined over the whole of $\\Omega'$, then they are gauge equivalent over the whole volume and one would have ${\\rm tr} {\\cal F}\\tilde {\\cal F}={\\rm tr} {F}\\tilde { F}$ and consequently $\\nu(S)=0$. Note that $\\nu(S)$ neither corresponds to the gauge-independent winding numbers $(1/16\\pi^2)\\int_{\\Omega^\\prime}{\\rm d}^4 x F\\tilde F$ in the subvolume, or $(1/16\\pi^2)\\int_{\\Omega}{\\rm d}^4 x F\\tilde F$ in the full volume, or the corresponding integral over $\\Omega\\setminus\\Omega'$. The quantity $\\nu(S)$ does correspond to the winding over $\\Omega$ only if $\\int_{\\partial\\Omega}{\\rm d}^3 x\\, n_\\mu K_\\mu[{\\cal A}]=0$, i.e. if the topological flux vanishes at infinity, which is not a gauge-invariant condition."
+    mathematical_summary: The authors say a volume integral over the complement gives surface terms on S and ∂Ω, with the latter missing from ν(S).
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-40"
+      - "Ai:2024cnp#ASSUMP-41"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:48Z"
+    notes: "See Ai:2024cnp#EQ-52."
+  - id: "Ai:2024cnp#CLAIM-87"
+    kind: claim
+    title: Gauge dependence of the proposed winding
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 365
+      line_end: 365
+      latex_label: null
+      snippet_sha256: 9bfb96c76c78c010bc45feb9431672460e7d6360223f7d9fabcfd963a1907055
+    latex_verbatim: "However, $\\nu(S)$ is actually gauge dependent. One can see this from the first equality in Eq.~\\eqref{eq:nuS}, and the fact that while $ {\\rm tr}F\\tilde F$ is manifestly gauge invariant, $K_\\mu[{\\cal A}]$ is not. Gauge invariance would hold if the surface integral of  $K_\\mu[{\\cal A}]$ could be related to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$. As ${\\cal A}$ is in principle defined over $\\Omega\\setminus \\Omega'$, it is natural to consider a volume integral over the latter, but this would be related to a sum of two surface integrals, one over $S=\\partial\\Omega'$, present in Eq.~\\eqref{eq:nuS}, and one over $\\partial\\Omega$, which is missing in Eq.~\\eqref{eq:nuS}, thus precluding gauge invariance. Alternatively, if one were to assume that ${\\cal A}$ is also defined over $\\Omega'$, one could relate the surface integral of $K_\\mu[{\\cal A}]$  to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$ over $\\Omega'$. But if the mapping between ${\\cal A}$ and $A$ is defined over the whole of $\\Omega'$, then they are gauge equivalent over the whole volume and one would have ${\\rm tr} {\\cal F}\\tilde {\\cal F}={\\rm tr} {F}\\tilde { F}$ and consequently $\\nu(S)=0$. Note that $\\nu(S)$ neither corresponds to the gauge-independent winding numbers $(1/16\\pi^2)\\int_{\\Omega^\\prime}{\\rm d}^4 x F\\tilde F$ in the subvolume, or $(1/16\\pi^2)\\int_{\\Omega}{\\rm d}^4 x F\\tilde F$ in the full volume, or the corresponding integral over $\\Omega\\setminus\\Omega'$. The quantity $\\nu(S)$ does correspond to the winding over $\\Omega$ only if $\\int_{\\partial\\Omega}{\\rm d}^3 x\\, n_\\mu K_\\mu[{\\cal A}]=0$, i.e. if the topological flux vanishes at infinity, which is not a gauge-invariant condition."
+    mathematical_summary: The authors infer that ν(S) is gauge dependent, citing the exterior current and the missing outer surface term.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-41"
+      - "Ai:2024cnp#ASSUMP-44"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:49Z"
+    notes: "See Ai:2024cnp#CLAIM-85 and Ai:2024cnp#CLAIM-86."
+  - id: "Ai:2024cnp#CLAIM-88"
+    kind: claim
+    title: Gauge equivalence throughout the interior
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 365
+      line_end: 365
+      latex_label: null
+      snippet_sha256: 9bfb96c76c78c010bc45feb9431672460e7d6360223f7d9fabcfd963a1907055
+    latex_verbatim: "However, $\\nu(S)$ is actually gauge dependent. One can see this from the first equality in Eq.~\\eqref{eq:nuS}, and the fact that while $ {\\rm tr}F\\tilde F$ is manifestly gauge invariant, $K_\\mu[{\\cal A}]$ is not. Gauge invariance would hold if the surface integral of  $K_\\mu[{\\cal A}]$ could be related to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$. As ${\\cal A}$ is in principle defined over $\\Omega\\setminus \\Omega'$, it is natural to consider a volume integral over the latter, but this would be related to a sum of two surface integrals, one over $S=\\partial\\Omega'$, present in Eq.~\\eqref{eq:nuS}, and one over $\\partial\\Omega$, which is missing in Eq.~\\eqref{eq:nuS}, thus precluding gauge invariance. Alternatively, if one were to assume that ${\\cal A}$ is also defined over $\\Omega'$, one could relate the surface integral of $K_\\mu[{\\cal A}]$  to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$ over $\\Omega'$. But if the mapping between ${\\cal A}$ and $A$ is defined over the whole of $\\Omega'$, then they are gauge equivalent over the whole volume and one would have ${\\rm tr} {\\cal F}\\tilde {\\cal F}={\\rm tr} {F}\\tilde { F}$ and consequently $\\nu(S)=0$. Note that $\\nu(S)$ neither corresponds to the gauge-independent winding numbers $(1/16\\pi^2)\\int_{\\Omega^\\prime}{\\rm d}^4 x F\\tilde F$ in the subvolume, or $(1/16\\pi^2)\\int_{\\Omega}{\\rm d}^4 x F\\tilde F$ in the full volume, or the corresponding integral over $\\Omega\\setminus\\Omega'$. The quantity $\\nu(S)$ does correspond to the winding over $\\Omega$ only if $\\int_{\\partial\\Omega}{\\rm d}^3 x\\, n_\\mu K_\\mu[{\\cal A}]=0$, i.e. if the topological flux vanishes at infinity, which is not a gauge-invariant condition."
+    mathematical_summary: Under extension of the mapping, the paper identifies the potentials as gauge equivalent throughout Ω′ and writes tr ℱ ℱ̃ = tr F F̃.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-27"
+      - "Ai:2024cnp#LIMIT-28"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:50Z"
+  - id: "Ai:2024cnp#CLAIM-89"
+    kind: claim
+    title: Winding for an extended transformation
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 365
+      line_end: 365
+      latex_label: null
+      snippet_sha256: 9bfb96c76c78c010bc45feb9431672460e7d6360223f7d9fabcfd963a1907055
+    latex_verbatim: "However, $\\nu(S)$ is actually gauge dependent. One can see this from the first equality in Eq.~\\eqref{eq:nuS}, and the fact that while $ {\\rm tr}F\\tilde F$ is manifestly gauge invariant, $K_\\mu[{\\cal A}]$ is not. Gauge invariance would hold if the surface integral of  $K_\\mu[{\\cal A}]$ could be related to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$. As ${\\cal A}$ is in principle defined over $\\Omega\\setminus \\Omega'$, it is natural to consider a volume integral over the latter, but this would be related to a sum of two surface integrals, one over $S=\\partial\\Omega'$, present in Eq.~\\eqref{eq:nuS}, and one over $\\partial\\Omega$, which is missing in Eq.~\\eqref{eq:nuS}, thus precluding gauge invariance. Alternatively, if one were to assume that ${\\cal A}$ is also defined over $\\Omega'$, one could relate the surface integral of $K_\\mu[{\\cal A}]$  to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$ over $\\Omega'$. But if the mapping between ${\\cal A}$ and $A$ is defined over the whole of $\\Omega'$, then they are gauge equivalent over the whole volume and one would have ${\\rm tr} {\\cal F}\\tilde {\\cal F}={\\rm tr} {F}\\tilde { F}$ and consequently $\\nu(S)=0$. Note that $\\nu(S)$ neither corresponds to the gauge-independent winding numbers $(1/16\\pi^2)\\int_{\\Omega^\\prime}{\\rm d}^4 x F\\tilde F$ in the subvolume, or $(1/16\\pi^2)\\int_{\\Omega}{\\rm d}^4 x F\\tilde F$ in the full volume, or the corresponding integral over $\\Omega\\setminus\\Omega'$. The quantity $\\nu(S)$ does correspond to the winding over $\\Omega$ only if $\\int_{\\partial\\Omega}{\\rm d}^3 x\\, n_\\mu K_\\mu[{\\cal A}]=0$, i.e. if the topological flux vanishes at infinity, which is not a gauge-invariant condition."
+    mathematical_summary: With equal interior densities the authors conclude ν(S) = 0.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-27"
+      - "Ai:2024cnp#LIMIT-28"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:51Z"
+    notes: "See Ai:2024cnp#CLAIM-88 and Ai:2024cnp#EQ-52."
+  - id: "Ai:2024cnp#CLAIM-90"
+    kind: claim
+    title: Comparison with integrated charges
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 365
+      line_end: 365
+      latex_label: null
+      snippet_sha256: 9bfb96c76c78c010bc45feb9431672460e7d6360223f7d9fabcfd963a1907055
+    latex_verbatim: "However, $\\nu(S)$ is actually gauge dependent. One can see this from the first equality in Eq.~\\eqref{eq:nuS}, and the fact that while $ {\\rm tr}F\\tilde F$ is manifestly gauge invariant, $K_\\mu[{\\cal A}]$ is not. Gauge invariance would hold if the surface integral of  $K_\\mu[{\\cal A}]$ could be related to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$. As ${\\cal A}$ is in principle defined over $\\Omega\\setminus \\Omega'$, it is natural to consider a volume integral over the latter, but this would be related to a sum of two surface integrals, one over $S=\\partial\\Omega'$, present in Eq.~\\eqref{eq:nuS}, and one over $\\partial\\Omega$, which is missing in Eq.~\\eqref{eq:nuS}, thus precluding gauge invariance. Alternatively, if one were to assume that ${\\cal A}$ is also defined over $\\Omega'$, one could relate the surface integral of $K_\\mu[{\\cal A}]$  to a volume integral of ${\\rm tr} {\\cal F}\\tilde {\\cal F}$ over $\\Omega'$. But if the mapping between ${\\cal A}$ and $A$ is defined over the whole of $\\Omega'$, then they are gauge equivalent over the whole volume and one would have ${\\rm tr} {\\cal F}\\tilde {\\cal F}={\\rm tr} {F}\\tilde { F}$ and consequently $\\nu(S)=0$. Note that $\\nu(S)$ neither corresponds to the gauge-independent winding numbers $(1/16\\pi^2)\\int_{\\Omega^\\prime}{\\rm d}^4 x F\\tilde F$ in the subvolume, or $(1/16\\pi^2)\\int_{\\Omega}{\\rm d}^4 x F\\tilde F$ in the full volume, or the corresponding integral over $\\Omega\\setminus\\Omega'$. The quantity $\\nu(S)$ does correspond to the winding over $\\Omega$ only if $\\int_{\\partial\\Omega}{\\rm d}^3 x\\, n_\\mu K_\\mu[{\\cal A}]=0$, i.e. if the topological flux vanishes at infinity, which is not a gauge-invariant condition."
+    mathematical_summary: The reply distinguishes ν(S) from the gauge-independent windings of Ω′, Ω and the exterior. It singles out vanishing flux at infinity as necessary for agreement with the full-volume winding.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-40"
+      - "Ai:2024cnp#ASSUMP-41"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-29"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:52Z"
+    notes: "See Ai:2024cnp#CLAIM-86."
+  - id: "Ai:2024cnp#CLAIM-91"
+    kind: claim
+    title: Origin of the phase in the proposal
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 367
+      line_end: 367
+      latex_label: null
+      snippet_sha256: 0ca909f3770ae77496e31e4d25fe9448d1f9cbb7880692487993790b00959675
+    latex_verbatim: "Since there is no derivation of the path integral in Ref.~\\cite{Kobakhidze:2026ymc}, it remains unclear how the gauge-dependent term ${\\rm i}\\theta \\nu(S)$  appears in the action. As it stands, the argument from Ref.~\\cite{Kobakhidze:2026ymc} therefore does not indicate the presence of $CP$ violation."
+    mathematical_summary: The authors report no path integral derivation in the cited proposal and question how the gauge-dependent iθ ν(S) term enters the action.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:53Z"
+    notes: "See Ai:2024cnp#CLAIM-84 and Ai:2024cnp#CLAIM-87."
+  - id: "Ai:2024cnp#CLAIM-92"
+    kind: claim
+    title: Conclusion on the surface proposal
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: reply_to_recents.tex
+      line_start: 367
+      line_end: 367
+      latex_label: null
+      snippet_sha256: 0ca909f3770ae77496e31e4d25fe9448d1f9cbb7880692487993790b00959675
+    latex_verbatim: "Since there is no derivation of the path integral in Ref.~\\cite{Kobakhidze:2026ymc}, it remains unclear how the gauge-dependent term ${\\rm i}\\theta \\nu(S)$  appears in the action. As it stands, the argument from Ref.~\\cite{Kobakhidze:2026ymc} therefore does not indicate the presence of $CP$ violation."
+    mathematical_summary: The reply concludes that the proposed argument as given does not indicate CP violation.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T19:22:55Z"
+    notes: "See Ai:2024cnp#CLAIM-91."
