@@ -247,7 +247,8 @@ section ChiralBlocks
 
 variable {a b : ℕ}
 
-/-- Anti-Hermitian chiral block operator `sA • A + sm • m • exp(i α G)` on `Fin a ⊕ Fin b`,
+/-- Chiral block operator `sA • A + sm • m • exp(i α G)` with anti-Hermitian off-diagonal part
+on `Fin a ⊕ Fin b`,
 with grading `G = T001_109.grading a b = diag(-I_a, +I_b)` and index `ν = (b : ℤ) - a`.
 When `sA = sm = 1`, this coincides identically with `T001_109.block W (mass m α)`. -/
 def chiralBlock (W : Matrix (Fin a) (Fin b) ℂ) (sA sm : ℤˣ) (m α : ℝ) :
@@ -337,7 +338,7 @@ theorem chiralBlock_det_polar (W : Matrix (Fin a) (Fin b) ℂ) (sA sm : ℤˣ)
     rw [hpow]
     ring
 
-/-- **Universal invertibility of anti-Hermitian `chiralBlock`** for all `m ≠ 0`, `α : ℝ`, `sA, sm : ℤˣ`. -/
+/-- For nonzero mass, the determinant of `chiralBlock` is nonzero for every angle and sign choice. -/
 theorem chiralBlock_det_ne_zero (W : Matrix (Fin a) (Fin b) ℂ) (sA sm : ℤˣ)
     {m : ℝ} (hm : m ≠ 0) (α : ℝ) :
     (chiralBlock W sA sm m α).det ≠ 0 := by
@@ -2869,17 +2870,22 @@ def signedSectorCorr (σ : ℤˣ) (g5 : R) (h S y V : ℂ) (m α θ : ℝ) (d : 
 def signedTruncZ (σ : ℤˣ) (N : ℕ) (y V : ℂ) (α θ : ℝ) : ℂ :=
   ∑ d ∈ Finset.Icc (-(N : ℤ)) (N : ℤ), signedSectorZ σ y V α θ d
 
-/-- Signed cutoff-normalized correlator (uses Lean totalized division `0⁻¹ = 0` if `signedTruncZ = 0`;
-every convergence theorem below proves `signedTruncZ ≠ 0` eventually). -/
+/-- Signed cutoff-normalized correlator. If `signedTruncZ = 0`, totalized inversion gives zero.
+At a regular cutoff, `volumeFirst_regularLimit_indep_sign` gives eventual nonvanishing
+on the Euclidean and tilted rays. -/
 def signedNormCorr (σ : ℤˣ) (g5 : R) (N : ℕ) (h S y V : ℂ) (m α θ : ℝ) : R :=
   (signedTruncZ σ N y V α θ)⁻¹ •
     ∑ d ∈ Finset.Icc (-(N : ℤ)) (N : ℤ), signedSectorCorr σ g5 h S y V m α θ d
 
-/-- Exact volume-first limit of `signedNormCorr` at cutoff `N`. -/
+/-- Volume-first expression at cutoff `N`, obtained from `T001_102.volumeLimit`
+by shifting the angle by `signShift (-σ)`. -/
 def signedVolumeLimit (σ : ℤˣ) (g5 : R) (h S y : ℂ) (m α θ : ℝ) (N : ℕ) : R :=
   T001_102.volumeLimit g5 h S y m α (θ + signShift (-σ)) N
 
-/-- Exact sum-first value of the signed correlator: `S + σ * (h y / m) * exp(i θ γ⁵)`. -/
+/-- The signed sum-first value is `S • 1 + (signC σ * (h / m * y)) • chiralPhase g5 (-θ)`.
+For arbitrary `g5`, the phase is `exp(-iθ) • projL g5 + exp(iθ) • projR g5`.
+For a complex matrix with `g5 * g5 = 1`, this phase equals the matrix exponential
+`exp(iθ g5)`. -/
 def signedSumFirstValue (σ : ℤˣ) (g5 : R) (h S y : ℂ) (m θ : ℝ) : R :=
   T001_102.sumFirstValue g5 h S y m (θ + signShift (-σ))
 
@@ -2935,13 +2941,16 @@ theorem hasSum_signedSectorCorr [TopologicalSpace R] [ContinuousAdd R] [Continuo
   simp_rw [signedCorrTerm_eq_T001_102, signedSectorCorr_eq_T001_102]
   exact T001_102.hasSum_sectorCorr g5 h S y hV hm α (θ + signShift (-σ)) d
 
-/-- **Volume-first regular limit is INVARIANT under `σ : ℤˣ` (`Ai:2020ptm#EQ-02`):**
-for BOTH Euclidean (`y = κ > 0`) and Minkowski (`y = i κ`, `V = x e^{-iε}`, `0 < ε < π`) volume
-limits, at every regular cutoff `dirichletSum N (signedTwist σ α θ) ≠ 0`, `signedNormCorr` has
-eventually nonzero denominator and converges to the exact `σ`-independent and `θ`-independent
-`T001_102.regularLimit g5 h S y m α = S + (h y / m) e^{-i α γ⁵}` (at `m = 0`, `h / 0 = 0` via
-Lean totalized division on both sides; double-sum identification via `hasSum_signedSectorCorr`
-requires `m ≠ 0`). -/
+/-- At fixed cutoff `N` with `dirichletSum N (signedTwist σ α θ) ≠ 0`, the denominator is
+eventually nonzero and the normalized correlator tends to `regularLimit g5 h S y m α`.
+This holds on the Euclidean ray `y = κ > 0` and the tilted ray `y = iκ`,
+`V = x exp(-iε)` with `κ > 0` and `0 < ε < π` as `x → ∞` (`Ai:2020ptm#EQ-02`).
+
+The limit is `S • 1 + (h / m * y) • chiralPhase g5 α`, independent of `σ` and `θ`.
+For arbitrary `g5`, the phase is `exp(iα) • projL g5 + exp(-iα) • projR g5`.
+For a complex matrix with `g5 * g5 = 1`, this phase equals `exp(-iα g5)`.
+At `m = 0` totalized division gives the limit `S • 1`. The sector series identification
+in `hasSum_signedSectorCorr` requires `V ≠ 0` and `m ≠ 0`. -/
 theorem volumeFirst_regularLimit_indep_sign [TopologicalSpace R] [ContinuousAdd R]
     [ContinuousSMul ℂ R] (σ : ℤˣ) (g5 : R) (N : ℕ) (h S : ℂ) (m α θ : ℝ)
     (hreg : T001_97.dirichletSum N (signedTwist σ α θ) ≠ 0) :
@@ -3118,9 +3127,8 @@ theorem fixed_sector_neighbor_ratio_tendsto {κ : ℝ} (hκ : 0 < κ) (σ : ℤ�
 1. When both local (`j`) and exterior (`d - j`) weights carry the same multiplicative determinant
    sign `σ`, the factor combines into `σ^d` outside the convolution (Case I, termwise algebraic
    identity: `(σ^j * u0 j) * (σ^(d - j) * g (d - j)) = σ^d * (u0 j * g (d - j))`).
-2. By contrast, when local sector weights carry `σ^j` without a compensating exterior factor
-   (Case II), the regular ratio splits into even and odd parities
-   `(U_even + σ U_odd) / (V_even + σ V_odd)`, whose difference between `σ = +1` and `σ = -1` is
+2. Given the even and odd numerator and denominator coefficients (Case II), the difference
+   between `(U_even + σ U_odd) / (V_even + σ V_odd)` at `σ = +1` and at `σ = -1` is
    `2 * (U_odd * V_even - U_even * V_odd) / (V_even^2 - V_odd^2)` (given `V_even + V_odd ≠ 0`
    and `V_even - V_odd ≠ 0`). -/
 theorem local_phase_caseI_vs_caseII (σ : ℤˣ) (d : ℤ) (u0 : ℤ → ℂ) (g : ℤ → ℂ)

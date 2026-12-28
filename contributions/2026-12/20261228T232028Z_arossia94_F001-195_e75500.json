@@ -1,0 +1,34 @@
+{
+  "id": "20261228T232028Z_arossia94_F001-195_e75500",
+  "task_id": "F001-195",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Corrected the phase weights in the signed sum-first and regular volume-first correlator docstrings for arbitrary g5. The matrix exponential interpretation assumes g5 * g5 = 1. The regular-limit docstring also gives the ray and cutoff hypotheses and the zero-mass value. Five related docstrings now identify the anti-Hermitian part of the block, the scope of cutoff nonvanishing, the shifted volume-first expression and the hypotheses of the parity-ratio identity.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_195.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 114,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 990,
+  "created_at": "2026-12-28T23:20:28Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "36d4171818b8939d698c568584fb0cc9cc3556c2d6436d2814d431d28b737b66",
+    "report_sha256": "aa3fa608c06693de439df0ce5b15ac65c4e9102c0809cd9783145b4e29ba1da8",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-28T23:19:24Z"
+  }
+}
