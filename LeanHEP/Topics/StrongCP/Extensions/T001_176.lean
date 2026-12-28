@@ -1293,8 +1293,8 @@ def rotProj (D : DiracMatrices) (v mI : ℝ) (p : Fin 4 → ℝ) (sgn : ℂ) :
 /-- Complete spectral decomposition of `rotSymbol D v mR mI p` whenever `Δ_ϑ(p) ≠ 0`, and of
 `rotInv D v mR mI p` when additionally `Q_ϑ(p) ≠ 0` (for `ϑ ∈ (0, π / 2]`, `Δ_ϑ(p) ≠ 0` holds
 for every `(p, m_I) ≠ (0, 0)`, while at `(p, m_I) = (0, 0)` the symbol is scalar `-m_R I_4`).
-For `0 < ϑ ≤ π / 2` and real momenta and masses, all four Jordan blocks have size one.
-This includes the scalar case, where the projector formula has a zero discriminant. -/
+The eigenbasis across the full positive-angle interval is given by
+`rotSymbol_eigenbasis_of_pos_angle` below. -/
 theorem rotSymbol_spectral_projectors (D : DiracMatrices) (v mR mI : ℝ) (p : Fin 4 → ℝ)
     (hΔ : rotDisc v mI p ≠ 0) :
     let Ppos := rotProj D v mI p 1
@@ -1386,6 +1386,54 @@ theorem rotSymbol_spectral_projectors (D : DiracMatrices) (v mR mI : ℝ) (p : F
     _ = (rotInv D v mR mI p * rotSymbol D v mR mI p) * (ξpos⁻¹ • Ppos + ξneg⁻¹ • Pneg) := by
           rw [Matrix.mul_assoc]
     _ = ξpos⁻¹ • Ppos + ξneg⁻¹ • Pneg := by rw [hinv, Matrix.one_mul]
+
+/-- The images of complementary spectral projectors span the vector space, even
+when the projectors are oblique. Select a basis from their eigenvectors. -/
+theorem eigenbasis_of_projectors
+    {L P Q : Matrix (Fin 4) (Fin 4) ℂ} {α β : ℂ}
+    (hsum : P + Q = 1) (hP : L * P = α • P) (hQ : L * Q = β • Q) :
+    ∃ b : Module.Basis (Fin 4) ℂ (Fin 4 → ℂ), ∀ i, ∃ ξ : ℂ, L *ᵥ b i = ξ • b i := by
+  classical
+  let E : Set (Fin 4 → ℂ) := {u | ∃ ξ : ℂ, L *ᵥ u = ξ • u}
+  have hspan : Submodule.span ℂ E = ⊤ := by
+    refine top_unique fun u _ => ?_
+    have hsplit : P *ᵥ u + Q *ᵥ u = u := by
+      rw [← Matrix.add_mulVec, hsum, Matrix.one_mulVec]
+    rw [← hsplit]
+    apply Submodule.add_mem
+    · exact Submodule.subset_span (show P *ᵥ u ∈ E from
+        ⟨α, by rw [Matrix.mulVec_mulVec, hP, Matrix.smul_mulVec]⟩)
+    · exact Submodule.subset_span (show Q *ᵥ u ∈ E from
+        ⟨β, by rw [Matrix.mulVec_mulVec, hQ, Matrix.smul_mulVec]⟩)
+  obtain ⟨s, hs, hsp, hli⟩ := exists_linearIndependent ℂ E
+  rw [hspan] at hsp
+  let b : Module.Basis s ℂ (Fin 4 → ℂ) := Module.Basis.mk hli
+    (by rw [← hsp, Subtype.range_coe_subtype, Set.ofPred_mem_eq])
+  let e := b.indexEquiv (Pi.basisFun ℂ (Fin 4))
+  refine ⟨b.reindex e, fun i => ?_⟩
+  rw [Module.Basis.reindex_apply, show b (e.symm i) = (e.symm i).val from
+    Module.Basis.mk_apply _ _ _]
+  exact hs (e.symm i).property
+
+/-- For real momentum and masses and `0 < v ≤ π / 2`, the free rotated symbol
+has a complex basis of four eigenvectors. At zero discriminant the symbol is
+scalar and the coordinate basis suffices.
+`Ai:2020ptm#EQ-26`, `CPlimits.tex` L812–835. -/
+theorem rotSymbol_eigenbasis_of_pos_angle (D : DiracMatrices) (v mR mI : ℝ)
+    (hv0 : 0 < v) (hv1 : v ≤ Real.pi / 2) (p : Fin 4 → ℝ) :
+    ∃ b : Module.Basis (Fin 4) ℂ (Fin 4 → ℂ), ∀ i, ∃ ξ : ℂ,
+      rotSymbol D v mR mI p *ᵥ b i = ξ • b i := by
+  by_cases hΔ : rotDisc v mI p = 0
+  · obtain ⟨rfl, rfl⟩ := (rotDisc_eq_zero_iff_of_pos_angle v mI hv0 hv1 p).mp hΔ
+    refine ⟨Pi.basisFun ℂ (Fin 4), fun i => ⟨-(mR : ℂ), ?_⟩⟩
+    have hscalar : rotSymbol D v mR 0 0 = -(mR : ℂ) • (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+      simp [rotSymbol, rotB, rotSlash]
+    rw [hscalar, Matrix.smul_mulVec, Matrix.one_mulVec]
+  · obtain ⟨hsum, hpp, hqq, hpq, hqp, hL, _⟩ := rotSymbol_spectral_projectors D v mR mI p hΔ
+    refine eigenbasis_of_projectors (α := -(mR : ℂ) + T001_95.csqrt (rotDisc v mI p))
+      (β := -(mR : ℂ) - T001_95.csqrt (rotDisc v mI p)) hsum ?_ ?_
+    · rw [hL, add_mul, smul_mul_assoc, smul_mul_assoc, hpp, hqp, smul_zero, add_zero]
+    · rw [hL, add_mul, smul_mul_assoc, smul_mul_assoc, hpq, hqq, smul_zero, zero_add]
 
 /-- Helper: Hilbert-Schmidt / Frobenius inner product bound proving `rotB D 0 mI p ≠ 0`
 whenever `p ≠ 0` or `mI ≠ 0`. -/
@@ -4127,6 +4175,21 @@ def provenance_EQ26 : LeanHEP.ProvenanceRecord where
   assumptions := []
   validityLimits := []
   signedBy := { github := "Jorge-Alda", model := "gemini-4-neon", reasoningEffort := .high }
+
+def provenance_eigenbasis_EQ26 : LeanHEP.ProvenanceRecord where
+  registryId := "Ai:2020ptm#EQ-26"
+  leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_176.rotSymbol_eigenbasis_of_pos_angle"
+  kind := .equation
+  source :=
+    { inspireKey := "Ai:2020ptm"
+      arxivEprint := "2001.07152v5"
+      file := "CPlimits.tex"
+      lineStart := 812
+      lineEnd := 835
+      latexLabel := some "eq:Diraccont" }
+  assumptions := []
+  validityLimits := []
+  signedBy := { github := "arossia94", model := "gpt-6.2-astra", reasoningEffort := .ultra }
 
 def provenance_EQ36 : LeanHEP.ProvenanceRecord where
   registryId := "Ai:2020ptm#EQ-36"

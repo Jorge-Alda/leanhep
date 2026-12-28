@@ -1,0 +1,34 @@
+{
+  "id": "20261228T013643Z_arossia94_F001-176_9c4350",
+  "task_id": "F001-176",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For real momentum and masses and 0 < v ≤ π/2, the free rotated Dirac symbol has a complex basis of four eigenvectors. Thus all four Jordan blocks have size one, including at zero momentum and zero imaginary mass, where the symbol is scalar. Linked the eigenbasis theorem to Ai:2020ptm#EQ-26.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_176.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 111,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 917,
+  "created_at": "2026-12-28T01:36:43Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "43ce8276d020bc2c2179523fc428ecfcd8387ca3fa53a06ee19e484262b5597c",
+    "report_sha256": "6aa73451d9e7f7e4c2727fc7505586a39b16f42657f898b59a1b03e3a2190252",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2026-12-28T01:11:11Z"
+  }
+}
