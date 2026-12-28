@@ -2745,3 +2745,1530 @@ items:
       reasoning_effort: max
     recorded_at: "2026-12-14T18:39:22Z"
     notes: "The projector is Ai:2024cnp#EQ-18. The action is the displayed line 149. Line 148 is commented out. The infinite-time trace is the stated prescription, with no assertion here of convergence or of the normalization constant. T001-113 expands the finite trace for equivariant S. A step x to y with label g contributes S(y,gx)/(card K · χ(g)). With periodic endpoints and N > 0, N projections give the same trace as one. At N = 0 the ambient trace is card X. On graph links the vertex labels act as temporal links. The kernel factor is invariant under independent changes h,k at successive slices with g ↦ k g h⁻¹. For a one-dimensional character and periodic changes of frame (h_N = h_0), the extra factors telescope around a closed path. The full trace at positive N splits into the selected distinct character traces and a residual trace. With all one-dimensional characters selected, no nonzero vector in the residual range transforms by a character. For irreducible characters c_i of dimensions d_i, the regular-character identity Σ d_i c_i(g⁻¹) = |K| 1_{g=1} is an explicit hypothesis of the dimension-weighted formula. The i-th contribution is d_i/|K| times the sum over g of c_i(g⁻¹) tr(U(g) S^N). This includes higher-dimensional representations. No momentum integration or time limit is taken. T001-123 assumes finite groups and a kernel S commuting with the action. Slice transformations h₀,…,h_N multiply the weight of a labelled path, with its endpoints moved accordingly, by χ(h₀)χ(h_N)⁻¹. Closed-path weights are therefore invariant for every χ when h_N = h₀. If h_N and h₀ move the base point to different configurations, a nonzero closed weight becomes zero at the base point moved by h₀, even for χ = 1. For N ≥ 1 and a path of nonzero weight, invariance under all slice transformations holds only for χ = 1. For an idempotent P commuting with S, tr((PS)^N) = tr(P S^N) for N ≥ 1, and tr(S^N) = tr(P S^N) + tr((1−P)S^N). At N = 0 the first trace is the dimension and the second is tr P. For N ≥ 1, tr(S^N) is the sum of tr((P_χ S)^N) over all one-dimensional characters plus the trace of S^N on the remainder, without assuming the regular-character expansion. T001-136 studies tr(P S^N)/tr(S^N) as N → ∞ for Hermitian S ≠ 0 and Hermitian P on a finite set, with x/0 = 0. Let ρ be the largest eigenvalue modulus. At even N the ratio tends to q, the sum of ⟨u,Pu⟩ over the chosen eigenvectors u with eigenvalue ±ρ divided by their number. For r > 0 let δ_r be the multiplicity of r minus that of −r, and π_r the same difference with weights ⟨u,Pu⟩. If some δ_r is nonzero and r₁ is the largest such r, the ratio over all N converges exactly when π_r = q δ_r for every r ≥ r₁, and the limit is q. If every δ_r is zero the odd traces of S^N vanish, and the ratio converges exactly when q = 0. For nonzero positive semidefinite S it always converges to q. If P is the average over a finite permutation group on a nonempty finite set, S is real symmetric and invariant, and some power S^k with k ≥ 1 has only positive entries, the limit is 1. On a finite graph this applies both to the average over all vertex transformations and to the average over those equal to the identity on B, so the two ratios have the same limit even when the averages differ. For any entrywise nonnegative real S and any N the averaged trace is at least tr(S^N) divided by the group order. Entrywise nonnegative S does not suffice for the limit 1, since a commuting projection on three points gives 2/3 at even N and 2 at odd N. A kernel with entries of both signs and eigenvalues 2 and 0 gives averaged trace zero for all N ≥ 1. No momentum integration or continuum time limit is taken. T001-144 extends the finite-dimensional trace-ratio analysis in three directions. First, for Hermitian H on a nonempty finite set X and Wick-rotated evolution U_ε = exp((−ε − i) dt H) with dt > 0, ε > 0 and arbitrary matrix P, tr(U_ε^N) is eventually nonzero and tr(P U_ε^N)/tr(U_ε^N) converges to the average of ⟨u_i, P u_i⟩ over the minimal-eigenvalue subspace of H, though tr(U_ε^1) can still vanish for small N (witnessed on Fin 3 with H = diag(0,1,1), dt = π, ε = log 2 / π). At ε = 0 (unitary evolution), genuine convergence (requiring eventual nonvanishing of tr(U^N)) to L holds iff tr(U^N) ≠ 0 eventually, L = tr(P)/|X|, and every distinct phase eigenspace of U has P-fraction L; if all phases coincide it converges to tr(P)/|X|, while 2×2 and 3×3 commuting diagonal witnesses exhibit oscillation with vanishing and everywhere-nonzero traces respectively (and totalized tr(1·U^N)/tr(U^N) fails to converge for diag(1,−1)). Second, for nonzero Hermitian S, tr(S^N) is eventually nonzero iff some positive modulus r has unequal multiplicities of +r and −r; requiring eventual nonvanishing removes the spectrally symmetric totalized-division branch of T001-136 (witnessed on Fin 4 by S = diag(2,−2,1,−1) and P = diag(0,0,1,0), where totalized ratios tend to 0 despite odd traces 0 and odd numerators 1). When Hermitian S has a unique maximal-modulus eigenvalue of modulus ρ > 0 and all others have modulus ≤ ρ₂ with 0 ≤ ρ₂, tr(S^N) ≠ 0 whenever (|X|−1)(ρ₂/ρ)^N < 1, with explicit finite-N error bounds ‖traceRatio P S N − ⟨u_{i₀}, P u_{i₀}⟩‖ ≤ ((|X|−1)(ρ₂/ρ)^N)/(1 − (|X|−1)(ρ₂/ρ)^N) for any Hermitian idempotent P and ‖traceRatio P₂ S N − traceRatio P₁ S N‖ ≤ (tr(P₂ − P₁).re · (ρ₂/ρ)^N)/(1 − (|X|−1)(ρ₂/ρ)^N) for nested Hermitian idempotents P₁ ≤ P₂ (P₁P₂ = P₁ = P₂P₁) both fixing the top eigenvector; for real symmetric equivariant T (on nonempty finite X for the permutation case) with T^k > 0 (k ≥ 1) this strengthens the T001-136 permutation and finite-graph limits with eventual denominator nonvanishing and an explicit exponential rate between interiorProj and fullProj. Third, if Hermitian S commutes with a unitary representation U of a finite group K and has a simple unique maximal-modulus eigenvalue of positive modulus ρ > 0, its eigenvector transforms by a 1D character χ₀ and tr(proj U χ · S^N)/tr(S^N) genuinely converges to 1 for χ = χ₀ and 0 for χ ≠ χ₀; on a nonempty finite set X, for permutation-invariant real symmetric T with T^k > 0 (k ≥ 1) we have χ₀ = 1, whereas a 1×1 unitary sign representation of ℤ/2 with T = 1 > 0 gives genuine limit 0 at χ = 1 and 1 at the sign character. T001-170 treats positive powers of equivariant finite-rank transfer on the link Hilbert space. One normalized Haar integral per time slice gives the trace with the projector. A finite supporting frame yields the projected-to-total trace ratio. For a positive semidefinite compression with positive largest eigenvalue the limit is the average projector weight on the entire top eigenspace. The Hermitian criterion for a real limit includes odd-power cancellations. Balanced signs at every magnitude preclude a genuine limit. For finite Wick evolution with positive step and damping the lowest-energy average survives. Without damping one needs eventual nonzero traces and equal fractions on all distinct phase spaces. No continuum integral or general trace-class limit is inferred."
+  - id: "Ai:2024cnp#ASSUMP-10"
+    kind: assumption
+    title: Infinite Euclidean starting volume
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 211
+      line_end: 211
+      latex_label: null
+      snippet_sha256: 8f0bbe618e55a5da897cfdb7f70c47b037b4d5dca51856569e8cdc39b2653262
+    latex_verbatim: "As a defining point of the quantum field theory, one may take the partition function~(\\ref{partition:function}). Such a partition function based on an infinite Euclidean volume is a common starting point for a wide range of calculations. Here, we go for variations with respect to the sources $\\eta(x)$ and $\\bar\\eta(x)$ that yield Euclidean correlation functions for the quarks. "
+    mathematical_summary: The authors take the partition function on infinite Euclidean spacetime as a possible definition of the theory.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:38Z"
+  - id: "Ai:2024cnp#LIMIT-09"
+    kind: validity_limit
+    title: Stationary background and choice of space
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 216
+      line_end: 216
+      latex_label: null
+      snippet_sha256: 9929aec57074aec8236d952f3f85370acaed58a0a2d53a3e03382eeef6cd7b01
+    latex_verbatim: "Imaginary time arises from the analytic continuation of real time. The corresponding Wick rotation is straightforward for any spacetime that is stationary in real time. Note that taking the spacetime volume $\\Omega$ to infinity comes as a consequence of the limit of infinite Euclidean time. The spatial geometry is not the decisive reason for this even though we take here unbounded Cartesian space $\\mathbbm R^3$, for definiteness. The reason for taking time to infinity is as follows: By Wick rotation, the correlations derived from $Z$ for infinite imaginary time correspond to the analytically continued expectation values for the state of the lowest energy that is accessible given the conservation laws. This remains true also for clockwise rotations of the real time axis by an angle $0<\\vartheta\\leq \\pi/2$ in the complex plane provided the infinite time limit is applied prior to taking $\\vartheta$ to zero. (Do not confuse $\\vartheta$ here with the angle $\\theta$ as the coefficient of the topological term.) That is, for given initial and final states $|i,f\\rangle$ (which here may be taken as the usual linear combinations of field eigenstates of integer Chern--Simons number to comply with gauge invariance under large gauge transformations, i.e. the so-called $\\theta$-vacua) the path integral corresponds to"
+    mathematical_summary: The text treats Wick rotation as straightforward in a stationary real-time spacetime. It chooses unbounded Cartesian ℝ³ for definiteness.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:38Z"
+  - id: "Ai:2024cnp#LIMIT-10"
+    kind: validity_limit
+    title: Order of the time and rotation limits
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 216
+      line_end: 216
+      latex_label: null
+      snippet_sha256: 9929aec57074aec8236d952f3f85370acaed58a0a2d53a3e03382eeef6cd7b01
+    latex_verbatim: "Imaginary time arises from the analytic continuation of real time. The corresponding Wick rotation is straightforward for any spacetime that is stationary in real time. Note that taking the spacetime volume $\\Omega$ to infinity comes as a consequence of the limit of infinite Euclidean time. The spatial geometry is not the decisive reason for this even though we take here unbounded Cartesian space $\\mathbbm R^3$, for definiteness. The reason for taking time to infinity is as follows: By Wick rotation, the correlations derived from $Z$ for infinite imaginary time correspond to the analytically continued expectation values for the state of the lowest energy that is accessible given the conservation laws. This remains true also for clockwise rotations of the real time axis by an angle $0<\\vartheta\\leq \\pi/2$ in the complex plane provided the infinite time limit is applied prior to taking $\\vartheta$ to zero. (Do not confuse $\\vartheta$ here with the angle $\\theta$ as the coefficient of the topological term.) That is, for given initial and final states $|i,f\\rangle$ (which here may be taken as the usual linear combinations of field eigenstates of integer Chern--Simons number to comply with gauge invariance under large gauge transformations, i.e. the so-called $\\theta$-vacua) the path integral corresponds to"
+    mathematical_summary: The clockwise rotation has 0 < ϑ ≤ π/2. The prescription sends t to infinity before taking ϑ to zero. The angle ϑ differs from the topological coupling θ.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:38Z"
+  - id: "Ai:2024cnp#ASSUMP-11"
+    kind: assumption
+    title: Initial and final states
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 216
+      line_end: 216
+      latex_label: null
+      snippet_sha256: 9929aec57074aec8236d952f3f85370acaed58a0a2d53a3e03382eeef6cd7b01
+    latex_verbatim: "Imaginary time arises from the analytic continuation of real time. The corresponding Wick rotation is straightforward for any spacetime that is stationary in real time. Note that taking the spacetime volume $\\Omega$ to infinity comes as a consequence of the limit of infinite Euclidean time. The spatial geometry is not the decisive reason for this even though we take here unbounded Cartesian space $\\mathbbm R^3$, for definiteness. The reason for taking time to infinity is as follows: By Wick rotation, the correlations derived from $Z$ for infinite imaginary time correspond to the analytically continued expectation values for the state of the lowest energy that is accessible given the conservation laws. This remains true also for clockwise rotations of the real time axis by an angle $0<\\vartheta\\leq \\pi/2$ in the complex plane provided the infinite time limit is applied prior to taking $\\vartheta$ to zero. (Do not confuse $\\vartheta$ here with the angle $\\theta$ as the coefficient of the topological term.) That is, for given initial and final states $|i,f\\rangle$ (which here may be taken as the usual linear combinations of field eigenstates of integer Chern--Simons number to comply with gauge invariance under large gauge transformations, i.e. the so-called $\\theta$-vacua) the path integral corresponds to"
+    mathematical_summary: The endpoints may be linear combinations of field eigenstates with integer Chern–Simons number, the θ-vacua used here to accommodate large gauge transformations. Conservation laws restrict the accessible energies.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:38Z"
+  - id: "Ai:2024cnp#ASSUMP-12"
+    kind: assumption
+    title: Practical status of the vacuum functional
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 222
+      line_end: 222
+      latex_label: null
+      snippet_sha256: 11b3a968bf41b14463e7c4cd5c911636711dceea9eec5e14e6f24d4b15ad8f66
+    latex_verbatim: "If instead we were keeping time purely real or still complex in general but finite, then we would have to weigh each path contributing to the partition function by the ground state wave functional $\\Psi$ evaluated at the endpoints of these paths, as we discuss in Section~\\ref{sec:finite:euclidean:spaces}. The main reason for taking complex time to infinity is therefore to avoid this complication because then we can evaluate the path integral without explicit use of the vacuum state. In particular, since the ground state wave functional in Yang--Mills theory is not known to an approximation that addresses the present purpose, taking the imaginary part of time to infinity is the main method of making the analytic approximation of vacuum correlators feasible."
+    mathematical_summary: The authors say that no available approximation to the Yang–Mills ground state wave functional suffices for this calculation.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:39Z"
+  - id: "Ai:2024cnp#LIMIT-11"
+    kind: validity_limit
+    title: Lack of positivity at generic angle
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 227
+      line_end: 227
+      latex_label: null
+      snippet_sha256: 40903c168d244378c55d6de3889ac49852e4a4210a384d239117db037c8a598d
+    latex_verbatim: "To start, we state why it is necessary to specify an appropriate integration contour. Since the integrand in Eq.~(\\ref{partition:function}) for $\\bar\\theta\\not=0\\mod 2\\pi$ is not positive definite, explicitly because of the topological term and implicitly because of fermion determinants, we must determine the integration contours to leave the integral well defined. These specify the order in which the integral $\\int{\\cal D}A$ must be carried out so that we can derive how to sum over the topological sectors. In particular, it will allow us to discern whether it is Eq.~(\\ref{partition:function:sectors}) or Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}) that correspond to the correct procedure."
+    mathematical_summary: For θ̄ ≢ 0 modulo 2π the authors describe an integrand that is not positive definite. They identify the topological term and the fermion determinants as explicit and implicit sources, respectively.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:09:10Z"
+  - id: "Ai:2024cnp#ASSUMP-13"
+    kind: assumption
+    title: Lower bound on the real action
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 229
+      line_end: 233
+      latex_label: null
+      snippet_sha256: f5c70af8793d96ebbcce9a11d3edc0a330d9d3d08027413764878cff9f52f01f
+    latex_verbatim: "To determine the contours, we first note that in general, the real part of the Euclidean Yang--Mills action \n\\begin{align}\nS\\supset S_{\\rm YM}=\\frac{1}{2g^2}\\int_\\Omega {\\rm d}^4 x\\, {\\rm tr}F_{\\mu\\nu}F_{\\mu\\nu}\n\\end{align}\nshould be bounded from below on its domain and thus have global or local minima that may or may not exhibit degeneracies. If $\\Omega$ is infinite, this implies that the vector potential at such minima reduces to pure gauge configurations at infinity, i.e."
+    mathematical_summary: The paper requires a lower bound on the real part of the Euclidean action over its domain.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:39Z"
+  - id: "Ai:2024cnp#LIMIT-12"
+    kind: validity_limit
+    title: Scope of the asymptotic gauge condition
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 233
+      line_end: 238
+      latex_label: "bc:pure:gauge:infinity"
+      snippet_sha256: 1e39fa8d78da24c02c0462f33f17dbe77c16eff5b2dc5df1e4c2e3f340fd542e
+    latex_verbatim: |-
+      should be bounded from below on its domain and thus have global or local minima that may or may not exhibit degeneracies. If $\Omega$ is infinite, this implies that the vector potential at such minima reduces to pure gauge configurations at infinity, i.e.
+      \begin{align}
+      \label{bc:pure:gauge:infinity}
+      A_\mu(x)\rightarrow \ii\omega(x) \partial_\mu \omega^{-1}(x)\;\text{for}\;|x|\to\infty\quad\text{for local minima of}\;{\rm Re}[S]\,,
+      \end{align}
+      where $\omega(x)\in{\rm SU}(2)$. Because the surface at infinity is homeomorphic to $S^3$, and the third homotopy group of the gauge symmetry is $\pi_3({\rm SU}(2))=\mathbbm Z$, this immediately implies topological quantization as in Eq.~(\ref{topo:quant}) for these minima, i.e. integer winding number $\Delta n$. In addition, for each of these minima, there are degeneracies, i.e. flat directions of the action, parameterized by moduli~\cite{Dorey:2002ik}. Note that this reasoning applies without imposing boundary conditions ad hoc (as in Eq.~(\ref{bc:pure:gauge:finite:surface})) because the limit $\Omega\to\infty$ appears inside the path integral~(\ref{partition:function}). This is in line with standard introductions of path integrals in infinite spacetimes that do not impose particular boundary conditions, see e.g. Ref.~\cite{pokorski_2000} where this point is mentioned explicitly.
+    mathematical_summary: The boundary argument concerns minima of Re S at infinite four-volume. It imposes no separate pure-gauge condition on a finite surface.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:39Z"
+    notes: "Compare Ai:2024cnp#LIMIT-06 for the reply’s discussion of finite action."
+  - id: "Ai:2024cnp#ASSUMP-14"
+    kind: assumption
+    title: Topology of the asymptotic surface
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 238
+      line_end: 238
+      latex_label: null
+      snippet_sha256: 175611a76a699ccf3bc255d1d449aaaae320da7c87a598df328021da6fc22743
+    latex_verbatim: "where $\\omega(x)\\in{\\rm SU}(2)$. Because the surface at infinity is homeomorphic to $S^3$, and the third homotopy group of the gauge symmetry is $\\pi_3({\\rm SU}(2))=\\mathbbm Z$, this immediately implies topological quantization as in Eq.~(\\ref{topo:quant}) for these minima, i.e. integer winding number $\\Delta n$. In addition, for each of these minima, there are degeneracies, i.e. flat directions of the action, parameterized by moduli~\\cite{Dorey:2002ik}. Note that this reasoning applies without imposing boundary conditions ad hoc (as in Eq.~(\\ref{bc:pure:gauge:finite:surface})) because the limit $\\Omega\\to\\infty$ appears inside the path integral~(\\ref{partition:function}). This is in line with standard introductions of path integrals in infinite spacetimes that do not impose particular boundary conditions, see e.g. Ref.~\\cite{pokorski_2000} where this point is mentioned explicitly."
+    mathematical_summary: The surface at infinity is taken to be homeomorphic to S³, with ω valued in SU(2) and π₃(SU(2)) = ℤ.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:40Z"
+  - id: "Ai:2024cnp#ASSUMP-15"
+    kind: assumption
+    title: Absence of a common finite radius
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 225
+      line_end: 225
+      latex_label: null
+      snippet_sha256: 54218a58f33b2a8657c989b08e08ccd1975e8948e72e9d2c92cef2826bc1cf53
+    latex_verbatim: "Having specified the problem through the partition function~(\\ref{partition:function}), we now turn to its evaluation. In the following, we show that Eq.~(\\ref{partition:function}) implies an integration contour that joins together the steepest-descent paths for each topological sector $\\Delta n$. The field configurations on these steepest-descent contours are not bound by any finite spacetime volume, i.e. there is no value $R$ so that $F_{\\mu\\nu}(x) F_{\\mu\\nu}(x)=0$ (at least to some approximation) for $|x|>R$ for all field configurations on a given steepest descent. Therefore, we must evaluate the path integrals for the different topological sectors $\\Delta n$ in the limit $\\Omega\\to\\infty$ before interfering these~\\cite{Ai:2020ptm}. This also implies that organizing the evaluation of the path integral in terms of a sum over contributions from the individual topological sectors is valid in the first place. Further, we argue that the order of limits in Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}) is opposite to what is implied by the form of the correct integration contour."
+    mathematical_summary: "The paper says that no single finite R makes F_{μν}F_{μν} vanish, even approximately, outside R for all configurations on a given descent contour."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:40Z"
+  - id: "Ai:2024cnp#LIMIT-13"
+    kind: validity_limit
+    title: Subtractions in the convergence argument
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 251
+      line_end: 251
+      latex_label: null
+      snippet_sha256: fcdf0a03e77ba2bb99038d129566a45addf9c51cae0b20bf778661661f6e6548
+    latex_verbatim: "passing through these minima. The contours are Lefschetz thimbles and are determined through flow equations~\\cite{Witten:2010cx,Witten:2010zr,Tanizaki:2014xba,Ai:2019fri}. By this reasoning of steepest-descent contours, upon dealing with the usual ultraviolet divergences and the vacuum contributions in the infinite spacetime volume, the path integrals in the individual topological sectors are convergent. The steepest-descent contours for different $\\Delta n$ do not intersect for finite $S$ because, in the infinite spacetime volume, solutions of different winding number are separated by infinite action barriers. The integration contours over the different sectors $\\Delta n$ can therefore only be connected via configurations of infinite action $S$ that give no contribution to the partition function~(\\ref{partition:function}). Note that these infinite action configurations connecting the sectors are allowed precisely because we do not impose boundary conditions when evaluating the partition function. For comparison, in finite volumes with fixed boundary conditions~(\\ref{bc:pure:gauge:finite:surface}) the field configurations in different topological sectors are not continuously connected, not even via a path through configurations of infinite action since paths with a noninteger winding number are forbidden by the boundary conditions~\\eqref{bc:pure:gauge:finite:surface}, no matter whether $S$ is finite or infinite. In Figure~\\ref{fig:contours}, we schematically illustrate these integration paths and their crucial differences."
+    mathematical_summary: The claim about convergence within one sector presupposes treatment of the usual ultraviolet divergences and the vacuum contributions at infinite volume.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:40Z"
+  - id: "Ai:2024cnp#ASSUMP-16"
+    kind: assumption
+    title: Separation of different windings
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 251
+      line_end: 251
+      latex_label: null
+      snippet_sha256: fcdf0a03e77ba2bb99038d129566a45addf9c51cae0b20bf778661661f6e6548
+    latex_verbatim: "passing through these minima. The contours are Lefschetz thimbles and are determined through flow equations~\\cite{Witten:2010cx,Witten:2010zr,Tanizaki:2014xba,Ai:2019fri}. By this reasoning of steepest-descent contours, upon dealing with the usual ultraviolet divergences and the vacuum contributions in the infinite spacetime volume, the path integrals in the individual topological sectors are convergent. The steepest-descent contours for different $\\Delta n$ do not intersect for finite $S$ because, in the infinite spacetime volume, solutions of different winding number are separated by infinite action barriers. The integration contours over the different sectors $\\Delta n$ can therefore only be connected via configurations of infinite action $S$ that give no contribution to the partition function~(\\ref{partition:function}). Note that these infinite action configurations connecting the sectors are allowed precisely because we do not impose boundary conditions when evaluating the partition function. For comparison, in finite volumes with fixed boundary conditions~(\\ref{bc:pure:gauge:finite:surface}) the field configurations in different topological sectors are not continuously connected, not even via a path through configurations of infinite action since paths with a noninteger winding number are forbidden by the boundary conditions~\\eqref{bc:pure:gauge:finite:surface}, no matter whether $S$ is finite or infinite. In Figure~\\ref{fig:contours}, we schematically illustrate these integration paths and their crucial differences."
+    mathematical_summary: The authors invoke infinite action barriers between solutions of different winding number at infinite volume.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:41Z"
+  - id: "Ai:2024cnp#ASSUMP-17"
+    kind: assumption
+    title: Convergence properties invoked for the sum
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 253
+      line_end: 253
+      latex_label: null
+      snippet_sha256: 845c9a2facdbe468e2777e30562b949e3974d50c1e6fe4c583600f6d3d27fec2
+    latex_verbatim: "Therefore, we first carry out the integration over the entire infinite spacetime in a given topological sector $\\Delta n$ individually. Then, we can connect this integration with the steepest-descent contour for a different $\\Delta n$ via configurations of infinite action that do not contribute to the path integral. This determines the integration contour that should be used in order to evaluate Eq.~(\\ref{partition:function}) and that is given by the order of limits specified in Eq.~(\\ref{partition:function:sectors}). Any alternative contour must be a continuous deformation in compliance with the prerequisites of the Cauchy theorem, a criterion that is not met with Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}), which consequently lead to a different result. In practice, this means that, without specifying ad hoc boundary conditions, we must not interfere the different sectors before taking $\\Omega\\to\\infty$. Otherwise, we would partition and rearrange the full integration contour in a non-continuous way that in general leads to an inequivalent result because the integrand, or more specifically, the sum over the topological sectors, is not positive definite and not absolutely convergent."
+    mathematical_summary: The paper describes the sector sum as neither positive definite nor absolutely convergent.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:41Z"
+    notes: This concerns the sum across sectors. The integral within one sector is discussed separately at line 251.
+  - id: "Ai:2024cnp#ASSUMP-18"
+    kind: assumption
+    title: Criterion for changing contours
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 253
+      line_end: 253
+      latex_label: null
+      snippet_sha256: 845c9a2facdbe468e2777e30562b949e3974d50c1e6fe4c583600f6d3d27fec2
+    latex_verbatim: "Therefore, we first carry out the integration over the entire infinite spacetime in a given topological sector $\\Delta n$ individually. Then, we can connect this integration with the steepest-descent contour for a different $\\Delta n$ via configurations of infinite action that do not contribute to the path integral. This determines the integration contour that should be used in order to evaluate Eq.~(\\ref{partition:function}) and that is given by the order of limits specified in Eq.~(\\ref{partition:function:sectors}). Any alternative contour must be a continuous deformation in compliance with the prerequisites of the Cauchy theorem, a criterion that is not met with Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}), which consequently lead to a different result. In practice, this means that, without specifying ad hoc boundary conditions, we must not interfere the different sectors before taking $\\Omega\\to\\infty$. Otherwise, we would partition and rearrange the full integration contour in a non-continuous way that in general leads to an inequivalent result because the integrand, or more specifically, the sum over the topological sectors, is not positive definite and not absolutely convergent."
+    mathematical_summary: The authors require a continuous deformation satisfying the hypotheses of Cauchy’s theorem for an alternative contour to be equivalent.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:41Z"
+  - id: "Ai:2024cnp#ASSUMP-19"
+    kind: assumption
+    title: Winding density as a diagnostic
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 257
+      line_end: 257
+      latex_label: null
+      snippet_sha256: 19dc6d264598127d687389c8b370d526bbfa58e64950eada98a9593e7c0a7ff5
+    latex_verbatim: "Since the winding number density $\\Delta n/\\Omega$ apparently is a measure of $CP$ violation, it is already clear that for each term of the series~(\\ref{partition:function:sectors}), there is no $CP$-violating contribution, as $\\lim_{\\Omega\\to\\infty}\\Delta n /\\Omega=0$. For the quark system, the corresponding calculation is explicitly presented in Section~\\ref{sec:diga}. "
+    mathematical_summary: The argument treats Δn/Ω as an apparent measure of CP violation.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:41Z"
+    notes: "Ai:2024cnp#CLAIM-01 records the iterated density limit."
+  - id: "Ai:2024cnp#LIMIT-14"
+    kind: validity_limit
+    title: Finite region with unrestricted boundary
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 264
+      line_end: 264
+      latex_label: null
+      snippet_sha256: 0593519edff31d9b9289881fb45afe74e77383a98508e1de8d0ff5467a5c39a4
+    latex_verbatim: "Now to further (beyond the apparent contradiction with Eq.~(\\ref{partition:function}) regarding $CP$) assess the validity of Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}), we take  $\\Omega$ to be finite and first assume that the boundary conditions from Eq.~(\\ref{bc:pure:gauge:finite:surface}) are not imposed. In particular, one can then move topological charge (i.e. instantons in the weak coupling limit) across the boundary $\\partial\\Omega$ so that there is no topological quantization into sectors with integer winding number $\\Delta n$ and also no conservation of topological charge within $\\Omega$. Without these, nontrivial minima of the action do not exist also. To bring topology back into the picture, one might therefore impose the boundary conditions given in Eq.~(\\ref{bc:pure:gauge:finite:surface}). These boundary conditions can be derived as a consequence of the "
+    mathematical_summary: "The authors first consider finite Ω without the pure-gauge boundary restriction of Ai:2024cnp#EQ-02."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:42Z"
+  - id: "Ai:2024cnp#ASSUMP-20"
+    kind: assumption
+    title: Vacuum support and field operators
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 268
+      line_end: 268
+      latex_label: null
+      snippet_sha256: 0ae30483c12a9dab6fe07ddb674459e206629fed19929ea35e430aac3b473c83
+    latex_verbatim: "Equations~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}) therefore do not follow from Eq.~(\\ref{partition:function}) so that one may keep looking for alternative arguments. However, while topological quantization also emerges for fixed boundary conditions on a given compact $\\partial\\Omega$ as in Eq.~(\\ref{bc:pure:gauge:finite:surface}), there does not appear to be a valid reason for imposing such configurations. In fact, the vacuum wave functional has nonvanishing support on configurations that do not observe Eq.~\\eqref{bc:pure:gauge:finite:surface} and thus have a nonvanishing classical energy. Since the field operators do not commute with the Hamiltonian, the configurations obeying Eq.~\\eqref{bc:pure:gauge:finite:surface} are as good or as bad as any other field configuration subject to a different boundary condition on $\\partial\\Omega$. (For the boundary conditions given in Eq.~\\eqref{bc:pure:gauge:finite:surface}, $\\Delta n$ are integers whereas, for more general boundary conditions specified up to gauge transformations, $\\Delta n$ are given by a fixed real number plus any integer.) So there is no preference for choosing pure gauges as a boundary condition on a sequence of finite surfaces, even as these surfaces are taken to infinity. For example, if $\\partial\\Omega$ is spherical, instantons could be placed at certain angles and close to the radius of $\\partial\\Omega$, what defines boundary conditions with noninteger $\\Delta n$. Except that there is not a valid reason to impose Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}), whose consequence for the outcome of the calculation is material, there also is no a priori justification why $\\Omega$ should be taken to infinity at the same rate for all topological sectors in Eq.~(\\ref{partition:function:wrong:limits})."
+    mathematical_summary: The paper assigns nonzero vacuum support to configurations outside the pure-gauge boundary condition with nonzero classical energy. It invokes noncommutation of the field operators with the Hamiltonian.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:42Z"
+  - id: "Ai:2024cnp#LIMIT-15"
+    kind: validity_limit
+    title: Scope of the fixed-boundary analogy
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 270
+      line_end: 270
+      latex_label: null
+      snippet_sha256: e68c1749e306b8a65298de414e05e6b193c78bbdcbf34140018d733e8d2646f1
+    latex_verbatim: "Finally, note that for examples that do not involve noncommuting limits, correlations from fixed boundary conditions on finite $\\partial\\Omega$ converge in imaginary time to the vacuum correlators as $\\Omega\\to\\infty$. However, this does not imply by analogy that in the present case, where we must sum over infinitely many topological sectors, Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}) yield the correct vacuum correlation functions."
+    mathematical_summary: The comparison examples concern imaginary-time vacuum correlations in problems without noncommuting limits.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:42Z"
+  - id: "Ai:2024cnp#LIMIT-16"
+    kind: validity_limit
+    title: Finite-time vacuum calculation
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 289
+      line_end: 289
+      latex_label: null
+      snippet_sha256: 4f6c681e57dff56bec79eb0c4d8771ae04470b0d17c937cc134d0fe397fa24fa
+    latex_verbatim: "Regarding the first option, unless taking complex time to infinity or assuming finite temperature, we need to specify the ground state in order to get the correct boundary conditions for the path integral. That is, when restricting to a real time interval from $t^\\prime$ to $t$, we must weigh each path contributing to the partition function"
+    mathematical_summary: The endpoint prescription concerns a finite real-time interval, excluding both infinite complex time and the finite-temperature ensemble.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:42Z"
+  - id: "Ai:2024cnp#ASSUMP-21"
+    kind: assumption
+    title: Fluctuating boundary data
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 310
+      line_end: 310
+      latex_label: null
+      snippet_sha256: 0ce0863a0d8fd4b7daf3e50a201f41b20d70ff6c7c90b5e678f49f17cd26201c
+    latex_verbatim: "In turn, for physical boundary conditions that do account for fluctuations about the classical minimal-energy states, topological quantization cannot be assumed. Note while this means that the action generally receives contributions from field configurations of noninteger $\\Delta n$, this does not preclude the wave functional from transforming with a phase factor under large gauge transformations. However one may wonder whether one can still assume topological quantization in an approximate sense, so that one might still obtain a good result from the sum over path integrals with boundary conditions corresponding to pure gauges imposed on some finite volume. To settle this question, we would have to find the ground state wave functional in canonical quantization of Yang--Mills theory~\\cite{Jackiw:1979ur}, which does not appear to be practically possible. Finite temperature field theory also relies on canonical quantization, but tangible conclusions may be drawn in that context, as we discuss next."
+    mathematical_summary: Physical boundary conditions in the first option include fluctuations around classical minimum-energy states.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:43Z"
+  - id: "Ai:2024cnp#LIMIT-17"
+    kind: validity_limit
+    title: Spatial infinity in the canonical comparison
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 315
+      line_end: 315
+      latex_label: null
+      snippet_sha256: 5ea69aaad43cff36d9e302481bd7e0d9a9765dbc744179f478cb6fe11e4d7897
+    latex_verbatim: "In canonical quantization of gauge theory, large gauge transformations on the spatial section can play a special role. These are gauge transformations that are not continuously connected with the identity but give rise to equivalence classes that are a representation of the homotopy group. This also happens for infinite volumes (provided that the gauge field configurations approach a unique value at spatial infinity) and leads to the well-known $\\theta$-vacua~\\cite{Jackiw:1976pf,Callan:1976je,Callan:1977gz}. However, the infinite volume limit taken inside the path integral readily implies $CP$ conservation so that it is interesting to further focus on finite spatial volumes."
+    mathematical_summary: For the infinite-volume comparison the gauge field configurations approach a unique value at spatial infinity.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:43Z"
+  - id: "Ai:2024cnp#ASSUMP-22"
+    kind: assumption
+    title: Gauge choice on compact spatial sections
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 317
+      line_end: 317
+      latex_label: null
+      snippet_sha256: 2454c2eb2fa31b117528090ddf9b029429f65a7a4d94ddf26e3dac7a1f2c43ad
+    latex_verbatim: "On finite spatial volumes, large gauge transformations are only singled out when fixing the gauge corresponding to periodic (i.e. single-valued) gauge potentials on the torus or single-valued gauge potentials on the sphere. Imposing single-valuedness, we find that the canonical quantization on these finite spatial volumes only admits states that are invariant under large gauge transformations, i.e. without any phase incurred, and that there hence can be no $CP$ violation. This also resolves the matter of renormalizability of the states raised in Refs.~\\cite{Okubo:1992na,Gracia-Bondia:2022eor}. On the other hand, without imposing single-valuedness, all gauge transformations on the spatial sections are continuously connected with the identity transformation, and again no $CP$-violating effects can be deduced. The details of this argument shall be published elsewhere~\\cite{Ai:2024vfa}."
+    mathematical_summary: The first case fixes a gauge with periodic, single-valued potentials on the torus or single-valued potentials on the sphere.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:43Z"
+  - id: "Ai:2024cnp#LIMIT-18"
+    kind: validity_limit
+    title: Alternative compact-space case
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 317
+      line_end: 317
+      latex_label: null
+      snippet_sha256: 2454c2eb2fa31b117528090ddf9b029429f65a7a4d94ddf26e3dac7a1f2c43ad
+    latex_verbatim: "On finite spatial volumes, large gauge transformations are only singled out when fixing the gauge corresponding to periodic (i.e. single-valued) gauge potentials on the torus or single-valued gauge potentials on the sphere. Imposing single-valuedness, we find that the canonical quantization on these finite spatial volumes only admits states that are invariant under large gauge transformations, i.e. without any phase incurred, and that there hence can be no $CP$ violation. This also resolves the matter of renormalizability of the states raised in Refs.~\\cite{Okubo:1992na,Gracia-Bondia:2022eor}. On the other hand, without imposing single-valuedness, all gauge transformations on the spatial sections are continuously connected with the identity transformation, and again no $CP$-violating effects can be deduced. The details of this argument shall be published elsewhere~\\cite{Ai:2024vfa}."
+    mathematical_summary: The second case drops the requirement of single-valued gauge potentials on the spatial sections.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:43Z"
+  - id: "Ai:2024cnp#EQ-20"
+    kind: equation
+    title: Transition amplitude along a rotated time ray
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 216
+      line_end: 220
+      latex_label: null
+      snippet_sha256: e69adab32453183c9070cb492d59ae6c59534adef979b77271370841348579be
+    latex_verbatim: |-
+      Imaginary time arises from the analytic continuation of real time. The corresponding Wick rotation is straightforward for any spacetime that is stationary in real time. Note that taking the spacetime volume $\Omega$ to infinity comes as a consequence of the limit of infinite Euclidean time. The spatial geometry is not the decisive reason for this even though we take here unbounded Cartesian space $\mathbbm R^3$, for definiteness. The reason for taking time to infinity is as follows: By Wick rotation, the correlations derived from $Z$ for infinite imaginary time correspond to the analytically continued expectation values for the state of the lowest energy that is accessible given the conservation laws. This remains true also for clockwise rotations of the real time axis by an angle $0<\vartheta\leq \pi/2$ in the complex plane provided the infinite time limit is applied prior to taking $\vartheta$ to zero. (Do not confuse $\vartheta$ here with the angle $\theta$ as the coefficient of the topological term.) That is, for given initial and final states $|i,f\rangle$ (which here may be taken as the usual linear combinations of field eigenstates of integer Chern--Simons number to comply with gauge invariance under large gauge transformations, i.e. the so-called $\theta$-vacua) the path integral corresponds to
+      \begin{align}
+      Z_{\vartheta}=\lim\limits_{t\to\infty}\langle f|{\rm e}^{-{\rm i}H t \exp(-{\rm i}\vartheta)}| i\rangle\,,
+      \end{align}
+      where $H$ is the Hamiltonian. It therefore projects on the lowest energy eigenstate that is accessible. For $\vartheta=\pi/2$, one gets the Euclidean path integral. In this sense, the Minkowskian vacuum correlation functions are analytic continuations of the Euclidean ones with a discontinuity on the real time axis.
+    mathematical_summary: "For Hamiltonian H the paper writes Z_ϑ = lim_{t→∞} ⟨f∣exp(−iHt exp(−iϑ))∣i⟩. The Euclidean case is ϑ = π/2."
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-11"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-09"
+      - "Ai:2024cnp#LIMIT-10"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:44Z"
+  - id: "Ai:2024cnp#EQ-21"
+    kind: equation
+    title: Yang–Mills contribution to the Euclidean action
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 229
+      line_end: 232
+      latex_label: null
+      snippet_sha256: 5c57207c7074cc91fc8fef8dc4f27bb4602a409fbf9b2c7d85933aa1e02908c7
+    latex_verbatim: "To determine the contours, we first note that in general, the real part of the Euclidean Yang--Mills action \n\\begin{align}\nS\\supset S_{\\rm YM}=\\frac{1}{2g^2}\\int_\\Omega {\\rm d}^4 x\\, {\\rm tr}F_{\\mu\\nu}F_{\\mu\\nu}\n\\end{align}"
+    mathematical_summary: "S contains S_YM = (1/(2g²)) ∫_Ω d⁴x tr F_{μν}F_{μν}."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:44Z"
+  - id: "Ai:2024cnp#EQ-22"
+    kind: equation
+    title: Asymptotic potential at a local minimum
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 233
+      line_end: 238
+      latex_label: "bc:pure:gauge:infinity"
+      snippet_sha256: 1e39fa8d78da24c02c0462f33f17dbe77c16eff5b2dc5df1e4c2e3f340fd542e
+    latex_verbatim: |-
+      should be bounded from below on its domain and thus have global or local minima that may or may not exhibit degeneracies. If $\Omega$ is infinite, this implies that the vector potential at such minima reduces to pure gauge configurations at infinity, i.e.
+      \begin{align}
+      \label{bc:pure:gauge:infinity}
+      A_\mu(x)\rightarrow \ii\omega(x) \partial_\mu \omega^{-1}(x)\;\text{for}\;|x|\to\infty\quad\text{for local minima of}\;{\rm Re}[S]\,,
+      \end{align}
+      where $\omega(x)\in{\rm SU}(2)$. Because the surface at infinity is homeomorphic to $S^3$, and the third homotopy group of the gauge symmetry is $\pi_3({\rm SU}(2))=\mathbbm Z$, this immediately implies topological quantization as in Eq.~(\ref{topo:quant}) for these minima, i.e. integer winding number $\Delta n$. In addition, for each of these minima, there are degeneracies, i.e. flat directions of the action, parameterized by moduli~\cite{Dorey:2002ik}. Note that this reasoning applies without imposing boundary conditions ad hoc (as in Eq.~(\ref{bc:pure:gauge:finite:surface})) because the limit $\Omega\to\infty$ appears inside the path integral~(\ref{partition:function}). This is in line with standard introductions of path integrals in infinite spacetimes that do not impose particular boundary conditions, see e.g. Ref.~\cite{pokorski_2000} where this point is mentioned explicitly.
+    mathematical_summary: The authors infer A_μ(x) → iω(x)∂_μω⁻¹(x) as ∣x∣ → ∞ for local minima of Re S, with ω(x) ∈ SU(2).
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-13"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-12"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:44Z"
+    notes: "Ai:2024cnp#EQ-21 gives the displayed action term."
+  - id: "Ai:2024cnp#EQ-23"
+    kind: equation
+    title: Ground state weights at the two ends of a path
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 289
+      line_end: 299
+      latex_label: "Z:weighted"
+      snippet_sha256: 5518c7831c744331efdcdd4ea061b4b062d1d64ed3f9f1f010224c6c362260a7
+    latex_verbatim: |-
+      Regarding the first option, unless taking complex time to infinity or assuming finite temperature, we need to specify the ground state in order to get the correct boundary conditions for the path integral. That is, when restricting to a real time interval from $t^\prime$ to $t$, we must weigh each path contributing to the partition function
+      \begin{align}
+      \label{Z:weighted}
+      Z_{\rm M}(t_2,t_1)
+      =&
+      \int{\cal D}\bar\psi\,{\cal D}\psi\,{\cal D}A\,
+      \Psi^*[A_\mu(t_2,\mathbf x),\psi(t_2,\mathbf x)]\,
+      \Psi[A_\mu(t_1,\mathbf x),\bar\psi(t_1,\mathbf x)]
+      \notag\\
+      \times&{\rm e}^{{\rm i}\int_{\Omega_{12}} \dd^4x\,\left({\cal L}_{\rm M}-\bar \eta\psi-\bar\psi \eta\right)}\,,
+      \end{align}
+    mathematical_summary: "Z_M(t₂,t₁) integrates over Dψ̄ Dψ DA with weight Ψ*[A_μ(t₂,𝐱),ψ(t₂,𝐱)] Ψ[A_μ(t₁,𝐱),ψ̄(t₁,𝐱)] exp(i∫_{Ω₁₂} d⁴x (ℒ_M − η̄ψ − ψ̄η))."
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-16"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:45Z"
+    notes: Line 307 defines Ω₁₂ as the four-volume between the two time slices. The final and initial arguments differ in the bar on the fermion field.
+  - id: "Ai:2024cnp#EQ-24"
+    kind: equation
+    title: Field eigenstates in the endpoint expression
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 300
+      line_end: 307
+      latex_label: null
+      snippet_sha256: 017d3cce4fcaf2957cca59da8a696bfa1df15754ea41066c69d1227710252720
+    latex_verbatim: "by the unknown ground state wave functional\n\\begin{align}\n|\\Psi, t\\rangle=\\Psi[A_\\mu(\\mathbf x,t),\\bar\\psi(\\mathbf x,t))\n]\\,|A_\\mu(\\mathbf x,t)\\rangle \n\\otimes|\\psi(\\mathbf x,t)\\rangle\n\\,\n\\end{align}\nevaluated at the endpoints of these paths. Here, ${\\cal L}_{\\rm M}$ is the Minkowskian Lagrangian, $|A_\\mu(\\mathbf x,t)\\rangle$, and $|\\psi(\\mathbf x,t)\\rangle$ are field eigenstates and $\\Omega_{12}$ is the four-volume bounded by the three-volumes at the times $t_1$ and $t_2$. "
+    mathematical_summary: "The display writes the ket ∣Ψ,t⟩ with coefficient Ψ[A_μ(𝐱,t),ψ̄(𝐱,t)] multiplying ∣A_μ(𝐱,t)⟩ ⊗ ∣ψ(𝐱,t)⟩. The text identifies the two factors as field eigenstates."
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-16"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:07:45Z"
+    notes: "The quotation retains the extra closing parenthesis on line 302. See Ai:2024cnp#EQ-23 for the path weights."
+  - id: "Ai:2024cnp#CLAIM-08"
+    kind: claim
+    title: Source variations and continuation
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 211
+      line_end: 212
+      latex_label: null
+      snippet_sha256: 068f8ce803746ec12617f6f91a2e50c26c724296657dde1ca5398d633b32c3e1
+    latex_verbatim: "As a defining point of the quantum field theory, one may take the partition function~(\\ref{partition:function}). Such a partition function based on an infinite Euclidean volume is a common starting point for a wide range of calculations. Here, we go for variations with respect to the sources $\\eta(x)$ and $\\bar\\eta(x)$ that yield Euclidean correlation functions for the quarks. \nEventually, these can be analytically continued to Minkowski spacetime and interpreted as vacuum correlations."
+    mathematical_summary: Variations in η(x) and η̄(x) give Euclidean quark correlation functions. The authors interpret their continuation to Minkowski spacetime as vacuum correlations.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-10"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:36Z"
+  - id: "Ai:2024cnp#CLAIM-09"
+    kind: claim
+    title: Origin of infinite spacetime volume
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 216
+      line_end: 216
+      latex_label: null
+      snippet_sha256: 9929aec57074aec8236d952f3f85370acaed58a0a2d53a3e03382eeef6cd7b01
+    latex_verbatim: "Imaginary time arises from the analytic continuation of real time. The corresponding Wick rotation is straightforward for any spacetime that is stationary in real time. Note that taking the spacetime volume $\\Omega$ to infinity comes as a consequence of the limit of infinite Euclidean time. The spatial geometry is not the decisive reason for this even though we take here unbounded Cartesian space $\\mathbbm R^3$, for definiteness. The reason for taking time to infinity is as follows: By Wick rotation, the correlations derived from $Z$ for infinite imaginary time correspond to the analytically continued expectation values for the state of the lowest energy that is accessible given the conservation laws. This remains true also for clockwise rotations of the real time axis by an angle $0<\\vartheta\\leq \\pi/2$ in the complex plane provided the infinite time limit is applied prior to taking $\\vartheta$ to zero. (Do not confuse $\\vartheta$ here with the angle $\\theta$ as the coefficient of the topological term.) That is, for given initial and final states $|i,f\\rangle$ (which here may be taken as the usual linear combinations of field eigenstates of integer Chern--Simons number to comply with gauge invariance under large gauge transformations, i.e. the so-called $\\theta$-vacua) the path integral corresponds to"
+    mathematical_summary: The paper attributes Ω → ∞ to taking Euclidean time to infinity, independently of the particular choice of spatial geometry.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-09"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:37Z"
+  - id: "Ai:2024cnp#CLAIM-10"
+    kind: claim
+    title: Selection of the accessible state
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 216
+      line_end: 220
+      latex_label: null
+      snippet_sha256: e69adab32453183c9070cb492d59ae6c59534adef979b77271370841348579be
+    latex_verbatim: |-
+      Imaginary time arises from the analytic continuation of real time. The corresponding Wick rotation is straightforward for any spacetime that is stationary in real time. Note that taking the spacetime volume $\Omega$ to infinity comes as a consequence of the limit of infinite Euclidean time. The spatial geometry is not the decisive reason for this even though we take here unbounded Cartesian space $\mathbbm R^3$, for definiteness. The reason for taking time to infinity is as follows: By Wick rotation, the correlations derived from $Z$ for infinite imaginary time correspond to the analytically continued expectation values for the state of the lowest energy that is accessible given the conservation laws. This remains true also for clockwise rotations of the real time axis by an angle $0<\vartheta\leq \pi/2$ in the complex plane provided the infinite time limit is applied prior to taking $\vartheta$ to zero. (Do not confuse $\vartheta$ here with the angle $\theta$ as the coefficient of the topological term.) That is, for given initial and final states $|i,f\rangle$ (which here may be taken as the usual linear combinations of field eigenstates of integer Chern--Simons number to comply with gauge invariance under large gauge transformations, i.e. the so-called $\theta$-vacua) the path integral corresponds to
+      \begin{align}
+      Z_{\vartheta}=\lim\limits_{t\to\infty}\langle f|{\rm e}^{-{\rm i}H t \exp(-{\rm i}\vartheta)}| i\rangle\,,
+      \end{align}
+      where $H$ is the Hamiltonian. It therefore projects on the lowest energy eigenstate that is accessible. For $\vartheta=\pi/2$, one gets the Euclidean path integral. In this sense, the Minkowskian vacuum correlation functions are analytic continuations of the Euclidean ones with a discontinuity on the real time axis.
+    mathematical_summary: The authors interpret the rotated evolution as projecting onto the lowest accessible energy eigenstate. They describe the Minkowski vacuum correlations as continuations with a discontinuity on the real time axis.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-11"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-09"
+      - "Ai:2024cnp#LIMIT-10"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:37Z"
+    notes: "Ai:2024cnp#EQ-20 records the amplitude as printed."
+  - id: "Ai:2024cnp#CLAIM-11"
+    kind: claim
+    title: Reason for infinite imaginary time
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 214
+      line_end: 222
+      latex_label: null
+      snippet_sha256: 2df3d087be1ac0855ed94b5b70a2ea1ffc62f818af34489e1a9eadfc381c18b9
+    latex_verbatim: |-
+      Nonetheless, as some of these matters are contested in the context of $CP$ conservation in the strong interactions, we shall briefly revisit here the reasons for taking an infinite Euclidean spacetime volume, or, more precisely, why we take imaginary time to infinity. For more discussion, see Ref.~\cite{Ai:2022htq}.  In short, it allows one to obtain vacuum correlation functions without specifying the vacuum in terms of a wave functional (which appears to be practically impossible in quantum field theory at the nonlinear level).
+
+      Imaginary time arises from the analytic continuation of real time. The corresponding Wick rotation is straightforward for any spacetime that is stationary in real time. Note that taking the spacetime volume $\Omega$ to infinity comes as a consequence of the limit of infinite Euclidean time. The spatial geometry is not the decisive reason for this even though we take here unbounded Cartesian space $\mathbbm R^3$, for definiteness. The reason for taking time to infinity is as follows: By Wick rotation, the correlations derived from $Z$ for infinite imaginary time correspond to the analytically continued expectation values for the state of the lowest energy that is accessible given the conservation laws. This remains true also for clockwise rotations of the real time axis by an angle $0<\vartheta\leq \pi/2$ in the complex plane provided the infinite time limit is applied prior to taking $\vartheta$ to zero. (Do not confuse $\vartheta$ here with the angle $\theta$ as the coefficient of the topological term.) That is, for given initial and final states $|i,f\rangle$ (which here may be taken as the usual linear combinations of field eigenstates of integer Chern--Simons number to comply with gauge invariance under large gauge transformations, i.e. the so-called $\theta$-vacua) the path integral corresponds to
+      \begin{align}
+      Z_{\vartheta}=\lim\limits_{t\to\infty}\langle f|{\rm e}^{-{\rm i}H t \exp(-{\rm i}\vartheta)}| i\rangle\,,
+      \end{align}
+      where $H$ is the Hamiltonian. It therefore projects on the lowest energy eigenstate that is accessible. For $\vartheta=\pi/2$, one gets the Euclidean path integral. In this sense, the Minkowskian vacuum correlation functions are analytic continuations of the Euclidean ones with a discontinuity on the real time axis.
+
+      If instead we were keeping time purely real or still complex in general but finite, then we would have to weigh each path contributing to the partition function by the ground state wave functional $\Psi$ evaluated at the endpoints of these paths, as we discuss in Section~\ref{sec:finite:euclidean:spaces}. The main reason for taking complex time to infinity is therefore to avoid this complication because then we can evaluate the path integral without explicit use of the vacuum state. In particular, since the ground state wave functional in Yang--Mills theory is not known to an approximation that addresses the present purpose, taking the imaginary part of time to infinity is the main method of making the analytic approximation of vacuum correlators feasible.
+    mathematical_summary: According to the text, purely real time or finite complex time requires ground state weights at the endpoints. Taking the imaginary part of time to infinity lets the authors approximate vacuum correlators without an explicit vacuum functional.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-12"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-10"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:37Z"
+    notes: "See Ai:2024cnp#EQ-23 for the finite real-time example."
+  - id: "Ai:2024cnp#CLAIM-12"
+    kind: claim
+    title: Role of the integration contour
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 227
+      line_end: 227
+      latex_label: null
+      snippet_sha256: 40903c168d244378c55d6de3889ac49852e4a4210a384d239117db037c8a598d
+    latex_verbatim: "To start, we state why it is necessary to specify an appropriate integration contour. Since the integrand in Eq.~(\\ref{partition:function}) for $\\bar\\theta\\not=0\\mod 2\\pi$ is not positive definite, explicitly because of the topological term and implicitly because of fermion determinants, we must determine the integration contours to leave the integral well defined. These specify the order in which the integral $\\int{\\cal D}A$ must be carried out so that we can derive how to sum over the topological sectors. In particular, it will allow us to discern whether it is Eq.~(\\ref{partition:function:sectors}) or Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}) that correspond to the correct procedure."
+    mathematical_summary: The authors use the lack of positivity to motivate specifying a contour that fixes the order of the gauge field integral and thereby the prescription for summing sectors.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-11"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:37Z"
+    notes: "The prescriptions are Ai:2024cnp#EQ-01 and Ai:2024cnp#EQ-02."
+  - id: "Ai:2024cnp#CLAIM-13"
+    kind: claim
+    title: Existence of minima in the argument
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 233
+      line_end: 233
+      latex_label: null
+      snippet_sha256: 0f82dcf6a9c58cbb4e195e4f83185c230d1206af8d2737e47f5821a71704845e
+    latex_verbatim: "should be bounded from below on its domain and thus have global or local minima that may or may not exhibit degeneracies. If $\\Omega$ is infinite, this implies that the vector potential at such minima reduces to pure gauge configurations at infinity, i.e."
+    mathematical_summary: From the lower bound the authors infer global or local minima, allowing for degeneracy.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-13"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:38Z"
+  - id: "Ai:2024cnp#CLAIM-14"
+    kind: claim
+    title: Integer winding of the minima
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 238
+      line_end: 238
+      latex_label: null
+      snippet_sha256: 175611a76a699ccf3bc255d1d449aaaae320da7c87a598df328021da6fc22743
+    latex_verbatim: "where $\\omega(x)\\in{\\rm SU}(2)$. Because the surface at infinity is homeomorphic to $S^3$, and the third homotopy group of the gauge symmetry is $\\pi_3({\\rm SU}(2))=\\mathbbm Z$, this immediately implies topological quantization as in Eq.~(\\ref{topo:quant}) for these minima, i.e. integer winding number $\\Delta n$. In addition, for each of these minima, there are degeneracies, i.e. flat directions of the action, parameterized by moduli~\\cite{Dorey:2002ik}. Note that this reasoning applies without imposing boundary conditions ad hoc (as in Eq.~(\\ref{bc:pure:gauge:finite:surface})) because the limit $\\Omega\\to\\infty$ appears inside the path integral~(\\ref{partition:function}). This is in line with standard introductions of path integrals in infinite spacetimes that do not impose particular boundary conditions, see e.g. Ref.~\\cite{pokorski_2000} where this point is mentioned explicitly."
+    mathematical_summary: The paper uses the asymptotic pure gauge and π₃(SU(2)) to assign integer Δn to these minima. It attributes this result to taking infinite volume inside the path integral.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-14"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-12"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:38Z"
+    notes: "The asymptotic field is Ai:2024cnp#EQ-22."
+  - id: "Ai:2024cnp#CLAIM-15"
+    kind: claim
+    title: Flat directions of the action
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 238
+      line_end: 238
+      latex_label: null
+      snippet_sha256: 175611a76a699ccf3bc255d1d449aaaae320da7c87a598df328021da6fc22743
+    latex_verbatim: "where $\\omega(x)\\in{\\rm SU}(2)$. Because the surface at infinity is homeomorphic to $S^3$, and the third homotopy group of the gauge symmetry is $\\pi_3({\\rm SU}(2))=\\mathbbm Z$, this immediately implies topological quantization as in Eq.~(\\ref{topo:quant}) for these minima, i.e. integer winding number $\\Delta n$. In addition, for each of these minima, there are degeneracies, i.e. flat directions of the action, parameterized by moduli~\\cite{Dorey:2002ik}. Note that this reasoning applies without imposing boundary conditions ad hoc (as in Eq.~(\\ref{bc:pure:gauge:finite:surface})) because the limit $\\Omega\\to\\infty$ appears inside the path integral~(\\ref{partition:function}). This is in line with standard introductions of path integrals in infinite spacetimes that do not impose particular boundary conditions, see e.g. Ref.~\\cite{pokorski_2000} where this point is mentioned explicitly."
+    mathematical_summary: The paper describes each of these minima as degenerate, with moduli parametrizing the flat directions.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-12"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:38Z"
+  - id: "Ai:2024cnp#CLAIM-16"
+    kind: claim
+    title: Flow contours through the minima
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 249
+      line_end: 251
+      latex_label: null
+      snippet_sha256: 1f927863f8ea2f8f29b20e129bf3bfda9ce392fcaaaf860e472ed1e177e084a3
+    latex_verbatim: "Given the minima of the real part of the classical Euclidean action with integer winding number, the contributions to the path integral for the individual topological sectors $\\Delta n$ can then be evaluated on steepest-descent contours \n(of the negative action $-S$)\npassing through these minima. The contours are Lefschetz thimbles and are determined through flow equations~\\cite{Witten:2010cx,Witten:2010zr,Tanizaki:2014xba,Ai:2019fri}. By this reasoning of steepest-descent contours, upon dealing with the usual ultraviolet divergences and the vacuum contributions in the infinite spacetime volume, the path integrals in the individual topological sectors are convergent. The steepest-descent contours for different $\\Delta n$ do not intersect for finite $S$ because, in the infinite spacetime volume, solutions of different winding number are separated by infinite action barriers. The integration contours over the different sectors $\\Delta n$ can therefore only be connected via configurations of infinite action $S$ that give no contribution to the partition function~(\\ref{partition:function}). Note that these infinite action configurations connecting the sectors are allowed precisely because we do not impose boundary conditions when evaluating the partition function. For comparison, in finite volumes with fixed boundary conditions~(\\ref{bc:pure:gauge:finite:surface}) the field configurations in different topological sectors are not continuously connected, not even via a path through configurations of infinite action since paths with a noninteger winding number are forbidden by the boundary conditions~\\eqref{bc:pure:gauge:finite:surface}, no matter whether $S$ is finite or infinite. In Figure~\\ref{fig:contours}, we schematically illustrate these integration paths and their crucial differences."
+    mathematical_summary: Given the integer-winding minima of the real part of the classical Euclidean action, the authors evaluate the sectors on Lefschetz thimbles through the minima, determined by flow equations for steepest descent of −S.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-12"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:39Z"
+    notes: "See Ai:2024cnp#CLAIM-14."
+  - id: "Ai:2024cnp#CLAIM-17"
+    kind: claim
+    title: Convergence within a sector
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 251
+      line_end: 251
+      latex_label: null
+      snippet_sha256: fcdf0a03e77ba2bb99038d129566a45addf9c51cae0b20bf778661661f6e6548
+    latex_verbatim: "passing through these minima. The contours are Lefschetz thimbles and are determined through flow equations~\\cite{Witten:2010cx,Witten:2010zr,Tanizaki:2014xba,Ai:2019fri}. By this reasoning of steepest-descent contours, upon dealing with the usual ultraviolet divergences and the vacuum contributions in the infinite spacetime volume, the path integrals in the individual topological sectors are convergent. The steepest-descent contours for different $\\Delta n$ do not intersect for finite $S$ because, in the infinite spacetime volume, solutions of different winding number are separated by infinite action barriers. The integration contours over the different sectors $\\Delta n$ can therefore only be connected via configurations of infinite action $S$ that give no contribution to the partition function~(\\ref{partition:function}). Note that these infinite action configurations connecting the sectors are allowed precisely because we do not impose boundary conditions when evaluating the partition function. For comparison, in finite volumes with fixed boundary conditions~(\\ref{bc:pure:gauge:finite:surface}) the field configurations in different topological sectors are not continuously connected, not even via a path through configurations of infinite action since paths with a noninteger winding number are forbidden by the boundary conditions~\\eqref{bc:pure:gauge:finite:surface}, no matter whether $S$ is finite or infinite. In Figure~\\ref{fig:contours}, we schematically illustrate these integration paths and their crucial differences."
+    mathematical_summary: The paper attributes convergence of each individual sector integral to the steepest-descent prescription after the stated treatment of divergences and vacuum terms.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-13"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:09:10Z"
+    notes: "Ai:2024cnp#CLAIM-16 describes the contours. Ai:2024cnp#ASSUMP-17 addresses the separate question of summing sectors."
+  - id: "Ai:2024cnp#CLAIM-18"
+    kind: claim
+    title: Intersection and connection of thimbles
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 251
+      line_end: 251
+      latex_label: null
+      snippet_sha256: fcdf0a03e77ba2bb99038d129566a45addf9c51cae0b20bf778661661f6e6548
+    latex_verbatim: "passing through these minima. The contours are Lefschetz thimbles and are determined through flow equations~\\cite{Witten:2010cx,Witten:2010zr,Tanizaki:2014xba,Ai:2019fri}. By this reasoning of steepest-descent contours, upon dealing with the usual ultraviolet divergences and the vacuum contributions in the infinite spacetime volume, the path integrals in the individual topological sectors are convergent. The steepest-descent contours for different $\\Delta n$ do not intersect for finite $S$ because, in the infinite spacetime volume, solutions of different winding number are separated by infinite action barriers. The integration contours over the different sectors $\\Delta n$ can therefore only be connected via configurations of infinite action $S$ that give no contribution to the partition function~(\\ref{partition:function}). Note that these infinite action configurations connecting the sectors are allowed precisely because we do not impose boundary conditions when evaluating the partition function. For comparison, in finite volumes with fixed boundary conditions~(\\ref{bc:pure:gauge:finite:surface}) the field configurations in different topological sectors are not continuously connected, not even via a path through configurations of infinite action since paths with a noninteger winding number are forbidden by the boundary conditions~\\eqref{bc:pure:gauge:finite:surface}, no matter whether $S$ is finite or infinite. In Figure~\\ref{fig:contours}, we schematically illustrate these integration paths and their crucial differences."
+    mathematical_summary: The authors rule out intersection of distinct sectors at finite action. They connect them through infinite-action configurations that carry zero weight and are allowed in the absence of imposed boundary conditions.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-16"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:39Z"
+  - id: "Ai:2024cnp#CLAIM-19"
+    kind: claim
+    title: Obstruction at a fixed finite boundary
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 251
+      line_end: 251
+      latex_label: null
+      snippet_sha256: fcdf0a03e77ba2bb99038d129566a45addf9c51cae0b20bf778661661f6e6548
+    latex_verbatim: "passing through these minima. The contours are Lefschetz thimbles and are determined through flow equations~\\cite{Witten:2010cx,Witten:2010zr,Tanizaki:2014xba,Ai:2019fri}. By this reasoning of steepest-descent contours, upon dealing with the usual ultraviolet divergences and the vacuum contributions in the infinite spacetime volume, the path integrals in the individual topological sectors are convergent. The steepest-descent contours for different $\\Delta n$ do not intersect for finite $S$ because, in the infinite spacetime volume, solutions of different winding number are separated by infinite action barriers. The integration contours over the different sectors $\\Delta n$ can therefore only be connected via configurations of infinite action $S$ that give no contribution to the partition function~(\\ref{partition:function}). Note that these infinite action configurations connecting the sectors are allowed precisely because we do not impose boundary conditions when evaluating the partition function. For comparison, in finite volumes with fixed boundary conditions~(\\ref{bc:pure:gauge:finite:surface}) the field configurations in different topological sectors are not continuously connected, not even via a path through configurations of infinite action since paths with a noninteger winding number are forbidden by the boundary conditions~\\eqref{bc:pure:gauge:finite:surface}, no matter whether $S$ is finite or infinite. In Figure~\\ref{fig:contours}, we schematically illustrate these integration paths and their crucial differences."
+    mathematical_summary: The paper says that a fixed pure-gauge boundary excludes intermediate noninteger windings at any action, so different sectors cannot be joined even through infinite action.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:39Z"
+    notes: "The boundary prescription appears in Ai:2024cnp#EQ-02."
+  - id: "Ai:2024cnp#CLAIM-20"
+    kind: claim
+    title: Why integration extends beyond any fixed box
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 225
+      line_end: 225
+      latex_label: null
+      snippet_sha256: 54218a58f33b2a8657c989b08e08ccd1975e8948e72e9d2c92cef2826bc1cf53
+    latex_verbatim: "Having specified the problem through the partition function~(\\ref{partition:function}), we now turn to its evaluation. In the following, we show that Eq.~(\\ref{partition:function}) implies an integration contour that joins together the steepest-descent paths for each topological sector $\\Delta n$. The field configurations on these steepest-descent contours are not bound by any finite spacetime volume, i.e. there is no value $R$ so that $F_{\\mu\\nu}(x) F_{\\mu\\nu}(x)=0$ (at least to some approximation) for $|x|>R$ for all field configurations on a given steepest descent. Therefore, we must evaluate the path integrals for the different topological sectors $\\Delta n$ in the limit $\\Omega\\to\\infty$ before interfering these~\\cite{Ai:2020ptm}. This also implies that organizing the evaluation of the path integral in terms of a sum over contributions from the individual topological sectors is valid in the first place. Further, we argue that the order of limits in Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}) is opposite to what is implied by the form of the correct integration contour."
+    mathematical_summary: The absence of a common finite radius on a descent contour leads the authors to require the infinite-volume integration within each sector before interference.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-15"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:40Z"
+    notes: "Ai:2024cnp#EQ-01 records the resulting order."
+  - id: "Ai:2024cnp#CLAIM-21"
+    kind: claim
+    title: Connected and disconnected contours in the figure
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 246
+      line_end: 246
+      latex_label: "fig:contours"
+      snippet_sha256: 31a772da267a564ae5c5a27b025fbe320a7f65eb7a5adddede63c0868af0c106
+    latex_verbatim: "\\caption{\\label{fig:contours} Upper panel: The integration contour given by the steepest-descent trajectories for the partition function~(\\ref{partition:function}) may be followed by successive full integrations (i.e. over all field configurations in the infinite spacetime), along the particular thimbles. This corresponds to Eq.~(\\ref{partition:function:sectors}). The thimbles can be thought of as being connected via configurations of infinite action, leading to a connected integrated contour represented by the blue line. Lower panel: Equations~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}) amount to a contour (represented again by the blue lines) that is not connected because there is no continuous deformation from one topological sector into another in finite $\\Omega$. The upper and lower contours are therefore not equivalent in the sense of the Cauchy theorem.}"
+    mathematical_summary: The upper panel joins successive complete thimbles through infinite action. The lower panel shows disconnected finite-volume sectors. The caption declares the two contours inequivalent under Cauchy’s theorem.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-18"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:40Z"
+    notes: "See Ai:2024cnp#CLAIM-18 and Ai:2024cnp#CLAIM-19 for the connection criteria."
+  - id: "Ai:2024cnp#CLAIM-22"
+    kind: claim
+    title: Effect of rearranging sector integrals
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 253
+      line_end: 253
+      latex_label: null
+      snippet_sha256: 845c9a2facdbe468e2777e30562b949e3974d50c1e6fe4c583600f6d3d27fec2
+    latex_verbatim: "Therefore, we first carry out the integration over the entire infinite spacetime in a given topological sector $\\Delta n$ individually. Then, we can connect this integration with the steepest-descent contour for a different $\\Delta n$ via configurations of infinite action that do not contribute to the path integral. This determines the integration contour that should be used in order to evaluate Eq.~(\\ref{partition:function}) and that is given by the order of limits specified in Eq.~(\\ref{partition:function:sectors}). Any alternative contour must be a continuous deformation in compliance with the prerequisites of the Cauchy theorem, a criterion that is not met with Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}), which consequently lead to a different result. In practice, this means that, without specifying ad hoc boundary conditions, we must not interfere the different sectors before taking $\\Omega\\to\\infty$. Otherwise, we would partition and rearrange the full integration contour in a non-continuous way that in general leads to an inequivalent result because the integrand, or more specifically, the sum over the topological sectors, is not positive definite and not absolutely convergent."
+    mathematical_summary: The paper describes interference before Ω → ∞ as a discontinuous rearrangement of the contour and argues that the lack of absolute convergence makes the result inequivalent in general.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-17"
+      - "Ai:2024cnp#ASSUMP-18"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:40Z"
+    notes: "Compare Ai:2024cnp#EQ-01 with Ai:2024cnp#EQ-02."
+  - id: "Ai:2024cnp#CLAIM-23"
+    kind: claim
+    title: Origin of the sector decomposition
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 255
+      line_end: 255
+      latex_label: null
+      snippet_sha256: 5e56379090b0c5b07f2bfe4118b4e5926ebc4086526b91f7d210b530818a19e7
+    latex_verbatim: "We can therefore write the path integral as in Eq.~(\\ref{partition:function:sectors}) and as indicated in Figure~\\ref{fig:contours}. We emphasize that the decomposition into topological sectors follows from $\\Omega\\to\\infty$ and is not a consequence of the saddle point approximation (which only comes into play in the dilute instanton gas approximation in Section~\\ref{sec:diga}). In turn, finite surfaces $\\partial\\Omega$ imply that topological charge is not quantized, i.e. it can flow in and out of the volume $\\Omega$, unless imposing unphysical constraints."
+    mathematical_summary: The authors attribute the decomposition to the infinite-volume limit. They introduce the saddle point approximation later, in the dilute instanton gas calculation.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:41Z"
+  - id: "Ai:2024cnp#CLAIM-24"
+    kind: claim
+    title: CP statement for each summand
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 257
+      line_end: 257
+      latex_label: null
+      snippet_sha256: 19dc6d264598127d687389c8b370d526bbfa58e64950eada98a9593e7c0a7ff5
+    latex_verbatim: "Since the winding number density $\\Delta n/\\Omega$ apparently is a measure of $CP$ violation, it is already clear that for each term of the series~(\\ref{partition:function:sectors}), there is no $CP$-violating contribution, as $\\lim_{\\Omega\\to\\infty}\\Delta n /\\Omega=0$. For the quark system, the corresponding calculation is explicitly presented in Section~\\ref{sec:diga}. "
+    mathematical_summary: Since Δn/Ω tends to zero at fixed Δn, the authors infer no CP-violating contribution from each term of the volume-first series.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-19"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:41Z"
+    notes: "This is the termwise claim. Ai:2024cnp#CLAIM-01 gives the iterated limit and Ai:2024cnp#EQ-01 the order of summation."
+  - id: "Ai:2024cnp#CLAIM-25"
+    kind: claim
+    title: Angle criterion under the reverse order
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 262
+      line_end: 262
+      latex_label: null
+      snippet_sha256: 9436346b9d238bb16f212830b291bdc531241579122ea5fe1a0c0d577fb8ff9a
+    latex_verbatim: "The decisive point in the present discussion regarding the $CP$ symmetry of the strong interactions is whether Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}) are consistent with Eq.~(\\ref{partition:function}) and the integration contour that it implies. As we shall review in Section~\\ref{sec:diga}, the conclusion that the $CP$ symmetry is violated when $\\alpha+\\theta\\not=0\\mod\\pi$ relies on a partition function as in Eq.~(\\ref{partition:function:wrong:limits}) in conjunction with the ad hoc boundary conditions~(\\ref{bc:pure:gauge:finite:surface}). In Eq.~(\\ref{partition:function:wrong:limits}) the order of limits is therefore opposite to Eq.~(\\ref{partition:function:sectors}) that we have derived from the starting point given by Eq.~(\\ref{partition:function})."
+    mathematical_summary: The authors attribute the conclusion of CP violation for α + θ ≢ 0 modulo π to the reverse order with an imposed finite pure-gauge boundary.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:41Z"
+    notes: "See Ai:2024cnp#EQ-02 for that prescription and Ai:2024cnp#EQ-01 for the volume-first one."
+  - id: "Ai:2024cnp#CLAIM-26"
+    kind: claim
+    title: Transport through the boundary
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 264
+      line_end: 264
+      latex_label: null
+      snippet_sha256: 0593519edff31d9b9289881fb45afe74e77383a98508e1de8d0ff5467a5c39a4
+    latex_verbatim: "Now to further (beyond the apparent contradiction with Eq.~(\\ref{partition:function}) regarding $CP$) assess the validity of Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}), we take  $\\Omega$ to be finite and first assume that the boundary conditions from Eq.~(\\ref{bc:pure:gauge:finite:surface}) are not imposed. In particular, one can then move topological charge (i.e. instantons in the weak coupling limit) across the boundary $\\partial\\Omega$ so that there is no topological quantization into sectors with integer winding number $\\Delta n$ and also no conservation of topological charge within $\\Omega$. Without these, nontrivial minima of the action do not exist also. To bring topology back into the picture, one might therefore impose the boundary conditions given in Eq.~(\\ref{bc:pure:gauge:finite:surface}). These boundary conditions can be derived as a consequence of the "
+    mathematical_summary: The paper allows charge to cross ∂Ω, for example by moving instantons across it at weak coupling. It concludes that charge in Ω is neither conserved nor restricted to integers.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-14"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:42Z"
+    notes: "Compare Ai:2024cnp#CLAIM-04 on specifying full boundary data."
+  - id: "Ai:2024cnp#CLAIM-27"
+    kind: claim
+    title: Nontrivial minima in an open region
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 264
+      line_end: 264
+      latex_label: null
+      snippet_sha256: 0593519edff31d9b9289881fb45afe74e77383a98508e1de8d0ff5467a5c39a4
+    latex_verbatim: "Now to further (beyond the apparent contradiction with Eq.~(\\ref{partition:function}) regarding $CP$) assess the validity of Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}), we take  $\\Omega$ to be finite and first assume that the boundary conditions from Eq.~(\\ref{bc:pure:gauge:finite:surface}) are not imposed. In particular, one can then move topological charge (i.e. instantons in the weak coupling limit) across the boundary $\\partial\\Omega$ so that there is no topological quantization into sectors with integer winding number $\\Delta n$ and also no conservation of topological charge within $\\Omega$. Without these, nontrivial minima of the action do not exist also. To bring topology back into the picture, one might therefore impose the boundary conditions given in Eq.~(\\ref{bc:pure:gauge:finite:surface}). These boundary conditions can be derived as a consequence of the "
+    mathematical_summary: The authors infer the absence of nontrivial action minima from the loss of quantization and charge conservation.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-14"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:42Z"
+    notes: "See Ai:2024cnp#CLAIM-26."
+  - id: "Ai:2024cnp#CLAIM-28"
+    kind: claim
+    title: Imposing the asymptotic condition at finite volume
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 264
+      line_end: 268
+      latex_label: null
+      snippet_sha256: 5c8e95518177160a7609754377297ebcc3e7e4395d39f411e01f0d101733700a
+    latex_verbatim: "Now to further (beyond the apparent contradiction with Eq.~(\\ref{partition:function}) regarding $CP$) assess the validity of Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}), we take  $\\Omega$ to be finite and first assume that the boundary conditions from Eq.~(\\ref{bc:pure:gauge:finite:surface}) are not imposed. In particular, one can then move topological charge (i.e. instantons in the weak coupling limit) across the boundary $\\partial\\Omega$ so that there is no topological quantization into sectors with integer winding number $\\Delta n$ and also no conservation of topological charge within $\\Omega$. Without these, nontrivial minima of the action do not exist also. To bring topology back into the picture, one might therefore impose the boundary conditions given in Eq.~(\\ref{bc:pure:gauge:finite:surface}). These boundary conditions can be derived as a consequence of the \n%order of \ninfinite spacetime volume $\\Omega\\to\\infty$ in the partition function~(\\ref{partition:function})~\\cite{Coleman:1985rnk}. However, imposing these boundary conditions and computing the partition function according to  Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}) requires commuting the limit of infinite spacetime volume with the sum over infinitely many topological sectors which is however not justified.\n\nEquations~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}) therefore do not follow from Eq.~(\\ref{partition:function}) so that one may keep looking for alternative arguments. However, while topological quantization also emerges for fixed boundary conditions on a given compact $\\partial\\Omega$ as in Eq.~(\\ref{bc:pure:gauge:finite:surface}), there does not appear to be a valid reason for imposing such configurations. In fact, the vacuum wave functional has nonvanishing support on configurations that do not observe Eq.~\\eqref{bc:pure:gauge:finite:surface} and thus have a nonvanishing classical energy. Since the field operators do not commute with the Hamiltonian, the configurations obeying Eq.~\\eqref{bc:pure:gauge:finite:surface} are as good or as bad as any other field configuration subject to a different boundary condition on $\\partial\\Omega$. (For the boundary conditions given in Eq.~\\eqref{bc:pure:gauge:finite:surface}, $\\Delta n$ are integers whereas, for more general boundary conditions specified up to gauge transformations, $\\Delta n$ are given by a fixed real number plus any integer.) So there is no preference for choosing pure gauges as a boundary condition on a sequence of finite surfaces, even as these surfaces are taken to infinity. For example, if $\\partial\\Omega$ is spherical, instantons could be placed at certain angles and close to the radius of $\\partial\\Omega$, what defines boundary conditions with noninteger $\\Delta n$. Except that there is not a valid reason to impose Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}), whose consequence for the outcome of the calculation is material, there also is no a priori justification why $\\Omega$ should be taken to infinity at the same rate for all topological sectors in Eq.~(\\ref{partition:function:wrong:limits})."
+    mathematical_summary: The paper distinguishes deriving the pure gauge at infinite volume from imposing it on a compact boundary. It argues that using the latter prescription requires an unjustified interchange of the infinite sum and the volume limit.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:42Z"
+    notes: "See Ai:2024cnp#EQ-22 for the asymptotics and Ai:2024cnp#EQ-02 for the finite prescription."
+  - id: "Ai:2024cnp#CLAIM-29"
+    kind: claim
+    title: Charge offset for more general fixed data
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 268
+      line_end: 268
+      latex_label: null
+      snippet_sha256: 0ae30483c12a9dab6fe07ddb674459e206629fed19929ea35e430aac3b473c83
+    latex_verbatim: "Equations~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}) therefore do not follow from Eq.~(\\ref{partition:function}) so that one may keep looking for alternative arguments. However, while topological quantization also emerges for fixed boundary conditions on a given compact $\\partial\\Omega$ as in Eq.~(\\ref{bc:pure:gauge:finite:surface}), there does not appear to be a valid reason for imposing such configurations. In fact, the vacuum wave functional has nonvanishing support on configurations that do not observe Eq.~\\eqref{bc:pure:gauge:finite:surface} and thus have a nonvanishing classical energy. Since the field operators do not commute with the Hamiltonian, the configurations obeying Eq.~\\eqref{bc:pure:gauge:finite:surface} are as good or as bad as any other field configuration subject to a different boundary condition on $\\partial\\Omega$. (For the boundary conditions given in Eq.~\\eqref{bc:pure:gauge:finite:surface}, $\\Delta n$ are integers whereas, for more general boundary conditions specified up to gauge transformations, $\\Delta n$ are given by a fixed real number plus any integer.) So there is no preference for choosing pure gauges as a boundary condition on a sequence of finite surfaces, even as these surfaces are taken to infinity. For example, if $\\partial\\Omega$ is spherical, instantons could be placed at certain angles and close to the radius of $\\partial\\Omega$, what defines boundary conditions with noninteger $\\Delta n$. Except that there is not a valid reason to impose Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}), whose consequence for the outcome of the calculation is material, there also is no a priori justification why $\\Omega$ should be taken to infinity at the same rate for all topological sectors in Eq.~(\\ref{partition:function:wrong:limits})."
+    mathematical_summary: The text gives integer Δn for the pure-gauge boundary. For more general boundary conditions fixed up to gauge transformations it gives a fixed real offset plus any integer. An instanton near a spherical surface illustrates a noninteger offset.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:42Z"
+    notes: "Compare Ai:2024cnp#CLAIM-04 on fixing the entire boundary field."
+  - id: "Ai:2024cnp#CLAIM-30"
+    kind: claim
+    title: Choice of a sequence of finite surfaces
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 268
+      line_end: 268
+      latex_label: null
+      snippet_sha256: 0ae30483c12a9dab6fe07ddb674459e206629fed19929ea35e430aac3b473c83
+    latex_verbatim: "Equations~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}) therefore do not follow from Eq.~(\\ref{partition:function}) so that one may keep looking for alternative arguments. However, while topological quantization also emerges for fixed boundary conditions on a given compact $\\partial\\Omega$ as in Eq.~(\\ref{bc:pure:gauge:finite:surface}), there does not appear to be a valid reason for imposing such configurations. In fact, the vacuum wave functional has nonvanishing support on configurations that do not observe Eq.~\\eqref{bc:pure:gauge:finite:surface} and thus have a nonvanishing classical energy. Since the field operators do not commute with the Hamiltonian, the configurations obeying Eq.~\\eqref{bc:pure:gauge:finite:surface} are as good or as bad as any other field configuration subject to a different boundary condition on $\\partial\\Omega$. (For the boundary conditions given in Eq.~\\eqref{bc:pure:gauge:finite:surface}, $\\Delta n$ are integers whereas, for more general boundary conditions specified up to gauge transformations, $\\Delta n$ are given by a fixed real number plus any integer.) So there is no preference for choosing pure gauges as a boundary condition on a sequence of finite surfaces, even as these surfaces are taken to infinity. For example, if $\\partial\\Omega$ is spherical, instantons could be placed at certain angles and close to the radius of $\\partial\\Omega$, what defines boundary conditions with noninteger $\\Delta n$. Except that there is not a valid reason to impose Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}), whose consequence for the outcome of the calculation is material, there also is no a priori justification why $\\Omega$ should be taken to infinity at the same rate for all topological sectors in Eq.~(\\ref{partition:function:wrong:limits})."
+    mathematical_summary: The authors see no preference for pure gauges on a sequence of expanding surfaces, even in the limit. They also question choosing a common rate of volume growth across sectors.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-20"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:43Z"
+    notes: "The latter question concerns Ai:2024cnp#EQ-02."
+  - id: "Ai:2024cnp#CLAIM-31"
+    kind: claim
+    title: Limits of the analogy with fixed boundaries
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 270
+      line_end: 270
+      latex_label: null
+      snippet_sha256: e68c1749e306b8a65298de414e05e6b193c78bbdcbf34140018d733e8d2646f1
+    latex_verbatim: "Finally, note that for examples that do not involve noncommuting limits, correlations from fixed boundary conditions on finite $\\partial\\Omega$ converge in imaginary time to the vacuum correlators as $\\Omega\\to\\infty$. However, this does not imply by analogy that in the present case, where we must sum over infinitely many topological sectors, Eqs.~(\\ref{partition:function:wrong:limits}) and~(\\ref{bc:pure:gauge:finite:surface}) yield the correct vacuum correlation functions."
+    mathematical_summary: The comparison examples recover vacuum correlations as Ω grows. The authors say that this analogy does not settle the prescription when infinitely many topological sectors enter.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-15"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:43Z"
+  - id: "Ai:2024cnp#CLAIM-32"
+    kind: claim
+    title: Finite interval with vacuum projection
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 280
+      line_end: 280
+      latex_label: null
+      snippet_sha256: 69840962bfc28a0a2cd40d6cc7d3f5da338d179d5d995143343cf82338c220f2
+    latex_verbatim: We can take a finite time interval at the price of having to project on a vacuum wave functional (see the present section).
+    mathematical_summary: The first option projects onto a vacuum wave functional on a finite time interval.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:09:11Z"
+    notes: "See Ai:2024cnp#EQ-23 for the endpoint weights."
+  - id: "Ai:2024cnp#CLAIM-33"
+    kind: claim
+    title: Compact thermal option
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 284
+      line_end: 284
+      latex_label: null
+      snippet_sha256: 5be2c3908374cfefdb337676338696cb3167ccf0de55dcc00e269e19773ebf39
+    latex_verbatim: "We can take compact spacetimes without boundaries. For definiteness, consider here a four-torus with a finite Euclidean time interval of length $\\beta=1/T$, where $T$ is the temperature. The relation with Minkowski-spacetime is given by its correspondence with the canonical thermodynamic partition function. This once again requires canonical quantization that restricts the form of the wave functionals (see the present section)."
+    mathematical_summary: The third option uses a compact spacetime without boundary, exemplified by a four-torus with Euclidean time length β = 1/T. The authors relate it to Minkowski physics through the canonical thermal partition function and its restrictions on wave functionals.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:44Z"
+  - id: "Ai:2024cnp#CLAIM-34"
+    kind: claim
+    title: Conclusion attributed to the three alternatives
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 275
+      line_end: 284
+      latex_label: null
+      snippet_sha256: 32b8d83f69b0dbb7e2558c3fac99af63934c8aab0d24eac168e17c9063ef5524
+    latex_verbatim: |-
+      Above, we have reviewed the reasoning for computing the path integral without specifying boundary conditions in favour of taking complex time to infinity. While yielding the physical correlation functions, taking time to infinity clearly is a mathematical trick. However, as we have discussed in Section~\ref{sec:path:integral}, simply using Eqs.~(\ref{partition:function:wrong:limits}) and~(\ref{bc:pure:gauge:finite:surface}) is not a valid procedure. Nonetheless, it should still be possible, at least in principle, to carry out the calculation in a finite spacetime volume.
+
+      To this end, we see three ways of doing this. All of these turn out to require the replacement of the fixed boundary conditions~(\ref{bc:pure:gauge:finite:surface}) with different configurations that again lead to the same conclusion of $CP$ conservation. These particular possibilities are:
+      \begin{itemize}
+      \item
+      We can take a finite time interval at the price of having to project on a vacuum wave functional (see the present section).
+      \item
+      In order to avoid the projection on the wave functional, we can stay within functional quantization and consider a finite subvolume of infinite Euclidean space. Then, we have to integrate over all possible boundary configurations on the subvolume (see Section~\ref{sec:thermodynamic}).
+      \item
+      We can take compact spacetimes without boundaries. For definiteness, consider here a four-torus with a finite Euclidean time interval of length $\beta=1/T$, where $T$ is the temperature. The relation with Minkowski-spacetime is given by its correspondence with the canonical thermodynamic partition function. This once again requires canonical quantization that restricts the form of the wave functionals (see the present section).
+    mathematical_summary: The authors say that each proposed finite-volume method replaces the fixed pure-gauge boundary prescription and yields CP conservation.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:09:11Z"
+    notes: "Ai:2024cnp#CLAIM-32, Ai:2024cnp#CLAIM-43 and Ai:2024cnp#CLAIM-33 identify the three methods."
+  - id: "Ai:2024cnp#CLAIM-35"
+    kind: claim
+    title: Noninteger histories and transformation phases
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 310
+      line_end: 310
+      latex_label: null
+      snippet_sha256: 0ce0863a0d8fd4b7daf3e50a201f41b20d70ff6c7c90b5e678f49f17cd26201c
+    latex_verbatim: "In turn, for physical boundary conditions that do account for fluctuations about the classical minimal-energy states, topological quantization cannot be assumed. Note while this means that the action generally receives contributions from field configurations of noninteger $\\Delta n$, this does not preclude the wave functional from transforming with a phase factor under large gauge transformations. However one may wonder whether one can still assume topological quantization in an approximate sense, so that one might still obtain a good result from the sum over path integrals with boundary conditions corresponding to pure gauges imposed on some finite volume. To settle this question, we would have to find the ground state wave functional in canonical quantization of Yang--Mills theory~\\cite{Jackiw:1979ur}, which does not appear to be practically possible. Finite temperature field theory also relies on canonical quantization, but tangible conclusions may be drawn in that context, as we discuss next."
+    mathematical_summary: With fluctuations the authors allow contributions at noninteger Δn and decline to assume exact quantization. They say that a phase under large gauge transformations remains possible.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-21"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-16"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:44Z"
+  - id: "Ai:2024cnp#CLAIM-36"
+    kind: claim
+    title: Approximate quantization left open
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 310
+      line_end: 310
+      latex_label: null
+      snippet_sha256: 0ce0863a0d8fd4b7daf3e50a201f41b20d70ff6c7c90b5e678f49f17cd26201c
+    latex_verbatim: "In turn, for physical boundary conditions that do account for fluctuations about the classical minimal-energy states, topological quantization cannot be assumed. Note while this means that the action generally receives contributions from field configurations of noninteger $\\Delta n$, this does not preclude the wave functional from transforming with a phase factor under large gauge transformations. However one may wonder whether one can still assume topological quantization in an approximate sense, so that one might still obtain a good result from the sum over path integrals with boundary conditions corresponding to pure gauges imposed on some finite volume. To settle this question, we would have to find the ground state wave functional in canonical quantization of Yang--Mills theory~\\cite{Jackiw:1979ur}, which does not appear to be practically possible. Finite temperature field theory also relies on canonical quantization, but tangible conclusions may be drawn in that context, as we discuss next."
+    mathematical_summary: The authors leave open how well a sum with finite pure-gauge boundary conditions approximates the answer. They say that settling this would require finding the canonical ground state functional.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-12"
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-16"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:45Z"
+  - id: "Ai:2024cnp#CLAIM-37"
+    kind: claim
+    title: Two finite thermal geometries
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 313
+      line_end: 313
+      latex_label: null
+      snippet_sha256: 31f96e420102efc597542a8bd22860d1434c9c50c6498eee3a3494530312c3a5
+    latex_verbatim: "As for introducing finite spacetime volume through temperature, a notable example is de~Sitter space, where the Euclidean counterpart is a sphere, and hence $\\Omega$ is finite for this spacetime. The latter can be interpreted as the representation of a canonical ensemble of states over a static patch of de~Sitter space with a Lorentzian signature. Another important situation where $\\Omega$ is finite is when space is a three torus and we consider a canonical ensemble as well. Then, the Euclidean representation is a four-torus and corresponds to the continuum limit of computations in lattice QCD. Both of these very relevant examples of finite Euclidean volume therefore require first the canonical quantization in the respective background geometries in order to connect these with physical observables in Lorentzian spacetimes. This is mandatory in order to evaluate the trace of the canonical density matrix from which the path integral representation can then be derived."
+    mathematical_summary: The paper relates the Euclidean de Sitter sphere to a canonical ensemble on a Lorentzian static patch. For a spatial three-torus it identifies the thermal four-torus with the continuum limit of lattice QCD calculations.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:45Z"
+  - id: "Ai:2024cnp#CLAIM-38"
+    kind: claim
+    title: Canonical trace before the path integral
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 313
+      line_end: 313
+      latex_label: null
+      snippet_sha256: 31f96e420102efc597542a8bd22860d1434c9c50c6498eee3a3494530312c3a5
+    latex_verbatim: "As for introducing finite spacetime volume through temperature, a notable example is de~Sitter space, where the Euclidean counterpart is a sphere, and hence $\\Omega$ is finite for this spacetime. The latter can be interpreted as the representation of a canonical ensemble of states over a static patch of de~Sitter space with a Lorentzian signature. Another important situation where $\\Omega$ is finite is when space is a three torus and we consider a canonical ensemble as well. Then, the Euclidean representation is a four-torus and corresponds to the continuum limit of computations in lattice QCD. Both of these very relevant examples of finite Euclidean volume therefore require first the canonical quantization in the respective background geometries in order to connect these with physical observables in Lorentzian spacetimes. This is mandatory in order to evaluate the trace of the canonical density matrix from which the path integral representation can then be derived."
+    mathematical_summary: For both geometries the authors require canonical quantization in the respective background to evaluate the density matrix trace and derive the path integral for comparison with Lorentzian observables.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:45Z"
+    notes: "See Ai:2024cnp#CLAIM-37."
+  - id: "Ai:2024cnp#CLAIM-39"
+    kind: claim
+    title: Large transformations in the infinite-space comparison
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 315
+      line_end: 315
+      latex_label: null
+      snippet_sha256: 5ea69aaad43cff36d9e302481bd7e0d9a9765dbc744179f478cb6fe11e4d7897
+    latex_verbatim: "In canonical quantization of gauge theory, large gauge transformations on the spatial section can play a special role. These are gauge transformations that are not continuously connected with the identity but give rise to equivalence classes that are a representation of the homotopy group. This also happens for infinite volumes (provided that the gauge field configurations approach a unique value at spatial infinity) and leads to the well-known $\\theta$-vacua~\\cite{Jackiw:1976pf,Callan:1976je,Callan:1977gz}. However, the infinite volume limit taken inside the path integral readily implies $CP$ conservation so that it is interesting to further focus on finite spatial volumes."
+    mathematical_summary: The paper describes transformations disconnected from the identity by their homotopy classes. Under the stated asymptotic condition it links these classes to the usual θ-vacua.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-17"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:46Z"
+    notes: "The text contrasts this canonical construction with taking infinite volume inside the path integral in Ai:2024cnp#EQ-01."
+  - id: "Ai:2024cnp#CLAIM-40"
+    kind: claim
+    title: Single-valued potentials and physical states
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 317
+      line_end: 317
+      latex_label: null
+      snippet_sha256: 2454c2eb2fa31b117528090ddf9b029429f65a7a4d94ddf26e3dac7a1f2c43ad
+    latex_verbatim: "On finite spatial volumes, large gauge transformations are only singled out when fixing the gauge corresponding to periodic (i.e. single-valued) gauge potentials on the torus or single-valued gauge potentials on the sphere. Imposing single-valuedness, we find that the canonical quantization on these finite spatial volumes only admits states that are invariant under large gauge transformations, i.e. without any phase incurred, and that there hence can be no $CP$ violation. This also resolves the matter of renormalizability of the states raised in Refs.~\\cite{Okubo:1992na,Gracia-Bondia:2022eor}. On the other hand, without imposing single-valuedness, all gauge transformations on the spatial sections are continuously connected with the identity transformation, and again no $CP$-violating effects can be deduced. The details of this argument shall be published elsewhere~\\cite{Ai:2024vfa}."
+    mathematical_summary: The authors say large gauge transformations are singled out only when this gauge is fixed. They claim that canonical quantization then admits only states invariant under these transformations without any phase.
+    assumptions:
+      - "Ai:2024cnp#ASSUMP-22"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:11:52Z"
+  - id: "Ai:2024cnp#CLAIM-41"
+    kind: claim
+    title: Connectedness without single-valuedness
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 317
+      line_end: 317
+      latex_label: null
+      snippet_sha256: 2454c2eb2fa31b117528090ddf9b029429f65a7a4d94ddf26e3dac7a1f2c43ad
+    latex_verbatim: "On finite spatial volumes, large gauge transformations are only singled out when fixing the gauge corresponding to periodic (i.e. single-valued) gauge potentials on the torus or single-valued gauge potentials on the sphere. Imposing single-valuedness, we find that the canonical quantization on these finite spatial volumes only admits states that are invariant under large gauge transformations, i.e. without any phase incurred, and that there hence can be no $CP$ violation. This also resolves the matter of renormalizability of the states raised in Refs.~\\cite{Okubo:1992na,Gracia-Bondia:2022eor}. On the other hand, without imposing single-valuedness, all gauge transformations on the spatial sections are continuously connected with the identity transformation, and again no $CP$-violating effects can be deduced. The details of this argument shall be published elsewhere~\\cite{Ai:2024vfa}."
+    mathematical_summary: When the single-valuedness restriction is dropped, the authors say all spatial gauge transformations are continuously connected to the identity.
+    assumptions: []
+    validity_limits:
+      - "Ai:2024cnp#LIMIT-18"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:46Z"
+  - id: "Ai:2024cnp#CLAIM-42"
+    kind: claim
+    title: Consequences in the two compact cases
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 317
+      line_end: 317
+      latex_label: null
+      snippet_sha256: 2454c2eb2fa31b117528090ddf9b029429f65a7a4d94ddf26e3dac7a1f2c43ad
+    latex_verbatim: "On finite spatial volumes, large gauge transformations are only singled out when fixing the gauge corresponding to periodic (i.e. single-valued) gauge potentials on the torus or single-valued gauge potentials on the sphere. Imposing single-valuedness, we find that the canonical quantization on these finite spatial volumes only admits states that are invariant under large gauge transformations, i.e. without any phase incurred, and that there hence can be no $CP$ violation. This also resolves the matter of renormalizability of the states raised in Refs.~\\cite{Okubo:1992na,Gracia-Bondia:2022eor}. On the other hand, without imposing single-valuedness, all gauge transformations on the spatial sections are continuously connected with the identity transformation, and again no $CP$-violating effects can be deduced. The details of this argument shall be published elsewhere~\\cite{Ai:2024vfa}."
+    mathematical_summary: In the single-valued case the paper infers no CP violation and says the question of state renormalizability is resolved. In the unrestricted case it says no CP-violating effects can be deduced.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:08:47Z"
+    notes: "The distinct premises are Ai:2024cnp#CLAIM-40 and Ai:2024cnp#CLAIM-41. The authors refer the details to Ai:2024vfa."
+  - id: "Ai:2024cnp#CLAIM-43"
+    kind: claim
+    title: Embedded subvolume with integrated boundary data
+    inspire_key: "Ai:2024cnp"
+    arxiv_eprint: 2404.16026v2
+    source_ref:
+      file: cpconservation.tex
+      line_start: 282
+      line_end: 282
+      latex_label: null
+      snippet_sha256: ed08f7d8264f4078fb74ca866270064513c952250add079b9399de96aebbc9ff
+    latex_verbatim: "In order to avoid the projection on the wave functional, we can stay within functional quantization and consider a finite subvolume of infinite Euclidean space. Then, we have to integrate over all possible boundary configurations on the subvolume (see Section~\\ref{sec:thermodynamic})."
+    mathematical_summary: The second option avoids explicit wave functional projection by embedding a finite region in infinite Euclidean space and integrating over all its boundary configurations.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-28T17:09:11Z"
+    notes: "See Ai:2024cnp#LIMIT-04 for the open internal boundary."
