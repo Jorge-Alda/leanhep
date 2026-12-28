@@ -400,7 +400,7 @@ Audit (\texttt{ANOM-001-13}) proves that \textbf{no real 4-momentum $k \in \math
   \item \textbf{Branch-cut flip ($k^2 > m_I^2$):} Writing $s = \sqrt{m_I^2 - k^2}$ (principal root), $s(s-m_I)$ crosses the negative real branch cut for $m_I > 0$, causing $f_{3,4}$ to fail even for $M_{\mathrm{flip}}$ and $\vec k = \vec 0$ (similarly $f_{1,2}$ for $m_I < 0$).
   \item \textbf{$\vartheta$-adjoint Gram failure ($G_{ij} = \tilde f_i f_j$, $P = \sum_i f_i \tilde f_i$):} Conjugating the square roots spoils (I2)--(I3) across all timelike momenta (Table~\ref{tab:app-a}).
   \item \textbf{Nonzero Dirac norms (all $k^2 > m_I^2$):} Here the eigenvalues $\xi_{1,2} = -m_R + \sigma$, $\xi_{3,4} = -m_R - \sigma$ ($\sigma = \sqrt{k^2 - m_I^2}$) are \emph{real}, so $(\xi_i - \xi_i^*)(\bar f_i f_i) = 0$ is vacuous. Explicitly, for $m_I \neq 0$, $\bar f_{1,3} f_{1,3} = \sgn(m_I)(k^0 - k^3)/\sqrt{k^2} \neq 0$ and $\bar f_{2,4} f_{2,4} = \sgn(m_I)(k^0 + k^3)/\sqrt{k^2} \neq 0$; for $m_I = 0$, the values are $(a_-, a_+, -a_-, -a_+)$ with $a_\pm = (k^0 \pm k^3)/\sqrt{k^2}$.
-  \item \textbf{Singular loci:} At $k^2 = m_I^2$ all printed columns diverge. Away from $(k,m_I) = (0,0)$, $M(k)$ is defective with two $2\times 2$ Jordan blocks; at the common origin $(k,m_I) = (0,0)$, $M = -m_R \mathbb{I}_4$ is scalar and diagonalizable. At $k^2 = 0$ with $m_I \neq 0$, $M(k)$ is diagonalizable, yet one pair of columns hits a coordinate singularity.
+  \item \textbf{Singular loci:} At $k^2 = m_I^2$ all four printed formulas divide by zero. A divergent limit need not follow. For example, take $m_I=0$ and $k=(t,0,0,0)$ with $t>0$. Then $s=\sqrt{m_I^2-k^2}=it$ and $\sqrt{s^2}=it$ on the principal branch, so the factors $t/\sqrt{s^2}$ and $s/s$ stay finite as $t\downarrow0$. On $k^2=m_I^2$ with $(k,m_I)\ne(0,0)$, $M(k)$ is defective with two $2\times 2$ Jordan blocks. At the common origin $(k,m_I) = (0,0)$, $M = -m_R \mathbb{I}_4$ is scalar and diagonalizable. At $k^2 = 0$ with $m_I \neq 0$, $M(k)$ is diagonalizable, yet one pair of columns hits a coordinate singularity.
 \end{enumerate}
 
 \begin{table}[htbp]
@@ -428,7 +428,14 @@ Setting $N = \slashed k - i m_I \gamma^5$ ($N^2 = (k^2 - m_I^2)\mathbb{I}_4$) an
 \begin{equation}
   M(k)^{-1} = \frac{\slashed k + m e^{-i\alpha\gamma^5}}{k^2 - m^2}
 \end{equation}
-holds identically everywhere (including at the defective repeated root $k^2 = m_I^2$ when $m_R \neq 0$; Ref.~\cite{Ai:2020ptm} L2458 merely omits $\alpha$ in the exponent). A pole prescription (e.g.\ Feynman $i\epsilon$) remains a separate boundary condition.
+also holds at $k^2=m_I^2$ when $m_R\ne0$, since the denominator there is $-m_R^2$. The repeated root is defective for $k\ne0$. At $k=0$ and $m_I=0$ the scalar matrix has four $1\times1$ Jordan blocks. For the rotated free symbol with real momenta and masses and $0<\vartheta\le\pi/2$, all blocks have size one. Indeed, the discriminant $e^{2i\vartheta}(k^0)^2-|\vec k|^2-m_I^2$ vanishes only in the scalar case. Otherwise the two distinct roots give complementary projectors. A pole prescription remains a separate boundary condition.
+
+For a working copy of Ref.~\cite{Ai:2020ptm}, the numerator at L2458 should read $\slashed p+m e^{-i\alpha\gamma^5}$. At L2465--2469, for a genuine real-time eigenvector $M(k)u=\xi u$, replace the unconditional zero-norm assertion by
+\[
+  (\xi-\xi^*)\,\bar u u=0,\qquad
+  k^0\,\bar u u=\operatorname{Re}(\xi+m_R)\,u^\dagger u .
+\]
+Thus a nonreal eigenvalue forces a null vector. For $k^2>m_I^2$, every nonzero eigenvector has nonzero Dirac norm.
 
 %======================================================================
 \section{Canonical Quantization, Gauge Invariance, Gauss's Law, and Parity}

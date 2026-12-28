@@ -1,0 +1,47 @@
+review_task_id: R001-176
+reviewed_task_id: T001-176
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: |-
+  1–13. Let G₀,…,G₃,H be complex 4 by 4 matrices. The inputs are {Gμ,Gν}=2 diag(1,−1,−1,−1)μν I, G₀ self-adjoint, the other three skew-adjoint, H self-adjoint, H²=I and {H,Gμ}=0. No particular product formula for H is required. The squares, anticommutations and traces follow. The Eμ are self-adjoint, traceless, anticommute with H and have {Eμ,Eν}=2δμν I. The anonymous alias for E is incomplete. Fn_2 uses G₀,−iG₁,−iG₂,−iG₃ in this order, consistent with 44. Fn_5 realizes the assumptions with explicit matrices and H=diag(−1,−1,1,1).
+
+  14–43. For real a,b,k with k a four-vector put K=Σkμ², M=a²+b², T=K+M, r=√(K+b²). F=Σkμ Eμ+bH is traceless Hermitian with F²=r²I. A=aI+iF satisfies A*A=AA*=TI, hence has inverse A*/T for T>0. Its orthonormal eigenbasis has values a±ir of squared modulus T, two of each for r>0. At k=b=0 it is scalar, zero if also a=0. On four circles of period 2π with product probability Haar measure the integer characters are orthonormal and span a uniformly dense algebra. Multiplication by any mode-dependent orthonormal component basis yields dense span in continuous functions and a Hilbert basis in L². The F basis gives unconditional L² reconstruction. Differentiating a real-frequency plane wave on ℝ⁴ gives the symbol A. A scalar multiplier bounded by C≥0 has ℓ² norm as an operator at most C. When M>0 the transported reciprocal eigenvalue multiplier acts on the basis by those reciprocals with operator norm 1/√M.
+
+  44–55. For p=(t,x) real write S=|x|², B=e^(iv)tG₀−ΣxⱼGⱼ−ibH, D=B−aI, N=B+aI, Δ=e^(2iv)t²−S−b² and q=Δ−a². At v=π/2, D=−A(−t,x). B²=ΔI and DN=ND=qI. U=N/q inverts D if q≠0. The squared modulus of e^(2iv)X−Y is (X+Y)²sin²v+(X−Y)²cos²v for real X,Y. With T=t²+S+M, 0<v≤π/2 gives |q|≥T sin v. Here q vanishes only at p=0,M=0, whereas Δ vanishes exactly at p=0,b=0. For Δ≠0 the complementary idempotents (I±B/√Δ)/2 give the decomposition with coefficients −a±√Δ, and their reciprocals for U if also q≠0. Lean totalizes division at zero. At v=0, Δ=0, p≠0, B is nonzero square-zero and D is not diagonalizable.
+
+  56–70. The generators preserve the Euclidean norm. N has bound √(6T), and U has bound √6/(sin v √T) for 0<v≤π/2, T>0. Uniformly bounded blocks preserve ℓ². For this range and M>0 the integer multipliers cut to K≤n² converge in operator norm as n grows. For all real v,a,b the sum of squared entries per mode is at least 1/(6T) on k₀=0,k≠0, and the lattice series of these squared norms is nonsummable. Under the angle and mass restrictions absolutely summable input coefficients give pointwise absolute convergence after multiplication. G₀ admits a nonzero +1 eigenvector. There are nonzero vectors on which U grows without bound as v↓0 for a=1,b=0,p=(1,0,0,0), and separately as n→∞ at v=0,a=1/√2,b=0,p=(n,n,0,0).
+
+  71–95. Fix x and ω=√(S+M). For compactly supported C¹ complex φ, J(c) is the symmetric principal value of ∫φ(t)/(t−c)dt with subtraction on |t−c|≤1. For a countably generated filter, α→c, β→0⁺, s=±1, integrating φ(t)/(t−α−isβ) gives limit J(c)+isπφ(c). For ω>0 set N±=N at v=0,t=±ω. Partial fractions at ±ω exp(−iv) and at ±z with z²=ω²−ish, z→ω, give the same entrywise tested limit as h↓0 for U at v=sh and for N at v=0 divided by t²−ω²+ish. It is [J(ω)N₊−J(−ω)N₋−isπ(φ(ω)N₊+φ(−ω)N₋)]/(2ω). At ω=0 for any v, continuity and φ(0)≠0 give some nonintegrable entry. At v=b=0,p=0,a=1, replacing N by cos(1)I−i sin(1)H violates the product identity.
+
+  96–109. Write [u,w]=u*G₀w, Q=[u,u] real and n=u*u. G₀D−D*G₀=2it sin v I. For 0<v≤π/2 it vanishes iff t=0. Otherwise in this interval each nonzero eigenvector satisfies (ξ−conj ξ)Q=2it sin v n≠0. At v=0, (ξ−conj ξ)Q=0 and tQ=Re(ξ+a)n. With d=t²−S−b² this gives Q=0 for d<0 and Q=±√d n/t≠0 for d>0 on nonzero eigenvectors. For d=0,p≠0 all eigenvectors are null, yet there is y=Bw≠0 with By=0 and 2t[w,y]=n(y). Q(w+cy) attains every real value without changing the image. At p=b=0 the explicit example has D=−aI and values 2,0,−2.
+stage1_sha256: 107cba6dbeaf685731096e9d491ea371de0c908b8027352c62c1ee8463413d93
+stage1_locked_at: "2026-12-27T23:34:14Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-27T23:34:15Z"
+edge_cases_tested: "At ϑ = π/2, p = 0, m_R = 1 and m_I = 0, the symbol is invertible and the totalized positive projector formula gives I₄/2. For p = (1,0,0,0) and m_R = 1 at ϑ = 0, m_I = 1 gives a defective invertible symbol, while m_I = 0 gives a pole with a kernel vector of nonzero Dirac norm. I also checked the positive-angle bounds, both signs of the fixed-spatial-momentum boundary limit for compactly supported C¹ tests at ω > 0, and the nonintegrable entry at ω = 0 when the test is continuous and nonzero at zero."
+summary: |-
+  The T001-176 summary, Lean comment and EQ-26 note say the rotated symbol has “zero Jordan blocks.” For real momenta and masses with 0 < ϑ ≤ π/2 it has four blocks of size one, including at the scalar mode. For fixed ϑ in that interval and T = ‖p‖² + m_R² + m_I² > 0, the inverse norm is at most √6/(sin ϑ √T). A new Lean witness rules out an angle-independent bound even at p = (1,0,0,0), m_R = 1, m_I = 0.
+
+  I corrected the comments and registry, distinguished the Hermitian coefficient of i from the Hermitian part of the Euclidean symbol, and added Lean examples separating diagonalizability from invertibility. The report now distinguishes division by zero in the printed spinors from divergence along a path and gives working-copy corrections for CPlimits.tex L2458 and L2465–2469. The pinned source and signed history are unchanged.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_176.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_176.euclidean_scalar
+  - LeanHEP.Topics.StrongCP.Audits.R001_176.scalar_blocks
+  - LeanHEP.Topics.StrongCP.Audits.R001_176.scalar_at_half_pi
+  - LeanHEP.Topics.StrongCP.Audits.R001_176.rotated_unit_mode
+  - LeanHEP.Topics.StrongCP.Audits.R001_176.defective_but_invertible
+  - LeanHEP.Topics.StrongCP.Audits.R001_176.pole_with_distinct_roots
+  - LeanHEP.Topics.StrongCP.Audits.R001_176.no_uniform_inverse_bound
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: max
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-27T23:57:26Z"
