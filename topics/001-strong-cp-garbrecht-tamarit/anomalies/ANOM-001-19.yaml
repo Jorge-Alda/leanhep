@@ -1,6 +1,6 @@
 id: ANOM-001-19
 topic: 001-strong-cp-garbrecht-tamarit
-status: proposed
+status: approved
 kind: derivation_gap
 title: "Sign errors in the reply's fixed-sector limit, volume-first correlator and alternating sector sum"
 summary: "In reply_to_recents.tex, Xi_{dn} = (-1)^{dn} exp(i dn chi) I_{dn}(2 kappa Omega) (L226). L246-249 prints Xi_{dn+-1}/Xi_{dn} -> 1 at chi = 0; the definition gives -1. The one-instanton and one-anti-instanton terms in the volume-first correlator (L251-265) then enter with +, not -, which agrees with cpconservation.tex L551-552. L279-281 inserts an extra (-1)^{dn}: the printed sum equals exp(+2 kappa Omega cos chi), not exp(-2 kappa Omega cos chi). L305 prints kappa ~ 1/m where the argument needs kappa ~ m. The phase of the volume-first correlator, and hence the paper's CP argument, does not depend on these signs."
@@ -17,4 +17,5 @@ discovered_by:
   reasoning_effort: high
 created_at: "2026-12-28T09:32:27Z"
 github_issue: 934
-spawned_task_id: null
+spawned_task_id: T001-194
+approved_at: "2026-12-28T17:46:03Z"
