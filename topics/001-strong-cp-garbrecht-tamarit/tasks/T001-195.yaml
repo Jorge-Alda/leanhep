@@ -4,9 +4,11 @@ title: "Determine the sign and phase of the regulated determinant ratio and the 
 track: extension
 budget_tier: standard
 estimated_tokens: 8k-20k
-status: pending_review
+status: needs_fix
 github_issue: 959
 depends_on: []
 target_files:
   - LeanHEP/Topics/StrongCP/Extensions/T001_195.lean
 instructions: "Promoted from paper anomaly `ANOM-001-20` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-20.yaml`). Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting the anomaly record, registry notes, reports or audit files. CPlimits.tex L1085-1095, L1141, L1371, L1385-1393, L2123-2130; cpconservation.tex L440-480, L539-542. For finite chiral block matrices and Ginsparg-Wilson matrices, determine how the sign and phase of the regulated determinant ratio depend on the index, the flavour number, the sign of the regulator mass relative to the physical mass and the overall sign of the operator. Then state the sum-first reference angle that follows in each case, and which volume-first statements depend on these choices. Make no continuum claim. Report whatever the calculation gives, including failure on part of the parameter range. State every hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."
+fix_tasks:
+  - F001-195

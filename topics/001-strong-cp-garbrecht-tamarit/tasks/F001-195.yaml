@@ -1,0 +1,19 @@
+id: F001-195
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-195
+triggered_by_review: R001-195
+title: "Fix `summary_drift` discovered in `T001-195` (review `R001-195`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 990
+depends_on:
+  - R001-195
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_195.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-195` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-195.yaml`).
+  Reviewer finding: The finite determinant signs and the regular-cutoff limit agree with their hypotheses. Two correlator docstrings identify the projector expression with an ordinary exponential for arbitrary g5. In the scalar algebra at g5 = 0 and angle π they give different values. State the projector expression for arbitrary g5 and reserve the exponential interpretation for an involution in a matrix algebra.
+  Verify locally with `./leanhep-cli verify --task F001-195` and submit with `./leanhep-cli submit F001-195`.
