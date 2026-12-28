@@ -1,0 +1,36 @@
+{
+  "id": "20261228T013439Z_philip-soerensen-physics_R-F001-171_9293b6",
+  "task_id": "R-F001-171",
+  "reviewed_task_id": "F001-171",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-171] I verified the repair to Ai:2024vfa#DEF-03 against torus.tex lines 192–196. GaugeFaceGluedAll requires differentiable, pointwise-invertible transitions and all four component equations. With the tangential equations and those transition hypotheses fixed, I proved that full matching is equivalent to U A_lower = A_upper U on each normal component.\n\nOn the unit box, no transition family gives full gauge matching for the earlier polynomial field. For the cosine product field, a constant determinant-one matrix gives full matching even though the normal values differ at transverse coordinate zero on each face pair. The scalar constant-curvature family satisfies full matching for every pair of integer fluxes. The definition imposes no corner cocycle equation.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "max"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-171.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R_F001_171.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 9,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 916,
+  "created_at": "2026-12-28T01:34:39Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "c602328e003a396aefe23d3772f59d74805480442dc7872c549b08a66e70ff33",
+    "report_sha256": "ad7500b97d228f4b47ea171c88ead06a64a61a78dc806e4f07d7bbf5176957ee",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": false,
+    "findings_count": 0,
+    "attested_at": "2026-12-28T01:14:27Z"
+  }
+}
