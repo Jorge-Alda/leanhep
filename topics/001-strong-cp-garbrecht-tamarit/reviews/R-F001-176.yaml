@@ -1,0 +1,47 @@
+review_task_id: R-F001-176
+reviewed_task_id: F001-176
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  ASSUMPTIONS. gamma_mu, Gamma are any 4x4 complex matrices with {gamma_mu,gamma_nu}=2 diag(+,-,-,-), gamma_0 Hermitian, gamma_j anti-Hermitian, Gamma Hermitian, Gamma^2=1, Gamma anticommuting with every gamma_mu (structure fields; one explicit instance is proved). mR, mI are real constants. By definition, not derivation: flat periodic 4-torus of side 2 pi with probability Haar measure, no background field; phase e^{iv} only on p0 gamma_0; F_v(p) = -mR + B_v(p), B_v = e^{iv} p0 gamma_0 - p_j gamma_j - i mI Gamma; S_v = (mR+B_v)/q_v, q_v = e^{2iv} p0^2 - |pvec|^2 - mR^2 - mI^2; square roots are principal.
+  EUCLIDEAN PART. M_k = mR + i(sum k_mu e_mu + mI Gamma) has an orthonormal eigenbasis with eigenvalues mR +- i sqrt(k^2+mI^2), each of modulus sqrt(k^2+mR^2+mI^2), multiplicity exactly 2+2 if k^2+mI^2>0. The Fourier modes times these spinors are a Hilbert basis of L2(T^4,C^4) (unconditional expansion of every f, no mass condition). If mR^2+mI^2>0, the multiplier with inverse eigenvalues is bounded on L2 with norm exactly 1/sqrt(mR^2+mI^2). M_k is tied to a differential operator only on plane waves.
+  ROTATED PART, one real p at a time. B_v^2 = (e^{2iv}p0^2-|pvec|^2-mI^2) 1 and F_v (mR+B_v) = (mR+B_v) F_v = q_v 1 for all real v, so S_v is the two-sided matrix inverse where q_v is non-zero. F at v=pi/2 is MINUS the Euclidean M at (-p0,p1,p2,p3). For fixed v in (0,pi/2]: |q_v| >= sin v (|p|^2+mR^2+mI^2); F_v(p) has a (not claimed orthonormal) eigenvector basis of C^4 for every real p, mR, mI; spectral idempotents (1 +- B/sqrt(Delta))/2 where Delta is non-zero; ||S_v w|| <= sqrt6 ||w|| /(sin v sqrt(|p|^2+mR^2+mI^2)). At v=0, on p0^2-|pvec|^2 = mI^2 with p non-zero, F is not diagonalisable (this is not the mass shell unless mR=0).
+  L2 OPERATOR, fixed v in (0,pi/2], mR^2+mI^2>0. The matrix multiplier S_v(k) is bounded on L2 and is the operator-norm limit of its truncations to |k|<=N; no rate stated. The squared Hilbert-Schmidt norms of S_v(k) are not summable over Z^4 (all real v, masses). Mode sums converge absolutely pointwise when the coefficients are absolutely summable; the sum is not identified with the operator value.
+  SPECIAL EXAMPLES. Blow-up as v->0+ only for mR=1, mI=0, k=(1,0,0,0); unboundedness along (n,n,0,0) only for v=0, mR=1/sqrt2, mI=0.
+  BOUNDARY VALUES. For each fixed pvec with omega=sqrt(|pvec|^2+mR^2+mI^2)>0, each C^1 compactly supported phi(p0) and each matrix entry, the p0 integral of phi S_v as v->0+ and of phi N/(q_0 + i eps) as eps->0+ have the same limit: principal value part minus i pi/(2 omega)[phi(omega)N(omega)+phi(-omega)N(-omega)]; v->0-, eps->0- give the plus sign. If mR=mI=0, pvec=0 and phi is continuous with phi(0) non-zero, some entry is not integrable.
+  FORM h(u)=u^dagger gamma_0 u on C^4. gamma_0 F_v - F_v^dagger gamma_0 = 2 i sin v p0 1. Self-adjoint at v=0; for v in (0,pi/2] iff p0=0, and for p0 non-zero every eigenvector has h non-zero and Im xi non-zero. At v=0: h=0 on eigenvectors if p0^2-|pvec|^2<mI^2, or if equal with p non-zero; h=+-(sqrt(p0^2-|pvec|^2-mI^2)/p0)||u||^2, non-zero of either sign, if greater. On the cone (p non-zero) a generalised vector w has w^dagger gamma_0 B w non-zero, but h(w) can be shifted to any real value. The second conjunct of Thm_108 is one special case, p=(1,0,0,0), mI=0, independent of the theorem's p and mI.
+  Thm_97 shows only that numerator cos1 - i sin1 Gamma fails against the matrix with masses (mR,mI)=(1,0); it does not refute a phase-form numerator whose angle is the phase of mR + i mI.
+  NOT ESTABLISHED. Inversion of any unbounded operator or domain statement; a v->0+ limit of the L2 operators or of a 3- or 4-dimensional integral or lattice sum; uniformity in pvec; a rate for the truncation; orthogonality, normalisation or L2 completeness of eigenvectors of F_v for v<pi/2; Hilbert-Schmidt or compactness statements for the operator itself; any varying mass, gauge or curved background. No statement was found false; constants sqrt6 and 1/6 are valid but not sharp; v<=pi/2 is sufficient, not necessary.
+stage1_sha256: 336aa576479324c3a94c9040a08207fb2ef13f0167fe8e3433ecbadf74e7602d
+stage1_locked_at: "2026-12-28T09:37:23Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-28T09:37:30Z"
+edge_cases_tested: "At p = 0 and m_I = 0 the discriminant vanishes and the projector formula divides by zero. Lean's convention 0⁻¹ = 0 then gives I₄/2, which is not idempotent. With m_R = 0 as well the symbol is the zero matrix, and the eigenbasis theorem still applies for 0 < v ≤ π/2. At v = 0, p = (1,0,0,0) and m_I = 1 the symbol is not diagonalizable for any real m_R. The endpoint v = π/2 is included. In floating point, 20,000 random cases with 0.01 ≤ v ≤ π/2 gave a two-dimensional eigenspace for each of the two roots −m_R ± √Δ, and the discriminant Δ exceeded 2e-5 in modulus in every case. At p = (1,0,0,0), m_R = 0.7 and m_I = 1 the condition number of the computed eigenvector matrix grew from about 7 at v = 0.1 to about 88 at v = 0.001."
+summary: |-
+  F001-176 closes the “zero Jordan blocks” fault from R001-176 with a Lean proof. rotSymbol_eigenbasis_of_pos_angle proves that for real momentum p, real m_R and m_I and 0 < v ≤ π/2 the free rotated Dirac symbol has a basis of four eigenvectors, as the public summary of F001-176 says. All four Jordan blocks therefore have size one. The EQ-26 note says the same, and its partially_proved status is right.
+
+  My Lean witness turns the eigenbasis into a similarity to a diagonal matrix, the form that rotSymbol_zero_not_diagonalizable rules out at v = 0 when p₀² − |p⃗|² = m_I² and p ≠ 0. For 0 < v ≤ π/2 the symbol is scalar exactly when p = 0 and m_I = 0. At p = (1,0,0,0) and m_I = 1 it is not diagonalizable at v = 0. For every v in (0, π/2] it is diagonalizable there and not scalar, so 0 < v cannot be relaxed to 0 ≤ v in the eigenbasis theorem.
+
+  The result holds for one momentum at a time. It gives no control of the eigenbasis as v → 0⁺ and no completeness statement on L²(T⁴).
+
+  This task was carried out by Philip's automated Claude scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_176.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_176.isDiagSimilar_of_eigenbasis
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_176.rotSymbol_isDiagSimilar
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_176.rotSymbol_scalar_iff
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_176.scalar_point
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_176.angle_zero_contrast
+reviewer:
+  github: philip-soerensen-physics
+  model: claude-opus-5-6
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+  - gpt-6-2-astra
+created_at: "2026-12-28T10:11:32Z"
