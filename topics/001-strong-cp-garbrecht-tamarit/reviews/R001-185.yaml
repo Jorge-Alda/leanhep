@@ -1,0 +1,59 @@
+review_task_id: R001-185
+reviewed_task_id: T001-185
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Blind reading of the anonymized module (263 theorem statements, 102 definitions, no sorry or axiom visible in the source). No analytic fact is assumed: the hypotheses are only size, sign, angle, zero/non-zero and HasSum/Differentiable conditions. All limits are pointwise in the fixed data. No uniformity and no joint limit in both sizes is stated for fixed-label or window weights, and no theorem sends the window size N to infinity after the outer size.
+
+  (A) Gaussian family, n>=1 inner and m>=1 outer variables, beta>0, inner angle a, outer angle b, d=a-b, y=1/(4 pi^2 beta). For observables exp(sum c_p x_p), as m->inf at fixed n: (i) label-by-label and window |q|<=N with D_N(b)=sum e^{ibq} != 0 converge to the Gaussian expectation at angle a-b; (ii) the full sum over q converges to the expectation at angle a-2 pi k when |b-2 pi k|<pi, so for |b|<pi it depends on a alone; at b=pi+2 pi k it is the expectation at a-b times a quotient of cosines cos(S1/(2 beta)), whose denominator is a cosh and never zero; (iii) D_N(b)=0 iff b=2 pi k/(2N+1)+2 pi j with 1<=k<=2N, and then the limit has the extra quotient F(shifted c)/F(source), F=1+i S1 tan(b/2)/(pi beta), if F(source)=1-t d != 0 with t=n tan(b/2)/(2 pi^2 beta); if F(source)=0 a limit exists iff sum c_p=0. N->inf at fixed n,m recovers the full sum. Iterated limits (m first, then more inner variables with the observable fixed) give a-2 pi k, a-b, or at b=pi+2 pi k a choice by the sign of a-b; at window zeros the correction disappears unless a=b.
+  Source response at fixed b, m->inf: label-by-label mean = q/(n+m)+i f(a-b), f=m/(4 pi^2 beta(n+m)) -> y, limit i y (a-b), zero at a=b, and invariant when a and b are shifted together. The window with D_N != 0 has mean i y d and curvature y. At D_N=0 with 1-td != 0: mean i(y d+(t/n)/(1-td)), curvature y+(t^2/n)/(1-td)^2. If 1-td=0 the source ratio has no limit for any s != 0. The full sum has -(a-2 pi k)y and y inside the open cell, and a two-label mixture at b=pi+2 pi k. Total-label variance/(n+m): tends to 0 for a window with D_N != 0; at D_N=0 the variance/(n+m)^2 tends to a non-zero constant.
+
+  (B) Bessel family, inner size A=kappa V, outer size B=kappa W, fixed-total-label weights Sec(d)=sum_j e^{iaj}e^{ib(d-j)}I_j(2A)I_{d-j}(2B). Full sum: exact product exp(2A cos a)exp(2B cos b); inner source ratio exp(2A(cos(a+s)-cos a)), independent of B and b; inner mean/V=2 i kappa sin a and connected variance/V=2 kappa cos a at every finite V>0; raw second moment/V -> -inf when sin a != 0, kappa>0. Total connected variance/(V+W) -> 2 kappa cos b, equal to the inner one iff cos a=cos b. For each fixed d, and for a window with D_N(b) != 0, B->inf gives the same formulas with a replaced by a-b, hence mean 0 and variance 2 kappa at a=b, while the total variance per size is identically 0 at fixed d and tends to 0 in the window. At D_N(b)=0 with r=1-4A sin(a-b)tan(b/2) != 0 the ratio has the extra factor r(a+s)/r(a), the mean density is i(2 kappa sin x+t cos x/(1-V t sin x)), x=a-b, t=4 kappa tan(b/2), and the total variance per size is unbounded. If r=0 (A>0) the ratio converges near s=0 for no full neighbourhood. After B->inf, letting V->inf gives back 2 kappa sin x and 2 kappa cos x if t sin x != 0, but at sin x=0 the mean stays at t cos x and the variance grows linearly in V. Full and fixed-label source ratios agree for all s iff b is in 2 pi Z (A>0; same in the Gaussian family with a-2 pi k).
+
+  (C) Two last definitions only: for a kernel K on R^4 x R^4 the one-point form (int_Omega K(x,0))/(16 pi^2)^2 and the volume-averaged double integral over Omega. Integrability, measurability and 0<vol<inf are explicit arguments. No theorem relates the two or connects them with (A) or (B).
+
+  Degenerate inputs: n=0, m=0, beta<=0 are excluded or trivial; tan(b/2) at odd multiples of pi is junk but D_N(b)=+-1 there, so the zero-window statements never meet it; N=0 makes the zero-window statements vacuous; A=0 or kappa=0 is trivial; V=0 and V+W=0 are excluded. One negated statement denies a conjunction (denominator eventually non-zero and ratio convergent); for A>0 other theorems show that the denominator is eventually non-zero. Formulas were recomputed by two isolated workers without tools and spot-checked numerically; no wrong formula was found.
+stage1_sha256: 0ca6a40d3d69bb459a814767cd592bc2130865568985ba55ab7bbe4309a3ca52
+stage1_locked_at: "2026-12-28T15:38:18Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-28T15:38:24Z"
+edge_cases_tested: "Lean witnesses: the angle 2π/3 at cutoff N = 1, where the phase sum vanishes, with the factor of the first denominator coefficient equal to one at equal angles and equal to zero at a tuned interior angle, in the gas at A = 1 and for one plaquette at β = 1. In the gas case every neighborhood of zero contains a source without a finite limit, and for the plaquette no nonzero source has one. The exterior angle π, where the connected second moment of the total charge density has a nonzero limit. A constant correlator on [0,2]⁴ for the two four-dimensional definitions. Checked by hand: N = 0 makes the root statements vacuous. At an exterior angle that is an odd multiple of π, Lean's tangent of half the angle is 0, but the phase sum is ±1 there, so no root statement uses it. A = 0, n = 0, m = 0, V = 0 and V + W = 0 are trivial or excluded. Numerically, limit formulas for the full sum, fixed sectors, cutoff roots, a tuned root and the crossing were compared with the finite sums at large exterior size. No theorem gives uniformity or a joint limit of both volumes in a fixed sector or at a fixed cutoff, and the prose claims none."
+summary: |-
+  Certified T001-185. The locked blind reading of its 263 statements agrees with the public summary, the docstrings and the five linked registry items, and no formula was found to be wrong. All theorems use only the three standard axioms.
+
+  The witness file fixes the angle 2π/3 and the cutoff |q| ≤ 1, where the exterior phase sum cancels. For κ, V > 0 and equal angles, the interior density of the dilute gas after the exterior limit is 0 in every fixed sector, 4√3 κ i with this cutoff and √3 κ i in the full sum. Both cutoff-root cases, with a surviving and with a vanishing first denominator coefficient, occur in the gas and for one Gaussian plaquette. In the Gaussian model at the exterior angle π, the connected second moment of the total charge density has a nonzero limit for every interior angle. For a constant correlator on a cube the two four-dimensional susceptibility definitions agree.
+
+  For κ, V > 0 and one uniform angle a, the local connected susceptibility of the gas tends to 2κ in a fixed sector and to 2κ cos a in the full sum. The two agree exactly when a is a multiple of 2π. This is proposed as an anomaly for Ai:2024cnp#CLAIM-03.
+
+  This task was carried out by Philip's automated Claude scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_185.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.tan_root
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.phase_root
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.dirichlet_root
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.uniform_densities
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.uniform_local_orders
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.gas_root_cases
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.lattice_root_cases
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.crossing_connected_ne
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.cube_volume
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.cube_measurable
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.cube_pos
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.cube_finite
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.cube_real
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.cube_const
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.unit_inner
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.unit_outer
+  - LeanHEP.Topics.StrongCP.Audits.R001_185.constant_correlator
+reviewer:
+  github: philip-soerensen-physics
+  model: claude-opus-5-6
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-28T16:03:12Z"
+paper_anomaly_id: ANOM-001-21
