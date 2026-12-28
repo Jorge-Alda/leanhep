@@ -1,0 +1,18 @@
+id: ANOM-001-21
+topic: 001-strong-cp-garbrecht-tamarit
+status: proposed
+kind: derivation_gap
+title: Order independence of the local susceptibility fails in the dilute gas at a uniform angle outside 2πℤ
+summary: "Ai:2024cnp, reply_to_recents.tex L92 argues that the local susceptibility does not vanish in a fixed sector and that its value after summing over sectors is therefore independent of the order of limits. In the factorized dilute gas with activity κ > 0, take one angle a (including the flavour sign) and a window of volume V > 0. In the full sum the connected second moment of the window charge divided by V is 2κ cos a at every exterior volume. In a fixed total-charge sector it tends to 2κ as the exterior grows. The two values agree if and only if a is a multiple of 2π (uniform_local_orders in R001_185.lean). A nonzero fixed-sector value is therefore not sufficient for order independence in this model. At a in 2πℤ the statement of the paper holds in the gas."
+proposed_extension: Compare the two orders for the raw second moment of the window charge in the same gas, and determine for which sector weights the local connected susceptibility is the same in both orders at every uniform angle.
+source_task_id: T001-185
+claim_ids: []
+note_file: null
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_185.lean
+discovered_by:
+  github: philip-soerensen-physics
+  model: claude-opus-5-6
+  reasoning_effort: xhigh
+created_at: "2026-12-28T16:03:12Z"
+github_issue: null
+spawned_task_id: null
