@@ -758,7 +758,7 @@ items:
       \end{align}
     mathematical_summary: The authors report the free contribution plus κ times the averaged overlap times exp(−iαγ⁵)/m after the volume limit followed by the cutoff limit.
     notes: "Take x = 2κΩ → +∞, for example at fixed κ > 0. The fixed-index asymptotic in ASSUMP-02 then gives this cancellation at a fixed cutoff if the leading denominator is nonzero. For w = −exp(i(α + θ)) = exp(2πi/3), the sum of w^n over |n| ≤ N vanishes at N = 3k + 1. Such windows occur infinitely often. Taking the outer limit requires a separate analysis of those ratios. T001-102 treats the one-flavour sector sums of the dilute gas with real y = kappa > 0 and real volume x → ∞ (tendsto_normCorr_euclidean; the factor (-1)^{n+nbar} is explicit in the summand, so the Bessel argument is 2yx with twist −e^{i(alpha+theta)}). For m != 0, at cutoffs with nonvanishing Dirichlet sum the volume limit is S + (kappa h/m) e^{-i alpha gamma^5}, matching L550–552. Exceptional cutoffs exist iff alpha + theta = pi p/r with p, r odd and r not dividing p. For h != 0 and m != 0 (nontrivial Hausdorff algebra) they give a different value, and the outer limit exists exactly off this set of angles. Here h, S, m are scalar coefficients and gamma^5 an abstract involution, not the spinor propagators of the source, and the averaging over overlaps is not formalized. Status partially_proved: the printed formula fails at the exceptional angles.
-      In the factorial matrix model of T001-191 with no paired blocks and scale x>0, a common source on the unpaired entries gives the coefficient x exp(i θd + i α(d−k)) times the Bessel weight of d−k, for k=+1 or −1. This also holds at m=0. At fixed positive mass and activity density, the normalized translated-weight ratio tends to exp(−i k α) as volume grows at a regular fixed cutoff. At finite positive volume the chiral limit depends on which charges the regulator includes. The matrix calculation isolates the vertex coefficient from the spinor overlaps of the correlator."
+      In the factorial matrix model of T001-191 with no paired blocks and scale x>0, a common source on the unpaired entries gives the coefficient x exp(i θd + i α(d−k)) times the Bessel weight of d−k, for k=+1 or −1. This also holds at m=0. At fixed positive mass and activity density, the normalized translated-weight ratio tends to exp(−i k α) as volume grows at a regular fixed cutoff. At finite positive volume the chiral limit depends on which charges the regulator includes. The matrix calculation isolates the vertex coefficient from the spinor overlaps of the correlator. T001-183 identifies the positive-activity gas coefficients with the integer Bessel weights. At a regular fixed cutoff a continuous scalar angular insertion samples its value at zero. At one third of a turn and cutoff one, an explicit trigonometric insertion with value one at zero gives minus one at every volume, with nonzero denominator. These are angular insertions in the gas model."
     assumptions:
       - "Ai:2024cnp#ASSUMP-01"
       - "Ai:2024cnp#ASSUMP-02"
@@ -768,6 +768,16 @@ items:
       - "Ai:2024cnp#LIMIT-03"
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.regular_sharp_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.gas_fourierCoeff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.gas_bessel_shift_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.gas_exceptional_cutoff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.sharpKernel_eq_zero_iff_torsion
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Sums.bessel_root_all
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
@@ -1458,6 +1468,22 @@ items:
     validity_limits: []
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.fixedRatio_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.PowerWellPartition.fixedRatio_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.PowerWellPartition.sharpRatio_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.regular_sharp_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.moment_ratio_exp_error_le
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.varying_potential_ratio_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.twoWell_odd_obstruction
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.gas_sharp_orders
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.window_order_of_limits_noncommute_pi_div_two
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
@@ -1473,7 +1499,7 @@ items:
       model: Gemini 4 Carbon
       reasoning_effort: medium
     recorded_at: "2026-12-13T09:27:19Z"
-    notes: "T001-165 evaluates the infinite-volume-first ordering (Order 2: P2 -> infinity at fixed charge cutoff N, then N -> infinity) for local window observables in the 2D compact U(1) Villain/Gaussian lattice gauge model (1 <= P1, beta > 0; 4D QCD and fermion determinants are outside). Whenever dirichletKernel N gamma != 0, EWindowTrunc converges as P2 -> infinity to the gamma-independent open-boundary value windowOpenExp P1 beta 0 (expObs c) = exp(T(c)/(2*beta)). At gamma = pi/2, dirichletKernel N (pi/2) != 0 for all N : N, so Order 2 gives exp(-1/(2*beta)) (wilsonLoopObs P1 1 1) and exp(-P1/(8*pi^2*beta)) (localPhaseObs P1 1), strictly distinct from Order 1 (exp(-1/(2*beta) - 1/(4*beta)) and exp(-P1*(1+pi)/(8*pi^2*beta))). At every Dirichlet zero gamma = 2*pi*k/(2*N+1) in (0, 2*pi) (1 <= N, 1 <= k <= 2*N), the inner limit is multiplied by (1 + I*S(c)/(pi*beta)*tan(gamma/2)), giving exp(T(c)/(2*beta)) * (1 + I*S(c)/(pi*beta)*tan(gamma/2)), and the total-charge log-derivative (deriv (t |-> ZTrunc P N beta t) gamma / ZTrunc P N beta gamma) / P converges to -(1/(2*pi^2*beta))*tan(gamma/2) (linear divergence in P). At gamma = 2*pi/3, for any c with cSum c != 0, EWindowTrunc oscillates between N = 3*m and N = 3*m + 1 so no outer N -> infinity limit exists. EWindowTrunc uses Lean totalized division (a/0 = 0); denominator non-vanishing for large P2 holds by dirichletKernel N gamma != 0 or dirichletMom2 N gamma != 0 at roots."
+    notes: "T001-165 evaluates the infinite-volume-first ordering (Order 2: P2 -> infinity at fixed charge cutoff N, then N -> infinity) for local window observables in the 2D compact U(1) Villain/Gaussian lattice gauge model (1 <= P1, beta > 0; 4D QCD and fermion determinants are outside). Whenever dirichletKernel N gamma != 0, EWindowTrunc converges as P2 -> infinity to the gamma-independent open-boundary value windowOpenExp P1 beta 0 (expObs c) = exp(T(c)/(2*beta)). At gamma = pi/2, dirichletKernel N (pi/2) != 0 for all N : N, so Order 2 gives exp(-1/(2*beta)) (wilsonLoopObs P1 1 1) and exp(-P1/(8*pi^2*beta)) (localPhaseObs P1 1), strictly distinct from Order 1 (exp(-1/(2*beta) - 1/(4*beta)) and exp(-P1*(1+pi)/(8*pi^2*beta))). At every Dirichlet zero gamma = 2*pi*k/(2*N+1) in (0, 2*pi) (1 <= N, 1 <= k <= 2*N), the inner limit is multiplied by (1 + I*S(c)/(pi*beta)*tan(gamma/2)), giving exp(T(c)/(2*beta)) * (1 + I*S(c)/(pi*beta)*tan(gamma/2)), and the total-charge log-derivative (deriv (t |-> ZTrunc P N beta t) gamma / ZTrunc P N beta gamma) / P converges to -(1/(2*pi^2*beta))*tan(gamma/2) (linear divergence in P). At gamma = 2*pi/3, for any c with cSum c != 0, EWindowTrunc oscillates between N = 3*m and N = 3*m + 1 so no outer N -> infinity limit exists. EWindowTrunc uses Lean totalized division (a/0 = 0); denominator non-vanishing for large P2 holds by dirichletKernel N gamma != 0 or dirichletMom2 N gamma != 0 at roots. T001-183 treats a finite circle model with a continuous angular energy and insertion. At a unique minimum every fixed sector samples the insertion there. The same holds for a fixed sharp cutoff when its Dirichlet kernel is nonzero at the minimum. The denominator is eventually nonzero in both cases. For several minima, suppose one period is partitioned into arcs on which the excess above a common minimum equals a positive continuous factor times a positive power of the distance from the chosen endpoint. At a fixed sector or sharp cutoff, only arcs with the largest exponent enter the leading ratio. Each such side contributes its one-sided Laplace weight times the numerator or denominator insertion at the endpoint. The ratio formula requires a nonzero sum of the leading denominator terms."
   - id: "Ai:2024cnp#EQ-02"
     kind: equation
     title: Conventional finite-volume pure-gauge-boundary limit ordering
@@ -1501,6 +1527,14 @@ items:
     validity_limits: []
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.fejerRatio_tendsto_full
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.sharpRatio_tendsto_full
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.fullSum_ratio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.lattice_fullSum_ratio
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_165.tendsto_EWindowFull_atTop_P2_expObs
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_165.lean
@@ -1530,7 +1564,7 @@ items:
       model: Gemini 4 Carbon
       reasoning_effort: medium
     recorded_at: "2026-12-13T09:27:19Z"
-    notes: "T001-165 evaluates the finite-volume sector-summed ordering (Order 1: N -> infinity at finite P1 + P2, then P2 -> infinity) and unrestricted open-boundary integrals in the 2D compact U(1) Villain/Gaussian lattice gauge model (1 <= P1, beta > 0) and open-boundary Wilson model (beta >= 0 for wilson_modeCoeff_has_real_zero; 4D QCD is outside). In Order 1, EWindowFull P1 P2 beta gamma (expObs c) -> windowOpenExp P1 beta gamma (expObs c) for gamma in (-pi, pi) and to the symmetric average (windowOpenExp P1 beta pi (expObs c) + windowOpenExp P1 beta (-pi) (expObs c)) / 2 at gamma = pi (with 2*pi-periodicity in gamma). Window-source J-derivatives of chargeSourceObs at J = 0 commute with P2 -> infinity on (-pi, pi) and at gamma = pi (first derivative 0 for all P2 >= 1, second derivative -> P1/(4*pi^2*beta) - P1^2/(16*pi^2*beta^2)), while at gamma = pi and nonzero real J_r = (2*pi^2*beta/P1)*(2*r+1) (r : Z), for every P2 >= 1, both finite-P2 ZWindowFull and the limiting expectation exp(P1*J_r^2/(8*pi^2*beta)) * cos(P1*J_r/(4*pi*beta)) vanish. For the total-charge source, deriv (freeEnergyPer P beta) gamma -> gamma/(4*pi^2*beta) on (-pi, pi), whereas at gamma = pi it is 0 for every P >= 1 and freeEnergyLimit beta has distinct one-sided derivatives +/- 1/(4*pi*beta) (non-differentiable), and the Order-1 unit Wilson loop has a jump discontinuity at pi. In unrestricted open-boundary Model A, exterior plaquettes cancel identically for all P2 : N, matching Order 1 on (-pi, pi) for every expObs c, but differing for wilsonLoopObs P1 1 1 at gamma = pi (exp(-1/beta) vs (1+exp(-1/beta))/2) and gamma = 2*pi (exp(-3/(2*beta)) vs exp(-1/(2*beta))). In unrestricted open-boundary Wilson Model B (beta >= 0), modeCoeff (wilsonWeight beta) nu has a real zero at some nu > 1/2."
+    notes: "T001-165 evaluates the finite-volume sector-summed ordering (Order 1: N -> infinity at finite P1 + P2, then P2 -> infinity) and unrestricted open-boundary integrals in the 2D compact U(1) Villain/Gaussian lattice gauge model (1 <= P1, beta > 0) and open-boundary Wilson model (beta >= 0 for wilson_modeCoeff_has_real_zero; 4D QCD is outside). In Order 1, EWindowFull P1 P2 beta gamma (expObs c) -> windowOpenExp P1 beta gamma (expObs c) for gamma in (-pi, pi) and to the symmetric average (windowOpenExp P1 beta pi (expObs c) + windowOpenExp P1 beta (-pi) (expObs c)) / 2 at gamma = pi (with 2*pi-periodicity in gamma). Window-source J-derivatives of chargeSourceObs at J = 0 commute with P2 -> infinity on (-pi, pi) and at gamma = pi (first derivative 0 for all P2 >= 1, second derivative -> P1/(4*pi^2*beta) - P1^2/(16*pi^2*beta^2)), while at gamma = pi and nonzero real J_r = (2*pi^2*beta/P1)*(2*r+1) (r : Z), for every P2 >= 1, both finite-P2 ZWindowFull and the limiting expectation exp(P1*J_r^2/(8*pi^2*beta)) * cos(P1*J_r/(4*pi*beta)) vanish. For the total-charge source, deriv (freeEnergyPer P beta) gamma -> gamma/(4*pi^2*beta) on (-pi, pi), whereas at gamma = pi it is 0 for every P >= 1 and freeEnergyLimit beta has distinct one-sided derivatives +/- 1/(4*pi*beta) (non-differentiable), and the Order-1 unit Wilson loop has a jump discontinuity at pi. In unrestricted open-boundary Model A, exterior plaquettes cancel identically for all P2 : N, matching Order 1 on (-pi, pi) for every expObs c, but differing for wilsonLoopObs P1 1 1 at gamma = pi (exp(-1/beta) vs (1+exp(-1/beta))/2) and gamma = 2*pi (exp(-3/(2*beta)) vs exp(-1/(2*beta))). In unrestricted open-boundary Wilson Model B (beta >= 0), modeCoeff (wilsonWeight beta) nu has a real zero at some nu > 1/2. T001-183 reconstructs the insertion at the evaluation angle at fixed real volume. Continuity suffices for the separately averaged numerator and denominator. For ordinary sharp partial sums the theorem also assumes absolute summability of both Fourier coefficient sequences."
   - id: "Ai:2024cnp#CLAIM-01"
     kind: claim
     title: Volume-first limit of the winding density for either sign of Δn
@@ -1975,8 +2009,14 @@ items:
       F001-78 (periodic lattice, T001-78). Take m > 0, B ≥ 0 and a fixed window of W > 0 sites containing the insertion. Removing the symmetric sector cutoff first gives B locally and c = 1/(4π²m) globally for every twist outside the half-integers, including nontrivial odd-order roots of the phase exp(2πit).
       Taking volume first gives B locally and zero globally whenever the phase is outside the nontrivial odd-order roots, including at half-integer twists. Both formulas apply away from the union of the two exceptional sets.
       At a half-integer twist the sector-first local limit is B + W times the nonzero halfCoefficient(m,0), and the real part of the inner global limit tends to negative infinity with L. At a nontrivial odd-order root neither volume-first iterated limit exists for a fixed positive window. These results concern the circular lattice model.
-      T001-185 gives order-dependent results for two-angle Gaussian plaquette and dilute-gas models. In the unrestricted gas with positive activity and positive window volume, the local and exterior-limit global connected susceptibilities agree exactly when the cosines of the two angles agree. In a fixed Gaussian sector the raw total-charge second moment per volume tends to zero while the interior response tends to 1/(4π²β) for β>0."
+      T001-185 gives order-dependent results for two-angle Gaussian plaquette and dilute-gas models. In the unrestricted gas with positive activity and positive window volume, the local and exterior-limit global connected susceptibilities agree exactly when the cosines of the two angles agree. In a fixed Gaussian sector the raw total-charge second moment per volume tends to zero while the interior response tends to 1/(4π²β) for β>0. T001-183 obtains a vanishing large-volume connected global charge variance per volume at every fixed cutoff at zero angle in the positive-activity gas. At zero angle the physical-angle curvature of the fully reconstructed log partition, with the conventional minus sign and division by volume, is 2κ at each positive volume. The curvature is taken after Fejér reconstruction."
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.gas_susceptibility_orders
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.cutoff_susceptibility_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_183.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_183.fullSusceptibility_turns
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_185.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_185.LatticeLocal.global_connected_trunc_regular
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_185.lean
