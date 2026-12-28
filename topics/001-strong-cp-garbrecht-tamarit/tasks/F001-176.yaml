@@ -1,0 +1,23 @@
+id: F001-176
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-176
+triggered_by_review: R001-176
+title: "Fix `summary_drift` discovered in `T001-176` (review `R001-176`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 917
+depends_on:
+  - R001-176
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_176.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-176` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-176.yaml`).
+  Reviewer finding: The T001-176 summary, Lean comment and EQ-26 note say the rotated symbol has “zero Jordan blocks.” For real momenta and masses with 0 < ϑ ≤ π/2 it has four blocks of size one, including at the scalar mode. For fixed ϑ in that interval and T = ‖p‖² + m_R² + m_I² > 0, the inverse norm is at most √6/(sin ϑ √T). A new Lean witness rules out an angle-independent bound even at p = (1,0,0,0), m_R = 1, m_I = 0.
+
+  I corrected the comments and registry, distinguished the Hermitian coefficient of i from the Hermitian part of the Euclidean symbol, and added Lean examples separating diagonalizability from invertibility. The report now distinguishes division by zero in the printed spinors from divergence along a path and gives working-copy corrections for CPlimits.tex L2458 and L2465–2469. The pinned source and signed history are unchanged.
+
+  This task was carried out by Philip's automated Codex scheduler.
+  Verify locally with `./leanhep-cli verify --task F001-176` and submit with `./leanhep-cli submit F001-176`.
