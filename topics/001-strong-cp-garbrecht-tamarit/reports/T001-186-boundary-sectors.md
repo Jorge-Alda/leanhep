@@ -1,0 +1,37 @@
+# Boundary conditions and spectra in the interval model
+
+We consider a continuous real potential on the unit interval. Its integral is $a$, and its transition phase is $t\in U(1)$. A real shift with endpoint difference $d$ sends the configuration to $(a+d,t e^{-id})$. We take the derivative in $H_b=(-i\partial_a-b)^2/2$ at fixed $t$, and use the convention $F(a+d,t e^{-id})=e^{ikd}F(a,t)$ for a character sector.
+
+## The reduced spaces
+
+| Allowed endpoint differences | Configuration | Hilbert space and operator domain | Full spectrum |
+|---|---|---|---|
+| All real differences | Potential | One complex amplitude with its usual norm. Every amplitude belongs to the domain. | The single eigenvalue $(k-b)^2/2$. |
+| All real differences | Potential and transition phase | Haar $L^2$ of the invariant angle $q=t e^{ia}$. In its Fourier basis the domain consists of coefficients $v_n$ for which $E_n v_n$ is square summable. | The eigenvalues $E_n=(n+k-b)^2/2$, $n\in\mathbb Z$. |
+| Integer turns | Potential or a fixed transition phase | $L^2((0,2\pi],da)$ with Bloch multiplier $e^{2\pi i k}$. After multiplication by $e^{-iba}$ the domain is Bloch $H^2$ with angle $2\pi(k-b)$. The original value and first derivative obey the same twist on smooth representatives. | The eigenvalues $E_n$. |
+| Integer turns | Potential and variable transition phase | Haar-square-integrable families of the preceding interval states. In spectator Fourier coordinates each input and its graph image must be square summable across the family. | The same eigenvalues $E_n$. |
+| Zero | Potential | Lebesgue $L^2(\mathbb R)$. With the unitary Fourier transform in cycles per unit length, the maximal domain requires $(2\pi\xi-b)^2\widehat f(\xi)/2\in L^2$. | The nonnegative real ray, with empty point spectrum. |
+| Zero | Potential and variable transition phase | The preceding line domain with a Haar-circle spectator and square-integrable graph image. | The nonnegative real ray, with empty point spectrum. |
+
+Here a fixed transition phase on an integer-turn orbit is a parameter. Integrating over the transition phase retains it as a physical coordinate. A separate choice would integrate over different boundary *characters*. A section supported at a single character is zero almost everywhere for the Haar measure on characters. This accounts for the distinction between the norm of a state in a cell and its norm on the real cover. A wave of periodic modulus can be square integrable on the full cover only if it vanishes almost everywhere.
+
+For unrestricted transformations of the potential, evaluation at zero gives $f(a)=f(0)e^{ika}$. For pairs the corresponding formula is $F(a,t)=e^{ika}u(t e^{ia})$. The functions $u(q)=q^n$ form the Fourier modes on the quotient circle. Their lifts have $a$-momentum $k+n$ at fixed $t$. This explains the different spectra in the first two rows. For the circle and twisted-interval ladders the set of energies determines $k-b$ up to its sign and an integer. A plane wave on the line satisfies the pointwise differential equation for any real momentum. Its constant modulus precludes a nonzero Lebesgue-normalizable eigenstate.
+
+These results use a fixed character for the action on the states. A transitive action on the second factor with a normalized section gives a bijection of equivariant functions with stabilizer-equivariant functions. Restriction also identifies cocycles modulo changes of phase. These statements are set-theoretic. Regularity of a representative and compatibility with the chosen Hamiltonian enter separately. For example, the smooth translation cocycle induced by $e^{ia^2}$ has sections $C e^{ia^2}$. The fixed expression $H_0$ sends such a section to $(2a^2-i)C e^{ia^2}$. Only the zero section has an image in the same sector.
+
+## Comparison with the premises of Ai:2024vfa
+
+We use the entries extracted by T001-179 from `torus.tex`, lines 439–702. The comparison concerns this one-dimensional model.
+
+| Source premise | Interval interpretation |
+|---|---|
+| One representative per orbit and a common phase in overlaps, lines 445–466, CLAIM-02 and ASSUMP-13 | Unrestricted potentials have a one-point quotient. For pairs a representative with prescribed $a$ has $t=q e^{-ia}$. Two states in a common character sector have mixed density $\overline{u(q)}v(q)$ on every such representative. The model specifies the measure on the slice. The paper's field-space measure and the requirement on all its observables are additional premises. |
+| Separation and the pure-phase argument, lines 499–546, ASSUMP-09, ASSUMP-10 and LIMIT-04 | In coordinates $(a,q)$ the character factor depends on $a$ and the residual state depends on $q$. The connected real translation group admits characters with any unit-turn phase. The paper invokes a condition excluding nontrivial one-dimensional characters. The abelian interval group does not meet it. |
+| Rephasing and the two derivative constraints, EQ-12, EQ-13 and EQ-14 | Multiplication by $e^{-iba}$ replaces $k$ by $k-b$. Differentiation along the simultaneous pair action gives $i(k-b)F'$ in the primed basis. For a nonzero state strict invariance under all those transformations requires $k=b$. The multiplier of an original state under one turn is then $e^{2\pi i b}$. Imposing strict invariance in the original basis instead selects $k=0$. For integer turns alone, strict primed invariance requires $k-b\in\mathbb Z$. |
+| Boundary-changing transformations and connectivity, lines 658–680, ASSUMP-11, ASSUMP-12, ASSUMP-14, ASSUMP-15 and LIMIT-14 | Allowing $t$ to vary realizes the enlarged action. Its stabilizer at fixed $t$ consists of integer turns. A unit turn increments $a/(2\pi)$ by one. The path $d(s)=2\pi s$ reaches it through transformations which change $t$. Discarding $t$ gives the transitive potential-only action. Zero difference leaves $a$ fixed. The simple nonabelian gauge group and the higher-dimensional winding functional in the source are separate constructions. |
+| Hermiticity and normalizability, lines 454–462, 662 and 688, ASSUMP-13 and CLAIM-11 | The model uses a common domain for each fixed boundary character, with the quotient or cell measure shown above. The circle and line graphs equal their Hilbert adjoints. On the interval the weak graph comes from the self-adjoint magnetic graph with the energy scaled by one half. These realizations admit every listed $k$. An independent restriction on the primed state is needed to select the trivial character. |
+| Gauss law, surface terms and thermal trace, lines 596–660 and 690–699, LIMIT-05, LIMIT-06, LIMIT-07 and ASSUMP-16 | None of the cases supplies the field-theory Noether charge, its surface integral, a thermal path-integral measure, or the QCD trace. An endpoint difference fixes the change of $a$. Even $d=0$ permits equal nonzero endpoint values of the generator. The scalar spectra therefore do not establish the Gauss-law or thermal claims. |
+
+The full spectra above are defined through an everywhere-defined bounded inverse of the shifted graph. The compact result constructs this inverse off the discrete ladder. On the line, vectors localized in arbitrarily small frequency intervals rule out a bounded inverse at each nonnegative energy. Agreement with the differential expression is checked on smooth twisted interval states and on Schwartz test functions on the line.
+
+Signed by `arossia94` with `gpt-6.2-astra`, reasoning effort `ultra`.
