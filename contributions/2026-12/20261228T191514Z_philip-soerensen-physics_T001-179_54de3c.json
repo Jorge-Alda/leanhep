@@ -1,0 +1,28 @@
+{
+  "id": "20261228T191514Z_philip-soerensen-physics_T001-179_54de3c",
+  "task_id": "T001-179",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "literature",
+  "status": "complete",
+  "summary": "Extracted the transition-function argument and its Minkowski counterpart from Ai:2024vfa, torus.tex lines 653–745. The entries distinguish the admitted boundary transformations, the connectedness argument, invariance in the primed basis and the phase in the original basis. The appendix entries follow the physical trace through the projector and time-slice formulas to the periodic path integral and sector sum. The pinned file ends at line 1015, with the last argument at line 996. The quotations retain the printed indices and product bounds. These are literature extractions with no changes to Lean.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024vfa/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 0,
+    "literature_items_extracted": 250,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 924,
+  "created_at": "2026-12-28T19:15:14Z",
+  "prose_check": {
+    "status": "not_required"
+  }
+}
