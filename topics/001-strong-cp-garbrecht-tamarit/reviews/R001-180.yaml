@@ -1,0 +1,24 @@
+review_task_id: R001-180
+reviewed_task_id: T001-180
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For n,b≥0 and d=n−b, the weights contain one factorial for each index. Decrementing b selects d+1, and decrementing n selects d−1, with negative occupations omitted. Summing the already weighted correlator with a second 1/(n!b!) does not yield this reindexing: at (2,0) the extra weight is 1/2. For positive kV tending to infinity at fixed d, the adjacent Bessel quotients tend to one, whereas the signed weights have adjacent quotients tending to −exp(±ic). At c=0 the printed +1 disagrees. In a finite symmetric window the leading normalization is a geometric sum in −exp(i(c+v)); at c+v=π/3 it vanishes for N=1 mod 3, so leading-order cancellation alone cannot give a normalized limit there. At finite V the bilateral generating function gives exp(−2kV cos c) for weights with one parity factor; a second parity factor changes the sign of the exponent at v=0. For real m≠0 and z=m exp(iu), the powers of m cancel in each rewritten weight. If k scales as a nonzero constant divided by m, k/m scales as m⁻². A regular function of z and its conjugate need not be affine in Re z. The bilateral unit-phase sum has no ordinary series value. In a gapped discrete spectrum fixed endpoint coefficients with an absolutely summable weighted majorant project onto the ground eigenspace at large T. Summing endpoint classes needs control of the class sum, and ground-state overlaps can cancel. A double contraction fixes a longitudinal component but leaves transverse components undetermined. With the interface normal directed out of the inner volume, total volume charge equals the interface winding plus exterior boundary flux. For inner fluxes a+1 and a and outer flux b the winding is one and the total is 1+b."
+stage1_sha256: bbcfeca0fc65766c61076f09d4051cf571d3800def8ea5686f0a917757b2d01e
+stage1_locked_at: "2026-12-28T23:04:27Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-28T23:04:29Z"
+edge_cases_tested: "At (n,n̄)=(2,0), EQ-27 gives κ²Ω² exp(2iχ)/2, and EQ-32 attaches a further 1/2 to the already weighted correlator, as in line 241. At χ=0, κ>0 and fixed k=0, EQ-30 gives Ξ₁/Ξ₀=−I₁/I₀→−1 while EQ-35 transcribes the printed +1. At χ=φ=0 the extra parity factor in EQ-39 gives exp(+2κΩ) from EQ-30 and EQ-40, while line 279 prints exp(−2κΩ). The cutoff grid at α+θ=π/3 gives a vanishing leading phase sum at N=1,4,7,10. ASSUMP-25 and ASSUMP-32 separately transcribe κ proportional to m and to its inverse. With inner and exterior interface fluxes 3/2 and 1/2 and outer flux 1/4, EQ-52 gives ν=1 and the full volume charge is 5/4, as distinguished by LIMIT-29. EQ-47 fixes both endpoints, whereas EQ-48 varies the final endpoint with sector and LIMIT-26 calls for uniform convergence of the additional sum."
+summary: Certified the 110 literature entries in T001-180. The sector weights, correlators and vacuum-energy formulas retain the signs and factorials of the pinned reply. The entries distinguish its two mass scalings, its fixed-endpoint convergence argument and the extra condition on the outer flux. All 110 entries have extracted status. ANOM-001-19 is cited alongside the affected sector formulas.
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-28T23:10:36Z"
