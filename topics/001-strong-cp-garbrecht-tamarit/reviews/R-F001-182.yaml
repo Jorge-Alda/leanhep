@@ -1,0 +1,38 @@
+review_task_id: R-F001-182
+reviewed_task_id: F001-182
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For summable nonnegative integer weights write R_m = Σ r_q q^m exp(iqγ), U_m = Σ u_j j^m and U(t) = Σ u_j exp(ijt), likewise V. At fixed γ and fixed weights with R_0 nonzero, the exponential-test ratio (fixed P1 ≥ 1, β > 0, complex coefficients of sum S) tends as P2 grows to G = exp(Σ c_j²/(2β)). The convolution ratio tends as x grows to U_0/V_0 for absolutely summable u,v and V_0 ≠ 0. At R_0 = 0, with finite absolute second moments of the relevant sequences, these become G(1 − S R_1/(πβ R_2)) for R_2 ≠ 0 and D_u/D_v for D_v ≠ 0, where D_u = R_1 U_1 − R_2 U_0/2. Examples include identically zero denominators, eventual divergence with a nonzero denominator in one example, and only a zero-or-large alternative in another.
+
+  Geometric (0 ≤ λ < 1) and Gaussian (σ > 0) transforms are strictly positive. Triangular windows N ≥ 1 have R_1 = 0 and R_2 ≠ 0 at zeros. For symmetric sharp windows the nontrivial (2N+1)st roots give R_1/R_2 = −i tan(γ/2). At reduced odd denominator ≥ 3 the two recurrent inner limits agree exactly for S = 0 or, in the convolution case with both leading denominators nonzero, U_1 V_0 = U_0 V_1. At π the one-sided correction decays whereas the shifted window [−N,N+1] has R_1 = R_2 ≠ 0 for every N. Positivity, evenness and nonvanishing are distinguished.
+
+  With positive Gaussian widths and σ²/P2 tending to α > 0, the effective angle is the principal angle times 4π²βα/(1+4π²βα), with a cosine average at odd π. Zero and infinite scaling give factors 0 and 1. For σ²/x tending to positive finite α the convolution limit evaluates U/V at the maximizer of cos t − α(t−γ̄)²/2 off the cut. At odd π it uses π for α ≥ 1 and a ratio of reflected sums at ±t for 0 < α < 1, where sin t = α(π−t), 0 < t < π. The reflected denominator can vanish even if V(0) and V(π) do not. Zero and infinite scaling use 0 and γ. Each ratio limit needs its own nonzero leading denominator. The supremum at γ̄ = π has continuous first derivative at 1 with value zero and no second derivative there. The one-sided slopes of the derivative compute to 3 and 0, subject to resolving an overloaded alias in the stripped types. These results do not give arbitrary moving-angle limits or classify all higher cancellations.
+stage1_sha256: 0b6b379a23a08eb6b83606119fcc7cfe394e4eee0e31fb7be13bb6b6fd32fac4
+stage1_locked_at: "2026-12-29T00:07:58Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-29T00:08:00Z"
+edge_cases_tested: Checked the actual real slope operator in the source and transferred both slope limits to the supremum on a positive neighborhood of 1. At α = 2/π the two reflected maxima agree. The constant mode gives 2 in the leading denominator, while δ₁ gives i − i = 0 despite nonzero values at 0 and π. This excludes that ratio limit from the theorem. It does not imply a zero finite-volume denominator. The rational grid also found symmetric phase-sum zeros at 2π/3 for N = 1, 4, 7, 10. CPlimits.tex lines 1944–1955 motivate the model. The registry retains partial status for the source equation.
+summary: |-
+  Certified F001-182. For α > 0 let M(α) be the supremum of cos t − (α/2)(t − π)² over real t. M′ is continuous at 1 with M′(1) = 0. Its left and right slopes there are 3 and 0. At α = 2/π the points π/2 and 3π/2 both attain −π/4, and M′(2/π) = −π²/8. At these maximizers the leading reflected denominator is 2 for δ₀ and zero for δ₁.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_182.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_182.peak_germ
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_182.split_peak
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_182.critical_slopes
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_182.constant_mode_pair
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+  - gpt-6-2-astra
+created_at: "2026-12-29T00:25:51Z"
