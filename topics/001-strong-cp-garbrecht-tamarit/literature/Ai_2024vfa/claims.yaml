@@ -3619,14 +3619,40 @@ items:
     assumptions:
       - "Ai:2024vfa#ASSUMP-22"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.printed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.closed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.composition
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.ordinary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.endpoint_test
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.finite_failure
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.varying_scale_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.residual_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.exponential_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.evolution_scale_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.persistent_failure
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.varying_failure
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.oscillation
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:36:26Z"
-    notes: "Subscripts abbreviate the tᵢ labels. See Ai:2024vfa#EQ-26 for the resolutions inserted at line 945."
+    notes: "Subscripts abbreviate the tᵢ labels. See Ai:2024vfa#EQ-26 for the resolutions inserted at line 945. T001-197 counts N intervals and N−1 intermediate pairs. In the finite analogue the right side sums a column of (PK)^(N−1). Inserting the final kernel inside the joint sum gives the diagonal of K(PK)^(N−1). With PK = K the closed expression gives K^N on the diagonal. Even an N-dependent scalar can fail to make the error tend to zero at every endpoint. The Lean module gives the working-copy correction and does not derive the gauge-theory amplitude."
   - id: "Ai:2024vfa#EQ-34"
     kind: equation
     title: Faddeev–Popov insertion at each time
@@ -3676,7 +3702,7 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:36:31Z"
-    notes: "This substitutes Ai:2024vfa#EQ-31 and Ai:2024vfa#EQ-34 into Ai:2024vfa#EQ-33."
+    notes: "This substitutes Ai:2024vfa#EQ-31 and Ai:2024vfa#EQ-34 into Ai:2024vfa#EQ-33. The substitution retains the same open endpoint as EQ-33. The closing factor in T001-197 also belongs inside the integrations at L962."
   - id: "Ai:2024vfa#EQ-36"
     kind: equation
     title: Elimination of the auxiliary fields and transformations
@@ -3695,14 +3721,16 @@ items:
       - "Ai:2024vfa#ASSUMP-22"
       - "Ai:2024vfa#ASSUMP-23"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.weighted
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:36:32Z"
-    notes: "The preceding product is Ai:2024vfa#EQ-35. The last step in the display is a proportionality."
+    notes: "The preceding product is Ai:2024vfa#EQ-35. The last step in the display is a proportionality. T001-197 treats the final measure as an arbitrary finite weight. The printed product still lacks the closing kernel at L971, L974 and L975. The finite recurrence does not establish the functional measure or the gauge-fixing steps."
   - id: "Ai:2024vfa#CLAIM-27"
     kind: claim
     title: Gauge fixing at each time
