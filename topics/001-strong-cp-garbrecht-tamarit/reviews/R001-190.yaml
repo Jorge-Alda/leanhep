@@ -1,0 +1,34 @@
+review_task_id: R001-190
+reviewed_task_id: T001-190
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Let h be the cosine transform of a continuous positive even 2π-periodic W with measure dx/(2π). Open link curls give independent Haar coordinates, including empty grids. Periodic curls give exactly the zero-circle-sum subgroup, independent after deletion of one coordinate. A single cell gives W(0). For ≥2 cells the periodic integral is the sum over integer j of products h(s+j). Signed boundary incidence shifts the source by +k on A cells. With B other cells the terms are h(u+j+k)^A h(u+j)^B. Division identities alone allow zero denominators.
+
+  For A≥1, B≥2 the cutoff sum reproduces this series for K≥A+B. Removing K first and then sending B to infinity selects the unique nonzero strict absolute maximum of h(u+j), giving the shifted/unshifted ratio there to power A. Ties in general require parity subsequences and noncancellation. For exp(β cos x), β≥0, the nearest shift dominates, with the two equal positive maxima averaged at half-integers. For B first and fixed K one gets [h(k)/h(0)]^A unless the phase sum vanishes. At a zero the first correction adds 2i tan(πu) times the twisted first moment divided by h(0)^A. The denominator is eventually nonzero. The outer K limit exists iff the moment vanishes or u is irrational, integral, or has even reduced denominator. The moment times 2πi is A h(k)^(A−1)h'(k). A=k=1 and u=1/3 fails. At W=1, A=k=1, u=1/4, K first gives −1/5 versus 0 in reverse.
+
+  Integer convolution of positive Gaussian weights divided by the combined weight is a theta sum tending to 1 uniformly in charge as both sizes grow at fixed β>0. One fixed side and fixed charge give a limit >1. For exact weights one fixed side gives the sum of its normalized integer samples with explicit first correction involving 2qj−j². A uniform absolute bound after normalization yields exponential relative convergence in the smaller size for each fixed charge when both diverge, with eventual positivity. For sizes 2m,2n with m,n positive and q=m+n−1 the exact numerator is zero and denominator positive, excluding uniform relative convergence.
+stage1_sha256: 7644c5a640d3c5e222e26119160ff3234e683e89cb89af18d6def7ce8286a5c9
+stage1_locked_at: "2026-12-29T01:07:23Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-29T01:07:25Z"
+edge_cases_tested: At twist 1/2 the coefficient at 3/2 is −1/3 times the one at 1/2. I checked eventual nonvanishing of the cutoff denominator in the sum-first order. At twist 1/3 the leading phase sum vanishes at cutoffs 1, 4, 7 and 10. For positive even areas 2m and 2n the convolution vanishes at charge m+n−1 while the joined weight is positive.
+summary: |-
+  Certified T001-190 for the rectangular U(1) lattice. For a unit insertion on one face at zero Wilson coupling and angle π, the two leading modes give 1/3 when the charge cutoff is removed first. Taking the exterior area to infinity first gives zero. The convolution estimate for two growing regions with principal-angle weights keeps the total charge fixed.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_190.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_190.shifted_half
+  - LeanHEP.Topics.StrongCP.Audits.R001_190.half_orders
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-29T01:22:41Z"
