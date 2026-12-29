@@ -64,6 +64,11 @@ While official research topics (`topics/*/topic.yaml`) and scored task queues (`
 
 ---
 
+## Research topics
+
+- [001 · Strong CP and the order of limits](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) covers the original papers, models and counterexamples.
+- [002 · Continuum QCD, topology and the Strong CP problem](topics/002-continuum-qcd-topology/README.md) starts from a pinned Wilson-fermion formalization. The first tasks examine its hypotheses and the response to a finite-volume charge insertion.
+
 ## Building one topic
 
 Run CLI commands from the repository root. Use `./leanhep-cli verify --topic 001` to check Strong CP, or `./leanhep-cli verify --task T001-04` to check a task in its own Lake workspace. Plain `./leanhep-cli verify` checks every workspace. Contribution signatures and the task dependency graph remain repository-wide.

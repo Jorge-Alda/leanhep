@@ -1,0 +1,12 @@
+id: T002-02
+topic: 002-continuum-qcd-topology
+title: When does the normalized finite regulator preserve the unit insertion?
+track: extension
+budget_tier: micro
+estimated_tokens: 4k-8k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_02.lean
+instructions: Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and the pinned YM.Massive namespace. Consult Regulator.Z, raw, average and average_one in YM.Massive.Finite.Core. For a general finite Regulator characterize exactly when its normalized functional maps the unit to one. Account for Lean’s total inverse and determine the functional on arbitrary insertions in the exceptional case. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference.

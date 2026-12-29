@@ -69,8 +69,15 @@ jobs:
           GIT_HTTP_LOW_SPEED_LIMIT: "1000"
           GIT_HTTP_LOW_SPEED_TIME: "30"
         run: |
+          roots=()
+          if [[ -f mathlib-cache-roots.txt ]]; then
+            while IFS= read -r mod; do
+              [[ "$mod" =~ ^Mathlib(\.[A-Za-z0-9_]+)+$ ]] || exit 1
+              roots+=("$mod")
+            done < mathlib-cache-roots.txt
+          fi
           for attempt in 1 2 3; do
-            if lake exe cache get; then exit 0; fi
+            if lake exe cache get "${roots[@]}"; then exit 0; fi
             sleep 10
           done
           exit 1
@@ -81,6 +88,14 @@ jobs:
           key: leanhep-v3-${{ matrix.topic }}-${{ steps.keys.outputs.pins }}-${{ steps.keys.outputs.sources }}
           restore-keys: |
             leanhep-v3-${{ matrix.topic }}-${{ steps.keys.outputs.pins }}-
+
+      # Lake keeps this external package's artifacts outside the LeanHEP build tree.
+      - name: Cache pinned QCD dependency build
+        if: matrix.topic == '002-continuum-qcd-topology'
+        uses: actions/cache@v5
+        with:
+          path: ${{ matrix.workspace }}/.lake/packages/bootstrap_B/proof/.lake/build
+          key: qcd-proof-${{ runner.os }}-${{ runner.arch }}-${{ steps.keys.outputs.pins }}
 
       - name: Verify topic and enforce PR checks
         env:

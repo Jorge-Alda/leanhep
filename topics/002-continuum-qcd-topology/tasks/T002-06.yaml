@@ -1,0 +1,12 @@
+id: T002-06
+topic: 002-continuum-qcd-topology
+title: Does a single joint scaling sequence determine the two iterated limits?
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_06.lean
+instructions: Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and the pinned YM.Massive namespace. Consult Sequence.Path in YM.Massive.Target.Tower and LeanHEP.IteratedLimit. Abstract only the two cofinal coordinates of a path to natural indices. Decide whether convergence of a bounded real array on that path determines both iterated limits. Give a proof or a countermodel, with a precise account of which Path or Scaling clauses the abstraction retains. Do not assign the array to a physical correlator. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference.

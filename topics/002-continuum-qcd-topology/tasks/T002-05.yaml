@@ -1,0 +1,12 @@
+id: T002-05
+topic: 002-continuum-qcd-topology
+title: What convergence follows for a sequence of separated lattice configurations?
+track: extension
+budget_tier: deep
+estimated_tokens: 25k-50k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_05.lean
+instructions: Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and the pinned YM.Massive namespace. Consult Fields.Scaling.uniform and Fields.Euclidean.smooth in YM.Massive.Target.Euclidean. Fix arity, labels and averaging data. Given regulator positions converging to a configuration in conf n, identify the limit of Fields.Limit.evaluation. Justify application of the compact-set estimate along moving positions and expose any extra domain condition. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference.

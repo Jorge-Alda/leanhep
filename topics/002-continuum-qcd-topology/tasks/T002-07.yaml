@@ -1,0 +1,12 @@
+id: T002-07
+topic: 002-continuum-qcd-topology
+title: When is a separated moment the same in every vacuum component?
+track: extension
+budget_tier: deep
+estimated_tokens: 25k-50k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_07.lean
+instructions: Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and the pinned YM.Massive namespace. Consult Vacua.Decomposes in YM.Massive.Target.Wightman. For a fixed configuration in conf n and fixed field slots, characterize equality of every component moment with its ensemble value by a condition on its mean squared complex deviation. Use the actual support, continuity and measure hypotheses and justify integrability. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference.

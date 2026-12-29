@@ -1,0 +1,13 @@
+id: T002-10
+topic: 002-continuum-qcd-topology
+title: Where is a normalized complex tilt of the finite functional defined near zero?
+track: extension
+budget_tier: deep
+estimated_tokens: 25k-50k
+status: open
+github_issue: null
+depends_on:
+  - T002-02
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_10.lean
+instructions: Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and the pinned YM.Massive namespace. Consult Regulator.average and Regulator.Z in YM.Massive.Finite.Core. Use the normalization criterion from T002-02. For a continuous real charge on the compact gauge configuration space, introduce the scalar insertion exp(i t Q) times the unit. Determine the local nonvanishing domain of its average at real t near zero. Do not assume topological quantization or a volume-independent neighborhood. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference.

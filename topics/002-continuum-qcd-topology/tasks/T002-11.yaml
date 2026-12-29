@@ -1,0 +1,13 @@
+id: T002-11
+topic: 002-continuum-qcd-topology
+title: What is the linear response of a finite observable to the charge tilt?
+track: extension
+budget_tier: deep
+estimated_tokens: 25k-50k
+status: open
+github_issue: null
+depends_on:
+  - T002-10
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_11.lean
+instructions: Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and the pinned YM.Massive namespace. Consult Regulator.raw and Regulator.average in YM.Massive.Finite.Core. With the tilt from T002-10, compute the real derivative at zero of the normalized tilted average of a fixed insertion. Justify differentiation through the finite regulator integral, stating any needed domination and multiplication order. No continuum extrapolation. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference.
