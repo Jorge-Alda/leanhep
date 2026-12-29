@@ -1,0 +1,34 @@
+{
+  "id": "20261229T225402Z_Jorge-Alda_T002-06_f0177e",
+  "task_id": "T002-06",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Proved in T002_06.lean that convergence of a bounded real array f : N -> N -> R along the two cofinal coordinates (C.N, fun i => (C.R i).val) abstracted from YM.Massive.Sequence.Path (retaining only Path.uv, Path.infinite, Path.even, and Path.atLeast, omitting all other Path and Fields.Scaling clauses, and not assigning f to a physical correlator) does not determine either iterated limit (LeanHEP.IteratedLimit): proved finite horizontal/vertical slices of pathGraph u v and path-surgery invariance (patchOnPath) yielding for any cofinal (u, v) and any L : R four bounded arrays identically equal to L along (u, v) realizing commuting-at-L, commuting-at-c (e.g. L + 1), disagreeing (a != b, e.g. 0 vs 1), and no iterated limit in either order; proved a non-piecewise bounded rational countermodel rationalArray m k = m / (m + k) (0 / 0 = 0 at (0, 0)) with iterated limits 0 and 1 converging to 1 / 3 along samplePath (u i = i, v i = 2 * (i + 2)); proved the positive sufficient contrast from joint convergence over atTop x^s atTop with eventual inner limits; and verified all 6 cited YM.Massive.Target.Tower declarations via checkSource.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_06.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 26,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1034,
+  "created_at": "2026-12-29T22:54:02Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "23cb9dc0b3e0a055a9c26f30af576a49991970102ffaf570614710e372d2d0b3",
+    "report_sha256": "4ea9f7705f88a511bc357ddd686878347435ba564c024f75bb2cc0dc83aed6f5",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 3,
+    "attested_at": "2026-12-29T22:51:51Z"
+  }
+}
