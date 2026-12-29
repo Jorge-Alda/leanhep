@@ -1,0 +1,36 @@
+{
+  "id": "20261229T010348Z_philip-soerensen-physics_R001-196_f849c7",
+  "task_id": "R001-196",
+  "reviewed_task_id": "T001-196",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-196] Certified T001-196 in the factorized dilute gas. At unit activity and window volume, θ = π/2 and total charge one, the raw and connected second moments per unit volume both tend to 2 as the exterior grows. Summing all sectors first gives −4 and 0. The audit includes replacement LaTeX for the order-independence inference in Ai:2024cnp, reply_to_recents.tex line 92. A separate two-atom measure has nonzero unrestricted normalization but zero multiplier at charge one.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-196.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_196.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 5,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 976,
+  "created_at": "2026-12-29T01:03:48Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "9374e63ef6b56c77f9dba0b30a34457f54f3fd3eb4a6cc2cbd1680e6c3833dfb",
+    "report_sha256": "d98705c860ae57fc64fab24ff7bf7be4a6360ead688618735c002e6b9629b2fe",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-29T00:53:03Z"
+  }
+}
