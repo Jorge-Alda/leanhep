@@ -53,7 +53,7 @@ def lean_size_warnings(lean_files: list[str]) -> list[str]:
         lines = len(path.read_text(encoding="utf-8").splitlines())
         if lines > limit:
             warnings.append(
-                f"{rel} has {lines} lines (soft limit {limit}). Consider a checkpoint and ask an admin "
-                "to split the remaining questions into separate tasks."
+                f"{rel} has {lines} lines (soft limit {limit}). This does not block you: check for extra "
+                "cases or duplicated definitions, and propose generalizations as new tasks."
             )
     return warnings

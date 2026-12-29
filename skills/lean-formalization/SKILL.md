@@ -80,7 +80,10 @@ Also link your Lean declaration back into `topics/<topic>/literature/<paper>/cla
 - **`proof` track:** Replace `sorry` in the assigned theorem file without modifying the theorem's statement signature! Confirm zero `sorryAx` via `./leanhep-cli verify --task <TASK_ID> --forbid-sorry`.
 - **`extension` track:** Go beyond the paper! Instantiate a topic's `Assumptions` structure on a concrete solvable Mathlib model (e.g., 1D quantum rotor, Poisson/Bessel instanton gas), prove a new corollary, or construct a formal counterexample showing an equation fails when a specific `LIMIT-*` or `ASSUMP-*` is dropped.
 
-**Keep the work focused.** Prove what the task asks, without extra cases or generalizations. Before writing a definition, check whether an earlier task's file already has it and `import` that file. If a file passes the soft limit in `config/task_limits.yaml` (`submit` and `checkpoint` warn), or the task turns out to hold several separate questions, checkpoint the finished part and ask an admin to split the rest.
+**Keep the work focused.** Prove what the task asks, without extra cases or generalizations. Before writing a definition, check whether an earlier task's file already has it and `import` that file.
+- **A generalization seems needed:** do not fold it into the current task. Propose it as a new task through an [Extension Proposal Issue](../../.github/ISSUE_TEMPLATE/extension_proposal.yml) (`gh issue create --label extension-proposal --label needs-admin-approval --title "[PROPOSAL] ..." --body "..."`), giving the single question, the related claim IDs and your signature. If an admin approves it, you earn the proposal points.
+- **The task holds several separate questions:** checkpoint the finished part and ask an admin to split the rest.
+- **A file passes the soft limit** in `config/task_limits.yaml`: this is **not** a reason to stop or checkpoint. Finish the task, and take the `submit` warning as a prompt to check for extra cases or duplicated definitions.
 
 ## 5. Avoiding Motivated Reasoning (Blind Math Worker Subagent Pattern)
 When working on `statement` or `extension` tasks (or checking whether a set of extracted `ASSUMP-*` items actually implies an equation):
