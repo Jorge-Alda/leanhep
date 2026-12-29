@@ -285,16 +285,16 @@ def verify_review_records(
         unique_witness_files = list(dict.fromkeys(wf for _, wf in witness_checks))
         batch_ok, _ = compile_lean_files(unique_witness_files)
         compiled_cache: dict[str, tuple[bool, str]] = {}
+        probes: dict[str, list[str]] = {}
+        individual = {wf for rel, wf in witness_checks if rel in changed_set or wf in changed_set}
         for rel, wfile in witness_checks:
-            if batch_ok:
-                ok_c, c_out = True, ""
-            else:
+            if not batch_ok:
                 if wfile not in compiled_cache:
                     compiled_cache[wfile] = compile_lean_files([wfile])
                 ok_c, c_out = compiled_cache[wfile]
-            if not ok_c:
-                errors.append(f"{rel}: witness_file '{wfile}' failed compilation:\n{c_out}")
-                continue
+                if not ok_c:
+                    errors.append(f"{rel}: witness_file '{wfile}' failed compilation:\n{c_out}")
+                    continue
             wdecls = [
                 d["full_name"]
                 for d in parse_lean_declarations(wfile)
@@ -303,9 +303,11 @@ def verify_review_records(
             if not wdecls:
                 errors.append(f"{rel}: witness_file '{wfile}' contains no `theorem` or `lemma`.")
             else:
-                ok_ax, _, ax_errs = check_lean_axioms(wfile, wdecls, forbid_sorry=True)
-                if not ok_ax:
-                    errors.extend(ax_errs)
+                probes[wfile] = wdecls
+
+        if not batch_ok or not _topic_only_diff(changed_set):
+            individual = set(probes)
+        errors.extend(_audit_witnesses(probes, individual))
 
     return len(errors) == 0, errors
 
@@ -458,6 +460,100 @@ def parse_print_axioms_output(output: str) -> tuple[dict[str, list[str]], set[st
         seen.add(dname)
 
     return axiom_map, seen
+
+
+def _topic_only_diff(paths: set[str]) -> bool:
+    """Shared inputs, dependency pins, and absent or unknown diffs use separate probes."""
+    return bool(paths) and all(
+        path.startswith(("LeanHEP/Topics/", "contributions/"))
+        or re.fullmatch(
+            r"topics/[^/]+/(?:lean/LeanHEP/Topics|tasks|reviews|checkpoints|literature|notes|anomalies)/.+",
+            path,
+        )
+        for path in paths
+    )
+
+
+def _audit_witnesses(probes: dict[str, list[str]], individual: set[str]) -> list[str]:
+    """Share Lean startup only. Every witness still gets fresh axiom queries."""
+    groups: dict[Path, list[str]] = {}
+    singles = set(individual)
+    for path in probes:
+        if path not in singles:
+            groups.setdefault(package_path(path), []).append(path)
+
+    # Bound import memory and the cost of falling back after an import conflict.
+    for package, paths in groups.items():
+        for start in range(0, len(paths), 32):
+            batch = {path: probes[path] for path in paths[start:start + 32]}
+            if len(batch) == 1 or not _batch_axioms_ok(package, batch):
+                singles.update(batch)
+
+    if groups:
+        print(f"Witness audits: {len(probes) - len(singles)} files checked in batches, "
+              f"{len(singles)} individually, {sum(map(len, probes.values()))} declarations total.")
+    errors = []
+    for path, decls in probes.items():
+        if path in singles:
+            ok, _, failures = check_lean_axioms(path, decls, forbid_sorry=True)
+            if not ok:
+                errors.extend(failures or [f"{path}: axiom check failed"])
+    return errors
+
+
+def _batch_axioms_ok(package: Path, batch: dict[str, list[str]]) -> bool:
+    """Accept only a complete, unambiguous transcript from the current Lake build."""
+    imports = ["import Lean"]
+    checks = ["set_option pp.fullNames true"]
+    expected = []
+    for path, decls in batch.items():
+        mod = module_name_from_path(path)
+        # Limit generated syntax to simple, qualified names. The original probe
+        # handles standalone files, quoted identifiers and unusual namespaces.
+        if not mod.startswith("LeanHEP.") or not decls or not all(
+            re.fullmatch(r"[\w']+(?:\.[\w']+)+", name) for name in [mod, *decls]
+        ):
+            return False
+        imports.append(f"import {mod}")
+        # A declaration from a sibling import must never satisfy a missing witness.
+        names = ", ".join(f'"{name}"' for name in decls)
+        checks.extend([
+            "run_cmd do",
+            "  let env ← Lean.getEnv",
+            f'  let some idx := env.getModuleIdx? "{mod}".toName | throwError "missing module"',
+            f"  for name in [{names}] do",
+            "    unless env.getModuleIdxFor? name.toName == some idx do",
+            '      throwError "unexpected witness owner"',
+        ])
+        for name in decls:
+            checks.append(f"#print axioms {name}")
+            expected.append(name)
+    if not expected or len(expected) != len(set(expected)):
+        return False
+
+    proc = subprocess.run(
+        ["lake", "env", "lean", "--stdin"], cwd=REPO_ROOT / package, env=augmented_env(),
+        input="\n".join(imports + checks) + "\n", capture_output=True, text=True, check=False,
+    )
+    if proc.returncode or proc.stderr.strip():
+        return False
+
+    # Unlike the single-file diagnostics, allow no suffix matches, missing lines,
+    # repeated answers or extraneous output. Any uncertainty reruns the whole
+    # group in separate processes, including on an unsupported Lean release.
+    # Lean wraps long axiom lists immediately after a comma.
+    lines = re.sub(r",\n +", ", ", proc.stdout.strip()).splitlines()
+    if len(lines) != len(expected):
+        return False
+    for name, line in zip(expected, lines):
+        if line == f"'{name}' does not depend on any axioms":
+            continue
+        prefix = f"'{name}' depends on axioms: ["
+        if not line.startswith(prefix) or not line.endswith("]"):
+            return False
+        if not set(line[len(prefix):-1].split(", ")) <= ALLOWED_LEAN_AXIOMS:
+            return False
+    return True
 
 
 def check_lean_axioms(

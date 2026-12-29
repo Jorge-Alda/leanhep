@@ -71,6 +71,12 @@ Use the returned `lean_root` for Lean task paths. For example, a new topic with 
 
 The verification workflow selects topics from changed paths and contribution manifests, including both sides of renames. Shared or unknown inputs, manual runs and the weekly schedule select all topics. Each job has its own cache keyed by topic and dependency pins. The required `verify` check aggregates their results. Inspect a proposed matrix locally with `PYTHONPATH=tools python3 -m leanhep.workspaces origin/main` for committed changes. Post-merge harvesting processes selected topics serially so the bot can commit one registry and scoreboard update.
 
+### Review witness verification
+
+Every review witness in a selected topic is built through Lake and every detected theorem or lemma receives a fresh `#print axioms` query. A topic-only PR runs changed witnesses and witnesses with changed review records individually. Historical witnesses share a Lean process in groups of up to 32 within one package. Lean checks the defining module for each name. The verifier requires an exact, complete sequence of results with only allowed axioms. On any mismatch, import conflict or error, it reruns that group with the individual checks.
+
+No audit verdict is cached. Changes to shared files, the verifier, toolchain or dependency pins, and runs without a PR diff retain individual checks throughout. To reproduce the individual checks locally, run `./leanhep-cli verify --topic 001` without `--base-ref`.
+
 ### What `--fetch-sources` Does (Gitignored LaTeX Policy)
 - Resolves each arXiv ID via **InspireHEP** (`https://inspirehep.net/api/literature`) to obtain its canonical `inspire_key` (e.g. `Ai:2022htq`), metadata, and BibTeX.
 - Queries the arXiv API to pin the exact version (`2205.15093v3`), downloads the `.tar.gz`/`.gz` e-print source into **gitignored** `.leanhep/cache/latex/<topic>/<texkey>/`, and commits only cryptographic SHA-256 file hashes + line counts in `topics/<topic>/literature/sources.lock.json`.
