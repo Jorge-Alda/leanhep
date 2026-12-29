@@ -1,0 +1,34 @@
+{
+  "id": "20261229T121631Z_Jorge-Alda_T001-198_e6f3a4",
+  "task_id": "T001-198",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalize T001-198 in LeanHEP/Topics/StrongCP/Extensions/T001_198.lean (sorry-free, 94 theorems/lemmas clean under standard Lean axioms): (1) Exact 2nd-order expansion of eq:LC (#EQ-60, #EQ-61, f != 0), canonical kinetic normalization, stationarity, and full pseudoscalar mass matrix M^2 = diag(A, A) (+) [[A, D], [D, A + K]] with K = 8 c f^2 cos(xi - phi_u - phi_d) (exact factor 8, strictly distinct from printed 16 in #EQ-62 whenever c > 0, f != 0, cos(xi - phi_u - phi_d) != 0), exact neutral eigenvalues, large-c asymptotics (f != 0, cos gamma > 0), failure regimes, Sylvester stability, hard-constraint vacuum #EQ-70 (f, B, m_u, m_d > 0, R(Theta) > 0), quadrant sign-flip (m_u, m_d > 0, m_u != m_d), Dashen degenerate point (f, B, c, m > 0, Theta = pi), and pi^0-eta' mixing (#CLAIM-104); (2) Unique mass dimensions [B_0]=1, [|lambda|]=0 refuting L858 |lambda| >> B_0 m_d / f_pi^4 (0 vs -2) in favour of |lambda| >> B_0 m_d / f_pi^2 (#LIMIT-37) and exact dominance ratios (f != 0, c >= 0, A != 0 / D != 0); (3) Distributional non-existence of eq:100 (#EQ-92) in every d >= 2 for C != 0 on C_c^infty(R^d) vs d = 1 distributional existence (witnessed in proof by g(x) = (C/2)|x| + a x + b), plus formal contraction mismatch -C d != -C (d >= 2, C != 0); (4) Regularized finite-dimensional Gaussian correlator for S_eps(L) = dV ||D L||^2 + eps ||L||^2 (#EQ-88, #EQ-89, dV > 0, eps > 0), zero-flux/fixed-flux limits (N > 0, dV > 0, im D = 1^perp) and free-flux cancellation (Omega > 0) with universal contact factor 1/2 (refuting printed 4 in #EQ-93), d-dimensional periodic lattice witness (L >= 1), momentum-space check (p != 0), and implied rescaling alpha = 1 / sqrt(2 chi) for alpha, chi > 0 (refuting printed 2 / sqrt(chi) in #EQ-94).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_198.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 94,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1014,
+  "created_at": "2026-12-29T12:16:31Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "d501bed96221194fec54a32969bbbed8b437fb97f0b6fb48a58a7a98c0e11810",
+    "report_sha256": "aed5599c5675a35af0cfde4643ce9afed8d896fda760fae94439d4c98b7d3321",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 2,
+    "attested_at": "2026-12-29T11:48:22Z"
+  }
+}
