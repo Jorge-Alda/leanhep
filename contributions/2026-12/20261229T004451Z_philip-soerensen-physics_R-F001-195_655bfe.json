@@ -1,0 +1,36 @@
+{
+  "id": "20261229T004451Z_philip-soerensen-physics_R-F001-195_655bfe",
+  "task_id": "R-F001-195",
+  "reviewed_task_id": "F001-195",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-195] Certified F001-195. For either sign σ and any g in a complex algebra, the sum-first value is S·1 + σ(h/m)y·B(−θ), where B(b) = (cos b)·1 − i(sin b)·g. With sign +1, g = 2, h = y = m = 1, S = 0 and α = θ = π/2, the sum-first value is 2i and the regular volume-first expression is −2i. At zero mass, cutoff zero and κ = 1, Lean’s totalized division gives the Euclidean limit S in the scalar algebra.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-195.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R_F001_195.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 993,
+  "created_at": "2026-12-29T00:44:51Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "9cad0d21269a1d6e3b72efea40fd0ae0fe5f89d7ac92797272511328e4da28f2",
+    "report_sha256": "ba7ca8097622d965cfb735e22227063b208bb9e18c0ffbf43d9482313417b9a8",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-29T00:33:25Z"
+  }
+}
