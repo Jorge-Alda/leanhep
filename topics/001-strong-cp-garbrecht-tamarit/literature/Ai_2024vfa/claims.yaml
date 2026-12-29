@@ -23,7 +23,18 @@ items:
     assumptions: []
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    notes: "The links give alternatives to this gauge choice, so the assumption remains extracted. T001-171 assumes spatial tangential matching rather than proving existence of a periodic representative. For C² potentials, a continuous cyclic trace and a ≤ b, the spatial contributions then cancel without setting the temporal component to zero. With general C² pointwise invertible transitions, FaceGlued and CocycleCentral, the van Baal formula retains an edge contribution alongside the winding terms."
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.SpatialPeriodicFaces
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_csFunctional_diff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_winding_boundary_const
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_winding_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_vanBaal
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -46,8 +57,12 @@ items:
       - "Ai:2024vfa#ASSUMP-04"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
-    notes: "ANOM-001-09 gives a spatially periodic temporal-gauge interpolation with a varying boundary transition. Smooth periodic maps also have an integer degree on T³."
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_winding_boundary_const
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_winding_periodic
+    notes: "ANOM-001-09 gives a spatially periodic temporal-gauge interpolation with a varying boundary transition. Smooth periodic maps also have an integer degree on T³. The T001-171 links compare two reductions and leave the quotient assumption extracted. With C² fields, a continuous cyclic trace, SpatialPeriodicFaces and tangential matching by a C² invertible temporal transition, the boundary-constant version requires strictly positive side lengths. The periodic version allows a ≤ b and matches the transition and all three upper-face components across each pair of spatial planes. It needs no collapse of the boundary to a point."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -523,6 +538,10 @@ items:
       (for C^2 pointwise-invertible U satisfying FaceGlued) that on every tangential component
       alpha notin {l, s}, both gluing paths from (b_l, b_s) to (a_l, a_s) equal the Omega_{l,s}
       and Omega_{s,l} gauge transforms.
+      FaceGlued and FaceGluedAll impose their equations for all y in ℝ³ on each pair of
+      hyperplanes. CocycleCentral compares products on every intersection plane, for all w
+      in ℝ² and a nonzero scalar fixed for each ordered pair. These hypotheses extend beyond
+      the closed faces and edges of the box.
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -708,6 +727,14 @@ items:
     validity_limits: []
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_csFunctional_diff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_winding_boundary_const
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_winding_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.su2_box_topoCharge_eq_int
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
         declaration: LeanHEP.Topics.StrongCP.PeriodicPauli.periodic_shift
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_29.lean
@@ -784,7 +811,7 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.fixed_class_realize_ge_three
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.fixed_class_realize_two_odd
-    notes: "The quantization argument uses the corrected finite transformation in ANOM-001-09. This leaves the abstract winding-shift hypothesis in the parity calculation unchanged. T001-29 proves the normalized shift equals the winding integral for 2×2 matrix fields under differentiability, equal mixed partials of U, integrability and matching normal flux. Integrality of the degree and the four-dimensional charge argument remain outside this result. T001-152 extends the periodic statement to any complete normed unital complex algebra with a continuous cyclic functional: for C^2 invertible U and C^1 A, both of period one, W[A'] - W[A] equals the winding integral on the unit cube (csFunctional_gauge_periodic), and, for C^2, pointwise invertible, period-one U_1 and U_2, the winding integral on the unit cube is additive under their product (winding_mul). It constructs smooth period-one maps U_k into SU(2) with winding integral k for every integer k (winding_Uk, csFunctional_shift_Uk). T001-159 constructs smooth period-one SU(2) maps Vk k (for all k in Z) equal to 1 with all iterated Frechet derivatives of order m >= 1 vanishing on all six faces of [0,1]^3 (Vk_eq_one_and_derivs_zero_on_boundary), proves winding_Vk = k and csFunctional_shift_Vk = k for every C^1 2x2 potential A (no periodicity of A needed), embeds Uk and Vk into SU(N) for every N >= 2 preserving SU(N) membership, smoothness, period-one periodicity, boundary constancy (for VkN), winding k, and N x N Chern-Simons shift k (for every C^1 A under VkN N k and every period-one C^1 A under UkN N k, with an explicit non-Abelian, non-block-diagonal N = 3 constant potential A3 of value 1/(2 pi^2) shifting to 1/(2 pi^2) + k), derives the exact homotopy variational derivative d/ds W[H_s] = (int div_x J)/(8 pi^2) for jointly C^2 pointwise-invertible homotopies H on R x R^3 in any complete normed unital complex algebra with cyclic continuous trace, proves invariance on [0,1]^3 when H_s is period-one on s in [0,1] or constant in s in [0,1] on all six boundary hyperplanes x_i in {0,1}, deduces W = k for matrix maps connected to Vk k or VkN N k (N >= 2) by a jointly C^2, pointwise-invertible (det H != 0), period-one homotopy on [0,1], and proves that any C^2 period-one SU(2) map omitting a single point of SU(2) has winding 0 (so nonzero winding implies surjectivity onto SU(2)). Unconditional integrality of the winding integral for an arbitrary smooth periodic map without a homotopy or point-omission hypothesis and the four-dimensional charge argument remain unproved. T001-172 treats the four-dimensional charge directly for linear diagonal connections on a rectangular fundamental domain with positive side lengths. Traceless curvature gives SU(N)-valued face transitions. Nonintegral charge forces failure of the strict corner cocycle in the fundamental representation (torus.tex L202-207). If the six normalized face fluxes in colour a are n_a + t/N for integer arrays n_a and t, their colour sums vanish, and N > 0, the charge is the sum of Pf(n_a) minus Pf(t)/N. It is integral exactly when N divides Pf(t). The source's general winding-number argument remains open."
+    notes: "The quantization argument uses the corrected finite transformation in ANOM-001-09. This leaves the abstract winding-shift hypothesis in the parity calculation unchanged. T001-29 proves the normalized shift from A to X + iY equals the winding integral on [a,b] for 2×2 matrix fields with a ≤ b. It assumes V is the pointwise two-sided inverse of U, X = V A U and Y = V dU, differentiability of A, U, V, dU, X and Y, equal mixed partials of U, integrability of the four densities and matching normal flux across opposite planes. Integrality of the degree and the four-dimensional charge argument remain outside this result. T001-152 extends the periodic statement to any complete normed unital complex algebra with a continuous cyclic functional: for C^2 invertible U and C^1 A, both of period one, W[A'] - W[A] equals the winding integral on the unit cube (csFunctional_gauge_periodic), and, for C^2, pointwise invertible, period-one U_1 and U_2, the winding integral on the unit cube is additive under their product (winding_mul). It constructs smooth period-one maps U_k into SU(2) with winding integral k for every integer k (winding_Uk, csFunctional_shift_Uk). T001-159 constructs smooth period-one SU(2) maps Vk k (for all k in Z) equal to 1 with all iterated Frechet derivatives of order m >= 1 vanishing on all six faces of [0,1]^3 (Vk_eq_one_and_derivs_zero_on_boundary), proves winding_Vk = k and csFunctional_shift_Vk = k for every C^1 2x2 potential A (no periodicity of A needed), embeds Uk and Vk into SU(N) for every N >= 2 preserving SU(N) membership, smoothness, period-one periodicity, boundary constancy (for VkN), winding k, and N x N Chern-Simons shift k (for every C^1 A under VkN N k and every period-one C^1 A under UkN N k, with an explicit non-Abelian, non-block-diagonal N = 3 constant potential A3 of value 1/(2 pi^2) shifting to 1/(2 pi^2) + k), derives the exact homotopy variational derivative d/ds W[H_s] = (int div_x J)/(8 pi^2) for jointly C^2 pointwise-invertible homotopies H on R x R^3 in any complete normed unital complex algebra with cyclic continuous trace, proves invariance on [0,1]^3 when H_s is period-one on s in [0,1] or constant in s in [0,1] on all six boundary hyperplanes x_i in {0,1}, deduces W = k for matrix maps connected to Vk k or VkN N k (N >= 2) by a jointly C^2, pointwise-invertible (det H != 0), period-one homotopy on [0,1], and proves that any C^2 period-one SU(2) map omitting a single point of SU(2) has winding 0 (so nonzero winding implies surjectivity onto SU(2)). T001-171 reduces the four-dimensional box integral of printedTopoDensity to the lower minus the upper Chern–Simons functional for C² potentials, a continuous cyclic trace, a ≤ b and SpatialPeriodicFaces. With a C² pointwise invertible temporal transition matching the tangential fields, this difference equals its winding in either of two cases. The transition can be constant on the spatial boundary when all side lengths are positive. Alternatively the transition and all three upper-face components can match across opposite spatial planes. Explicit SU(2) fields on the unit box realize every integer charge. The reduction alone leaves integrality of the winding for a general smooth periodic SU(N) map open. T001-172 treats the four-dimensional charge directly for linear diagonal connections on a rectangular fundamental domain with positive side lengths. Traceless curvature gives SU(N)-valued face transitions. Nonintegral charge forces failure of the strict corner cocycle in the fundamental representation (torus.tex L202-207). If the six normalized face fluxes in colour a are n_a + t/N for integer arrays n_a and t, their colour sums vanish, and N > 0, the charge is the sum of Pf(n_a) minus Pf(t)/N. It is integral exactly when N divides Pf(t). The source's general winding-number argument remains open."
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -813,6 +840,10 @@ items:
     validity_limits: []
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.FaceGlued
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.CocycleCentral
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_172.transition_cocycle_iff_integer_flux
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_172.lean
@@ -893,6 +924,9 @@ items:
       winding + 2D edge formula (verified on an abelian constant-curvature U(1) bundle on [0, 1]^4
       with charge m*n). Homotopy-theoretic integrality of winding(U_4) for arbitrary smooth
       S^3 -> SU(N) maps is not proved.
+      The integrals are over the box and its faces and edges. In T001-171 the tangential
+      matching in FaceGlued holds on entire hyperplanes (y in ℝ³), and CocycleCentral
+      holds on entire intersection planes (w in ℝ²).
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1671,8 +1705,17 @@ items:
       normal P there under the first Hamilton equation and the constant shift. The energy
       variation retains its surface term on unrestricted data. An explicit smooth SU(2)
       Cartan field obeys the bulk equations and D·E = 0 while the test Ω = x₃σ₃ gives Q(t) = −2t.
+      This example uses a box. The quadratic dependence of cartanA on the first spatial
+      coordinate and the linear dependence of cartanTest on the last give different values
+      on opposite faces of the unit cube. These data are not torus-periodic.
       These statements concern the classical continuum counterpart of the operator claim.
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.cartanA
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.cartanTest
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.cartan_charge
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.canonical_gauss_on_box
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
