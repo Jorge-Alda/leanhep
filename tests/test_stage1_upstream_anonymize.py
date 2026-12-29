@@ -41,7 +41,7 @@ class Stage1UpstreamAnonymizeTests(unittest.TestCase):
             title="Stage 1 Upstream Test",
             lean_namespace="Stage1UpstreamTest",
         )
-        upstream_rel = "LeanHEP/Topics/Stage1UpstreamTest/Claims/SubvolumeConvolution.lean"
+        upstream_rel = "topics/998-stage1-upstream-test/lean/LeanHEP/Topics/Stage1UpstreamTest/Claims/SubvolumeConvolution.lean"
         upstream_path = REPO_ROOT / upstream_rel
         upstream_path.parent.mkdir(parents=True, exist_ok=True)
         upstream_path.write_text(
@@ -56,7 +56,7 @@ class Stage1UpstreamAnonymizeTests(unittest.TestCase):
             encoding="utf-8",
         )
 
-        target_rel = "LeanHEP/Topics/Stage1UpstreamTest/Extensions/T998_01.lean"
+        target_rel = "topics/998-stage1-upstream-test/lean/LeanHEP/Topics/Stage1UpstreamTest/Extensions/T998_01.lean"
         target_path = REPO_ROOT / target_rel
         target_path.parent.mkdir(parents=True, exist_ok=True)
         target_path.write_text(

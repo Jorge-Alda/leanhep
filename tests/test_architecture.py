@@ -24,7 +24,7 @@ from leanhep.audit import (  # noqa: E402
     submit_derivation_audit,
 )
 from leanhep.checkpoint import create_checkpoint, submit_completed_task  # noqa: E402
-from leanhep.constants import CONTRIBUTIONS_DIR, LEAN_DIR, LOCAL_STATE_DIR, SESSION_FILE, TOPICS_DIR  # noqa: E402
+from leanhep.constants import CONTRIBUTIONS_DIR, LOCAL_STATE_DIR, SESSION_FILE, TOPICS_DIR  # noqa: E402
 from leanhep import datafmt  # noqa: E402
 from leanhep.datafmt import _fallback_yaml_dump, _fallback_yaml_load, load_yaml, sanitize_md_table_cell  # noqa: E402
 from leanhep.harvest import harvest_topic_sorrys, parse_lean_declarations  # noqa: E402
@@ -69,6 +69,17 @@ class LeanHEPArchitectureTests(unittest.TestCase):
         self._prev_skip = os.environ.get(SKIP_ENV)
         os.environ[SKIP_ENV] = "1"
 
+    def _scaffold(self, **kwargs):
+        scaffold_topic(**kwargs)
+        # Summarize only this fixture. Other workspaces can have thousands of reviews.
+        topics = patch("leanhep.scoreboard.list_topic_dirs", return_value=[TOPICS_DIR / kwargs["topic_id"]])
+        topics.start()
+        self.addCleanup(topics.stop)
+        # Reuse the installed Mathlib checkout for offline tests with identical pins.
+        lake = TOPICS_DIR / kwargs["topic_id"] / "lean" / ".lake"
+        lake.mkdir()
+        (lake / "packages").symlink_to(REPO_ROOT / ".lake/packages", target_is_directory=True)
+
     def tearDown(self) -> None:
         if self._prev_skip is None:
             os.environ.pop(SKIP_ENV, None)
@@ -76,7 +87,6 @@ class LeanHEPArchitectureTests(unittest.TestCase):
             os.environ[SKIP_ENV] = self._prev_skip
         # Clean up any temporary smoke-test topic/artifacts if created
         shutil.rmtree(TOPICS_DIR / "999-arch-smoke-test", ignore_errors=True)
-        shutil.rmtree(LEAN_DIR / "Topics" / "ArchSmokeTest", ignore_errors=True)
         for p in CONTRIBUTIONS_DIR.rglob("*.json"):
             if _SMOKE_RECORD.search(p.name):
                 p.unlink(missing_ok=True)
@@ -120,7 +130,7 @@ class LeanHEPArchitectureTests(unittest.TestCase):
         """Simulate a bare GitHub Actions Python runner (`_pyyaml = None`) across all committed YAML files."""
         saved_pyyaml = datafmt._pyyaml
         try:
-            all_yaml = sorted((REPO_ROOT / "config").rglob("*.yaml")) + sorted(TOPICS_DIR.rglob("*.yaml"))
+            all_yaml = sorted((REPO_ROOT / "config").rglob("*.yaml")) + sorted(p for p in TOPICS_DIR.rglob("*.yaml") if ".lake" not in p.parts)
             for ypath in all_yaml:
                 txt = ypath.read_text(encoding="utf-8")
                 fb = _fallback_yaml_load(txt)
@@ -216,13 +226,13 @@ class LeanHEPArchitectureTests(unittest.TestCase):
             reasoning_effort="high",
             budget_tier="micro",
         )
-        scaffold_topic(
+        self._scaffold(
             topic_id="999-arch-smoke-test",
             title="Architecture Smoke Test Topic",
             description="Synthetic test topic removed during tearDown.",
             lean_namespace="ArchSmokeTest",
         )
-        target_lean = "LeanHEP/Topics/ArchSmokeTest/Proofs/T999_01.lean"
+        target_lean = "topics/999-arch-smoke-test/lean/LeanHEP/Topics/ArchSmokeTest/Proofs/T999_01.lean"
         add_task_spec(
             topic_query="999",
             task_id="T999-01",
@@ -309,13 +319,13 @@ class LeanHEPArchitectureTests(unittest.TestCase):
             reasoning_effort="high",
             budget_tier="micro",
         )
-        scaffold_topic(
+        self._scaffold(
             topic_id="999-arch-smoke-test",
             title="Architecture Smoke Test Topic",
             description="Synthetic test topic removed during tearDown.",
             lean_namespace="ArchSmokeTest",
         )
-        stmt_lean = "LeanHEP/Topics/ArchSmokeTest/Claims/Statements.lean"
+        stmt_lean = "topics/999-arch-smoke-test/lean/LeanHEP/Topics/ArchSmokeTest/Claims/Statements.lean"
         add_task_spec(
             topic_query="999",
             task_id="T999-01",
@@ -357,7 +367,7 @@ class LeanHEPArchitectureTests(unittest.TestCase):
             backtranslation="Two elementary Nat addition identities claim_one (n+0=n) and claim_two ((a+b)+0=b+a).",
             subagent_used=True,
         )
-        w_r01 = "LeanHEP/Topics/ArchSmokeTest/Audits/R999_01.lean"
+        w_r01 = "topics/999-arch-smoke-test/lean/LeanHEP/Topics/ArchSmokeTest/Audits/R999_01.lean"
         (REPO_ROOT / w_r01).write_text(
             "import LeanHEP.Topics.ArchSmokeTest.Claims.Statements\n\n"
             "namespace LeanHEP.Topics.ArchSmokeTest.Audits\n\n"
@@ -463,7 +473,7 @@ class LeanHEPArchitectureTests(unittest.TestCase):
                 backtranslation="Verified exact Nat helper lemma signature matches parent decomposition.",
                 subagent_used=True,
             )
-            wrel = f"LeanHEP/Topics/ArchSmokeTest/Audits/{wname}.lean"
+            wrel = f"topics/999-arch-smoke-test/lean/LeanHEP/Topics/ArchSmokeTest/Audits/{wname}.lean"
             (REPO_ROOT / wrel).write_text(
                 "import LeanHEP.Topics.ArchSmokeTest.Claims.Statements\n\n"
                 f"theorem witness_{wname} : (2 + 3) + 0 = 3 + 2 :=\n"
@@ -494,12 +504,12 @@ class LeanHEPArchitectureTests(unittest.TestCase):
 
     def test_blind_adversarial_review_fault_bounty_and_anti_self_review(self) -> None:
         save_session(github="alice-hep", model="claude-sonnet-4-5", reasoning_effort="high")
-        scaffold_topic(
+        self._scaffold(
             topic_id="999-arch-smoke-test",
             title="Adversarial Review Smoke Test",
             lean_namespace="ArchSmokeTest",
         )
-        proof_lean = "LeanHEP/Topics/ArchSmokeTest/Proofs/DivZeroCheck.lean"
+        proof_lean = "topics/999-arch-smoke-test/lean/LeanHEP/Topics/ArchSmokeTest/Proofs/DivZeroCheck.lean"
         add_task_spec(
             topic_query="999",
             task_id="T999-01",
@@ -579,7 +589,7 @@ class LeanHEPArchitectureTests(unittest.TestCase):
             )
 
         # 4. bob-pheno catches the misleading summary ("including c = 0") and proves a counterexample witness at c = 0!
-        w_fault = "LeanHEP/Topics/ArchSmokeTest/Audits/R999_01.lean"
+        w_fault = "topics/999-arch-smoke-test/lean/LeanHEP/Topics/ArchSmokeTest/Audits/R999_01.lean"
         (REPO_ROOT / w_fault).write_text(
             "import LeanHEP.Topics.ArchSmokeTest.Proofs.DivZeroCheck\n\n"
             "theorem zero_denom_counterexample : (0 * 5) / 0 ≠ 5 := by decide\n",
@@ -625,7 +635,7 @@ class LeanHEPArchitectureTests(unittest.TestCase):
             backtranslation="For a, c : Nat with hc : c != 0, (c * a) / c = a.",
             subagent_used=True,
         )
-        w_cert = "LeanHEP/Topics/ArchSmokeTest/Audits/R_F999_01.lean"
+        w_cert = "topics/999-arch-smoke-test/lean/LeanHEP/Topics/ArchSmokeTest/Audits/R_F999_01.lean"
         (REPO_ROOT / w_cert).write_text(
             "import LeanHEP.Topics.ArchSmokeTest.Proofs.DivZeroCheck\n\n"
             "theorem nontrivial_ratio_witness : (3 * 7) / 3 = 7 :=\n"
@@ -706,12 +716,12 @@ class LeanHEPArchitectureTests(unittest.TestCase):
 
         # 3. End-to-end retrospective post-review audit (`D999-01`) on an ALREADY-REVIEWED (`completed`) task (`T999-01`)!
         save_session(github="alice-hep", model="claude-sonnet-4-5", reasoning_effort="high")
-        scaffold_topic(
+        self._scaffold(
             topic_id="999-arch-smoke-test",
             title="Post-Review Discovery Audit Smoke Test",
             lean_namespace="ArchSmokeTest",
         )
-        proof_lean = "LeanHEP/Topics/ArchSmokeTest/Proofs/CompletedRatio.lean"
+        proof_lean = "topics/999-arch-smoke-test/lean/LeanHEP/Topics/ArchSmokeTest/Proofs/CompletedRatio.lean"
         add_task_spec(
             topic_query="999",
             task_id="T999-01",
@@ -739,7 +749,7 @@ class LeanHEPArchitectureTests(unittest.TestCase):
             backtranslation="Under explicit hypothesis hDen : c != 0 on Nat, (c * a) / c = a.",
             subagent_used=True,
         )
-        w_cert = "LeanHEP/Topics/ArchSmokeTest/Audits/R999_01.lean"
+        w_cert = "topics/999-arch-smoke-test/lean/LeanHEP/Topics/ArchSmokeTest/Audits/R999_01.lean"
         (REPO_ROOT / w_cert).write_text(
             "import LeanHEP.Topics.ArchSmokeTest.Proofs.CompletedRatio\n\n"
             "theorem cond_ratio_witness : (4 * 9) / 4 = 9 :=\n"
@@ -828,12 +838,12 @@ class LeanHEPArchitectureTests(unittest.TestCase):
 
     def test_stage1_anonymize_linter_no_identifier_or_path_leak(self) -> None:
         """Issue #180: Stage-1 --anonymize must not leak declaration names, namespaces, or file paths in linter output."""
-        scaffold_topic(
+        self._scaffold(
             topic_id="999-arch-smoke-test",
             title="Arch Smoke Test",
             lean_namespace="ArchSmokeTest",
         )
-        lean_rel = "LeanHEP/Topics/ArchSmokeTest/Extensions/GaussLawT999.lean"
+        lean_rel = "topics/999-arch-smoke-test/lean/LeanHEP/Topics/ArchSmokeTest/Extensions/GaussLawT999.lean"
         lean_path = REPO_ROOT / lean_rel
         lean_path.parent.mkdir(parents=True, exist_ok=True)
         lean_path.write_text(

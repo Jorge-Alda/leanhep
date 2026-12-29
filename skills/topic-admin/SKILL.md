@@ -25,7 +25,7 @@ This updates `config/admins.yaml` **and** automatically regenerates `.github/COD
   --seed-wave1
 ```
 What this does automatically:
-1. Creates `topics/<id>/topic.yaml` and `LeanHEP/Topics/<CamelNamespace>/{Defs,Claims,Proofs,Extensions}/`.
+1. Creates `topics/<id>/topic.yaml` and a separate Lake package in `topics/<id>/lean/`. Use its returned `lean_root` for repository-relative task paths. Run direct Lake commands in the package directory. The existing Strong CP package remains at the repository root.
 2. Queries InspireHEP for each seed arXiv ID, downloads version-pinned LaTeX sources to gitignored `.leanhep/cache/latex/`, and commits SHA-256 file hashes + line counts in `sources.lock.json` and `metadata.json`.
 3. Seeds Wave-1 micro-tasks (`T001-01.yaml`, ...) in `topics/<id>/tasks/` and generates initial `REPORT.md`.
 
@@ -50,7 +50,7 @@ What this does automatically:
   --budget micro \
   --tokens "8k-15k" \
   --depends-on "T001-01" \
-  --target-file "LeanHEP/Topics/StrongCPGarbrechtTamarit/Claims/OrderOfLimits.lean" \
+  --target-file "LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean" \
   --instructions "Translate extracted assumptions and EQ-01 into Lean 4 structures and theorem statements."
 ```
 

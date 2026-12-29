@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from .constants import ADMINS_FILE, CODEOWNERS_FILE, LEAN_DIR, REPO_ROOT, TOPICS_DIR, TRACKS
+from .constants import ADMINS_FILE, CODEOWNERS_FILE, REPO_ROOT, TOPICS_DIR, TRACKS
 from .datafmt import dump_json, dump_yaml, load_yaml
 from .focus import task_focus_error
 from .inspire import safe_texkey_dir
@@ -15,6 +15,7 @@ from .latex import fetch_paper_into_topic, resolve_topic_dir
 from .onboard import augmented_env
 from .report import generate_topic_report
 from .session import get_admins, normalize_github_handle, utc_now_iso
+from .workspaces import check_targets, scaffold_package
 from .tasks import effective_task_status, iter_all_tasks
 
 
@@ -31,6 +32,9 @@ def render_codeowners_content(admins: list[str]) -> str:
             f"/tools/leanhep/ {owners}",
             f"/topics/*/topic.yaml {owners}",
             f"/topics/*/tasks/ {owners}",
+            f"/topics/*/lean/lake* {owners}",
+            f"/topics/*/lean/lean-toolchain {owners}",
+            f"/topics/*/lean/LeanHEP/Common {owners}",
             f"/SCOREBOARD.md {owners}",
             f"/scoreboard/ {owners}",
             "",
@@ -109,6 +113,8 @@ def scaffold_topic(
         raise FileExistsError(f"Topic '{slug}' already exists at {topic_dir}.")
 
     ns = lean_namespace or _default_lean_namespace(slug)
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", ns):
+        raise ValueError("Expected a single Lean namespace identifier")
     clean_arxiv = [a.strip() for a in (arxiv_ids or []) if a.strip()]
 
     topic_dir.mkdir(parents=True, exist_ok=True)
@@ -119,6 +125,8 @@ def scaffold_topic(
     (topic_dir / "anomalies").mkdir(exist_ok=True)
     (topic_dir / "notes").mkdir(exist_ok=True)
 
+    package = scaffold_package(topic_dir)
+    lean_topic_root = package / "LeanHEP" / "Topics" / ns
     topic_cfg = {
         "id": slug,
         "title": title.strip(),
@@ -126,14 +134,13 @@ def scaffold_topic(
         "created_by": normalize_github_handle(created_by),
         "created_at": utc_now_iso(),
         "lean_namespace": f"LeanHEP.Topics.{ns}",
-        "lean_root": f"LeanHEP/Topics/{ns}",
+        "lean_root": lean_topic_root.relative_to(REPO_ROOT).as_posix(),
         "seed_arxiv": clean_arxiv,
         "description": description.strip() or f"Formalization and extension of {title.strip()} in Lean 4.",
     }
     dump_yaml(topic_cfg, topic_dir / "topic.yaml")
     dump_json({"papers": {}}, topic_dir / "literature" / "sources.lock.json")
 
-    lean_topic_root = LEAN_DIR / "Topics" / ns
     for sub in ("Defs", "Claims", "Proofs", "Extensions", "Audits"):
         subdir = lean_topic_root / sub
         subdir.mkdir(parents=True, exist_ok=True)
@@ -207,6 +214,7 @@ def add_task_spec(
     if track not in TRACKS:
         raise ValueError(f"Invalid track '{track}'. Must be one of: {', '.join(TRACKS)}")
     tdir = resolve_topic_dir(topic_query)
+    check_targets(tdir, target_files)
     out_path = tdir / "tasks" / f"{task_id.strip()}.yaml"
     if out_path.exists():
         raise FileExistsError(f"Task '{task_id}' already exists at {out_path}.")

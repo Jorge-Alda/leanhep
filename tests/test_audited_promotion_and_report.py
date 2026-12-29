@@ -32,7 +32,7 @@ class AuditedPromotionAndReportTests(unittest.TestCase):
         self.topic_dir = TOPICS_DIR / self.TOPIC_ID
         self.claims_path = self.topic_dir / "literature" / "Test_2026abc" / "claims.yaml"
         self.claims_path.parent.mkdir(parents=True, exist_ok=True)
-        self.lean_file = f"LeanHEP/Topics/{self.LEAN_NS}/Claims/Sample.lean"
+        self.lean_file = f"topics/{self.TOPIC_ID}/lean/LeanHEP/Topics/{self.LEAN_NS}/Claims/Sample.lean"
         (ROOT / self.lean_file).parent.mkdir(parents=True, exist_ok=True)
         (ROOT / self.lean_file).write_text(
             "namespace LeanHEP.Topics.AuditedPromoTest\n"

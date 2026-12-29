@@ -21,6 +21,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
+from .workspaces import check_targets, package_path
 from .checkpoint import _maybe_git_commit_and_pr
 from .constants import (
     ACTIVE_TASK_FILE,
@@ -273,7 +274,7 @@ _GENERIC_NAMESPACE_SEGMENTS: set[str] = {
 }
 
 
-def _collect_upstream_lean_files(bare_sources: list[str]) -> list[str]:
+def _collect_upstream_lean_files(bare_sources: list[str], package: Path) -> list[str]:
     """Transitively collect imported `LeanHEP.*` files (excluding `Provenance`) in dependency-first order."""
     visited: set[str] = set()
     ordered: list[str] = []
@@ -283,7 +284,7 @@ def _collect_upstream_lean_files(bare_sources: list[str]) -> list[str]:
         for mod in import_pat.findall(src):
             if mod == "LeanHEP.Common.Provenance":
                 continue
-            rel = mod.replace(".", "/") + ".lean"
+            rel = (package / (mod.replace(".", "/") + ".lean")).as_posix()
             if rel in visited:
                 continue
             fpath = REPO_ROOT / rel
@@ -366,9 +367,10 @@ def _extract_upstream_decls(bare_lean: str) -> tuple[list[dict[str, Any]], list[
 def _build_upstream_anonymization(
     target_bare_sources: list[str],
     existing_symbol_maps: dict[str, dict[str, str]],
+    package: Path,
 ) -> tuple[dict[str, str], list[str], str]:
     """Anonymize imported `LeanHEP.*` symbols and include referenced upstream definitions for Stage 1."""
-    upstream_files = _collect_upstream_lean_files(target_bare_sources)
+    upstream_files = _collect_upstream_lean_files(target_bare_sources, package)
     upstream_namespaces: list[str] = []
     # Also harvest namespace segments from `import LeanHEP.*` lines even if a file is absent
     for src in target_bare_sources:
@@ -579,7 +581,7 @@ def prepare_blind_review_packet(
     anonymized_upstream_definitions = ""
     if stage == 1 and anonymize and bare_sources:
         upstream_map, upstream_namespaces, anonymized_upstream_definitions = _build_upstream_anonymization(
-            bare_sources, symbol_maps
+            bare_sources, symbol_maps, package_path(lean_files[0])
         )
         if upstream_map or upstream_namespaces:
             for file_alias in list(stripped_lean_modules.keys()):
@@ -940,6 +942,7 @@ def submit_adversarial_review(
         )
 
     if resolved_witness:
+        check_targets(tdir, [resolved_witness])
         wpath = REPO_ROOT / resolved_witness
         if not wpath.is_file():
             raise FileNotFoundError(f"Witness Lean file '{resolved_witness}' does not exist.")

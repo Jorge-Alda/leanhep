@@ -35,7 +35,8 @@ from .tasks import (
     iter_all_tasks,
     load_task_checkpoints,
 )
-from .verify import check_lean_axioms, compile_lean_files
+from .workspaces import package_path
+from .verify import check_lean_axioms, compile_lean_files, module_name_from_path
 
 
 def strip_lean_comments_and_strings(src: str) -> str:
@@ -791,7 +792,7 @@ def harvest_topic_sorrys(
                         f"Auto-generated from formal statement task `{tid}`.\n"
                         f"1. Open `{lf}` (around line {decl['line_start']}) and prove `{decl['full_name']}` "
                         f"without modifying its type signature or hypothesis structure.\n"
-                        f"2. Iterate fast with `lake build {lf[:-5].replace('/', '.')}` and follow `skills/lean-formalization/SKILL.md`.\n"
+                        f"2. Iterate fast with `cd {package_path(lf)} && lake build {module_name_from_path(lf)}` and follow `skills/lean-formalization/SKILL.md`.\n"
                         f"3. Verify zero `sorryAx` with `./leanhep-cli verify --task {new_id} --forbid-sorry`.\n"
                         f"4. Running low on tokens? Factor your progress into 2+ independent helper lemmas with `sorry` "
                         f"and run `./leanhep-cli checkpoint {new_id}` — LeanHEP will automatically split them into parallel micro-tasks on merge!"

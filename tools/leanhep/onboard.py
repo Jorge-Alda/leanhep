@@ -70,6 +70,7 @@ def run_onboard(
     skip_cache: bool = False,
     install_missing: bool = True,
     non_interactive: bool = False,
+    topic: str | None = None,
 ) -> int:
     print("=== LeanHEP Citizen Science Onboarding ===")
     print(f"[1/5] System check: {platform.system()} {platform.machine()} | Python {sys.version.split()[0]}")
@@ -87,8 +88,14 @@ def run_onboard(
     else:
         print("[2/5] GitHub CLI (`gh`): not installed (recommended for 1-command `/claim` and PR submission: https://cli.github.com/)")
 
+    workspace = REPO_ROOT
+    if topic:
+        from .latex import resolve_topic_dir
+        from .workspaces import topic_package
+
+        workspace = REPO_ROOT / topic_package(resolve_topic_dir(topic))
     # Step 3: Elan + Lean 4 toolchain
-    toolchain = (REPO_ROOT / "lean-toolchain").read_text(encoding="utf-8").strip()
+    toolchain = (workspace / "lean-toolchain").read_text(encoding="utf-8").strip()
     if not _which("elan", env) and not _which("lake", env):
         if install_missing:
             ok = _install_elan(env)
@@ -102,7 +109,7 @@ def run_onboard(
 
     lean_proc = subprocess.run(
         ["lean", "--version"],
-        cwd=REPO_ROOT,
+        cwd=workspace,
         env=env,
         capture_output=True,
         text=True,
@@ -112,7 +119,7 @@ def run_onboard(
         print(f"[3/5] Installing pinned Lean toolchain `{toolchain}` via elan...")
         tc_proc = subprocess.run(
             ["elan", "toolchain", "install", toolchain],
-            cwd=REPO_ROOT,
+            cwd=workspace,
             env=env,
             check=False,
         )
@@ -121,7 +128,7 @@ def run_onboard(
             return 1
         lean_proc = subprocess.run(
             ["lean", "--version"],
-            cwd=REPO_ROOT,
+            cwd=workspace,
             env=env,
             capture_output=True,
             text=True,
@@ -130,17 +137,17 @@ def run_onboard(
     print(f"[3/5] Lean toolchain ready: {lean_proc.stdout.strip().splitlines()[0]}")
 
     # Step 4: Mathlib cache & fast single-file sanity check
-    if not (REPO_ROOT / ".lake" / "packages" / "mathlib").exists():
+    if not (workspace / ".lake" / "packages" / "mathlib").exists():
         print("[4/5] Fetching Lake dependencies (`lake update` / `lake resolve-deps`)...")
-        manifest_exists = (REPO_ROOT / "lake-manifest.json").exists()
+        manifest_exists = (workspace / "lake-manifest.json").exists()
         dep_cmd = ["lake", "exe", "cache", "get"] if manifest_exists and not skip_cache else ["lake", "update"]
-        subprocess.run(dep_cmd, cwd=REPO_ROOT, env=env, check=False)
+        subprocess.run(dep_cmd, cwd=workspace, env=env, check=False)
 
     if not skip_cache:
         print("[4/5] Ensuring precompiled Mathlib4 `.olean` cache (`lake exe cache get`)...")
         cache_proc = subprocess.run(
             ["lake", "exe", "cache", "get"],
-            cwd=REPO_ROOT,
+            cwd=workspace,
             env=env,
             check=False,
         )
@@ -152,7 +159,7 @@ def run_onboard(
     smoke_target = "LeanHEP/Common/Provenance.lean"
     smoke_proc = subprocess.run(
         ["lake", "env", "lean", smoke_target],
-        cwd=REPO_ROOT,
+        cwd=workspace,
         env=env,
         capture_output=True,
         text=True,
