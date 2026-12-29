@@ -1,0 +1,34 @@
+review_task_id: R001-186
+reviewed_task_id: T001-186
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For continuous A,B on [0,1] the derivative B−A forces a primitive increment Δ=∫B−∫A and realizes it. Allowed increments impose exactly P(Δ). With circle coordinates t,s add s exp(i∫B)=t exp(i∫A). Unrestricted, 2π-integral and zero increments give distinct conditions. For left group actions and a section s(y)b=y, restriction takes a cocycle c(gk,x,y)=c(g,kx,ky)c(k,x,y) to the stabilizer, with induction via s(gy)⁻¹gs(y). The equivariant-function and cocycle-quotient equivalences use s(b)=1. No continuity is imposed.
+
+  Write E_k(a)=exp(ika). Scalar covariance gives C E_k, with energy (k−b)²/2 and no nonzero line L² representative. Paired covariance under (a,t)↦(a+r,t exp(−ir)) gives E_k(a)u(t exp(ia)). Multiplication by E_{−b} shifts k to k−b, preserving the 2π character iff b is integral. For nonzero u, invariance under all shifts after multiplication requires and suffices k=b. At fixed t, the n-th mode has energy (n+k−b)²/2 for (−i∂−b)²/2.
+
+  Circle Fourier and phase-twisted interval graphs have point and full spectra equal to this range over integer n. The interval differential identification assumes a C² representative with both endpoint twists exp(2πik). Ranges agree iff shifts coincide up to sign modulo integers. On the line the Fourier multiplier (2πξ−b)²/2 has full spectrum [0,∞) and no eigenvalues. The graph equals its adjoint and agrees with the differential expression on Schwartz functions. A periodic modulus of positive period is L² on the line only for a.e. zero. Coordinatewise ℓ² repetition preserves spectrum, eigenvalues and adjoint equality for graphs containing (0,0). The complete Hilbert-valued Fourier map uses modes −n, intertwining the repeated graph with the a.e. fiber graph given a bounded resolvent at some z. A single phase point supports only a null class. Smooth exp(ix²) ratios yield precisely C exp(ix²) covariance, preserved by −∂²/2 on these vectors iff C=0.
+stage1_sha256: 0908b9547351a40baa7d61ce22abece599a64cab1ce743a73cf7e8df42fa75bc
+stage1_locked_at: "2026-12-29T01:44:31Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-29T01:44:33Z"
+edge_cases_tested: I kept the transition phase as a free coordinate at b = 2/3. Energy 1/18 is an eigenvalue for integer turns with k = 1/3. For zero endpoint difference the same energy is in the spectrum but has no line eigenvector.
+summary: |-
+  Certified T001-186 in the one-dimensional U(1) model. At k = 1/3, rephasing by exp(−2ia/3) changes the full-turn multiplier. The twisted interval spectra at b = 0 and b = 2/3 coincide because the effective shifts differ by a sign.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_186.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_186.reflected_twist
+  - LeanHEP.Topics.StrongCP.Audits.R001_186.same_energy
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-29T02:02:23Z"
