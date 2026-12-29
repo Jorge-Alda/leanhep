@@ -2,7 +2,7 @@
 
 - **Topic ID:** `002-continuum-qcd-topology`
 - **Status:** `active`
-- **Last Generated:** `2026-12-29T23:22:47Z`
+- **Last Generated:** `2026-12-29T23:28:51Z`
 
 Under which conditions does the vacuum angle affect local observables in massive QCD, and how does the answer depend on the continuum and thermodynamic limits?
 
@@ -18,7 +18,7 @@ Under which conditions does the vacuum angle affect local observables in massive
 | Partially Proved Claims | 0 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 0 |
-| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `8 / 4 / 6 / 0 / 0` |
+| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `8 / 4 / 7 / 0 / 0` |
 
 ## 2. Locked Literature Sources
 
@@ -37,6 +37,7 @@ _No equations, assumptions, or validity limits recorded yet._
 | [`R002-03`](tasks/R002-03.yaml) | `review` | `micro` | ⚪ Open | [`R002-03.yaml`](reviews/R002-03.yaml), [`R002_03.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_03.lean) | — |
 | [`R002-05`](tasks/R002-05.yaml) | `review` | `micro` | ⚪ Open | [`R002-05.yaml`](reviews/R002-05.yaml), [`R002_05.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_05.lean) | — |
 | [`R002-06`](tasks/R002-06.yaml) | `review` | `micro` | ⚪ Open | [`R002-06.yaml`](reviews/R002-06.yaml), [`R002_06.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_06.lean) | — |
+| [`R002-07`](tasks/R002-07.yaml) | `review` | `micro` | ⚪ Open | [`R002-07.yaml`](reviews/R002-07.yaml), [`R002_07.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_07.lean) | — |
 | [`R002-08`](tasks/R002-08.yaml) | `review` | `micro` | ⚪ Open | [`R002-08.yaml`](reviews/R002-08.yaml), [`R002_08.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_08.lean) | — |
 | [`T002-01`](tasks/T002-01.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T002_01.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_01.lean) | — |
 | [`T002-02`](tasks/T002-02.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T002_02.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_02.lean) | — |
@@ -44,7 +45,7 @@ _No equations, assumptions, or validity limits recorded yet._
 | [`T002-04`](tasks/T002-04.yaml) | `extension` | `standard` | 🔒 Blocked (waits for `T002-02`) | [`T002_04.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_04.lean) | — |
 | [`T002-05`](tasks/T002-05.yaml) | `extension` | `deep` | 🔍 Pending Adversarial Audit | [`T002_05.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_05.lean) | — |
 | [`T002-06`](tasks/T002-06.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T002_06.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_06.lean) | — |
-| [`T002-07`](tasks/T002-07.yaml) | `extension` | `deep` | ⚪ Open | [`T002_07.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_07.lean) | — |
+| [`T002-07`](tasks/T002-07.yaml) | `extension` | `deep` | 🔍 Pending Adversarial Audit | [`T002_07.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_07.lean) | — |
 | [`T002-08`](tasks/T002-08.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T002_08.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_08.lean) | — |
 | [`T002-09`](tasks/T002-09.yaml) | `extension` | `standard` | ⚪ Open | [`T002_09.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_09.lean) | — |
 | [`T002-10`](tasks/T002-10.yaml) | `extension` | `deep` | 🔒 Blocked (waits for `T002-02`) | [`T002_10.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_10.lean) | — |
@@ -63,6 +64,7 @@ _No paper-level anomalies proposed yet. Run `./leanhep-cli audit lint --topic 00
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-29T23:15:08Z` | `T002-07` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | Characterized constancy of separated moments across vacuum components under YM.Massive.Vacua.Decomposes in T002_07.lean: for fixed x in YM.conf n and fixed field slots v : Fin n -> F.W, justified integrability of p \|-> \|\|P.ensemble p n x v - S n x v\|\|^2 and p \|-> \|\|P.ensemble p n x v\|\|^2 from compactness (P.compact), Borel measurability (P.borel), probability measure (Decomposes.accessible), and continuity (Decomposes.continuous), proved nonnegativity and the complex variance identity meanSquaredDeviation P S n x v = (integral p, \|\|P.ensemble p n x v\|\|^2 dP.mu) - \|\|S n x v\|\|^2 (via Decomposes.preserves), proved mutual equivalence of (forall p, P.ensemble p n x v = S n x v), constancy across P.X, P.mu-a.e. equality, meanSquaredDeviation P S n x v = 0, and (integral p, \|\|P.ensemble p n x v\|\|^2 dP.mu) = \|\|S n x v\|\|^2 (using Decomposes.support), proved abstract measure-space necessity counterexamples (for f : X -> C on Bool, [0, 1], and Unit) for full open support, continuity, and probability normalization plus an abstract two-point full-support probability-space example on Bool with variance 1 > 0, and verified all 12 cited upstream declarations via checkSource. |
 | `2026-12-29T23:09:31Z` | `T002-08` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | Assuming Signals.PCAC and distinct flavor indices, the unique complex coefficient of the unrescaled pseudoscalar in the axial divergence is the off-diagonal axial signal. The fitted mass sum gives that coefficient exactly when it equals the signal. With Signals.Masses, renP is nonzero and its unique coefficient is the fitted mass sum. The results concern only distinct flavor pairs. |
 | `2026-12-29T22:54:02Z` | `T002-06` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | Proved in T002_06.lean that convergence of a bounded real array f : N -> N -> R along the two cofinal coordinates (C.N, fun i => (C.R i).val) abstracted from YM.Massive.Sequence.Path (retaining only Path.uv, Path.infinite, Path.even, and Path.atLeast, omitting all other Path and Fields.Scaling clauses, and not assigning f to a physical correlator) does not determine either iterated limit (LeanHEP.IteratedLimit): proved finite horizontal/vertical slices of pathGraph u v and path-surgery invariance (patchOnPath) yielding for any cofinal (u, v) and any L : R four bounded arrays identically equal to L along (u, v) realizing commuting-at-L, commuting-at-c (e.g. L + 1), disagreeing (a != b, e.g. 0 vs 1), and no iterated limit in either order; proved a non-piecewise bounded rational countermodel rationalArray m k = m / (m + k) (0 / 0 = 0 at (0, 0)) with iterated limits 0 and 1 converging to 1 / 3 along samplePath (u i = i, v i = 2 * (i + 2)); proved the positive sufficient contrast from joint convergence over atTop x^s atTop with eventual inner limits; and verified all 6 cited YM.Massive.Target.Tower declarations via checkSource. |
 | `2026-12-29T22:40:00Z` | `T002-05` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | Proved moving-position convergence of YM.Massive.Fields.Limit.evaluation in T002_05.lean for fixed arity n, labels (d, u), and averaging data r: under Fields.Scaling S C P and Fields.Euclidean S, whenever Fields.Limit.regulatorPositions C i (z i) -> x_0 with x_0 in YM.conf n, openness of YM.conf n yields a compact subset K subset of YM.conf n containing the moving positions eventually without assuming every term lies in YM.conf n—both via a purely topological convergent-sequence tail construction (exists_compact_tail_subset_open) and via an explicit sequence-independent compact closed ball Metric.closedBall x_0 delta subset of YM.conf n (delta > 0, via ProperSpace (YM.Points n))—proving evaluation C P d u r (z i) i - S n (regulatorPositions C i (z i)) v -> 0 (from Scaling.uniform alone) and evaluation C P d u r (z i) i -> S n x_0 v (with v j := F.quotient (r j) (d j) (u j), via Euclidean.smooth), plus existence via Scaling.coverage, automatic discharge of x_0 in YM.conf n for n <= 1, uniqueness of S on YM.conf n for quotient field tuples, and the exposed domain restriction for 2 <= n (0 not in YM.conf n, every compact K subset of YM.conf n eventually excludes positions tending to a limit x_0 not in YM.conf n, and abstract counterexamples on R showing neither x_0 in U nor ContinuousAt g x_0 can be dropped from the moving-position limit theorem); all 17 cited upstream declarations verified via checkSource. |
