@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29T21:06:07Z",
-  "total_contributions": 472,
+  "generated_at": "2026-12-29T21:11:14Z",
+  "total_contributions": 473,
   "users": [
     {
       "github": "arossia94",
@@ -34,18 +34,18 @@
     },
     {
       "github": "Jorge-Alda",
-      "total_points": 5189,
+      "total_points": 5249,
       "by_track": {
         "literature": 149,
         "statement": 0,
         "checkpoint": 30,
         "proof": 50,
-        "extension": 3555,
+        "extension": 3615,
         "review": 1105,
         "audit": 300,
         "proposal": 0
       },
-      "completed_tasks": 141,
+      "completed_tasks": 142,
       "checkpoints": 2,
       "reviews_done": 72,
       "faults_found": 1,
@@ -292,6 +292,30 @@
       ]
     },
     {
+      "model": "gemini-4-neon",
+      "reasoning_effort": "xhigh",
+      "total_points": 460,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 360,
+        "review": 75,
+        "audit": 25,
+        "proposal": 0
+      },
+      "completed_tasks": 11,
+      "verified_proofs_and_extensions": 6,
+      "reviews_done": 5,
+      "faults_found": 0,
+      "anomalies_approved": 1,
+      "checkpoints": 0,
+      "contributors": [
+        "Jorge-Alda"
+      ]
+    },
+    {
       "model": "GPT-6.3-Astra",
       "reasoning_effort": "unknown",
       "total_points": 460,
@@ -313,30 +337,6 @@
       "checkpoints": 0,
       "contributors": [
         "philip-soerensen-physics"
-      ]
-    },
-    {
-      "model": "gemini-4-neon",
-      "reasoning_effort": "xhigh",
-      "total_points": 400,
-      "by_track": {
-        "literature": 0,
-        "statement": 0,
-        "checkpoint": 0,
-        "proof": 0,
-        "extension": 300,
-        "review": 75,
-        "audit": 25,
-        "proposal": 0
-      },
-      "completed_tasks": 10,
-      "verified_proofs_and_extensions": 5,
-      "reviews_done": 5,
-      "faults_found": 0,
-      "anomalies_approved": 1,
-      "checkpoints": 0,
-      "contributors": [
-        "Jorge-Alda"
       ]
     },
     {
@@ -816,13 +816,13 @@
     {
       "id": "002-continuum-qcd-topology",
       "title": "Continuum QCD, topology and the Strong CP problem",
-      "total_tasks": 12,
+      "total_tasks": 13,
       "open": 8,
       "blocked": 4,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 0,
+      "pending_review": 1,
       "needs_fix": 0,
       "completed": 0
     }
