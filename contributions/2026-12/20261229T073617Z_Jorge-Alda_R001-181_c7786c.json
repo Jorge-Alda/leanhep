@@ -1,0 +1,30 @@
+{
+  "id": "20261229T073617Z_Jorge-Alda_R001-181_c7786c",
+  "task_id": "R001-181",
+  "reviewed_task_id": "T001-181",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-181] Certified T001-181 after two-stage blind adversarial audit. All 192 new registry entries (7 in Ai:2022htq L166-174; 185 in Ai:2024cnp L695-1199; 49 assumptions, 24 validity limits, 55 equations, 64 claims across 139 distinct excerpts) pass lit verify --topic 001 --require-source, preserve status extracted with empty lean_refs, leave all pre-existing records unchanged, avoid duplicating existing Ai:2022htq#ASSUMP-06/LIMIT-03/EQ-07/CLAIM-02 and Ai:2024cnp#EQ-49/EQ-50/DEF-02/DEF-03 entries, and have zero dangling cross-references. Formula back-reconstruction across all 55 new equations matches the pinned LaTeX signs, prefactors, indices, and printed typos verbatim, and all line citations and working-copy notes match cpconservation.tex. While T001-181 faithfully transcribes the paper as instructed, Stage-1 blind calculation uncovered unrecorded self-contained paper-level algebraic, dimensional, and PDE derivation gaps in Ai:2024cnp (cpconservation.tex L784, L858, and L1062-1080), attached below.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-181.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-23.yaml"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1004,
+  "created_at": "2026-12-29T07:36:17Z",
+  "prose_check": {
+    "status": "not_required"
+  }
+}
