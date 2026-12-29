@@ -7792,14 +7792,22 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-49"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.chiralDim_unique
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.hierarchy_dimensional_consistency
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.determinant_dominance_ratios
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.vacuumCHPT_quadrant_sign_flip
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:06Z"
-    notes: The scale here is the one printed at L858.
+    notes: "The scale here is the one printed at L858. T001-198 (chiralDim_unique, hierarchy_dimensional_consistency) proves that under ChiralDimAssignment ([L]=4, [partial]=1, [U]=0, [f]=1, [m]=1 in eq:LC), [B_0] = 1 and [|lambda|] = 0 uniquely, so the printed condition |lambda| >> B_0 m_d / f_pi^4 compares mass dimensions 0 vs -2 (inconsistent), whereas |lambda| >> B_0 m_d / f_pi^2 (equivalently |lambda| f_pi^2 >> B_0 m_d) matches dimensions 0 vs 0 (and 2 vs 2). For f != 0 and c >= 0, determinant_dominance_ratios gives the exact ratios 2 c f^2 |cos gamma| / |A| (potential, when A != 0), 8 c f^2 |cos gamma| / |A| (eta' mass entry, when A != 0), and 4 c f^2 |cos gamma| / |D| (mixing, when D != 0). For m_u, m_d > 0, vacuumCHPT_quadrant_sign_flip shows the positive-cosine branch fails when cos Theta < -min(m_u, m_d) / max(m_u, m_d) with m_u != m_d."
   - id: "Ai:2024cnp#LIMIT-38"
     kind: validity_limit
     title: Small phase in the cubic interaction
@@ -9316,13 +9324,28 @@ items:
       - "Ai:2024cnp#ASSUMP-47"
     validity_limits:
       - "Ai:2024cnp#LIMIT-33"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.chiralPotentialC
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.chiralPotential
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.chiralPotential_hasDerivAt_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.chiralPotential_stationary_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.chiralPotential_secondDeriv_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.fullMassMatrix_eq_secondDeriv
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.chiralDim_unique
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:42Z"
+    notes: "T001-198 formalizes the two-flavour chiral potential V(U) = -(f^2 B/2) Tr(M U + U^dagger M^dagger) - c f^4 (e^{-i xi} det U + e^{i xi} det U^dagger) along U(t) = U_0 exp((i t / f) Phi) for f != 0, proving exact first variation (chiralPotential_hasDerivAt_zero), exact stationarity equivalence B m_u sin(alpha_u + phi_u) = B m_d sin(alpha_d + phi_d) = 2 c f^2 sin(xi - phi_u - phi_d) (chiralPotential_stationary_iff), exact second derivative and Hessian M^2 = diag(A, A) (+) [[A, D], [D, A + K]] with K = 8 c f^2 cos(xi - phi_u - phi_d) (chiralPotential_secondDeriv_zero, fullMassMatrix_eq_secondDeriv), and unique mass dimensions [B_0] = 1, [|lambda|] = 0 under ChiralDimAssignment (chiralDim_unique)."
   - id: "Ai:2024cnp#EQ-61"
     kind: equation
     title: Two-flavour condensate and meson fields
@@ -9348,13 +9371,26 @@ items:
       - "Ai:2024cnp#ASSUMP-49"
     validity_limits:
       - "Ai:2024cnp#LIMIT-32"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.condensateU0
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.mesonPhi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.mesonPhi_eq_charged
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.unitaryU
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.det_unitaryU_line
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.kinetic_normalization_exact
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:42Z"
+    notes: "T001-198 formalizes U(t) = U_0 exp((i t / f) Phi) with U_0 = diag(e^{i phi_u}, e^{i phi_d}) and Phi = [[pi^0 + eta', sqrt(2) pi^+], [sqrt(2) pi^-, -pi^0 + eta']] (pi^+/- = (p_1 -/+ i p_2)/sqrt(2), mesonPhi_eq_charged), proving exact determinant identity det(U(t)) = exp(i(phi_u + phi_d + 2 t v_q / f)) (det_unitaryU_line) and canonical kinetic normalization (f^2 / 4) Tr(U'(0) (U^dagger)'(0)) = (1/2)(v_1^2 + v_2^2 + v_3^2 + v_q^2) for every f != 0 (kinetic_normalization_exact)."
   - id: "Ai:2024cnp#EQ-62"
     kind: equation
     title: Pion and singlet mass expressions
@@ -9379,14 +9415,34 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-33"
       - "Ai:2024cnp#LIMIT-34"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.etaPrime_curv_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.etaPrime_det_factor_is_eight_not_sixteen
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.neutralMassMatrix_eigenvalues_algebra
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.neutralEig_of_D_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.neutralMassMatrix_eigenvectors
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.neutralEig_large_K_pos_bounds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.neutralEig_large_c_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.neutralEig_failure_regimes
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.fullMassMatrix_posDef_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.fullMassMatrix_stability_corollaries
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:43Z"
-    notes: "See Ai:2024cnp#EQ-60 and Ai:2024cnp#EQ-61."
+    notes: "See Ai:2024cnp#EQ-60 and Ai:2024cnp#EQ-61. T001-198 proves that from eq:LC and chiral:condensate (f != 0), the charged pion squared mass is A = B_0(m_u cos(alpha_u + phi_u) + m_d cos(alpha_d + phi_d)), while the exact (eta', eta') curvature is A + 8 |lambda| f_pi^2 cos(xi - phi_u - phi_d) (etaPrime_curv_eq); the determinant coefficient is 8, strictly distinct from the printed 16 whenever c > 0, f != 0, cos(xi - phi_u - phi_d) != 0 (etaPrime_det_factor_is_eight_not_sixteen). Exact neutral 2x2 eigenvalues are lambda_+/- = A + K/2 +/- sqrt((K/2)^2 + D^2) (neutralMassMatrix_eigenvalues_algebra, neutralMassMatrix_eigenvectors); for f != 0 and cos gamma > 0, lambda_+/(c f^2 cos gamma) -> 8 and lambda_- -> A as c -> +infinity (neutralEig_large_c_tendsto), with explicit K > 0 bounds (neutralEig_large_K_pos_bounds), failure regimes for f != 0, cos gamma < 0, c > A/(8 f^2 (-cos gamma)) (lambda_- < 0) or cos gamma = 0 (K = 0) (neutralEig_failure_regimes), and Sylvester positive-definiteness criterion A > 0 and 4 a_u a_d + A K > 0 (fullMassMatrix_posDef_iff, fullMassMatrix_stability_corollaries)."
   - id: "Ai:2024cnp#EQ-63"
     kind: equation
     title: Axial flavour rotation of the mesons
@@ -9750,14 +9806,22 @@ items:
       - "Ai:2024cnp#ASSUMP-49"
     validity_limits:
       - "Ai:2024cnp#LIMIT-37"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.vacuumRadius_eq_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.vacuumCHPT_exact
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.vacuumCHPT_quadrant_sign_flip
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.vacuumCHPT_degenerate_and_dashen
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:51Z"
-    notes: "The displayed expression uses nonzero masses and a nonzero denominator. See Ai:2024cnp#EQ-61."
+    notes: "The displayed expression uses nonzero masses and a nonzero denominator. See Ai:2024cnp#EQ-61. T001-198 (vacuumCHPT_exact) proves for f, B, m_u, m_d > 0 and R(Theta) = sqrt(m_u^2 + m_d^2 + 2 m_u m_d cos Theta) > 0 (which by vacuumRadius_eq_zero_iff holds iff not (m_u = m_d and cos Theta = -1)) that under the hard constraint phi_u + phi_d = xi, the unit-circle point (c_u, s_u), (c_d, s_d) achieves the global lower bound -f^2 B R(Theta) on the quark-mass term W(beta_u) = -f^2 B (m_u cos beta_u + m_d cos(Theta - beta_u)), satisfies m_u s_u = m_d s_d = m_u m_d sin Theta / R(Theta) = sin Theta / sqrt(1/m_u^2 + 1/m_d^2 + 2 cos Theta / (m_u m_d)), and gives B(m_u c_u + m_d c_d) = B R(Theta) (with B(m_u c_u - m_d c_d) = B(m_u^2 - m_d^2)/R(Theta)); for m_u, m_d > 0 with m_u != m_d, vacuumCHPT_quadrant_sign_flip proves the positive-cosine branch fails when cos Theta < -min(m_u, m_d)/max(m_u, m_d); and for f, B, c, m > 0 at m_u = m_d = m and Theta = pi, vacuumCHPT_degenerate_and_dashen proves R(pi) = 0 with a flat hard-constraint circle, tachyonic lambda_- < 0 at (A, D, K) = (0, 2 B m, 8 c f^2), and an explicit finite-c symmetric Dashen minimum for 4 c f^2 > B m."
   - id: "Ai:2024cnp#CLAIM-104"
     kind: claim
     title: Neutral meson mixing outside the hierarchy
@@ -9774,14 +9838,18 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2024cnp#LIMIT-37"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.neutral_mixing_criterion
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.determinant_dominance_ratios
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:52Z"
-    notes: "The regime being relaxed is Ai:2024cnp#LIMIT-37."
+    notes: "The regime being relaxed is Ai:2024cnp#LIMIT-37. T001-198 (neutral_mixing_criterion) proves that the neutral (pi^0, eta') mass matrix [[A, D], [D, A + K]] is already diagonal iff D = B(m_u cos(alpha_u + phi_u) - m_d cos(alpha_d + phi_d)) = 0 (equivalently a_u = a_d), and in general is diagonalized by rotation angle theta iff K sin(2 theta) = 2 D cos(2 theta); thus mixing occurs whenever D != 0 at any finite K, with suppression controlled by the dimensionless ratio |K|/(2|D|) = 4 c f^2 |cos gamma| / |D| (for f != 0, c >= 0, D != 0, determinant_dominance_ratios) rather than the dimensionally inconsistent L858 bound."
   - id: "Ai:2024cnp#EQ-71"
     kind: equation
     title: Even and odd traces of the mass operator
@@ -10681,13 +10749,24 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-68"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.divActionEps
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.gaussian_div_correlator_eps
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.gaussian_div_correlator_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.projImDiv_unique
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.periodicLatticeDiv_range_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:13Z"
+    notes: "T001-198 discretizes S = int d^d x (div L)^2 with a transverse regulator as S_eps(L) = dV ||D L||^2 + eps ||L||^2 (divActionEps) for any matrix D : Matrix (Fin N) (Fin M) R, dV > 0, eps > 0, proving via multidimensional Lebesgue Gaussian integration that <(D L)_x (D L)_y>_eps -> (1 / (2 dV)) (P_{im D})_{xy} as eps -> 0+ (gaussian_div_correlator_eps, gaussian_div_correlator_tendsto, projImDiv_unique), together with a concrete d-dimensional periodic lattice divergence witness having im(D_lat) = 1^perp for every d : N and L >= 1 (periodicLatticeDiv_range_iff)."
   - id: "Ai:2024cnp#CLAIM-120"
     kind: claim
     title: Meaning of massless in the action
@@ -10733,14 +10812,16 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-68"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.divAction_first_variation
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:14Z"
-    notes: "The action is Ai:2024cnp#EQ-88."
+    notes: "The action is Ai:2024cnp#EQ-88. T001-198 (divAction_first_variation) proves for the discretized unregularized action S(L) = dV ||D L||^2 (any dV : R, D : Matrix (Fin N) (Fin M) R) that d/dt|_{t=0} S(L + t dL) = 2 dV <D^T D L, dL>, confirming the explicit overall factor of 2 in the variation."
   - id: "Ai:2024cnp#CLAIM-121"
     kind: claim
     title: Boundary term in a fixed microscopic sector
@@ -10869,14 +10950,26 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-69"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.dDeriv_comm
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.dDeriv_diracDelta_ne_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.no_distributional_solution_ge_two
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.no_distributional_solution_printed_eq92
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.distributional_solution_dim_one
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.formal_contraction_contradiction
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:17Z"
-    notes: The source is the full Kronecker tensor in the printed equation.
+    notes: "The source is the full Kronecker tensor in the printed equation. T001-198 refutes eq:100 on smooth compactly supported test functions C_c^infty(R^d): using Schwarz commutativity of distributional partial derivatives (dDeriv_comm) and non-vanishing of partial_i delta^(d) (dDeriv_diracDelta_ne_zero), no_distributional_solution_ge_two proves that partial_mu sum_nu partial_nu G_{nu rho} = C delta_{mu rho} delta^(d) admits no distributional solution in any dimension d >= 2 whenever C != 0 (specialized to d = 4, C = -1 in no_distributional_solution_printed_eq92; formal contraction mismatch -C d != -C in formal_contraction_contradiction). Conversely, distributional_solution_dim_one proves distributional existence (exists G) in d = 1 for every C : R, witnessed in the proof by g(x) = (C/2)|x| + a x + b for arbitrary a, b : R."
   - id: "Ai:2024cnp#EQ-93"
     kind: equation
     title: Printed contact term and additive constant
@@ -10901,14 +10994,22 @@ items:
       - "Ai:2024cnp#ASSUMP-69"
       - "Ai:2024cnp#ASSUMP-70"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.gaussian_div_correlator_zero_flux
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.gaussian_div_correlator_fixed_flux
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.gaussian_free_flux_cancellation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.momPropEps_inverse_and_limit
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:18Z"
-    notes: "Ai:2024cnp#EQ-92 is the starting equation. L1102 returns to the constant. To use the contact term directly as the infrared input in a working copy of cpconservation.tex L1062–1073, write “We assume the translation-invariant contact form \\(\\langle(\\partial_\\mu L_\\mu(x))(\\partial_\\nu L_\\nu(y))\\rangle=4\\delta^4(x-y)+C\\), with \\(C\\) fixed by the flux condition.”"
+    notes: "Ai:2024cnp#EQ-92 is the starting equation. L1102 returns to the constant. To use the contact term directly as the infrared input in a working copy of cpconservation.tex L1062–1073, write “We assume the translation-invariant contact form \\(\\langle(\\partial_\\mu L_\\mu(x))(\\partial_\\nu L_\\nu(y))\\rangle=4\\delta^4(x-y)+C\\), with \\(C\\) fixed by the flux condition.” T001-198 refutes the printed coefficient 4 from the printed action S = int (div L)^2: for N > 0, dV > 0, Omega = N dV, and any D with im D = 1^perp, as eps -> 0+ the regularized Gaussian correlator converges to (1/2)(delta_{xy}/dV) - 1/(2 Omega) for zero flux (gaussian_div_correlator_zero_flux) and (1/2)(delta_{xy}/dV) + theta_L^2 - 1/(2 Omega) for fixed boundary flux theta_L with mean theta_L (gaussian_div_correlator_fixed_flux); integrating over free flux theta_L with weight exp(-Omega theta_L^2) (Omega > 0) cancels -1/(2 Omega) leaving (1/2)(delta_{xy}/dV) (gaussian_free_flux_cancellation). In continuum momentum space for every d : N, p : Fin d -> R, eps > 0, momPropEps_inverse_and_limit proves the regulated propagator inverts 2(p_mu p_nu + eps delta_{mu nu}) and gives longitudinal correlator ||p||^2 / (2(||p||^2 + eps)) -> 1/2 as eps -> 0+ whenever p != 0 (universal d-independent 1/2 != 4)."
   - id: "Ai:2024cnp#CLAIM-123"
     kind: claim
     title: Infrared interpretation of the contact term
@@ -10958,14 +11059,20 @@ items:
       - "Ai:2024cnp#ASSUMP-71"
     validity_limits:
       - "Ai:2024cnp#LIMIT-46"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.rescaling_iff_from_true_correlator
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.printed_rescaling_discrepancy
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.alt_action_rescaling_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:19Z"
-    notes: The rescaling divides by √χ. L1102 discusses the full-volume zero separately.
+    notes: "The rescaling divides by √χ. L1102 discusses the full-volume zero separately. T001-198 proves that for L_mu = alpha K_mu with alpha > 0 and chi > 0, matching the true contact coefficient 1/2 of S = int (div L)^2 to <q(x) q(y)>_contact = chi delta^(d) (via (1/2)/alpha^2 = chi) holds iff alpha = 1 / sqrt(2 chi) (rescaling_iff_from_true_correlator); substituting the printed alpha_paper = 2 / sqrt(chi) yields contact coefficient chi / 8 != chi (off by factor 8 in the correlator and 2 sqrt(2) in alpha, printed_rescaling_discrepancy), whereas under the alternative contact coefficient 1 of S_alt = (1/2) int (div L)^2, matching 1 / alpha^2 = chi holds iff alpha = 1 / sqrt(chi) for alpha, chi > 0 (alt_action_rescaling_iff)."
   - id: "Ai:2024cnp#CLAIM-124"
     kind: claim
     title: Fourier comparison with the infrared relation
