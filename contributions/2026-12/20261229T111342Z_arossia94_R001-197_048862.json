@@ -1,0 +1,36 @@
+{
+  "id": "20261229T111342Z_arossia94_R001-197_048862",
+  "task_id": "R001-197",
+  "reviewed_task_id": "T001-197",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-197] Certified the finite-state interpretation of EQ-33 and EQ-36. With one interior time, a two-state example gives 2 for the printed sum, 6 after inserting the closing kernel, and 22 for the ordinary two-step diagonal at the same endpoint. A second kernel has zero column sums at every positive power while its first diagonal entry stays one, so no common scalar can recover the diagonal there.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-197.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_197.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1021,
+  "created_at": "2026-12-29T11:13:42Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "d893b7324af60eeab23e0727ebec5f1b7fc0e1e2431fef1a8e4ee1d1b50a8eae",
+    "report_sha256": "46809797cab5c59791362f9b29ccbdaa54d123bc44655e2cd9ef004deffa37b0",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-29T11:13:23Z"
+  }
+}
