@@ -1,0 +1,12 @@
+id: T001-197
+topic: 001-strong-cp-garbrecht-tamarit
+title: Determine the diagonal of the printed time-slice product for a finite-state propagator and compare it with the N-step composition
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+instructions: "Promoted from paper anomaly `ANOM-001-22` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-22.yaml`). Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting the anomaly record, registry notes, reports or audit files. torus.tex L945-977. Take the time slices, the product bounds and the inserted states exactly as defined in the source. (1) For a finite set of states and an arbitrary short-time kernel, express both the printed product and the N-step composition of the kernel as sums over intermediate states. (2) Determine for which kernels and N the two diagonals are proportional with a constant independent of the endpoint. (3) Determine what happens to any discrepancy in the limit N -> infinity. Report whatever the calculation gives, including failure on part of the parameter range. State every hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."

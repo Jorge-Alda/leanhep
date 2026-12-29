@@ -1,6 +1,6 @@
 id: ANOM-001-22
 topic: 001-strong-cp-garbrecht-tamarit
-status: proposed
+status: approved
 kind: derivation_gap
 title: The printed time-slice product omits the final short-time kernel
 summary: In torus.tex L945–952 and L958–977, τᵢ=iβ/N for i=0,…,N specifies N intervals, but the product over 1≤i≤N−1 contains only the kernels from τᵢ₋₁ to τᵢ. For N=2 with identity projection and short-time kernel K=diag(1,1/2), the two endpoint values of the printed product are 1 and 1/2. The diagonal of K² gives 1 and 1/4, so a common proportionality constant cannot restore the missing step. This discrepancy concerns the finite discretization. The extraction preserves its printed bounds.
@@ -15,4 +15,5 @@ discovered_by:
   reasoning_effort: ultra
 created_at: "2026-12-28T19:59:51Z"
 github_issue: 971
-spawned_task_id: null
+spawned_task_id: T001-197
+approved_at: "2026-12-29T08:30:53Z"
