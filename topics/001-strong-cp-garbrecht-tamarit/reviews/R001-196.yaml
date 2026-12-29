@@ -1,0 +1,37 @@
+review_task_id: R001-196
+reviewed_task_id: T001-196
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Write A = κV and B = κW. At fixed integer d and common angle θ, the denominator is nonzero if A+B > 0. For fixed κ,V > 0 both the raw and connected normalized second moments divided by V tend to 2κ as W → +∞. The unrestricted values for V > 0 are 2κ cos θ − 4κ²V sin² θ and 2κ cos θ, respectively, independently of W. The connected subtraction uses the complex square of the mean. For κ,V > 0 the unrestricted values coincide at multiples of π and each agrees with its fixed-d limit precisely at multiples of 2π. A nonzero common factor at d cancels, even as a formal quotient. A character shifts both unrestricted angles by +φ, so agreement requires exp(iθ) exp(iφ) = 1. No constant shift works at every θ.
+
+  For arbitrary complex w let S_k = Σ_d w(d) I_{d−k}(2(A+B)). For A > 0 and summability of every shifted double series the unnormalized first two moments are A(S₁−S₋₁) and A(S₁+S₋₁)+A²(S₂−2S₀+S₋₂). With κ,V positive, eventual summability for all shifts and eventual S₀ ≠ 0, convergence of (M₂/S₀ − η(M₁/S₀)²)/V to 2κ is equivalent to the resulting finite-difference residual tending to zero. Boundedness gives summability alone.
+
+  For a finite nonzero positive measure on the circle, Fourier weights ∫u^d dμ give a positive denominator. With X+iY = exp(iθ)u the tilt is exp(2(A+B)X). The raw expression is 2κ E X − 4κ² V E(Y²), and the connected one replaces E(Y²) by the variance. At a support maximum X=m the raw limit is 2κm − 4κ²V(1−m²). The connected limit also depends on the squared tilted mean of Y. At fixed κ,V > 0 the connected expression tends to 2κ as B grows iff exp(−iθ) belongs to the support, hence for every angle iff support is full. This is pointwise and does not assume a density or an atom.
+stage1_sha256: 54dd8f40c275ec06e3c47302e229e564405d063b40552d829a665122d8ffd19c
+stage1_locked_at: "2026-12-29T00:47:30Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-29T00:47:32Z"
+edge_cases_tested: "Checked the ordinary complex square in the connected subtraction. For κ,V > 0 the unrestricted values coincide at π but both equal −2κ there. Each agrees with the fixed-sector limit precisely at multiples of 2π. For unit masses at 1 and −1 on the circle, the grid detects zero multipliers at every odd index tested. At unit activity and window volume the weighted connected moment tends to 2 exactly when the inverse angular phase is an atom. The general support equivalence assumes a finite nonzero positive measure. Bounded complex weights still need eventual nonzero normalization in the finite-difference criterion."
+summary: |-
+  Certified T001-196 in the factorized dilute gas. At unit activity and window volume, θ = π/2 and total charge one, the raw and connected second moments per unit volume both tend to 2 as the exterior grows. Summing all sectors first gives −4 and 0. The audit includes replacement LaTeX for the order-independence inference in Ai:2024cnp, reply_to_recents.tex line 92. A separate two-atom measure has nonzero unrestricted normalization but zero multiplier at charge one.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_196.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_196.quarter_turn
+  - LeanHEP.Topics.StrongCP.Audits.R001_196.pair_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_196.pair_normalization
+  - LeanHEP.Topics.StrongCP.Audits.R001_196.point_support
+  - LeanHEP.Topics.StrongCP.Audits.R001_196.pair_limit
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-29T01:03:48Z"
