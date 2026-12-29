@@ -1,0 +1,34 @@
+{
+  "id": "20261229T231508Z_Jorge-Alda_T002-07_0f3fea",
+  "task_id": "T002-07",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Characterized constancy of separated moments across vacuum components under YM.Massive.Vacua.Decomposes in T002_07.lean: for fixed x in YM.conf n and fixed field slots v : Fin n -> F.W, justified integrability of p |-> ||P.ensemble p n x v - S n x v||^2 and p |-> ||P.ensemble p n x v||^2 from compactness (P.compact), Borel measurability (P.borel), probability measure (Decomposes.accessible), and continuity (Decomposes.continuous), proved nonnegativity and the complex variance identity meanSquaredDeviation P S n x v = (integral p, ||P.ensemble p n x v||^2 dP.mu) - ||S n x v||^2 (via Decomposes.preserves), proved mutual equivalence of (forall p, P.ensemble p n x v = S n x v), constancy across P.X, P.mu-a.e. equality, meanSquaredDeviation P S n x v = 0, and (integral p, ||P.ensemble p n x v||^2 dP.mu) = ||S n x v||^2 (using Decomposes.support), proved abstract measure-space necessity counterexamples (for f : X -> C on Bool, [0, 1], and Unit) for full open support, continuity, and probability normalization plus an abstract two-point full-support probability-space example on Bool with variance 1 > 0, and verified all 12 cited upstream declarations via checkSource.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_07.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 24,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1035,
+  "created_at": "2026-12-29T23:15:08Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "9ae6608c0370ef9cf2b483027764b7aae59424a3067b2e087216ef1a1b9d790c",
+    "report_sha256": "83fe705804ccd252461242523bcb9139ced8fe866a0d8d2d2142512376d28360",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-29T23:14:26Z"
+  }
+}
