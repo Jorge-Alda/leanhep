@@ -500,7 +500,12 @@ items:
     notes: >-
       The explicit Gauss law and its charge argument occur just after the gauge-direction constraints of Section 6.
       T001-51 encodes Ω = 0 on ∂V as the explicit hypothesis VanishesOnBoundary on a finite oriented graph and proves that it kills the discrete boundary flux.
-      T001-187 shows on 2D configuration planes PlaneSpec with W(u,v) = c0*u^2 + gam*u*v that when gam = 0 (realized on the closed unit cube by boundary-vanishing omegaVan and periodic omegaPer/omegaDPer generators against periodic Hermitian SU(2) potentials exA and e1C), both bulkElectric and rephasedElectric preserve ker conjConstraint for all real s and alpha on C^2 profiles f(u) (and coincide when kap = 0 as well).
+      T001-187 computes zero boundary variation of W at exA for the boundary-vanishing
+      omegaVan and the periodic omegaPer. Separately, the planes exDVan and exDPer pair
+      e1C with the directions from omegaVan and omegaDPer. Both have gam = kap = 0.
+      On any PlaneSpec with W(u,v) = c0*u^2 + gam*u*v and gam = 0, bulkElectric and
+      rephasedElectric preserve ker conjConstraint for every real s and alpha on C²
+      profiles f(u). The operators coincide if kap also vanishes.
   - id: "Ai:2024vfa#DEF-03"
     kind: definition
     title: Transition functions on opposite faces
@@ -1670,7 +1675,18 @@ items:
       At g = 2 with Π = J/2, L605 gives −1 and L606 gives −4. To keep L300 and L606–608
       unchanged in a working copy of torus.tex (2403.00747v1), replace L605 with
       `=&g \int {\rm d}^3 x\,{\rm tr}\left[\Pi^i (D^i \Omega)\right]`.
-      T001-187 proves for any complete normed C-algebra R with continuous cyclic C-linear functional tau (tau(a*b) = tau(b*a)), C^2 potentials A, and C^2 generators h on [0,1]^3 that the non-Abelian commutator terms in the integrand of T001_173.gaugeBoundaryVariation cancel pointwise (already for differentiable A, h) up to a divergence-free scalar curl, reducing the t = 0 directional derivative of csFunctional along covD (-I) A h to outwardFlux(fun i x => flux tau A (fun j => pd j h) x i)/(8*pi^2) = (integral pair tau (val (fun j => pd j h)) (curl A))/(8*pi^2). On the Hermitian periodic potential exA a1 a2 a3 b (non-Abelian for a1 != 0, a2 != 0) with unrestricted generator omegaNP c0, 2*faceFlux B (omegaNP c0) = 4*pi*b + 8*c0*a2*a3, -outwardFlux(flux A (covD omegaNP)) = -2*pi*b - 8*c0*a2*a3, and their sum gaugeBoundaryVariation = 2*pi*b cancels the non-Abelian 8*c0*a2*a3 piece identically.
+      T001-187 takes a complete normed ℂ-algebra R and a continuous ℂ-linear functional τ
+      satisfying τ(ab) = τ(ba). For differentiable A and h on ℝ³ the commutator terms
+      in the integrand of gaugeBoundaryVariation cancel pointwise, leaving the linear
+      flux integrand plus twice the curl of the field with components τ(A_i h).
+      For C² inputs the curl has zero net flux through the unit cube. The derivative
+      of csFunctional at t = 0 along covD (−i) A h is the outward flux of
+      flux τ A (fun j => pd j h) divided by 8π². It also equals the cube integral
+      of pair τ (val (fun j => pd j h)) (curl A) divided by 8π².
+      On the periodic Hermitian potential exA a1 a2 a3 b (non-Abelian for a1 and a2
+      nonzero) with generator omegaNP c0, the two signed contributions to
+      gaugeBoundaryVariation are 4πb + 8*c0*a2*a3 and −2πb − 8*c0*a2*a3.
+      Their sum is 2πb.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.smearedCharge_eq_bulk_sub_boundary
@@ -1771,7 +1787,19 @@ items:
       coordinate and the linear dependence of cartanTest on the last give different values
       on opposite faces of the unit cube. These data are not torus-periodic.
       These statements concern the classical continuum counterpart of the operator claim.
-      T001-187 shows on 2D PlaneSpec planes with guu != 0 and gam != 0 (realized by Hermitian SU(2) planes exB and exC, periodic at v = 0, where bulk magnetic pairing slope kap = 1/(2*pi) differs from dv W slope gam = 1/(4*pi), so kap*u != gam*u for u != 0) that the bulk-only shifted operator bulkElectric alpha (dropping the boundary variation of W) preserves ker conjConstraint s on C^2 profiles iff s = 0 for every real alpha (failing even at s = alpha != 0) and collapses compatible C^2 states to 0 for every s != 0. On flat periodic Cartan connections flatToron a = a_i*sigma_3, the smooth SU(2) map toronGauge a (non-periodic whenever cos(a_k) != 1 for some k) sends every flatToron a to 0, whereas any C^1 periodic additive derivative shift flatToron a k + pd k h preserves the box average integral tr(sigma_3 * (flatToron a k + pd k h)) = 2*a_k. These statements concern reduced 2D planes and classical SU(2) connections on the unit cube.
+      T001-187 considers planes with guu ≠ 0 and gam ≠ 0. The Hermitian SU(2) examples
+      exB and exC are periodic at v = 0. Their bulk pairing kap*u = u/(2π) differs
+      from the derivative gam*u = u/(4π) for u ≠ 0. For every real alpha the bulk
+      electric operator preserves the constraint on all C² profiles exactly when s = 0.
+      For s ≠ 0, including s = alpha ≠ 0, if the image of exp(i s W) f(u) for a C²
+      profile f satisfies the constraint everywhere, then f vanishes identically.
+      For the flat periodic connection flatToron a with components a_k σ₃, the smooth
+      SU(2) map toronGauge a sends the connection to zero. This map fails periodicity
+      if cos(a_k) ≠ 1 for some k. For every C¹ periodic h the box integral of
+      tr(σ₃ (flatToron a k + pd k h)) remains 2*a_k. These statements concern
+      reduced planes and classical connections on the unit cube.
+      R001-187 tests the distinction at a = (2π, 0, 0). The periodic SU(2) map toronGauge a
+      sends flatToron a to zero, while no C¹ periodic h cancels its first component by adding pd 0 h.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.cartanA
@@ -1853,6 +1881,8 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.toronGauge_not_periodic_of_cos_ne_one
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.periodic_abelian_shift_preserves_holonomy
+      - file: LeanHEP/Topics/StrongCP/Audits/R001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Audits.R001_187.full_turn_toron
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
