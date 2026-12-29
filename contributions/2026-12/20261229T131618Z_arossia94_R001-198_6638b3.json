@@ -1,0 +1,36 @@
+{
+  "id": "20261229T131618Z_arossia94_R001-198_6638b3",
+  "task_id": "R001-198",
+  "reviewed_task_id": "T001-198",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-198] Certified T001-198 within its stated regimes. For the constrained two-flavour vacuum with positive f, B, masses and radius, the review constructs a phase attaining the global energy bound. At a stationary point with f = B = c = 1, masses 4 and 1, and all phases zero, the determinant contributes 8 to the singlet curvature of 13, while the neutral eigenvalues are 14 and 4. In the zero-flux Gaussian on a single edge with unit cell volume the second moment tends to 1/4 at the same site and −1/4 at opposite sites as the positive regulator tends to zero.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-198.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_198.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1025,
+  "created_at": "2026-12-29T13:16:18Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "5b0424e59f857022acc12d056260f5f9024e490275d353ffc6b5af51f744a4f2",
+    "report_sha256": "d546fca65c4f3906db4e703512d4b87973b5e37afaa711e1a55f47ba812e7f25",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-29T13:13:40Z"
+  }
+}
