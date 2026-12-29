@@ -1,0 +1,36 @@
+{
+  "id": "20261229T080432Z_Jorge-Alda_R001-188_54a8e0",
+  "task_id": "R001-188",
+  "reviewed_task_id": "T001-188",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-188] Certified T001-188 after two-stage blind adversarial audit. Stage-1 blind back-translation matches Stage-2 docstrings (including explicit even-volume/non-vanishing scoping for principalAngle_sector_diverges and principalAngleTotal_even_ne), all 6 ProvenanceRecords (Ai:2020ptm#EQ-11, Ai:2020ptm#CLAIM-01, Ai:2024cnp#EQ-01, Ai:2024cnp#EQ-02, Ai:2024cnp#EQ-48, Ai:2024cnp#CLAIM-76), the contribution summary, and the claims.yaml updates (all 6 linked items hold honest partially_proved status with verbatim lean_refs, including the shifted Villain scale sqrt(P)/(2*pi*sqrt(beta)) in Ai:2024cnp#EQ-02 notes). All 100 theorems/lemmas in T001_188.lean are sorry-free and pass lit verify --topic 001. R001_188.lean verifies concrete witnesses across all sections of T001_188: escapingBump failure of SmallSectorTails via nonneg_interchange_iff_smallSectorTails, nonzero complex_interchange_of_majorant witness with oscillating phases, dilute-gas cutoff scaling and theta = pi/2 vs 0 phase dichotomy, non-constant wilsonWeight 1 principal-plaquette scaling and even-subsequence divergence at u = 1/2, shifted Villain scaling, strict (0, 1) critical fraction, phase dichotomy at theta = pi/2 vs 0, and P = 0 junk-value boundary (villainWindowMass 0 1 1 = 0), plus free circle rotor spectral uniformity vs lifted-image Poisson duality, tail non-uniformity on [1, infty), and a = 0 junk-value boundary (liftedHeatImage 0 0 = 0 vs heatMode 0 0 = 1).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-188.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_188.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 9,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1005,
+  "created_at": "2026-12-29T08:04:32Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "6b9a6434a92223ab22bc3a2f351a564621ee42d38b2a8c44875a09a3a3e9a03a",
+    "report_sha256": "64b816f2fd8aadafeae752411148c7c98edda9c64914415be1262f976c042a29",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 2,
+    "attested_at": "2026-12-29T08:03:34Z"
+  }
+}
