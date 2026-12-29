@@ -1,6 +1,6 @@
 id: ANOM-001-23
 topic: 001-strong-cp-garbrecht-tamarit
-status: proposed
+status: approved
 kind: derivation_gap
 title: "Factor-of-2 eta-prime mass error, dimensional hierarchy error, and inconsistent three-form correlator PDE in Ai:2024cnp"
 summary: "Three self-contained algebraic/PDE errors appear in cpconservation.tex (Ai:2024cnp): (1) From eq:LC (L759, Ai:2024cnp#EQ-60) and chiral:condensate (L773-777, EQ-61), the N_f=2 kinetic term is canonically normalized ((1/2)(d eta')^2) and det U = exp(i(phi_u+phi_d+2 eta'/f_pi)), giving L_det = 2|lambda| f_pi^4 cos(xi-phi_u-phi_d-2 eta'/f_pi) = const - 4|lambda| f_pi^2 cos(xi-phi_u-phi_d) (eta')^2 + O(eta'^3) = -(1/2)[8|lambda| f_pi^2 cos(xi-phi_u-phi_d)] (eta')^2; thus m_{eta'}^2 = 8|lambda| f_pi^2 cos(xi-phi_u-phi_d) (+ O(m_pi^2)), not 16|lambda| f_pi^2 cos(xi-phi_u-phi_d) printed at L784 (EQ-62, factor-of-2 error). (2) In eq:LC, [f_pi]=[B_0]=[m_d]=M and [lambda]=M^0, so comparing 2|lambda| f_pi^4 with f_pi^2 B_0 m_d requires the dimensionless hierarchy |lambda| >> B_0 m_d / f_pi^2, whereas L858 (LIMIT-37, EQ-70) and L862 (CLAIM-104) print the dimensionally inconsistent |lambda| >> B_0 m_d / f_pi^4 (dimension M^{-2}). (3) For the three-form action S = int_Omega (d_mu L_mu)^2 (L1041, EQ-88) with bulk variation dS/dL_mu = -2 d_mu(d.L) (L1046, EQ-89), the printed correlator EOM d^x_mu d^x_nu <L_nu(x) L_rho(y)> = -delta_{mu rho} delta^4(x-y) (eq:100, L1064, EQ-92) has no distributional solution in d >= 2 because the LHS is curl-free in mu (d_alpha LHS_mu - d_mu LHS_alpha = 0) while the RHS has nonzero curl for alpha != mu = rho (reflecting un-gauge-fixed 3-form shift symmetry d.Delta L = 0). Dropping the factor 1/2 from dS/dL and contracting delta_{mu mu}=4 yields <d.L(x) d.L(y)> = 4 delta^4(x-y) + const. (qq:EFT, L1069, EQ-93) instead of the exact ultralocal Gaussian correlator (1/2) delta^4(x-y) + theta_L^2 - 1/(2 Omega) for q_L = d.L (factor-of-8 discrepancy), shifting the rescaling L_mu = 2 K_mu/sqrt(chi) (L1079, EQ-94) by 2*sqrt(2) relative to L_mu = K_mu/sqrt(2*chi)."
@@ -15,4 +15,5 @@ discovered_by:
   reasoning_effort: xhigh
 created_at: "2026-12-29T07:36:17Z"
 github_issue: 1009
-spawned_task_id: null
+spawned_task_id: T001-198
+approved_at: "2026-12-29T08:30:53Z"

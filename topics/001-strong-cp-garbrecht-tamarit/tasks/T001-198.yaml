@@ -1,0 +1,12 @@
+id: T001-198
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Determine the eta-prime mass, the coupling hierarchy and the three-form correlator from the printed actions (Ai:2024cnp#EQ-60, #EQ-92)"
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+instructions: "Promoted from paper anomaly `ANOM-001-23` (`topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-23.yaml`). Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting the anomaly record, registry notes, reports or audit files. cpconservation.tex L759-784, L858-862 and L1041-1079. Take the fields, normalizations and actions exactly as defined in the source. (1) Expand the two-flavour Lagrangian to second order about its minimum and compute both pseudoscalar masses. (2) With the mass dimension of each constant stated, determine the condition under which the determinant term dominates the quark-mass term. (3) Determine whether the printed correlator equation has a distributional solution in each dimension, compute the Gaussian correlator of the divergence for the stated action in a finite-dimensional regularization, and derive the field rescaling it implies. Afterwards compare each result with the printed formulas. Report whatever the calculation gives, including failure on part of the parameter range. State every hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses."
