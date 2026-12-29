@@ -2,7 +2,7 @@
 
 - **Topic ID:** `002-continuum-qcd-topology`
 - **Status:** `active`
-- **Last Generated:** `2026-12-29T21:53:11Z`
+- **Last Generated:** `2026-12-29T22:56:25Z`
 
 Under which conditions does the vacuum angle affect local observables in massive QCD, and how does the answer depend on the continuum and thermodynamic limits?
 
@@ -18,7 +18,7 @@ Under which conditions does the vacuum angle affect local observables in massive
 | Partially Proved Claims | 0 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 0 |
-| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `8 / 4 / 2 / 0 / 0` |
+| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `8 / 4 / 3 / 0 / 0` |
 
 ## 2. Locked Literature Sources
 
@@ -32,9 +32,10 @@ _No equations, assumptions, or validity limits recorded yet._
 
 | Task ID | Track | Budget | Status | Target Files | Latest Checkpoint Note |
 | :--- | :--- | :---: | :--- | :--- | :--- |
+| [`R002-01`](tasks/R002-01.yaml) | `review` | `micro` | ⚪ Open | [`R002-01.yaml`](reviews/R002-01.yaml), [`R002_01.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_01.lean) | — |
 | [`R002-02`](tasks/R002-02.yaml) | `review` | `micro` | ⚪ Open | [`R002-02.yaml`](reviews/R002-02.yaml), [`R002_02.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_02.lean) | — |
 | [`R002-03`](tasks/R002-03.yaml) | `review` | `micro` | ⚪ Open | [`R002-03.yaml`](reviews/R002-03.yaml), [`R002_03.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_03.lean) | — |
-| [`T002-01`](tasks/T002-01.yaml) | `extension` | `standard` | ⚪ Open | [`T002_01.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_01.lean) | — |
+| [`T002-01`](tasks/T002-01.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T002_01.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_01.lean) | — |
 | [`T002-02`](tasks/T002-02.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T002_02.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_02.lean) | — |
 | [`T002-03`](tasks/T002-03.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T002_03.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_03.lean) | — |
 | [`T002-04`](tasks/T002-04.yaml) | `extension` | `standard` | 🔒 Blocked (waits for `T002-02`) | [`T002_04.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_04.lean) | — |
@@ -59,5 +60,6 @@ _No paper-level anomalies proposed yet. Run `./leanhep-cli audit lint --topic 00
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-29T22:20:07Z` | `T002-01` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | Characterized the threshold quantifiers and witness dependence of YM.Massive.Goal and YM.Massive.TheoryAt in T002_01.lean (treating Goal strictly as an explicit hypothesis): proved that for every abstract predicate P : R -> R -> Prop, PointwiseEventually P is equivalent to FinsetSharedEventually P (shared thresholds across every finite set of positive tolerances, also at least any lower bound c, beta_0 >= c) and is implied by UniformEventually P, whereas the converse fails in general (explicit counterexample on (0, infty)), and PointwiseEventually P does not in general imply a shared threshold on [1, 2] (explicit counterexample) or on any infinite subset E : Set R (existential counterexample via Set.Infinite.natEmbedding); instantiated the equivalence and witness Skolemization to YM.Massive.Goal / TheoryWitness (exposing all ten (beta, eps)-dependent witnesses), proved abstract beta- and eps-dependence obstructions for existential witnesses, and verified all 27 cited YM.Massive declarations via checkSource. |
 | `2026-12-29T21:13:52Z` | `T002-03` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | For a finite six-flavor regulator whose bare masses agree within three pairs, the determinant product at each link configuration is the square of the product of three representatives. The gauge rate is nonnegative and vanishes exactly when a representative factor vanishes. The real part of the finite partition function is nonnegative. An abstract six-tuple of real factors can have a negative product. |
 | `2026-12-29T21:04:46Z` | `T002-02` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | Characterized normalization of YM.Massive.Regulator.average on a general finite regulator R : Regulator n F in T002_02.lean: proved R.average 1 = 1 <-> R.Z != 0 (equivalently R.raw 1 != 0 and, via R.Z_real, R.Z.re != 0, with either sign of R.Z.re sufficient), and in the exceptional case R.Z = 0 (equivalently R.average 1 != 1 or R.average 1 = 0) proved under Lean's total inverse (0^-1 = 0) that R.average = 0 and R.average x = 0 for all insertions x : Insertion n F, with LeanProvenance checked via checkSource. |
