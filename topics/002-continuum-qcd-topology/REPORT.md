@@ -2,7 +2,7 @@
 
 - **Topic ID:** `002-continuum-qcd-topology`
 - **Status:** `active`
-- **Last Generated:** `2026-12-29T20:25:05Z`
+- **Last Generated:** `2026-12-29T21:04:21Z`
 
 Under which conditions does the vacuum angle affect local observables in massive QCD, and how does the answer depend on the continuum and thermodynamic limits?
 
