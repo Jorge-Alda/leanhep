@@ -1,0 +1,35 @@
+{
+  "id": "20261229T024901Z_philip-soerensen-physics_T001-181_6b8756",
+  "task_id": "T001-181",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "literature",
+  "status": "complete",
+  "summary": "Added 192 registry entries from 139 distinct excerpts across two pinned papers. They comprise 49 assumptions, 24 validity limits, 55 equations and 64 claims. The entries distinguish symmetry arguments from phase matching, global charge from subvolume fluctuations, and the PCAC contribution from the conclusion drawn about the full amplitude. They cite existing vertex, susceptibility and infrared records.\n\nThe excerpts preserve the printed formulas, including the radial cutoff at cpconservation.tex L1121–1123 and the two mass symbols at L1127. Separate notes give working-copy LaTeX with line references. All new entries have status extracted. The Lean sources, existing records and pinned files are unchanged.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2022htq/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 0,
+    "literature_items_extracted": 552,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 926,
+  "created_at": "2026-12-29T02:49:01Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "201fa5698e924632ab2ea41bd6792167460c3e5114de40912850ff9520ef2598",
+    "report_sha256": "3465b71ae7d1ebc6cd73266639f7cfa83e75e676cebcbedbdfa18ec20eb2045a",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2026-12-29T02:44:40Z"
+  }
+}
