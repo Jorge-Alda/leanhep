@@ -1,0 +1,38 @@
+{
+  "id": "20261229T022531Z_philip-soerensen-physics_T001-193_2f4239",
+  "task_id": "T001-193",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "literature",
+  "status": "complete",
+  "summary": "Updated 14 registry notes and added 33 Lean links across five papers. The box calculation reduces charge to winding under stated boundary conditions. General winding integrality remains open here. The notes now distinguish fixed from moving charge, identify the postulated rotor insertion and total-charge cutoff, and record the global quartic bound. All formalization statuses are unchanged.\n\nFour documentation clarifications apply to the Lean sources. In T001_149.lean L33, cite T001_156.domination for the summable bound on 0 < h ≤ R (R > 0) under subvolume convolution, absolutely summable slices at nonnegative times, unit initial data and absolutely summable right derivatives at zero. In the T001_157 header, qualify “full” since layer_K_general_lift assumes eventually s ≤ π and sin u ≥ 0. In T001_158.lean L32, L2235, L2531 and L2593, use “bounds” since the extreme-eigenvalue inequalities do not assert optimality. In T001_165, openFull_vs_order1_vs_order2 compares open boundaries with Order 1 only. Its comment points to window_order_of_limits_noncommute_pi_div_two for the volume-first comparison.\n\nThe working-copy corrections for torus.tex L605 and CPlimits.tex L2284 and L2291 are already recorded in the Ai:2024vfa charge note and reports/R001-101.md. The pinned sources are unchanged.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2020ptm/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024vfa/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2022htq/claims.yaml",
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2025quf/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 0,
+    "literature_items_extracted": 360,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 933,
+  "created_at": "2026-12-29T02:25:31Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "636d3f09de59eb75be0d7f8d86e03bf75d0ad57d6037a3caa118fe9a77c6fa03",
+    "report_sha256": "8e26393e16d2a3494942eb3bffeccddf9ee11e79d9bc5890dd53c87986243350",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 2,
+    "attested_at": "2026-12-29T02:19:47Z"
+  }
+}
