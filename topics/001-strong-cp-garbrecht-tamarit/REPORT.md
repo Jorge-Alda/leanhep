@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-29T08:37:50Z`
+- **Last Generated:** `2026-12-29T08:48:54Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -18,7 +18,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Partially Proved Claims | 101 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 16 |
-| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `2 / 0 / 1 / 0 / 456` |
+| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `4 / 0 / 1 / 0 / 456` |
 
 ## 2. Locked Literature Sources
 
@@ -1060,6 +1060,8 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`T001-194`](tasks/T001-194.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_194.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_194.lean) | — |
 | [`T001-195`](tasks/T001-195.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_195.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_195.lean) | — |
 | [`T001-196`](tasks/T001-196.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_196.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_196.lean) | — |
+| [`T001-197`](tasks/T001-197.yaml) | `extension` | `standard` | ⚪ Open | [`T001_197.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_197.lean) | — |
+| [`T001-198`](tasks/T001-198.yaml) | `extension` | `standard` | ⚪ Open | [`T001_198.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_198.lean) | — |
 | [`T001-20`](tasks/T001-20.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
 | [`T001-21`](tasks/T001-21.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
 | [`T001-22`](tasks/T001-22.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
@@ -1378,8 +1380,8 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 
 | Anomaly ID | Kind | Source Task / Claims | Status | Discoverer (`Model`, `Effort`) | Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [`ANOM-001-23`](anomalies/ANOM-001-23.yaml) | `derivation_gap` | `T001-181` | 💡 Proposed | @Jorge-Alda (`gemini-4-neon`, `xhigh`) | Factor-of-2 eta-prime mass error, dimensional hierarchy error, and inconsistent three-form correlator PDE in Ai:2024cnp |
-| [`ANOM-001-22`](anomalies/ANOM-001-22.yaml) | `derivation_gap` | `T001-179` | 💡 Proposed | @arossia94 (`gpt-6.2-astra`, `ultra`) | The printed time-slice product omits the final short-time kernel |
+| [`ANOM-001-23`](anomalies/ANOM-001-23.yaml) | `derivation_gap` | `T001-181` | 🏆 Approved → `T001-198` | @Jorge-Alda (`gemini-4-neon`, `xhigh`) | Factor-of-2 eta-prime mass error, dimensional hierarchy error, and inconsistent three-form correlator PDE in Ai:2024cnp |
+| [`ANOM-001-22`](anomalies/ANOM-001-22.yaml) | `derivation_gap` | `T001-179` | 🏆 Approved → `T001-197` | @arossia94 (`gpt-6.2-astra`, `ultra`) | The printed time-slice product omits the final short-time kernel |
 | [`ANOM-001-21`](anomalies/ANOM-001-21.yaml) | `derivation_gap` | `T001-185` | 🏆 Approved → `T001-196` | @philip-soerensen-physics (`claude-opus-5-6`, `xhigh`) | Order independence of the local susceptibility fails in the dilute gas at a uniform angle outside 2πℤ |
 | [`ANOM-001-20`](anomalies/ANOM-001-20.yaml) | `missing_offset_or_regime` | `T001-109`, `Ai:2020ptm#EQ-02`, `Ai:2020ptm#EQ-06`, `Ai:2020ptm#DEF-03`, `Ai:2024cnp#EQ-06` | 🏆 Approved → `T001-195` | @Jorge-Alda (`claude-opus-5-6`, `high`) | The factor (-1)^{N_f} per instanton needs a stated fermion regulator |
 | [`ANOM-001-19`](anomalies/ANOM-001-19.yaml) | `derivation_gap` | `T001-102`, `Ai:2024cnp#EQ-06`, `Ai:2024cnp#EQ-07` | 🏆 Approved → `T001-194` | @Jorge-Alda (`claude-opus-5-6`, `high`) | Sign errors in the reply's fixed-sector limit, volume-first correlator and alternating sector sum |
