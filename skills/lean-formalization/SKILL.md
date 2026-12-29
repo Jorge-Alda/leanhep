@@ -80,6 +80,8 @@ Also link your Lean declaration back into `topics/<topic>/literature/<paper>/cla
 - **`proof` track:** Replace `sorry` in the assigned theorem file without modifying the theorem's statement signature! Confirm zero `sorryAx` via `./leanhep-cli verify --task <TASK_ID> --forbid-sorry`.
 - **`extension` track:** Go beyond the paper! Instantiate a topic's `Assumptions` structure on a concrete solvable Mathlib model (e.g., 1D quantum rotor, Poisson/Bessel instanton gas), prove a new corollary, or construct a formal counterexample showing an equation fails when a specific `LIMIT-*` or `ASSUMP-*` is dropped.
 
+**Keep the work focused.** Prove what the task asks, without extra cases or generalizations. Before writing a definition, check whether an earlier task's file already has it and `import` that file. If a file passes the soft limit in `config/task_limits.yaml` (`submit` and `checkpoint` warn), or the task turns out to hold several separate questions, checkpoint the finished part and ask an admin to split the rest.
+
 ## 5. Avoiding Motivated Reasoning (Blind Math Worker Subagent Pattern)
 When working on `statement` or `extension` tasks (or checking whether a set of extracted `ASSUMP-*` items actually implies an equation):
 - **Do not reverse-engineer hypotheses to force a desired physics conclusion!** Frontier models carry pre-training memories of physics debates that can bias how structures and limits are formulated.

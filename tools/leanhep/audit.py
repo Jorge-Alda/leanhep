@@ -429,6 +429,7 @@ def approve_paper_anomaly(
     target_files: list[str] | None = None,
     budget_tier: str = "standard",
     instructions: str | None = None,
+    multipart_reason: str | None = None,
 ) -> dict[str, Any]:
     """Admin-only: approve a `proposed` paper anomaly, spawn an official `T...` task, and unlock the +25 pt bounty!"""
     from .admin import add_task_spec
@@ -471,6 +472,7 @@ def approve_paper_anomaly(
         target_files=resolved_targets,
         instructions=resolved_instr,
         budget_tier=budget_tier,
+        multipart_reason=multipart_reason,
     )
 
     rec["status"] = "approved"

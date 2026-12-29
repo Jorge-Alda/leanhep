@@ -24,6 +24,7 @@ from .constants import (
     TRACKS,
 )
 from .datafmt import load_json, load_yaml
+from .focus import task_focus_error
 from .latex import list_topic_dirs, verify_topic_literature
 from .onboard import augmented_env
 from .session import is_admin, normalize_github_handle, normalize_model_slug
@@ -47,6 +48,27 @@ def get_changed_files(base_ref: str) -> list[str]:
             check=False,
         )
     return [line.strip() for line in proc.stdout.splitlines() if line.strip()]
+
+
+def get_added_files(base_ref: str) -> list[str]:
+    proc = subprocess.run(
+        ["git", "diff", "--name-only", "--diff-filter=A", f"{base_ref}...HEAD"],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return [line.strip() for line in proc.stdout.splitlines() if line.strip()]
+
+
+def verify_new_task_focus(added_files: list[str]) -> list[str]:
+    """Apply the focus limit to newly added task specs only, so older tasks stay valid."""
+    errors: list[str] = []
+    for rel in added_files:
+        if fnmatch.fnmatch(rel, "topics/*/tasks/*.yaml") and (REPO_ROOT / rel).is_file():
+            if error := task_focus_error(load_yaml(REPO_ROOT / rel, default={}) or {}):
+                errors.append(f"{rel}: {error}")
+    return errors
 
 
 def verify_admin_guardrails(changed_files: list[str], actor: str) -> tuple[bool, list[str]]:
@@ -557,6 +579,7 @@ def run_full_verification(
             ok_adm, adm_errs = verify_admin_guardrails(changed_files, pr_actor)
             if not ok_adm:
                 errors.extend(adm_errs)
+        errors.extend(verify_new_task_focus(get_added_files(base_ref)))
 
     ok_contrib, contrib_errs = verify_contribution_records(changed_files, pr_actor)
     if not ok_contrib:

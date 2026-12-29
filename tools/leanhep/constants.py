@@ -84,6 +84,7 @@ PROTECTED_ADMIN_GLOBS = (
     "leanhep-cli",
     "config/admins.yaml",
     "config/scoring.yaml",
+    "config/task_limits.yaml",
     ".github/*",
     ".github/**",
     "topics/*/topic.yaml",
