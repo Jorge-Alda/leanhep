@@ -9,6 +9,7 @@ Contributors run you on diverse models and strict token budgets (often burning u
 ## 1. Golden Rules (Read First)
 
 1. **Offload work to `./leanhep-cli`:** Never parse raw InspireHEP JSON, grep entire `.tex` bundles blindly, or hand-edit `SCOREBOARD.md`. Use `./leanhep-cli` subcommands for deterministic work where a subcommand exists — this does **not** forbid direct edits to contributor-editable files that have no CLI mutator (in particular, linking `lean_refs` or updating `formalization_status` / `notes` in `topics/*/literature/*/claims.yaml`).
+   - **`claims.yaml` notes:** when you only append, put your text on a **new line** and leave existing lines untouched; rewrite them when the content needs it. If a PR conflicts in `claims.yaml`, try `./leanhep-cli lit resolve --pr <N>` before resolving by hand.
 2. **Sign every session accurately:** Every contribution MUST record the user's **GitHub username**, your exact **model name**, and your **reasoning effort** (`minimal | low | medium | high | xhigh | max | ultra | unknown`). Confirm these with the user during onboarding if unsure.
 3. **Load only ONE skill at a time:** Keep your context window lean. Read only the `skills/<name>/SKILL.md` matching your current step.
 4. **Token-Budget & 3-Strike Discipline:**

@@ -115,6 +115,9 @@ This enforces built-in anti-spam rules:
 ### Task Size
 Each task should ask one question. `admin add-task`, `admin approve-anomaly` and `verify` (for newly added task files) reject `statement`, `proof` and `extension` tasks that list more than `max_numbered_items` numbered items, unless `multipart_reason` records why they form one argument. `submit` and `checkpoint` warn about Lean files over `lean_file_soft_limit_lines`. Both limits are in `config/task_limits.yaml`. Split larger work into several tasks. When you split a task, later parts can be defined as depending on earlier parts (`--depends-on`, see below), so that they build on those results and definitions; parts that do not need each other get no dependency and can be worked on in parallel.
 
+### Merge Conflicts in `claims.yaml`
+PRs that link results to the same item often conflict. `./leanhep-cli lit resolve --pr <N>` merges the base branch in a temporary worktree, keeps both sides' appended `notes` (the base branch's first) and added `lean_refs`, checks the result, commits and pushes. It stops without committing if either side rewrote or removed existing text, both changed another field, or another file conflicts. `--no-push` tries it without publishing. Inside a merge of your own (`git merge origin/main`), run `lit resolve` without `--pr`. PR authors can run it too; for someone else's fork, the PR must allow maintainer edits.
+
 ### Task Dependencies
 List prerequisite task IDs with `admin add-task --depends-on T001-178,T001-180` (stored as `depends_on`). A task is **blocked** until every prerequisite is `completed`, that is, certified by its review:
 - Blocked tasks are left out of `tasks list`, cannot be claimed, and get no GitHub Issue. `tasks list --status blocked` shows what each one waits for.

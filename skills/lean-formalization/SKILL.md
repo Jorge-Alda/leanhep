@@ -68,6 +68,14 @@ Also link your Lean declaration back into `topics/<topic>/literature/<paper>/cla
       - file: LeanHEP/Topics/<Topic>/<Subdir>/<File>.lean
         declaration: LeanHEP.Topics.<Topic>.<Subdir>.<File>.<decl_name>
   ```
+  **Appending to `notes`: start a new line.** Other PRs edit the same notes, so add your text on its own line and leave the existing lines as they are (no re-wrapping):
+  ```yaml
+    notes: >-
+      T001-10 proves the fixed-cutoff limit.
+      T001-12 adds the outer limit.
+  ```
+  In an existing quoted one-line note, break the line before your addition and move the closing quote after it; YAML reads the break as a space. This applies to appends only: rewrite or correct earlier text whenever it is wrong or your result changes it. Do not reformat entries you are not changing.
+
   Then verify with `./leanhep-cli lit verify --topic <TOPIC>` and include the edited `claims.yaml` in your `./leanhep-cli prose prepare` check before submitting.
 - **Status Honesty Rule (Audited Adversarially!):**
   - `assumption` (`ASSUMP-*`) and `validity_limit` (`LIMIT-*`) items entering Lean as `structure` fields or hypotheses **must** use `encoded_as_hypothesis` (CI rejects `proved`!).

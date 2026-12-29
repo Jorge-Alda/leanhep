@@ -549,9 +549,11 @@ def record_literature_item(
     return entry
 
 
-def verify_topic_literature(topic_query: str, require_source: bool = False) -> tuple[bool, list[str]]:
+def verify_topic_literature(
+    topic_query: str, require_source: bool = False, topic_dir: Path | None = None
+) -> tuple[bool, list[str]]:
     """Validate all `claims.yaml` entries against `sources.lock.json` and cached LaTeX lines."""
-    topic_dir = resolve_topic_dir(topic_query)
+    topic_dir = topic_dir or resolve_topic_dir(topic_query)
     lit_dir = topic_dir / "literature"
     lock_path = lit_dir / "sources.lock.json"
     errors: list[str] = []
