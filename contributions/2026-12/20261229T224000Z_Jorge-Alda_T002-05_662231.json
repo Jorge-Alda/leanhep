@@ -1,0 +1,34 @@
+{
+  "id": "20261229T224000Z_Jorge-Alda_T002-05_662231",
+  "task_id": "T002-05",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Proved moving-position convergence of YM.Massive.Fields.Limit.evaluation in T002_05.lean for fixed arity n, labels (d, u), and averaging data r: under Fields.Scaling S C P and Fields.Euclidean S, whenever Fields.Limit.regulatorPositions C i (z i) -> x_0 with x_0 in YM.conf n, openness of YM.conf n yields a compact subset K subset of YM.conf n containing the moving positions eventually without assuming every term lies in YM.conf n—both via a purely topological convergent-sequence tail construction (exists_compact_tail_subset_open) and via an explicit sequence-independent compact closed ball Metric.closedBall x_0 delta subset of YM.conf n (delta > 0, via ProperSpace (YM.Points n))—proving evaluation C P d u r (z i) i - S n (regulatorPositions C i (z i)) v -> 0 (from Scaling.uniform alone) and evaluation C P d u r (z i) i -> S n x_0 v (with v j := F.quotient (r j) (d j) (u j), via Euclidean.smooth), plus existence via Scaling.coverage, automatic discharge of x_0 in YM.conf n for n <= 1, uniqueness of S on YM.conf n for quotient field tuples, and the exposed domain restriction for 2 <= n (0 not in YM.conf n, every compact K subset of YM.conf n eventually excludes positions tending to a limit x_0 not in YM.conf n, and abstract counterexamples on R showing neither x_0 in U nor ContinuousAt g x_0 can be dropped from the moving-position limit theorem); all 17 cited upstream declarations verified via checkSource.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_05.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 18,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1033,
+  "created_at": "2026-12-29T22:40:00Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "9892b3a01f13ae476d8e18674d1ac02fc15fbcf26a94e7ae6cde7660f7bf63ef",
+    "report_sha256": "218c3d35d7598d58105ab49f178ef86c763ce2bb39ad057964347c4f5fe49592",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-29T22:38:21Z"
+  }
+}
