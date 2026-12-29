@@ -1,0 +1,34 @@
+{
+  "id": "20261229T210446Z_Jorge-Alda_T002-02_c0376a",
+  "task_id": "T002-02",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Characterized normalization of YM.Massive.Regulator.average on a general finite regulator R : Regulator n F in T002_02.lean: proved R.average 1 = 1 <-> R.Z != 0 (equivalently R.raw 1 != 0 and, via R.Z_real, R.Z.re != 0, with either sign of R.Z.re sufficient), and in the exceptional case R.Z = 0 (equivalently R.average 1 != 1 or R.average 1 = 0) proved under Lean's total inverse (0^-1 = 0) that R.average = 0 and R.average x = 0 for all insertions x : Insertion n F, with LeanProvenance checked via checkSource.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_02.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 18,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1031,
+  "created_at": "2026-12-29T21:04:46Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "61fd8891b83b264ce634159d38d24c3baa132c07dbe59692d0075b63fcad112e",
+    "report_sha256": "600e7aa3d1ecc4151569e273ed9cf18879455fe6deff11ab3f20beb5baef3291",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-29T21:01:45Z"
+  }
+}
