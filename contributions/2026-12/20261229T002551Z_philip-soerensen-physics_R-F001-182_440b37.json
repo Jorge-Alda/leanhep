@@ -1,0 +1,36 @@
+{
+  "id": "20261229T002551Z_philip-soerensen-physics_R-F001-182_440b37",
+  "task_id": "R-F001-182",
+  "reviewed_task_id": "F001-182",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-182] Certified F001-182. For α > 0 let M(α) be the supremum of cos t − (α/2)(t − π)² over real t. M′ is continuous at 1 with M′(1) = 0. Its left and right slopes there are 3 and 0. At α = 2/π the points π/2 and 3π/2 both attain −π/4, and M′(2/π) = −π²/8. At these maximizers the leading reflected denominator is 2 for δ₀ and zero for δ₁.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-182.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R_F001_182.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 989,
+  "created_at": "2026-12-29T00:25:51Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "714a3d4e9bffa3fd04d271260f4b1b46e8bc503c812548e3f42444502542c5aa",
+    "report_sha256": "9641fe67a90d73de36bc7c8db73951f3006b799722da74ba646e8fb59c5dade7",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-29T00:14:36Z"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "20261229T013053Z_arossia94_T001-188_0cb6fa",
+  "task_id": "T001-188",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "As the positive Bessel argument x or lattice size P tends to infinity, the zero-angle mass inside any symmetric charge cutoff has a Gaussian approximation on the square-root scale. This holds for the dilute gas, principal plaquettes with a fixed continuous, strictly positive, even, 2π-periodic weight, and the shifted Villain model at fixed β > 0. Fixed windows lose all mass. At every angle the finite-volume sector sums converge absolutely, and division by the zero-sector weight gives nonsummable fixed-sector limits. For pointwise convergence along a nontrivial filter, the extension proves an exact tail criterion for nonnegative summable rows and a sufficient summable-majorant criterion for complex rows. For the diagonal free rotor in normalized Haar units, the compact spectral series is uniform over winding images at times bounded away from zero. As time grows, the lifted image sum tends to one while the individual terms tend uniformly to zero.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_188.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 100,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 994,
+  "created_at": "2026-12-29T01:30:53Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "18874787d38cf7dd730d092d8f9e8ca79691230fc30eba2f1322210c49eace98",
+    "report_sha256": "b4089f79c038d8323236d699c668d984be339115c02e83045cce9a1a7ebfa48e",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-29T01:29:40Z"
+  }
+}

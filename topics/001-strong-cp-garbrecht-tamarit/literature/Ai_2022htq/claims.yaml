@@ -895,3 +895,172 @@ items:
       Its zero-volume Fourier series is then a continuous idempotent on the circle, hence constant zero or one.
       The zero case would force all weights to vanish by Eq.~\eqref{eq:clustertilde0} with $\Omega_2=0$.
       Thus $\tilde g_{\Delta n}(0)=\delta_{\Delta n,0}$.
+  - id: "Ai:2022htq#ASSUMP-07"
+    kind: assumption
+    title: Matching to the chiral determinant terms
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 174
+      line_end: 174
+      latex_label: null
+      snippet_sha256: d7d6c9b5860721cbbc0b5568c4a052df3113bcea398115c718aaa594a0dd5d75
+    latex_verbatim: "The effective interactions in Eq.~\\eqref{eq:eff:operator} can be matched to the determinant terms in the chiral Lagrangian, whose phases are then predicted to be fixed by $\\bar\\alpha$. This leads to no $CP$-violation in the low-energy effective theory, and in particular no dipole moment for the neutron, while still leading to an enhancement of the $\\eta'$ mass \\cite{Ai:2020ptm}."
+    mathematical_summary: The discussion assumes the anomalous effective interactions can be matched to the determinant terms of the chiral Lagrangian.
+    assumptions:
+      - "Ai:2022htq#ASSUMP-06"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-29T02:37:48Z"
+    notes: "The starting interaction is Ai:2022htq#EQ-07."
+  - id: "Ai:2022htq#CLAIM-03"
+    kind: claim
+    title: Consequence for nonperturbative fermion interactions
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 166
+      line_end: 166
+      latex_label: null
+      snippet_sha256: 9d03a9afa68733f1fe12a0be0e2d352c95a5854057691f5ce176a04f65ae7a31
+    latex_verbatim: "Our results for spacetime-averaged fermion correlators in QCD imply that there cannot be any $CP$-violation coming from nonperturbative corrections to fermionic interactions. "
+    mathematical_summary: From the spacetime-averaged fermion correlators the authors infer no CP violation from nonperturbative corrections to fermion interactions.
+    assumptions:
+      - "Ai:2022htq#ASSUMP-02"
+    validity_limits:
+      - "Ai:2022htq#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-29T02:37:48Z"
+    notes: "See Ai:2022htq#EQ-03 for the correlators and Ai:2022htq#ASSUMP-06 for the subsequent vertex matching."
+  - id: "Ai:2022htq#CLAIM-04"
+    kind: claim
+    title: Comparison with instanton calculus
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 167
+      line_end: 167
+      latex_label: null
+      snippet_sha256: 4d348c9fd3506e947b8fa661a9e07e4c35f32b542e24d983a75da41b7aeac842
+    latex_verbatim: "Both the form of the partition functions in Eq.~\\eqref{eq:Zbeta0} and the alignment of correlators with the phases $\\alpha_i$ can be recovered as well with instanton calculus \\cite{Ai:2020ptm}.  When matching our results for fermion correlators with effective operators, in particular the 't~Hooft interactions with $2N_f$ fermion fields that are expected from anomalies, one infers that the phases of the `t~Hooft vertices are fixed by the $\\alpha_i$:"
+    mathematical_summary: The authors state that instanton calculus can reproduce both the partition-function form and the alignment of the correlators with the α_i.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-29T02:37:48Z"
+    notes: "The underlying results appear in Ai:2022htq#EQ-02 and Ai:2022htq#EQ-03."
+  - id: "Ai:2022htq#CLAIM-05"
+    kind: claim
+    title: Scope of the phase result under sector summation
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 172
+      line_end: 172
+      latex_label: null
+      snippet_sha256: a565e9c35e451464ad04ffe262dc4785e8d1b2da15b9c525b8ed3ffacde218cf
+    latex_verbatim: "The former result applies regardless of whether one sums over topological sectors in the partition function or not. The only other QCD computation of the phase in the `t~Hooft vertices that we are aware of is that of `t~Hooft himself, who used instanton calculus in the dilute gas approximation, but assumed the opposite order of limits {than the one } used in Eq.~\\eqref{eq:finalcorrelators} and concluded that the phase $\\xi$ in Eq.~\\eqref{eq:eff:operator} was $\\xi=\\theta$ \\cite{tHooft:1976snw,tHooft:1986ooh}. Again, mathematical consistency demands the ordering of limits used in eq.~\\eqref{eq:finalcorrelators}, leading to $\\xi=-\\bar\\alpha$ (which complies with chiral symmetries) and no $CP$ violation."
+    mathematical_summary: The authors say their vertex phase applies with or without summing over sectors. They invoke their ordering as a consistency requirement and infer no CP violation.
+    assumptions:
+      - "Ai:2022htq#ASSUMP-06"
+    validity_limits:
+      - "Ai:2022htq#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-29T02:37:48Z"
+    notes: "Ai:2022htq#EQ-07 records the phase and Ai:2022htq#CLAIM-02 compares it with the opposite order."
+  - id: "Ai:2022htq#CLAIM-06"
+    kind: claim
+    title: Predicted phases of the chiral determinant terms
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 174
+      line_end: 174
+      latex_label: null
+      snippet_sha256: d7d6c9b5860721cbbc0b5568c4a052df3113bcea398115c718aaa594a0dd5d75
+    latex_verbatim: "The effective interactions in Eq.~\\eqref{eq:eff:operator} can be matched to the determinant terms in the chiral Lagrangian, whose phases are then predicted to be fixed by $\\bar\\alpha$. This leads to no $CP$-violation in the low-energy effective theory, and in particular no dipole moment for the neutron, while still leading to an enhancement of the $\\eta'$ mass \\cite{Ai:2020ptm}."
+    mathematical_summary: From the effective-operator matching the authors predict that ᾱ fixes the determinant phases.
+    assumptions:
+      - "Ai:2022htq#ASSUMP-07"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-29T02:37:49Z"
+    notes: "The phase convention is Ai:2022htq#EQ-07."
+  - id: "Ai:2022htq#CLAIM-07"
+    kind: claim
+    title: Low-energy CP and neutron dipole moment
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 174
+      line_end: 174
+      latex_label: null
+      snippet_sha256: d7d6c9b5860721cbbc0b5568c4a052df3113bcea398115c718aaa594a0dd5d75
+    latex_verbatim: "The effective interactions in Eq.~\\eqref{eq:eff:operator} can be matched to the determinant terms in the chiral Lagrangian, whose phases are then predicted to be fixed by $\\bar\\alpha$. This leads to no $CP$-violation in the low-energy effective theory, and in particular no dipole moment for the neutron, while still leading to an enhancement of the $\\eta'$ mass \\cite{Ai:2020ptm}."
+    mathematical_summary: With these determinant phases the authors predict no CP violation in the low-energy effective theory, in particular no neutron dipole moment from this mechanism.
+    assumptions:
+      - "Ai:2022htq#ASSUMP-07"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-29T02:37:49Z"
+    notes: "The phase conclusion is Ai:2022htq#CLAIM-06."
+  - id: "Ai:2022htq#CLAIM-08"
+    kind: claim
+    title: Singlet mass enhancement
+    inspire_key: "Ai:2022htq"
+    arxiv_eprint: 2205.15093v1
+    source_ref:
+      file: CP_proceedings_arxiv.tex
+      line_start: 174
+      line_end: 174
+      latex_label: null
+      snippet_sha256: d7d6c9b5860721cbbc0b5568c4a052df3113bcea398115c718aaa594a0dd5d75
+    latex_verbatim: "The effective interactions in Eq.~\\eqref{eq:eff:operator} can be matched to the determinant terms in the chiral Lagrangian, whose phases are then predicted to be fixed by $\\bar\\alpha$. This leads to no $CP$-violation in the low-energy effective theory, and in particular no dipole moment for the neutron, while still leading to an enhancement of the $\\eta'$ mass \\cite{Ai:2020ptm}."
+    mathematical_summary: The paper says the same matching still enhances the η′ mass.
+    assumptions:
+      - "Ai:2022htq#ASSUMP-07"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2026-12-29T02:37:49Z"
+    notes: "See Ai:2022htq#CLAIM-06 and Ai:2022htq#CLAIM-07."
