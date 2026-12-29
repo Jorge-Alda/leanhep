@@ -1,0 +1,27 @@
+review_task_id: R001-197
+reviewed_task_id: T001-197
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For finite S and complex entries, iteration propagates the starting row g by (PK)^n. A unit row gives the column sums. Diagonal P weights each intermediate state. Starting with K(a,·) gives [K(PK)^n]aa, equal to [K^(n+1)]aa under PK=K, in particular for P=I with its single-sum recurrence. At n=0 the flat row is one and the row-seeded value is Kaa. At a fixed n one scalar fits all indices precisely when pairwise cross differences vanish and a zero comparison vector implies a zero target vector. A nonzero comparison coordinate fixes the scalar. For P=I and K=diag(v) the powers are v(a)^n and v(a)^(n+1). Entries 1 and 1/2 preclude a common scalar at each finite n but allow asymptotic agreement with scalar 1. On a finite nonempty set choose a maximum-norm comparison coordinate at each n. Its ratio, set to zero on all-zero slices, gives vanishing pointwise residuals iff some index-independent sequence does so. Given entrywise convergence of (P_n K_n)^n to A and diagonal convergence of K_n^(n+1) to diag B, the fixed-c residual tends to Baa minus c times the a-th column sum of A. A unital additive-to-multiplicative real-time matrix family satisfies E(t)^n=E(nt). With continuity, P=I and step 1/(n+1), the limit uses diag E(1) and the column sums of E(1). A scalar sequence fits asymptotically iff one scalar fits these limiting vectors. Invertibility from E(-1) prevents all column sums vanishing on a nonempty index set. The fixed-c limit holds for exp(tB). For H(t)=I+q uuᵀ with u=(1,2), q=(exp(t)-1)/5, the continuous group laws hold and the cross difference at time one is -6q², excluding both fixed and varying common scalars. For K=-I the discrepancy at c=1 is -2(-1)^n; c=-1 fits exactly. These results concern finite matrices and absolute residuals."
+stage1_sha256: 3f755dccdfd983bfb79c42a303747a70d2eda0a883a5e165efc6b5a3ece2cc19
+stage1_locked_at: "2026-12-29T11:08:35Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-29T11:08:43Z"
+edge_cases_tested: Checked N=1 and N=2, the order of the closing kernel, and the zero-vector clause in the endpoint test. For a noncommuting projection and kernel the reversed product has diagonal entry zero where the closed product gives 6. For the column-cancelling idempotent every positive power retains a nonzero diagonal entry. For the diagonal example with entries 1 and 1/2 exact scaling fails at each finite order although the residual at scalar one tends to zero. The CLI grid at angle pi returns alternating residuals of magnitude two for the unscaled kernel -1. In the continuous time law the comparison uses a fixed endpoint and one common scalar per order; invertibility of E(1) rules out an identically zero limiting column-sum vector on a nonempty finite set. Both registry entries retain partial status for the finite analogues.
+summary: Certified the finite-state interpretation of EQ-33 and EQ-36. With one interior time, a two-state example gives 2 for the printed sum, 6 after inserting the closing kernel, and 22 for the ordinary two-step diagonal at the same endpoint. A second kernel has zero column sums at every positive power while its first diagonal entry stays one, so no common scalar can recover the diagonal there.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_197.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_197.one_interior_time
+  - LeanHEP.Topics.StrongCP.Audits.R001_197.columnCancellingKernel_pow
+  - LeanHEP.Topics.StrongCP.Audits.R001_197.zero_column_sums
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2026-12-29T11:13:42Z"
