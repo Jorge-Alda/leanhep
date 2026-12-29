@@ -2,7 +2,7 @@
 
 - **Topic ID:** `002-continuum-qcd-topology`
 - **Status:** `active`
-- **Last Generated:** `2026-12-29T23:02:57Z`
+- **Last Generated:** `2026-12-29T23:16:02Z`
 
 Under which conditions does the vacuum angle affect local observables in massive QCD, and how does the answer depend on the continuum and thermodynamic limits?
 
@@ -18,7 +18,7 @@ Under which conditions does the vacuum angle affect local observables in massive
 | Partially Proved Claims | 0 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 0 |
-| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `8 / 4 / 4 / 0 / 0` |
+| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `8 / 4 / 5 / 0 / 0` |
 
 ## 2. Locked Literature Sources
 
@@ -36,12 +36,13 @@ _No equations, assumptions, or validity limits recorded yet._
 | [`R002-02`](tasks/R002-02.yaml) | `review` | `micro` | ⚪ Open | [`R002-02.yaml`](reviews/R002-02.yaml), [`R002_02.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_02.lean) | — |
 | [`R002-03`](tasks/R002-03.yaml) | `review` | `micro` | ⚪ Open | [`R002-03.yaml`](reviews/R002-03.yaml), [`R002_03.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_03.lean) | — |
 | [`R002-05`](tasks/R002-05.yaml) | `review` | `micro` | ⚪ Open | [`R002-05.yaml`](reviews/R002-05.yaml), [`R002_05.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_05.lean) | — |
+| [`R002-06`](tasks/R002-06.yaml) | `review` | `micro` | ⚪ Open | [`R002-06.yaml`](reviews/R002-06.yaml), [`R002_06.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_06.lean) | — |
 | [`T002-01`](tasks/T002-01.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T002_01.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_01.lean) | — |
 | [`T002-02`](tasks/T002-02.yaml) | `extension` | `micro` | 🔍 Pending Adversarial Audit | [`T002_02.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_02.lean) | — |
 | [`T002-03`](tasks/T002-03.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T002_03.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_03.lean) | — |
 | [`T002-04`](tasks/T002-04.yaml) | `extension` | `standard` | 🔒 Blocked (waits for `T002-02`) | [`T002_04.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_04.lean) | — |
 | [`T002-05`](tasks/T002-05.yaml) | `extension` | `deep` | 🔍 Pending Adversarial Audit | [`T002_05.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_05.lean) | — |
-| [`T002-06`](tasks/T002-06.yaml) | `extension` | `standard` | ⚪ Open | [`T002_06.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_06.lean) | — |
+| [`T002-06`](tasks/T002-06.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T002_06.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_06.lean) | — |
 | [`T002-07`](tasks/T002-07.yaml) | `extension` | `deep` | ⚪ Open | [`T002_07.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_07.lean) | — |
 | [`T002-08`](tasks/T002-08.yaml) | `extension` | `standard` | ⚪ Open | [`T002_08.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_08.lean) | — |
 | [`T002-09`](tasks/T002-09.yaml) | `extension` | `standard` | ⚪ Open | [`T002_09.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_09.lean) | — |
@@ -61,6 +62,7 @@ _No paper-level anomalies proposed yet. Run `./leanhep-cli audit lint --topic 00
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-29T22:54:02Z` | `T002-06` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | Proved in T002_06.lean that convergence of a bounded real array f : N -> N -> R along the two cofinal coordinates (C.N, fun i => (C.R i).val) abstracted from YM.Massive.Sequence.Path (retaining only Path.uv, Path.infinite, Path.even, and Path.atLeast, omitting all other Path and Fields.Scaling clauses, and not assigning f to a physical correlator) does not determine either iterated limit (LeanHEP.IteratedLimit): proved finite horizontal/vertical slices of pathGraph u v and path-surgery invariance (patchOnPath) yielding for any cofinal (u, v) and any L : R four bounded arrays identically equal to L along (u, v) realizing commuting-at-L, commuting-at-c (e.g. L + 1), disagreeing (a != b, e.g. 0 vs 1), and no iterated limit in either order; proved a non-piecewise bounded rational countermodel rationalArray m k = m / (m + k) (0 / 0 = 0 at (0, 0)) with iterated limits 0 and 1 converging to 1 / 3 along samplePath (u i = i, v i = 2 * (i + 2)); proved the positive sufficient contrast from joint convergence over atTop x^s atTop with eventual inner limits; and verified all 6 cited YM.Massive.Target.Tower declarations via checkSource. |
 | `2026-12-29T22:40:00Z` | `T002-05` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | Proved moving-position convergence of YM.Massive.Fields.Limit.evaluation in T002_05.lean for fixed arity n, labels (d, u), and averaging data r: under Fields.Scaling S C P and Fields.Euclidean S, whenever Fields.Limit.regulatorPositions C i (z i) -> x_0 with x_0 in YM.conf n, openness of YM.conf n yields a compact subset K subset of YM.conf n containing the moving positions eventually without assuming every term lies in YM.conf n—both via a purely topological convergent-sequence tail construction (exists_compact_tail_subset_open) and via an explicit sequence-independent compact closed ball Metric.closedBall x_0 delta subset of YM.conf n (delta > 0, via ProperSpace (YM.Points n))—proving evaluation C P d u r (z i) i - S n (regulatorPositions C i (z i)) v -> 0 (from Scaling.uniform alone) and evaluation C P d u r (z i) i -> S n x_0 v (with v j := F.quotient (r j) (d j) (u j), via Euclidean.smooth), plus existence via Scaling.coverage, automatic discharge of x_0 in YM.conf n for n <= 1, uniqueness of S on YM.conf n for quotient field tuples, and the exposed domain restriction for 2 <= n (0 not in YM.conf n, every compact K subset of YM.conf n eventually excludes positions tending to a limit x_0 not in YM.conf n, and abstract counterexamples on R showing neither x_0 in U nor ContinuousAt g x_0 can be dropped from the moving-position limit theorem); all 17 cited upstream declarations verified via checkSource. |
 | `2026-12-29T22:20:07Z` | `T002-01` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | Characterized the threshold quantifiers and witness dependence of YM.Massive.Goal and YM.Massive.TheoryAt in T002_01.lean (treating Goal strictly as an explicit hypothesis): proved that for every abstract predicate P : R -> R -> Prop, PointwiseEventually P is equivalent to FinsetSharedEventually P (shared thresholds across every finite set of positive tolerances, also at least any lower bound c, beta_0 >= c) and is implied by UniformEventually P, whereas the converse fails in general (explicit counterexample on (0, infty)), and PointwiseEventually P does not in general imply a shared threshold on [1, 2] (explicit counterexample) or on any infinite subset E : Set R (existential counterexample via Set.Infinite.natEmbedding); instantiated the equivalence and witness Skolemization to YM.Massive.Goal / TheoryWitness (exposing all ten (beta, eps)-dependent witnesses), proved abstract beta- and eps-dependence obstructions for existential witnesses, and verified all 27 cited YM.Massive declarations via checkSource. |
 | `2026-12-29T21:13:52Z` | `T002-03` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | For a finite six-flavor regulator whose bare masses agree within three pairs, the determinant product at each link configuration is the square of the product of three representatives. The gauge rate is nonnegative and vanishes exactly when a representative factor vanishes. The real part of the finite partition function is nonnegative. An abstract six-tuple of real factors can have a negative product. |
