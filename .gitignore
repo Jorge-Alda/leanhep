@@ -1,5 +1,6 @@
 # Lean / Lake build & packages
 /.lake/
+/topics/*/lean/.lake/
 build/
 
 # LeanHEP local session state & downloaded arXiv LaTeX cache

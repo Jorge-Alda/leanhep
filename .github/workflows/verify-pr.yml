@@ -5,71 +5,98 @@ on:
     branches: [main]
   push:
     branches: [main]
+  schedule:
+    - cron: "27 3 * * 0"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+env:
+  BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+
 jobs:
-  verify:
-    if: github.event_name == 'pull_request' || !contains(github.event.head_commit.message, '[skip ci]')
+  plan:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')
     runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.topics.outputs.matrix }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-
-      - name: Install elan and pinned Lean 4 toolchain
+      - id: topics
         run: |
-          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          matrix=$(PYTHONPATH=tools python3 -m leanhep.workspaces "$BASE")
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  topic:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install elan
+        run: |
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: Restore / Fetch Mathlib4 precompiled cache
-        uses: actions/cache@v5
+      - name: Compute workspace cache keys
+        id: keys
+        working-directory: ${{ matrix.workspace }}
+        run: |
+          echo "pins=$(sha256sum lean-toolchain lake-manifest.json lakefile.toml | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "sources=$(git ls-files -s -- LeanHEP LeanHEP.lean ':(top)LeanHEP/Common' | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/cache@v5
         with:
           path: ~/.cache/mathlib
-          key: mathlib-olean-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
-          restore-keys: |
-            mathlib-olean-
+          key: mathlib-${{ matrix.topic }}-${{ steps.keys.outputs.pins }}
 
-      - name: Unpack Mathlib4 cache (`lake exe cache get`)
+      - name: Unpack workspace Mathlib cache
+        working-directory: ${{ matrix.workspace }}
         env:
           GIT_HTTP_LOW_SPEED_LIMIT: "1000"
           GIT_HTTP_LOW_SPEED_TIME: "30"
         run: |
           for attempt in 1 2 3; do
-            echo "Attempt $attempt/3: lake exe cache get"
-            if lake exe cache get; then
-              exit 0
-            fi
-            if [ "$attempt" -lt 3 ]; then
-              echo "lake exe cache get failed; retrying in 10s..."
-              sleep 10
-            fi
+            if lake exe cache get; then exit 0; fi
+            sleep 10
           done
           exit 1
 
-      - name: Restore / Cache LeanHEP build artifacts (.lake/build)
-        uses: actions/cache@v5
+      - uses: actions/cache@v5
         with:
-          path: .lake/build
-          key: leanhep-build-v2-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ hashFiles('lakefile.toml', 'LeanHEP.lean', 'LeanHEP/**/*.lean') }}
+          path: ${{ matrix.workspace }}/.lake/build
+          key: leanhep-v3-${{ matrix.topic }}-${{ steps.keys.outputs.pins }}-${{ steps.keys.outputs.sources }}
           restore-keys: |
-            leanhep-build-v2-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
-            leanhep-build-v2-
+            leanhep-v3-${{ matrix.topic }}-${{ steps.keys.outputs.pins }}-
 
-      - name: Run LeanHEP Full Verification Suite
+      - name: Verify topic and enforce PR checks
+        env:
+          TOPIC: ${{ matrix.topic }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            ./leanhep-cli verify \
-              --pr-actor "${{ github.event.pull_request.user.login }}" \
-              --base-ref "origin/${{ github.base_ref }}" \
-              --require-latex-source
-          else
-            ./leanhep-cli verify --require-latex-source
+          args=(--topic "$TOPIC" --require-latex-source)
+          if [[ -n "$PR_AUTHOR" ]]; then
+            args+=(--pr-actor "$PR_AUTHOR" --base-ref "$BASE")
           fi
+          ./leanhep-cli verify "${args[@]}"
+
+  # Preserve the required check name for branch protection.
+  verify:
+    needs: [plan, topic]
+    if: always() && needs.plan.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.plan.result }}" = success && test "${{ needs.topic.result }}" = success

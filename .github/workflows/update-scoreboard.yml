@@ -35,75 +35,42 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check if Lean toolchain is needed for harvesting
-        id: check-lean
+      - name: Select affected topics and their Lake packages
+        env:
+          BASE: ${{ github.event.before }}
         run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import sys
-          sys.path.insert(0, "tools")
+          PYTHONPATH=tools python3 - <<'PY' > "$RUNNER_TEMP/harvest-plan"
+          import os
           from leanhep.tasks import effective_task_status, iter_all_tasks
+          from leanhep.workspaces import ci_matrix
 
-          need_lean = False
-          for tdir, _, spec in iter_all_tasks():
-              if spec.get("status") == "decomposed":
-                  need_lean = True
-                  break
-              if spec.get("track") in ("proof", "extension"):
-                  eff, _ = effective_task_status(tdir, spec, check_github=False)
-                  if eff == "checkpointed":
-                      need_lean = True
-                      break
-          print(f"need_lean={'true' if need_lean else 'false'}")
+          for row in ci_matrix(os.environ.get("BASE"))["include"]:
+              need_lean = any(
+                  spec.get("status") == "decomposed" or (
+                      spec.get("track") in ("proof", "extension")
+                      and effective_task_status(tdir, spec, check_github=False)[0] == "checkpointed"
+                  )
+                  for tdir, _, spec in iter_all_tasks(row["topic"])
+              )
+              print(row["topic"], row["workspace"], int(need_lean))
           PY
 
-      - name: Install elan and pinned Lean 4 toolchain
-        if: steps.check-lean.outputs.need_lean == 'true'
-        run: |
-          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-
-      - name: Restore / Fetch Mathlib4 precompiled cache
-        if: steps.check-lean.outputs.need_lean == 'true'
-        uses: actions/cache@v5
-        with:
-          path: ~/.cache/mathlib
-          key: mathlib-olean-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
-          restore-keys: |
-            mathlib-olean-
-
-      - name: Unpack Mathlib4 cache (`lake exe cache get`)
-        if: steps.check-lean.outputs.need_lean == 'true'
-        env:
-          GIT_HTTP_LOW_SPEED_LIMIT: "1000"
-          GIT_HTTP_LOW_SPEED_TIME: "30"
-        run: |
-          for attempt in 1 2 3; do
-            echo "Attempt $attempt/3: lake exe cache get"
-            if lake exe cache get; then
-              exit 0
-            fi
-            if [ "$attempt" -lt 3 ]; then
-              echo "lake exe cache get failed; retrying in 10s..."
-              sleep 10
-            fi
-          done
-          exit 1
-
-      - name: Restore LeanHEP build artifacts (.lake/build)
-        if: steps.check-lean.outputs.need_lean == 'true'
-        uses: actions/cache/restore@v5
-        with:
-          path: .lake/build
-          key: leanhep-build-v2-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ hashFiles('lakefile.toml', 'LeanHEP.lean', 'LeanHEP/**/*.lean') }}
-          restore-keys: |
-            leanhep-build-v2-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
-            leanhep-build-v2-
-
-      - name: Harvest `sorry` declarations into micro-tasks & sync GitHub Issues
+      # Serialize writes to the shared task registry and scoreboard.
+      - name: Harvest affected topics and sync GitHub Issues
         env:
           GH_TOKEN: ${{ secrets.LEANHEP_ADMIN_TOKEN || secrets.GITHUB_TOKEN }}
+        shell: bash
         run: |
-          ./leanhep-cli admin harvest-sorrys --sync-issues
+          if grep -q ' 1$' "$RUNNER_TEMP/harvest-plan"; then
+            curl -fsSL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+            export PATH="$HOME/.elan/bin:$PATH"
+          fi
+          while read -r topic workspace need_lean; do
+            if [[ "$need_lean" == 1 ]]; then
+              (cd "$workspace" && (lake exe cache get || lake exe cache get || lake exe cache get))
+            fi
+            ./leanhep-cli admin harvest-sorrys --topic "$topic" --sync-issues
+          done < "$RUNNER_TEMP/harvest-plan"
 
       - name: Regenerate Topic Reports and SCOREBOARD.md
         run: |
