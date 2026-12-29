@@ -1,0 +1,37 @@
+review_task_id: R-F001-195
+reviewed_task_id: F001-195
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For arbitrary complex a by b blocks with opposite adjoint signs and nonzero real m, d = b − a controls the sign and phase of the determinant. The coefficient is a positive modulus times (ε s_m sign m)^d exp(iαd), independent of the off-diagonal sign. Ratios require nonzero masses and the signs cancel under the stated matching or parity conditions. Changing the adjoint sign gives m² − σ² in the scalar example.
+
+  For finite G,D with h > 0, G a Hermitian involution, GDG = D† and GD + DG = hDGD, let ν and k be the signed multiplicities at 0 and 2/h. The unitary block decomposition gives tr G = ν + k. For nonzero m the three projected forms have equal nonzero determinants with phase (s_m sign m)^ν s_D^k exp(iαν). The reference comparison needs equal traces and reference ν = 0. For the unprojected sum the determinant vanishes precisely when the 2/h space is nonempty and s_D 2/h + s_m m exp(iα) = 0. At trace zero and positive m the negative-reference ratio has sign (−1)^ν below 2/h and is positive above it, without a ratio conclusion at the threshold.
+
+  For s = ±1 write u = s exp(i(α+θ)). The fixed-difference pair series sums to u^d I_d(2yV). For κ,Ω > 0 the second moment per Ω at shifted angle A is 2κs cos A − 4κ²Ω sin² A, with connected value 2κs cos A. Odd parity swaps the values at 0 and π. The algebra-valued series needs V,m ≠ 0 and continuity. For fixed N with Σ_{−N}^N u^d ≠ 0 the normalized finite sum has an eventually nonzero denominator and the regular limit along both stated rays (κ > 0 and 0 < ε < π on the rotated ray). Here m = 0 uses totalized division. For an involution in a nontrivial algebra and nonzero insertion, y and m, the two defined expressions agree iff exp(i(α+θ)) = s. In the Hausdorff case the defined branch sequence converges iff all cutoff sums are nonzero. This alone gives no singular finite-sum limit. The signs have disjoint exceptional angles. The adjacent coefficient ratio tends to u at fixed index for κ > 0. A sign factors out of each fixed-difference convolution term. The even/odd quotient identity needs both denominators nonzero and assumes no link between its four scalars and the sequences.
+stage1_sha256: f08456244bb55fff1be0797f602ccba3edd6ce1fe6106f58324bc7fc680e2bf5
+stage1_locked_at: "2026-12-29T00:28:48Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-29T00:28:50Z"
+edge_cases_tested: Checked the two exponential weights in CPlimits.tex lines 1132–1151. For a matrix involution, separating even and odd powers in exp(−ibg) gives the phase B(b). The quarter-turn example uses a non-involution. Zero mass is outside the sector series theorem, which also requires nonzero volume. The regular-limit theorem requires a nonzero phase sum at the fixed cutoff, positive κ and, on the tilted ray, 0 < ε < π. The grid found zeros at cutoffs 1, 4, 7 and 10 for angle 2π/3 with positive sign and π/3 with negative sign. The parity comparison needs both even-plus-odd and even-minus-odd denominators nonzero.
+summary: |-
+  Certified F001-195. For either sign σ and any g in a complex algebra, the sum-first value is S·1 + σ(h/m)y·B(−θ), where B(b) = (cos b)·1 − i(sin b)·g. With sign +1, g = 2, h = y = m = 1, S = 0 and α = θ = π/2, the sum-first value is 2i and the regular volume-first expression is −2i. At zero mass, cutoff zero and κ = 1, Lean’s totalized division gives the Euclidean limit S in the scalar algebra.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_195.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_195.signed_phase
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_195.quarter_turn
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_195.zero_mass_ray
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+  - gpt-6-2-astra
+created_at: "2026-12-29T00:44:51Z"
