@@ -1,0 +1,23 @@
+name = "leanhep_qcd"
+version = "0.1.0"
+keywords = ["math", "physics", "hep-ph", "citizen-science"]
+defaultTargets = ["LeanHEP"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "81a5d257c8e410db227a6665ed08f64fea08e997"
+
+[[require]]
+name = "bootstrap_B"
+git = "https://github.com/yang-mills-group/OpenAI-QCD-20261104.git"
+rev = "53f81cafe5cb9cd18cd0d5b49b8364cce50a0fe7"
+subDir = "proof"
+
+[[lean_lib]]
+name = "LeanHEP"

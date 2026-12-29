@@ -1,0 +1,13 @@
+id: T002-04
+topic: 002-continuum-qcd-topology
+title: Which finite normalization condition follows along an actual scaling path?
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: null
+depends_on:
+  - T002-02
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_04.lean
+instructions: Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and the pinned YM.Massive namespace. Consult Run.Actual, Run.regulator and Sequence.Path in YM.Massive.Target.Tower. Relate the normal field at the terminal level to the regulator partition function and use T002-02 to decide whether unit normalization holds at each index of a path. Track complex order and the terminal density explicitly. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference.

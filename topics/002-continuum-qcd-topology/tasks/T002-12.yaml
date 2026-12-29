@@ -1,0 +1,14 @@
+id: T002-12
+topic: 002-continuum-qcd-topology
+title: How does the finite vacuum-energy curvature depend on the charge moments?
+track: extension
+budget_tier: deep
+estimated_tokens: 25k-50k
+status: open
+github_issue: null
+depends_on:
+  - T002-10
+  - T002-11
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_12.lean
+instructions: Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and the pinned YM.Massive namespace. Consult Regulator.partition and Regulator.average in YM.Massive.Finite.Core. Using T002-10 and T002-11, evaluate the curvature at zero of minus the local complex logarithm of the normalized tilted partition function divided by a fixed positive volume. Specify the logarithm branch and hypotheses on the first moment. Keep the continuum susceptibility and any sign assertion separate. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference.
