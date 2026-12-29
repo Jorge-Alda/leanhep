@@ -34,6 +34,7 @@ from .constants import (
     TRACKS,
 )
 from .harvest import harvest_all_topics, harvest_topic_sorrys
+from .merge_claims import resolve_conflicted_claims, resolve_pull_request
 from .review import (
     format_blind_packet_markdown,
     lock_stage1_backtranslation,
@@ -125,6 +126,13 @@ def build_parser() -> argparse.ArgumentParser:
     # 4. lit
     p_lit = sub.add_parser("lit", help="InspireHEP search, arXiv LaTeX source downloader, line indexer & claim verifier.")
     lit_sub = p_lit.add_subparsers(dest="lit_cmd", required=True)
+
+    p_lres = lit_sub.add_parser(
+        "resolve",
+        help="Resolve `claims.yaml` merge conflicts where both sides only appended to `notes` or added `lean_refs`.",
+    )
+    p_lres.add_argument("--pr", type=int, help="Merge the base branch into this PR, resolve, commit and push")
+    p_lres.add_argument("--no-push", action="store_true", help="With --pr: try the resolution without pushing")
 
     p_lsearch = lit_sub.add_parser("search", help="Search InspireHEP literature database.")
     p_lsearch.add_argument("query", help="InspireHEP query (e.g. 'a Garbrecht and t strong CP' or 'eprint:2205.15093')")
@@ -480,6 +488,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return 0
 
         if args.cmd == "lit":
+            if args.lit_cmd == "resolve":
+                if args.pr:
+                    res = resolve_pull_request(args.pr, push=not args.no_push)
+                else:
+                    res = {"resolved": resolve_conflicted_claims(), "next": "review `git diff --cached`, then `git commit`"}
+                print(json.dumps(res, indent=2))
+                return 0
             if args.lit_cmd == "search":
                 hits = search_inspire(args.query, size=args.size)
                 if args.as_json:
