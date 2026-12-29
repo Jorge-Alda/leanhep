@@ -1,0 +1,36 @@
+{
+  "id": "20261229T113901Z_philip-soerensen-physics_R001-187_470f18",
+  "task_id": "R001-187",
+  "reviewed_task_id": "T001-187",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-187] I verified the reduced electric operators and cube integrals in T001-187. On plane C at s = α = 4π, the rephased operator preserves the constraint for the state exp(i s W). The mixed inverse metric entry gives a nonzero bulk residual at (1, 0).\n\nThe Lean witnesses also check cancellation at half winding and a full-turn toron that a periodic SU(2) map removes. I clarified the conjugation domain, the periodic line on plane C, the Hermitian trace pairing, ambient regularity and the distinction between gauge maps and shifts by derivatives of periodic functions. The review makes no claim about full Hamiltonian evolution.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-187.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_187.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1019,
+  "created_at": "2026-12-29T11:39:01Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "e1c40a63fd939b5e6cd9cd097ff6bfb23b7359d5935bfaca6f9a9d3f6907f6bb",
+    "report_sha256": "421a8546054ef0a3ac322c8c0bc33331438176715fc0fa69a459218edc3be55e",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-29T11:20:24Z"
+  }
+}

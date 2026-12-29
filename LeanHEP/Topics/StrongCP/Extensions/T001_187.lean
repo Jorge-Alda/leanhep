@@ -26,12 +26,12 @@ generators.
 2. **Smooth `SU(2)` path from `1` to unit winding (Item 1):** Proves no jointly `C²`
    pointwise-invertible (on `ℝ × ℝ³`) path `H` from `1` to winding `1` can stay globally
    1-periodic (`Periodic3`) or stay fixed in `s` (`H s x = H 0 x`) on the six boundary
-   hyperplanes `{x ∈ ℝ³ | x i = 0 ∨ x i = 1}` for all `s ∈ [0, 1]`; constructs
-   `unitPath t v = Uk 1 (zScale t v)` with `unitPath 0 = 1`, `unitPath 1 = Uk 1`,
-   exact winding `t - sin(2πt)/(2π)`, uncompensated shift `+1`, and explicit periodic Hermitian
-   formula `4 μ λ² / π + (t - sin(2πt)/(2π)) - (2 λ / π) sin²(πt)` on `nhatPot λ μ`
-   (genuinely non-Abelian for `λ ≠ 0`); proves that for any `C²` pointwise-invertible `U` (in a
-   complete normed `ℂ`-algebra `R`), the transition-coboundary-compensated functional
+   hyperplanes `{x ∈ ℝ³ | x i = 0 ∨ x i = 1}` for all `s ∈ [0, 1]`.
+   The path `unitPath t v = Uk 1 (zScale t v)` runs from `1` to `Uk 1` with winding
+   `t - sin(2πt)/(2π)`. On the periodic Hermitian input `nhatPot λ μ` (non-Abelian for
+   `λ ≠ 0`), the transformed value is
+   `4 μ λ² / π + (t - sin(2πt)/(2π)) - (2 λ / π) sin²(πt)`, a shift of `+1` at `t = 1`.
+   For any `C²` pointwise-invertible `U` in a complete normed `ℂ`-algebra `R`, the functional
    `compensatedCS` satisfies `W_comp[A^U; U] = W[A]` (hence stays identically constant along
    `unitPath t`), while for any `C¹` matrix potential `A` no single-valued functional depending
    only on boundary values of `A` cancels the `+1` jump witnessed by `T001_159.Vk 1`.
@@ -1451,8 +1451,9 @@ magnetic variations `(b_u, b_v) = (2 c₀ u, κ u)` alone, omitting `δW_bdry`. 
 def bulkElectric (p : PlaneSpec) (α : ℝ) (Ψ : ℝ → ℝ → ℂ) (u v : ℝ) : ℂ :=
   electricOp p (fun u _ => 2 * p.c0 * u) (fun u _ => p.kap * u) α Ψ u v
 
-/-- **Exact unitary-conjugate electric-energy operator `T̃_α = exp(i α W) T₀ exp(-i α W)`:** shifts
-`P_u, P_v` by the full derivatives `(∂_u W, ∂_v W) = (2 c₀ u + γ v, γ u)`, including `δW_bdry`. -/
+/-- The momentum shifts use the full derivatives `(∂_u W, ∂_v W) = (2 c₀ u + γ v, γ u)`.
+On inputs `exp(i s W) f(u)` with `f` of class `C²`, `rephasedElectric_on_ker_eq_conj`
+identifies this expression with `exp(i α W) T₀ exp(-i α W)`. -/
 def rephasedElectric (p : PlaneSpec) (α : ℝ) (Ψ : ℝ → ℝ → ℂ) (u v : ℝ) : ℂ :=
   electricOp p (fun u v => 2 * p.c0 * u + p.gam * v) (fun u _ => p.gam * u) α Ψ u v
 
@@ -2432,7 +2433,9 @@ lemma integral_square_prod_complex (f0 f1 : ℝ → ℝ) :
       (((∫ t in (0 : ℝ)..1, f0 t) * (∫ t in (0 : ℝ)..1, f1 t) : ℝ) : ℂ) := by
   rw [integral_complex_ofReal, integral_square_prod]
 
-/-- Frobenius `L²` inner product `∫_{[0,1]³} ∑_i tr(P_i Q_i)` on `[0, 1]³`. -/
+/-- Integrated trace pairing `∫_{[0,1]³} ∑_i tr(P_i Q_i)`. For square-integrable
+Hermitian fields this agrees with the Frobenius `L²` pairing. The definition
+uses no adjoint on general matrix fields. -/
 def l2Inner (P Q : Fin 3 → Space → Mat) : ℂ :=
   ∫ x in Set.Icc (0 : Space) 1, pair (traceCLM 2) (val P x) (val Q x)
 
@@ -3190,7 +3193,11 @@ theorem planeB_classification_and_witness (s α u : ℝ) :
     have hπ : (π : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
     field_simp [hπ]
 
-/-! ### Example C: Beltrami periodic `e1C` with periodic `W = u² / (2 π)` (nonzero for `u ≠ 0`) and non-orthogonal Gram matrix -/
+/-! ### Example C with a nonorthogonal Gram matrix
+
+The periodic Beltrami field `e1C` gives `W(u, 0) = u² / (2 π)` on the periodic line.
+On the whole plane `W(u, v) = u² / (2 π) + u v / (4 π)`.
+-/
 
 def e1C : Fin 3 → Space → Mat
   | 0, x => ((Real.cos (2 * π * x 2) : ℝ) : ℂ) • s3
@@ -4093,7 +4100,7 @@ theorem exD_cs_and_all_s_compatible (u v s α : ℝ) :
       Complex.ofReal_pow, Complex.ofReal_one, Complex.ofReal_ofNat]
     field_simp [hπ]; ring
 
-/-! ### Flat torus connections (torons): unrestricted collapse vs. periodic holonomy preservation -/
+/-! ### Flat torus connections under gauge maps and periodic additive shifts -/
 
 /-- Constant flat periodic Hermitian traceless Cartan connection `A_i(x) = a_i σ₃` on `[0, 1]³`. -/
 def flatToron (a : Fin 3 → ℝ) (i : Fin 3) (_ : Space) : Mat :=
@@ -4256,10 +4263,10 @@ theorem gauge_toronGauge_flatToron (a : Fin 3 → ℝ) (k : Fin 3) (x : Space) :
   · module
   · rw [hcoef1, hcoef2, zero_smul, zero_smul, add_zero]
 
-/-- **Periodic additive derivative shifts preserve every flat toron moduli coordinate `a_k`:**
-For any `C¹` periodic `h : Space → Mat`, the box average `∫_{[0,1]³} tr(σ₃ (flatToron a k + ∂_k h))`
-remains `2 a_k`, so the entire 3D flat moduli space `ℝ³` survives under `C¹` periodic additive
-derivative shifts `A_k ↦ A_k + ∂_k h`. -/
+/-- For any `C¹` periodic `h : Space → Mat`, the box average
+`∫_{[0,1]³} tr(σ₃ (flatToron a k + ∂_k h))` remains `2 a_k`. This distinguishes
+all triples `a` under additive shifts `A_k ↦ A_k + ∂_k h` with periodic `h`.
+Periodic group-valued gauge maps can identify distinct triples. -/
 theorem periodic_abelian_shift_preserves_holonomy (a : Fin 3 → ℝ) (k : Fin 3)
     {h : Space → Mat} (hh : ContDiff ℝ 1 h) (hper : Periodic3 h) :
     ∫ x in Set.Icc (0 : Space) 1, trace (s3 * (flatToron a k x + pd k h x)) = 2 * (a k : ℂ) := by

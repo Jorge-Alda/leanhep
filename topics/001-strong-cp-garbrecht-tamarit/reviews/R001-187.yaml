@@ -1,0 +1,39 @@
+review_task_id: R001-187
+reviewed_task_id: T001-187
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For a cyclic continuous complex linear functional and C² inputs on real three-space the derivative of the normalized cube integral C along A + t(∇h − i[A,h]) at zero is the outward flux of τ(A × ∇h) divided by 8π², equivalently the integral of τ(∇h · curl A) with the same factor. For the periodic matrix triple (aX,cY,(d+b sin(2πy))Z) with Pauli matrices, C = acd/π². The two test functions vanishing on faces or periodic give zero variation. For x cos(2πy)Z + rxX the two flux terms are 4πb + 8rcd and −2πb − 8rcd, giving derivative b/(4π).
+
+  A jointly C² matrix path of units from identity to cubic integral J = 1 cannot retain all unit periods throughout [0,1] or keep all values on the coordinate planes x_j = 0,1 fixed throughout. The explicit smooth SU(2) path has J(t) = t − sin(2πt)/(2π) and derivative 2 sin²(πt). For the periodic Hermitian family with parameters λ, μ the transformed C equals 4μλ²/π + J(t) − 2λ sin²(πt)/π for every real t, with noncommutation somewhere for λ ≠ 0. Applying the inverse transformation with the same C² unit map restores C. For a separate fixed map even adding any functional of the plane values leaves a shift of +1 for C¹ inputs.
+
+  With six free real coefficients, W = au² + buv and E = exp(isW), the v-differentiable solutions of (∂v − is W_v)Ψ = 0 are E f(u). For C² f the residual after the defined quadratic operator, divided by E, is L[d(−if′ + 2(s−α)au f + Lv f) + e M u f], with (L,M) = (sb,sb−αc) for Fn_17 and both equal to (s−α)b for Fn_18. For db ≠ 0 the tests vanish everywhere for all such f exactly at s = 0 and s = α respectively. At mismatch only f = 0 passes. Both tests vanish for b = 0. Two explicit matrix planes realize the distinct criteria and two give equal operators within each plane. For sb ≠ 0 finite polynomials in v with continuous coefficients in u solve the constraint only if zero. The separate constant-slope equation has exponential solutions preserved by the stated constant-shift square.
+
+  For A_j = a_j Z the explicit SU(2) map transforms A to zero and fails periodicity when cos(a_k) ≠ 1 for some k. For every C¹ periodic h the integrated Z projection of A_k + ∂k h remains 2a_k. These are pointwise or fixed-cube statements and tests on specified functions. They do not determine domains or an evolution on a general function space.
+stage1_sha256: e55c100f7a96d32f74a52fbc2753e2635d7aaa02ba51eae552f536d4946638e4
+stage1_locked_at: "2026-12-29T11:08:23Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-29T11:08:25Z"
+edge_cases_tested: With λ = π/4 and μ = 1, the initial Chern–Simons value π/4 recurs at t = 1/2 despite winding 1/2. At t = 1 it rises by one and tracking the full map restores the initial value. The potential has a nonzero commutator somewhere on the cube. On plane C the bulk residual for f = 1 at s = α = 4π and (u,v) = (1,0) is −gᵘᵛ times the nonzero phase. For a = (2π,0,0) a periodic SU(2) map sends the toron to zero, while no C¹ periodic h can cancel the first component by adding ∂₀h. I checked γ = 0 separately from the γ ≠ 0 and gᵘᵘ ≠ 0 criteria. The polynomial argument uses coefficients continuous in u, in particular at u = 0. Rational-angle grids through N = 12 found no denominator zero in the path and inverse Gram tests. The four equation or claim entries remain partial and LIMIT-05 remains a hypothesis.
+summary: |-
+  I verified the reduced electric operators and cube integrals in T001-187. On plane C at s = α = 4π, the rephased operator preserves the constraint for the state exp(i s W). The mixed inverse metric entry gives a nonzero bulk residual at (1, 0).
+
+  The Lean witnesses also check cancellation at half winding and a full-turn toron that a periodic SU(2) map removes. I clarified the conjugation domain, the periodic line on plane C, the Hermitian trace pairing, ambient regularity and the distinction between gauge maps and shifts by derivatives of periodic functions. The review makes no claim about full Hamiltonian evolution.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_187.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_187.midpoint_and_endpoint
+  - LeanHEP.Topics.StrongCP.Audits.R001_187.planeC_mixed_term
+  - LeanHEP.Topics.StrongCP.Audits.R001_187.full_turn_toron
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-29T11:39:01Z"
