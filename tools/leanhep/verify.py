@@ -15,7 +15,6 @@ from .constants import (
     ANOMALY_STATUSES,
     CONTRIBUTIONS_DIR,
     FAULT_CATEGORIES,
-    LEAN_DIR,
     PROTECTED_ADMIN_GLOBS,
     REASONING_EFFORTS,
     REPO_ROOT,
@@ -25,40 +24,28 @@ from .constants import (
 )
 from .datafmt import load_json, load_yaml
 from .focus import task_focus_error
-from .latex import list_topic_dirs, verify_topic_literature
+from .workspaces import check_targets, package_path, topic_package
+from .latex import list_topic_dirs, resolve_topic_dir, verify_topic_literature
 from .onboard import augmented_env
 from .session import is_admin, normalize_github_handle, normalize_model_slug
 from .tasks import collect_task_authors, collect_task_models, find_task, review_exception_handle
 
 
 def get_changed_files(base_ref: str) -> list[str]:
-    proc = subprocess.run(
-        ["git", "diff", "--name-only", f"{base_ref}...HEAD"],
-        cwd=REPO_ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if proc.returncode != 0:
-        proc = subprocess.run(
-            ["git", "diff", "--name-only", base_ref],
-            cwd=REPO_ROOT,
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-    return [line.strip() for line in proc.stdout.splitlines() if line.strip()]
+    return _diff_paths(base_ref)
 
 
 def get_added_files(base_ref: str) -> list[str]:
-    proc = subprocess.run(
-        ["git", "diff", "--name-only", "--diff-filter=A", f"{base_ref}...HEAD"],
-        cwd=REPO_ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
+    return _diff_paths(base_ref, "--diff-filter=A")
+
+
+def _diff_paths(base_ref: str, *options: str) -> list[str]:
+    # Include both sides of moves between topics. Never mistake a bad diff for an empty PR.
+    raw = subprocess.check_output(
+        ["git", "diff", "--name-only", "--no-renames", "-z", *options, f"{base_ref}...HEAD", "--"],
+        cwd=REPO_ROOT, text=True,
     )
-    return [line.strip() for line in proc.stdout.splitlines() if line.strip()]
+    return [p for p in raw.split("\0") if p]
 
 
 def verify_new_task_focus(added_files: list[str]) -> list[str]:
@@ -157,22 +144,18 @@ def verify_contribution_records(
     return len(errors) == 0, errors
 
 
-def discover_unbuilt_lean_files() -> list[str]:
-    """Find any `.lean` files under `LeanHEP/` whose `.olean` is missing or older than `.lean` (un-imported modules!)."""
-    if not LEAN_DIR.is_dir():
-        return []
-    stale_or_unimported: list[str] = []
-    for lpath in sorted(LEAN_DIR.rglob("*.lean")):
-        rel = lpath.relative_to(REPO_ROOT).as_posix()
-        olean = REPO_ROOT / ".lake" / "build" / "lib" / "lean" / Path(rel).with_suffix(".olean")
-        if not olean.is_file() or olean.stat().st_mtime < lpath.stat().st_mtime:
-            stale_or_unimported.append(rel)
-    return stale_or_unimported
+def _source_files(package: Path) -> list[str]:
+    # Submit even cached modules to Lake so changes in imported modules invalidate them.
+    return [
+        p.relative_to(REPO_ROOT).as_posix()
+        for p in sorted((REPO_ROOT / package / "LeanHEP").rglob("*.lean"))
+    ]
 
 
 def verify_review_records(
     changed_files: list[str] | None = None,
     expected_actor: str | None = None,
+    topic_dir: Path | None = None,
 ) -> tuple[bool, list[str]]:
     """Audit all `topics/*/reviews/*.yaml` adversarial review records, witnesses, and cross-user independence."""
     from .harvest import parse_lean_declarations
@@ -181,7 +164,7 @@ def verify_review_records(
     changed_set = set(changed_files or [])
     witness_checks: list[tuple[str, str]] = []
 
-    for tdir in list_topic_dirs():
+    for tdir in ([topic_dir] if topic_dir else list_topic_dirs()):
         rev_dir = tdir / "reviews"
         certified_target_files: set[str] = set()
 
@@ -273,7 +256,9 @@ def verify_review_records(
                     errors.append(f"{rel}: review of `{rtrack}` task requires a compiling `witness_file` in Lean.")
                 if wfile:
                     wpath = REPO_ROOT / str(wfile)
-                    if not wpath.is_file():
+                    if package_path(str(wfile)) != topic_package(tdir):
+                        errors.append(f"{rel}: witness belongs to another workspace: {wfile}")
+                    elif not wpath.is_file():
                         errors.append(f"{rel}: witness_file '{wfile}' does not exist.")
                     else:
                         witness_checks.append((rel, str(wfile)))
@@ -328,6 +313,7 @@ def verify_review_records(
 def verify_anomaly_records(
     changed_files: list[str] | None = None,
     expected_actor: str | None = None,
+    topic_dir: Path | None = None,
 ) -> tuple[bool, list[str]]:
     """Validate `topics/*/anomalies/*.yaml` and block non-admins from self-approving discovery bounties."""
     errors: list[str] = []
@@ -335,7 +321,7 @@ def verify_anomaly_records(
     actor_norm = normalize_github_handle(expected_actor) if expected_actor else None
     actor_is_admin = is_admin(actor_norm) if actor_norm else False
 
-    for tdir in list_topic_dirs():
+    for tdir in ([topic_dir] if topic_dir else list_topic_dirs()):
         anom_dir = tdir / "anomalies"
         if not anom_dir.is_dir():
             continue
@@ -368,13 +354,28 @@ def verify_anomaly_records(
     return len(errors) == 0, errors
 
 
-def compile_lean_files(lean_files: list[str] | None = None) -> tuple[bool, str]:
-    """Compile specific Lean modules rapidly (`lake build <Mod>`) or the entire workspace (`lake build`)."""
+def compile_lean_files(lean_files: list[str] | None = None, *, package: Path = Path(".")) -> tuple[bool, str]:
+    """Route repository paths to independent Lake processes, including review and harvest batches."""
+    if not lean_files:
+        return _compile_package(package, [])
+    groups: dict[Path, list[str]] = {}
+    for rel in lean_files:
+        workspace = package_path(rel)
+        groups.setdefault(workspace, []).append(Path(rel).relative_to(workspace).as_posix())
+    errors = []
+    for workspace, sources in groups.items():
+        ok, output = _compile_package(workspace, sources)
+        if not ok:
+            errors.append(f"[{workspace}] {output}")
+    return not errors, "\n".join(errors)
+
+
+def _compile_package(package: Path, lean_files: list[str]) -> tuple[bool, str]:
     env = augmented_env()
     if not lean_files:
         proc = subprocess.run(
             ["lake", "--log-level=error", "build"],
-            cwd=REPO_ROOT,
+            cwd=REPO_ROOT / package,
             env=env,
             capture_output=True,
             text=True,
@@ -396,7 +397,7 @@ def compile_lean_files(lean_files: list[str] | None = None) -> tuple[bool, str]:
     if lake_mods:
         proc = subprocess.run(
             ["lake", "--log-level=error", "build", *lake_mods],
-            cwd=REPO_ROOT,
+            cwd=REPO_ROOT / package,
             env=env,
             capture_output=True,
             text=True,
@@ -411,7 +412,7 @@ def compile_lean_files(lean_files: list[str] | None = None) -> tuple[bool, str]:
     for rel in standalone_files:
         proc = subprocess.run(
             ["lake", "env", "lean", rel],
-            cwd=REPO_ROOT,
+            cwd=REPO_ROOT / package,
             env=env,
             capture_output=True,
             text=True,
@@ -426,7 +427,7 @@ def compile_lean_files(lean_files: list[str] | None = None) -> tuple[bool, str]:
 
 
 def module_name_from_path(rel_lean_path: str) -> str:
-    p = Path(rel_lean_path)
+    p = Path(rel_lean_path).relative_to(package_path(rel_lean_path))
     no_ext = p.with_suffix("")
     return ".".join(no_ext.parts)
 
@@ -470,7 +471,9 @@ def check_lean_axioms(
 
     mod = module_name_from_path(lean_file)
     src_path = REPO_ROOT / lean_file
-    olean_path = REPO_ROOT / ".lake" / "build" / "lib" / "lean" / Path(lean_file).with_suffix(".olean")
+    package = package_path(lean_file)
+    local = Path(lean_file).relative_to(package)
+    olean_path = REPO_ROOT / package / ".lake/build/lib/lean" / local.with_suffix(".olean")
     if olean_path.is_file() and olean_path.stat().st_mtime >= src_path.stat().st_mtime:
         probe_lines = [f"import {mod}"]
     else:
@@ -482,7 +485,7 @@ def check_lean_axioms(
     env = augmented_env()
     proc = subprocess.run(
         ["lake", "env", "lean", "--stdin"],
-        cwd=REPO_ROOT,
+        cwd=REPO_ROOT / package,
         env=env,
         input=probe_src,
         capture_output=True,
@@ -552,6 +555,10 @@ def verify_task_schemas() -> tuple[bool, list[str]]:
                 errors.append(f"{rel}: invalid track '{spec.get('track')}'.")
             if spec.get("status") not in TASK_STATUSES:
                 errors.append(f"{rel}: invalid status '{spec.get('status')}'.")
+            try:
+                check_targets(tdir, spec.get("target_files") or [])
+            except ValueError as exc:
+                errors.append(f"{rel}: {exc}")
             deps = spec.get("depends_on") or []
             if not isinstance(deps, list):
                 errors.append(f"{rel}: 'depends_on' must be a list of task IDs.")
@@ -569,9 +576,15 @@ def run_full_verification(
     base_ref: str | None = None,
     require_latex_source: bool = False,
     forbid_sorry_on_task: bool = False,
+    topic: str | None = None,
 ) -> tuple[bool, list[str]]:
     errors: list[str] = []
     changed_files: list[str] | None = None
+    topic_dir = resolve_topic_dir(topic) if topic else None
+    if task_id:
+        topic_dir, _, spec = find_task(task_id)
+    dirs = [topic_dir] if topic_dir else list_topic_dirs()
+    packages = {topic_package(d) for d in dirs}
 
     if base_ref:
         changed_files = get_changed_files(base_ref)
@@ -585,27 +598,29 @@ def run_full_verification(
     if not ok_contrib:
         errors.extend(contrib_errs)
 
+    # Task dependencies may cross topics, so validate the registry as a single graph.
     ok_tasks, task_errs = verify_task_schemas()
     if not ok_tasks:
         errors.extend(task_errs)
 
-    ok_rev, rev_errs = verify_review_records(changed_files, pr_actor)
+    ok_rev, rev_errs = verify_review_records(changed_files, pr_actor, topic_dir)
     if not ok_rev:
         errors.extend(rev_errs)
 
-    ok_anom, anom_errs = verify_anomaly_records(changed_files, pr_actor)
+    ok_anom, anom_errs = verify_anomaly_records(changed_files, pr_actor, topic_dir)
     if not ok_anom:
         errors.extend(anom_errs)
 
-    for tdir in list_topic_dirs():
+    for tdir in dirs:
         ok_lit, lit_errs = verify_topic_literature(tdir.name, require_source=require_latex_source)
         if not ok_lit:
             errors.extend(lit_errs)
 
     if task_id:
-        _, _, spec = find_task(task_id)
         lean_targets = [f for f in (spec.get("target_files") or []) if str(f).endswith(".lean") and (REPO_ROOT / str(f)).is_file()]
-        ok_lean, lean_out = compile_lean_files(lean_targets if lean_targets else None)
+        if any(package_path(f) not in packages for f in lean_targets):
+            return False, errors + [f"{task_id}: Lean target outside task workspace"]
+        ok_lean, lean_out = compile_lean_files(lean_targets, package=topic_package(topic_dir))
         if not ok_lean:
             errors.append(f"Lean build failed:\n{lean_out}")
         elif lean_targets and spec.get("target_declarations"):
@@ -622,18 +637,21 @@ def run_full_verification(
                 if not ok_ax:
                     errors.extend(ax_errs)
     else:
-        ok_lean, lean_out = compile_lean_files(None)
-        if not ok_lean:
-            errors.append(f"Lean workspace build failed:\n{lean_out}")
-        else:
-            # Compile EVERY un-imported or stale `.lean` file under `LeanHEP/` (closes PR #21-#23 blind spot!)
-            extra_lean = discover_unbuilt_lean_files()
-            if changed_files:
-                for cf in changed_files:
-                    if cf.endswith(".lean") and (REPO_ROOT / cf).is_file() and cf not in extra_lean:
-                        extra_lean.append(cf)
-            if extra_lean:
-                ok_extra, extra_out = compile_lean_files(extra_lean)
+        for package in sorted(packages):
+            ok_lean, lean_out = compile_lean_files(package=package)
+            if not ok_lean:
+                errors.append(f"Lean workspace {package} build failed:\n{lean_out}")
+                continue
+            extra = set(_source_files(package))
+            for cf in changed_files or []:
+                if not cf.endswith(".lean") or not (REPO_ROOT / cf).is_file():
+                    continue
+                if package_path(cf) == package:
+                    extra.add(cf)
+                elif topic_dir and cf.startswith(f"topics/{topic_dir.name}/"):
+                    errors.append(f"{cf}: changed Lean source outside the topic workspace")
+            if extra:
+                ok_extra, extra_out = compile_lean_files(sorted(extra))
                 if not ok_extra:
                     errors.append(f"Un-imported or changed Lean module build failed:\n{extra_out}")
 
@@ -647,12 +665,18 @@ def run_full_verification(
                     sub_status = rec.get("status")
                     if sub_tid and sub_status == "complete" and sub_track in ("proof", "extension"):
                         try:
-                            _, _, tspec = find_task(str(sub_tid))
+                            owner, _, tspec = find_task(str(sub_tid))
+                            if owner.name != rec.get("topic"):
+                                errors.append(f"{cf}: contribution topic does not match task")
+                                continue
+                            if topic_dir and owner != topic_dir:
+                                continue
                             t_lean = [
                                 str(f)
                                 for f in (tspec.get("target_files") or [])
                                 if str(f).endswith(".lean") and (REPO_ROOT / str(f)).is_file()
                             ]
+                            check_targets(owner, t_lean)
                             from .harvest import parse_lean_declarations
 
                             for lf in t_lean:

@@ -18,6 +18,7 @@ from .onboard import augmented_env
 from .prose import require_prose_check
 from .session import format_commit_trailers, require_session, signature_block, utc_now_iso
 from .tasks import find_task
+from .workspaces import check_targets
 from .verify import check_lean_axioms, compile_lean_files
 
 
@@ -162,6 +163,7 @@ def create_checkpoint(
     topic_dir, _, spec = find_task(task_id)
     canonical_id = str(spec["id"])
     target_files = [str(f) for f in (spec.get("target_files") or [])]
+    check_targets(topic_dir, target_files)
 
     # 1. Verify literature YAML remains valid
     ok_lit, lit_errs = verify_topic_literature(topic_dir.name, require_source=False)
@@ -250,6 +252,7 @@ def submit_completed_task(
             f"Submit it with `./leanhep-cli review submit {canonical_id} ...`."
         )
     target_files = [str(f) for f in (spec.get("target_files") or [])]
+    check_targets(topic_dir, target_files)
 
     # 0. Prose-vs-Lean check (skills/prose-verification). Not applied to checkpoints.
     prose_check = require_prose_check(canonical_id, summary)

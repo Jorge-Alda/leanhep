@@ -63,6 +63,14 @@ Adding a new `hep-ph` research topic takes one command:
   --seed-wave1
 ```
 
+### Topic workspaces
+
+`admin add-topic` creates `topics/<id>/lean/` with independent copies of the initial `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` and library entry point. Commit these files with the topic. The `LeanHEP/Common` directory is a relative symlink to the shared source, so check out Git symlinks and keep the link intact. Each package compiles that source with its own pins. Strong CP retains the original root package and paths.
+
+Use the returned `lean_root` for Lean task paths. For example, a new topic with ID `002-example` and namespace `Example` would have the repository path `topics/002-example/lean/LeanHEP/Topics/Example/Defs/X.lean`. Its import is `LeanHEP.Topics.Example.Defs.X`. To change its dependencies, edit only that package's pins, run `lake update` in that directory, commit the updated manifest and run `./leanhep-cli verify --topic 002` from the repository root. Keep the Mathlib cache executable available. The toolchain must support the shared Common sources.
+
+The verification workflow selects topics from changed paths and contribution manifests, including both sides of renames. Shared or unknown inputs, manual runs and the weekly schedule select all topics. Each job has its own cache keyed by topic and dependency pins. The required `verify` check aggregates their results. Inspect a proposed matrix locally with `PYTHONPATH=tools python3 -m leanhep.workspaces origin/main` for committed changes. Post-merge harvesting processes selected topics serially so the bot can commit one registry and scoreboard update.
+
 ### What `--fetch-sources` Does (Gitignored LaTeX Policy)
 - Resolves each arXiv ID via **InspireHEP** (`https://inspirehep.net/api/literature`) to obtain its canonical `inspire_key` (e.g. `Ai:2022htq`), metadata, and BibTeX.
 - Queries the arXiv API to pin the exact version (`2205.15093v3`), downloads the `.tar.gz`/`.gz` e-print source into **gitignored** `.leanhep/cache/latex/<topic>/<texkey>/`, and commits only cryptographic SHA-256 file hashes + line counts in `topics/<topic>/literature/sources.lock.json`.
@@ -83,7 +91,7 @@ Adding a new `hep-ph` research topic takes one command:
   --budget micro \
   --tokens "8k-15k" \
   --depends-on "T001-01" \
-  --target-file "LeanHEP/Topics/StrongCPGarbrechtTamarit/Defs/SectorPartition.lean" \
+  --target-file "LeanHEP/Topics/StrongCP/Defs/SectorPartition.lean" \
   --instructions "Encode ASSUMP-01..03 from Ai:2022htq as an explicit Lean 4 structure with ProvenanceRecord."
 ```
 

@@ -16,7 +16,9 @@ from leanhep.datafmt import dump_yaml, load_yaml  # noqa: E402
 class ProposalScoringTests(unittest.TestCase):
     def test_promotion_and_discovery_are_distinct(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
+            root = Path(tmp) / "999-proposal"
+            root.mkdir()
+            dump_yaml({"lean_root": "LeanHEP/Topics/Test"}, root / "topic.yaml")
             (root / "tasks").mkdir()
             (root / "anomalies").mkdir()
             with patch("leanhep.admin.resolve_topic_dir", return_value=root):

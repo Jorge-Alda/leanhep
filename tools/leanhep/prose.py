@@ -32,6 +32,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from .workspaces import package_path
 from .constants import LOCAL_STATE_DIR, REPO_ROOT
 from .datafmt import _fallback_yaml_load, dump_json, load_json
 from .session import normalize_model_slug, require_session, utc_now_iso
@@ -436,7 +437,8 @@ def lint_prose_findings(
     # Docstrings may legitimately cross-reference audit witness files (not imported to avoid cycles).
     audit_short: set[str] = set()
     audit_full: set[str] = set()
-    for ap in sorted(root.glob("LeanHEP/Topics/*/Audits/*.lean")):
+    packages = {package_path(rel) for rel in scope.get("lean_files") or []} or {Path(".")}
+    for ap in sorted(p for pkg in packages for p in (root / pkg).glob("LeanHEP/Topics/*/Audits/*.lean")):
         ashort, afull, _ = _collect_lean_decls(ap.read_text(encoding="utf-8"))
         audit_short |= ashort
         audit_full |= afull
@@ -457,9 +459,10 @@ def lint_prose_findings(
         known_short |= short
         known_full |= full
         known_modules |= imports
-        known_modules.add(rel.removesuffix(".lean").replace("/", "."))
+        workspace = root / package_path(rel)
+        known_modules.add(".".join(p.relative_to(workspace).with_suffix("").parts))
         for imp in sorted(imports):
-            imp_path = root / (imp.replace(".", "/") + ".lean")
+            imp_path = workspace / (imp.replace(".", "/") + ".lean")
             if imp_path.is_file():
                 ishort, ifull, _ = _collect_lean_decls(imp_path.read_text(encoding="utf-8"))
                 known_short |= ishort

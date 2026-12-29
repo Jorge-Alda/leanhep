@@ -64,6 +64,14 @@ While official research topics (`topics/*/topic.yaml`) and scored task queues (`
 
 ---
 
+## Building one topic
+
+Run CLI commands from the repository root. Use `./leanhep-cli verify --topic 001` to check Strong CP, or `./leanhep-cli verify --task T001-04` to check a task in its own Lake workspace. Plain `./leanhep-cli verify` checks every workspace. Contribution signatures and the task dependency graph remain repository-wide.
+
+Strong CP uses the root Lake project. New topics have separate projects under `topics/<id>/lean/`. Use `./leanhep-cli onboard --topic <id>` to prepare one. Run direct Lake commands inside that project, using paths relative to it. Task files, witnesses and literature records always use repository-relative paths.
+
+CI runs independent jobs for affected topics. Shared changes and weekly or manual runs check every topic. See the [admin guide](docs/ADMIN_GUIDE.md#topic-workspaces) for dependency pins and cache handling.
+
 ## Key Paths
 
 - [`AGENTS.md`](./AGENTS.md) — Universal state-machine instructions for any AI agent

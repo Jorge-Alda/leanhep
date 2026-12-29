@@ -78,6 +78,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     # 1. onboard
     p_on = sub.add_parser("onboard", help="Install/verify Lean 4, Mathlib cache, gh check, and contributor signature.")
+    p_on.add_argument("--topic", help="Prepare the Lake workspace of this topic")
     p_on.add_argument("--github", help="Contributor GitHub handle")
     p_on.add_argument("--model", help="AI agent model identifier (e.g. claude-sonnet-4-5, gpt-5, gemini-4-carbon)")
     p_on.add_argument("--effort", choices=REASONING_EFFORTS, help="Model reasoning effort level")
@@ -319,7 +320,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     # 7. verify
     p_ver = sub.add_parser("verify", help="Run pre-flight or CI checks (admin guardrails, signatures, provenance, Lean build & axioms).")
-    p_ver.add_argument("--task", help="Verify only a specific task ID for fast iteration")
+    scope = p_ver.add_mutually_exclusive_group()
+    scope.add_argument("--topic", help="Verify one topic by ID or prefix")
+    scope.add_argument("--task", help="Verify only a specific task ID for fast iteration")
     p_ver.add_argument("--pr-actor", help="GitHub username of PR author (enforces admin rules & signature match)")
     p_ver.add_argument("--base-ref", help="Git base ref for diffing changed files (e.g. origin/main)")
     p_ver.add_argument("--require-latex-source", action="store_true")
@@ -415,6 +418,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 effort=args.effort,
                 budget=args.budget,
                 skip_cache=args.skip_cache,
+                topic=args.topic,
                 install_missing=not args.no_install_missing,
                 non_interactive=args.non_interactive,
             )
@@ -776,6 +780,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 base_ref=args.base_ref,
                 require_latex_source=args.require_latex_source,
                 forbid_sorry_on_task=args.forbid_sorry,
+                topic=args.topic,
             )
             if ok:
                 print("VERIFICATION PASSED: All checks succeeded.")

@@ -93,6 +93,16 @@ def iter_all_tasks(topic_query: str | None = None) -> list[tuple[Path, Path, dic
 
 def find_task(task_id: str) -> tuple[Path, Path, dict[str, Any]]:
     target = task_id.strip()
+    # Canonical task files are named after the ID. Avoid parsing every other topic
+    # for each witness. Keep the case-insensitive legacy lookup below.
+    if re.fullmatch(r"[A-Za-z0-9-]+", target):
+        for tdir in list_topic_dirs():
+            fpath = tdir / "tasks" / f"{target}.yaml"
+            if fpath.is_file():
+                spec = load_yaml(fpath, default={}) or {}
+                spec.setdefault("topic", tdir.name)
+                spec.setdefault("id", fpath.stem)
+                return tdir, fpath, spec
     for tdir, fpath, spec in iter_all_tasks():
         if str(spec.get("id", "")).lower() == target.lower() or fpath.stem.lower() == target.lower():
             return tdir, fpath, spec
