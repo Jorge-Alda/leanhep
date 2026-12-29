@@ -1,0 +1,34 @@
+{
+  "id": "20261229T100802Z_Jorge-Alda_T001-187_6c3c17",
+  "task_id": "T001-187",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalize T001-187 on [0,1]^3 for smooth Hermitian SU(2) potentials and boundary-changing gauge generators (Ai:2024vfa#EQ-12, #EQ-14, #EQ-16, #CLAIM-03, #LIMIT-05): (1) for complete normed C-algebras with continuous cyclic trace tau and C^2 potentials/generators, prove pointwise commutator cancellation in the integrand of T001_173.gaugeBoundaryVariation (already for differentiable A, h), reducing the t = 0 directional derivative dW/d(D_{-i} h) to outwardFlux(fun i x => flux tau A (fun j => pd j h) x i)/(8*pi^2) = (integral pair tau (val (fun j => pd j h)) (curl A))/(8*pi^2); (2) prove no jointly C^2 pointwise-invertible (on R x R^3) path H from 1 to winding 1 stays globally 1-periodic (Periodic3) or stays fixed in s (H s x = H 0 x) on the six boundary hyperplanes, construct unitPath with winding t - sin(2*pi*t)/(2*pi) and closed-form uncompensated shift on periodic Hermitian nhatPot lam mu (non-Abelian for lam != 0), show coboundary-compensated compensatedCS is identically constant for C^2 pointwise-invertible U in a complete normed C-algebra (and along unitPath), and prove for C^1 potentials A that no boundary-value-only functional cancels the +1 jump witnessed by T001_159.Vk 1; (3) classify the conjugated constraint G_s vs. bulk-only (bulkElectric) and unitary-conjugate (rephasedElectric) electric operators on 2D PlaneSpec planes (all-s,alpha compatibility on C^2 profiles when gam = 0; for guu != 0 and gam != 0, preservation on C^2 profiles iff s = alpha for rephasedElectric and iff s = 0 for bulkElectric, failing even at s = alpha != 0, with total C^2 collapse off those loci; and for gam != 0, s != 0, total collapse of v-polynomials with continuous u-coefficients) and on a 1D pure-gauge line with constant gam0 != 0 (1D differentiable kernel preserved by zero-potential constant-shift lineHamiltonian 1 (fun _ => beta) (fun _ => 0), polynomial collapse for s != 0); (4) construct concrete Hermitian traceless SU(2) examples exA (periodic, non-Abelian for a1,a2 != 0), exB, exC, and exDVan (periodic at v = 0), and exDPer (periodic for all u, v), plus flat periodic torons flatToron a (collapsed to 0 by smooth SU(2) toronGauge a, non-periodic whenever cos(a_k) != 1 for some k, with sigma_3-traced box average integral tr(sigma_3 * (flatToron a k + pd k h)) = 2*a_k preserved under C^1 periodic additive derivative shifts pd k h).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_187.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 201,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1007,
+  "created_at": "2026-12-29T10:08:02Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "044f57789c1090f38f4ffdd344f8b5a455c54a0f29ba6330d60614838784f632",
+    "report_sha256": "bba3e081b2446b32d6998f0d5bfc31694674d78daa37fbe6cd6cc9dc66aea092",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-29T10:06:50Z"
+  }
+}
