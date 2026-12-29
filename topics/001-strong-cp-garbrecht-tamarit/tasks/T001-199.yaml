@@ -1,0 +1,13 @@
+id: T001-199
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Evaluate the 4D Gaussian-windowed massive-correlator susceptibility integral and its small/large-radius limits (Ai:2024cnp#EQ-98..#EQ-101, #CLAIM-131..#CLAIM-135)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-181
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+instructions: "Test the massive-correlator susceptibility calculation in Ai:2024cnp (cpconservation.tex L1106-1135, EQ-98..EQ-101, CLAIM-131..CLAIM-135): evaluate the 4D Fourier integral of chi_0 * p^2 / (p^2 + m_K^2) against the Gaussian spatial window exp(-r^2 / R^2) (and explicitly contrast the integrability of the printed inverted exponent exp(-R^2 / r^2) at L1122). Express the exact Gaussian-windowed susceptibility in terms of z = R^2 * m_K^2 / 4 and the exponential integral Ei(-z), compare its sign and prefactor against the printed EQ-101 formula chi_0 * (1 - z - z^2 * exp(z) * Ei(-z)), and determine its exact limits as z -> 0^+ (small R * m_K) and z -> +infinity (large R * m_K). Keep continuum 4D QCD renormalization separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

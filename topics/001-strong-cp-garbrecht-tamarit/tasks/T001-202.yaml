@@ -1,0 +1,13 @@
+id: T001-202
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Test boundary-changing constraint preservation under full electric-plus-magnetic Hamiltonian evolution on T001-187's 2D plane model (Ai:2024vfa#CLAIM-03, #EQ-16)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-187
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+instructions: "Extending T001-187 (where R001-187 noted that only reduced electric operators were tested and no claim was made about full Hamiltonian evolution), add a concrete gauge-invariant magnetic potential V(u, v) to T001-187's 2D PlaneSpec electric operators (bulkElectric and rephasedElectric) and determine whether the conjugated boundary-changing constraint G_s commutes with the full Hamiltonian H = E^2 + V (and preserves the constraint kernel under finite-time unitary evolution exp(-i * t * H) on a concrete finite-dimensional truncation or explicit spectral core) at s = alpha versus s = 0 and off those loci. Keep continuum 4D Yang-Mills Hamiltonian domains separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

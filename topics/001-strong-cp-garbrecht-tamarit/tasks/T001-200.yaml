@@ -1,0 +1,13 @@
+id: T001-200
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Determine the two-flavour axial-phase allocation eliminating pion mixing at linear vs nonlinear order (Ai:2024cnp#EQ-105, #EQ-106, #CLAIM-136..#CLAIM-140)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-181
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+instructions: "Formalize the two-flavour axial-phase allocation of Ai:2024cnp (cpconservation.tex L1156-1177, EQ-105, EQ-106, CLAIM-136..CLAIM-140) for positive quark masses m_u, m_d > 0 and fixed phase sum alpha_u + alpha_d = alpha_bar. Determine the unique allocation (alpha_u, alpha_d) eliminating the isovector pseudoscalar mass term m_u * sin(alpha_u) - m_d * sin(alpha_d) = 0 both at first order in alpha_bar (testing EQ-105: alpha_u = m_d * alpha_bar / (m_u + m_d) and the resulting isoscalar coefficient m_u * m_d / (m_u + m_d) in EQ-106) and at exact nonlinear order (identifying the exact implicit solution and its O(alpha_bar^3) deviation from EQ-105 when m_u != m_d). Compare the resulting pseudoscalar perturbation under the two phase-placement prescriptions (CLAIM-139 vs CLAIM-140). Keep continuum PCAC operator derivations separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

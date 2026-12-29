@@ -606,9 +606,35 @@ The registry covers none of `cpconservation.tex` L207–319 and L690–1201, `re
 ### Audit candidates not seeded (2026-12-28)
 
 - **Winding of general maps:** integrality of the winding integral for every smooth periodic or boundary-constant map to $SU(2)$, and of the four-torus charge for general transition functions (`Ai:2024vfa#CLAIM-01`, gap from `T001-159` / `T001-171`). Both sides of the dispute accept it.
-- **Gauge step at `torus.tex` L671:** a possible derivation gap. Decide whether to file an anomaly after `T001-179`, `T001-186` and `T001-187`.
-- **Massive-correlator susceptibility:** `cpconservation.tex` L1121–1135 agrees with a constant subvolume susceptibility only for $m_K\to0$, and its printed cutoff has an inverted exponent. Revisit after `T001-181`.
+- **Gauge step at `torus.tex` L671:** a possible derivation gap. Re-evaluated after `T001-179`, `T001-186` and `T001-187`; the full Hamiltonian evolution test on `T001-187`'s 2D plane model is promoted below as `T001-202`.
+- **Massive-correlator susceptibility:** `cpconservation.tex` L1121–1135 agrees with a constant subvolume susceptibility only for $m_K\to0$, and its printed cutoff has an inverted exponent. Promoted below as `T001-199` after `T001-181`.
 - The four candidates of 2026-12-24 above remain open.
+
+---
+
+<a id="wave-19"></a>
+
+## Wave 19 — Focused Follow-Ups from Wave 18 & `T001-180`/`T001-181` Extractions (`T001-199`–`T001-203`)
+
+Seeded on 2026-12-29 after auditing tasks and reviews closed in the last 24 hours (`T001-180`, `T001-181`, `F001-182`, `T001-187`, `T001-188`, `T001-193`, `F001-195`, `T001-197`, `T001-198`, and reviews `R001-180`, `R001-181`, `R-F001-182`, `R001-186`–`R001-190`, `R001-192`, `R001-193`, `R-F001-195`, `R001-196`–`R001-198`; all Wave 18 tasks except `T001-183` are now certified). Each task asks a single focused question following `skills/topic-admin/SKILL.md` §3.
+
+### Tier 1 — Analytic & Algebraic Targets (`T001-199`–`T001-201`)
+
+| Task | Claim IDs | Question | Depends on |
+| :--- | :--- | :--- | :--- |
+| [`T001-199`](../tasks/T001-199.yaml) | `Ai:2024cnp#EQ-98`–`#EQ-101`, `#CLAIM-131`–`#CLAIM-135` | Evaluate the 4D Gaussian-windowed massive-correlator susceptibility integral (`cpconservation.tex` L1121–1135), compare against the printed `Ei(-z)` formula and inverted exponent, and classify its $R m_K \to 0$ vs $R m_K \to \infty$ limits. | `T001-181` |
+| [`T001-200`](../tasks/T001-200.yaml) | `Ai:2024cnp#EQ-105`, `#EQ-106`, `#CLAIM-136`–`#CLAIM-140` | Determine the two-flavour axial-phase allocation eliminating neutral-pion mixing at linear vs exact nonlinear order, and compare the resulting CP-odd mass perturbation under the two phase-placement prescriptions. | `T001-181` |
+| [`T001-201`](../tasks/T001-201.yaml) | `Ai:2024cnp#EQ-96`, `#EQ-97`, `#CLAIM-125`–`#CLAIM-130` | Compute the mean topological charge density and disconnected vs connected second moments in the Bessel sector sum vs fixed-flux sector (`cpconservation.tex` L1095–1102). | `T001-181`, `T001-198` |
+
+### Tier 2 — Operator & Lattice Toy Models (`T001-202`–`T001-203`)
+
+| Task | Claim IDs | Question | Depends on |
+| :--- | :--- | :--- | :--- |
+| [`T001-202`](../tasks/T001-202.yaml) | `Ai:2024vfa#CLAIM-03`, `#EQ-12`, `#EQ-14`, `#EQ-16` | Test whether the conjugated boundary-changing constraint $G_s$ commutes with a full electric-plus-magnetic Hamiltonian $H = E^2 + V$ and preserves its kernel under finite-time evolution on `T001-187`'s 2D plane model. | `T001-187` |
+| [`T001-203`](../tasks/T001-203.yaml) | `Ai:2024cnp#EQ-88`–`#EQ-94`, `#CLAIM-121`–`#CLAIM-130` | Extend `T001-198`'s single-edge zero-flux Gaussian three-form model to an $N$-site chain and evaluate the $\epsilon \to 0^+$ site correlator and subvolume vs full-volume susceptibility scaling. | `T001-198` |
+
+### Tier 3 Additions from `T001-180` & `T001-181` Extractions
+- Continuum Lefschetz-thimble / integration-contour prose (`Ai:2024cnp#CLAIM-08`–`#CLAIM-43`), continuum PCAC / anomalous Ward-identity operator derivations (`Ai:2024cnp#EQ-102`–`#EQ-104`, `#EQ-107`, `#CLAIM-142`–`#CLAIM-150`), and summary physical-conclusion claims (`Ai:2022htq#CLAIM-03`–`#CLAIM-08`) remain deferred in Tier 3.
 
 ---
 

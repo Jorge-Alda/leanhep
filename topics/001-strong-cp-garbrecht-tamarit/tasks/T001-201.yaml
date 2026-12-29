@@ -1,0 +1,14 @@
+id: T001-201
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Compare mean topological density and second moments in the Bessel sector sum vs fixed-flux sectors (Ai:2024cnp#EQ-96, #EQ-97, #CLAIM-125..#CLAIM-130)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-181
+  - T001-198
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+instructions: "Test Ai:2024cnp (cpconservation.tex L1095-1102, EQ-96, EQ-97, CLAIM-125..CLAIM-130) in the dilute-gas Bessel sector model Z(Omega, theta_bar) = sum_k (-1)^(N_f * k) * exp(i * k * theta_bar) * I_k(2 * kappa * Omega) versus a fixed-charge sector Delta_n = q. Compute the exact mean topological charge density <Delta_n> / Omega and full-volume raw vs connected second moments per unit volume in both prescriptions, testing EQ-96 (whether <Delta_n> / Omega = 2 * i * (-1)^N_f * kappa * sin(theta_bar) is purely imaginary for real theta_bar, vs real in a fixed-flux sector) and EQ-97 (whether the full-volume raw moment equals q^2 / Omega while the connected full-volume moment vanishes in a fixed-charge sector, contrasting with nonzero local subvolume fluctuations). Keep continuum 4D Yang-Mills boundary-field derivations separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
