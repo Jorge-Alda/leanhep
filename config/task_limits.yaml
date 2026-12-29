@@ -1,0 +1,8 @@
+# Size limits that keep micro-tasks focused. See skills/topic-admin/SKILL.md.
+
+# Most numbered items "(1)", "(2)", ... in the instructions of a new `statement`,
+# `proof` or `extension` task. Longer lists need a recorded `multipart_reason`.
+max_numbered_items: 2
+
+# `submit` and `checkpoint` warn (without failing) when a target `.lean` file is longer.
+lean_file_soft_limit_lines: 1500

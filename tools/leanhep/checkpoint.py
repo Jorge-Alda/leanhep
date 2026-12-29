@@ -11,6 +11,7 @@ from typing import Any
 
 from .constants import ACTIVE_TASK_FILE, CONTRIBUTIONS_DIR, REPO_ROOT
 from .datafmt import dump_json, dump_yaml, load_yaml
+from .focus import lean_size_warnings
 from .harvest import parse_lean_declarations
 from .latex import verify_topic_literature
 from .onboard import augmented_env
@@ -228,6 +229,7 @@ def create_checkpoint(
     return {
         "checkpoint_file": ckpt_path.relative_to(REPO_ROOT).as_posix(),
         "contribution_manifest": manifest_path.relative_to(REPO_ROOT).as_posix(),
+        "warnings": lean_size_warnings(lean_targets),
         **git_info,
     }
 
@@ -340,5 +342,6 @@ def submit_completed_task(
     return {
         "contribution_manifest": manifest_path.relative_to(REPO_ROOT).as_posix(),
         "track": track,
+        "warnings": lean_size_warnings(lean_targets),
         **git_info,
     }

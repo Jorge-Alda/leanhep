@@ -354,6 +354,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_atask.add_argument("--tokens", default="8k-20k")
     p_atask.add_argument("--depends-on", default="")
     p_atask.add_argument("--instructions", required=True)
+    p_atask.add_argument("--multipart-reason", help="Why one task may list more numbered items than config/task_limits.yaml allows")
     p_atask.add_argument("--proposal-issue", type=int, help="Approved proposal issue number")
     p_atask.add_argument("--proposer", help="Original proposal author on GitHub")
     p_atask.add_argument("--proposer-model")
@@ -382,6 +383,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_aappr.add_argument("--target-file", action="append", default=[], dest="target_files")
     p_aappr.add_argument("--budget", default="standard", choices=BUDGET_TIERS)
     p_aappr.add_argument("--instructions", help="Custom task instructions")
+    p_aappr.add_argument("--multipart-reason", help="Why one task may list more numbered items than config/task_limits.yaml allows")
 
     p_aseed = adm_sub.add_parser(
         "seed-audits",
@@ -827,6 +829,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     proposer=args.proposer,
                     proposer_model=args.proposer_model,
                     proposer_effort=args.proposer_effort,
+                    multipart_reason=args.multipart_reason,
                 )
                 print(f"Created task spec: {path}")
                 return 0
@@ -850,6 +853,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     target_files=args.target_files or None,
                     budget_tier=args.budget,
                     instructions=args.instructions,
+                    multipart_reason=args.multipart_reason,
                 )
                 print(json.dumps(out, indent=2))
                 return 0

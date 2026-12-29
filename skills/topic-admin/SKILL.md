@@ -30,6 +30,14 @@ What this does automatically:
 3. Seeds Wave-1 micro-tasks (`T001-01.yaml`, ...) in `topics/<id>/tasks/` and generates initial `REPORT.md`.
 
 ## 3. Adding Custom Follow-Up Micro-Tasks (Neutral Open-Outcome Framing!)
+> **One Question Per Task:**
+> A task asks **one** question that fits one session and one review. Do not bundle independent items and leave contributors to checkpoint a subset.
+> - Give each question its own task. Questions that do not use each other's results get no `depends_on`, so they can be claimed in parallel.
+> - Chain with `--depends-on` only where a task needs an earlier result. Put shared definitions in the earlier task and `import` its file instead of redefining them. A dependent task stays blocked until the earlier one passes review.
+> - `add-task`, `approve-anomaly` and CI reject new `statement`, `proof` and `extension` tasks with more numbered items than `config/task_limits.yaml` allows. `--multipart-reason` is for steps of a single argument, not for bundles.
+> - The count only sees `(1)`, `(2)`, ... markers. Lettered or unnumbered bundles pass the check but are still bundles.
+> - Each completed task earns its track's points, so splitting a bundle also raises the total points it pays.
+
 > **Anti-Motivated-Reasoning Rule for Task Authors:**
 > Frame `statement` and `extension` task titles and instructions as **open-outcome mathematical questions** (*"Evaluate and formalize the fixed-cutoff large-volume limits of ... across residue classes of N mod 3 and determine whether the outer limit exists"*) rather than telegraphing the expected numerical answer or physical verdict (*"Prove that X equals 1 - 2i√3"* or *"Prove CP is conserved"*). This prevents contributor agents from reverse-engineering definitions to force a predetermined answer.
 
@@ -74,3 +82,5 @@ You can also run it locally anytime:
   ./leanhep-cli admin approve-anomaly ANOM-001-01 --spawn-task T001-15 --track extension
   ./leanhep-cli admin sync-issues --topic 001
   ```
+
+An approved anomaly spawns only one task. If its record holds several findings, pass `--instructions` covering the first one and create the others with `admin add-task`.

@@ -9,6 +9,7 @@ from typing import Any
 
 from .constants import ADMINS_FILE, CODEOWNERS_FILE, LEAN_DIR, REPO_ROOT, TOPICS_DIR, TRACKS
 from .datafmt import dump_json, dump_yaml, load_yaml
+from .focus import task_focus_error
 from .inspire import safe_texkey_dir
 from .latex import fetch_paper_into_topic, resolve_topic_dir
 from .onboard import augmented_env
@@ -201,6 +202,7 @@ def add_task_spec(
     proposer: str | None = None,
     proposer_model: str | None = None,
     proposer_effort: str | None = None,
+    multipart_reason: str | None = None,
 ) -> Path:
     if track not in TRACKS:
         raise ValueError(f"Invalid track '{track}'. Must be one of: {', '.join(TRACKS)}")
@@ -233,6 +235,10 @@ def add_task_spec(
         }
     if target_declarations:
         spec["target_declarations"] = target_declarations
+    if (multipart_reason or "").strip():
+        spec["multipart_reason"] = multipart_reason.strip()
+    if error := task_focus_error(spec):
+        raise ValueError(error)
     dump_yaml(spec, out_path)
     return out_path
 

@@ -112,6 +112,9 @@ This enforces built-in anti-spam rules:
 - **Checkpointed `proof` tasks:** Spawns parallel child `proof` micro-tasks (`T001-05a`, `T001-05b`, ..., worth `split_sublemma_points: 25` each) **only** when the parent theorem itself is `sorry`-free and reduced to **2–6 compilable helper `sorry` lemmas** at decomposition depth $\le 2$. Single-`sorry` checkpoints stay on the existing task to prevent 1-to-1 wrapper farming.
 - **Parent auto-completion:** Once all child sub-lemma tasks are completed, `harvest-sorrys` verifies `#print axioms` (`0 sorryAx`) on the parent theorem, marks the parent task `completed`, and closes its GitHub Issue.
 
+### Task Size
+Each task should ask one question. `admin add-task`, `admin approve-anomaly` and `verify` (for newly added task files) reject `statement`, `proof` and `extension` tasks that list more than `max_numbered_items` numbered items, unless `multipart_reason` records why they form one argument. `submit` and `checkpoint` warn about Lean files over `lean_file_soft_limit_lines`. Both limits are in `config/task_limits.yaml`. Split larger work into several tasks. When you split a task, later parts can be defined as depending on earlier parts (`--depends-on`, see below), so that they build on those results and definitions; parts that do not need each other get no dependency and can be worked on in parallel.
+
 ### Task Dependencies
 List prerequisite task IDs with `admin add-task --depends-on T001-178,T001-180` (stored as `depends_on`). A task is **blocked** until every prerequisite is `completed`, that is, certified by its review:
 - Blocked tasks are left out of `tasks list`, cannot be claimed, and get no GitHub Issue. `tasks list --status blocked` shows what each one waits for.
