@@ -1,0 +1,36 @@
+{
+  "id": "20261229T020223Z_philip-soerensen-physics_R001-186_fb3c28",
+  "task_id": "R001-186",
+  "reviewed_task_id": "T001-186",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-186] Certified T001-186 in the one-dimensional U(1) model. At k = 1/3, rephasing by exp(−2ia/3) changes the full-turn multiplier. The twisted interval spectra at b = 0 and b = 2/3 coincide because the effective shifts differ by a sign.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-186.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_186.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 982,
+  "created_at": "2026-12-29T02:02:23Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "060aca71d9524768527849f79f804d4f57d36654b71bfd19569e121056964cf9",
+    "report_sha256": "13810221f6c7f56a6ce8f541ebacb16eaf1c6a30a9c6399d8c022f4a42f915a2",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-29T01:57:35Z"
+  }
+}
