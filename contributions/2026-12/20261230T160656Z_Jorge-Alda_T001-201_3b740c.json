@@ -1,0 +1,34 @@
+{
+  "id": "20261230T160656Z_Jorge-Alda_T001-201_3b740c",
+  "task_id": "T001-201",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalize T001-201 comparing the dilute-gas Bessel sector sum and fixed-flux sectors in LeanHEP/Topics/StrongCP/Extensions/T001_201.lean (Ai:2024cnp #EQ-96, #EQ-97, #CLAIM-125, #CLAIM-127, #CLAIM-128, #CLAIM-130, #ASSUMP-74, #LIMIT-47). Proves closed forms for besselZ, besselM1, and besselM2 for all N_f : ℕ and κ, Ω, θbar : ℝ, and for Ω ≠ 0 proves purely imaginary 2π-periodic besselMeanDensity = 2i(-1)^{N_f}κ sin θbar (vanishing iff κ = 0 ∨ sin θbar = 0), real besselConnectedSecondMomentPerVol = 2(-1)^{N_f}κ cos θbar, and real besselRawSecondMomentPerVol = 2(-1)^{N_f}κ cos θbar - 4κ²Ω sin²θbar (diverging to -∞ as Ω → +∞ when κ ≠ 0 and sin θbar ≠ 0, with sign-change threshold Ω_* = (-1)^{N_f}cos θbar/(2κ sin²θbar) > 0 when κ ≠ 0, sin θbar ≠ 0, and κ(-1)^{N_f}cos θbar > 0, and strict negativity of both second moments for Ω > 0 when κ(-1)^{N_f}cos θbar < 0), contrasted with the imaginary-angle (θbar = -iμ, N_f = 0) real-weight Skellam model (skellam_moments_eq). Contrasts these with fixed-flux moments (q : ℝ; fixedConnectedSecondMomentPerVol = 0 for all Ω, fixedRawSecondMomentPerVol = q²/Ω ≥ 0 for Ω > 0, complex mean densities matching iff q = 0 ∧ (κ = 0 ∨ sin θbar = 0) for Ω ≠ 0, and injectivity of fixedMeanDensity _ Ω in q for Ω ≠ 0). For discrete conditional subvolumes at fixed integer total charge q : ℤ, proves (N_f, θbar) phase cancellation in subvolWeight_phase_cancel, and for κ, Ω₁, Ω₂ > 0 proves strict positivity and normalization of subvolProb, exact subvolMean = (Ω₁/(Ω₁+Ω₂))q, strictly positive subvolVariancePerVol = 2κ(Ω₂/(Ω₁+Ω₂))((I_{q-1}(2κ(Ω₁+Ω₂))+I_{q+1}(2κ(Ω₁+Ω₂)))/(2 I_q(2κ(Ω₁+Ω₂)))) (plus q = 0 specialization), and the exact full-volume (Ω₂ → 0⁺ with Ω₁ = Ω - Ω₂ at fixed κ, Ω > 0), infinite-bath (Ω₂ → +∞ at fixed κ, Ω₁ > 0), and fixed-ratio (Ω₁ = fΩ, Ω₂ = (1-f)Ω, f ∈ (0,1), Ω → +∞ at fixed κ > 0) limits. Continuum 4D Yang-Mills and three-form EFT boundary-field derivations remain outside Lean; sorry-free and axiom-clean.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_201.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 31,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1082,
+  "created_at": "2026-12-30T16:06:56Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "2d156cdcd43d48d549855636437bdf09ebc6ec86f80ad09d0eda9aa605fbea78",
+    "report_sha256": "462fb994fafea2445fb9954883e2ee8adfb177e45121e6fe894b1c33a4ec096d",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-30T16:05:15Z"
+  }
+}
