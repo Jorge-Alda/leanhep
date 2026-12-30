@@ -1,0 +1,29 @@
+review_task_id: R002-04
+reviewed_task_id: T002-04
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "Purely conditional pointwise projection lemmas with no existence proofs and no continuum/asymptotic limits: (Thm_1) for arbitrary S : Scheme, N F : ℕ, R : Side, A : Run S N R F, assuming hstart : A.density N = A.regulator.density, proves A.regulator.Z = joint (A.density N) by unfolding Z to joint (A.regulator.density * 1) and applying mul_one; (Thm_2) assuming hA : A.Actual, extracts 0 < joint (A.density N) directly from the unproved structure field hA.normal (m := N) le_rfl (not proved from dynamics/integrals), rewrites via Thm_1 hA.start and Complex.pos_iff to obtain 0 < A.regulator.Z.re ∧ A.regulator.Z.im = 0, and invokes external UpstreamThm_1 A.regulator hre to obtain A.regulator.average 1 = 1; (Thm_3) for C : Sequence, βRef ε : ℝ, assuming h : C.Path βRef ε, applies Thm_1 and Thm_2 to h.normalized i : (C.A i).Actual for each individual finite index i : ℕ to conclude (C.A i).regulator.Z = joint ((C.A i).density (C.N i)) ∧ 0 < (C.A i).regulator.Z.re ∧ (C.A i).regulator.Z.im = 0 ∧ (C.A i).regulator.average 1 = 1. Scope/degenerate flags: vacuous if A.Actual or C.Path βRef ε is uninhabited; βRef and ε are unused except as type indices of C.Path; no limit i → ∞ or uniform lower bound on Z.re; hA.normal is only evaluated at m := N (ignoring m < N); average is evaluated only at 1; Regulator.raw is listed in provenance only via definitional unfolding of Z."
+stage1_sha256: 147930b29864c70e0b3886c26450887c91af3183cc6a8989b3cc1f6a434dc55e
+stage1_locked_at: "2026-12-30T08:27:18Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-30T08:27:23Z"
+edge_cases_tested: "Checked concrete six-flavor N = 0 non-vacuity of YM.Massive.Run.Actual: zeroStepRun_actual proves all seven Run.Actual fields for arbitrary S : YM.Massive.Scheme, R : YM.Lattice.Side, and strictly positive β₀, m₀ : ℝ (0 < β₀, 0 < m₀), and actual_sixFlavor_witness instantiates this at R = 2, β₀ = 1, m₀ = 1 for arbitrary S : YM.Massive.Scheme, yielding A.regulator.Z = joint (A.density 0), 0 < A.regulator.Z.re, A.regulator.Z.im = 0, A.regulator.average 1 = 1, and A.regulator.average (1 + 1) = 2; checked failure of hstart : A.density N = A.regulator.density via mismatchedZeroStepRun (terminal_density_mismatch_witness: joint (A.density 0) = 0 while 0 < A.regulator.Z.re, so A.regulator.Z ≠ joint (A.density 0) and ¬ A.Actual); verified division-by-zero safety of Regulator.average (0 < Z.re guarantees Z ≠ 0 before applying T002_02.average_one_of_re_pos); and verified exact agreement between Stage-1 blind back-translation, T002_04.lean docstrings, and the public contribution summary (purely conditional on C.Path βRef ε and pointwise at each index i : ℕ)."
+summary: "Certified T002-04 (LeanHEP.Topics.ContinuumQCD.Extensions.T002_04). All theorems (partition_eq_terminal_joint, actual_terminal_normalization, path_terminal_normalization) are sorry-free, axiom-clean, and faithfully scoped: partition_eq_terminal_joint proves A.regulator.Z = joint (A.density N) conditionally on hstart : A.density N = A.regulator.density; actual_terminal_normalization proves 0 < A.regulator.Z.re ∧ A.regulator.Z.im = 0 (from Run.Actual.normal at m = N) and A.regulator.average 1 = 1 (via T002_02.average_one_of_re_pos) conditionally on hA : A.Actual; and path_terminal_normalization combines all four conjuncts pointwise at each index i : ℕ for (C.A i) at level (C.N i) conditionally on h : C.Path βRef ε (without overclaiming existence of C.Path or an i → ∞ continuum limit). Audit witness R002_04.lean proves non-vacuity of Run.Actual for every S : YM.Massive.Scheme via a concrete six-flavor N = 0 run (zeroStepRun_actual, actual_sixFlavor_witness), confirms non-redundancy of hstart via a zero-density mismatch witness where A.regulator.Z ≠ joint (A.density 0) and ¬ A.Actual (terminal_density_mismatch_witness), and verifies index-wise path consequences including (C.A i).regulator.Z ≠ 0 and (C.A i).regulator.average (1 + 1) = 2 (path_index_consequence_check), with signed LeanProvenance verified via checkSource."
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_04.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_04.commonSixFlavor_Z_re_pos
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_04.zeroStepRun_actual
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_04.actual_sixFlavor_witness
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_04.terminal_density_mismatch_witness
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_04.path_index_consequence_check
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-30T08:47:32Z"
