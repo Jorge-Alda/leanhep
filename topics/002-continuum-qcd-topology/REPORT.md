@@ -2,7 +2,7 @@
 
 - **Topic ID:** `002-continuum-qcd-topology`
 - **Status:** `active`
-- **Last Generated:** `2026-12-30T07:26:56Z`
+- **Last Generated:** `2026-12-30T08:06:34Z`
 
 Under which conditions does the vacuum angle affect local observables in massive QCD, and how does the answer depend on the continuum and thermodynamic limits?
 
@@ -18,7 +18,7 @@ Under which conditions does the vacuum angle affect local observables in massive
 | Partially Proved Claims | 0 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 0 |
-| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `7 / 2 / 6 / 0 / 6` |
+| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `7 / 2 / 7 / 0 / 6` |
 
 ## 2. Locked Literature Sources
 
@@ -41,6 +41,7 @@ _No equations, assumptions, or validity limits recorded yet._
 | [`R002-07`](tasks/R002-07.yaml) | `review` | `micro` | ⚪ Open | [`R002-07.yaml`](reviews/R002-07.yaml), [`R002_07.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_07.lean) | — |
 | [`R002-08`](tasks/R002-08.yaml) | `review` | `micro` | ⚪ Open | [`R002-08.yaml`](reviews/R002-08.yaml), [`R002_08.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_08.lean) | — |
 | [`R002-09`](tasks/R002-09.yaml) | `review` | `micro` | ⚪ Open | [`R002-09.yaml`](reviews/R002-09.yaml), [`R002_09.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_09.lean) | — |
+| [`R002-10`](tasks/R002-10.yaml) | `review` | `micro` | ⚪ Open | [`R002-10.yaml`](reviews/R002-10.yaml), [`R002_10.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_10.lean) | — |
 | [`T002-01`](tasks/T002-01.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T002_01.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_01.lean) | — |
 | [`T002-02`](tasks/T002-02.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T002_02.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_02.lean) | — |
 | [`T002-03`](tasks/T002-03.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T002_03.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_03.lean) | — |
@@ -50,7 +51,7 @@ _No equations, assumptions, or validity limits recorded yet._
 | [`T002-07`](tasks/T002-07.yaml) | `extension` | `deep` | 🔍 Pending Adversarial Audit | [`T002_07.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_07.lean) | — |
 | [`T002-08`](tasks/T002-08.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T002_08.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_08.lean) | — |
 | [`T002-09`](tasks/T002-09.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T002_09.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_09.lean) | — |
-| [`T002-10`](tasks/T002-10.yaml) | `extension` | `deep` | ⚪ Open | [`T002_10.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_10.lean) | — |
+| [`T002-10`](tasks/T002-10.yaml) | `extension` | `deep` | 🔍 Pending Adversarial Audit | [`T002_10.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_10.lean) | — |
 | [`T002-11`](tasks/T002-11.yaml) | `extension` | `deep` | 🔒 Blocked (waits for `T002-10`) | [`T002_11.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_11.lean) | — |
 | [`T002-12`](tasks/T002-12.yaml) | `extension` | `deep` | 🔒 Blocked (waits for `T002-10`, `T002-11`) | [`T002_12.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_12.lean) | — |
 
@@ -70,6 +71,7 @@ _No paper-level anomalies proposed yet. Run `./leanhep-cli audit lint --topic 00
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-30T07:48:38Z` | `T002-10` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | Characterize the local nonvanishing domain near t = 0 for complex charge tilts of finite massive QCD regulators in T002_10.lean. For arbitrary R : YM.Massive.Regulator n F and continuous real charge Q : C(YM.QCD.Lat.Grid n, ℝ) (without topological quantization or volume-independent radius assumptions), defines tiltInsertion, tiltedZ, tiltedUnitAverage, nonvanishingDomain, chargeMomentAbs, totalAbsWeight, tiltedFunctional, and rawTiltedFunctional; proves global Lipschitz bounds (norm_tiltedZ_sub_le, norm_tiltedUnitAverage_sub_le), continuity, and openness of nonvanishingDomain (isOpen_nonvanishingDomain). Proves nonvanishing_near_zero_iff and tilted_nonvanishing_domain_characterization: nonvanishingDomain R Q contains an open interval (-δ, δ) (δ > 0) (equivalently nonvanishingDomain R Q ∈ 𝓝 0 or 0 ∈ nonvanishingDomain R Q) iff R.Z ≠ 0 iff R.average 1 = 1 (via T002-02) iff R.Z.re ≠ 0. When R.Z = 0, proves tiltedUnitAverage R Q t = 0, nonvanishingDomain R Q = ∅, and tiltedFunctional R Q t = 0 for all t : ℝ (under Lean's total inverse 0⁻¹ = 0). When R.Z ≠ 0, proves 1 - ‖R.Z‖⁻¹ * chargeMomentAbs R Q * \|t\| ≤ (tiltedUnitAverage R Q t).re ≤ ‖tiltedUnitAverage R Q t‖, global constancy tiltedUnitAverage R Q t = 1 if chargeMomentAbs R Q = 0, explicit nonvanishing radii \|t\| < ‖R.Z‖ / chargeMomentAbs R Q (when 0 < chargeMomentAbs R Q), branch-free δ = ‖R.Z‖ / (chargeMomentAbs R Q + 1) > 0, coarse radius ‖R.Z‖ / (Qmax * totalAbsWeight R) (when 0 < Qmax and ∀ U, \|Q U\| ≤ Qmax), and cosine radius \|t\| < π / (2 * Qmax) under ∀ U, 0 ≤ R.gaugeRate U, 0 < R.Z.re, 0 < Qmax, and ∀ U, \|Q U\| ≤ Qmax; proves tiltedUnitAverage R Q t ≠ 0 ↔ R.Z ≠ 0 ∧ tiltedZ R Q t ≠ 0, tiltedFunctional R Q t 1 = 1 ↔ tiltedUnitAverage R Q t ≠ 0, and tiltedFunctional R Q t = rawTiltedFunctional R Q t for all t : ℝ when R.Z ≠ 0. Adds three abstract compact-measure-space countermodels (abstract_positive_weight_zeros_and_shrinking_radius, abstract_signed_weight_arbitrarily_small_zero, abstract_zero_partition_nonzero_tiltedZ) showing real zeros at π / (2 * α) (α > 0) and shrinking zero locations π / (2 * m) (m : ℕ, 0 < m; no m-independent neighborhood of 0) under positive weights, arbitrarily small zeros t₀ ∈ (0, π / 2) under sign-changing weights on Fin 3 with \|Q\| ≤ 1 and 0 < c.re (c := Z 0 ≠ 0), and Z 0 = 0 collapse ((Z 0)⁻¹ * Z t = 0) despite Z (π / 2) = Complex.I ≠ 0. Sorry-free with signed LeanProvenance (t002_10_provenance) verified via checkSource on 16 pinned declarations. |
 | `2026-12-30T07:20:10Z` | `T002-04` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | Assuming C.Path βRef ε, at every index i the finite regulator partition function equals the joint integral of the run density at level C.N i. Its real part is strictly positive and its imaginary part vanishes, so the normalized average maps the unit insertion to one. The proof uses the terminal density identity and the normal field of Run.Actual at that level, followed by the finite-regulator criterion of T002-02. |
 | `2026-12-30T07:11:49Z` | `R002-05` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review CERTIFIED on T002-05] Certified T002-05 for fixed arity, labels and averaging data. At a separated limit, compact-uniform scaling controls the error at the moving positions. Euclidean smoothness then identifies the evaluation limit on the quotient labels. At a collision the result gives eventual escape from each fixed compact subset of separated configurations. The audit exhibits a separated pair with a common compact ball and arbitrarily delayed entry, and an abstract scalar evaluation on a path starting at the boundary with nonzero finite-index error and limit one. |
 | `2026-12-30T05:10:10Z` | `R002-01` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review CERTIFIED on T002-01] Certified T002-01. Assuming YM.Massive.Goal, each finite set of positive tolerances admits a shared coupling threshold, and the ten witnesses may depend on both coupling and tolerance. The counterexamples to uniformity concern abstract predicates. The audit proves that the product predicate admits a shared threshold on a real set exactly when that set has a strictly positive lower bound. On [1,2] the product predicate admits a shared threshold while the shifted predicate fails to admit one. TheoryAt is impossible at nonpositive coupling for every real tolerance. |
