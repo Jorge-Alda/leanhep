@@ -13,6 +13,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: read
 
 concurrency:
   group: harvest-and-scoreboard
@@ -37,14 +38,24 @@ jobs:
 
       - name: Select affected topics and their Lake packages
         env:
-          BASE: ${{ github.event.before }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT: ${{ github.event_name }}
         run: |
+          # Diff from the last successful run, not the last push: GitHub drops a pending run
+          # when a newer one queues, and failed runs leave work behind. Empty means all topics.
+          BASE=""
+          if [[ "$EVENT" == push ]]; then
+            BASE=$(gh run list --workflow update-scoreboard.yml --branch main --status success \
+              --limit 1 --json headSha --jq '.[0].headSha // ""') || BASE=""
+            git cat-file -e "$BASE^{commit}" 2>/dev/null || BASE=""
+          fi
+          export BASE
           PYTHONPATH=tools python3 - <<'PY' > "$RUNNER_TEMP/harvest-plan"
           import os
           from leanhep.tasks import effective_task_status, iter_all_tasks
           from leanhep.workspaces import ci_matrix
 
-          for row in ci_matrix(os.environ.get("BASE"))["include"]:
+          for row in ci_matrix(os.environ.get("BASE"), dependents=True)["include"]:
               need_lean = any(
                   spec.get("status") == "decomposed" or (
                       spec.get("track") in ("proof", "extension")
@@ -74,7 +85,9 @@ jobs:
 
       - name: Regenerate Topic Reports and SCOREBOARD.md
         run: |
-          ./leanhep-cli report
+          while read -r topic _ _; do
+            ./leanhep-cli report --topic "$topic"
+          done < "$RUNNER_TEMP/harvest-plan"
           ./leanhep-cli scoreboard
 
       - name: Commit spawned tasks, updated Scoreboard, and Reports if changed
