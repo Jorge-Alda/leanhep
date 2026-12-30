@@ -1,0 +1,13 @@
+id: T001-205
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Determine the three-flavour axial-phase allocation, reduced-mass coefficient, and Dashen pi-phase transition (Ai:2024cnp#CLAIM-150, #EQ-105, #EQ-106)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-200
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_205.lean
+instructions: "Extending T001-200 from two to three light flavours (Ai:2024cnp, cpconservation.tex L1164-1199, CLAIM-150, EQ-105, EQ-106) with positive quark masses m_u, m_d, m_s > 0 and phase sum alpha_u + alpha_d + alpha_s = alpha_bar: determine the unique linearized allocation eliminating neutral meson mixing m_u * alpha_u = m_d * alpha_d = m_s * alpha_s and prove that the resulting isoscalar coefficient equals the three-flavour harmonic reduced mass (m_u^(-1) + m_d^(-1) + m_s^(-1))^(-1) * alpha_bar (CLAIM-150). Separately, analyze the exact nonlinear vacuum potential V(alpha_u, alpha_d, alpha_s) = -(m_u cos alpha_u + m_d cos alpha_d + m_s cos alpha_s) subject to alpha_u + alpha_d + alpha_s = pi (Dashen's point), determining the exact mass inequality separating a unique CP-conserving minimum from a pair of degenerate CP-violating minima. Keep continuum PCAC operator derivations separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

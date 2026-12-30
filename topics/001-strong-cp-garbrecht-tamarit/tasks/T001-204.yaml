@@ -1,0 +1,13 @@
+id: T001-204
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Evaluate the sharp-window massive-correlator susceptibility and compare its large-radius decay against T001-199's Gaussian window (Ai:2024cnp#EQ-98, #EQ-99, #CLAIM-132..#CLAIM-135)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-199
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_204.lean
+instructions: "Extending T001-199 (which evaluated the smooth 4D Gaussian window exp(-r^2/R^2) for the massive correlator chi_0 * p^2 / (p^2 + m_K^2) in Ai:2024cnp, cpconservation.tex L1106-1135, EQ-98, EQ-99, CLAIM-132..CLAIM-135), evaluate the exact susceptibility on a sharp spatial window [-R, R] in 1D (writing p^2 / (p^2 + m_K^2) = 1 - m_K^2 / (p^2 + m_K^2) so the window integral equals chi_0 * (1 - (m_K / 2) * integral_{-R}^R exp(-m_K * |x|) dx) = chi_0 * exp(-m_K * R), and verifying the equivalent Fourier integral via the sinc kernel sin(p * R) / (pi * p)). Determine its exact limits as R * m_K -> 0^+ and R * m_K -> +infinity, and directly contrast its exponential large-radius decay exp(-m_K * R) against T001-199's algebraic 2 / z = 8 / (R^2 * m_K^2) Gaussian-window tail. Keep 4D QCD renormalization separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
