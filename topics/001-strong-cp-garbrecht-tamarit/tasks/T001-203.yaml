@@ -4,10 +4,12 @@ title: "Evaluate the N-site zero-flux Gaussian three-form correlator and subvolu
 track: extension
 budget_tier: standard
 estimated_tokens: 15k-30k
-status: pending_review
+status: needs_fix
 github_issue: 1084
 depends_on:
   - T001-198
 target_files:
   - LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
 instructions: "Extending T001-198's single-edge zero-flux Gaussian three-form model (cpconservation.tex L1039-1080, EQ-88..EQ-94, CLAIM-121..CLAIM-130; reviewed in R001-198) to an N-site chain (N >= 2) with exact zero total flux sum_{i=1}^N q_i = 0 and positive regulator eps > 0, compute the exact eps -> 0^+ limit of the site-to-site correlator <q_i q_j>, the subvolume susceptibility on a window of M sites (1 <= M <= N), and the large-N limit at fixed M versus fixed ratio M / N (comparing local finite-window susceptibility against the vanishing full-volume susceptibility at M = N). Keep continuum 4D three-form path integrals separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
+fix_tasks:
+  - F001-203

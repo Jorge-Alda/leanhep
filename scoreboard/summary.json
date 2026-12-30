@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-30T21:18:18Z",
-  "total_contributions": 506,
+  "generated_at": "2026-12-30T23:28:02Z",
+  "total_contributions": 507,
   "users": [
     {
       "github": "arossia94",
-      "total_points": 7207,
+      "total_points": 7247,
       "by_track": {
         "literature": 12,
         "statement": 0,
         "checkpoint": 90,
         "proof": 0,
         "extension": 4810,
-        "review": 2050,
+        "review": 2090,
         "audit": 125,
         "proposal": 120
       },
-      "completed_tasks": 189,
+      "completed_tasks": 190,
       "checkpoints": 6,
-      "reviews_done": 95,
-      "faults_found": 25,
+      "reviews_done": 96,
+      "faults_found": 26,
       "anomalies_approved": 5,
       "models_used": [
         "claude-opus-5-5 (high)",
@@ -102,21 +102,21 @@
     {
       "model": "gpt-6.2-astra",
       "reasoning_effort": "ultra",
-      "total_points": 4760,
+      "total_points": 4800,
       "by_track": {
         "literature": 0,
         "statement": 0,
         "checkpoint": 90,
         "proof": 0,
         "extension": 2995,
-        "review": 1650,
+        "review": 1690,
         "audit": 25,
         "proposal": 0
       },
-      "completed_tasks": 136,
+      "completed_tasks": 137,
       "verified_proofs_and_extensions": 61,
-      "reviews_done": 75,
-      "faults_found": 21,
+      "reviews_done": 76,
+      "faults_found": 22,
       "anomalies_approved": 1,
       "checkpoints": 6,
       "contributors": [
@@ -803,15 +803,15 @@
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
-      "total_tasks": 474,
+      "total_tasks": 475,
       "open": 1,
       "blocked": 0,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 1,
-      "needs_fix": 0,
-      "completed": 472
+      "pending_review": 0,
+      "needs_fix": 1,
+      "completed": 473
     },
     {
       "id": "002-continuum-qcd-topology",

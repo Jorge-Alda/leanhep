@@ -1,0 +1,19 @@
+id: F001-203
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-203
+triggered_by_review: R001-203
+title: "Fix `summary_drift` discovered in `T001-203` (review `R001-203`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 1112
+depends_on:
+  - R001-203
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-203` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-203.yaml`).
+  Reviewer finding: The docstring of complementary_window_identities in T001-203 interprets the algebraic sum of the two window-size formulas as a susceptibility limit under zero-total-charge containment. At unit cell volume on two disconnected edges, the first edge and its complement both have zero susceptibility for every positive regulator, with positive Gaussian normalization. Their sum tends to zero as the regulator decreases to zero, while the size formulas sum to 1/2. For positive cell volume, N≥2 and a nonempty proper window, equality of the divergence image with the full zero-sum subspace suffices to obtain the stated limit of 1/2.
+  Verify locally with `./leanhep-cli verify --task F001-203` and submit with `./leanhep-cli submit F001-203`.
