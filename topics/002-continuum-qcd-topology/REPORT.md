@@ -2,7 +2,7 @@
 
 - **Topic ID:** `002-continuum-qcd-topology`
 - **Status:** `active`
-- **Last Generated:** `2026-12-30T07:11:22Z`
+- **Last Generated:** `2026-12-30T07:18:25Z`
 
 Under which conditions does the vacuum angle affect local observables in massive QCD, and how does the answer depend on the continuum and thermodynamic limits?
 
@@ -18,7 +18,7 @@ Under which conditions does the vacuum angle affect local observables in massive
 | Partially Proved Claims | 0 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 0 |
-| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `8 / 2 / 6 / 0 / 4` |
+| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `7 / 2 / 5 / 0 / 6` |
 
 ## 2. Locked Literature Sources
 
@@ -35,7 +35,7 @@ _No equations, assumptions, or validity limits recorded yet._
 | [`R002-01`](tasks/R002-01.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R002-01.yaml`](reviews/R002-01.yaml), [`R002_01.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_01.lean) | — |
 | [`R002-02`](tasks/R002-02.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R002-02.yaml`](reviews/R002-02.yaml), [`R002_02.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_02.lean) | — |
 | [`R002-03`](tasks/R002-03.yaml) | `review` | `micro` | ⚪ Open | [`R002-03.yaml`](reviews/R002-03.yaml), [`R002_03.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_03.lean) | — |
-| [`R002-05`](tasks/R002-05.yaml) | `review` | `micro` | ⚪ Open | [`R002-05.yaml`](reviews/R002-05.yaml), [`R002_05.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_05.lean) | — |
+| [`R002-05`](tasks/R002-05.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R002-05.yaml`](reviews/R002-05.yaml), [`R002_05.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_05.lean) | — |
 | [`R002-06`](tasks/R002-06.yaml) | `review` | `micro` | ⚪ Open | [`R002-06.yaml`](reviews/R002-06.yaml), [`R002_06.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_06.lean) | — |
 | [`R002-07`](tasks/R002-07.yaml) | `review` | `micro` | ⚪ Open | [`R002-07.yaml`](reviews/R002-07.yaml), [`R002_07.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_07.lean) | — |
 | [`R002-08`](tasks/R002-08.yaml) | `review` | `micro` | ⚪ Open | [`R002-08.yaml`](reviews/R002-08.yaml), [`R002_08.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_08.lean) | — |
@@ -44,7 +44,7 @@ _No equations, assumptions, or validity limits recorded yet._
 | [`T002-02`](tasks/T002-02.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T002_02.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_02.lean) | — |
 | [`T002-03`](tasks/T002-03.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T002_03.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_03.lean) | — |
 | [`T002-04`](tasks/T002-04.yaml) | `extension` | `standard` | ⚪ Open | [`T002_04.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_04.lean) | — |
-| [`T002-05`](tasks/T002-05.yaml) | `extension` | `deep` | 🔍 Pending Adversarial Audit | [`T002_05.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_05.lean) | — |
+| [`T002-05`](tasks/T002-05.yaml) | `extension` | `deep` | ✅ Audited & Completed | [`T002_05.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_05.lean) | — |
 | [`T002-06`](tasks/T002-06.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T002_06.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_06.lean) | — |
 | [`T002-07`](tasks/T002-07.yaml) | `extension` | `deep` | 🔍 Pending Adversarial Audit | [`T002_07.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_07.lean) | — |
 | [`T002-08`](tasks/T002-08.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T002_08.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_08.lean) | — |
@@ -57,6 +57,7 @@ _No equations, assumptions, or validity limits recorded yet._
 
 | Review ID | Target Task | Verdict | Witness / Counterexample | Reviewer (`Model`, `Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`R002-05`](reviews/R002-05.yaml) | `T002-05` | ✅ Certified | [`R002_05.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_05.lean) | @arossia94 (`gpt-6.2-astra`, `ultra`) | Certified T002-05 for fixed arity, labels and averaging data. At a separated limit, compact-uniform scaling controls the error at the moving positions. Euclidean smoothness then identifies the evaluation limit on the quotient labels. At a collision the result gives eventual escape from each fixed compact subset of separated configurations. The audit exhibits a separated pair with a common compact ball and arbitrarily delayed entry, and an abstract scalar evaluation on a path starting at the boundary with nonzero finite-index error and limit one. |
 | [`R002-02`](reviews/R002-02.yaml) | `T002-02` | ✅ Certified | [`R002_02.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_02.lean) | @arossia94 (`gpt-6.2-astra`, `ultra`) | Certified T002-02 for a fixed finite regulator. The average preserves the unit exactly when the real partition function is nonzero. A zero partition function makes the average vanish on every insertion under the total inverse. The audit proves positivity for zero flavors at any real coupling and exhibits a side-two regulator at unit coupling whose average takes 1 to 1 and 1 + 1 to 2. |
 | [`R002-01`](reviews/R002-01.yaml) | `T002-01` | ✅ Certified | [`R002_01.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_01.lean) | @arossia94 (`gpt-6.2-astra`, `ultra`) | Certified T002-01. Assuming YM.Massive.Goal, each finite set of positive tolerances admits a shared coupling threshold, and the ten witnesses may depend on both coupling and tolerance. The counterexamples to uniformity concern abstract predicates. The audit proves that the product predicate admits a shared threshold on a real set exactly when that set has a strictly positive lower bound. On [1,2] the product predicate admits a shared threshold while the shifted predicate fails to admit one. TheoryAt is impossible at nonpositive coupling for every real tolerance. |
 
@@ -68,6 +69,7 @@ _No paper-level anomalies proposed yet. Run `./leanhep-cli audit lint --topic 00
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-30T07:11:49Z` | `R002-05` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review CERTIFIED on T002-05] Certified T002-05 for fixed arity, labels and averaging data. At a separated limit, compact-uniform scaling controls the error at the moving positions. Euclidean smoothness then identifies the evaluation limit on the quotient labels. At a collision the result gives eventual escape from each fixed compact subset of separated configurations. The audit exhibits a separated pair with a common compact ball and arbitrarily delayed entry, and an abstract scalar evaluation on a path starting at the boundary with nonzero finite-index error and limit one. |
 | `2026-12-30T05:10:10Z` | `R002-01` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review CERTIFIED on T002-01] Certified T002-01. Assuming YM.Massive.Goal, each finite set of positive tolerances admits a shared coupling threshold, and the ten witnesses may depend on both coupling and tolerance. The counterexamples to uniformity concern abstract predicates. The audit proves that the product predicate admits a shared threshold on a real set exactly when that set has a strictly positive lower bound. On [1,2] the product predicate admits a shared threshold while the shifted predicate fails to admit one. TheoryAt is impossible at nonpositive coupling for every real tolerance. |
 | `2026-12-30T03:10:59Z` | `R002-02` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review CERTIFIED on T002-02] Certified T002-02 for a fixed finite regulator. The average preserves the unit exactly when the real partition function is nonzero. A zero partition function makes the average vanish on every insertion under the total inverse. The audit proves positivity for zero flavors at any real coupling and exhibits a side-two regulator at unit coupling whose average takes 1 to 1 and 1 + 1 to 2. |
 | `2026-12-30T01:07:53Z` | `T002-09` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | For finite positive Borel measures on Euclidean four-space with a fixed restriction off the origin, the attainable total masses form the closed ray starting at the mass of that restriction. The difference of any two totals equals the difference of their masses at zero. For two positions, separation is equivalent to nonzero relative displacement. Applying the measure result to a kernel requires a relative-coordinate measure representation. |
