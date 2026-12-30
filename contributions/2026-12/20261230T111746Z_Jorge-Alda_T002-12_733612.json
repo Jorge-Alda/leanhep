@@ -1,0 +1,34 @@
+{
+  "id": "20261230T111746Z_Jorge-Alda_T002-12_733612",
+  "task_id": "T002-12",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Completed sorry-free formalization of finite vacuum-energy curvature at zero in terms of charge moments in LeanHEP.Topics.ContinuumQCD.Extensions.T002_12 (building on T002_10, T002_11, and YM.Massive.Finite.Core, with 17 pinned YM.* provenance references verified via checkSource). Extending T002_11.hasDerivAt_phase_integral to arbitrary t₀ : ℝ (hasDerivAt_phase_integral_at), proves hasDerivAt_tiltedUnitAverage on all of ℝ and expresses firstMoment R Q and secondMoment R Q as R.Z⁻¹-normalized real integrals against R.gaugeRate (with real R.Z, so both have zero imaginary part unconditionally). Defining the principal-branch density vacuumEnergyDensity R Q V t := -(Complex.log (tiltedUnitAverage R Q t) / (V : ℂ)), proves that under hZ : R.Z ≠ 0, tiltedUnitAverage R Q t has positive real part and lies in Complex.slitPlane on the explicit open radius |t| < ‖R.Z‖ / (chargeMomentAbs R Q + 1) (with vacuumEnergyDensity R Q V 0 = 0 and -(Real.pi) < (Complex.log (tiltedUnitAverage R Q t)).im < Real.pi). Under hZ : R.Z ≠ 0 and fixed positive volume hV : 0 < V, proves HasDerivAt (vacuumEnergyDensity R Q V) (-(Complex.I * firstMoment R Q / (V : ℂ))) 0 (hasDerivAt_vacuumEnergyDensity_zero), HasDerivAt (deriv (vacuumEnergyDensity R Q V)) ((secondMoment R Q - firstMoment R Q ^ 2) / (V : ℂ)) 0 (hasDerivAt_deriv_vacuumEnergyDensity_zero), and iteratedDeriv 2 (vacuumEnergyDensity R Q V) 0 = (secondMoment R Q - firstMoment R Q ^ 2) / (V : ℂ) (iteratedDeriv_two_vacuumEnergyDensity_zero). Under the additional hypothesis firstMoment R Q = 0, proves zero first derivative and curvature secondMoment R Q / (V : ℂ) (vacuumEnergyDensity_curvature_of_firstMoment_eq_zero), and proves that for any V ≠ 0 the corresponding moment-formula simplifications -(Complex.I * firstMoment R Q / (V : ℂ)) = 0 and (secondMoment R Q - firstMoment R Q ^ 2) / (V : ℂ) = secondMoment R Q / (V : ℂ) each hold iff firstMoment R Q = 0 (firstDeriv_eq_zero_iff, curvature_eq_secondMoment_div_iff). Proves that under hZ : R.Z ≠ 0, any logarithm branch L continuous at 0 with Complex.exp (L t) = tiltedUnitAverage R Q t near 0 differs from Complex.log ∘ tiltedUnitAverage R Q near 0 by a constant integer multiple of 2 * Real.pi * Complex.I (exists_int_branch_shift) and under hV : 0 < V gives the exact same first derivative and curvature at 0 (branch_vacuumEnergyDensity_derivatives_zero), while recording degenerate totalized collapse at R.Z = 0 and V = 0 separately. Keeps continuum limits and sign assertions separate: proves the curvature formula always has zero imaginary part (curvature_im_eq_zero) and for R.Z ≠ 0, V ≠ 0 has real part (V * R.Z.re)⁻¹ * ∫ U, (Q U - (firstMoment R Q).re) ^ 2 * R.gaugeRate U ∂prior su n (curvature_re_eq_variance_integral); proves non-negativity (curvature_re_nonneg_of_nonneg_gaugeRate) and exact vanishing criterion (curvature_eq_zero_iff_of_nonneg_gaugeRate) only under the separate hypotheses ∀ U, 0 ≤ R.gaugeRate U, 0 < R.Z.re, and 0 < V; and gives abstract Fin 3 countermodels with c = 1, m₁ = 0, and global slit-plane membership showing strictly negative real curvature (-2 / V) for sign-changing real weights and non-real curvature (2 * Complex.I / V) for complex weights for every 0 < V.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_12.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 31,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": null,
+  "created_at": "2026-12-30T11:17:46Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "31748f78b17b22fa14e0c0c2880ba545cbaf016922c7bcc1f4d93065afbdae22",
+    "report_sha256": "5ca0f81615dfcaac6f33d9bdc9aed88ed5ae7af964162a5a434bae0429292c36",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-30T11:13:14Z"
+  }
+}
