@@ -1,0 +1,27 @@
+review_task_id: R001-202
+reviewed_task_id: T001-202
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Write (b,γ,κ,g,h,k) for the six real entries and d=∂vV. The cube integrals on the two explicit families are 2π²u² and 4π²u² for every u,v. For fixed real p,s,α and V differentiable in v, applying D_s to H on exp(isW)f(u) with f∈C² contributes +d f after removing the phase. It vanishes for every f,u,v for Fn_3 exactly when (α−s)γg=0 and d=−(α−s)²γ²hu everywhere; for Fn_2 exactly when sγg=0 and d=−sγ(sγ−ακ)hu everywhere. In [H,D_s]=HD_s−D_sH the multiplication term is −dΨ. Universal commutation on jointly C³ tests requires and suffices that d≡0 and, respectively, α=s or γ=0 or g=h=0, or s=0 or γ=0 or g=h=0. When gγ≠0 and V=V₀(u), the two tests select s=α and s=0 respectively, with only the zero separated profile surviving mismatch. At g=0, hγ≠0, ακ≠0 the second operator preserves every separated profile at s=ακ/γ for V=V₀(u), yet fails to commute on Ψ(u,v)=v at the origin. For g,ω>0 the matched harmonic first family has Hermite–Gaussian modes of energy ω√g(n+½); for Δ=gk−h²>0 additionally, the second has chirped modes of energy √(gω²+Δα²κ²)(n+½), strictly higher at fixed p,ω,n iff ακ≠0. Finite sums solve the constraint and time equation, with phase composition and conserved squared coefficient sum; no completeness or L² norm assertion. Separately on ℂ⁴, P_s is a conjugate orthogonal projector, periodic for γ≠0. Hermitian matrices generate unitary exponentials. With g≠0 the conjugated matrix commutes with P_s iff sin((α−s)γ/2)=0 iff all-time kernel preservation. A component for e₀ has magnitude |g|/Ω |sin Ωt| |sin((α−s)γ/2)| with Ω=√(g²+(ω²/4)²)>0. With g≠0 or h≠0 the block matrix has the analogous equivalences with sin(sγ/2)=0. On either matched locus evolution maps the kernel onto itself; otherwise there is leakage throughout (0,π/Ω), for e₀ in the first case and an existential vector and positive Ω in the second. Parameters are fixed, time and kernel vectors vary. When gγ≠0 the respective strict windows |(α−s)γ|<2π and |sγ|<2π eliminate aliases. No continuum-to-matrix intertwining or limit is supplied. The positive denominator and square-root hypotheses matter."
+stage1_sha256: e3340111f25fb0149315275a6811491e149bef66ab43d150e5804cdbb6ad9db4
+stage1_locked_at: "2026-12-30T21:04:15Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-30T21:04:25Z"
+edge_cases_tested: Checked γ = 1, κ = 1, c₀ = 0, (gᵘᵘ,gᵘᵛ,gᵛᵛ) = (3,0,1), V = 8u². The constant profile has initial constraint zero; its rephased Hamiltonian gives 3α² at (0,1) after applying G₀. In the matrix calculation Ω = 5, so the frequency denominator is nonzero. The distinct values at α = π and 2π test the strict aliasing window. Compared the C³ commutator with preservation on C² profiles; the Hermite–Gaussian evolution is on finite mode sums. Checked the partial EQ-12 and CLAIM-03 statuses and the encoded LIMIT-05 boundary hypothesis against the source.
+summary: Certify T001-202 within the reduced-plane and four-dimensional matrix models. On the sample plane at s = 0 and frequency 4, the rephased matrix evolution preserves the kernel for every time at α = 2π, while the reduced-plane constraint on the Hamiltonian applied to the constant profile equals 12π² at (0,1). At α = π and t = π/10 component 3 of the evolved vector psi0, projected and expressed in the constraint basis, has norm 3/5.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_202.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_202.plane_constraint_on_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_202.full_turn_preserves_matrix_kernel
+  - LeanHEP.Topics.StrongCP.Audits.R001_202.half_turn_leakage
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-30T21:12:57Z"
