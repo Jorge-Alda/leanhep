@@ -2,7 +2,7 @@
 
 - **Topic ID:** `002-continuum-qcd-topology`
 - **Status:** `active`
-- **Last Generated:** `2026-12-30T09:47:26Z`
+- **Last Generated:** `2026-12-30T09:57:24Z`
 
 Under which conditions does the vacuum angle affect local observables in massive QCD, and how does the answer depend on the continuum and thermodynamic limits?
 
@@ -18,7 +18,7 @@ Under which conditions does the vacuum angle affect local observables in massive
 | Partially Proved Claims | 0 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 0 |
-| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `2 / 1 / 1 / 0 / 18` |
+| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `2 / 1 / 2 / 0 / 18` |
 
 ## 2. Locked Literature Sources
 
@@ -42,6 +42,7 @@ _No equations, assumptions, or validity limits recorded yet._
 | [`R002-08`](tasks/R002-08.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R002-08.yaml`](reviews/R002-08.yaml), [`R002_08.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_08.lean) | — |
 | [`R002-09`](tasks/R002-09.yaml) | `review` | `micro` | ⚪ Open | [`R002-09.yaml`](reviews/R002-09.yaml), [`R002_09.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_09.lean) | — |
 | [`R002-10`](tasks/R002-10.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R002-10.yaml`](reviews/R002-10.yaml), [`R002_10.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_10.lean) | — |
+| [`R002-11`](tasks/R002-11.yaml) | `review` | `micro` | ⚪ Open | [`R002-11.yaml`](reviews/R002-11.yaml), [`R002_11.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_11.lean) | — |
 | [`T002-01`](tasks/T002-01.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T002_01.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_01.lean) | — |
 | [`T002-02`](tasks/T002-02.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T002_02.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_02.lean) | — |
 | [`T002-03`](tasks/T002-03.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T002_03.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_03.lean) | — |
@@ -52,7 +53,7 @@ _No equations, assumptions, or validity limits recorded yet._
 | [`T002-08`](tasks/T002-08.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T002_08.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_08.lean) | — |
 | [`T002-09`](tasks/T002-09.yaml) | `extension` | `standard` | 🔍 Pending Adversarial Audit | [`T002_09.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_09.lean) | — |
 | [`T002-10`](tasks/T002-10.yaml) | `extension` | `deep` | ✅ Audited & Completed | [`T002_10.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_10.lean) | — |
-| [`T002-11`](tasks/T002-11.yaml) | `extension` | `deep` | ⚪ Open | [`T002_11.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_11.lean) | — |
+| [`T002-11`](tasks/T002-11.yaml) | `extension` | `deep` | 🔍 Pending Adversarial Audit | [`T002_11.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_11.lean) | — |
 | [`T002-12`](tasks/T002-12.yaml) | `extension` | `deep` | 🔒 Blocked (waits for `T002-11`) | [`T002_12.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_12.lean) | — |
 
 ## 5. Independent Adversarial Reviews
@@ -77,6 +78,7 @@ _No paper-level anomalies proposed yet. Run `./leanhep-cli audit lint --topic 00
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-30T09:33:51Z` | `T002-11` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | At fixed finite regulator R, continuous real charge Q and fixed insertion x, the real derivative at zero of the normalized tilted functional is i times (⟨A x⟩ − ⟨A⟩⟨x⟩) when R.Z ≠ 0, where A(U) = Q(U) • 1 and the brackets denote R.average. The proof differentiates through the regulator integral using the integrable bound \|Q(U)\| ‖scalarDensity R x U‖, with the density to the left of x. When R.Z = 0 the totalized functional is identically zero and its derivative is zero. |
 | `2026-12-30T09:24:57Z` | `R002-08` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | [Review CERTIFIED on T002-08] Certified T002-08 (LeanHEP.Topics.ContinuumQCD.AxialCoefficients). All four theorems (pseudo_coeff_iff, renP_ne_zero, renP_coeff_iff, mass_sum_on_pseudo_iff) are sorry-free, axiom-clean, and faithfully scoped to distinct flavor indices i ≠ j (leaving the diagonal i = j separate): conditionally on h : s.PCAC F A and hij : i ≠ j, pseudo_coeff_iff proves Signals.divergence F (A.axial F i j) = c • A.pseudo F i j ↔ c = (s.axial i j : ℂ) and mass_sum_on_pseudo_iff proves Signals.divergence F (A.axial F i j) = ((s.bMass i + s.bMass j : ℝ) : ℂ) • A.pseudo F i j ↔ s.bMass i + s.bMass j = s.axial i j; adding m : s.Masses, renP_ne_zero proves s.renP F A i j ≠ 0 and renP_coeff_iff proves Signals.divergence F (A.axial F i j) = c • s.renP F A i j ↔ c = ((s.bMass i + s.bMass j : ℝ) : ℂ). Audit witness R002_08.lean constructs a concrete witnessSignals satisfying all six fields of YM.Massive.Signals.Masses with mismatched off-diagonal pair (0, 1) (axial 0 1 = 4 ≠ 3 = bMass 0 + bMass 1), matched off-diagonal pair (4, 5) (axial 4 5 = 11 = bMass 4 + bMass 5), and diagonal axial 0 0 = 0 (witnessSignals_masses, witnessSignals_off_diagonal_dichotomy), and proves unconditionally on (F, A, i, j) (without Signals.Masses or a Signals.PCAC witness) that renP = 0 occurs via either zero numerator (zero_axial_renP_collapse: bMass ≡ 1, axial ≡ 0 yields renP = 0 and 0 = c • renP for every c : ℂ) or zero denominator 1 / 0 = 0, which also blocks Signals.PCAC (zero_mass_sum_renP_collapse_and_pcac_obstruction: bMass ≡ 0, axial ≡ 1), with signed LeanProvenance verified via checkSource. |
 | `2026-12-30T09:21:32Z` | `R002-10` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review CERTIFIED on T002-10] For a fixed finite regulator, the normalized tilt has a zero-free neighborhood of zero exactly when R.Z ≠ 0. At side two with unit gauge coupling, zero flavors and constant unit charge, the normalized phase is exp(it) for every real t. It equals −1 at π, where the tilted functional still sends the unit to one. |
 | `2026-12-30T09:21:19Z` | `R002-07` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review CERTIFIED on T002-07] Certified the variance criterion at fixed separated x and fixed field slots under Vacua.Decomposes. Two distinct component values force the second moment to exceed the squared ensemble norm. In the symmetric two-point probability model, values c − d and c + d have mean c and variance ‖d‖² for arbitrary complex c and d. |
