@@ -492,6 +492,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.gaugeBoundaryVariation_exA_per
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.exD_cs_and_all_s_compatible
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.rephasedHamiltonian_commutes_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.bulkHamiltonian_commutes_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.rephasedHamiltonian_preserves_ker_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.bulkHamiltonian_preserves_ker_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -506,6 +514,10 @@ items:
       On any PlaneSpec with W(u,v) = c0*u^2 + gam*u*v and gam = 0, bulkElectric and
       rephasedElectric preserve ker conjConstraint for every real s and alpha on C²
       profiles f(u). The operators coincide if kap also vanishes.
+      T001-202 extends the gam = 0 boundary-vanishing condition to full electric-plus-magnetic
+      Hamiltonians H = T + V(u, v) on any PlaneSpec: for v-differentiable real V with ∀ u v, ∂_v V u v = 0,
+      gam = 0 implies both full commutation with conjConstraint s p.W on Smooth2 (C³(ℝ²)) and kernel
+      preservation on C² profiles for every real s and alpha under both rephasedHamiltonian and bulkHamiltonian.
   - id: "Ai:2024vfa#DEF-03"
     kind: definition
     title: Transition functions on opposite faces
@@ -1416,6 +1428,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.planeB_classification_and_witness
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.planeC_classification
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.magneticEnergy
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.magneticEnergy_exB
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.magneticEnergy_exC
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.planeB_planeC_spectral_comparison
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1441,6 +1461,10 @@ items:
       For the real character with momentum k in T001-186, multiplication by exp(−iba) replaces k by k−b. It preserves the full-turn multiplier exactly for integral b. The shifted differential expression gives energy (k−b)²/2 on this smooth mode. A twist exp(iφ) requires k=n+φ/(2π) for an integer n. Separately, on square-summable sequences indexed by the integers with maximal diagonal domain, the point spectrum of the diagonal entries (n+c)²/2 is their range.
       For a fixed real translation character k and a real shift b, the one-point quotient gives the single energy (k−b)²/2. With the invariant angle and normalized Haar measure, or with a twisted Bloch interval domain, the full spectrum is the ladder (n+k−b)²/2. The maximal line realization on Lebesgue L² has spectrum [0,∞) and no eigenvalues. For integer turns and for zero endpoint difference, retaining the transition phase as a Haar spectator preserves the respective spectrum. These are one-dimensional operators on stated domains.
       T001-187 tests the rephased vs. bulk-only quadratic electric-energy operators on explicit 2D configuration planes PlaneSpec with W(u,v) = c0*u^2 + gam*u*v. For gam = kap = 0, bulkElectric and rephasedElectric coincide. For guu != 0 and gam != 0 (witnessed by Hermitian SU(2) planes exB and exC, both periodic at v = 0), the exact unitary conjugate rephasedElectric alpha preserves ker conjConstraint s on C^2 profiles iff s = alpha (at alpha = 0: iff s = 0) and collapses the compatible C^2 state space to 0 whenever s != alpha. These are finite-dimensional reduced-plane operators rather than full QFT functional operators.
+      T001-202 evaluates the unit-cube magnetic energy magneticEnergy A = (1/2) ∫_{[0,1]³} ∑ i tr(B_i²)
+      (using T001_168.magneticField (-I) A) on the SU(2) planes exB and exC of T001-187, proving exact
+      v-independent quadratic potentials 2π²u² (ω = 2π) on exB and 4π²u² (ω = 2√2 π) on exC, and compares
+      the resulting harmonic-oscillator spectra on planeB and planeC.
   - id: "Ai:2024vfa#EQ-13"
     kind: equation
     title: Vanishing gauge derivative in the diagonal basis
@@ -1800,6 +1824,22 @@ items:
       reduced planes and classical connections on the unit cube.
       R001-187 tests the distinction at a = (2π, 0, 0). The periodic SU(2) map toronGauge a
       sends flatToron a to zero, while no C¹ periodic h cancels its first component by adding pd 0 h.
+      T001-202 extends T001-187 to full electric-plus-magnetic Hamiltonians H = T + V(u, v) on PlaneSpec.
+      For v-differentiable V, it proves exact closed-form commutators [H_α^reph, G_s] and [H_α^bulk, G_s]
+      on Smooth2 (C³(ℝ²)) and necessary-and-sufficient criteria for both full commutation and kernel
+      preservation on C² profiles. For gauge-invariant V(u, v) = V₀(u) with guu ≠ 0 and gam ≠ 0, both
+      conditions hold iff s = α for rephasedHamiltonian and iff s = 0 for bulkHamiltonian (with total
+      C² collapse f ≡ 0 whenever s ≠ α or s ≠ 0 respectively); in the degenerate regime guu = 0, guv ≠ 0,
+      gam ≠ 0, α kap ≠ 0, bulkHamiltonian preserves ker G_s at s = α kap / gam ≠ 0 while [H_α^bulk, G_s] ≠ 0
+      on Ψ(u, v) = v. For harmonic potentials V(u, v) = ω²u²/2 (ω > 0, guu > 0, guu*gvv - guv² > 0),
+      it builds explicit Hermite-Gaussian spectral cores and finite-time Schrödinger evolutions preserving
+      ker G_α (Model B, α-independent eigenvalues ω√guu (n + 1/2)) and ker G_0 (Model A, α-dependent
+      eigenvalues √(guu ω² + (guu*gvv - guv²) α² kap²) (n + 1/2), strictly larger iff α ≠ 0 ∧ kap ≠ 0).
+      On a concrete 4×4 Hermitian truncation bridged to GaussLaw.boundedEvolution (from T001_41.lean),
+      full commutation and unitary evolution invariance of ker Gs_mat hold iff sin((α - s) gam / 2) = 0 (Model B, guu ≠ 0) and iff
+      sin(s gam / 2) = 0 (Model A, guu ≠ 0 ∨ guv ≠ 0), reducing in the aliasing-free windows
+      |(α - s) gam| < 2π and |s gam| < 2π (guu ≠ 0, gam ≠ 0) to s = α and s = 0 respectively.
+      Continuum 4D Yang-Mills Hamiltonian domains remain separate.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.cartanA
@@ -1883,6 +1923,36 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.periodic_abelian_shift_preserves_holonomy
       - file: LeanHEP/Topics/StrongCP/Audits/R001_187.lean
         declaration: LeanHEP.Topics.StrongCP.Audits.R001_187.full_turn_toron
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.comm_rephasedHamiltonian_conjConstraint
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.comm_bulkHamiltonian_conjConstraint
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.rephasedHamiltonian_commutes_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.bulkHamiltonian_commutes_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.rephasedHamiltonian_preserves_ker_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.bulkHamiltonian_preserves_ker_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.gaugeInvariant_hamiltonian_classification
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.bulkHamiltonian_ker_preserved_but_noncommuting
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.rephased_spectral_core_evolution
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.bulk_spectral_core_evolution
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.bulkEnergy_gt_rephasedEnergy
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.boundedEvolution_matCLM
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.trunc4_rephased_classification
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.trunc4_bulk_classification
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.trunc4_aliasing_free_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
