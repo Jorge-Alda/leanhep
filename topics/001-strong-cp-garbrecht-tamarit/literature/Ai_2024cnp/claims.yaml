@@ -8485,14 +8485,22 @@ items:
     mathematical_summary: In the comparison prescription physical fields vanish on the boundary and the path integral samples integer windings.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.besselZ
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.besselMeanDensity_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.besselSecondMoments_eq
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:22Z"
-    notes: "The finite-boundary prescription is Ai:2024cnp#EQ-02."
+    notes: |-
+      The finite-boundary prescription is Ai:2024cnp#EQ-02.
+      T001-201 encodes the integer-charge sector sum Z(Ω, θbar) = ∑' k : ℤ, (-1)^(N_f * k) * exp(i * k * θbar) * I_k(2 κ Ω) as LeanHEP.Topics.StrongCP.Extensions.T001_201.besselZ; continuum boundary field conditions on ∂Ω are not formalized.
   - id: "Ai:2024cnp#ASSUMP-75"
     kind: assumption
     title: Flux at infinity in the volume-first comparison
@@ -8532,13 +8540,18 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-69"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.fixedSector_moments
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.subvol_zero_charge
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:23Z"
+    notes: "T001-201 characterizes zero full-volume raw second moment (fixedRawSecondMomentPerVol q Ω = 0 ↔ q = 0 for Ω > 0) for general q : ℝ in fixedSector_moments and specializes the conditional subvolume model to q = 0 (with κ, Ω₁, Ω₂ > 0) in subvol_zero_charge; the continuum θ_L = 0 EFT boundary identification is not formalized."
   - id: "Ai:2024cnp#ASSUMP-76"
     kind: assumption
     title: Mass-lifting objection
@@ -11201,14 +11214,20 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-73"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.besselMeanDensity_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.bessel_vs_fixed_sector_comparison
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:21Z"
-    notes: "The comparisons follow in Ai:2024cnp#CLAIM-126 through Ai:2024cnp#CLAIM-129."
+    notes: |-
+      The comparisons follow in Ai:2024cnp#CLAIM-126 through Ai:2024cnp#CLAIM-129.
+      T001-201 proves within the dilute-gas Bessel sector sum vs fixed-flux sector comparison (Ω ≠ 0) that besselMeanDensity is purely imaginary and 2π-periodic in θbar while fixedMeanDensity q Ω = q / Ω is real and injective in q, agreeing in ℂ iff q = 0 ∧ (κ = 0 ∨ sin θbar = 0); continuum QCD and three-form EFT boundary-condition equivalence is outside Lean.
   - id: "Ai:2024cnp#EQ-95"
     kind: equation
     title: Fixed charge from the finite surface
@@ -11275,13 +11294,28 @@ items:
       - "Ai:2024cnp#ASSUMP-69"
       - "Ai:2024cnp#ASSUMP-74"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.besselZ_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.besselM1_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.besselMeanDensity_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.besselSecondMoments_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.besselRawSecondMoment_sign_and_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.skellam_moments_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.bessel_vs_fixed_sector_comparison
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:22Z"
+    notes: "T001-201 proves ⟨Δn⟩/Ω = 2i(-1)^{N_f} κ sin θbar (purely imaginary, 2π-periodic, vanishing iff κ = 0 ∨ sin θbar = 0) and exact raw/connected second moments per volume in the Bessel sector sum for Ω ≠ 0, plus the imaginary-angle (θbar = -iμ, N_f = 0) real-weight Skellam contrast and fixed-flux comparison; continuum path-integral derivation from Eqs. (partition:function:wrong:limits)/(bc:pure:gauge:finite:surface) is not formalized."
   - id: "Ai:2024cnp#CLAIM-127"
     kind: claim
     title: Periodicity in the boundary parameter
@@ -11299,14 +11333,20 @@ items:
       - "Ai:2024cnp#ASSUMP-69"
       - "Ai:2024cnp#ASSUMP-74"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.besselMeanDensity_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.bessel_vs_fixed_sector_comparison
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:23Z"
-    notes: "See Ai:2024cnp#EQ-96."
+    notes: |-
+      See Ai:2024cnp#EQ-96.
+      T001-201 proves 2π-periodicity of besselMeanDensity in θbar versus injectivity (non-periodicity) of fixedMeanDensity q Ω in q and shows the two complex mean densities agree iff q = 0 ∧ (κ = 0 ∨ sin θbar = 0) for Ω ≠ 0; continuum identification of θ_L with θ is outside Lean.
   - id: "Ai:2024cnp#CLAIM-128"
     kind: claim
     title: Subvolume fluctuations and infrared boundary fields
@@ -11341,13 +11381,29 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.window_extrema
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.fixedFlux_windowSusc_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.subvolWeight_phase_cancel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.subvolProb_pos_and_sum_one
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.subvolMean_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.subvolSecondMoment_and_variance_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.tendsto_subvol_infinite_bath
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.tendsto_subvol_fixed_ratio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.bessel_vs_fixed_sector_comparison
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:24Z"
-    notes: "See Ai:2024cnp#EQ-93 and Ai:2024cnp#EQ-96.
-      T001-203 formalizes subvolume fluctuations in the N-site zero-flux and fixed-flux Gaussian three-form models (im D = 1^perp, dV > 0): for any nonempty window W of size 1 <= |W| <= N, windowSuscEps_tendsto proves <Q_W^2>_eps -> dV |W| (N - |W|) / (2 N) and chi_W(eps) -> (1/2)(1 - |W|/N) as eps -> 0+ (strictly positive and strictly decreasing in eps > 0 for proper windows 0 < |W| < N with N >= 2 in windowSuscEps_strictAnti_and_bounds), window_cov_tendsto proves <Q_{W1} Q_{W2}>_eps -> (dV/2)(|W1 cap W2| - |W1||W2|/N) as eps -> 0+ (N >= 1), for N >= 2 and dV > 0 complementary_window_identities proves Q_{W^c} = -Q_W and windowSuscLim N |W| + windowSuscLim N |W^c| = 1/2 (matching chi_W(0+) + chi_{W^c}(0+) = 1/2 on proper nonempty windows 0 < |W| < N) and window_extrema classifies the exact maxima/minima over 1 <= M <= N, and for N >= 1, 1 <= |W| <= N fixedFlux_windowSusc_tendsto proves connected subvolume susceptibility equals zero-flux chi_W(eps) for all theta_L and eps > 0. Continuum 4D three-form path integrals remain separate."
+    notes: |-
+      See Ai:2024cnp#EQ-93 and Ai:2024cnp#EQ-96.
+      T001-201 proves in the discrete Bessel subvolume model (κ, Ω₁, Ω₂ > 0, integer total charge q : ℤ) that the conditional subvolume distribution is strictly positive, independent of (N_f, θbar), has mean (Ω₁/(Ω₁+Ω₂))q and strictly positive variance per subvolume 2κ(Ω₂/(Ω₁+Ω₂))((I_{q-1}(2κ(Ω₁+Ω₂))+I_{q+1}(2κ(Ω₁+Ω₂)))/(2 I_q(2κ(Ω₁+Ω₂)))) (converging to 2κ as Ω₂ → +∞ at fixed κ, Ω₁ > 0, q : ℤ, and to 2κ(1-f) for Ω₁ = fΩ, Ω₂ = (1-f)Ω as Ω → +∞ at fixed κ > 0, f ∈ (0, 1), q : ℤ), alongside bessel_vs_fixed_sector_comparison showing that for Ω ≠ 0 the complex full-volume mean densities agree iff both vanish (q = 0 ∧ (κ = 0 ∨ sin θbar = 0)); continuum infrared boundary-field interpretation of L_μ is outside Lean.
+      T001-203 formalizes subvolume fluctuations in the N-site zero-flux and fixed-flux Gaussian three-form models (im D = 1^perp, dV > 0): for any nonempty window W of size 1 <= |W| <= N, windowSuscEps_tendsto proves <Q_W^2>_eps -> dV |W| (N - |W|) / (2 N) and chi_W(eps) -> (1/2)(1 - |W|/N) as eps -> 0+ (strictly positive and strictly decreasing in eps > 0 for proper windows 0 < |W| < N with N >= 2 in windowSuscEps_strictAnti_and_bounds), window_cov_tendsto proves <Q_{W1} Q_{W2}>_eps -> (dV/2)(|W1 cap W2| - |W1||W2|/N) as eps -> 0+ (N >= 1), for N >= 2 and dV > 0 complementary_window_identities proves Q_{W^c} = -Q_W and windowSuscLim N |W| + windowSuscLim N |W^c| = 1/2 (matching chi_W(0+) + chi_{W^c}(0+) = 1/2 on proper nonempty windows 0 < |W| < N) and window_extrema classifies the exact maxima/minima over 1 <= M <= N, and for N >= 1, 1 <= |W| <= N fixedFlux_windowSusc_tendsto proves connected subvolume susceptibility equals zero-flux chi_W(eps) for all theta_L and eps > 0. Continuum 4D three-form path integrals remain separate.
   - id: "Ai:2024cnp#CLAIM-129"
     kind: claim
     title: Finite flux versus flux at infinity
@@ -11403,13 +11459,23 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.limits_do_not_commute
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.fixed_volume_continuum_refinement
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.fixedSector_moments
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.subvol_zero_charge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.tendsto_subvol_full_volume
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.tendsto_subvol_infinite_bath
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:25Z"
-    notes: "See Ai:2024cnp#EQ-93 and Ai:2024cnp#EQ-86.
-      T001-203 proves full-volume vanishing chi_{univ}(eps) = 0 for every eps > 0 whenever im D = 1^perp (non-degenerate for N >= 1, dV > 0; fullVolume_windowSuscEps_eq_zero), free-flux Gaussian cancellation yielding 1/2 for every M : N when N >= 1, dV > 0 (freeFlux_windowSusc_eq_half), large-N scaling for dV > 0 (largeN_scaling_limits: fixed M -> 1/2 vs full volume (N+1, N+1) -> 0, ratio M_k/N_k -> r gives (1-r)/2, and fixed-flux total diverges to +infty when theta_L != 0, 1 <= N_k, M_k <= N_k, M_k -> infty), explicit non-commutativity for dV > 0 of M = N >= 1 vs N -> infty and fixed eps > 0 vs eps -> 0+ first on the same contiguous chainDiv ((k+1)^2 + 1) windows (limits_do_not_commute), and fixed-volume continuum refinement at Omega > 0 with N_k -> infty, M_k/N_k -> r (fixed_volume_continuum_refinement). Continuum 4D three-form path integrals remain separate."
+    notes: |-
+      See Ai:2024cnp#EQ-93 and Ai:2024cnp#EQ-86.
+      T001-201 proves that at fixed zero charge q = 0 the full-volume raw and connected moments vanish identically (for Ω > 0) while the conditional subvolume variance per unit volume equals 2κ(Ω₂/(Ω₁+Ω₂))(I₁(2κ(Ω₁+Ω₂))/I₀(2κ(Ω₁+Ω₂))) > 0 for all κ, Ω₁, Ω₂ > 0 (with unnormalized subvolVariance κ (Ω - Ω₂) Ω₂ 0 → 0 in the full-volume limit Ω₂ → 0⁺ at fixed κ, Ω > 0, and subvolVariancePerVol κ Ω₁ Ω₂ 0 → 2κ as Ω₂ → +∞ at fixed κ, Ω₁ > 0); fixing the additive constant in the continuum three-form EFT correlator Eq. (qq:EFT) is outside Lean.
+      T001-203 proves full-volume vanishing chi_{univ}(eps) = 0 for every eps > 0 whenever im D = 1^perp (non-degenerate for N >= 1, dV > 0; fullVolume_windowSuscEps_eq_zero), free-flux Gaussian cancellation yielding 1/2 for every M : N when N >= 1, dV > 0 (freeFlux_windowSusc_eq_half), large-N scaling for dV > 0 (largeN_scaling_limits: fixed M -> 1/2 vs full volume (N+1, N+1) -> 0, ratio M_k/N_k -> r gives (1-r)/2, and fixed-flux total diverges to +infty when theta_L != 0, 1 <= N_k, M_k <= N_k, M_k -> infty), explicit non-commutativity for dV > 0 of M = N >= 1 vs N -> infty and fixed eps > 0 vs eps -> 0+ first on the same contiguous chainDiv ((k+1)^2 + 1) windows (limits_do_not_commute), and fixed-volume continuum refinement at Omega > 0 with N_k -> infty, M_k/N_k -> r (fixed_volume_continuum_refinement). Continuum 4D three-form path integrals remain separate.
   - id: "Ai:2024cnp#EQ-97"
     kind: equation
     title: Disconnected full-volume moment at nonzero fixed flux
@@ -11431,13 +11497,21 @@ items:
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.fixedFlux_windowSusc_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.fixedSector_moments
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.subvolSecondMoment_and_variance_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.tendsto_subvol_full_volume
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:26Z"
-    notes: "Compare Ai:2024cnp#EQ-83 and Ai:2024cnp#EQ-95.
-      T001-203 (fixedFlux_windowSusc_tendsto) proves for N >= 1, dV > 0, im D = 1^perp, Omega = N dV, and any theta_L : R that at full volume W = Finset.univ the connected susceptibility vanishes while fixedFluxSuscTotEps = Omega * theta_L^2 (= <Q_{univ}>^2 / Omega in unrescaled L-units, where <Q_{univ}> = Omega * theta_L is proved internally; under L = alpha K this corresponds to <Delta n>^2 / Omega = Omega * theta_L^2 / alpha^2) for every eps > 0, whereas on any nonempty window W, for every eps > 0 the connected susceptibility equals windowSuscEps (converging to (1/2)(1 - |W|/N) as eps -> 0+) and the total susceptibility equals |W| dV theta_L^2 + windowSuscEps (converging to |W| dV theta_L^2 + (1/2)(1 - |W|/N) as eps -> 0+). Continuum 4D three-form path integrals remain separate."
+    notes: |-
+      Compare Ai:2024cnp#EQ-83 and Ai:2024cnp#EQ-95.
+      T001-201 proves for any fixed flux q : ℝ and Ω > 0 that fixedConnectedSecondMomentPerVol q Ω = 0 identically (in fact for all Ω : ℝ) while fixedRawSecondMomentPerVol q Ω = (fixedMeanDensity q Ω)² * Ω = q²/Ω ≥ 0 (vanishing iff q = 0, and tending to 0 as Ω → +∞ for fixed q), contrasting for integer total charge q : ℤ and κ, Ω₁, Ω₂ > 0 with strictly positive subvolume variance per unit volume in subvolSecondMoment_and_variance_eq, while tendsto_subvol_full_volume proves subvolVariance κ (Ω - Ω₂) Ω₂ q → 0 as Ω₂ → 0⁺ at fixed κ, Ω > 0, q : ℤ (with Ω₁ = Ω - Ω₂); continuum three-form EFT derivation for θ_L ≠ 0 is outside Lean.
+      T001-203 (fixedFlux_windowSusc_tendsto) proves for N >= 1, dV > 0, im D = 1^perp, Omega = N dV, and any theta_L : R that at full volume W = Finset.univ the connected susceptibility vanishes while fixedFluxSuscTotEps = Omega * theta_L^2 (= <Q_{univ}>^2 / Omega in unrescaled L-units, where <Q_{univ}> = Omega * theta_L is proved internally; under L = alpha K this corresponds to <Delta n>^2 / Omega = Omega * theta_L^2 / alpha^2) for every eps > 0, whereas on any nonempty window W, for every eps > 0 the connected susceptibility equals windowSuscEps (converging to (1/2)(1 - |W|/N) as eps -> 0+) and the total susceptibility equals |W| dV theta_L^2 + windowSuscEps (converging to |W| dV theta_L^2 + (1/2)(1 - |W|/N) as eps -> 0+). Continuum 4D three-form path integrals remain separate.
   - id: "Ai:2024cnp#CLAIM-131"
     kind: claim
     title: Response to the mass-lifting objection
