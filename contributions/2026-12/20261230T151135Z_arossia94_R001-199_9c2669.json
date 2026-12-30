@@ -1,0 +1,36 @@
+{
+  "id": "20261230T151135Z_arossia94_R001-199_9c2669",
+  "task_id": "R001-199",
+  "reviewed_task_id": "T001-199",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-199] Certified the susceptibility formula for the four-dimensional Euclidean Gaussian window with R > 0 and m_K > 0. At fixed positive mass the susceptibility tends to χ₀ as R approaches zero from above and to zero as R tends to infinity. At χ₀ = 1, R = 2 and m_K = 1 the response lies strictly between zero and one. Reversing the Ei term negates that value, and setting only the printed prefactor mass to 2 multiplies it by sixteen. For χ₀ = 1 and m_K = 2/R the response stays at the same intermediate value for every R > 0.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-199.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_199.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1097,
+  "created_at": "2026-12-30T15:11:35Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "d724f458ca7acdff00b1446753b01093ea630f4511e3fdd228463142d3972c2d",
+    "report_sha256": "e81c7bec5db105bf37aecda1613358c03b88cd1e21e442e274887a97ecf36dc9",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-30T15:11:20Z"
+  }
+}

@@ -1,0 +1,26 @@
+review_task_id: R001-199
+reviewed_task_id: T001-199
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For x,p,y in real four-space let S(x) be the sum of squares and D(p,x) the dot product. S is nonnegative, vanishes precisely at zero, and S and D(p,·) are continuous. The window defined as exp(-R²/S(x)) off zero and 0 at zero is nonnegative, strictly below 1 for R≠0 and at least exp(-1) on S(x)≥R² for R>0. For R>0 neither it nor its product with the phase exp(-iD(p,x-y)) is Lebesgue integrable, for every p,y. No oscillatory-integral prescription is tested. For R>0 the Gaussian exp(-S(x)/R²) has transform C=π²R⁴ exp(-R²S(p)/4), also after translating both factors. The one-dimensional transform is R√π exp(-R²k²/4), C is positive and integrable, and its integral divided by (2π)^4 is 1. For a>0 the four-dimensional Gaussian integral is (π/a)². With E(z)=∫_{t>z}exp(-t)/t and F(-z)=-E(z), translations of half-line integrals and polynomial exponential decay yield the auxiliary integrals: ∫_{s>0}exp(-as)=1/a for a>0, and the first four exponential moments are 1,1,2,6 with integrability. For z>0 the exponential, its quotients by t and t² are integrable above z, the latter integral equals exp(-z)/z-E(z), and E(z)>0. The shifted exp(-u)/(u+z) integral equals exp(z)E(z), with integrability proved for z>0. Formal identities at nonpositive z do not guarantee ordinary convergence. H is defined by integrating C times S(p)/(S(p)+b²) with prefactor c/(2π)^4. For R>0 and b=0 it equals c even though the ratio is zero at p=0, a null singleton. For R,b>0, z=R²b²/4, H=cJ(z), where J integrates u²exp(-u)/(u+z) on u>0, and J=1-z+z²exp(z)E(z)=1-z-z²exp(z)F(-z). The candidate K with fourth-power coefficient R⁴d⁴/16 agrees for d=b. For z>0 the integrand is integrable, 0<J<1, 1-z<J and 2/z-6/z²<J<2/z, and J strictly decreases. J→1 at 0+, J→0 and zJ→2 at +∞. At fixed b>0, H→c as R→0+ and →0 as R→∞; with fixed R>0, H→c as b→0+. These are one-parameter limits. A negative c reverses monotonicity and c=0 annihilates H. At R=0 the right limit need not be the point value. The sign-reversed expression 1-z+z²exp(z)F(-z) tends to -∞. For fixed c≠0, b>0 and d⁴≠b⁴, |K-H| tends to infinity as R→∞; d=-b also matches the fourth power. With an additional exp(iD(p,y)) phase, the mass-zero expression equals c exp(-S(y)/R²) at positive R; for positive R,b the theorem gives a uniform magnitude bound |c|J(z) at every y. All inputs are explicit functions and real parameter hypotheses, with no free structure fields."
+stage1_sha256: ead8b73b1367b64d7eb76be1e492e6a2aaf703c58a0ebf95c75317a196b6e484
+stage1_locked_at: "2026-12-30T15:04:17Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-30T15:04:19Z"
+edge_cases_tested: "Compared the printed and Gaussian windows using the pinned source. For R > 0 the printed inverse-radius window and its unit-phase Fourier integrand fail absolute integrability. The massive kernel has positive denominator for m_K > 0. At zero mass its only zero denominator occurs at p = 0, a null singleton, and the integral equals χ₀ for R > 0. The sign and prefactor tests use z = 1, where the 1 − z term vanishes. The reciprocal-mass path distinguishes the fixed-mass limit from simultaneous variation. The linked equations and claims carry partial status, and the ansatz and validity limits are recorded as inputs."
+summary: "Certified the susceptibility formula for the four-dimensional Euclidean Gaussian window with R > 0 and m_K > 0. At fixed positive mass the susceptibility tends to χ₀ as R approaches zero from above and to zero as R tends to infinity. At χ₀ = 1, R = 2 and m_K = 1 the response lies strictly between zero and one. Reversing the Ei term negates that value, and setting only the printed prefactor mass to 2 multiplies it by sixteen. For χ₀ = 1 and m_K = 2/R the response stays at the same intermediate value for every R > 0."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_199.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_199.sign_and_prefactor_at_unit_shape
+  - LeanHEP.Topics.StrongCP.Audits.R001_199.reciprocal_mass_path
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-30T15:11:35Z"
