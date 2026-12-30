@@ -1,0 +1,34 @@
+{
+  "id": "20261230T093351Z_arossia94_T002-11_c8dff8",
+  "task_id": "T002-11",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "At fixed finite regulator R, continuous real charge Q and fixed insertion x, the real derivative at zero of the normalized tilted functional is i times (⟨A x⟩ − ⟨A⟩⟨x⟩) when R.Z ≠ 0, where A(U) = Q(U) • 1 and the brackets denote R.average. The proof differentiates through the regulator integral using the integrable bound |Q(U)| ‖scalarDensity R x U‖, with the density to the left of x. When R.Z = 0 the totalized functional is identically zero and its derivative is zero.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_11.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 8,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1069,
+  "created_at": "2026-12-30T09:33:51Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "989a1ed6f7303d35f7da556398f595598e3cda1c6d45c62b987145951a1fee9c",
+    "report_sha256": "dd60b989392d0b2d170952a0863bc911f1de76679c9a655d0d098470b671f6c0",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-30T09:33:44Z"
+  }
+}
