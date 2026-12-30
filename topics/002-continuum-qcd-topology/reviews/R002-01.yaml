@@ -1,0 +1,27 @@
+review_task_id: R002-01
+reviewed_task_id: T002-01
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "For real b,e, eventual atTop means there is a real t such that all b ≥ t work, including t itself. Thms 1–6 identify pointwise positive-e tails with tails simultaneous on each finite positive S via finite intersections and singletons. A finite-set threshold can exceed any prescribed lower bound c and for empty S, c suffices. One tail for every positive e implies the pointwise condition. Thms 7–13 give the monotone predicate F(b,e) = (0 < b and 1 ≤ b e). It forces both inputs positive, has threshold 1/e for each positive e, and fails at e = 1/(2 max(b,1)) for every b. Hence the converse implication fails for arbitrary predicates. Thms 14–16 give H(b,e) = (e ≤ 1 or 1 ≤ b(e−1)). The e=1 branch is automatic, and 1/(e−1) is used only for e>1. Each b fails at e=1+1/(2 max(b,1)) in [1,2]. Thm 17 chooses an injection from the naturals into each given infinite real set E and a predicate requiring threshold k at its kth image, unrestricted off the image. No b meets all these constraints. The predicate depends on E. Thm 18 equates pointwise eventual witness existence with a nonempty family of selectors on tails indexed by positive e, allowing the witness to depend on e and b and using classical choice. Thms 19–21 use witnesses equal to b, e, or (b,e). They exist at every pair but cannot be fixed over a tail in a varying b coordinate or serve two distinct e values in a varying e coordinate. Thm 22 repackages the pointwise existential Q(b,e) as nonemptiness of a record with ten dependent data fields and sixteen obligations including 0<b, G and the listed compatibility relations. It provides no instance. Thms 23–28 identify L definitionally with pointwise eventual Q, equivalently a threshold per positive e or per finite positive set, with a threshold at least c if required. Uniform Q suffices for L. Thms 29–30 assume L to choose the full record on each such tail, still indexed by both arguments; the finite empty-set selector is vacuous. Thm 31 collects these results. Neither L, uniform Q, its negation, nor the failure of L to imply uniformity for this particular Q follows. Generic counterexamples do not identify Q with their predicate."
+stage1_sha256: 9eb02b82ba295585427c6f4be266f289b4e298b3579bd9696401366e1ce75dab
+stage1_locked_at: "2026-12-30T05:06:35Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-30T05:06:41Z"
+edge_cases_tested: "Tested the same interval [1,2] with both predicates. At tolerance 1 the shifted predicate holds for every coupling. For each coupling b it fails at 1 + 1/(2 max(b,1)). The denominator is at least 2, and the reciprocal thresholds for the other branches are used only at positive tolerance or positive displacement from 1. The empty set admits a shared threshold vacuously. A set of positive tolerances accumulating at zero has no shared threshold for the product predicate. The witness rules out TheoryAt throughout b ≤ 0. Existence at positive coupling remains conditional on the stated hypotheses."
+summary: "Certified T002-01. Assuming YM.Massive.Goal, each finite set of positive tolerances admits a shared coupling threshold, and the ten witnesses may depend on both coupling and tolerance. The counterexamples to uniformity concern abstract predicates. The audit proves that the product predicate admits a shared threshold on a real set exactly when that set has a strictly positive lower bound. On [1,2] the product predicate admits a shared threshold while the shifted predicate fails to admit one. TheoryAt is impossible at nonpositive coupling for every real tolerance."
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_01.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_01.halfLine_shared_iff_positive_lower_bound
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_01.shared_threshold_on_Icc_depends_on_predicate
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_01.theoryAt_impossible_of_nonpos
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-30T05:10:10Z"
