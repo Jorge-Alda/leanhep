@@ -1,0 +1,36 @@
+{
+  "id": "20261230T092457Z_Jorge-Alda_R002-08_e9f09c",
+  "task_id": "R002-08",
+  "reviewed_task_id": "T002-08",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-08] Certified T002-08 (LeanHEP.Topics.ContinuumQCD.AxialCoefficients). All four theorems (pseudo_coeff_iff, renP_ne_zero, renP_coeff_iff, mass_sum_on_pseudo_iff) are sorry-free, axiom-clean, and faithfully scoped to distinct flavor indices i ≠ j (leaving the diagonal i = j separate): conditionally on h : s.PCAC F A and hij : i ≠ j, pseudo_coeff_iff proves Signals.divergence F (A.axial F i j) = c • A.pseudo F i j ↔ c = (s.axial i j : ℂ) and mass_sum_on_pseudo_iff proves Signals.divergence F (A.axial F i j) = ((s.bMass i + s.bMass j : ℝ) : ℂ) • A.pseudo F i j ↔ s.bMass i + s.bMass j = s.axial i j; adding m : s.Masses, renP_ne_zero proves s.renP F A i j ≠ 0 and renP_coeff_iff proves Signals.divergence F (A.axial F i j) = c • s.renP F A i j ↔ c = ((s.bMass i + s.bMass j : ℝ) : ℂ). Audit witness R002_08.lean constructs a concrete witnessSignals satisfying all six fields of YM.Massive.Signals.Masses with mismatched off-diagonal pair (0, 1) (axial 0 1 = 4 ≠ 3 = bMass 0 + bMass 1), matched off-diagonal pair (4, 5) (axial 4 5 = 11 = bMass 4 + bMass 5), and diagonal axial 0 0 = 0 (witnessSignals_masses, witnessSignals_off_diagonal_dichotomy), and proves unconditionally on (F, A, i, j) (without Signals.Masses or a Signals.PCAC witness) that renP = 0 occurs via either zero numerator (zero_axial_renP_collapse: bMass ≡ 1, axial ≡ 0 yields renP = 0 and 0 = c • renP for every c : ℂ) or zero denominator 1 / 0 = 0, which also blocks Signals.PCAC (zero_mass_sum_renP_collapse_and_pcac_obstruction: bMass ≡ 0, axial ≡ 1), with signed LeanProvenance verified via checkSource.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-08.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_08.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 7,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1051,
+  "created_at": "2026-12-30T09:24:57Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "414bf46ac5960488abb870b43885e332d9cba92c8be7eb293de6a0d0c255cf5e",
+    "report_sha256": "b5f89651d22a5c970c01114600081637dc31a304f5c77cafb7747a13001acdcf",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-30T09:23:21Z"
+  }
+}
