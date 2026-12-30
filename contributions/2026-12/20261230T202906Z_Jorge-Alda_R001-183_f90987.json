@@ -1,0 +1,36 @@
+{
+  "id": "20261230T202906Z_Jorge-Alda_R001-183_f90987",
+  "task_id": "R001-183",
+  "reviewed_task_id": "T001-183",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-183] Certified T001-183 (LeanHEP/Topics/StrongCP/Extensions/T001_183.lean; Ai:2024cnp#EQ-01, #EQ-02, #EQ-07, #CLAIM-03, all honestly marked partially_proved with matching ProvenanceRecords and clean [propext, Classical.choice, Quot.sound] axioms). Audit witnesses in LeanHEP/Topics/StrongCP/Audits/R001_183.lean establish non-vacuity of PowerWellPartition on two concrete 4-arc potentials: (1) asymQuadWell (equal exponent 2, unequal quadratic factor coefficients 36 at 0 vs 9 at halfPeriod, curvatures 72 vs 18 in turns) yields eventually nonzero Fourier denominators at q = 0 and q = 1 and q-dependent fixedRatio limits for fourier 1 as V -> +infty (-1/3 at q = 0 vs -3 at q = 1), and at K = 1, t = thirdTurn (where sharpKernel vanishes at 0 but equals 2 at halfPeriod) yields eventually nonzero sharpSum and sharpRatio for fourier 1 -> -1 as V -> +infty; (2) mixedPowerWell (quadratic p = 2 at 0 vs cusp p = 1 at halfPeriod) vanishes at both 0 and halfPeriod yet for every continuous g : Circle -> C and every q : Z has eventually nonzero Fourier denominators and fixedRatio V mixedPowerWell g q -> g 0 as V -> +infty. Boundary witnesses confirm PowerWellPartition f 0 is empty for every f : Circle -> R, infinitely many cutoffs K = 3*m + 1 (m : N) satisfy sharpKernel K thirdTurn 0 = 0, fullSusceptibility 0 (gasDensity 1) 0 = 0 (removable 0/0 = 0 boundary) vs fullSusceptibility 1 (gasDensity 1) 0 = 2, and fixedRatio V (gasDensity (-1)) (fourier 1) 0 -> -1 != 1 as V -> +infty.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-183.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_183.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 12,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 949,
+  "created_at": "2026-12-30T20:29:06Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "a7b973ace3d3c1f8c319117d894e4ac022e531499a07887a5bb4a152dd3e5fb1",
+    "report_sha256": "824a5558ad559e030d375af094fa96aca190a3e768d17e94c6fcdcf81b8eac9a",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 4,
+    "attested_at": "2026-12-30T20:27:25Z"
+  }
+}
