@@ -1,0 +1,30 @@
+review_task_id: R001-201
+reviewed_task_id: T001-201
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Write B_j(x) for the cosine coefficient defined by the integral, s = (−1)^m for m natural, and z = 2κΩ. The integer-index recurrence for j B_j and absolute summability with weights j and j² hold for every real argument. Shifting the angle by mπ incorporates the factor (−1)^(mj) and preserves the unit norm of the phase. The complex weights and their first two weighted series are summable for all real parameters. Their sums are Z = exp(z s cos α), i z s sin α Z, and (z s cos α − z² sin² α) Z. Z never vanishes. For w = s exp(iα), w ± w⁻¹ give the corresponding cosine and imaginary sine factors. For Ω ≠ 0, the mean per Ω is 2iκs sin α, has zero real part, is 2π-periodic and vanishes exactly for κ = 0 or sin α = 0. The raw and connected second moments per Ω are R = 2κs cos α − 4κ²Ω sin² α and C = 2κs cos α. For fixed m,κ,α with κ sin α ≠ 0, Re R tends to −∞ as Ω tends to +∞. For a positive intercept the unique positive crossing is at s cos α/(2κ sin² α), with strictly positive and strictly negative values on either side. For a negative intercept R and C are negative at all positive Ω. The normalized formulas require Ω ≠ 0 even though Lean assigns zero to division by zero.
+  For weights exp(μj) B_j(z), the asserted identities at Ω ≠ 0 give Z = exp(z cosh μ), first moment per Ω = 2κ sinh μ, connected second per Ω = 2κ cosh μ, and raw second per Ω = 2κ cosh μ + 4κ²Ω sinh² μ. Connected positivity assumes κ > 0 and raw positivity assumes κ,Ω > 0. For a fixed real q the three comparison quantities are defined as q/Ω, q²/Ω and (q²−q²)/Ω. The third is zero everywhere. At positive Ω the second equals Ω times the square of the first, is nonnegative, and vanishes exactly at q = 0. The first two tend to zero at fixed q as Ω tends to +∞. At Ω ≠ 0 the first equals the complex mean per Ω exactly at q = 0 and κ sin α = 0, and the map q ↦ q/Ω is injective.
+  For fixed integer q the normalized product of two complex weights with indices j and q−j has its common phase cancel for all parameters, as a totalized division identity. It equals the real quotient p_j = B_j(x) B_(q−j)(y)/B_q(x+y) with x = 2κu and y = 2κv. Probability normalization and strict positivity of every p_j require κ,u,v > 0 in the theorem. The unnormalized convolution and its j- and j²-weighted sums are summable for arbitrary real x,y. For t = x+y ≠ 0 the first weighted sum is (x/t) q B_q(t) and the second is (x/t)² q² B_q(t) + (xy/t)(B_(q−1)(t)+B_(q+1)(t))/2. In the positive regime let T=u+v and H=(B_(q−1)(2κT)+B_(q+1)(2κT))/(2 B_q(2κT)). The conditional mean is q u/T, the variance V=2κuvH/T, the raw second moment its mean squared plus V, and V/u=2κvH/T>0. At q=0 the mean vanishes while H=B₁/B₀ and V/u stays strictly positive. At each fixed q the adjacent-coefficient ratio tends to one as its argument tends to +∞. With κ,T>0 fixed and v→0 from above, u=T−v, the mean tends to q and V to zero. With κ,u>0 fixed and v→+∞, the mean tends to zero and V/u to 2κ. With κ>0 and fixed 0<f<1, u=fT and v=(1−f)T, V/u tends to 2κ(1−f) as T→+∞. Each limit holds at fixed q. None gives a uniform result for growing q or a limiting distribution. The weights and comparison functions enter as definitions. No free physical model or measure enters as a proved identification.
+stage1_sha256: ba3f961a5ee6c14206b1609c31ff9ada5d23aafdd53341cb719e46a289ce2071
+stage1_locked_at: "2026-12-30T19:13:26Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-30T19:13:28Z"
+edge_cases_tested: "The finite-angle witness gives a zero of the raw moment at Ω = 1 with nonzero mean and connected moment. In the fixed-charge witness the full-volume raw second moment per volume equals three, and splitting the volume into one and two at κ = 1 gives subvolume mean one. At κ = 0 and any nonzero integer total charge, the totalized conditional weights sum to zero. This lies outside the strict positivity hypotheses of the normalization theorem. All three subvolume limits fix integer q and κ > 0. The full-volume limit takes Ω₂ → 0⁺ at fixed Ω > 0 with Ω₁ = Ω − Ω₂. The infinite-bath limit takes Ω₂ → +∞ at fixed Ω₁ > 0. The fixed-fraction limit takes Ω → +∞ with Ω₁ = fΩ and Ω₂ = (1−f)Ω at fixed 0 < f < 1."
+summary: Certified T001-201 within the dilute-gas Bessel model and its fixed-flux comparison. At N_f = 0, κ = 1/3, θ̄ = π/3 and Ω ≠ 0, the mean density is i√3/3 and the raw and connected second moments per volume are (1−Ω)/3 and 1/3. At fixed charge three and total volume three the full-volume connected moment vanishes, while a unit subvolume at unit coupling has strictly positive variance per volume.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_201.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_201.raw_moment_crossing
+  - LeanHEP.Topics.StrongCP.Audits.R001_201.fixed_flux_and_unequal_subvolumes
+  - LeanHEP.Topics.StrongCP.Audits.R001_201.zero_coupling_conditional_mass
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-30T19:26:46Z"
