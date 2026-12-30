@@ -11079,12 +11079,31 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.gaussian_free_flux_cancellation
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.momPropEps_inverse_and_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.chainDiv
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.chainDiv_range_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.chainDiv_ker_trivial
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.chainDiv_transpose_mul_self
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.chainDiv_eps_zero_correlator
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.cycleDiv_range_and_ker
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.chainDiv_correlator_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.cycleDiv_correlator_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.discrete_fourier_zero_flux
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:18Z"
-    notes: "Ai:2024cnp#EQ-92 is the starting equation. L1102 returns to the constant. To use the contact term directly as the infrared input in a working copy of cpconservation.tex L1062–1073, write “We assume the translation-invariant contact form \\(\\langle(\\partial_\\mu L_\\mu(x))(\\partial_\\nu L_\\nu(y))\\rangle=4\\delta^4(x-y)+C\\), with \\(C\\) fixed by the flux condition.” T001-198 refutes the printed coefficient 4 from the printed action S = int (div L)^2: for N > 0, dV > 0, Omega = N dV, and any D with im D = 1^perp, as eps -> 0+ the regularized Gaussian correlator converges to (1/2)(delta_{xy}/dV) - 1/(2 Omega) for zero flux (gaussian_div_correlator_zero_flux) and (1/2)(delta_{xy}/dV) + theta_L^2 - 1/(2 Omega) for fixed boundary flux theta_L with mean theta_L (gaussian_div_correlator_fixed_flux); integrating over free flux theta_L with weight exp(-Omega theta_L^2) (Omega > 0) cancels -1/(2 Omega) leaving (1/2)(delta_{xy}/dV) (gaussian_free_flux_cancellation). In continuum momentum space for every d : N, p : Fin d -> R, eps > 0, momPropEps_inverse_and_limit proves the regulated propagator inverts 2(p_mu p_nu + eps delta_{mu nu}) and gives longitudinal correlator ||p||^2 / (2(||p||^2 + eps)) -> 1/2 as eps -> 0+ whenever p != 0 (universal d-independent 1/2 != 4)."
+    notes: "Ai:2024cnp#EQ-92 is the starting equation. L1102 returns to the constant. To use the contact term directly as the infrared input in a working copy of cpconservation.tex L1062–1073, write “We assume the translation-invariant contact form \\(\\langle(\\partial_\\mu L_\\mu(x))(\\partial_\\nu L_\\nu(y))\\rangle=4\\delta^4(x-y)+C\\), with \\(C\\) fixed by the flux condition.” T001-198 refutes the printed coefficient 4 from the printed action S = int (div L)^2: for N > 0, dV > 0, Omega = N dV, and any D with im D = 1^perp, as eps -> 0+ the regularized Gaussian correlator converges to (1/2)(delta_{xy}/dV) - 1/(2 Omega) for zero flux (gaussian_div_correlator_zero_flux) and (1/2)(delta_{xy}/dV) + theta_L^2 - 1/(2 Omega) for fixed boundary flux theta_L with mean theta_L (gaussian_div_correlator_fixed_flux); integrating over free flux theta_L with weight exp(-Omega theta_L^2) (Omega > 0) cancels -1/(2 Omega) leaving (1/2)(delta_{xy}/dV) (gaussian_free_flux_cancellation). In continuum momentum space for every d : N, p : Fin d -> R, eps > 0, momPropEps_inverse_and_limit proves the regulated propagator inverts 2(p_mu p_nu + eps delta_{mu nu}) and gives longitudinal correlator ||p||^2 / (2(||p||^2 + eps)) -> 1/2 as eps -> 0+ whenever p != 0 (universal d-independent 1/2 != 4).
+      T001-203 extends R001-198's single-edge check to the concrete N-site open chain chainDiv N (N >= 2, dV > 0: im = 1^perp, trivial kernel ker = {0}, tridiagonal positive-definite D^T D, directly convergent at eps = 0 with Z_0 > 0 and exact correlator zeroFluxCorr N dV x y = (1/2)(delta_{xy}/dV) - 1/(2 N dV)) and closed cycle cycleDiv N (N >= 2, dV > 0: im = 1^perp, 1D constant kernel span{1}, identical eps -> 0+ correlator with positive diagonal (N-1)/(2 N dV) and negative off-diagonal -1/(2 N dV)), and proves the discrete Fourier transform dV sum_j exp(-2 pi i k j / N) C_{0,j} equals 0 at k = 0 and 1/2 for every nonzero k : Fin N (0 < k < N; N >= 1, dV > 0)."
   - id: "Ai:2024cnp#CLAIM-123"
     kind: claim
     title: Infrared interpretation of the contact term
@@ -11142,12 +11161,15 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.printed_rescaling_discrepancy
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.alt_action_rescaling_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.rescaled_subvolume_susceptibility
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:19Z"
-    notes: "The rescaling divides by √χ. L1102 discusses the full-volume zero separately. T001-198 proves that for L_mu = alpha K_mu with alpha > 0 and chi > 0, matching the true contact coefficient 1/2 of S = int (div L)^2 to <q(x) q(y)>_contact = chi delta^(d) (via (1/2)/alpha^2 = chi) holds iff alpha = 1 / sqrt(2 chi) (rescaling_iff_from_true_correlator); substituting the printed alpha_paper = 2 / sqrt(chi) yields contact coefficient chi / 8 != chi (off by factor 8 in the correlator and 2 sqrt(2) in alpha, printed_rescaling_discrepancy), whereas under the alternative contact coefficient 1 of S_alt = (1/2) int (div L)^2, matching 1 / alpha^2 = chi holds iff alpha = 1 / sqrt(chi) for alpha, chi > 0 (alt_action_rescaling_iff)."
+    notes: "The rescaling divides by √χ. L1102 discusses the full-volume zero separately. T001-198 proves that for L_mu = alpha K_mu with alpha > 0 and chi > 0, matching the true contact coefficient 1/2 of S = int (div L)^2 to <q(x) q(y)>_contact = chi delta^(d) (via (1/2)/alpha^2 = chi) holds iff alpha = 1 / sqrt(2 chi) (rescaling_iff_from_true_correlator); substituting the printed alpha_paper = 2 / sqrt(chi) yields contact coefficient chi / 8 != chi (off by factor 8 in the correlator and 2 sqrt(2) in alpha, printed_rescaling_discrepancy), whereas under the alternative contact coefficient 1 of S_alt = (1/2) int (div L)^2, matching 1 / alpha^2 = chi holds iff alpha = 1 / sqrt(chi) for alpha, chi > 0 (alt_action_rescaling_iff).
+      T001-203 (rescaled_subvolume_susceptibility) propagates this rescaling to N-site subvolume susceptibility windowSuscLim N M = (1/2)(1 - M/N) (chi0 > 0, N >= 1): alpha_true = 1/sqrt(2 chi0) gives chi0 (1 - M/N) (free-flux chi0), whereas alpha_paper = 2/sqrt(chi0) gives (chi0 / 8)(1 - M/N) (free-flux chi0 / 8), disagreeing by factor 8 for every M < N while both vanish at M = N."
   - id: "Ai:2024cnp#CLAIM-124"
     kind: claim
     title: Fourier comparison with the infrared relation
@@ -11345,6 +11367,20 @@ items:
     validity_limits: []
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.windowSecondMomentEps_eq_spectral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.windowSuscEps_strictAnti_and_bounds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.window_cov_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.windowSuscEps_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.complementary_window_identities
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.window_extrema
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.fixedFlux_windowSusc_tendsto
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.subvolWeight_phase_cancel
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
@@ -11367,6 +11403,7 @@ items:
     notes: |-
       See Ai:2024cnp#EQ-93 and Ai:2024cnp#EQ-96.
       T001-201 proves in the discrete Bessel subvolume model (κ, Ω₁, Ω₂ > 0, integer total charge q : ℤ) that the conditional subvolume distribution is strictly positive, independent of (N_f, θbar), has mean (Ω₁/(Ω₁+Ω₂))q and strictly positive variance per subvolume 2κ(Ω₂/(Ω₁+Ω₂))((I_{q-1}(2κ(Ω₁+Ω₂))+I_{q+1}(2κ(Ω₁+Ω₂)))/(2 I_q(2κ(Ω₁+Ω₂)))) (converging to 2κ as Ω₂ → +∞ at fixed κ, Ω₁ > 0, q : ℤ, and to 2κ(1-f) for Ω₁ = fΩ, Ω₂ = (1-f)Ω as Ω → +∞ at fixed κ > 0, f ∈ (0, 1), q : ℤ), alongside bessel_vs_fixed_sector_comparison showing that for Ω ≠ 0 the complex full-volume mean densities agree iff both vanish (q = 0 ∧ (κ = 0 ∨ sin θbar = 0)); continuum infrared boundary-field interpretation of L_μ is outside Lean.
+      T001-203 formalizes subvolume fluctuations in the N-site zero-flux and fixed-flux Gaussian three-form models (im D = 1^perp, dV > 0): for any nonempty window W of size 1 <= |W| <= N, windowSuscEps_tendsto proves <Q_W^2>_eps -> dV |W| (N - |W|) / (2 N) and chi_W(eps) -> (1/2)(1 - |W|/N) as eps -> 0+ (strictly positive and strictly decreasing in eps > 0 for proper windows 0 < |W| < N with N >= 2 in windowSuscEps_strictAnti_and_bounds), window_cov_tendsto proves <Q_{W1} Q_{W2}>_eps -> (dV/2)(|W1 cap W2| - |W1||W2|/N) as eps -> 0+ (N >= 1), for N >= 2 and dV > 0 complementary_window_identities proves Q_{W^c} = -Q_W and windowSuscLim N |W| + windowSuscLim N |W^c| = 1/2 (matching chi_W(0+) + chi_{W^c}(0+) = 1/2 on proper nonempty windows 0 < |W| < N) and window_extrema classifies the exact maxima/minima over 1 <= M <= N, and for N >= 1, 1 <= |W| <= N fixedFlux_windowSusc_tendsto proves connected subvolume susceptibility equals zero-flux chi_W(eps) for all theta_L and eps > 0. Continuum 4D three-form path integrals remain separate.
   - id: "Ai:2024cnp#CLAIM-129"
     kind: claim
     title: Finite flux versus flux at infinity
@@ -11412,6 +11449,16 @@ items:
       - "Ai:2024cnp#LIMIT-47"
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.fullVolume_windowSuscEps_eq_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.freeFlux_windowSusc_eq_half
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.largeN_scaling_limits
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.limits_do_not_commute
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.fixed_volume_continuum_refinement
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.fixedSector_moments
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
@@ -11428,6 +11475,7 @@ items:
     notes: |-
       See Ai:2024cnp#EQ-93 and Ai:2024cnp#EQ-86.
       T001-201 proves that at fixed zero charge q = 0 the full-volume raw and connected moments vanish identically (for Ω > 0) while the conditional subvolume variance per unit volume equals 2κ(Ω₂/(Ω₁+Ω₂))(I₁(2κ(Ω₁+Ω₂))/I₀(2κ(Ω₁+Ω₂))) > 0 for all κ, Ω₁, Ω₂ > 0 (with unnormalized subvolVariance κ (Ω - Ω₂) Ω₂ 0 → 0 in the full-volume limit Ω₂ → 0⁺ at fixed κ, Ω > 0, and subvolVariancePerVol κ Ω₁ Ω₂ 0 → 2κ as Ω₂ → +∞ at fixed κ, Ω₁ > 0); fixing the additive constant in the continuum three-form EFT correlator Eq. (qq:EFT) is outside Lean.
+      T001-203 proves full-volume vanishing chi_{univ}(eps) = 0 for every eps > 0 whenever im D = 1^perp (non-degenerate for N >= 1, dV > 0; fullVolume_windowSuscEps_eq_zero), free-flux Gaussian cancellation yielding 1/2 for every M : N when N >= 1, dV > 0 (freeFlux_windowSusc_eq_half), large-N scaling for dV > 0 (largeN_scaling_limits: fixed M -> 1/2 vs full volume (N+1, N+1) -> 0, ratio M_k/N_k -> r gives (1-r)/2, and fixed-flux total diverges to +infty when theta_L != 0, 1 <= N_k, M_k <= N_k, M_k -> infty), explicit non-commutativity for dV > 0 of M = N >= 1 vs N -> infty and fixed eps > 0 vs eps -> 0+ first on the same contiguous chainDiv ((k+1)^2 + 1) windows (limits_do_not_commute), and fixed-volume continuum refinement at Omega > 0 with N_k -> infty, M_k/N_k -> r (fixed_volume_continuum_refinement). Continuum 4D three-form path integrals remain separate.
   - id: "Ai:2024cnp#EQ-97"
     kind: equation
     title: Disconnected full-volume moment at nonzero fixed flux
@@ -11447,6 +11495,8 @@ items:
     validity_limits: []
     formalization_status: partially_proved
     lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.fixedFlux_windowSusc_tendsto
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.fixedSector_moments
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
@@ -11461,6 +11511,7 @@ items:
     notes: |-
       Compare Ai:2024cnp#EQ-83 and Ai:2024cnp#EQ-95.
       T001-201 proves for any fixed flux q : ℝ and Ω > 0 that fixedConnectedSecondMomentPerVol q Ω = 0 identically (in fact for all Ω : ℝ) while fixedRawSecondMomentPerVol q Ω = (fixedMeanDensity q Ω)² * Ω = q²/Ω ≥ 0 (vanishing iff q = 0, and tending to 0 as Ω → +∞ for fixed q), contrasting for integer total charge q : ℤ and κ, Ω₁, Ω₂ > 0 with strictly positive subvolume variance per unit volume in subvolSecondMoment_and_variance_eq, while tendsto_subvol_full_volume proves subvolVariance κ (Ω - Ω₂) Ω₂ q → 0 as Ω₂ → 0⁺ at fixed κ, Ω > 0, q : ℤ (with Ω₁ = Ω - Ω₂); continuum three-form EFT derivation for θ_L ≠ 0 is outside Lean.
+      T001-203 (fixedFlux_windowSusc_tendsto) proves for N >= 1, dV > 0, im D = 1^perp, Omega = N dV, and any theta_L : R that at full volume W = Finset.univ the connected susceptibility vanishes while fixedFluxSuscTotEps = Omega * theta_L^2 (= <Q_{univ}>^2 / Omega in unrescaled L-units, where <Q_{univ}> = Omega * theta_L is proved internally; under L = alpha K this corresponds to <Delta n>^2 / Omega = Omega * theta_L^2 / alpha^2) for every eps > 0, whereas on any nonempty window W, for every eps > 0 the connected susceptibility equals windowSuscEps (converging to (1/2)(1 - |W|/N) as eps -> 0+) and the total susceptibility equals |W| dV theta_L^2 + windowSuscEps (converging to |W| dV theta_L^2 + (1/2)(1 - |W|/N) as eps -> 0+). Continuum 4D three-form path integrals remain separate.
   - id: "Ai:2024cnp#CLAIM-131"
     kind: claim
     title: Response to the mass-lifting objection
