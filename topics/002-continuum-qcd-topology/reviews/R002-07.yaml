@@ -1,0 +1,26 @@
+review_task_id: R002-07
+reviewed_task_id: T002-07
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "For a continuous map from a compact Borel space with finite measure into a second-countable real normed vector space, Thm_1 proves integrability. Thm_2–3 give integrability of the centered and uncentered squared norms for complex f and any c. Thm_4 gives nonnegativity of the totalized squared-deviation integral without assumptions. Thm_5 identifies its vanishing with equality to c almost everywhere under compactness, finiteness and continuity. Thm_6 upgrades almost-everywhere to everywhere equality under continuity and positive mass on every nonempty open set. Thm_7 combines these equivalences for a fixed center. Zero measure makes almost-everywhere equality vacuous, and empty carriers make pointwise equality vacuous. Thm_8 expands the complex squared distance into its two real cross terms. With probability normalization and m=∫f, Thm_9 proves I(m)=∫‖f‖²−‖m‖². Thm_10 adds full support and identifies five equivalent conditions: equality to m everywhere, constancy, equality to m almost everywhere, I(m)=0, and equality of the second moment to ‖m‖². Thm_11–14 separate the hypotheses. A Dirac mass overlooks one Bool value. The indicator of zero on [0,1] differs from its mean at a null point under a full-support probability measure. For mass two and f=1, m=2, I(m)=2 and the difference of moments is −2. The symmetric ±1 function has mean zero, attained nowhere, and variance one. In Thm_15–24 fix n,x,v with x∈C_n when required. For A(p)=a(p,n,x,v) and b=b(n,x,v), H supplies probability, full support, continuity and the equality b=∫A at admissible inputs. Thm_15–16 establish integrability of the two squared norms. Thm_17 gives nonnegativity at all inputs, which alone cannot rule out a nonintegrable function having totalized integral zero. Thm_18 proves the exact centered identity. Thm_19–22 characterize equality A=b everywhere by vanishing dispersion, almost-everywhere equality, constancy at some c, and saturation of the second moment, respectively. Thm_23 evaluates the zero-dispersion implication at the designated point. Thm_24 combines the integrability results, sign, identity and equivalences. These are conditional statements at a fixed input. They assert neither existence of H nor an admissible input, universal vanishing, or uniform control from small positive dispersion."
+stage1_sha256: 7c0dbd9f792d02953f22f9a7b0fbbf520b17beb3d88c9fe32140ad01d4933e5e
+stage1_locked_at: "2026-12-30T09:12:32Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-30T09:12:39Z"
+edge_cases_tested: Checked the Dirac measure missing one component, the null singleton under interval Lebesgue measure, and a measure of mass two. For a full-support symmetric pair the equality case is d = 0. With c = 2 + 3i and d = 1 − 2i the second moment is 18 and the variance is 5. The weights have the fixed denominator 2. The separated-input assumption excludes collisions. The abstract pair tests the measure-theoretic criterion, while the component theorem assumes a supplied decomposition.
+summary: Certified the variance criterion at fixed separated x and fixed field slots under Vacua.Decomposes. Two distinct component values force the second moment to exceed the squared ensemble norm. In the symmetric two-point probability model, values c − d and c + d have mean c and variance ‖d‖² for arbitrary complex c and d.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_07.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_07.symmetric_pair_moments
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_07.second_moment_gt_of_distinct_components
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-30T09:21:19Z"

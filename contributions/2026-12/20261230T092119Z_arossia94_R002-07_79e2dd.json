@@ -1,0 +1,36 @@
+{
+  "id": "20261230T092119Z_arossia94_R002-07_79e2dd",
+  "task_id": "R002-07",
+  "reviewed_task_id": "T002-07",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-07] Certified the variance criterion at fixed separated x and fixed field slots under Vacua.Decomposes. Two distinct component values force the second moment to exceed the squared ensemble norm. In the symmetric two-point probability model, values c − d and c + d have mean c and variance ‖d‖² for arbitrary complex c and d.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-07.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_07.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1052,
+  "created_at": "2026-12-30T09:21:19Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "e00a2f59e2ef60ef6a10c0770f0ab010a8b968fec768f7abbbbab74b36bcd12e",
+    "report_sha256": "b187258547ec8e4ab369a6c4993f08ed2f3a304faed1f263ae8791408b4019d1",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-30T09:19:02Z"
+  }
+}
