@@ -1,0 +1,36 @@
+{
+  "id": "20261230T031059Z_arossia94_R002-02_7e92ce",
+  "task_id": "R002-02",
+  "reviewed_task_id": "T002-02",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-02] Certified T002-02 for a fixed finite regulator. The average preserves the unit exactly when the real partition function is nonzero. A zero partition function makes the average vanish on every insertion under the total inverse. The audit proves positivity for zero flavors at any real coupling and exhibits a side-two regulator at unit coupling whose average takes 1 to 1 and 1 + 1 to 2.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-02.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_02.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1040,
+  "created_at": "2026-12-30T03:10:59Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "46b9423d786b3e2c4b8b69f58b34c5aa831f71e31558650cf6b0cdeb16a6fb55",
+    "report_sha256": "6d6dad2fbd3e5bdd1410cf00369c6847185e7c6456a441d611e1240e5450eaf7",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-30T03:10:48Z"
+  }
+}
