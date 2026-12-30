@@ -1,0 +1,34 @@
+{
+  "id": "20261230T152652Z_Jorge-Alda_T001-200_9ad69a",
+  "task_id": "T001-200",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Completed sorry-free formalization of the two-flavour axial-phase allocation, nonlinear deviation, and phase-placement comparison in LeanHEP/Topics/StrongCP/Extensions/T001_200.lean (testing Ai:2024cnp#EQ-104..#EQ-106, #CLAIM-136, #CLAIM-138..#CLAIM-140, #ASSUMP-83, #ASSUMP-85..#ASSUMP-86, and #LIMIT-52 on top of T001_198.chiralPotential and T001_198.vacuumRadius, keeping continuum QCD and PCAC operator derivations separate). At first order for m_u + m_d ≠ 0 and any αbar : ℝ, proves that (linAlphaU m_u m_d αbar, linAlphaD m_u m_d αbar) = (m_d αbar / (m_u + m_d), m_u αbar / (m_u + m_d)) (#EQ-105) is the unique allocation with α_u + α_d = αbar solving m_u α_u - m_d α_d = 0 (linAlpha_unique_iff), giving purely isoscalar coefficient reducedMass m_u m_d * αbar = (m_u m_d / (m_u + m_d)) * αbar (#EQ-106, linAlpha_eq106_coeffs), and compares with equal-angle placement (m_u αbar / 2, m_d αbar / 2) (#EQ-104 at N_f = 2, equalSplit_vs_linAlpha_linear). At exact nonlinear order for m_u, m_d > 0, classifies all solutions of α_u + α_d = αbar and m_u sin α_u - m_d sin α_d = 0 (degenerate flat locus at m_u = m_d, cos αbar = -1 in isovectorSinResidual_degenerate; positive-cosine and negative-cosine branches whenever vacuumRadius m_u m_d αbar > 0 in nonlinear_allocation_classification), defines the explicit principal positive-cosine branch exactAlphaU m_u m_d αbar = αbar / 2 + arctan(((m_d - m_u)/(m_u + m_d)) tan(αbar / 2)), exactAlphaD = αbar - exactAlphaU on αbar ∈ (-π, π), and proves exact trigonometric values (sin_cos_exactAlpha), shift factorizations (exactAlpha_shift_identities), uniqueness in (-π, π) with massCosineSum > 0 (exactAlpha_unique_in_Ioo), and αbar → π⁻ boundary limits (tendsto_exactAlphaU_pi_left). Proves for m_u, m_d > 0 that exactAlphaU = linAlphaU identically when m_u = m_d and iff αbar = 0 on (-π, π) when m_u ≠ m_d (exactAlpha_eq_linAlpha_iff_on_Ioo, exactAlpha_strict_order_pos), establishes the exact punctured O(αbar³) limits as αbar → 0 for exactAlphaU - linAlphaU (limit m_u m_d (m_d - m_u)/(6(m_u + m_d)³)), linear-phase sine residual (limit m_u m_d (m_u - m_d)/(6(m_u + m_d)²)), exactIsoscalarCoeff - reducedMass * αbar (limit -m_u m_d (m_u² - m_u m_d + m_d²)/(6(m_u + m_d)³) < 0), and linNLIsoscalar - exactIsoscalarCoeff (limit m_u m_d (m_u - m_d)²/(12(m_u + m_d)³)), and proves exactIsoscalarCoeff_global_bounds for R > 0. Proves SU(2)_A redistribution invariance of T001_198.chiralPotential (chiralPotential_su2_axial_invariant) and contrasts #CLAIM-139 (for f, B, m_u, m_d > 0, any finite c : ℝ, αbar ∈ (-π, π), ξ = 0, real condensate U_0 = 𝟙: among α_u + α_d = αbar with α_u ∈ (-π, π), the π⁰ tadpole vanishes with massCosineSum > 0 iff at (exactAlphaU, exactAlphaD), failing at #EQ-105 when m_u ≠ m_d and αbar ≠ 0, while at (exactAlphaU, exactAlphaD) leaving nonzero exactIsoscalarCoeff and nonzero η' tadpole for αbar ≠ 0, claim139_real_condensate_comparison) against #CLAIM-140 (for any α_u, α_d with αbar := α_u + α_d, ξ = -αbar, φ_u = -α_u, φ_d = -α_d: det U_0 = exp(-i αbar), identically zero effective pseudoscalar couplings, all-orders potential equality with the zero-phase α_u = α_d = φ_u = φ_d = ξ = 0 theory, finite-c stationarity at 0 for f ≠ 0, global minimum over diagonal condensate phases (φ_u', φ_d') at zero meson fields for B, c, m_u, m_d ≥ 0, and strictly lower condensate energy than #CLAIM-139 at (exactAlphaU, exactAlphaD) for f ≠ 0, B, m_u, m_d > 0, αbar ∈ (-π, π) \\ {0}, claim140_aligned_condensate_cancellation). Linked ProvenanceRecords and updated topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_200.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 29,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1081,
+  "created_at": "2026-12-30T15:26:52Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "ae16245e33a3a72656ed766f8d6c3a3b9243d15c7c8a5f12b7c9e75447111268",
+    "report_sha256": "4e325afe13cc92ecbdb778f459cc4fc706e4ee7cc63995d871995feb7714cb9a",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2026-12-30T15:23:33Z"
+  }
+}

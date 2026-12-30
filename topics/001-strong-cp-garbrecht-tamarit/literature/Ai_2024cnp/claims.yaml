@@ -8805,13 +8805,23 @@ items:
     mathematical_summary: The other description sets θ = 0, ᾱ = +θ̄ and perturbs the axial phase of the quark masses. The paper relates this choice to gluon removal in the chiral theory.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.claim139Params
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.claim140Params
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.claim139_real_condensate_comparison
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.claim140_aligned_condensate_cancellation
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:30Z"
+    notes: >-
+      T001-200 encodes the theta = 0, alpha_u + alpha_d = alpha_bar mass-phase basis directly inside T001_198.ChiralParams (claim139Params with xi = 0 and claim140Params with xi = -(alpha_u + alpha_d)), keeping continuum gluon integration separate.
   - id: "Ai:2024cnp#ASSUMP-84"
     kind: assumption
     title: Orientation assumed in the standard reduction
@@ -8851,13 +8861,19 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-83"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.linAlpha_unique_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.chiralPotential_su2_axial_invariant
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:31Z"
+    notes: >-
+      T001-200 encodes the fixed-sum constraint alpha_u + alpha_d = alpha_bar as an explicit hypothesis in linAlpha_unique_iff and exactAlpha_unique_in_Ioo, and proves exact SU(2)_A redistribution invariance of T001_198.chiralPotential under (alpha_u, alpha_d, phi_u, phi_d) -> (alpha_u + delta, alpha_d - delta, phi_u - delta, phi_d + delta) in chiralPotential_su2_axial_invariant.
   - id: "Ai:2024cnp#ASSUMP-86"
     kind: assumption
     title: Field redefinition used in the cancellation argument
@@ -8874,14 +8890,17 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-83"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.claim140_aligned_condensate_cancellation
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:32Z"
-    notes: "See Ai:2024cnp#EQ-60."
+    notes: "See Ai:2024cnp#EQ-60.
+      T001-200 formalizes the U-redefinition in T001_198.chiralPotential via claim140_aligned_condensate_cancellation: for any alpha_u, alpha_d with xi = -(alpha_u + alpha_d) and phi_u = -alpha_u, phi_d = -alpha_d, chiralPotential agrees identically with the zero-phase potential for all meson fields (p1, p2, p3, q)."
   - id: "Ai:2024cnp#LIMIT-52"
     kind: validity_limit
     title: Order and flavour count in the decay example
@@ -8904,13 +8923,21 @@ items:
       - "Ai:2024cnp#ASSUMP-83"
       - "Ai:2024cnp#ASSUMP-85"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.linAlpha_eq106_coeffs
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.tendsto_exactAlphaU_sub_linAlphaU_div_cube
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.tendsto_exactIsoscalarCoeff_sub_linear_div_cube
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:32Z"
+    notes: >-
+      T001-200 formalizes the N_f = 2 small-alpha_bar expansion and proves exact O(alpha_bar^3) leading deviations from first order as alpha_bar -> 0 (punctured) for all m_u, m_d > 0.
   - id: "Ai:2024cnp#ASSUMP-87"
     kind: assumption
     title: Condition for the PCAC contribution to exhaust the amplitude
@@ -11586,14 +11613,19 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-80"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.claim139_real_condensate_comparison
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.claim140_aligned_condensate_cancellation
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:33Z"
-    notes: "Compare Ai:2024cnp#EQ-68 and the conclusion at L1191."
+    notes: "Compare Ai:2024cnp#EQ-68 and the conclusion at L1191.
+      T001-200 formalizes the two-flavour chiral EFT contrast at fixed alpha_u + alpha_d = alpha_bar in (-pi, pi) \\ {0} (for f, B, m_u, m_d > 0): choosing xi = 0 with U_0 = 1 (phi_u = phi_d = 0) at the exact nonlinear allocation (exactAlphaU, exactAlphaD) (claim139_real_condensate_comparison) leaves nonzero purely isoscalar effective pseudoscalar couplings exactIsoscalarCoeff != 0, whereas choosing xi = -alpha_bar with aligned condensate phi_u = -alpha_u, phi_d = -alpha_d (claim140_aligned_condensate_cancellation) gives identically zero effective pseudoscalar couplings and exact potential equality with the zero-phase (alpha_u = alpha_d = phi_u = phi_d = xi = 0) theory for all meson fields (p1, p2, p3, q); continuum QCD topology and PCAC operator derivations are kept separate."
   - id: "Ai:2024cnp#EQ-102"
     kind: equation
     title: Anomalous divergence used in the perturbation argument
@@ -11682,14 +11714,17 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-81"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.equalSplit_vs_linAlpha_linear
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:35Z"
-    notes: "Ai:2024cnp#ASSUMP-82 and Ai:2024cnp#ASSUMP-83 describe alternative bases. See Ai:2024cnp#EQ-103."
+    notes: "Ai:2024cnp#ASSUMP-82 and Ai:2024cnp#ASSUMP-83 describe alternative bases. See Ai:2024cnp#EQ-103.
+      T001-200 (equalSplit_vs_linAlpha_linear) decomposes the N_f = 2 linearized equal-angle pair (m_u alpha_bar / 2, m_d alpha_bar / 2) for m_u + m_d != 0 into isoscalar (m_u + m_d) alpha_bar / 4 and isovector (m_u - m_d) alpha_bar / 4 (vanishing iff m_u = m_d or alpha_bar = 0), differing from EQ-106's reducedMass * alpha_bar by (m_u - m_d)^2 alpha_bar / (4 (m_u + m_d)); hadronic matrix elements are kept separate."
   - id: "Ai:2024cnp#CLAIM-138"
     kind: claim
     title: Conditional nonzero reduction
@@ -11710,14 +11745,17 @@ items:
       - "Ai:2024cnp#ASSUMP-83"
       - "Ai:2024cnp#ASSUMP-84"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.claim139_real_condensate_comparison
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:36Z"
-    notes: "The expression being reduced is Ai:2024cnp#EQ-104."
+    notes: "The expression being reduced is Ai:2024cnp#EQ-104.
+      T001-200 (claim139_real_condensate_comparison) proves that for f, B, m_u, m_d > 0 and alpha_bar in (-pi, pi) \\ {0}, fixing a real condensate U_0 = 1 (phi_u = phi_d = 0) with xi = 0 and the exact nonlinear phase allocation yields nonzero effective pseudoscalar couplings exactIsoscalarCoeff m_u m_d alpha_bar != 0 (and nonzero eta' tadpole); hadronic reduction formulae are kept separate."
   - id: "Ai:2024cnp#EQ-105"
     kind: equation
     title: Two-flavour phase allocation
@@ -11740,14 +11778,35 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-85"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.linAlphaU
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.linAlphaD
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.linAlpha_unique_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.exactAlphaU
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.exactAlphaD
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.sin_cos_exactAlpha
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.exactAlpha_unique_in_Ioo
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.exactAlpha_eq_linAlpha_iff_on_Ioo
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.tendsto_exactAlphaU_sub_linAlphaU_div_cube
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.tendsto_linAlpha_isovectorSinResidual_div_cube
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:37Z"
-    notes: "The allocation uses m_u + m_d ≠ 0. The perturbative application at L1177 keeps first order. For a linearized reading in a working copy of cpconservation.tex L1164, qualify the vacuum alignment by “to first order in \\(\\bar\\alpha\\) about the aligned vacuum.”"
+    notes: "The allocation uses m_u + m_d ≠ 0. The perturbative application at L1177 keeps first order. For a linearized reading in a working copy of cpconservation.tex L1164, qualify the vacuum alignment by “to first order in \\(\\bar\\alpha\\) about the aligned vacuum.”
+      T001-200 proves (linAlpha_unique_iff) that for m_u + m_d != 0, (linAlphaU, linAlphaD) is the unique allocation with alpha_u + alpha_d = alpha_bar satisfying m_u alpha_u - m_d alpha_d = 0; at exact nonlinear order for m_u, m_d > 0 and alpha_bar in (-pi, pi), the unique positive-cosine (massCosineSum > 0) allocation with alpha_u + alpha_d = alpha_bar and alpha_u in (-pi, pi) solving m_u sin alpha_u - m_d sin alpha_d = 0 is (exactAlphaU, exactAlphaD) with exactAlphaU = alpha_bar/2 + arctan(((m_d - m_u)/(m_u + m_d)) tan(alpha_bar/2)) and exactAlphaD = alpha_bar - exactAlphaU (sin_cos_exactAlpha, exactAlpha_unique_in_Ioo), matching linAlphaU identically when m_u = m_d and only at alpha_bar = 0 on (-pi, pi) when m_u != m_d (exactAlpha_eq_linAlpha_iff_on_Ioo), with exact punctured O(alpha_bar^3) limits as alpha_bar -> 0 (punctured, nhdsWithin 0 {0}^c) (exactAlphaU - linAlphaU)/alpha_bar^3 -> m_u m_d (m_d - m_u) / (6 (m_u + m_d)^3) and (m_u sin(linAlphaU) - m_d sin(linAlphaD))/alpha_bar^3 -> m_u m_d (m_u - m_d) / (6 (m_u + m_d)^2)."
   - id: "Ai:2024cnp#CLAIM-139"
     kind: claim
     title: Condensate for the θ choice
@@ -11765,14 +11824,21 @@ items:
       - "Ai:2024cnp#ASSUMP-83"
       - "Ai:2024cnp#ASSUMP-85"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.claim139_real_condensate_comparison
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.exactAlpha_unique_in_Ioo
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.exactAlpha_strict_order_pos
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:37Z"
-    notes: "See Ai:2024cnp#EQ-70 and Ai:2024cnp#EQ-105 for the vacuum relation and chosen phases."
+    notes: "See Ai:2024cnp#EQ-70 and Ai:2024cnp#EQ-105 for the vacuum relation and chosen phases.
+      T001-200 (claim139_real_condensate_comparison) proves for f, B, m_u, m_d > 0, any finite c : R, and alpha_bar in (-pi, pi) that under xi = 0 and U_0 = 1 (phi_u = phi_d = 0): (1) the pi^0 tadpole vanishes with massCosineSum > 0 (for alpha_u in (-pi, pi), alpha_u + alpha_d = alpha_bar) iff (alpha_u, alpha_d) = (exactAlphaU, exactAlphaD), which also satisfies the hard-constraint (phi_u + phi_d = 0) quark-mass lower bound -(f^2 B) R(alpha_bar); (2) EQ-105's linearized (linAlphaU, linAlphaD) leaves a nonzero pi^0 tadpole whenever m_u != m_d and alpha_bar != 0; and (3) at (exactAlphaU, exactAlphaD) with alpha_bar != 0, the eta' tadpole is 2 f B exactIsoscalarCoeff != 0, so U_0 = 1 is not a finite-c stationary point of chiralPotential."
   - id: "Ai:2024cnp#CLAIM-140"
     kind: claim
     title: Condensate for the negative mass-phase choice
@@ -11790,14 +11856,17 @@ items:
       - "Ai:2024cnp#ASSUMP-83"
       - "Ai:2024cnp#ASSUMP-86"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.claim140_aligned_condensate_cancellation
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:38Z"
-    notes: "The term being compensated is Ai:2024cnp#EQ-104."
+    notes: "The term being compensated is Ai:2024cnp#EQ-104.
+      T001-200 (claim140_aligned_condensate_cancellation) proves for any alpha_u, alpha_d (alpha_bar := alpha_u + alpha_d) with xi = -alpha_bar and phi_u = -alpha_u, phi_d = -alpha_d that det U_0 = exp(-i alpha_bar), both effective pseudoscalar couplings m_u sin(alpha_u + phi_u) and m_d sin(alpha_d + phi_d) vanish identically, chiralPotential equals the zero-phase (alpha_u = alpha_d = phi_u = phi_d = xi = 0) potential for all meson fields (p1, p2, p3, q), all directional first derivatives vanish at 0 for f != 0 and any finite c, and for B, c, m_u, m_d >= 0 the condensate achieves the global minimum -(f^2 B)(m_u + m_d) - 2 c f^4 over all diagonal condensate phases (phi_u', phi_d') at zero meson fields (strictly below CLAIM-139's condensate energy at (exactAlphaU, exactAlphaD) whenever f != 0, B, m_u, m_d > 0, and alpha_bar in (-pi, pi) \\ {0}); continuum PCAC matrix elements are kept separate."
   - id: "Ai:2024cnp#CLAIM-141"
     kind: claim
     title: Reference point of the decay calculation
@@ -11844,14 +11913,27 @@ items:
       - "Ai:2024cnp#ASSUMP-85"
     validity_limits:
       - "Ai:2024cnp#LIMIT-52"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.reducedMass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.linAlpha_eq106_coeffs
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.exactIsoscalarCoeff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.tendsto_exactIsoscalarCoeff_sub_linear_div_cube
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.tendsto_linNLIsoscalar_sub_exact_div_cube
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.exactIsoscalarCoeff_global_bounds
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:39Z"
-    notes: "See Ai:2024cnp#EQ-54 and Ai:2024cnp#EQ-105."
+    notes: "See Ai:2024cnp#EQ-54 and Ai:2024cnp#EQ-105.
+      T001-200 proves (linAlpha_eq106_coeffs) that for m_u + m_d != 0, substituting EQ-105 yields purely isoscalar first-order coefficient reducedMass m_u m_d * alpha_bar = (m_u m_d / (m_u + m_d)) * alpha_bar with zero isovector component; at exact nonlinear order for m_u, m_d > 0, exactIsoscalarCoeff = m_u m_d sin(alpha_bar) / R(alpha_bar) satisfies as alpha_bar -> 0 (punctured, nhdsWithin 0 {0}^c) (exactIsoscalarCoeff - reducedMass * alpha_bar)/alpha_bar^3 -> -m_u m_d (m_u^2 - m_u m_d + m_d^2) / (6 (m_u + m_d)^3) < 0, (linNLIsoscalar - exactIsoscalarCoeff)/alpha_bar^3 -> m_u m_d (m_u - m_d)^2 / (12 (m_u + m_d)^3), and exactIsoscalarCoeff_global_bounds (for R > 0); continuum QCD fermion bilinears and PCAC operator derivations are kept separate."
   - id: "Ai:2024cnp#EQ-107"
     kind: equation
     title: PCAC contribution with two neutral pions
