@@ -1,0 +1,36 @@
+{
+  "id": "20261230T131113Z_arossia94_R002-12_eda863",
+  "task_id": "R002-12",
+  "reviewed_task_id": "T002-12",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-12] Certified the finite-regulator curvature formula at zero for nonzero partition function and positive volume. For the six-flavor regulator at unit coupling with paired masses 1, 2 and 3, the link-entry charge has strictly positive real curvature at every positive volume. On the same regulator at unit volume, constant charge 2 has second moment 4, slope -2i and zero curvature.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-12.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_12.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1078,
+  "created_at": "2026-12-30T13:11:13Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "dc50a73f9340401402e06245d2625d428a79471aada939541ea1f1ea3b33a9a2",
+    "report_sha256": "e7459f06cb20ab5f1c751ddf53baaffcd2f1ee547782a3a9ed5f867fed0493bc",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-30T13:11:00Z"
+  }
+}
