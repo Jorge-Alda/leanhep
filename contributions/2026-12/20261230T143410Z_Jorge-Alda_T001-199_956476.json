@@ -1,0 +1,34 @@
+{
+  "id": "20261230T143410Z_Jorge-Alda_T001-199_956476",
+  "task_id": "T001-199",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Completed sorry-free 4D Euclidean formalization of the Gaussian-windowed massive-correlator susceptibility integral in LeanHEP/Topics/StrongCP/Extensions/T001_199.lean (testing Ai:2024cnp#EQ-98..#EQ-101, #CLAIM-132..#CLAIM-135, #ASSUMP-78..#ASSUMP-79, and #LIMIT-48..#LIMIT-50, keeping continuum 4D QCD renormalization separate). Proves that for every R > 0 the printed inverted-exponent window exp(-R²/r²) (invertedWindow R) satisfies exp(-1) ≤ invertedWindow R x < 1 on ‖x‖ ≥ R and fails Lebesgue integrability on ℝ⁴ (not_integrable_invertedWindow, not_integrable_invertedWindow_fourier for every p, y : Vec4). For the corrected Gaussian window exp(-r²/R²) (R > 0), proves the exact 4D Fourier transform gaussianWindowHat R p = π² R⁴ exp(-R² ‖p‖² / 4) (gaussianWindow_fourier_4d, y-invariant when centered at y in gaussianWindow_shifted_fourier_4d). Defining expIntE1 z := ∫_z^∞ e^{-t}/t dt and the printed expIntEi s := -∫_{-s}^∞ e^{-t}/t dt (so expIntEi (-z) = -expIntE1 z < 0 for z > 0), proves via Schwinger parameterization and 4D Fubini/Tonelli that for all R > 0, mK > 0, and χ₀ : ℝ (with z := R² mK² / 4), gaussianSusceptibility χ₀ R mK = χ₀ * (1 - z + z² e^z expIntE1 z) = χ₀ * (1 - z - z² e^z expIntEi (-z)) = χ₀ * susceptibilityShape z (where susceptibilityShape z := ∫_0^∞ (u²/(u+z)) e^{-u} du), while gaussianSusceptibility χ₀ R 0 = χ₀ for R > 0. Confirms for all R > 0, mK > 0, and χ₀ : ℝ that printed #EQ-101 matches both sign and prefactor once m = mK and exp(-R²/r²) is replaced by exp(-r²/R²) (printedEQ101_eq_gaussianSusceptibility), proves that for mK > 0, χ₀ ≠ 0, and any mass mismatch m⁴ ≠ mK⁴, |printedEQ101 χ₀ R mK m - gaussianSusceptibility χ₀ R mK| → +∞ as R → +∞ (printedEQ101_mismatched_mass_diverges), and proves that flipping the Ei(-z) sign gives wrongSignShape z → -∞ as z → +∞ (tendsto_wrongSignShape_atTop). Proves for all z > 0 that 0 < susceptibilityShape z < 1, 1 - z < susceptibilityShape z < 1, 2/z - 6/z² < susceptibilityShape z < 2/z, strict decrease on (0, +∞), limits susceptibilityShape z → 1 (z → 0⁺), susceptibilityShape z → 0 and z * susceptibilityShape z → 2 (z → +∞), fixed-mK > 0 radius limits gaussianSusceptibility χ₀ R mK → χ₀ (R → 0⁺) and → 0 (R → +∞), fixed-R > 0 massless limit → χ₀ (mK → 0⁺), and unshifted-window comparisons at y : Vec4 (unshiftedGaussianSusceptibility_massless, norm_unshiftedGaussianSusceptibility_le). Linked ProvenanceRecords and updated topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_199.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 57,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1080,
+  "created_at": "2026-12-30T14:34:10Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "2b22c3c923694fe6bec353d65c3c4ce692ee1c93f4a65b6c07601bbb97364f0d",
+    "report_sha256": "836d31865e9fb2c579ac1e4768cb55c638cd3d2528397e00e18e3e49dadf8211",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 4,
+    "attested_at": "2026-12-30T14:32:25Z"
+  }
+}
