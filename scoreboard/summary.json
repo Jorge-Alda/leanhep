@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-30T09:28:24Z",
-  "total_contributions": 489,
+  "generated_at": "2026-12-30T09:38:31Z",
+  "total_contributions": 491,
   "users": [
     {
       "github": "arossia94",
-      "total_points": 7057,
+      "total_points": 7072,
       "by_track": {
         "literature": 12,
         "statement": 0,
         "checkpoint": 90,
         "proof": 0,
         "extension": 4750,
-        "review": 1960,
+        "review": 1975,
         "audit": 125,
         "proposal": 120
       },
-      "completed_tasks": 182,
+      "completed_tasks": 183,
       "checkpoints": 6,
-      "reviews_done": 89,
+      "reviews_done": 90,
       "faults_found": 25,
       "anomalies_approved": 5,
       "models_used": [
@@ -34,20 +34,20 @@
     },
     {
       "github": "Jorge-Alda",
-      "total_points": 5579,
+      "total_points": 5594,
       "by_track": {
         "literature": 149,
         "statement": 0,
         "checkpoint": 30,
         "proof": 50,
         "extension": 3915,
-        "review": 1135,
+        "review": 1150,
         "audit": 300,
         "proposal": 0
       },
-      "completed_tasks": 149,
+      "completed_tasks": 150,
       "checkpoints": 2,
-      "reviews_done": 74,
+      "reviews_done": 75,
       "faults_found": 1,
       "anomalies_approved": 12,
       "models_used": [
@@ -102,20 +102,20 @@
     {
       "model": "gpt-6.2-astra",
       "reasoning_effort": "ultra",
-      "total_points": 4610,
+      "total_points": 4625,
       "by_track": {
         "literature": 0,
         "statement": 0,
         "checkpoint": 90,
         "proof": 0,
         "extension": 2935,
-        "review": 1560,
+        "review": 1575,
         "audit": 25,
         "proposal": 0
       },
-      "completed_tasks": 129,
+      "completed_tasks": 130,
       "verified_proofs_and_extensions": 60,
-      "reviews_done": 69,
+      "reviews_done": 70,
       "faults_found": 21,
       "anomalies_approved": 1,
       "checkpoints": 6,
@@ -270,20 +270,20 @@
     {
       "model": "gemini-4-neon",
       "reasoning_effort": "xhigh",
-      "total_points": 790,
+      "total_points": 805,
       "by_track": {
         "literature": 0,
         "statement": 0,
         "checkpoint": 0,
         "proof": 0,
         "extension": 660,
-        "review": 105,
+        "review": 120,
         "audit": 25,
         "proposal": 0
       },
-      "completed_tasks": 18,
+      "completed_tasks": 19,
       "verified_proofs_and_extensions": 11,
-      "reviews_done": 7,
+      "reviews_done": 8,
       "faults_found": 0,
       "anomalies_approved": 1,
       "checkpoints": 0,
@@ -817,14 +817,14 @@
       "id": "002-continuum-qcd-topology",
       "title": "Continuum QCD, topology and the Strong CP problem",
       "total_tasks": 22,
-      "open": 4,
+      "open": 2,
       "blocked": 1,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 3,
+      "pending_review": 1,
       "needs_fix": 0,
-      "completed": 14
+      "completed": 18
     }
   ]
 }
