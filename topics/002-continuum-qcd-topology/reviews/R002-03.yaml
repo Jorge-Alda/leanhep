@@ -1,0 +1,29 @@
+review_task_id: R002-03
+reviewed_task_id: T002-03
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "Specialized to F = 6 (R : Regulator n 6) and assuming an explicit pairing bijection e : Fin 3 × Fin 2 ≃ Flavor 6 with exact pairwise equality paired : ∀ j : Fin 3, R.m (e (j, 0)) = R.m (e (j, 1)), defines Fn_1 R U i := (bareD R.t U (R.m i)).det.re : ℝ and relies on external Wilson.bare_pos (0 < Wilson.bare R.β U), definitional R.gaugeRate U = Wilson.bare R.β U * ∏ i, Fn_1 R U i, and R.partition (R.Z = ofReal (∫ R.gaugeRate)). Proves: (Thm_1) ∏ i, Fn_1 R U i = (∏ j : Fin 3, Fn_1 R U (e (j, 0))) ^ 2; (Thm_2) pointwise non-strict nonnegativity 0 ≤ R.gaugeRate U (not strict positivity) and zero locus R.gaugeRate U = 0 ↔ ∃ j : Fin 3, Fn_1 R U (e (j, 0)) = 0; (Thm_3) non-strict nonnegativity 0 ≤ R.Z.re (not strict positivity 0 < R.Z.re; R.Z.re = 0 is allowed, R.Z.im is unstated, and integrability is not proved here); (Thm_4) standalone abstract existence ∃ f : Fin 6 → ℝ, (∏ i, f i) < 0 (via f 0 = -1, f i = 1 for i ≠ 0), making no statement about bareD, Regulator, gaugeRate, or Z. Degenerate/scope flags: zero-determinant real parts yield R.gaugeRate U = 0 and allow R.Z = 0; realD is listed in provenance but never directly referenced in theorem terms; Thm_4 does not construct a negative bareD or gaugeRate witness."
+stage1_sha256: aadac6befbe32260a6c70395f92208f58708425178ba4648567de71c915bb7c9
+stage1_locked_at: "2026-12-30T07:53:50Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-30T07:54:03Z"
+edge_cases_tested: "Checked zero-determinant boundary in FlavorPairing.gaugeRate_sign (for R : Regulator n 6 under bare-mass pairing ∀ j : Fin 3, R.m (e (j, 0)) = R.m (e (j, 1)), R.gaugeRate U = 0 iff some pair representative factor R U (e (j, 0)) vanishes; no concrete bareD zero-determinant witness constructed), positive distinct pair masses (1, 2, 3) realizing strict positivity 0 < R.gaugeRate U and 0 < R.Z.re via YM.QCD.Lat.det_strict and MeasureTheory.integral_pos_iff_support_of_nonneg, negative distinct pair masses (-1, -2, -3) outside YM.QCD.Lat.det_sign where pairing still guarantees 0 ≤ R.gaugeRate U and 0 ≤ R.Z.re, pairEquiv-paired vs unpaired abstract six-tuples in Fin 6 → ℝ (zero boundary at ![0, 0, 1, 1, 2, 2] vs negative product without pairing), and verified absence of division/inversion operators (no a / 0 = 0 hazards) and exact match between Stage-1 blind back-translation, docstrings, and public summary."
+summary: "Certified T002-03 (LeanHEP.Topics.ContinuumQCD.FlavorPairing). All theorems (product_eq_sq, gaugeRate_sign, partition_re_nonneg, exists_negative_real_product) are sorry-free, axiom-clean, and faithfully scoped to F = 6 with explicit Fin 3 × Fin 2 ≃ Flavor 6 bare-mass pairing (∀ j : Fin 3, R.m (e (j, 0)) = R.m (e (j, 1))), non-strict nonnegativity 0 ≤ R.gaugeRate U and 0 ≤ R.Z.re, exact zero-locus characterization, and an honest abstract Fin 6 → ℝ negative-product witness. Audit witness R002_03.lean proves non-vacuity and strict positivity 0 < R.gaugeRate U and 0 < R.Z.re for concrete positive paired masses (1, 2, 3) on Grid 2 (positive_paired_regulator_witness), confirms nonnegativity for strictly negative paired masses (-1, -2, -3) outside YM.QCD.Lat.det_sign (negative_paired_regulator_witness), and verifies the pairEquiv-paired zero vs unpaired-negative algebraic separation (paired_vs_unpaired_abstract_sign_separation) with signed LeanProvenance verified via checkSource."
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_03.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_03.positivePairedRegulator_paired
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_03.negativePairedRegulator_paired
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_03.positive_paired_regulator_witness
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_03.negative_paired_regulator_witness
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_03.paired_vs_unpaired_abstract_sign_separation
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-30T08:22:44Z"
