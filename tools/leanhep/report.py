@@ -37,6 +37,9 @@ TASK_BADGE = {
 }
 
 
+_LAST_GENERATED_RE = re.compile(r"^- \*\*Last Generated:\*\*.*$", re.MULTILINE)
+
+
 def _find_decl_line(rel_lean_path: str, decl_name: str) -> int | None:
     fpath = REPO_ROOT / rel_lean_path
     if not fpath.is_file():
@@ -341,7 +344,11 @@ def generate_topic_report(topic_query: str) -> Path:
     lines.append("")
 
     report_path = topic_dir / "REPORT.md"
-    report_path.write_text("\n".join(lines), encoding="utf-8")
+    text = "\n".join(lines)
+    previous = report_path.read_text(encoding="utf-8") if report_path.exists() else ""
+    # Keep the old file, and its timestamp, when nothing else changed.
+    if _LAST_GENERATED_RE.sub("", previous) != _LAST_GENERATED_RE.sub("", text):
+        report_path.write_text(text, encoding="utf-8")
     return report_path
 
 

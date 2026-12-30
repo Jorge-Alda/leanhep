@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -19,10 +20,26 @@ except ImportError:
     _pyyaml = None
 
 
+def _copy_tree(value: Any) -> Any:
+    """Copy the containers of a parsed document, so callers can edit it without touching the cache."""
+    if isinstance(value, dict):
+        return {k: _copy_tree(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_copy_tree(v) for v in value]
+    return value
+
+
+# Task status checks read the same files many thousands of times. The caches are keyed by
+# the file's text (not its path or mtime), so a rewritten file is always parsed again.
+@lru_cache(maxsize=8192)
+def _parse_json(text: str) -> Any:
+    return json.loads(text)
+
+
 def load_json(path: Path, default: Any = None) -> Any:
     if not path.exists():
         return default
-    return json.loads(path.read_text(encoding="utf-8"))
+    return _copy_tree(_parse_json(path.read_text(encoding="utf-8")))
 
 
 def dump_json(data: Any, path: Path) -> None:
@@ -487,12 +504,13 @@ def _fallback_yaml_dump(data: Any, indent: int = 0) -> str:
 def load_yaml(path: Path, default: Any = None) -> Any:
     if not path.exists():
         return default
-    text = path.read_text(encoding="utf-8")
-    if _pyyaml is not None:
-        loaded = _pyyaml.safe_load(text)
-        return default if loaded is None else loaded
-    loaded = _fallback_yaml_load(text)
+    loaded = _copy_tree(_parse_yaml(path.read_text(encoding="utf-8"), _pyyaml))
     return default if loaded is None else loaded
+
+
+@lru_cache(maxsize=8192)
+def _parse_yaml(text: str, parser: Any) -> Any:
+    return parser.safe_load(text) if parser is not None else _fallback_yaml_load(text)
 
 
 def dump_yaml(data: Any, path: Path) -> None:

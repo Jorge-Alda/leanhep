@@ -67,6 +67,19 @@ class TopicWorkspaceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             workspaces.check_targets(self.a, ["topics/002-b/lean/LeanHEP/X.lean"])
 
+    def test_generated_files_select_nothing(self):
+        bot = ["SCOREBOARD.md", "scoreboard/summary.json", "topics/001-a/REPORT.md", "topics/001-a/reports/T001-01.md"]
+        self.assertEqual(
+            workspaces.affected_topics(self.dirs, [*bot, "topics/002-b/tasks/T002-01.yaml"]), [self.b]
+        )
+
+    def test_dependent_topics_are_added(self):
+        for directory, name, deps in [(self.a, "T001-01", []), (self.b, "T002-01", ["T001-01"])]:
+            (directory / "tasks").mkdir()
+            dump_yaml({"id": name, "depends_on": deps}, directory / "tasks" / f"{name}.yaml")
+        self.assertEqual(workspaces.with_dependents(self.dirs, [self.a]), self.dirs)
+        self.assertEqual(workspaces.with_dependents(self.dirs, [self.b]), [self.b])
+
     def test_mixed_review_batch(self):
         files = ["LeanHEP/Topics/A/W.lean", "topics/002-b/lean/LeanHEP/Topics/B/W.lean"]
         with patch.object(verify.subprocess, "run") as run:

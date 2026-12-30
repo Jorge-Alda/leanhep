@@ -55,12 +55,40 @@ def scaffold_package(tdir: Path) -> Path:
     return package
 
 
+def is_generated(rel: str) -> bool:
+    """Files the scoreboard bot rewrites. They are outputs, so changing them affects no topic."""
+    parts = Path(rel).parts
+    if rel == "SCOREBOARD.md" or parts[0] == "scoreboard":
+        return True
+    return len(parts) >= 3 and parts[0] == "topics" and (parts[2] == "reports" or parts[2:] == ("REPORT.md",))
+
+
+def with_dependents(dirs: list[Path], selected: list[Path]) -> list[Path]:
+    """Add topics with a task that depends on a task of a selected topic, since it may now be unblocked."""
+    upstream = {p.stem for d in selected for p in (d / "tasks").glob("*.yaml")}
+    result = []
+    for d in dirs:
+        if d in selected:
+            result.append(d)
+            continue
+        own = {p.stem for p in (d / "tasks").glob("*.yaml")}
+        if any(
+            str(dep) in upstream and str(dep) not in own
+            for p in (d / "tasks").glob("*.yaml")
+            for dep in (load_yaml(p, default={}) or {}).get("depends_on") or []
+        ):
+            result.append(d)
+    return result
+
+
 def affected_topics(dirs: list[Path], changes: list[str] | None) -> list[Path]:
     """Unknown, deleted or shared inputs conservatively select every workspace."""
     by_name = {d.name: d for d in dirs}
     roots = {d: load_yaml(d / "topic.yaml")["lean_root"] for d in dirs}
     selected = set()
     for rel in changes or []:
+        if is_generated(rel):
+            continue
         parts = Path(rel).parts
         if len(parts) >= 2 and parts[0] == "topics":
             name = parts[1]
@@ -82,11 +110,14 @@ def affected_topics(dirs: list[Path], changes: list[str] | None) -> list[Path]:
     return [d for d in dirs if d.name in selected] if selected else dirs
 
 
-def ci_matrix(base: str | None) -> dict:
+def ci_matrix(base: str | None, *, dependents: bool = False) -> dict:
     from .latex import list_topic_dirs
     from .verify import get_changed_files
 
-    dirs = affected_topics(list_topic_dirs(), get_changed_files(base) if base else None)
+    every = list_topic_dirs()
+    dirs = affected_topics(every, get_changed_files(base) if base else None)
+    if dependents:
+        dirs = with_dependents(every, dirs)
     if not dirs:
         raise ValueError("No topic workspaces found")
     return {"include": [{"topic": d.name, "workspace": topic_package(d).as_posix()} for d in dirs]}
