@@ -1,0 +1,29 @@
+review_task_id: R002-09
+reviewed_task_id: T002-09
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "Establishes two mathematically unlinked results: (Thm_1) for p : Points 2, p ∈ conf 2 ↔ p 0 - p 1 ≠ 0; and (Fn_1 := ({0} : Set E4)ᶜ, Thm_2–Thm_4) pure nonnegative measure theory on E4 (Measure E4 is ℝ≥0∞-valued, not signed, complex, or distributional): (Thm_2) for unrestricted nonnegative μ, ν : Measure E4 with ν.restrict ({0}ᶜ) = μ.restrict ({0}ᶜ), ν = μ.restrict ({0}ᶜ) + ν {0} • Measure.dirac 0 (permitting ν {0} = ⊤); (Thm_3) for finite nonnegative μ, ν agreeing on ({0}ᶜ), ν.real univ - μ.real univ = ν.real {0} - μ.real {0}; (Thm_4) for finite nonnegative μ and t : ℝ, (∃ ν : Measure E4, IsFiniteMeasure ν ∧ ν.restrict ({0}ᶜ) = μ.restrict ({0}ᶜ) ∧ ν.real univ = t) ↔ μ.real ({0}ᶜ) ≤ t (half-line lower bound caused by nonnegativity of ν, with threshold μ.real ({0}ᶜ) rather than μ.real univ when μ has an atom at 0). Scope/degenerate flags: YM.Massive.Fields.Kernel and YM.Massive.Fields.Scaling.uniform appear only in Fn_2 metadata and are never referenced in any theorem; Thm_1 is never mathematically connected to Thm_2–Thm_4; IsFiniteMeasure is essential in Thm_3 because ENNReal.toReal ⊤ = 0 breaks it for infinite off-origin mass; signed/complex measures or higher-order delta-derivative contact terms are not modeled."
+stage1_sha256: 0c2822e9cb078c5ad1717b4ed467a757c1f8ac98b5f7151ea14df3a1f83ffc22
+stage1_locked_at: "2026-12-30T09:29:29Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-30T09:29:42Z"
+edge_cases_tested: "Checked concrete separated and coincident two-point pairs linking ContactMass.mem_conf_two_iff to ContactMass.punctured via unitTimePoint := YM.position 0 1 (separated_vs_coincident_two_point_witness); checked a finite nonnegative measure with an existing atom at 0 (μ := 2 • dirac 0 + 1 • dirac unitTimePoint, μ.real punctured = 1 < 3 = μ.real univ) at three regimes: t = 2 strictly below μ.real univ (attained with negative shift ν.real univ - μ.real univ = -1 = ν.real {0} - μ.real {0}), endpoint t = 1 (attained by μ.restrict punctured with zero mass at {0}), and t = 1 / 2 < 1 (unattainable by any finite nonnegative extension) in atom_at_origin_strict_below_total_witness; checked non-redundancy of IsFiniteMeasure in ContactMass.total_mass_sub via μInf := (⊤ : ℝ≥0∞) • dirac unitTimePoint and νInf := μInf + dirac 0 (agreeing on punctured and satisfying eq_restrict_add_atom, yet νInf.real univ - μInf.real univ = 0 ≠ 1 = νInf.real {0} - μInf.real {0} via ENNReal.toReal ⊤ = 0) in infinite_off_origin_breaks_total_mass_sub; contrasted nonnegative half-line attainability against signed contact functionals L(f) = (∫ f ∂dirac unitTimePoint) + (t - 1) * f 0 reaching all t : ℝ (signed_contact_shift_reaches_all_reals); and verified absence of division/inversion operators in T002_09.lean and exact agreement between Stage-1 blind back-translation, T002_09.lean docstrings, and the public contribution summary."
+summary: "Certified T002-09 (LeanHEP.Topics.ContinuumQCD.ContactMass). All four theorems (mem_conf_two_iff, eq_restrict_add_atom, total_mass_sub, attainable_total_mass) are sorry-free, axiom-clean, and faithfully scoped to nonnegative Borel measures on YM.E4 (Measure YM.E4, with the relative-coordinate measure representation explicitly noted as an additional hypothesis on Fields.Kernel): mem_conf_two_iff proves p ∈ conf 2 ↔ p 0 - p 1 ≠ 0; eq_restrict_add_atom proves ν = μ.restrict punctured + ν {0} • Measure.dirac 0 for arbitrary nonnegative measures agreeing on punctured := ({0} : Set E4)ᶜ; total_mass_sub proves ν.real univ - μ.real univ = ν.real {0} - μ.real {0} under IsFiniteMeasure μ, IsFiniteMeasure ν, and ν.restrict punctured = μ.restrict punctured; and attainable_total_mass proves (∃ ν : Measure E4, IsFiniteMeasure ν ∧ ν.restrict punctured = μ.restrict punctured ∧ ν.real univ = t) ↔ μ.real punctured ≤ t for finite nonnegative μ and any t : ℝ. Audit witness R002_09.lean bridges mem_conf_two_iff to punctured via concrete separated and coincident pairs (separated_vs_coincident_two_point_witness), proves threshold-vs-total behavior for a concrete finite measure with an origin atom (μ.real punctured = 1 < 3 = μ.real univ, attaining t = 2 < 3 with negative shift -1, attaining the endpoint t = 1, and ruling out t = 1 / 2 in atom_at_origin_strict_below_total_witness), confirms non-redundancy of IsFiniteMeasure in total_mass_sub via an infinite off-origin measure where ENNReal.toReal ⊤ = 0 gives 0 ≠ 1 (infinite_off_origin_breaks_total_mass_sub), and contrasts the nonnegative half-line with signed contact functionals attaining every t : ℝ (signed_contact_shift_reaches_all_reals), with signed LeanProvenance verified via checkSource."
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_09.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_09.unitTimePoint_ne_zero
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_09.separated_vs_coincident_two_point_witness
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_09.atom_at_origin_strict_below_total_witness
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_09.infinite_off_origin_breaks_total_mass_sub
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_09.signed_contact_shift_reaches_all_reals
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-30T09:53:57Z"
