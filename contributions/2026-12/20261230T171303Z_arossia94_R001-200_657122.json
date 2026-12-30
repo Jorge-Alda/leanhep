@@ -1,0 +1,36 @@
+{
+  "id": "20261230T171303Z_arossia94_R001-200_657122",
+  "task_id": "R001-200",
+  "reviewed_task_id": "T001-200",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-200] Certified the linear and nonlinear phase allocations in the two-flavour chiral potential. At masses 1 and 2 and total phase π/2, the linear split leaves a sine residual of √3/2 − 1. For f = B = c = 1 and the real condensate, the exact positive branch gives a zero neutral-pion derivative and a singlet derivative of 4/√5 at zero meson fields. At total phase π the explicit up-phase formula takes the value π/2, while its left-hand limit is π for these masses.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-200.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_200.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1100,
+  "created_at": "2026-12-30T17:13:03Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "539ad11c2fed88d2e3959dc913d1fc8ab0dacafe8e66ef3b5bfa683c743e919c",
+    "report_sha256": "91184eccc988bee53e72ba0ca85702cb31b855cde8c4f2a18d1589a948d7bd10",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-30T17:12:44Z"
+  }
+}

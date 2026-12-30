@@ -1,0 +1,27 @@
+review_task_id: R001-200
+reviewed_task_id: T001-200
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Write s=a+b, h=ab/s, L=bt/s, K=at/s, F=a sin x−b sin y, G=a cos x+b cos y, R=√(a²+b²+2ab cos t), and J=ab sin(t)/R. The ten real structure entries are parameters. The half-sum and half-difference reconstruct either coefficient. For s≠0 the unique split x+y=t with ax=by is (L,K), with both weights ht. An equal split gives mean st/4 and difference (a−b)t/4, with signed mean discrepancy (a−b)²t/(4s). Put A,D=t/2 ± atan(((b−a)/s)tan(t/2)). They sum to t, interchange on mass exchange and are odd, with A=D=t/2 at equal masses. For any split F²+G²=R² and the derivative of F along x with y=t−x is G. For positive a,b and R>0, F=0 exactly at the two unit-vector branches ±(a+b cos t,b sin t)/R, where G=±R and both weighted sines are ±J. For equal masses at cos t=−1 every split gives F=G=0. On |t|<π with positive masses R>0, A,D realize the positive branch, F=R sin(x−A), G=R cos(x−A), and F=0,G>0 select exactly (A,D) for x in (−π,π). As t approaches π from below, A approaches 0, π/2 or π according as b<a, b=a or b>a. Totalised tan at its pole does not furnish those unequal-mass limits. With λ=(b−a)/s the derivative of A−L is λ(1−λ²)tan²(t/2)/(2(1+λ²tan²(t/2))) on the open interval when s≠0. The sign of b−a fixes strict monotonicity for unequal positive masses. For 0<b<a, 0<t<π one has 0<A<L<t/2<K<D<t and F(L,K)>0. F(L,K) is nonzero for positive unequal masses and 0<|t|<π. The punctured cubic limit rule and the limit (sin x−x)/x³→−1/6 give third-order coefficients for A−L, F(L,K), J−ht and (a sin L+b sin K)/2−J of ab(b−a)/(6s³), ab(a−b)/(6s²), −ab(a²−ab+b²)/(6s³), and ab(a−b)²/(12s³) respectively. For positive masses and R>0, h|sin t|≤|J|≤2h|sin(t/2)|≤h|t| and |J|≤min(a,b), with 2h≤s/2. Simultaneous opposite shifts of input and background phases preserve the real matrix potential at every field. At the field origin it is −f²B G(x+u,y+v)−2cf⁴ cos(u+v−z). In the family u=v=z=0, for f,B,a,b>0 and |t|<π the third-coordinate derivative is fBF. The exact positive branch minimizes the mass term along fixed-sum shifts and has fourth-coordinate derivative 2fBJ, nonzero at t≠0. The linear split has nonzero third-coordinate derivative for unequal masses and t≠0. The family with (u,v,z)=(−x,−y,−t) has determinant exp(−it), vanishing effective sines and the zero-phase potential pointwise. Its origin value is −f²Bs−2cf⁴, and for f≠0 all field-direction derivatives vanish there. For B,c,a,b≥0 it minimizes over independent background angles at zero fields. For f≠0, B,a,b>0 and 0<|t|<π its value lies strictly below the origin value of the exact u=v=z=0 family, whose z is different. The s=0 and R=0 quotients are totalised, and uniqueness and division statements carry their explicit guards."
+stage1_sha256: df705da1f61df3d831589931021213b0379cde29500f838d5efedd4ca4c652ab
+stage1_locked_at: "2026-12-30T17:05:30Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-30T17:05:31Z"
+edge_cases_tested: "At masses 1 and 2 the positive radius is 1 at π, yet the endpoint value of the explicit split gives residual −1. The principal-branch solution theorem assumes |ᾱ| < π. The rational-angle grid found a zero radius at π for equal unit masses and none for masses 1 and 2. At equal masses and cos ᾱ = −1 both the residual and the mass-weighted cosine sum vanish for every split. The cubic limits hold at fixed positive masses as ᾱ approaches zero through nonzero values. For f ≠ 0, B and both masses positive and 0 < |ᾱ| < π, the energy comparison uses ξ = −ᾱ and ξ = 0. For nonnegative B, c and masses, the aligned prescription minimizes over diagonal condensate phases at zero meson fields. The linked operator and continuum claims retain partial status."
+summary: Certified the linear and nonlinear phase allocations in the two-flavour chiral potential. At masses 1 and 2 and total phase π/2, the linear split leaves a sine residual of √3/2 − 1. For f = B = c = 1 and the real condensate, the exact positive branch gives a zero neutral-pion derivative and a singlet derivative of 4/√5 at zero meson fields. At total phase π the explicit up-phase formula takes the value π/2, while its left-hand limit is π for these masses.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_200.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_200.linear_split_residual_at_half_pi
+  - LeanHEP.Topics.StrongCP.Audits.R001_200.exact_split_tadpoles_at_half_pi
+  - LeanHEP.Topics.StrongCP.Audits.R001_200.unequal_mass_endpoint
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-30T17:13:03Z"
