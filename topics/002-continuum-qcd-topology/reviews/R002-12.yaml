@@ -1,0 +1,26 @@
+review_task_id: R002-12
+reviewed_task_id: T002-12
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "For continuous real Q and continuous complex h on a compact space with measurable opens and finite measure, differentiating the exponential integral at any real t inserts iQ. At fixed indices the raw and normalized linear functionals obey the corresponding insertion rule. The first two moments are real because they are integrals of real weights divided by the real normalizer Z. If Z is nonzero, G(0)=1 and G lies in the open right half-plane for |t| < norm(Z)/(1+integral of |Q| |r|). This gives a local principal logarithm. At slit-plane points the derivative of -log(G)/V is -i times the tilted first moment divided by V. For V>0 and Z nonzero the first two derivatives at zero are -i m1/V and (m2-m1^2)/V. For nonzero V dropping the squared mean, or obtaining zero slope in that formula, is equivalent to m1=0. Constant Q=c has slope -ic/V and zero curvature. Every local logarithm continuous at zero differs near zero by one constant integer multiple of 2 pi i, preserving both derivatives. Totalized Z=0 or V=0 gives the identically zero function. For nonzero Z,V the real centered expression is the weighted centered square integral divided by V Re Z. With nonnegative weight, positive Re Z and V>0 the curvature is nonnegative, vanishing exactly when Q equals its mean wherever the weight is nonzero in this fixed family. Separate three-point sums with signed weights (-1,3,-1) and complex weights (i,1-2i,i) have zero mean, stay in the slit plane, and give second derivatives -2/V and 2i/V. These examples do not assert that the abstract fixed objects realize the three-point laws. No limiting parameters or global logarithm for arbitrary Q are supplied."
+stage1_sha256: 166ef6feae7fdfc46de5ccf3f0760d1fce0bfd1e5a022864b3c78a4f6baed57b
+stage1_locked_at: "2026-12-30T13:05:32Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-30T13:05:33Z"
+edge_cases_tested: For the six-flavor witness the rate is strictly positive. The link-entry charge equals 1 when all links are the identity and -1 when all links are diag(-1,-1,1). Constant charge 2 tests the squared-mean subtraction. In a separate equal-weight two-point calculation with charges 0 and 2, the normalized tilt is (1+exp(2it))/2. The CLI grid detects its zero at pi/2. For nonzero partition function, the normalized tilt lies in the slit plane for all sufficiently small real t. The reviewed zero-normalization and zero-volume cases use totalized operations.
+summary: Certified the finite-regulator curvature formula at zero for nonzero partition function and positive volume. For the six-flavor regulator at unit coupling with paired masses 1, 2 and 3, the link-entry charge has strictly positive real curvature at every positive volume. On the same regulator at unit volume, constant charge 2 has second moment 4, slope -2i and zero curvature.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_12.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_12.linkEntry_curvature_pos
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_12.constantCharge_curvature
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-30T13:11:13Z"
