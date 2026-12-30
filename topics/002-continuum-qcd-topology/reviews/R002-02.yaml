@@ -1,0 +1,26 @@
+review_task_id: R002-02
+reviewed_task_id: T002-02
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: For each fixed pair of indices and each admissible record, write L for its raw map, c = L(1), and A(x) = inv(c) L(x). Both identities are definitional. At c = 0 the total inverse is zero, so A is the zero map and A(x) = 0 for every x, including 1. This implication does not require L itself to vanish. For c different from zero the unit value is 1, by the imported unit law or cancellation. Thus A(1) = 1 exactly when c is nonzero and exactly when L(1) is nonzero. The imported reality law c = ofReal(c.re) gives c = 0 iff c.re = 0, so either strict sign of c.re suffices for normalization. Each of A(1) different from 1, A(1) = 0, and A = 0 is equivalent to c = 0. Failure at the unit therefore forces pointwise collapse. A zero at an arbitrary input need not do so. The alternatives exhaust every admissible record. The types give no witness for existence of records with either sign or with zero mass. They address each fixed record and contain no limiting statement.
+stage1_sha256: d361986bbe57740cc2f0bacf1879e3d85f0b34016a91a4b20d1012e0d7b83cdb
+stage1_locked_at: "2026-12-30T03:05:14Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-30T03:05:21Z"
+edge_cases_tested: Checked both signs of a nonzero real denominator and the zero case in the unit formula. The scalar grid for c/c flagged c = 0 and gave 1 at each nonzero sample. The negative and zero cases in T002-02 are implications. For the concrete positive case, the empty flavor product reduces the gauge rate to the unnormalized Wilson factor YM.Wilson.bare.
+summary: Certified T002-02 for a fixed finite regulator. The average preserves the unit exactly when the real partition function is nonzero. A zero partition function makes the average vanish on every insertion under the total inverse. The audit proves positivity for zero flavors at any real coupling and exhibits a side-two regulator at unit coupling whose average takes 1 to 1 and 1 + 1 to 2.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_02.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_02.zeroFlavor_partition_pos
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_02.unitCoupling_witness
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-30T03:10:59Z"
