@@ -1,0 +1,34 @@
+{
+  "id": "20261230T074838Z_Jorge-Alda_T002-10_005c3b",
+  "task_id": "T002-10",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Characterize the local nonvanishing domain near t = 0 for complex charge tilts of finite massive QCD regulators in T002_10.lean. For arbitrary R : YM.Massive.Regulator n F and continuous real charge Q : C(YM.QCD.Lat.Grid n, ℝ) (without topological quantization or volume-independent radius assumptions), defines tiltInsertion, tiltedZ, tiltedUnitAverage, nonvanishingDomain, chargeMomentAbs, totalAbsWeight, tiltedFunctional, and rawTiltedFunctional; proves global Lipschitz bounds (norm_tiltedZ_sub_le, norm_tiltedUnitAverage_sub_le), continuity, and openness of nonvanishingDomain (isOpen_nonvanishingDomain). Proves nonvanishing_near_zero_iff and tilted_nonvanishing_domain_characterization: nonvanishingDomain R Q contains an open interval (-δ, δ) (δ > 0) (equivalently nonvanishingDomain R Q ∈ 𝓝 0 or 0 ∈ nonvanishingDomain R Q) iff R.Z ≠ 0 iff R.average 1 = 1 (via T002-02) iff R.Z.re ≠ 0. When R.Z = 0, proves tiltedUnitAverage R Q t = 0, nonvanishingDomain R Q = ∅, and tiltedFunctional R Q t = 0 for all t : ℝ (under Lean's total inverse 0⁻¹ = 0). When R.Z ≠ 0, proves 1 - ‖R.Z‖⁻¹ * chargeMomentAbs R Q * |t| ≤ (tiltedUnitAverage R Q t).re ≤ ‖tiltedUnitAverage R Q t‖, global constancy tiltedUnitAverage R Q t = 1 if chargeMomentAbs R Q = 0, explicit nonvanishing radii |t| < ‖R.Z‖ / chargeMomentAbs R Q (when 0 < chargeMomentAbs R Q), branch-free δ = ‖R.Z‖ / (chargeMomentAbs R Q + 1) > 0, coarse radius ‖R.Z‖ / (Qmax * totalAbsWeight R) (when 0 < Qmax and ∀ U, |Q U| ≤ Qmax), and cosine radius |t| < π / (2 * Qmax) under ∀ U, 0 ≤ R.gaugeRate U, 0 < R.Z.re, 0 < Qmax, and ∀ U, |Q U| ≤ Qmax; proves tiltedUnitAverage R Q t ≠ 0 ↔ R.Z ≠ 0 ∧ tiltedZ R Q t ≠ 0, tiltedFunctional R Q t 1 = 1 ↔ tiltedUnitAverage R Q t ≠ 0, and tiltedFunctional R Q t = rawTiltedFunctional R Q t for all t : ℝ when R.Z ≠ 0. Adds three abstract compact-measure-space countermodels (abstract_positive_weight_zeros_and_shrinking_radius, abstract_signed_weight_arbitrarily_small_zero, abstract_zero_partition_nonzero_tiltedZ) showing real zeros at π / (2 * α) (α > 0) and shrinking zero locations π / (2 * m) (m : ℕ, 0 < m; no m-independent neighborhood of 0) under positive weights, arbitrarily small zeros t₀ ∈ (0, π / 2) under sign-changing weights on Fin 3 with |Q| ≤ 1 and 0 < c.re (c := Z 0 ≠ 0), and Z 0 = 0 collapse ((Z 0)⁻¹ * Z t = 0) despite Z (π / 2) = Complex.I ≠ 0. Sorry-free with signed LeanProvenance (t002_10_provenance) verified via checkSource on 16 pinned declarations.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_10.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 36,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1058,
+  "created_at": "2026-12-30T07:48:38Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "92c44783f79aaefb164bc8cfb98edcabb80365aefaf90ff459ad4b2147c04312",
+    "report_sha256": "8967eeae680e80d2b14c879affbcd4b827be52bf3e5555832557447bba4b8f58",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-30T07:46:59Z"
+  }
+}
