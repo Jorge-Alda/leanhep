@@ -1,0 +1,36 @@
+{
+  "id": "20261230T071149Z_arossia94_R002-05_7138c5",
+  "task_id": "R002-05",
+  "reviewed_task_id": "T002-05",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-05] Certified T002-05 for fixed arity, labels and averaging data. At a separated limit, compact-uniform scaling controls the error at the moving positions. Euclidean smoothness then identifies the evaluation limit on the quotient labels. At a collision the result gives eventual escape from each fixed compact subset of separated configurations. The audit exhibits a separated pair with a common compact ball and arbitrarily delayed entry, and an abstract scalar evaluation on a path starting at the boundary with nonzero finite-index error and limit one.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-05.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_05.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1047,
+  "created_at": "2026-12-30T07:11:49Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "c919687d898f4f070917cf08b9ca12ef23163e975b7cd298dec72b9ace1cc40a",
+    "report_sha256": "ed0e3865569e5bfa26f8f361ff170e17b05be025a6f956375dbf421bcb798068",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-30T07:11:38Z"
+  }
+}

@@ -1,0 +1,27 @@
+review_task_id: R002-05
+reviewed_task_id: T002-05
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "1. For q converging to x in an open U, the range of a tail together with x is a compact subset of U in any topological space. The compact set may depend on q. 2. In a proper metric space one positive closed ball about x is compact, contained in U, and eventually contains each such q, with a cutoff per sequence. 3. Suppose for each compact K contained in U and each positive epsilon there is a cutoff after which the error is bounded by epsilon for every y with p_i(y) in K. Then along every z_i with p_i(z_i) tending to x in U the moving-point error tends to zero. 4. Continuity of g at x gives E(z_i,i) tending to g(x). 5. In a Hausdorff space, convergence outside U implies eventual escape from each fixed compact K in U. 6. On the punctured line the spike of height i on |y| <= 1/(i+1) vanishes eventually on each such compact. At z_i=1/(i+1) it equals i and has no finite complex limit, even with smooth zero g. The denominator is positive at every natural index. 7. On the whole line with g zero at zero and one elsewhere and E=g, the same sequence yields value one and zero error although g(0)=0. 8-10. The admissible configuration set is universal for n<=1 and excludes the zero tuple for n>=2. Each interior point has the common positive compact ball of item 2. 11. The supplied smoothness field gives continuity of the kernel for each fixed input tuple at every interior point by openness. 12-14. For fixed sequence, calibration and label data, compact-uniform control supplied by the scaling hypothesis yields vanishing error against the kernel at the moving positions for every approximating path. Regularity adds convergence to the kernel at the limiting position. For n<=1 all limiting positions are admissible. 15. Coverage supplies existence of an approximating path for each admissible point. 16. Two kernels on the same data with both structures agree at each admissible point on the displayed quotient labels by uniqueness of the same sequence limit. Equality on arbitrary vectors or at collisions does not follow. 17. Positions converging outside the admissible set eventually avoid each fixed compact inside it, even if they always lie in the set. This gives no value for the evaluations. 18. The bundle collects the interior ball, both path limits, path existence, per-compact escape and the two arity cases. Scaling, coverage and regularity are input fields. The scalar counterexamples are abstract and do not construct instances of those structures."
+stage1_sha256: 22b98cc765c059d84e2027475125570a53e4a7f353fbbf1e68feeedc7489017d
+stage1_locked_at: "2026-12-30T07:06:43Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-30T07:06:51Z"
+edge_cases_tested: For two points with zero spatial coordinates and times zero and one, the time coordinates distinguish the pair. For every N a path is at the collision through index N and equals the separated pair thereafter. On (0,2) the scalar test starts at 2, approaches 1, and its error 1/(i+1) is positive at every natural index. The CLI grid found no denominator zero for N=1 through 12. Its tail-spread flag for the reciprocal is resolved by the Lean limit. The original boundary spike and discontinuous-kernel examples concern abstract scalar data. The review does not construct a QCD scaling solution.
+summary: Certified T002-05 for fixed arity, labels and averaging data. At a separated limit, compact-uniform scaling controls the error at the moving positions. Euclidean smoothness then identifies the evaluation limit on the quotient labels. At a collision the result gives eventual escape from each fixed compact subset of separated configurations. The audit exhibits a separated pair with a common compact ball and arbitrarily delayed entry, and an abstract scalar evaluation on a path starting at the boundary with nonzero finite-index error and limit one.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_05.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_05.separated_pair
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_05.no_common_entry_time
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_05.scalar_moving_evaluation
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-30T07:11:49Z"
