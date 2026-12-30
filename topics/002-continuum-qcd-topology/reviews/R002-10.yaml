@@ -1,0 +1,25 @@
+review_task_id: R002-10
+reviewed_task_id: T002-10
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "For fixed indices, fixed data and a continuous real q, write g for the real density, c=P(0)=∫g, P(t)=∫exp(itq)g, H(t)=c⁻¹P(t), D={t | H(t)≠0}, M=∫|q||g| and L=∫|g|. The unit phase insertion is 1 at zero. The complex phase chord is bounded by the difference of its real arguments. The three integrands are integrable, M,L≥0 and ‖c‖≤L. A pointwise bound |q|≤K gives M≤KL. For any s,t, the Lipschitz bounds for P and H are M and ‖c‖⁻¹M. Both functions are continuous and D is open. If c≠0, H(0)=1 and both Re H(t) and ‖H(t)‖ are at least 1−M|t|/‖c‖. When M=0, H(t)=1 everywhere. For M>0, Re H(t)>0 and H(t)≠0 for |t|<‖c‖/M. The radius ‖c‖/(M+1) is positive for either value of M. If K>0 bounds |q|, the radius ‖c‖/(KL) also works because L≥‖c‖>0. With g≥0, Re c>0 and the same bound on |q|, strict positivity holds for |t|<π/(2K). A zero-free neighborhood exists iff c≠0, equivalently D is a neighborhood of zero, 0∈D, the averaged linear form sends 1 to 1, or Re c≠0. Pointwise H(t)≠0 iff c≠0 and P(t)≠0. The normalized tilted form sends 1 to 1 exactly on D. If c≠0 it agrees with the raw tilted form for all t, including zeros where both are zero by total inversion. If c=0, H and the normalized tilted form vanish identically and D is empty. The equal-weight pair at ±a gives cos(at), vanishing at π/(2a) for a>0, and positive integer scales varying across pairs admit zeros arbitrarily close to zero. A signed three-point family with |q|≤1 and positive c has a zero at each prescribed t₀∈(0,π/2) for the corresponding choice of weights. The signed pair yields c=0 yet P(π/2)=i. These finite examples delimit the open interval and the scope of uniformity. The final package concerns one fixed system, with assumptions on signs and bounds only where indicated."
+stage1_sha256: 515bf95905834c2a242d1fffd1c93e6125a4851158622994e1144eb34ce1bdf5
+stage1_locked_at: "2026-12-30T09:13:30Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-30T09:13:31Z"
+edge_cases_tested: The witness evaluates the normalized average at nonzero tilt and proves unit preservation for every real tilt. With R.Z = 0, total inversion gives an empty domain and the zero averaged tilt. The abstract signed pair nevertheless has raw value i at π/2. With R.Z ≠ 0 and zero absolute charge moment, the normalized phase stays one. For a positive moment the ratio bound uses a strict inequality. In the positive two-point model the grid found zeros of cos(Nπ/2) for N = 1, 3, 5, 7, 9, 11. This attains the endpoint for unit charge magnitude and illustrates how changing the charge scale changes the radius. In the signed three-point example at t₀ = π/3, the raw value at zero is 1/3 and the tilted denominator vanishes at π/3. The sign assumption is therefore essential to the cosine bound. Both finite examples are abstract measures. Stage 2 lists no literature claim records.
+summary: For a fixed finite regulator, the normalized tilt has a zero-free neighborhood of zero exactly when R.Z ≠ 0. At side two with unit gauge coupling, zero flavors and constant unit charge, the normalized phase is exp(it) for every real t. It equals −1 at π, where the tilted functional still sends the unit to one.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_10.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_10.unitCharge_witness
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-30T09:21:32Z"
