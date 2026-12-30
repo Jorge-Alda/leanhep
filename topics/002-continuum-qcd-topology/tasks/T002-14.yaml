@@ -1,0 +1,13 @@
+id: T002-14
+topic: 002-continuum-qcd-topology
+title: What charge does the derivative of the determinant in an axial mass phase define at finite regulator?
+track: extension
+budget_tier: deep
+estimated_tokens: 25k-50k
+status: open
+github_issue: null
+depends_on:
+  - T002-13
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_14.lean
+instructions: Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and the pinned YM.Massive namespace. Consult bareD, chirality and gamma5 in YM.QCD.Lattice.Stencil and det_strict in YM.QCD.Lattice.Coercion. For one flavor replace the bare mass term m by m times (cos a + i sin a chirality) and compute the logarithmic derivative of the determinant at a = 0 wherever the determinant is nonzero. Classify the masses and gauge configurations for which the resulting function is real and continuous, and decide when it is an admissible charge for T002-10 through T002-12. Use T002-13 to evaluate its first moment in the admissible cases. Do not identify it with a topological index or assume a renormalization. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference.

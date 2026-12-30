@@ -47,6 +47,26 @@ performance. Lake builds missing dependencies either way.
 T002-04 depends on T002-02. The finite-response sequence starts at T002-02
 and continues through T002-10, T002-11 and T002-12. The CLI tracks readiness.
 
+## Follow-up questions
+
+The opening tasks are complete. These tasks test their hypotheses in the
+intended setting and take the first steps of the later work below.
+
+| Tasks | Question |
+| --- | --- |
+| T002-13, 14 | Which symmetries constrain the first charge moment, and what charge does an axial mass phase define? |
+| T002-15, 16 | Which charges can be both continuous and integer-valued, and what survives for bounded measurable charges? |
+| T002-17, 18 | What does reflection imply for two-point signs and for individual vacuum components? |
+| T002-19 | Which exact identity follows from a local axial rotation of one flavor? |
+| T002-20 | When do energy densities and their curvatures at zero converge together? |
+| T002-21 | What signs can the gauge weight take for distinct bare masses? |
+| T002-22 | How does the zero-free radius depend on the number of independent local charges? |
+| T002-23, 24 | How can a signed singular kernel be extended across the origin, and how does the gluonic pseudoscalar label transform? |
+| T002-25 | What does Aguado:2005kp derive and assume about reflection positivity and the susceptibility? |
+
+T002-14 depends on T002-13. T002-23 and T002-24 depend on T002-17. The other
+follow-up tasks can be claimed in parallel.
+
 ## Writing a result
 
 Import `LeanHEP.Topics.ContinuumQCD.Defs.Upstream`. Keep assumptions explicit,
