@@ -1,0 +1,33 @@
+review_task_id: R001-203
+reviewed_task_id: T001-203
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: "For the open difference matrix P on N≥2 sites, the image is exactly the zero-sum subspace, the kernel is zero and PᵀP is positive definite with tridiagonal entries 2,−1. For the cyclic difference C the image is the same, but the kernel is precisely the constants. Gaussian quadratic moments are integrable for a positive definite real symmetric precision. At d>0 the unregulated P partition integral is positive and its normalized site moment equals Kxy=(δxy−1/N)/(2d). For both P and C at fixed N,x,y the ε↓0 limit gives Kxy, positive on the diagonal and negative off it. No positive unregulated partition integral is asserted for C. At positive d,ε the cross moment of d-weighted window sums has the spectral weights λ/(λ+ε). If all outputs sum to zero the full sum and its second moment vanish. If the image equals the zero-sum space, ε↓0 gives the cross moment (d/2)(|A∩B|−|A||B|/N), the window second moment dm(N−m)/(2N) and the volume-normalized moment F=(1−m/N)/2 for m>0. For a proper nonempty window the regulated normalized moment strictly decreases with ε and lies strictly between 0 and F, with lower and error estimates using a positive lower bound on the nonzero spectrum. Its upper bound is d‖Dᵀ1_W‖²/(2mε), reducing to d/(2mε) for the open prefix. Complementary charges are opposite, their second moments equal, and the two algebraic F values sum to 1/2. F strictly decreases with m, while the variance peaks at floor(N/2), attaining dN/8 for even N and d(N²−1)/(8N) for odd N. The shifted connected moment equals the unshifted one for ε>0; the raw moment adds md u². At full size these give zero and Nd u². Averaging the regulator-limit raw formula over the real Gaussian exp(−Nd t²) gives 1/2. At fixed d>0 and fixed m the diagonal tends to 1/(2d), off-diagonal to zero and F to 1/2, but the full F stays zero. If m/N→r then F→(1−r)/2; for fixed nonzero shift the raw formula diverges when m→∞ and 1≤N, m≤N. On the explicit open prefix m=k+1,N=(k+1)²+1, the normalized moment tends to zero at each fixed ε>0, while removing ε first yields F and then 1/2. At fixed Ω=Nd>0, N→∞ and m/N→r the raw formula tends to rΩu²+(1−r)/2, the diagonal diverges and the off-diagonal is −1/(2Ω) at nonzero N. The d-weighted row transform gives zero at frequency zero and 1/2 at nonzero frequencies. For b>0 the inverse-square scales from 1/√(2b) and 2/√b multiply 1/2 by factors giving b and b/8 respectively. Their scaled F values differ for m<N and both vanish at full size. At an empty window the actual normalized ratio is zero by totalized division while F_N(0)=1/2. Formal expressions at empty windows or outside 0≤m≤N need not represent normalized window moments. No general simultaneous limit or continuum ensemble identification follows."
+stage1_sha256: e85ad7383779481023e3430669d9bc6eaf25c5a14cc0ec4b68ec13d8055a9a50
+stage1_locked_at: "2026-12-30T23:03:46Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-30T23:03:50Z"
+edge_cases_tested: "On the four-site examples at unit cell volume, (1,0,−1,0) has zero sum and lies outside the image of the disconnected divergence. On the connected open chain the first two sites have susceptibility (2+ε)/(4((2+ε)²−2)) for ε>0, tending to 1/4 as ε decreases to zero. At an empty window Lean assigns the normalized susceptibility zero, whereas the size formula gives 1/2 at M=0."
+summary: The docstring of complementary_window_identities in T001-203 interprets the algebraic sum of the two window-size formulas as a susceptibility limit under zero-total-charge containment. At unit cell volume on two disconnected edges, the first edge and its complement both have zero susceptibility for every positive regulator, with positive Gaussian normalization. Their sum tends to zero as the regulator decreases to zero, while the size formulas sum to 1/2. For positive cell volume, N≥2 and a nonempty proper window, equality of the divergence image with the full zero-sum subspace suffices to obtain the stated limit of 1/2.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_203.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_203.twoEdges_pair
+  - LeanHEP.Topics.StrongCP.Audits.R001_203.twoEdges_partition_and_range
+  - LeanHEP.Topics.StrongCP.Audits.R001_203.twoEdges_complementary_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_203.complementary_limit_of_full_image
+  - LeanHEP.Topics.StrongCP.Audits.R001_203.chain_pair_charge
+  - LeanHEP.Topics.StrongCP.Audits.R001_203.chain_precision_test
+  - LeanHEP.Topics.StrongCP.Audits.R001_203.chain_pair_susceptibility
+  - LeanHEP.Topics.StrongCP.Audits.R001_203.chain_pair_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_203.empty_window_boundary
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-30T23:12:28Z"
