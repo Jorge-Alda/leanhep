@@ -8576,14 +8576,21 @@ items:
     mathematical_summary: The authors restrict the zero-momentum projection to integration over full spacetime and distinguish integration over a finite Ω₁.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianWindow_shifted_fourier_4d
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianSusceptibility_eq_shape
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.tendsto_gaussianSusceptibility_large_R
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:24Z"
-    notes: "See Ai:2024cnp#EQ-49 and Ai:2024cnp#CLAIM-119."
+    notes: "See Ai:2024cnp#EQ-49 and Ai:2024cnp#CLAIM-119.
+      T001-199 encodes finite-radius momentum sampling via the Euclidean Gaussian window gaussianWindow R (R > 0), proving nonzero momentum weighting gaussianWindowHat R p = pi^2 R^4 exp(-R^2 ||p||^2 / 4) > 0 for R > 0 and vanishing of gaussianSusceptibility chi_0 R m_K as R -> +infinity for fixed m_K > 0."
   - id: "Ai:2024cnp#ASSUMP-77"
     kind: assumption
     title: Frozen-topology observation used for comparison
@@ -8621,13 +8628,18 @@ items:
     mathematical_summary: For the example the authors adopt a massive pole or use m_K as a regulator representing the absence of the simple massless pole. They leave its relation to a finite-volume cutoff open.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.massiveKernel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianSusceptibility_eq_expInt
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:25Z"
+    notes: "T001-199 encodes the massive Euclidean kernel ansatz massiveKernel mK p = ||p||^2 / (||p||^2 + mK^2) with explicit parameter mK > 0 (and compares mK = 0 in gaussianSusceptibility_massless and mK -> 0^+ in tendsto_gaussianSusceptibility_massless_limit), keeping continuum 4D QCD renormalization separate."
   - id: "Ai:2024cnp#ASSUMP-79"
     kind: assumption
     title: Window used to estimate a finite region
@@ -8644,14 +8656,23 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-78"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.invertedWindow_ge_exp_neg_one
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.not_integrable_invertedWindow
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.not_integrable_invertedWindow_fourier
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianWindow_fourier_4d
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:25Z"
-    notes: "Ai:2024cnp#EQ-100 retains the printed window."
+    notes: "Ai:2024cnp#EQ-100 retains the printed window.
+      T001-199 proves that for every R > 0 the printed inverted window invertedWindow R x (= exp(-R^2 / ||x||^2) for x != 0, extended by 0 at x = 0) satisfies exp(-1) <= invertedWindow R x < 1 for ||x|| >= R (not suppressing large-r fluctuations) and is not Lebesgue integrable on R^4 (nor is its Fourier integrand for any p, y : Vec4), while encoding the corrected Gaussian window gaussianWindow R x = exp(-||x||^2 / R^2)."
   - id: "Ai:2024cnp#LIMIT-49"
     kind: validity_limit
     title: Center for the massive-correlator evaluation
@@ -8669,13 +8690,20 @@ items:
       - "Ai:2024cnp#ASSUMP-78"
       - "Ai:2024cnp#ASSUMP-79"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianWindow_shifted_fourier_4d
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.unshiftedGaussianSusceptibility_massless
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.norm_unshiftedGaussianSusceptibility_le
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:26Z"
+    notes: "T001-199 proves that for R > 0, shifting the Gaussian window to x - y makes the 4D Fourier transform y-independent (gaussianWindow_shifted_fourier_4d), whereas for an unshifted window centered at 0 and R > 0 the m_K = 0 integral equals chi_0 * exp(-||y||^2 / R^2) (unshiftedGaussianSusceptibility_massless, matching chi_0 at y = 0) and for R > 0, m_K > 0 satisfies ||unshiftedGaussianSusceptibility chi_0 R m_K y|| <= |chi_0| * susceptibilityShape (R^2 m_K^2 / 4)."
   - id: "Ai:2024cnp#LIMIT-50"
     kind: validity_limit
     title: Two size regimes relative to the inverse mass
@@ -8693,13 +8721,20 @@ items:
       - "Ai:2024cnp#ASSUMP-78"
     validity_limits:
       - "Ai:2024cnp#LIMIT-49"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: encoded_as_hypothesis
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.tendsto_gaussianSusceptibility_small_R
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.tendsto_gaussianSusceptibility_large_R
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.tendsto_mul_susceptibilityShape_atTop
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:27Z"
+    notes: "T001-199 formalizes the two limits z = R^2 m_K^2 / 4 -> 0^+ (R -> 0^+ at fixed m_K > 0, limit chi_0) and z -> +infinity (R -> +infinity at fixed m_K > 0, limit 0 with leading coefficient z * susceptibilityShape z -> 2)."
   - id: "Ai:2024cnp#ASSUMP-80"
     kind: assumption
     title: Premise attributed to topology-independent PCAC arguments
@@ -11370,14 +11405,21 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2024cnp#LIMIT-48"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianWindow_shifted_fourier_4d
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianSusceptibility_eq_expInt
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.unshiftedGaussianSusceptibility_massless
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:27Z"
-    notes: "Here y is held fixed. Compare the double insertion in Ai:2024cnp#EQ-84."
+    notes: "Here y is held fixed. Compare the double insertion in Ai:2024cnp#EQ-84.
+      T001-199 evaluates the Gaussian-windowed 4D Euclidean momentum integral (R > 0, m_K > 0) for the massive ansatz massiveKernel mK p = ||p||^2 / (||p||^2 + mK^2), keeping continuum 4D QCD operator/renormalization derivations separate."
   - id: "Ai:2024cnp#CLAIM-132"
     kind: claim
     title: Momenta sampled by a finite region
@@ -11394,14 +11436,21 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2024cnp#LIMIT-48"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianWindow_fourier_4d
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianSusceptibility_eq_shape
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.tendsto_gaussianSusceptibility_large_R
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:28Z"
-    notes: "See Ai:2024cnp#EQ-98."
+    notes: "See Ai:2024cnp#EQ-98.
+      T001-199 proves that the Gaussian window exp(-r^2/R^2) (R > 0) weights all momenta p by gaussianWindowHat R p = pi^2 R^4 exp(-R^2 ||p||^2 / 4) > 0, giving strictly positive susceptibilityShape (R^2 m_K^2 / 4) in (0, 1) for R, m_K > 0 and vanishing as R -> +infinity (the general distributional delta-function projection over arbitrary regions Omega_1 is not formalized)."
   - id: "Ai:2024cnp#CLAIM-133"
     kind: claim
     title: Compatibility of local fluctuations with vanishing global susceptibility
@@ -11419,14 +11468,25 @@ items:
       - "Ai:2024cnp#ASSUMP-77"
     validity_limits:
       - "Ai:2024cnp#LIMIT-48"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianSusceptibility_eq_shape
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.susceptibilityShape_bounds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.tendsto_gaussianSusceptibility_small_R
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.tendsto_gaussianSusceptibility_large_R
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.tendsto_gaussianSusceptibility_massless_limit
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:28Z"
-    notes: "See Ai:2024cnp#EQ-85, Ai:2024cnp#EQ-86 and Ai:2024cnp#CLAIM-119."
+    notes: "See Ai:2024cnp#EQ-85, Ai:2024cnp#EQ-86 and Ai:2024cnp#CLAIM-119.
+      T001-199 proves in the Euclidean Gaussian-windowed massive-kernel model that for every R > 0 and m_K > 0, susceptibilityShape (R^2 m_K^2 / 4) lies in (0, 1), so gaussianSusceptibility chi_0 R m_K = chi_0 * susceptibilityShape (R^2 m_K^2 / 4) is nonzero whenever chi_0 != 0, tends to chi_0 as R -> 0^+ at fixed m_K > 0 (or as m_K -> 0^+ at fixed R > 0), and tends to 0 as R -> +infinity at fixed m_K > 0; continuum QCD and lattice dynamics are kept separate."
   - id: "Ai:2024cnp#EQ-99"
     kind: equation
     title: Massive ansatz for the current correlator
@@ -11448,13 +11508,20 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-78"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.massiveKernel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianSusceptibility_massless
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianSusceptibility_eq_expInt
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:29Z"
+    notes: "T001-199 encodes the contracted Euclidean ansatz p_mu p_nu * (chi_0 delta_{mu nu} / (p^2 + m_K^2)) = chi_0 * massiveKernel mK p and evaluates its 4D Gaussian-windowed Fourier integral; the ansatz itself is an explicit input rather than derived from continuum QCD."
   - id: "Ai:2024cnp#CLAIM-134"
     kind: claim
     title: Conditional argument against requiring a massless pole
@@ -11471,14 +11538,23 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-78"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianSusceptibility_eq_shape
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.susceptibilityShape_bounds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.tendsto_gaussianSusceptibility_small_R
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.tendsto_gaussianSusceptibility_large_R
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:30Z"
-    notes: "The ansatz is Ai:2024cnp#EQ-99."
+    notes: "The ansatz is Ai:2024cnp#EQ-99.
+      T001-199 proves the mathematical antecedent in the Euclidean Gaussian-window model: for any m_K > 0 and R > 0, susceptibilityShape (R^2 m_K^2 / 4) lies in (0, 1), so gaussianSusceptibility chi_0 R m_K = chi_0 * susceptibilityShape (R^2 m_K^2 / 4) is nonzero whenever chi_0 != 0 while approaching chi_0 as R -> 0^+ and 0 as R -> +infinity (at fixed m_K > 0); the EFT/physical pole inference is kept separate."
   - id: "Ai:2024cnp#EQ-100"
     kind: equation
     title: Printed radial window in the Fourier integral
@@ -11499,14 +11575,25 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-79"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.invertedWindow_ge_exp_neg_one
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.not_integrable_invertedWindow
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.not_integrable_invertedWindow_fourier
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianWindow_fourier_4d
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianWindow_shifted_fourier_4d
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:30Z"
-    notes: "Compare the finite-region expression Ai:2024cnp#EQ-98."
+    notes: "Compare the finite-region expression Ai:2024cnp#EQ-98.
+      T001-199 proves that for every R > 0, the printed inverted window exp(-R^2 / ||x||^2) stays >= exp(-1) on ||x|| >= R and fails Lebesgue integrability on R^4 (not_integrable_invertedWindow, not_integrable_invertedWindow_fourier for every p, y : Vec4), whereas the corrected Gaussian window exp(-||x||^2 / R^2) has exact 4D Fourier transform pi^2 R^4 exp(-R^2 ||p||^2 / 4) (gaussianWindow_fourier_4d, y-invariant when centered at y in gaussianWindow_shifted_fourier_4d)."
   - id: "Ai:2024cnp#EQ-101"
     kind: equation
     title: Printed exponential-integral formula
@@ -11534,14 +11621,31 @@ items:
       - "Ai:2024cnp#ASSUMP-79"
     validity_limits:
       - "Ai:2024cnp#LIMIT-49"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.expIntE1
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.expIntEi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianSusceptibility_eq_expInt
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.susceptibilityShape_eq_expInt
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.gaussianSusceptibility_eq_shape
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.printedEQ101_eq_gaussianSusceptibility
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.printedEQ101_mismatched_mass_diverges
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.tendsto_wrongSignShape_atTop
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:31Z"
-    notes: "See Ai:2024cnp#EQ-99 and Ai:2024cnp#EQ-100. For the centered Gaussian convention in a working copy of cpconservation.tex, use \\({\\rm e}^{-r^2/R^2}\\) at L1121 and L1123, \\(\\chi_{\\Omega_R}\\) at L1123 and \\(R^4 m_K^4/16\\) at L1127. The excerpts retain the printed notation."
+    notes: "See Ai:2024cnp#EQ-99 and Ai:2024cnp#EQ-100. For the centered Gaussian convention in a working copy of cpconservation.tex, use \\({\\rm e}^{-r^2/R^2}\\) at L1121 and L1123, \\(\\chi_{\\Omega_R}\\) at L1123 and \\(R^4 m_K^4/16\\) at L1127. The excerpts retain the printed notation.
+      T001-199 proves (for R > 0, m_K > 0, z = R^2 m_K^2 / 4) that the 4D Gaussian-windowed massive-correlator integral equals chi_0 * (1 - z + z^2 exp(z) E_1(z)) = chi_0 * (1 - z - z^2 exp(z) Ei(-z)) = chi_0 * susceptibilityShape z, confirming that the printed sign and prefactor in EQ-101 are exact once m = m_K and exp(-R^2/r^2) is replaced by exp(-r^2/R^2) (printedEQ101_eq_gaussianSusceptibility). When m_K > 0, m^4 != m_K^4, and chi_0 != 0, |printedEQ101 - gaussianSusceptibility| -> +infinity as R -> +infinity (printedEQ101_mismatched_mass_diverges); flipping the Ei(-z) sign gives wrongSignShape z -> -infinity as z -> +infinity (tendsto_wrongSignShape_atTop)."
   - id: "Ai:2024cnp#CLAIM-135"
     kind: claim
     title: Size dependence attributed to the massive example
@@ -11562,14 +11666,31 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-49"
       - "Ai:2024cnp#LIMIT-50"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.susceptibilityShape_bounds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.susceptibilityShape_strictAntiOn
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.susceptibilityShape_large_z_bounds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.tendsto_susceptibilityShape_zero_right
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.tendsto_susceptibilityShape_atTop
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.tendsto_mul_susceptibilityShape_atTop
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.tendsto_gaussianSusceptibility_small_R
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_199.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_199.tendsto_gaussianSusceptibility_large_R
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:32Z"
-    notes: "The expression as printed is Ai:2024cnp#EQ-101."
+    notes: "The expression as printed is Ai:2024cnp#EQ-101.
+      T001-199 proves for all z > 0 that 0 < susceptibilityShape z < 1, 1 - z < susceptibilityShape z < 1, 2/z - 6/z^2 < susceptibilityShape z < 2/z, strict decrease on (0, +infinity), susceptibilityShape z -> 1 (z -> 0^+), susceptibilityShape z -> 0 and z * susceptibilityShape z -> 2 (z -> +infinity), and for fixed m_K > 0 that gaussianSusceptibility chi_0 R m_K -> chi_0 (R -> 0^+) and -> 0 (R -> +infinity); lattice QCD and instanton-gas comparisons are kept separate."
   - id: "Ai:2024cnp#CLAIM-136"
     kind: claim
     title: Whether partially conserved axial currents select the phase
