@@ -2,7 +2,7 @@
 
 - **Topic ID:** `002-continuum-qcd-topology`
 - **Status:** `active`
-- **Last Generated:** `2026-12-30T13:31:40Z`
+- **Last Generated:** `2026-12-30T14:06:34Z`
 
 Under which conditions does the vacuum angle affect local observables in massive QCD, and how does the answer depend on the continuum and thermodynamic limits?
 
@@ -10,7 +10,7 @@ Under which conditions does the vacuum angle affect local observables in massive
 
 | Metric | Count |
 | :--- | :---: |
-| Locked Source Papers (InspireHEP / arXiv) | 0 |
+| Locked Source Papers (InspireHEP / arXiv) | 1 |
 | Extracted Equations (`EQ`) | 0 |
 | Explicit Physical Assumptions (`ASSUMP`) | 0 |
 | Validity Limits (`LIMIT`) | 0 |
@@ -18,11 +18,13 @@ Under which conditions does the vacuum angle affect local observables in massive
 | Partially Proved Claims | 0 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 0 |
-| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `0 / 0 / 0 / 0 / 24` |
+| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `10 / 3 / 0 / 0 / 24` |
 
 ## 2. Locked Literature Sources
 
-_No papers fetched yet. Run `./leanhep-cli lit fetch <arxiv_id> --topic 002-continuum-qcd-topology`._
+| Inspire Key | arXiv Version | Title | Citations |
+| :--- | :--- | :--- | :---: |
+| [`Aguado:2005kp`](https://inspirehep.net/literature/678381) | [`hep-lat/0503015v2`](https://arxiv.org/abs/hep-lat/0503015v2) | The Clash of positivities in topological density correlators | 12 |
 
 ## 3. Literature-to-Lean Traceability Matrix
 
@@ -56,6 +58,19 @@ _No equations, assumptions, or validity limits recorded yet._
 | [`T002-10`](tasks/T002-10.yaml) | `extension` | `deep` | ✅ Audited & Completed | [`T002_10.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_10.lean) | — |
 | [`T002-11`](tasks/T002-11.yaml) | `extension` | `deep` | ✅ Audited & Completed | [`T002_11.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_11.lean) | — |
 | [`T002-12`](tasks/T002-12.yaml) | `extension` | `deep` | ✅ Audited & Completed | [`T002_12.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_12.lean) | — |
+| [`T002-13`](tasks/T002-13.yaml) | `extension` | `standard` | ⚪ Open | [`T002_13.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_13.lean) | — |
+| [`T002-14`](tasks/T002-14.yaml) | `extension` | `deep` | 🔒 Blocked (waits for `T002-13`) | [`T002_14.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_14.lean) | — |
+| [`T002-15`](tasks/T002-15.yaml) | `extension` | `deep` | ⚪ Open | [`T002_15.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_15.lean) | — |
+| [`T002-16`](tasks/T002-16.yaml) | `extension` | `deep` | ⚪ Open | [`T002_16.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_16.lean) | — |
+| [`T002-17`](tasks/T002-17.yaml) | `extension` | `standard` | ⚪ Open | [`T002_17.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_17.lean) | — |
+| [`T002-18`](tasks/T002-18.yaml) | `extension` | `standard` | ⚪ Open | [`T002_18.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_18.lean) | — |
+| [`T002-19`](tasks/T002-19.yaml) | `extension` | `deep` | ⚪ Open | [`T002_19.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_19.lean) | — |
+| [`T002-20`](tasks/T002-20.yaml) | `extension` | `deep` | ⚪ Open | [`T002_20.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_20.lean) | — |
+| [`T002-21`](tasks/T002-21.yaml) | `extension` | `deep` | ⚪ Open | [`T002_21.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_21.lean) | — |
+| [`T002-22`](tasks/T002-22.yaml) | `extension` | `standard` | ⚪ Open | [`T002_22.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_22.lean) | — |
+| [`T002-23`](tasks/T002-23.yaml) | `extension` | `deep` | 🔒 Blocked (waits for `T002-17`) | [`T002_23.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_23.lean) | — |
+| [`T002-24`](tasks/T002-24.yaml) | `extension` | `deep` | 🔒 Blocked (waits for `T002-17`) | [`T002_24.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_24.lean) | — |
+| [`T002-25`](tasks/T002-25.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Aguado_2005kp/claims.yaml) | — |
 
 ## 5. Independent Adversarial Reviews
 
