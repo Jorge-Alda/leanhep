@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2026-12-30T10:32:41Z`
+- **Last Generated:** `2026-12-30T13:36:34Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -18,7 +18,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Partially Proved Claims | 113 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 16 |
-| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `1 / 0 / 1 / 0 / 462` |
+| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `6 / 0 / 1 / 0 / 462` |
 
 ## 2. Locked Literature Sources
 
@@ -1065,7 +1065,12 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`T001-196`](tasks/T001-196.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_196.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_196.lean) | — |
 | [`T001-197`](tasks/T001-197.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_197.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_197.lean) | — |
 | [`T001-198`](tasks/T001-198.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_198.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_198.lean) | — |
+| [`T001-199`](tasks/T001-199.yaml) | `extension` | `standard` | ⚪ Open | [`T001_199.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_199.lean) | — |
 | [`T001-20`](tasks/T001-20.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
+| [`T001-200`](tasks/T001-200.yaml) | `extension` | `standard` | ⚪ Open | [`T001_200.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_200.lean) | — |
+| [`T001-201`](tasks/T001-201.yaml) | `extension` | `standard` | ⚪ Open | [`T001_201.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_201.lean) | — |
+| [`T001-202`](tasks/T001-202.yaml) | `extension` | `standard` | ⚪ Open | [`T001_202.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_202.lean) | — |
+| [`T001-203`](tasks/T001-203.yaml) | `extension` | `standard` | ⚪ Open | [`T001_203.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_203.lean) | — |
 | [`T001-21`](tasks/T001-21.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
 | [`T001-22`](tasks/T001-22.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
 | [`T001-23`](tasks/T001-23.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
