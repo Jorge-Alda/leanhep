@@ -1,0 +1,14 @@
+id: T002-23
+topic: 002-continuum-qcd-topology
+title: How do extensions of a signed singular two-point kernel across the origin differ?
+track: extension
+budget_tier: deep
+estimated_tokens: 25k-50k
+status: open
+github_issue: null
+depends_on:
+  - T002-09
+  - T002-17
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_23.lean
+instructions: Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and the pinned YM.Massive namespace. Consult Fields.Euclidean.capped and Fields.Euclidean.smooth in YM.Massive.Target.Euclidean. T002-09 treats finite positive measures. Here take a real or complex kernel on punctured Euclidean four-space that satisfies a polynomial bound in the inverse distance, and consider linear functionals of a fixed finite order on test functions that agree with it away from the origin. Characterize the difference of two such extensions and what fixes their pairing with a test function equal to one near the origin. State where T002-17 changes the admissible kernels. Existence of an extension and its characterization may use separate hypotheses. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference.

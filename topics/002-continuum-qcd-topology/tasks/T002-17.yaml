@@ -1,0 +1,13 @@
+id: T002-17
+topic: 002-continuum-qcd-topology
+title: What sign constraint does reflection positivity place on the two-point function of a time-reflection-odd field?
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: null
+depends_on:
+  - T002-09
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_17.lean
+instructions: Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and the pinned YM.Massive namespace. Consult Fields.Euclidean, in particular rp, faithful, translation and rotation, in YM.Massive.Target.Euclidean. For a field v with F.adj timeAxis v = -v determine which signs S 2 can take at separated points with v in both slots, stating the points and the additional invariance each conclusion uses. Then compare the outcome with the finite positive measure hypothesis of T002-09 for the same channel. Treat the existence of such a field as a hypothesis and make no statement at coincident points. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference.

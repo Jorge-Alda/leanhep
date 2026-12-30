@@ -1,0 +1,13 @@
+id: T002-13
+topic: 002-continuum-qcd-topology
+title: Which lattice symmetries of the gauge weight constrain the first charge moment?
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: null
+depends_on:
+  - T002-12
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_13.lean
+instructions: Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and the pinned YM.Massive namespace. Consult Regulator.gaugeRate in YM.Massive.Finite.Core, bare_pull in YM.Wilson.Law, prior_pull in YM.Wilson.Symmetry and bareD in YM.QCD.Lattice.Stencil. Determine how the gauge rate transforms under the signed lattice maps pull s b, for arbitrary real bare masses and including the antiperiodic seam. For a continuous charge with a stated transformation law under such a map, determine what follows for firstMoment of T002-12. The determinant covariance material is in YM.QCD.Revolve. Importing YM.QCD.Revolve.Wrap builds 24 more upstream modules, against 247 for YM.TorusPCAC.Geometry.Pull. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference.

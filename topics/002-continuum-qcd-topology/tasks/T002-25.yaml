@@ -1,0 +1,12 @@
+id: T002-25
+topic: 002-continuum-qcd-topology
+title: "Digest Aguado:2005kp on reflection positivity, contact terms and the topological susceptibility (hep-lat/0503015)"
+track: literature
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - topics/002-continuum-qcd-topology/literature/Aguado_2005kp/claims.yaml
+instructions: "Run ./leanhep-cli lit sync --topic 002 and ./leanhep-cli lit index Aguado:2005kp --topic 002. Extract the equations, definitions, explicit and hidden assumptions, and validity limits of main.tex (478 lines). Cover the lattice and continuum relations between the density correlator and the susceptibility, the role of the coincident point, the assumed approach to the continuum in two dimensions, and the changes made for four dimensions. Record whether each item concerns two-dimensional sigma models or four-dimensional gauge theory, and whether it is derived, assumed or conjectured in the paper. Record each item with exact 1-based LaTeX line numbers via ./leanhep-cli lit record --topic 002 --paper Aguado:2005kp. Check key algebraic steps with a fresh context-isolated blind worker using open-outcome questions. Do not link Lean declarations in this task. Verify hashes with ./leanhep-cli lit verify --topic 002 --require-source and submit, or checkpoint T002-25 if out of tokens."

@@ -1,0 +1,13 @@
+id: T002-19
+topic: 002-continuum-qcd-topology
+title: Which exact identity follows from a local axial change of variables for one flavor at finite regulator?
+track: extension
+budget_tier: deep
+estimated_tokens: 25k-50k
+status: open
+github_issue: null
+depends_on:
+  - T002-08
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_19.lean
+instructions: Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and the pinned YM.Massive namespace. Consult integration and answer in YM.QCD.Grass.SD, bareD and chirality in YM.QCD.Lattice.Stencil and Regulator.raw in YM.Massive.Finite.Core. Fix one flavor, a real function on sites and an arbitrary insertion. Derive the identity for the Berezin integral obtained by rotating psi and bar of that flavor with the site-dependent axial generator, first at a fixed gauge configuration and then for Regulator.raw. Identify the contribution of each part of bareD, of the insertion and of the change of variables itself. Keep the Wilson term explicit. Do not identify any term with a continuum anomaly or take a continuum limit. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference.

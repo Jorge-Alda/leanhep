@@ -1,0 +1,13 @@
+id: T002-24
+topic: 002-continuum-qcd-topology
+title: How does the gluonic pseudoscalar density label behave under time reflection?
+track: extension
+budget_tier: deep
+estimated_tokens: 25k-50k
+status: open
+github_issue: null
+depends_on:
+  - T002-17
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_24.lean
+instructions: Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and the pinned YM.Massive namespace. Consult dotF, curvature, adj and Label in the YM.Massive.UV namespace of YM.Massive.Target.Labels and projection in YM.Massive.Target.Wick. Form the contraction dotF 0 1 2 3 - dotF 0 2 1 3 + dotF 0 3 1 2 at horizon 8 and check whether it defines a Label. Determine its image under adj timeAxis and decide whether its free projection vanishes, which controls whether T002-17 can be applied to the corresponding field. Track the reflection sign of each index. Do not assume a normalization or an integer-valued integral. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference.
