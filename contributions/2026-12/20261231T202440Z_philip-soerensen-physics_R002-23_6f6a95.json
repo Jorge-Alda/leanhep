@@ -1,0 +1,36 @@
+{
+  "id": "20261231T202440Z_philip-soerensen-physics_R002-23_6f6a95",
+  "task_id": "R002-23",
+  "reviewed_task_id": "T002-23",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-23] T002-23 correctly distinguishes the terms removed by Taylor subtraction from the freedom in choosing an extension. For the kernel ‖x‖⁻⁴ in four dimensions, the Lean witness gives two extensions of order at most one. Both take the value 7 on the standard bump and agree on every test equal to one near zero. On the cutoff first coordinate, the second extension minus the first gives −3.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-23.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_23.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 1,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1159,
+  "created_at": "2026-12-31T20:24:40Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "17372513767379ea9884f6192998baaa2072ea660481b0f26bf041738ece6d93",
+    "report_sha256": "e49d3567f8976f7a27fad4968c981d38522f483302366794ee34fd0ecc70f437",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T20:21:49Z"
+  }
+}
