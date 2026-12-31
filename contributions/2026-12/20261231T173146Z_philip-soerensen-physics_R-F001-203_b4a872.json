@@ -1,0 +1,36 @@
+{
+  "id": "20261231T173146Z_philip-soerensen-physics_R-F001-203_b4a872",
+  "task_id": "R-F001-203",
+  "reviewed_task_id": "F001-203",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-203] The corrected text distinguishes opposite complementary charges under zero total charge from the susceptibility limit under equality of the image with the zero-sum subspace. On a three-site open chain at cell volume two, the singleton susceptibility is twice its complement’s at every positive regulator. Their sum lies below one half and tends to one half as the regulator decreases to zero. The empty-window example shows why both windows must be nonempty for this interpretation.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-203.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R_F001_203.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1116,
+  "created_at": "2026-12-31T17:31:46Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "dc673c9bf1ac68eafbf15896d3686799b8f4949b0fab7aa0b074fb6422f2f424",
+    "report_sha256": "cca1e31e19a1568344b7f9757564e16dc24d3a4ac02a74d8bfc03f99b5fc2d29",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T17:20:25Z"
+  }
+}

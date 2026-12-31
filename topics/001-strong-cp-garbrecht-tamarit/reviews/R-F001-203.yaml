@@ -1,0 +1,37 @@
+review_task_id: R-F001-203
+reviewed_task_id: F001-203
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For N ≥ 2 the open incidence matrix maps N−1 real variables bijectively to the zero-sum subspace. Its Gram matrix has diagonal 2 and adjacent entries −1. The cyclic difference has the same image and kernel the constants. At v > 0 the open Gaussian has positive normalization even at e = 0. For the cyclic matrix the constant direction prevents that interpretation at zero. Both right limits as e ↓ 0 give (δᵢⱼ − 1/N)/(2v), positive on the diagonal and negative off it. The finite weighted Fourier transform of the row at zero is zero at frequency zero and 1/2 otherwise.
+
+  For v,e > 0 and H = vDDᵀ the window cross moment is v/2 times the indicator pairing with spectral multipliers λ/(λ+e). Exact zero-sum image and N > 0 give the limiting cross moment v/2 times intersection size minus v times the product of sizes divided by 2N. A nonempty window of size M thus has limiting second moment vM(N−M)/(2N), maximized at floor(N/2), and normalized value h = (1−M/N)/2. Zero-sum containment suffices for full cancellation and opposite complementary sums. With exact image and 0 < M < N the regulated value decreases strictly in e, lies between zero and h, and is bounded below by hℓ/(ℓ+e) for a positive lower bound ℓ on nonzero eigenvalues. The open prefix upper bound is v/(2Me). Empty-window division yields zero even though h(N,0)=1/2. For N=3, v=e=1 and the first singleton, direct matrix inversion gives 3/16 open and 1/4 cyclic, both tending to 1/3 as e ↓ 0.
+
+  A uniform shift t adds Mvt² to the normalized raw moment at positive e and leaves the centered value unchanged. Averaging the limiting raw expression with weight exp(−Nvt²) gives 1/2. For fixed v, h tends to 1/2 at fixed M and is zero for full windows. For open prefixes M=j+1, N=M²+1, taking j to infinity first gives zero at every positive e. Taking e down to zero first and then j to infinity gives 1/2. A ratio limit r gives (1−r)/2 for h. For fixed nonzero t and v>0 the raw expression diverges as M grows with 1 ≤ N and M ≤ N. At v=P/N with P>0 and N tending to infinity the shift contribution tends to rPt², the diagonal diverges and distinct entries stay at −1/(2P). For b>0 the two inverse-square multipliers are 2b and b/4. They differ by a factor eight and both annihilate h(N,N). These finite formulas and specified limits do not construct an infinite-dimensional probability law.
+stage1_sha256: e5768198c9a343d8df8343265f4ac5a80926c109abebd2a96d8b40f7a73f4fae
+stage1_locked_at: "2026-12-31T17:16:16Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T17:16:17Z"
+edge_cases_tested: "I checked the corrected module documentation and the CLAIM-128 note against complementary_window_identities and windowSuscEps_tendsto. The chain has the full zero-sum image and positive Gaussian normalization for ε > 0. Window sizes one and two give limiting values 1/3 and 1/6. The empty and full windows both return zero, the first by totalized division and the second by charge cancellation. Their size formulas still sum to 1/2. For the singleton size formula the short-grid warning reflects the decreasing error 1/(2N), which vanishes as N grows."
+summary: |-
+  The corrected text distinguishes opposite complementary charges under zero total charge from the susceptibility limit under equality of the image with the zero-sum subspace. On a three-site open chain at cell volume two, the singleton susceptibility is twice its complement’s at every positive regulator. Their sum lies below one half and tends to one half as the regulator decreases to zero. The empty-window example shows why both windows must be nonempty for this interpretation.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_203.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_203.chain_normalization
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_203.unequal_windows
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_203.empty_and_full
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+  - gpt-6-2-astra
+created_at: "2026-12-31T17:31:46Z"
