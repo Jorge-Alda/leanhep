@@ -1,0 +1,31 @@
+review_task_id: R002-23
+reviewed_task_id: T002-23
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  In four dimensions let ρ be the sup norm. Assume K is continuous off zero and |K(x)| ≤ A r⁻ᵐ whenever 0 < r ≤ 1 and ρ(x) ≥ r, with A ≥ 0 and integer m ≥ 0. This includes boundedness at infinity and imposes no value at zero. For every integer k ≥ 0 with m ≤ k+3 and every R > 0, subtracting the Taylor terms of degrees strictly below k inside ρ < R gives a linear extension of order at most k. The test functions are smooth and compactly supported, the derivative bound through k is local to each compact set, and agreement with integration is required only off zero. The remainder is bounded by M‖x‖ᵏ given a kth derivative bound M on the ball. For 0 < R₁ ≤ R₂, the smaller-radius functional minus the larger is the positive-sign sum of shell integrals of K x^α/α! times D^αφ(0) for |α| < k. At k = 0 subtraction is empty.
+  Any two extensions of order at most k differ uniquely by a sum of unsigned test derivatives at zero through degree k, with binomial(k+4,4) coefficients. Every such addition is allowed. Compactly supported normalized monomials isolate the coefficients. Tests equal to one near zero detect only the constant coefficient. Given an extension, a prescribed value on one such test is attainable. Agreement on one implies agreement on all of them and forces equality at k = 0, whereas k ≥ 1 permits distinct extensions agreeing on all of them. Evaluation and the trace of the Hessian at zero are invariant under linear isometries. The latter is nonzero and annihilates those tests.
+  The inverse fourth power of the Euclidean norm fails local integrability at zero but admits order-at-most-one extensions with five coefficients of ambiguity. Negativity of the real part at one nonzero point, with continuity away from zero, excludes a positive representing measure there. The constant −1 still permits arbitrary single-test normalization at order zero. Under the given structural predicate each fixed vector pair has smooth off-origin kernel and some exponent working for every eligible k. For a common nonzero vector with Av = −v, the real part has no positive representing measure off zero, and separate real and complex single-test prescriptions are possible. No minimal-order claim or symmetry of an initial extension follows.
+stage1_sha256: 9550602650f76fe3141daf574979132c49db88c5043b5b86f8b9afbb5cb6256b
+stage1_locked_at: "2026-12-31T20:17:21Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T20:17:21Z"
+edge_cases_tested: At unit outer radius I tested the shell comparison factors 15r⁴/rᵐ with r = 2⁻ᴺ. The grid flags a changing tail at m = 3 and small denominators at m = 4. Every finite denominator is positive. Exact simplification gives 15r and 15 respectively. At order zero the Taylor sum is empty. For 0 < R₁ ≤ R₂, the smaller-radius extension minus the larger uses the positive sign on the intervening shell and derivatives strictly below k. The full ambiguity uses derivatives through k. Coefficients are unique on the bounded index set. At k = 1 the cutoff coordinate detects a derivative that every test constant near zero misses. The positive-measure obstruction uses a negative real part off the origin and continuity there. The extension theorem separately assumes continuity off zero, the inverse-power bound and m ≤ k + 3.
+summary: |-
+  T002-23 correctly distinguishes the terms removed by Taylor subtraction from the freedom in choosing an extension. For the kernel ‖x‖⁻⁴ in four dimensions, the Lean witness gives two extensions of order at most one. Both take the value 7 on the standard bump and agree on every test equal to one near zero. On the cutoff first coordinate, the second extension minus the first gives −3.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_23.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_23.normalized_pair
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-31T20:24:40Z"
