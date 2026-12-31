@@ -1,0 +1,26 @@
+review_task_id: R002-13
+reviewed_task_id: T002-13
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "At each fixed n and F the paired operators are (1 ∓ G_i)/2. Given the two compatibility predicates the unitary W conjugates the permuted pair, exchanging signs at flipped indices, and conjugates the directional K and full D at arbitrary real m. Existence of both witnesses removes these predicates in the determinant identities: the determinant is unchanged under pullback and under replacing t, with no invertibility requirement. The weight is pointwise invariant under each pullback and under replacement of t, and the latter preserves Z. Composition Q∘p is the pullback. The reference integral is invariant on continuous real functions; N(Q) is the complex cast of the weighted real integral. Both N and L=Z⁻¹N are pullback invariant. An affine law Q∘p=αQ+β holding almost everywhere where the weight is nonzero gives (1−α)N=βZ. If α≠1 this determines N, and L=β/(1−α) for Z≠0 or L=0 by totalization at Z=0. At α=1 the supported law only gives βZ=0. Supported almost-everywhere oddness forces both moments to vanish. Pointwise oddness gives these zeros and, only for Z≠0 and V>0, the first derivative zero and second derivative L(Q²)/V at 0 of the specified negative normalized log. A global almost-everywhere shift forces β=0. A global pointwise affine law with |α|≠1 forces Q constantly β/(1−α). For each stated involution p, f−f∘p is odd and both moments vanish; no f separating an orbit is exhibited. A constant Q=c is invariant and gives L=c for Z≠0. The statements alone neither construct an R with Z≠0 nor give a sign for curvature, a nonzero odd observable, or a limiting result."
+stage1_sha256: d428c35ffe737b4eb4ad731604afa73b694234f0f505266ab6887b43ddd26cd3
+stage1_locked_at: "2026-12-31T11:05:38Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T11:05:38Z"
+edge_cases_tested: Compared the supported almost-everywhere affine law with the global hypotheses for shift and rigidity. The quotient requires slope different from 1. Odd raw cancellation needs no sign or partition-function hypothesis. The stated curvature theorem uses pointwise oddness, nonzero partition function and positive volume. On the explicit reflection orbit the odd charge takes values -2 and 2. Adding 2 gives the affine law with slope -1 and offset 4.
+summary: Certified T002-13 at fixed finite regulator. Signed lattice pullbacks preserve the gauge weight. For a continuous real charge, an affine law almost everywhere on the nonzero-weight set gives the raw moment identity. When the slope differs from 1, the normalized moment is the offset divided by one minus the slope if the partition function is nonzero, and is zero otherwise. The witness realizes a nonconstant mirror-odd charge and a shifted charge of mean 2 on the side-two, unit-coupling regulator with paired masses 1, 2 and 3.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_13.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_13.reflected_link_values
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_13.reflected_affine_witness
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-31T11:12:33Z"
