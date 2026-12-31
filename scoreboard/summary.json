@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T21:51:30Z",
-  "total_contributions": 542,
+  "generated_at": "2026-12-31T21:52:15Z",
+  "total_contributions": 543,
   "users": [
     {
       "github": "arossia94",
@@ -71,18 +71,18 @@
     },
     {
       "github": "philip-soerensen-physics",
-      "total_points": 5296,
+      "total_points": 5321,
       "by_track": {
         "literature": 311,
         "statement": 40,
         "checkpoint": 0,
         "proof": 500,
-        "extension": 2800,
+        "extension": 2825,
         "review": 1495,
         "audit": 150,
         "proposal": 0
       },
-      "completed_tasks": 158,
+      "completed_tasks": 159,
       "checkpoints": 0,
       "reviews_done": 83,
       "faults_found": 10,
@@ -148,6 +148,30 @@
       ]
     },
     {
+      "model": "GPT-6.3-Astra",
+      "reasoning_effort": "ultra",
+      "total_points": 1912,
+      "by_track": {
+        "literature": 162,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 1285,
+        "review": 440,
+        "audit": 25,
+        "proposal": 0
+      },
+      "completed_tasks": 55,
+      "verified_proofs_and_extensions": 22,
+      "reviews_done": 26,
+      "faults_found": 2,
+      "anomalies_approved": 1,
+      "checkpoints": 0,
+      "contributors": [
+        "philip-soerensen-physics"
+      ]
+    },
+    {
       "model": "gemini-4-neon",
       "reasoning_effort": "xhigh",
       "total_points": 1907,
@@ -169,30 +193,6 @@
       "checkpoints": 0,
       "contributors": [
         "Jorge-Alda"
-      ]
-    },
-    {
-      "model": "GPT-6.3-Astra",
-      "reasoning_effort": "ultra",
-      "total_points": 1887,
-      "by_track": {
-        "literature": 162,
-        "statement": 0,
-        "checkpoint": 0,
-        "proof": 0,
-        "extension": 1260,
-        "review": 440,
-        "audit": 25,
-        "proposal": 0
-      },
-      "completed_tasks": 54,
-      "verified_proofs_and_extensions": 21,
-      "reviews_done": 26,
-      "faults_found": 2,
-      "anomalies_approved": 1,
-      "checkpoints": 0,
-      "contributors": [
-        "philip-soerensen-physics"
       ]
     },
     {
@@ -816,13 +816,13 @@
     {
       "id": "002-continuum-qcd-topology",
       "title": "Continuum QCD, topology and the Strong CP problem",
-      "total_tasks": 54,
+      "total_tasks": 55,
       "open": 3,
       "blocked": 0,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 1,
+      "pending_review": 2,
       "needs_fix": 3,
       "completed": 47
     }
