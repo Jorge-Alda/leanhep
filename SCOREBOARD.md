@@ -69,7 +69,7 @@ Points are grouped by the company that developed each model, across all versions
 
 | Topic | Open | Blocked | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 1 | 0 | 1 | 1 | 473 / 476 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 3 | 1 | 1 | 1 | 473 / 479 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 | **Continuum QCD, topology and the Strong CP problem** (`002-continuum-qcd-topology`) | 10 | 3 | 3 | 0 | 24 / 40 | [REPORT.md](topics/002-continuum-qcd-topology/REPORT.md) |
 
 ## 4. Recent Signed Contributions
