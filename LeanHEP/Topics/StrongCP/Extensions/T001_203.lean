@@ -48,13 +48,14 @@ susceptibility comparison. Continuum 4D three-form path integrals remain separat
    - Proves the exact `ε → 0⁺` limits `⟨Q_W²⟩_ε → ΔV |W| (N - |W|) / (2 N)` and
      `windowSuscEps → (1 / 2)(1 - |W| / N)` (`windowSuscEps_tendsto`), with the susceptibility limit
      independent of `ΔV > 0`, the choice of `D` (with `im D = 1^⊥`), and the geometry of `W`.
-   - Proves general two-window covariance `⟨Q_{W₁} Q_{W₂}⟩_ε → (ΔV / 2)(|W₁ ∩ W₂| - |W₁||W₂|/N)`
-     as `ε → 0⁺` (`window_cov_tendsto`, for `N ≥ 1, ΔV > 0, im D = 1^⊥`), exact
-     complementary-window anti-correlation and `windowSuscLim N |W| + windowSuscLim N |Wᶜ| = 1 / 2`
-     for `N ≥ 2, ΔV > 0, im D ⊆ 1^⊥` (matching `χ_W(0⁺) + χ_{Wᶜ}(0⁺) = 1 / 2` on proper nonempty
-     windows `0 < |W| < N`, `complementary_window_identities`), and exact extrema of
-     `windowSuscLim` and `windowVarLim` over `1 ≤ M ≤ N` (and `0 ≤ M ≤ N` for `windowVarLim`) for
-     `N ≥ 2, ΔV > 0` (`window_extrema`).
+   - For `N ≥ 1, ΔV > 0, im D = 1^⊥`, the two-window covariance tends to
+     `(ΔV / 2)(|W₁ ∩ W₂| - |W₁||W₂|/N)` as `ε → 0⁺` (`window_cov_tendsto`).
+     For `N ≥ 2, ΔV > 0, im D ⊆ 1^⊥`, complementary charges are opposite and have equal
+     second moments at positive regulator. The two size formulas sum to `1 / 2` (`complementary_window_identities`).
+     If `im D = 1^⊥` and `0 < |W| < N`, applying `windowSuscEps_tendsto` to each window
+     gives `χ_W(ε) + χ_{Wᶜ}(ε) → 1 / 2` as `ε → 0⁺`.
+   - For `N ≥ 2, ΔV > 0`, `window_extrema` gives the extrema of `windowSuscLim` over
+     `1 ≤ M ≤ N` and of `windowVarLim` over `0 ≤ M ≤ N`.
 
 3. **Fixed boundary flux `θ_L ∈ ℝ` vs. free-flux Gaussian average (`#CLAIM-128`, `#CLAIM-130`):**
    - For `N ≥ 1`, `ΔV > 0`, `im D = 1^⊥`, `θ_L ∈ ℝ`, and nonempty `W` (`0 < |W|`), proves (using
@@ -69,6 +70,9 @@ susceptibility comparison. Continuum 4D three-form path integrals remain separat
      for every `M : ℕ`, including `1 ≤ M ≤ N` and `M = N` (`freeFlux_windowSusc_eq_half`).
 
 4. **Large-`N` scaling, order-of-limits non-commutativity, continuum refinement, DFT, and rescaling:**
+   - In the scaling and rescaling results below, `χ` denotes the explicit size formula.
+     It represents a regulator limit for `ΔV > 0`, `im D = 1^⊥` and a window of size
+     `1 ≤ M ≤ N`. At `M = 0` the formula is `1/2` and Lean assigns the empty-window ratio zero.
    - Proves fixed-`M` (`N → ∞`, `ΔV > 0`) limits (`C_{ii} → 1/(2ΔV)`, `C_{ij} (i ≠ j) → 0`,
      `χ_W → 1/2`, `χ_W^{tot} → M ΔV θ_L² + 1/2`, `windowSuscLim (N + 1) (N + 1) → 0`), fixed-ratio
      `M_k / N_k → r` limit `χ_{W_k} → (1 - r)/2` (including sublinear `M_k → ∞, M_k / N_k → 0`
@@ -86,7 +90,7 @@ susceptibility comparison. Continuum 4D three-form path integrals remain separat
    - Proves exact discrete Fourier transform `ΔV ∑_j e^{-2πi k j / N} C_{0,j} = 0` at `k = 0` vs.
      `1 / 2` for every nonzero `k : Fin N` (`0 < k < N`; `N ≥ 1, ΔV > 0`,
      `discrete_fourier_zero_flux`), and exact rescaled
-     subvolume susceptibilities (`χ₀ > 0, N ≥ 1`) for `α = 1 / √(2 χ₀)` (`χ₀ (1 - M/N)`) vs.
+     window-size formulas (`χ₀ > 0, N ≥ 1`) for `α = 1 / √(2 χ₀)` (`χ₀ (1 - M/N)`) vs.
      printed `#EQ-94` `α = 2 / √χ₀` (`(χ₀ / 8) (1 - M/N)`, factor-of-8 discrepancy whenever
      `M < N`) (`rescaled_subvolume_susceptibility`).
 
@@ -108,8 +112,8 @@ open scoped Real BigOperators Matrix
 ## Section 1: Concrete `N`-Site Open Chain and Closed Cycle (`N ≥ 2`)
 ============================================================================ -/
 
-/-- Exact `ε → 0⁺` zero-flux site-to-site correlator
-`C_{xy} = (1 / 2)(δ_{xy} / ΔV) - 1 / (2 N ΔV)` on `Fin N`. -/
+/-- The kernel `C_{xy} = (1 / 2)(δ_{xy} / ΔV) - 1 / (2 N ΔV)` on `Fin N`.
+For the chain and cycle with `N ≥ 2` and `ΔV > 0`, it gives the `ε → 0⁺` correlator. -/
 def zeroFluxCorr (N : ℕ) (dV : ℝ) (x y : Fin N) : ℝ :=
   (1 / 2 : ℝ) * ((if x = y then (1 : ℝ) else 0) / dV) - 1 / (2 * ((N : ℝ) * dV))
 
@@ -716,15 +720,18 @@ def windowSuscEps {N M : ℕ} (dV eps : ℝ) (D : Matrix (Fin N) (Fin M) ℝ)
     (W : Finset (Fin N)) : ℝ :=
   windowSecondMomentEps dV eps D W / ((W.card : ℝ) * dV)
 
-/-- Exact `ε → 0⁺` window variance `ΔV M (N - M) / (2 N)` for window size `M` in `N` sites. -/
+/-- The size formula `ΔV M (N - M) / (2 N)` for the limiting second moment in
+`windowSuscEps_tendsto` (`N ≥ 1`, `ΔV > 0`, `im D = 1^⊥`, `0 < M = |W|`). -/
 def windowVarLim (N : ℕ) (dV : ℝ) (M : ℕ) : ℝ :=
   dV * (M : ℝ) * ((N : ℝ) - (M : ℝ)) / (2 * (N : ℝ))
 
-/-- Exact `ε → 0⁺` subvolume susceptibility `(1 / 2) (1 - M / N)` (independent of `ΔV`). -/
+/-- The window-size formula `(1 / 2) (1 - M / N)`. For `N ≥ 1`, `ΔV > 0` and
+`im D = 1^⊥`, it gives the `ε → 0⁺` susceptibility of a window of size `M > 0`
+by `windowSuscEps_tendsto`. -/
 def windowSuscLim (N M : ℕ) : ℝ :=
   (1 / 2 : ℝ) * (1 - (M : ℝ) / (N : ℝ))
 
-/-- Contiguous initial `M`-site window `{i : Fin N | i.val < M}`. -/
+/-- Initial window `{i : Fin N | i.val < M}`. It has size `M` when `M ≤ N`. -/
 def initWindow (N M : ℕ) : Finset (Fin N) :=
   Finset.univ.filter fun i : Fin N => i.val < M
 
@@ -1224,15 +1231,16 @@ theorem windowSuscEps_tendsto {N M : ℕ} (hN : 0 < N) {dV : ℝ} (hdV : 0 < dV)
   rw [hsusc] at h2
   exact ⟨h1, h2⟩
 
-/-- **Complementary-window identities** (`N ≥ 2`, `ΔV > 0`, `im D ⊆ 1^⊥`, any `W : Finset (Fin N)`,
-with the susceptibility identity guarded by `0 < |W| < N`):
-1. Exact pointwise anti-correlation `Q_{Wᶜ}(D L) = -Q_W(D L)`, hence for every `ε : ℝ`
-   (non-degenerate when `ε > 0`):
-   `windowCovEps dV eps D W Wᶜ = -windowSecondMomentEps dV eps D W`,
-   `windowSecondMomentEps dV eps D Wᶜ = windowSecondMomentEps dV eps D W`, and (when `0 < |W| < N`)
-   `|W| * windowSuscEps dV eps D W = |Wᶜ| * windowSuscEps dV eps D Wᶜ`;
-2. Exact limit-function sum identity: `windowSuscLim N W.card + windowSuscLim N Wᶜ.card = 1 / 2`
-   (matching `χ_W(0⁺) + χ_{Wᶜ}(0⁺) = 1 / 2` on proper nonempty windows `0 < |W| < N`). -/
+/-- For `N ≥ 2`, `ΔV > 0` and `im D ⊆ 1^⊥`, the charge of the complement is the
+negative of the charge of `W` in every configuration. Hence for each real `ε` the
+two regularized second-moment expressions agree and the cross moment is their negative.
+For `ε > 0` the Gaussian weight has positive normalization.
+For `0 < |W| < N` this gives `|W| χ_W(ε) = |Wᶜ| χ_{Wᶜ}(ε)`.
+
+The last identity, `windowSuscLim N W.card + windowSuscLim N Wᶜ.card = 1 / 2`,
+follows from `|W| + |Wᶜ| = N` for every window. If in addition `im D = 1^⊥`
+and `0 < |W| < N`, `windowSuscEps_tendsto` identifies both terms with the
+corresponding susceptibility limits as `ε → 0⁺`. -/
 theorem complementary_window_identities {N M : ℕ} (hN : 2 ≤ N) {dV : ℝ} (hdV : 0 < dV)
     (D : Matrix (Fin N) (Fin M) ℝ)
     (hIm : ∀ L : Fin M → ℝ, ∑ i : Fin N, (D *ᵥ L) i = 0)
@@ -1614,9 +1622,10 @@ theorem fixedFlux_windowSusc_tendsto {N M : ℕ} (hN : 0 < N) {dV : ℝ} (hdV : 
   simpa [Omega] using hfull
 
 /-- **Free-flux cancellation (`#CLAIM-130`, `T001_198.gaussian_free_flux_cancellation`):**
-Integrating the `ε → 0⁺` fixed-flux total susceptibility `M ΔV θ_L² + (1/2)(1 - M/N)` over
-`θ_L ∈ ℝ` with Gaussian weight `exp(-Ω θ_L²)` (`Ω = N ΔV > 0`) cancels `-M / (2 N)` identically
-and yields `1 / 2` for EVERY `M : ℕ` (in particular for all `1 ≤ M ≤ N`, including `M = N`). -/
+For `N ≥ 1` and `ΔV > 0`, the normalized Gaussian average of the size formula
+`M ΔV θ_L² + (1/2)(1 - M/N)` with weight `exp(-N ΔV θ_L²)` equals `1 / 2` for every
+`M : ℕ`. For `im D = 1^⊥` and `0 < M = |W|`, the averaged expression is the
+`ε → 0⁺` total susceptibility given by `fixedFlux_windowSusc_tendsto`. -/
 theorem freeFlux_windowSusc_eq_half {N : ℕ} (hN : 0 < N) {dV : ℝ} (hdV : 0 < dV) (M : ℕ) :
     let Omega := (N : ℝ) * dV
     (∫ t : ℝ, ((M : ℝ) * dV * t ^ 2 + windowSuscLim N M) * Real.exp (-Omega * t ^ 2)) /
@@ -1648,17 +1657,19 @@ theorem freeFlux_windowSusc_eq_half {N : ℕ} (hN : 0 < N) {dV : ℝ} (hdV : 0 <
 ============================================================================ -/
 
 /-- **Large-`N` scaling limits (`fixed M` vs. `fixed ratio M_k / N_k → r` vs. `M = N`):**
+The limits below concern the explicit formulas. For `im D = 1^⊥`, `ΔV > 0` and
+`1 ≤ M ≤ N`, they describe the corresponding regulator limits on a window of size `M`.
 1. Fixed `M : ℕ`, fixed `ΔV > 0`, `N → ∞`:
    - Diagonal correlator `((N - 1)/(2 N ΔV)) → 1/(2 ΔV)` and off-diagonal `-1/(2 N ΔV) → 0`;
-   - Zero-flux / connected subvolume susceptibility `windowSuscLim N M → 1/2` (while full-volume
+   - The window-size formula satisfies `windowSuscLim N M → 1/2` (while full-volume
      `windowSuscLim (N + 1) (N + 1) → 0`, with pointwise vanishing proved internally);
-   - Fixed-flux total susceptibility `M ΔV θ_L² + windowSuscLim N M → M ΔV θ_L² + 1/2`.
+   - The shifted formula satisfies `M ΔV θ_L² + windowSuscLim N M → M ΔV θ_L² + 1/2`.
 2. General ratio scaling (for sequences `M_k, N_k : ℕ → ℕ`):
    - If `M_k / N_k → r`, then `windowSuscLim (N_k) (M_k) → (1 - r) / 2` (in particular `1/2` for
      sublinear `M_k / N_k → 0`, strictly intermediate `(1 - r)/2 ∈ (0, 1/2)` for `0 < r < 1`, and
      `0` for `r = 1`);
    - If `θ_L ≠ 0`, `ΔV > 0`, `1 ≤ N_k` and `M_k ≤ N_k` for all `k`, and `M_k → ∞`, then the
-     fixed-flux total susceptibility `M_k ΔV θ_L² + windowSuscLim (N_k) (M_k) → +∞` (`atTop`). -/
+     shifted formula satisfies `M_k ΔV θ_L² + windowSuscLim (N_k) (M_k) → +∞` (`atTop`). -/
 theorem largeN_scaling_limits {dV : ℝ} (hdV : 0 < dV) (thetaL : ℝ) :
     (∀ M : ℕ,
       Tendsto (fun N : ℕ => ((N : ℝ) - 1) / (2 * (N : ℝ) * dV)) atTop (𝓝 (1 / (2 * dV))) ∧
@@ -1813,9 +1824,10 @@ theorem limits_do_not_commute {dV : ℝ} (hdV : 0 < dV) :
 
 /-- **Continuum-refinement limit at fixed physical volume `Ω > 0`:**
 With `Δ_k = Ω / N_k → 0⁺` (`N_k → ∞`) and `M_k / N_k → r`:
-1. Zero-flux / connected susceptibility converges to `(1 - r) / 2`;
-2. Fixed-flux total susceptibility `(M_k Δ_k) θ_L² + windowSuscLim (N_k) (M_k)` stays **finite**
-   and converges to `r Ω θ_L² + (1 - r) / 2` (in contrast to the fixed-`Δ` divergence);
+1. The window-size formula `windowSuscLim N_k M_k` tends to `(1 - r) / 2`;
+2. The shifted formula `(M_k Δ_k) θ_L² + windowSuscLim N_k M_k` tends to
+   `r Ω θ_L² + (1 - r) / 2`. For `1 ≤ M_k ≤ N_k` and `im D_k = 1^⊥`, these two
+   formulas give the regulator limits for windows of size `M_k`;
 3. The diagonal correlator `((N_k - 1) / (2 Ω))` diverges UV-linearly to `+∞`, while for every
    `k` with `N_k ≠ 0` the off-diagonal correlator `-(1 / (2 (N_k (Ω / N_k))))` equals the constant
    `-1 / (2 Ω)` (negative since `Ω > 0`). -/
@@ -1933,7 +1945,8 @@ Under `L_μ = α K_μ` (hence `∂·K = q / α`; for `χ₀ > 0`, `N ≥ 1`, and
 2. At the printed `#EQ-94` rescaling `α_paper = 2 / √χ₀`:
    `(1 / α_paper²) * windowSuscLim N M = (χ₀ / 8) * (1 - M / N)`, `(1 / α_paper²) * (1 / 2) = χ₀ / 8`,
    `(1 / α_paper²) * windowSuscLim N N = 0`, and for every `M < N` the two rescaled
-   susceptibilities are unequal (differing by factor `8`). -/
+   size formulas differ by a factor of `8`. For `ΔV > 0`, `im D = 1^⊥` and
+   `0 < M = |W|`, these formulas give rescaled susceptibility limits. -/
 theorem rescaled_subvolume_susceptibility {chi0 : ℝ} (hchi : 0 < chi0) {N M : ℕ}
     (hN : 0 < N) :
     let alpha_true := 1 / Real.sqrt (2 * chi0)
