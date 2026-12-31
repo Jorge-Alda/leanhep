@@ -1,0 +1,35 @@
+{
+  "id": "20261231T203532Z_philip-soerensen-physics_R-F002-25_870fa6",
+  "task_id": "R-F002-25",
+  "reviewed_task_id": "F002-25",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on F002-25] F002-25 repairs the lattice weights and annulus bounds, but the EQ-14 note still assigns a positive leading profile to the separated correlator in its 2D comparison. The paper defines F as minus that correlator. I corrected the sign, separated the running coupling from the bare parameter in ASSUMP-09 and EQ-09, and qualified the reflection-positivity claim in DEF-04. The notes give working-copy replacements for main.tex lines 139, 284 and 306. All 47 pinned excerpts, hashes and extraction credits are unchanged.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R-F002-25.yaml"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1162,
+  "created_at": "2026-12-31T20:35:32Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "49c0065d5b3d18d4acafc8fa4f051dc2fd69027c1e89e472a9a4fbdd9fcfeab3",
+    "report_sha256": "5b0e896d9a039263ba5bc0af9a95b83e6685424558785df95c178057480653bc",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 2,
+    "attested_at": "2026-12-31T20:32:34Z"
+  }
+}

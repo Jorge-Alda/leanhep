@@ -1,0 +1,31 @@
+review_task_id: R-F002-25
+reviewed_task_id: F002-25
+reviewed_track: literature
+topic: 002-continuum-qcd-topology
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: |-
+  The sign convention F = −C gives F ≥ 0 off the origin under the stated positivity assumption. Strict positivity needs the extra representation and excludes the identically zero case. Positivity of the second moment is separate from identifying its volume limit with an integrated correlation. The contact term can survive even if the off-origin part vanishes.
+  In dimension D = 2 or 4, Fₐ(x) = −a⁻²ᴰ C(x/a) gives χₐ = a⁻ᴰ C(0) − aᴰ Σ′Fₐ. Thus C(0) ≥ −Σ′C = a²ᴰ Σ′Fₐ under χₐ ≥ 0. The printed two-dimensional equality with a² instead of a⁴ fails. At a = 1/2, C(0) = 2 and C(±e₁) = −1 with other entries zero, the weighted sum is 8, the unscaled sum is 2 and χₐ = 0. The bound C(0) ≤ c/β² gives a scaled contribution bounded by c/(aᴰβ²).
+  For fixed d > 0 and sufficiently small positive a, the relative error bound of 1/2 on ad ≤ |x| ≤ ℓ requires a nonzero reference. With a positive reference it gives the factor 2. Passing from sums to integrals needs the cell volume aᴰ and a justified treatment of boundary cells and of the cell at zero. Pointwise convergence alone gives neither this bound nor control beyond ℓ. Under those conditions the annular integral is bounded by 2a⁻ᴰ C(0). For a positive leading term proportional to r⁻²ᴰ/log²(μr) the integral scales as (ad)⁻ᴰ/log²(μad) assuming integrability off zero. Diverging β excludes a positive unsuppressed leading coefficient of r⁻²ᴰ under those bounds. A big-O bound alone gives no such coefficient. The estimates do not force a unique logarithmic law, a particular critical coupling, or convergence of χₐ.
+  The local difference formula uses unhalved differences in both directions. The four areas average two triangulations and orientation matters. The written weight with a positive dot-product sum favors antiparallel neighbors at positive β. The printed four-dimensional prefactor reads (g²/32)π². Any different convention must be identified separately.
+stage1_sha256: a530b9b4fd93554e111ce4fe2006ced3e62fca5f9fd20d8df10fa27dfaf517d2
+stage1_locked_at: "2026-12-31T20:27:07Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T20:27:08Z"
+edge_cases_tested: "At a = 1/2 in 2D, a separated covariance sum of −1/2 gives an unscaled contribution of 1/2 and a scaled one of 2. At the half-diagonal threshold the origin cell meets the annulus in a null set. The cellwise upper comparison uses nonnegativity on all separated cells, including those outside the annulus. For g²(r) asymptotic to C/log²(μr) with C, μ > 0, the printed and homogeneous remainders have relative sizes O(r⁴|g(r)|) and O(|g(r)|). Both vanish as r tends to zero. Neither expression fixes g = 1/β. I also checked the sign at odd lattice parity under the staggered change of spins, and the pole at μℓ₀ = 1 for the exact logarithmic profile."
+summary: |-
+  F002-25 repairs the lattice weights and annulus bounds, but the EQ-14 note still assigns a positive leading profile to the separated correlator in its 2D comparison. The paper defines F as minus that correlator. I corrected the sign, separated the running coupling from the bare parameter in ASSUMP-09 and EQ-09, and qualified the reflection-positivity claim in DEF-04. The notes give working-copy replacements for main.tex lines 139, 284 and 306. All 47 pinned excerpts, hashes and extraction credits are unchanged.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-31T20:35:32Z"
