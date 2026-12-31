@@ -1,0 +1,44 @@
+review_task_id: R002-17
+reviewed_task_id: T002-17
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "Unproved hypotheses/fields: h : Euclidean S supplies five structure fields used in two disjoint chains — Chain A (Thm_2, Thm_5, Thm_7) uses h.rp (only at m=1, single-point list [(x,v)], c=1), h.translation (n=2), and h.rotation (n=2), plus UpstreamThm_1 (conf 2 membership iff x - y ≠ 0); Chain B (Thm_6, Thm_8) uses only h.faithful and (h.smooth 2 ![v,v]).continuousOn (never h.rp, h.translation, or h.rotation), plus IsOpenPosMeasure volume on E4. Exact proved claims under hv : F.adj timeAxis v = -v (with Mathlib Complex order meaning both .re inequality and .im = 0): Thm_1 gives B ![-v,v] = -B ![v,v] for any ℂ-bilinear map B; Thm_2 gives S 2 (points ![reflect timeAxis x, x]) ![v,v] ≤ 0 for all x with x timeAxis > 0; Thm_5 gives S 2 (points ![z, z + r • basis timeAxis]) ![v,v] ≤ 0 for all z : E4 and r > 0 (positive timeAxis direction only, non-strict); Thm_7 gives S 2 (points ![p z, p (z + r • basis timeAxis)]) ![F.action p v, F.action p v] ≤ 0 for any rotation p (p.IsRotation), z : E4, r > 0, with field vector simultaneously transformed to F.action p v (not fixed at v); Thm_6 gives (from h.faithful and hn : v ≠ 0 alone) ∃ r > 0 with S 2 (points ![0, r • basis timeAxis]) ![v,v] < 0; Thm_8 gives (from h.faithful, continuity on conf 2, and hn : v ≠ 0) ¬ ∀ᵐ x ∂(volume.restrict ({0}ᶜ)), 0 ≤ (S 2 (points ![0,x]) ![v,v]).re (failure of a.e. non-negativity of the real part on punctured E4, NOT a.e. non-positivity). Degeneracies/sharpness: no division-by-zero hazards (only r/2 in ℝ) and diagonal x=y is guarded; Thm_2/5/7 allow v=0 and S=0 trivially; Thm_6/8 are vacuous if F.adj timeAxis has no nonzero (-1)-eigenvector; simultaneous satisfiability requires F.adj timeAxis not be ℂ-linear; for non-scalar representations where F.action p v ≠ v, S 2 (points ![0,x]) ![v,v] can be strictly positive on an infinite-measure cone off timeAxis."
+stage1_sha256: ae3d8907966c8b12e5bc789fac084918e342e96b61ac33b6c10ce7c363a2a570
+stage1_locked_at: "2026-12-31T08:24:23Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T08:24:24Z"
+edge_cases_tested: Tested all 13 Fields.Euclidean axioms via concrete two-point-mass model on W = ℂ × ℂ (oddFields, oddKernel); verified non-vacuity of reflected_nonpos, time_nonpos, rotated_nonpos, exists_time_neg, and not_ae_nonneg at oddField = (0, 1); verified non-redundancy of hv via evenField = (0, I) (value +1, a.e. nonnegative) and of hn via v = 0 (value 0); verified ComplexOrder semantics for ≤ 0 and < 0 (.re inequality and .im = 0, specializing z.im = w.im), absence of division-by-zero hazards (only r/2 in ℝ), coincident-point guards, disjointness of Chain A (rp/translation/rotation) vs Chain B (faithful/smooth), and joint rotation F.action p v vs unrotated v.
+summary: "Certified T002-17: all five sign and density theorems (reflected_nonpos, time_nonpos, rotated_nonpos, exists_time_neg, not_ae_nonneg) match their stated Euclidean hypotheses and public summary, with no division-by-zero or coincident-point hazards. R002_17.lean constructs a concrete nontrivial YM.Massive.Fields and kernel satisfying all 13 fields of Fields.Euclidean, instantiating all five T002-17 theorems at oddField = (0, 1) with two-point value -1, and proving non-redundancy of hv (via evenField = (0, I) with value +1) and hn (via v = 0 with value 0)."
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_17.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.phiPlus_adj
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.phiMinus_adj
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.norm_phiPlus_le
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.norm_phiMinus_le
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.oddKernel_apply
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.fin_prod_eq_wordProd
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.pointMoment_oddKernel
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.wordProd_append
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.wordProd_reflect_plus
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.wordProd_reflect_minus
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.wordProd_prepend
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.star_mul_self_eq_normSq
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.gram_oddKernel
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.normSq_wordProd_le
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.oddKernel_euclidean
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.oddKernel_oddField
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.oddKernel_evenField
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.oddField_instantiates_T002_17
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.evenField_shows_hv_nonredundant
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_17.zeroField_shows_hn_nonredundant
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-31T08:52:51Z"
