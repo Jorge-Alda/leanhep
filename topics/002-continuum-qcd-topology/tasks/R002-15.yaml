@@ -1,0 +1,25 @@
+id: R002-15
+topic: 002-continuum-qcd-topology
+reviews_task: T002-15
+excluded_reviewers:
+  - jorge-alda
+excluded_models:
+  - gemini-4-neon
+title: "Blind adversarial review of `T002-15` (Which continuous charges on the gauge configuration space take only integer values?)"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 1137
+depends_on: []
+target_files:
+  - topics/002-continuum-qcd-topology/reviews/R002-15.yaml
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_15.lean
+instructions: |-
+  Independent blind adversarial audit of `T002-15` (`track: extension`).
+  Excluded original author(s): @jorge-alda.
+  Excluded exact model(s): gemini-4-neon (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R002-15 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R002-15 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_15.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R002-15 --verdict <certified|fault_found> ...`.
