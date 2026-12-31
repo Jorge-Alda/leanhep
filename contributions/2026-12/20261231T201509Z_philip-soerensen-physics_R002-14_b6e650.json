@@ -1,0 +1,36 @@
+{
+  "id": "20261231T201509Z_philip-soerensen-physics_R002-14_b6e650",
+  "task_id": "R002-14",
+  "reviewed_task_id": "T002-14",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-14] The finite-regulator claims in T002-14 match the proved hypotheses. On one site at θ = π/2 and mass −5, the determinant is −63 and the logarithm of the normalized determinant has derivative 320i/21 at phase zero. At mass −4 the determinant vanishes and its derivative is −16384i. Lean assigns zero to their quotient, so that value has no logarithmic interpretation.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-14.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_14.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1154,
+  "created_at": "2026-12-31T20:15:09Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "e3783d5530d0e4b6c2333760403e93699365f9d0ecb5c16ba98f9620f10ce714",
+    "report_sha256": "ec7f1d6cdad8683538ec5bba3dd2e3904c5ce3edb6223bd57f5ea21334ff3c1d",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T20:14:27Z"
+  }
+}

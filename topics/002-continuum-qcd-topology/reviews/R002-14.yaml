@@ -1,0 +1,32 @@
+review_task_id: R002-14
+reviewed_task_id: T002-14
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For a finite matrix path with real parameter and entrywise derivatives, Jacobi’s formula with the adjugate holds even at singular points. For the specified family A(a) = m cos(a) I + i m sin(a) C + H, write D = A(0), f = det A and d = det D. The adjoint symmetry reverses a, d is real and f′(0) = i m tr(adj(D) C) is imaginary. The total quotient g = f′(0)/d equals iQ with Q real. When d ≠ 0 this is the derivative of log(f/d) at zero, Q = m tr(D⁻¹C), Q vanishes exactly for m = 0 or zero trace, and the modulus is stationary. The log of f itself has the stated derivative under d > 0. Division by zero returns zero even if f′(0) is nonzero.
+  For fixed size and site, g and Q are continuous on the open set d ≠ 0. This set is global exactly for m < −8 or m > 0, with singular examples at every mass in [−8,0]. At m = 0 the path is constant and Q extends by zero. At size one on the specified family, put c = cos θ, u = sin² θ, x = m+4−4c, y = m+6−2c and p = xy. Then d = xy⁵(p+4u)²(p+8u). Where d ≠ 0, Q = 64m(1+c)u²/[p(p+4u)(p+8u)]. At π/2 the exceptional masses are −4 and −6. Masses 1 and −9 give 64/58695 and −192/2185 respectively. At size one alone, Q is unbounded on the regular set for −8 ≤ m < 0 and admits no continuous extension there.
+  The auxiliary matrix identities use transformation predicates. The resulting Q is reflection odd, independent of site, translation invariant and zero at the identity. For the given averaging data in either globally regular mass range the raw and averaged first moments vanish. Nonzero Z gives local nonvanishing for |r| < ‖Z‖/(J+1) and normalized response i E(QX) at zero. For V > 0 the negative log divided by V has first and second derivatives 0 and E(Q²)/V there. The zero function has both first moments zero. Neither strict positivity of curvature nor a limiting statement follows.
+stage1_sha256: 0d2afb9d9912eb7f9334f1933500ddefdef39e8e436a5d23493b463231469890
+stage1_locked_at: "2026-12-31T20:04:35Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T20:04:35Z"
+edge_cases_tested: "I checked the one-site formula on a rational-angle grid at masses −9, −8, −6, −5, −4, 0 and 1. On one site at π/2 the factor (m+5)²−1 gives the two singular masses −6 and −4. The Lean witnesses compare −5 and −4 at the same configuration. For nonzero determinant the normalized ratio starts at 1 and its logarithm at 0. The direct logarithm theorem assumes positive real part. At every side the singular set is nonempty exactly in [−8,0]. At zero mass the phase path is constant. The unboundedness and nonextension results for [−8,0) concern side one. Reflection and translation use constructed lifts. For m < −8 or m > 0, the response theorem assumes a nonzero partition function and its curvature conclusion also assumes positive volume."
+summary: |-
+  The finite-regulator claims in T002-14 match the proved hypotheses. On one site at θ = π/2 and mass −5, the determinant is −63 and the logarithm of the normalized determinant has derivative 320i/21 at phase zero. At mass −4 the determinant vanishes and its derivative is −16384i. Lean assigns zero to their quotient, so that value has no logarithmic interpretation.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_14.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_14.negative_det_normalized_log
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_14.singular_det_total_quotient
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-31T20:15:09Z"
