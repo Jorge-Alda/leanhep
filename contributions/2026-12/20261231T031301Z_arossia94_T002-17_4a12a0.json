@@ -1,0 +1,34 @@
+{
+  "id": "20261231T031301Z_arossia94_T002-17_4a12a0",
+  "task_id": "T002-17",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For a Euclidean kernel and a time-reflection-odd insertion, the equal-slot two-point function is real and nonpositive at reflected pairs and their translates with positive time separation. Proper rotations carry this sign to the jointly rotated points and insertions. For a nonzero odd insertion, faithfulness gives strict negativity at some positive time separation, and smoothness excludes an almost everywhere nonnegative real-part density with respect to Lebesgue volume on punctured space.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_17.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 8,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1089,
+  "created_at": "2026-12-31T03:13:01Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "8defa12be13ab921eee44427eebac9ae84b7ea1c78982055eba3e2a883d12294",
+    "report_sha256": "10daa2284b716cc314036fef0be32d59a4ca0cc2f3b505529c21907e9469eb53",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T03:12:52Z"
+  }
+}
