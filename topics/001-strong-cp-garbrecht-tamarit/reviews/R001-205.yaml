@@ -1,0 +1,34 @@
+review_task_id: R001-205
+reviewed_task_id: T001-205
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "From the anonymized Lean types alone (no unproved structure fields or global axioms): (1) Linear weighted-sum system (Fn_1, Thm_1, Thm_2): for a, b, c > 0 and all x, y, z, t : R, x + y + z = t and a*x = b*y = c*z iff x = k/a, y = k/b, z = k/c with k = Fn_1 a b c t = (a^(-1) + b^(-1) + c^(-1))^(-1) * t, and any solution has a*x = b*y = c*z = k (positivity guards all 0^(-1) = 0 junk values in Fn_1 and /a, /b, /c; Fn_1 itself has junk values when a, b, c are nonpositive or a^(-1)+b^(-1)+c^(-1)=0). (2) Global minimization on R^2 of Fn_2 a b c x y = -(a*cos x + b*cos y + c*cos(pi - (x + y))) via Fn_3 (global minimizer predicate), Fn_4 a b d x y = (a*cos x + b*cos y - d)^2 + (a*sin x - b*sin y)^2, and Fn_5 (congruence mod 2*pi via equal cos and sin): Thm_3 proves cyclic symmetry Fn_3 a b c x y iff Fn_3 b c a y (pi - (x + y)) for all real a, b, c, x, y; Thm_5 proves Fn_5 (pi - (-x + -y)) (-(pi - (x + y))); Thm_9 and Thm_10 relate Fn_4 = a^2 + b^2 + d^2 + 2*d*Fn_2 (when d*c = a*b) and identify global minimizers (when d > 0 and d*c = a*b); Thm_11 proves for a, b, c > 0 with c*(a + b) <= a*b (including equality) that Fn_3 a b c x y iff cos x = 1 and cos y = 1 (via Thm_4 for a, b > 0, a + b <= d); Thm_13 proves for a, b, c > 0 with c <= a, c <= b, and a*b < c*(a + b) (so c is a smallest parameter) that there exist u, v : R with sin u > 0 and sin v > 0 (forcing (u, v) and (-u, -v) to be strictly disjoint mod 2*pi in both coordinates) such that Fn_3 a b c x y iff (Fn_5 x u and Fn_5 y v) or (Fn_5 x (-u) and Fn_5 y (-v)) (via Thm_6, Thm_7, Thm_8, Thm_12 with d = a*b/c in [max(a,b), a+b)). Note: Thm_1-2 are formally decoupled from Thm_3-13; Thm_13 does not state closed-form values of u, v, the minimum value, or an un-cycled all-orderings classification (requiring Thm_3 to reduce non-minimal c)."
+stage1_sha256: 8b59888a726059aa4abdd549ece8da7666c8d47f65dfcb5be1f30926bffe5e2e
+stage1_locked_at: "2026-12-31T16:00:56Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T16:00:57Z"
+edge_cases_tested: "Tested zero-mass and reciprocal-sum-zero junk-value probes on linearCoeff (linearCoeff 0 1 1 2 = 1 via 0^(-1) = 0 and linearCoeff 1 1 (-1/2) 1 = 0), confirming positivity guards ha, hb, hc in linear_allocation_iff and common_coefficient; tested strict-interior (3, 3, 1) and quadratically flat (vanishing-Hessian-determinant) critical-boundary (2, 2, 1) where c*(a+b) = a*b; tested strict disjointness of (u, v) and (-u, -v) modulo 2*pi via 0 < sin u and 0 < sin v (dashen_pair_distinct_classes), explicit equal-mass (1, 1, 1) vacua (±π/3, ±π/3), and asymmetric (3, 4, 2) vacua with energy -61/12 < -5; tested non-minimal c orderings via vacuum_cyclic at (1, 3, 3) (unique vacuum phase class (π, 0, 0) mod 2*pi, proving hca cannot be dropped without replacement) and (2, 2, 3) (two distinct CP-breaking classes); verified ProvenanceRecords and claims.yaml statuses (partially_proved for EQ-105 and EQ-106; CLAIM-150 left extracted)."
+summary: "Certified T001-205: all linearized three-flavour allocation theorems (linear_allocation_iff, common_coefficient), cyclic symmetry (vacuum_cyclic), and Dashen pi-phase minimization theorems (vacuum_at_pi_unique for a, b, c > 0 with c*(a+b) <= a*b including equality, and vacuum_at_pi_pair for a, b, c > 0 with c <= a, c <= b and a*b < c*(a+b)) match their stated hypotheses, ProvenanceRecords (EQ-105, EQ-106), claims.yaml partially_proved entries, and public summary, with positivity blocking all 0^(-1) = 0 and /0 = 0 junk values. R001_205.lean provides sorry-free witnesses for linearCoeff 1 2 3 11 = 6 and unique allocation (6, 3, 2) (linear_allocation_witness), totalized-inverse junk probes outside positivity (linearCoeff 0 1 1 2 = 1 and linearCoeff 1 1 (-1/2) 1 = 0), strict-interior (3, 3, 1) and critical-boundary (2, 2, 1) unique CP-conserving vacua, general strict disjointness of the two CP-breaking classes (¬ samePhase u (-u) ∧ ¬ samePhase v (-v) in dashen_pair_distinct_classes), explicit equal-mass (1, 1, 1) vacua (±π/3, ±π/3) and asymmetric (3, 4, 2) vacua with energy -61/12 < -5, and cyclic-relabeling / sharpness witnesses at (1, 3, 3) (unique vacuum class (π, 0, 0), showing c <= a cannot be dropped without replacement) and (2, 2, 3) (two disjoint CP-breaking classes after one cyclic shift)."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_205.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_205.linear_allocation_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_205.linearCoeff_zero_mass_junk
+  - LeanHEP.Topics.StrongCP.Audits.R001_205.linearCoeff_pole_junk
+  - LeanHEP.Topics.StrongCP.Audits.R001_205.dashen_unique_strict_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_205.dashen_unique_boundary_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_205.dashen_pair_distinct_classes
+  - LeanHEP.Topics.StrongCP.Audits.R001_205.dashen_pair_equal_mass_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_205.dashen_pair_asymmetric_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_205.non_minimal_c_unique_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_205.non_minimal_c_pair_witness
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-31T16:13:17Z"

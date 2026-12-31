@@ -1,0 +1,36 @@
+{
+  "id": "20261231T161317Z_Jorge-Alda_R001-205_ce1e40",
+  "task_id": "R001-205",
+  "reviewed_task_id": "T001-205",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-205] Certified T001-205: all linearized three-flavour allocation theorems (linear_allocation_iff, common_coefficient), cyclic symmetry (vacuum_cyclic), and Dashen pi-phase minimization theorems (vacuum_at_pi_unique for a, b, c > 0 with c*(a+b) <= a*b including equality, and vacuum_at_pi_pair for a, b, c > 0 with c <= a, c <= b and a*b < c*(a+b)) match their stated hypotheses, ProvenanceRecords (EQ-105, EQ-106), claims.yaml partially_proved entries, and public summary, with positivity blocking all 0^(-1) = 0 and /0 = 0 junk values. R001_205.lean provides sorry-free witnesses for linearCoeff 1 2 3 11 = 6 and unique allocation (6, 3, 2) (linear_allocation_witness), totalized-inverse junk probes outside positivity (linearCoeff 0 1 1 2 = 1 and linearCoeff 1 1 (-1/2) 1 = 0), strict-interior (3, 3, 1) and critical-boundary (2, 2, 1) unique CP-conserving vacua, general strict disjointness of the two CP-breaking classes (¬ samePhase u (-u) ∧ ¬ samePhase v (-v) in dashen_pair_distinct_classes), explicit equal-mass (1, 1, 1) vacua (±π/3, ±π/3) and asymmetric (3, 4, 2) vacua with energy -61/12 < -5, and cyclic-relabeling / sharpness witnesses at (1, 3, 3) (unique vacuum class (π, 0, 0), showing c <= a cannot be dropped without replacement) and (2, 2, 3) (two disjoint CP-breaking classes after one cyclic shift).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-205.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_205.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 10,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1128,
+  "created_at": "2026-12-31T16:13:17Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "cfcfe8bce76231c74de1a99865b07c6df2ab286353415a0e6c106c5cbd987863",
+    "report_sha256": "db940bc1a2e2ee1fe16101f2e7c32cb7dacef05758fabebd864c2500b3067202",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2026-12-31T16:12:17Z"
+  }
+}
