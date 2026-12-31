@@ -1,0 +1,36 @@
+{
+  "id": "20261231T091715Z_Jorge-Alda_R002-18_aa8202",
+  "task_id": "R002-18",
+  "reviewed_task_id": "T002-18",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-18] Certified T002-18: all one-point scaling, vacuum-decomposition, and componentwise covariance theorems (odd_onePoint_origin, odd_onePoint_eq_zero, component_onePoint_symmetries, component_odd_covariance_iff, odd_onePoint_decomposition) and the honestly scoped two-component scalar example (two_component_onePoint_example) match their stated hypotheses and public summary. R002_18.lean proves the proper-rotation vanishing half of the proper-vs-improper split (component_eq_zero_of_isRotation_odd: under hD : P.Decomposes S T X, when s.IsRotation and F.action s v = -v, every component one-point function onePoint (P.ensemble p) x v vanishes for all p : P.X and x : E4 without Fields.Scaling) and upgrades the scalar Bool example to a concrete all-arity two-component Euclidean kernel model (pinFields, compKernel, avgKernel) where both components and avgKernel satisfy all 13 Fields.Euclidean axioms, avgKernel satisfies full-arity EuPin covariance and fairBoolMeasure averaging at every arity (without instantiating the remaining Vacua.Decomposes or Fields.Scaling clauses), and at pseudoscalar = (0, 1) for any improper s (¬ s.IsRotation) and any x : E4 the components take one-point values +3/2 (true) and -3/2 (false) (breaking componentwise s-covariance) with avgKernel value and fairBoolMeasure mean 0 and component second absolute moment 9/4.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-18.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_18.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 30,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1119,
+  "created_at": "2026-12-31T09:17:15Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "610ffd21a5346b01782f3b82fbf57b52b3a806b6d7c952ed4ef69016c1a257b4",
+    "report_sha256": "81f66ff00164cd1372efba99ed93c51aefbb5121bf53a7861dea708e1018847b",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T09:16:00Z"
+  }
+}
