@@ -1,0 +1,19 @@
+id: F002-20
+topic: 002-continuum-qcd-topology
+fixes_task: T002-20
+triggered_by_review: R002-20
+title: "Fix `summary_drift` discovered in `T002-20` (review `R002-20`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 1168
+depends_on:
+  - R002-20
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_20.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R002-20` (`topics/002-continuum-qcd-topology/reviews/R002-20.yaml`).
+  Reviewer finding: Two entries in the T002-20 module overview omit hypotheses that the Lean theorems require. The Vitali result assumes holomorphy of each function on the common disk. The holomorphic-log result assumes pointwise convergence of the energies −Lₖ(t)/Vₖ on a real interval about zero. The review witnesses show why each hypothesis matters. On the unit disk, a bounded sequence that vanishes on the real axis oscillates at i/2. At unit volume, the entire log branches 0 and z² on alternating indices have exponentially bounded tilts, yet the energy curvatures at zero alternate between 0 and −2.
+  Verify locally with `./leanhep-cli verify --task F002-20` and submit with `./leanhep-cli submit F002-20`.
