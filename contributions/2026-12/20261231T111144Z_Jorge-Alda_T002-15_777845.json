@@ -1,0 +1,34 @@
+{
+  "id": "20261231T111144Z_Jorge-Alda_T002-15_777845",
+  "task_id": "T002-15",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Proved PathConnectedSpace and ConnectedSpace for su.El (SU(3), via an explicit 3-step SU(2) polar factorization with zero topological assumptions) and Grid n, characterized globally continuous integer-valued charges Q in C(Grid n, R) as unique integer constants (no claim about discontinuous or subset-defined charges), and derived the consequences for T002-10/T002-12: when R.Z != 0, tiltedUnitAverage R Q t = exp(i t k) (unit norm, nonzero, 2*pi-periodic, slitPlane on |t*k| < pi) and tiltedFunctional R Q t x = R.average x; when R.Z != 0 and V > 0, firstMoment R Q = k, secondMoment R Q = k^2, and at t = 0 vacuumEnergyDensity R Q V has first derivative -(i*k/V) and iteratedDeriv 2 = 0 (with bare secondMoment R Q / V = k^2/V vanishing iff k = 0); for all R, V, t, (vacuumEnergyDensity R Q V t).re = 0; when R.Z != 0, vacuumEnergyDensity R Q V t = -(i*t*k/V) on |t*k| < pi, and when additionally k != 0, tiltedUnitAverage R Q (pi/k) = -1 notin slitPlane and vacuumEnergyDensity R Q V (2*pi/k) = 0; and unconditional iteratedDeriv 2 (vacuumEnergyDensity R Q V) 0 = 0 across all R and V (including totalized R.Z = 0 and V = 0).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_15.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 33,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1087,
+  "created_at": "2026-12-31T11:11:44Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "8cd288b98e5aec9f731b3fb5ff52408202f7f3b53a39ba3e37e60d030bb8a216",
+    "report_sha256": "c45525a7161af5704d27299fa23aa8ad242dbc01d27c8bce6d242f1c06666d00",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 2,
+    "attested_at": "2026-12-31T11:11:02Z"
+  }
+}
