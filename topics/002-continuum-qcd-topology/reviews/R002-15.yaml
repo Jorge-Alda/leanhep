@@ -1,0 +1,26 @@
+review_task_id: R002-15
+reviewed_task_id: T002-15
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "For the concrete determinant-one unitary 3 by 3 matrix group, the embedding preserves products and identity and is injective. For each normalized complex pair the two embedded unitary blocks have determinant one, and their paths from the identity retain unit norm even if either coordinate vanishes. The row and column norm identities permit two row rotations, first clearing entry (2,0), then obtaining first column e₀. If the first pivot norm vanishes the identity suffices. A matrix with first column e₀ is joined to the identity, and paths are closed under products and inverses. Thus every element and every pair in the group and in each product configuration space can be joined. For each fixed n and continuous real function on the full product, pointwise integrality is equivalent to being a single integer constant k. The constant identity configuration gives uniqueness. No common k across n is asserted. For a real constant c the insertion is exp(itc) times one. For pointwise integer Q and nonzero normalization, S(t)=exp(itk) for every real t, has norm one, never vanishes, has period 2π and its normalized insertion acts on every x as the original linear functional. This uses normalization on one as well as linearity. For positive V and nonzero normalization the first two moments are k and k². H(t)=-Log(S(t))/V has derivative -ik/V at zero, the derivative of its derivative and its second iterated derivative at zero are zero, and (m₂-m₁²)/V=0 while m₂/V=k²/V vanishes exactly for k=0. Its real part is zero for all t for any V and normalization. With nonzero normalization, the slit-plane condition and affine formula H=-itk/V hold for |tk|<π. For k≠0 the signed point π/k gives S=-1 outside the slit plane, and H(2π/k)=0. For k=0 and nonzero normalization H vanishes globally. At zero normalization the upstream totalized H is identically zero, as it is for V=0 by division convention. Otherwise the locally affine expression works even for negative V, so the two second-derivative conclusions at zero require neither positivity nor nonzero normalization. All statements concern fixed parameters and the whole product with its given topology."
+stage1_sha256: 3e3e1aac3d0d0cd2c7159839ed696df108e6f492349e888b49500ac9791e2fd8
+stage1_locked_at: "2026-12-31T13:05:50Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T13:05:59Z"
+edge_cases_tested: Checked the zero pivot in the matrix reduction, the constant identity configuration, and the half-integer value of the continuous link observable. For a constant integer charge k, nonzero partition function and positive volume V, the bare second moment divided by volume is k²/V, while the connected curvature at zero vanishes. Checked the totalized zero-partition and zero-volume branches separately. For the positive paired regulator at constant charge −1, the tilted unit average never vanishes and equals −1 at t = ±π.
+summary: Certified T002-15 at fixed lattice size. A continuous real charge on the full grid takes only integer values exactly when it is a single integer constant. For such a charge and nonzero partition function, its phase cancels in the normalized tilted average. On the side-two grid the real part of a link entry attains every value from −1 to 1. For the six-flavour paired regulator at constant charge −1 and volume 2, the principal energy is −iπ/2 at both t = −π and t = π. The affine formula near zero would give +iπ/2 at t = π.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_15.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_15.linkEntry_attains_interval
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_15.negative_charge_branch_endpoints
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-31T13:11:40Z"
