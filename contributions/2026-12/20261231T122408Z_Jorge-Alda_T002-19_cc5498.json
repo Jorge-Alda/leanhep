@@ -1,0 +1,34 @@
+{
+  "id": "20261231T122408Z_Jorge-Alda_T002-19_cc5498",
+  "task_id": "T002-19",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized T002-19 (fixed finite lattice n : Side, flavor count F : ℕ, single flavor f₀ : Flavor F, real site function α : Site n → ℝ, arbitrary Grassmann insertion; no continuum limit and no anomaly identification): derived from YM.QCD.Grass.integration and YM.QCD.Grass.answer the general finite-dimensional Grassmann variation identity ber A (gauss M * (form (X * M + M * X) * x)) + ber A (gauss M * deltaOp X x) = (2 * X.trace) * ber A (gauss M * x) exposing the explicit Jacobian term (2 * X.trace); proved that the single-flavor local axial generator axialGen f₀ α is symmetric and traceless (so the infinitesimal Jacobian vanishes identically) and that the finite axial rotation axialExp f₀ α z (z : ℂ) satisfies (axialExp f₀ α z).det = 1, unitarity at z = i * ε (ε : ℝ), tangent axialGen f₀ α at 0, and Berezin Jacobian 1; decomposed bareD t U m = massOp m + diracOp t U + wilsonOp t U and computed exact anticommutators and Grassmann bilinears separating the mass term (2 m_{f₀} ∑_s α(s) P_5(s)), discrete backward divergence of the link axial current (vanishing identically for constant α), and explicit Wilson term (whose operator anticommutator {siteAxial (fun _ => c), wilsonOp t U} is nonzero for constant c ≠ 0 whenever 2 ≤ n.val); proved exact finite-parameter and four-term infinitesimal identities (combining those three action terms with the insertion variation deltaOp (axialGen f₀ α)) at fixed gauge configuration U and unconditionally for Regulator.raw on every continuous insertion x : Insertion n F (plus single-site and constant-α specializations, and the normalized Regulator.average corollary under R.Z ≠ 0 alongside the R.Z = 0 totalization check).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_19.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 85,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1091,
+  "created_at": "2026-12-31T12:24:08Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "a7f0ee1063cbd927fdc3f1441048b2da84d88817d73159b333e74f9605d3fb7d",
+    "report_sha256": "a0bdbf44226d0725244bac8b81c3fb9c079710c69b53dd9b28ed6acf9e9d68ec",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T12:23:17Z"
+  }
+}
