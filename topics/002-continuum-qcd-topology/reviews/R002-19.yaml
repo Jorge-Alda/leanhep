@@ -1,0 +1,31 @@
+review_task_id: R002-19
+reviewed_task_id: T002-19
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "For any finite index set, the two generator variations sum to a derivation D_X killing 1. With B_M(x) = ber(gauss M * x), the sum of B_M(form(XM + MX) * x) and B_M(D_X x) equals 2 tr(X) B_M(x). For any chosen block f and real site profile α the symmetric generator X = αH on that block has trace zero. The diagonal T(z) has determinant one, composes additively, is unitary at imaginary parameters and has entrywise real derivative X at 0 along the real path. Simultaneously transforming the insertion and replacing M by TMT preserves the integral, equivalently using the extra gauss(TMT − M) factor. Separately, the infinitesimal formula gives B_M((∑ α div J)x) = 2m_f B_M((∑ αP)x) + B_M((∑ αL)x) + B_M(D_X x), including a single-site delta. The backward divergence uses J(s) − J(s−e), L = 8P − ∑(V(s)+V(s−e))/2, with both orientations added in J and V. Continuous insertions give the finite and additive identities for raw integration over U. Constant α = c kills the summed divergence and the kinetic anticommutator, while the remaining matrix anticommutator 2cHW is nonzero for side ≥ 2 and c ≠ 0, with no corresponding nonzero expectation guaranteed. The choice f requires an inhabited block index. Normalization to average(1) = 1 and the average identity require Z ≠ 0 in the stated theorem. At Z = 0 every average is zero by total inversion. No general Z nonvanishing, limiting statement or continuum coefficient follows."
+stage1_sha256: 250b2b5474095d302fb79115bb9309446ea81eddbfa89120fa344ec73c5a2f2e
+stage1_locked_at: "2026-12-31T19:05:05Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T19:05:05Z"
+edge_cases_tested: With one mode, X = 1 and insertion gauss(1), the action and insertion contributions are 0 and 2 at M = 0. At M = −1 the coefficient calculation gives −2 and 2, which cancel. In a two-component unit-link test, exchanging endpoint profiles (1,0) and (0,1) flips the current coefficient from −1/2 to 1/2 and leaves the Wilson coefficient at −1/2. For the finite rotation the stated derivative is along the real path. The unitary path has an extra factor of i. The constant-profile nonvanishing bound excludes side one and c = 0, where c = 0 kills the generator. F = 0 admits no chosen flavor. Continuity is built into integrated insertions. The only variable denominator is Z for averages. Z = 0 would collapse all averages by total inversion, and the raw relation survives. No continuum limit or anomaly coefficient is claimed.
+summary: |-
+  I certify T002-19 at fixed finite regulator. The backward divergence equals the mass, Wilson and insertion variations summed with positive signs under the raw integral. A one-mode test gives insertion variation 2 when the action variation vanishes. For one flavor on a lattice of side four with unit coupling and mass, the witness proves Z ≠ 0 and instantiates the normalized single-site identity. A constant profile of one kills the summed divergence while the Wilson anticommutator remains nonzero as a matrix.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_19.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_19.insertion_factor_two
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_19.sample_Z_ne_zero
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_19.sample_local
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_19.sample_global
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-31T19:12:36Z"
