@@ -1,4 +1,1196 @@
 inspire_key: "Aguado:2005kp"
 arxiv_eprint: hep-lat/0503015v2
 title: The Clash of positivities in topological density correlators
-items: []
+items:
+  - id: "Aguado:2005kp#ASSUMP-01"
+    kind: assumption
+    title: Reflection positivity of topological density correlator
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 67
+      line_end: 72
+      latex_label: RP
+      snippet_sha256: 64a6f3ce0a83b94f7b2d95962e7b7b3d942d36fa0975cb8e2ef1e9f5e653e8cf
+    latex_verbatim: "reflection positivity (RP), i.e. positivity of the metric in Hilbert space \ndemands that\n\\be\nF(x)\\ge 0 \\ \\ {\\rm for} \\ \\ x\\neq 0\\ ,\n\\label{RP}\n\\ee"
+    mathematical_summary: "[Domain: general Euclidean QFT (both 2D sigma models and 4D gauge theory) | Status in paper: assumed] Assumes reflection positivity (positive Hilbert-space metric together with time-reflection antisymmetry of q) demands F(x) >= 0 for x != 0, where F(x) = -<q(0)q(x)>."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:56:36Z"
+    notes: "Explicitly invoked from axiomatic/lattice reflection positivity (refs. [ss, s]). Requires q to be odd under Euclidean time reflection."
+  - id: "Aguado:2005kp#ASSUMP-02"
+    kind: assumption
+    title: Strict positivity of F(x) from Lehmann-Kallen representation
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 73
+      line_end: 79
+      latex_label: RPs
+      snippet_sha256: 7672a412ec689cafa1b43de38ffea2ad954ca77f69e8d024fd5c8d2f479e0499
+    latex_verbatim: "as has been pointed out long ago (see \\cite{ss, s}). Actually it is easy to \nsee that $F$ cannot vanish anywhere (unless it vanishes identically), i.~e. \n\\be\nF(x)> 0 \\ \\ {\\rm for} \\ \\ x\\neq 0\\ ;\n\\label{RPs}\n\\ee\non account of the Lehmann-K\\\"all\\'en spectral representation. "
+    mathematical_summary: "[Domain: general Euclidean QFT (both 2D sigma models and 4D gauge theory) | Status in paper: assumed] Invokes the Lehmann-Kallen spectral representation to assert strict positivity F(x) > 0 for x != 0, assuming F does not vanish identically."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:56:37Z"
+    notes: "Hidden assumptions: applicability of the Lehmann-Kallen spectral representation to the topological density correlator and non-identical vanishing of F."
+  - id: "Aguado:2005kp#ASSUMP-03"
+    kind: assumption
+    title: "Euclidean measure positivity and volume-limit interchange for chi_t >= 0"
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 81
+      line_end: 92
+      latex_label: pos
+      snippet_sha256: f58d5a5951c1ba617b1fe6a2520c2f4eca91ab3f61d1ae5664b972c5f4d5550e
+    latex_verbatim: "On the other hand the topological susceptibility \n\\be\n\\chi_t\\equiv \\int dx \\la q(0) q(x)\\ra = -\\sum_x F(x)\n\\label{pos}\n\\ee\nshould be nonnegative on account of the positivity of the euclidean \nfunctional measure (at least if there is no nonzero $\\theta$ angle), since \nit can be obtained as \n\\be\n\\chi_t=\\lim_{V\\to\\infty} \\frac{1}{V}\\la Q_V^2\\ra,\n\\ee\nwhere $Q_V$ is the topological charge in the finite volume $V$."
+    mathematical_summary: "[Domain: general Euclidean QFT (both 2D sigma models and 4D gauge theory) | Status in paper: assumed] Assumes positivity of the Euclidean functional measure (at theta = 0) and the interchange of the infinite-volume limit with the spatial sum/integral to identify chi_t = lim_{V->infty} (1/V)<Q_V^2> >= 0 with int dx <q(0)q(x)> = -sum_x F(x)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:56:37Z"
+    notes: "Hidden assumptions (blind math check): requires <q> = 0, L^2 finiteness, translation invariance, a Folner/van Hove volume sequence (surface-to-volume ratio -> 0), and uniform tail domination to interchange lim_{V->infty} with sum_x (otherwise O(1/V) global modes break the identity). In the continuum, |x|^{-2d}|ln(mu|x|)|^{-p} is not in L^1_loc(R^d) for any p, so int dx <q(0)q(x)> requires distributional contact-term regularization."
+  - id: "Aguado:2005kp#ASSUMP-04"
+    kind: assumption
+    title: Lattice regularization and universality restriction to RP-obeying definitions
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 99
+      line_end: 108
+      latex_label: null
+      snippet_sha256: 7da312eef6e4d3ea2fbdaebefba02cef799f92082f28cd5be46d16d5e4d7ffe2
+    latex_verbatim: "We want to approach this problem by considering the quantum field theory \nas a continuum limit of a lattice field theory in which both positivities \nare already satisfied at nonzero lattice spacing. We are aware of the fact \nthat (\\ref{RP}) does not hold for all lattice versions of the models in \nquestion, but if we rely on the universality principle we should be \nallowed to restrict our attention to the lattice theories satisfying it.\nAfter all, RP (for gauge invariant fields) has to be true in the continuum \nlimit, if the theory is to make physical sense. Similarly, there are \nnonlocal definitions of the topological density that do not satisfy \n(\\ref{RP}), but again the violation should only be a lattice artefact."
+    mathematical_summary: "[Domain: general Euclidean QFT (both 2D sigma models and 4D gauge theory) | Status in paper: assumed] Assumes the continuum QFT is approached via a lattice field theory satisfying both reflection positivity and susceptibility non-negativity at nonzero lattice spacing a > 0, invoking universality to restrict to RP-obeying local definitions of q while treating nonlocal RP violations as lattice artefacts."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:56:38Z"
+    notes: Explicitly invokes the universality principle; acknowledges that not all lattice discretizations or nonlocal topological densities obey Eq. (RP) at finite a.
+  - id: "Aguado:2005kp#ASSUMP-05"
+    kind: assumption
+    title: Existence of 2D continuum correlator F_0(x) without divergent field-strength renormalization
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 165
+      line_end: 176
+      latex_label: null
+      snippet_sha256: 8f033c9f08d53d72bf79ebd5c03e3c9c6ba4229096d3d048d578939e418861d7
+    latex_verbatim: "We study the two-point correlation function at a certain value of $\\beta$, \nwhich we prefer to parameterize by $a(\\beta)=\\ell_0/\\xi(\\beta)$ \n\\be\nF_a(x)\\ =\\ -a^{-4} \\left\\la q(0)q(\\frac{x}{a})\\right\\ra\n\\ee\nwhere we inserted the prefactor $a^{-4}$ in anticipation of the continuum \nlimit \n\\be\nF_0(x)=\\lim_{a\\to 0}F_a(x)\\ ,\n\\ee\nwhich is not expected to require any divergent field strength\nrenormalization."
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: assumed] Assumes the rescaled 2D lattice correlator F_a(x) = -a^{-4}<q(0)q(x/a)> admits a pointwise continuum limit F_0(x) = lim_{a->0} F_a(x) without requiring any divergent multiplicative field-strength renormalization."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:56:38Z"
+    notes: Explicitly stated as expected (L175-L176) and restated as pointwise convergence expected on L267-L269; an unproved dynamical assumption in the interacting 2D O(3) model.
+  - id: "Aguado:2005kp#ASSUMP-06"
+    kind: assumption
+    title: Simultaneous 2D lattice positivities for F_a and chi_t^a
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 198
+      line_end: 206
+      latex_label: poschi
+      snippet_sha256: 18c9f016480366292fb75791f5a946a7b20c9b5d232370fc647747aaafb2be55
+    latex_verbatim: "The two positivities satisfied by $F_a$ are \n\\be\nF_a(x)>0\\ \\ {\\rm for} \\ \\ x\\neq 0\n\\ee\nand\n\\be\n\\chi_t^a=-\\sum_x a^2 F_a(x)\\geq 0\\ .\n\\label{poschi}\n\\ee"
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: assumed] Assumes that at nonzero lattice spacing a > 0 in the 2D lattice O(3) model, F_a(x) > 0 for x != 0 and chi_t^a = -sum_x a^2 F_a(x) >= 0."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:56:38Z"
+    notes: "Hidden assumptions (blind math check): requires <q(0)^2> < infty and summability of sum_{x!=0} a^2 F_a(x) (given F_a(x) >= 0 for x != 0 and chi_t^a >= 0, summability follows from <q(0)^2> < infty)."
+  - id: "Aguado:2005kp#ASSUMP-07"
+    kind: assumption
+    title: "Tree-level perturbative upper bound on 2D coincident-point variance <q(0)^2>"
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 226
+      line_end: 231
+      latex_label: null
+      snippet_sha256: 4af0de616c2bf695258d141dc5f2600ac38e775e72a9e23f607a45d1b7a3dc45
+    latex_verbatim: "with some constant $d$ of order 1. Using the fact that according to tree \nlevel perturbation theory (which is uncontested) there is a constant $c$ \nsuch that for $\\beta$ greater than some $\\beta_0$\n\\be\n\\la q(0)^2\\ra\\leq \\frac{c}{\\beta^2}  \n\\ee"
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: assumed] Assumes from tree-level perturbation theory that there exist constants c and beta_0 such that <q(0)^2> <= c/beta^2 for beta > beta_0."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:56:39Z"
+    notes: "Invoked without derivation as an uncontested tree-level perturbative bound; requires beta_crt > beta_0 to apply along the continuum limit beta -> beta_crt."
+  - id: "Aguado:2005kp#ASSUMP-08"
+    kind: assumption
+    title: Uniform relative approach of F_a(x) to F_0(x) on the 2D annulus
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 267
+      line_end: 284
+      latex_label: unif
+      snippet_sha256: 8fd42928dd84e9882ec958dc9290e83a1d433a262d9db833662b99326bf557fd
+    latex_verbatim: "Let us now turn to the derivation of (\\ref{contineq}). It is certainly to \nbe expected that the two-point function $F_a(x)$ converges to the continuum \nlimit $F_0(x)$ pointwise. But one cannot expect that the approach is uniform\nin $x$; it is to be expected that the convergence is slower the shorter the \ndistance $x$ is. We make the following assumption about the approach of \n$F_a$ to the continuum: there are constants $d>0$ (independent of $a$) and \n$a_0>0$ such that  \n\\be\n\\left|\\frac{F_a(x)}{F_0(x)}-1\\right|\\leq \\frac{1}{2} \\ \\ {\\rm for} \\ a\\le \na_0\\ {\\rm and}\\ \\ell_0\\ge |x|\\ge a d\\ .\n\\label{unif}\n\\ee \nThis assumption limits the amount of nonuniformity permitted in the \napproach to the continuum; it holds for correlators of free fields \nand can be checked in perturbation theory. In principle it can also be \ntested numerically. We omitted large distances because we are considering \nthe massive continuum limit and the correlation function will decay \nexponentially in $\\ell_0|x|$. "
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: assumed] Assumes there exist a-independent constants d > 0 and a_0 > 0 such that |F_a(x)/F_0(x) - 1| <= 1/2 for a <= a_0 and ad <= |x| <= l_0."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:56:39Z"
+    notes: "Explicit assumption limiting nonuniformity in the continuum approach; paper notes it holds for free fields and can be checked perturbatively or numerically. Hidden assumptions (blind math check): requires F_0(x) > 0 and F_0 in L^1({ad <= |x| <= l_0}), ad < l_0, and (for the piecewise-constant integral argument in L286-L294) that the relative bound holds for a.e. continuum point x in the annulus rather than only lattice sites, plus d >= sqrt(2)/2 in 2D so the open origin cell (-a/2,a/2)^2 does not intersect {ad <= |x| <= l_0}."
+  - id: "Aguado:2005kp#ASSUMP-09"
+    kind: assumption
+    title: RG-improved tree-level short-distance expansion and running coupling in 2D O(3)
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 302
+      line_end: 316
+      latex_label: rgpt
+      snippet_sha256: f0fae2cb2f65c9d1c1fa72f73fdd5b87b17a05bf8158aa59ace5f897f8c404db
+    latex_verbatim: "Next we discuss inequality (\\ref{replace}) in the conventional \nscenario. According to RG improved tree level perturbation theory we have\n(cf. \\cite{bn,vicari}) \n\\be\nF_0(x)=g^2(x)\\frac{1}{|x|^4}+O(g^3(x))\\ \\ \\ {\\rm for} \\ x\\to 0. \n\\label{rgpt}\n\\ee\nInserting the leading order perturbative running coupling\n\\be\ng^2(x)\\sim\\frac{\\rm const}{(\\ln\\mu|x|)^2} \n\\ee\nwe get\n\\be\nF_0(x)\\sim\\frac{\\rm const}{|x|^4 (\\ln\\mu|x|)^2}\\  ,\n\\ee"
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: assumed] Assumes in the conventional asymptotically free scenario that F_0(x) = g^2(x)|x|^{-4} + O(g^3(x)) as x -> 0 (citing [bn, vicari]) together with the paper's stated leading-order running coupling g^2(x) ~ const/(ln(mu|x|))^2, and asymptotic scaling beta^2 = O((ln a)^2) (L323-L324)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:56:40Z"
+    notes: "Audit notes (blind math check): (1) L306 omits the |x|^{-4} factor in the remainder O(g^3(x)), which dimensionally should be O(g^3(x)/|x|^4) (and absorbs the numerical tree-level prefactor into the running coupling / const). (2) L306 uses the 2D O(N) loop-parameter convention g = 1/beta (consistent with the odd-power O(g^3) next order and <q(0)^2> = O(1/beta^2)), in which 1-loop asymptotic freedom gives g(x) ~ 2*pi/|ln(mu|x|)| and therefore g^2(x) ~ const/(ln(mu|x|))^2 (exponent p = 2 in F_0(x) = C |x|^{-4}|ln(mu|x|)|^{-p}; in the alternative convention g_0^2 = 1/beta, tree-level F_0 is O(g_0^4/|x|^4) + O(g_0^6/|x|^4), still yielding p = 2). By contrast, a hypothetical weaker softening p = 1 (with C, mu, l_0, d, c, K > 0 and mu*l_0 < 1) would give int_{ad<=|x|<=l_0} F_0 d^2x ~ pi*C/(d^2*a^2*|ln a|), strictly dominating 2c/(beta^2*a^2) ~ 2c/(K^2*a^2*(ln a)^2) as a -> 0 under beta(a) ~ K|ln a| and contradicting Eq. (replace)."
+  - id: "Aguado:2005kp#ASSUMP-10"
+    kind: assumption
+    title: Reflection positivity of 4D lattice topological densities
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 345
+      line_end: 356
+      latex_label: null
+      snippet_sha256: aef14e19f443af532c3c6fe460844637f912c992412d828a12b3a8ed426f2973
+    latex_verbatim: "Again there are different lattice definitions of the topological density to \nbe considered. Among them the so-called field theoretic definition \\cite{div}\nsatisfies RP in a straight-forward manner. There are also geometric \ndefinitions satisfying RP \\cite{l,lasher}. The physically most relevant \ndefinitions, however, are based on the relation between chirality and \ntopology; only these lead to a solution of the $U(1)$ problem of QCD via \ncredible derivations of the Witten-Veneziano formula \n\\cite{w,v,giust1,giust2, luscher, deldebbio,s}, \nand are generally nonlocal, making RP very nonobvious. In this context it \nis gratifying that recently the topological two point function based on \nthe overlap Dirac operator has been measured and found indeed to satisfy \nRP, at least for lattice distances greater than 2 \\cite{horvath}. "
+    mathematical_summary: "[Domain: 4D gauge theory (QCD) | Status in paper: assumed] Assumes 4D lattice topological densities satisfy reflection positivity (straightforward for field-theoretic and geometric definitions; nonlocal chiral/overlap-Dirac definitions lack an analytic proof and are supported numerically for lattice distances > 2 in [horvath])."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:56:40Z"
+    notes: "Paper notes that physically relevant chiral definitions linked to the Witten-Veneziano formula are generally nonlocal so RP is nonobvious; numerical evidence in [horvath] only covers lattice distances > 2, not all x != 0."
+  - id: "Aguado:2005kp#ASSUMP-11"
+    kind: assumption
+    title: "Perturbative upper bound on 4D coincident-point variance <q(0)^2>"
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 375
+      line_end: 379
+      latex_label: null
+      snippet_sha256: c4c9603ed3ab5d2c77be9221329a1edc49fe4454d7a0768cef090dd83e7ff07d
+    latex_verbatim: "as in two dimensions. Again the contact term satisfies\n\\be\n\\la q(0)^2\\ra\\leq \\frac{c}{\\beta^2} \n\\ee\njust as in two dimensions. "
+    mathematical_summary: "[Domain: 4D gauge theory (QCD) | Status in paper: assumed] Assumes the 4D lattice coincident-point contact term satisfies <q(0)^2> <= c/beta^2 for sufficiently large beta, directly by analogy with 2D."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:56:41Z"
+    notes: "Asserted without separate 4D derivation; implicitly requires beta > beta_0 for some beta_0 < beta_crt."
+  - id: "Aguado:2005kp#ASSUMP-12"
+    kind: assumption
+    title: Uniform relative approach of F_a(x) to F_0(x) in 4D gauge theory
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 381
+      line_end: 382
+      latex_label: null
+      snippet_sha256: ae272d618d6fe5c0fb4c6e27cf8b981ffef34235300797f97c9e88f5ed4f6618
+    latex_verbatim: "The approach to the continuum should satisfy the same uniformity as in two \ndimensions (see Eq.(\\ref{unif})). By the same reasoning as above we obtain "
+    mathematical_summary: "[Domain: 4D gauge theory (QCD) | Status in paper: assumed] Assumes the 4D lattice correlator F_a(x) = -a^{-8}<q(0)q(x/a)> approaches its continuum limit F_0(x) obeying the same uniform relative bound Eq. (unif) as in 2D: |F_a(x)/F_0(x) - 1| <= 1/2 for a <= a_0 and ad <= |x| <= l_0."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:56:41Z"
+    notes: "Hidden assumptions (blind math check): requires existence of F_0(x) without divergent renormalization, F_0 > 0 integrable on the 4D annulus, continuum-pointwise uniformity on the annulus, ad < l_0, and d >= 1 in 4D so the open origin hypercube (-a/2,a/2)^4 (half-diagonal a) is disjoint from {ad <= |x| <= l_0}."
+  - id: "Aguado:2005kp#LIMIT-01"
+    kind: validity_limit
+    title: Zero vacuum angle (theta = 0) regime for Euclidean measure positivity
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 86
+      line_end: 91
+      latex_label: null
+      snippet_sha256: b923bc650a22883bd8692c1487141e51bcc1cdbafa4b137eb7c4e73a9406f4d5
+    latex_verbatim: "should be nonnegative on account of the positivity of the euclidean \nfunctional measure (at least if there is no nonzero $\\theta$ angle), since \nit can be obtained as \n\\be\n\\chi_t=\\lim_{V\\to\\infty} \\frac{1}{V}\\la Q_V^2\\ra,\n\\ee"
+    mathematical_summary: "[Domain: general Euclidean QFT (both 2D sigma models and 4D gauge theory) | Status in paper: assumed] Restricts positivity of the Euclidean functional measure yielding chi_t = lim_{V->infty} (1/V)<Q_V^2> >= 0 to the zero vacuum-angle regime (no nonzero theta angle)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:02Z"
+    notes: "Explicitly qualified in L87: '(at least if there is no nonzero theta angle)'."
+  - id: "Aguado:2005kp#LIMIT-02"
+    kind: validity_limit
+    title: Massive clustering phase beta < beta_crt on Z^2
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 122
+      line_end: 129
+      latex_label: null
+      snippet_sha256: 8a90321e9d2ce01dcff04e6b9add492d704a4f9080f26ab817c261d6cb5ef61d
+    latex_verbatim: "$e^{-\\beta S}$. We are working on the unit lattice $\\Z^2$ in a regime \n$\\beta<\\beta_{crt}$ where the model shows exponential clustering with \ncorrelation length $\\xi$. The dynamically defined lattice spacing $a$ is \nproportional to the inverse correlation length\n\\be\na=\\frac{\\ell_0}{\\xi}\n\\ee\nwhere the constant $\\ell_0$ defines the standard of length."
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: assumed] Works on the unit lattice Z^2 in the regime beta < beta_crt showing exponential clustering with finite correlation length xi, defining the dynamical lattice spacing a = l_0/xi and approaching the continuum as beta -> beta_crt (a -> 0)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:03Z"
+    notes: Assumes a well-defined correlation length xi(beta) diverging as beta approaches beta_crt from below.
+  - id: "Aguado:2005kp#LIMIT-03"
+    kind: validity_limit
+    title: Unsubtracted lattice density and agnosticism on continuum existence of chi_t
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 178
+      line_end: 190
+      latex_label: null
+      snippet_sha256: 09b4ad26c2dea649649f182b8d9c13d4b617c759bbb769034d0ba93a24839c06
+    latex_verbatim: |-
+      Note that the whole lattice definition of the topological charge
+      density (in particular, all contact terms of the two-point correlator
+      arising from this definition) must be taken into account to analyze
+      the interplay of the behavior of the correlator at $x = 0$ and at $x
+      \neq 0$ necessary to fulfill positivity requirements.  For instance,
+      additive renormalizations suggested to define a `physical' topological
+      susceptibility in the continuum limit should not be introduced here.
+      We do not want to make any claims concerning the existence of the
+      continuum limit of the topological susceptibility, which is a
+      difficult issue in the case of the $O(3)$ model (see for instance
+      \cite{blatter, delia}).  The two-point correlator of the topological
+      charge density could be well defined in this limit even if $\chi_t$ is
+      not.
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model; conceptually general) | Status in paper: assumed] Restricts the positivity analysis to the full unsubtracted lattice topological density (including all contact terms, disallowing additive renormalizations of chi_t) and makes no claim regarding existence of a continuum limit of chi_t, noting F_0(x) may exist even if chi_t does not."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:03Z"
+    notes: "Explicit scope boundary (L178-L190); notes existence of continuum chi_t in 2D O(3) is difficult (citing [blatter, delia])."
+  - id: "Aguado:2005kp#LIMIT-04"
+    kind: validity_limit
+    title: "Perturbative regime beta > beta_0 and continuum scaling a(beta) -> 0"
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 226
+      line_end: 242
+      latex_label: contineq
+      snippet_sha256: 6ebbe631a13eeea816e6b81ca4ccd5755d227173bc119cd665300962ca6da8ce
+    latex_verbatim: "with some constant $d$ of order 1. Using the fact that according to tree \nlevel perturbation theory (which is uncontested) there is a constant $c$ \nsuch that for $\\beta$ greater than some $\\beta_0$\n\\be\n\\la q(0)^2\\ra\\leq \\frac{c}{\\beta^2}  \n\\ee\nwe then would conclude that \n\\be\n\\int_{|x|\\ge ad} F_0(x) d^2x \\le \\frac{c}{\\beta^2a^2} .\n\\label{contineq}\n\\ee\nWe will later give a more precise derivation of a slightly weaker\ninequality than Eq.(\\ref{contineq}), that depends, however, on a\ncertain assumption about the approach to the continuum.\n\nNote that in this equation $a$ should be considered as a function of \n$\\beta$. It has to remain valid as $a\\to 0$, i.e. $\\beta\\to\\beta_{crt}$. "
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: assumed] Restricts the tree-level contact bound <q(0)^2> <= c/beta^2 to beta > beta_0 while requiring the resulting bound to remain valid as a(beta) -> 0 (beta -> beta_crt)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:03Z"
+    notes: "Implicitly requires beta_crt > beta_0 so that the continuum approach enters the perturbative regime beta > beta_0."
+  - id: "Aguado:2005kp#LIMIT-05"
+    kind: validity_limit
+    title: "Annulus cutoff window a <= a_0, ad <= |x| <= l_0 and massive exponential decay"
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 271
+      line_end: 284
+      latex_label: unif
+      snippet_sha256: bcca33b51d548d2bb3c908c337a1fcd0d60328d617aabd38c3c7279c38eb6ef5
+    latex_verbatim: "distance $x$ is. We make the following assumption about the approach of \n$F_a$ to the continuum: there are constants $d>0$ (independent of $a$) and \n$a_0>0$ such that  \n\\be\n\\left|\\frac{F_a(x)}{F_0(x)}-1\\right|\\leq \\frac{1}{2} \\ \\ {\\rm for} \\ a\\le \na_0\\ {\\rm and}\\ \\ell_0\\ge |x|\\ge a d\\ .\n\\label{unif}\n\\ee \nThis assumption limits the amount of nonuniformity permitted in the \napproach to the continuum; it holds for correlators of free fields \nand can be checked in perturbation theory. In principle it can also be \ntested numerically. We omitted large distances because we are considering \nthe massive continuum limit and the correlation function will decay \nexponentially in $\\ell_0|x|$. "
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model; reused in 4D gauge theory on L381-L386) | Status in paper: assumed] Restricts the uniform relative continuum bound and annulus integration to a <= a_0 and ad <= |x| <= l_0, omitting large distances |x| > l_0 on the grounds of exponential decay in the massive continuum limit."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:04Z"
+    notes: "Audit notes (blind math check): (1) L284 writes 'decay exponentially in l_0|x|', which has dimensions of length squared; dimensionally the exponent should be |x|/l_0. (2) For mu > 0, l_0 > 0, d > 0, and integer D >= 1, the softened integrand |x|^{-2D}(ln(mu|x|))^{-2} on ad <= |x| <= l_0 is integrable for all sufficiently small a > 0 if and only if mu*l_0 < 1 (strictly necessary because at mu*l_0 = 1 the non-integrable double pole at |x| = 1/mu hits the upper boundary |x| = l_0 for all 0 < a < 1/(mu*d), and sufficient since mu|x| <= mu*l_0 < 1 keeps ln(mu|x|) bounded away from 0)."
+  - id: "Aguado:2005kp#LIMIT-06"
+    kind: validity_limit
+    title: Atypicality of 2D Schwinger models (finite beta_crt and dimension-0 density)
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 331
+      line_end: 337
+      latex_label: null
+      snippet_sha256: 51eaf10d1478ccda2a9192ae5a7f671310cb392530c7d897186526472e31dc2e
+    latex_verbatim: "In the (massive or massless) Schwinger model the situation is slightly \ndifferent: the value of $\\beta_{crt}$ is finite; in the massless version \nthere is perfect cancellation between the two terms in (\\ref{replace}), \nwhereas in the massive Schwinger model the cancellation is incomplete. \nThe Schwinger model is also atypical in that the topological density is \nreally a dimension 0 field -- this is due to the fact that there is a \ndimensional parameter (the electric charge) in this model. "
+    mathematical_summary: "[Domain: 2D gauge theory (massless and massive 2D Schwinger models) | Status in paper: claimed] Notes that the 2D massless and massive Schwinger models depart from the 2D O(3) scaling because beta_crt is finite and the topological density is a dimension-0 operator due to the dimensionful electric charge."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:04Z"
+    notes: Contrasting boundary case in 2D where naive dimension-2 scaling does not apply.
+  - id: "Aguado:2005kp#DEF-01"
+    kind: definition
+    title: Negative Euclidean topological density two-point correlator F(x)
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 62
+      line_end: 66
+      latex_label: null
+      snippet_sha256: 81704322d04a31248f307bb5239c584e1c868c8b5cf1970de60f41a228037fdc
+    latex_verbatim: "seem paradoxical at first sight. If we denote the topological density by \n$q(x)$ and (minus) its two-point function (in Euclidean space) by\n\\be\nF(x)\\equiv - \\la q(0) q(x)\\ra,\n\\ee"
+    mathematical_summary: "[Domain: general Euclidean QFT (both 2D sigma models and 4D gauge theory) | Status in paper: defined] Defines F(x) := -<q(0)q(x)> as minus the Euclidean two-point correlation function of the topological charge density q(x)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:05Z"
+    notes: "Sign convention chosen so reflection positivity yields F(x) >= 0 for x != 0."
+  - id: "Aguado:2005kp#DEF-02"
+    kind: definition
+    title: Topological susceptibility chi_t
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 81
+      line_end: 85
+      latex_label: pos
+      snippet_sha256: 5376785c3803b2c90782e1898b8096bdf6caa528823c52c49a5abd61850ac788
+    latex_verbatim: "On the other hand the topological susceptibility \n\\be\n\\chi_t\\equiv \\int dx \\la q(0) q(x)\\ra = -\\sum_x F(x)\n\\label{pos}\n\\ee"
+    mathematical_summary: "[Domain: general Euclidean QFT (both 2D sigma models and 4D gauge theory) | Status in paper: defined] Defines the topological susceptibility as chi_t := int dx <q(0)q(x)> = -sum_x F(x)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:05Z"
+    notes: "Audit note (blind math check): L83 combines continuum integral notation int dx <q(0)q(x)> and discrete sum notation -sum_x F(x) in one equation. In the continuum, if F(x) ~ |x|^{-2D}|ln(mu|x|)|^{-p} near 0, then F is not in L^1_loc(R^D) for any real p, so int dx <q(0)q(x)> requires a distributional contact-term regularization rather than an ordinary Lebesgue integral."
+  - id: "Aguado:2005kp#DEF-03"
+    kind: definition
+    title: 2D lattice O(3) nonlinear sigma model action and dynamical lattice spacing
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 116
+      line_end: 129
+      latex_label: null
+      snippet_sha256: 456eed795c25767e07601d1b2965f5adad6f8fd6bbac27f6873db93d2e03393a
+    latex_verbatim: "The lattice $O(3)$ model is defined in terms of the standard lattice \naction\n\\be\nS=\\sum_{\\la xy\\ra} s(x)\\cdot s(y)\\ ,\n\\ee\nwhere $s(.)\\in S^2\\subset \\R^3$ and the Gibbs density is proportional to\n$e^{-\\beta S}$. We are working on the unit lattice $\\Z^2$ in a regime \n$\\beta<\\beta_{crt}$ where the model shows exponential clustering with \ncorrelation length $\\xi$. The dynamically defined lattice spacing $a$ is \nproportional to the inverse correlation length\n\\be\na=\\frac{\\ell_0}{\\xi}\n\\ee\nwhere the constant $\\ell_0$ defines the standard of length."
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: defined] Defines the 2D lattice O(3) model on Z^2 with spins s(x) in S^2 subset R^3, action S = sum_{<xy>} s(x).s(y), Gibbs density proportional to e^{-beta S}, and dynamically defined lattice spacing a = l_0/xi."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:06Z"
+    notes: "Audit note (blind math check): With S = +sum_{<xy>} s(x).s(y) and Gibbs weight e^{-beta S} (beta > 0), S is minimized by alternating (antiferromagnetic) spin configurations s(x) = (-1)^{x_1+x_2} n_hat on bipartite Z^2, whereas uniform (ferromagnetic) configurations maximize S. This is a sign-convention typo for the ferromagnetic action S = -sum_{<xy>} s(x).s(y); the bipartite staggered involution s_tilde(x) = (-1)^{x_1+x_2} s(x) flips S -> -S, transforms q_ft(x) -> (-1)^{x_1+x_2} q_ft(x) (a site-dependent sign multiplying <q_ft(0)q_ft(x)> by (-1)^{x_1+x_2}), and changes q_geom(x*) nontrivially rather than merely reversing its sign."
+  - id: "Aguado:2005kp#DEF-04"
+    kind: definition
+    title: 2D field-theoretic lattice topological density q_ft(x)
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 142
+      line_end: 147
+      latex_label: null
+      snippet_sha256: 7995bbc2753edf9ed7d6df102ea4ff3445d3c085c4cdcb712a9d9ab72945ef2a
+    latex_verbatim: "`field theoretic definition' \\cite{digiac},\n\\be\nq_{ft}(x) = \\frac{1}{32\\pi} \\sum_{\\mu\\nu}\\sum_{ijk} \\eps_{\\mu\\nu}\\eps_{ijk} \ns_i(x)[s_j(x+\\hat\\mu)-s_j(x-\\hat\\mu)]\\times \n[s_k(x+\\hat\\nu)-s_k(x-\\hat\\nu)]\n\\ee"
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: defined] Defines the RP-satisfying site-based field-theoretic topological density q_ft(x) = (1/(32*pi)) sum_{mu,nu} sum_{i,j,k} eps_{mu,nu} eps_{i,j,k} s_i(x)[s_j(x+mu_hat)-s_j(x-mu_hat)][s_k(x+nu_hat)-s_k(x-nu_hat)] (citing [digiac])."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:06Z"
+    notes: Site-based local lattice discretization obeying reflection positivity.
+  - id: "Aguado:2005kp#DEF-05"
+    kind: definition
+    title: "2D symmetrized Berg-Luscher geometric lattice topological density q_geom(x*)"
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 149
+      line_end: 163
+      latex_label: geom
+      snippet_sha256: beae137b9799f9cbbdb41eed9349cc6a76f26bb8abda360ff9371f8e0dbd095d
+    latex_verbatim: "`geometric definition' \\cite{bl}\n\\bea\nq_{geom}(x^*) = && \n\\frac{1}{8\\pi} \n\\{A(s(1),s(2),s(3))+A(s(1),s(3),s(4))\\cr \n&&+A(s(1),s(2),s(4))+A(s(2),s(3),s(4))\\} \n\\label{geom}\n\\eea\nwhere the sites 1,2,3,4 are the four corners of the plaquette dual to \n$x^*$ and $A(.,.,.)$ is the area of the spherical triangle spanned by the \nthree points on the sphere appearing as arguments.\n\\end{itemize}\n(\\ref{geom}) arises from the expression found in \\cite{bl} by  \nsymmetrization, so as to make it antisymmetric with respect to time \nreflections, a prerequisite for RP."
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: defined] Defines the dual-lattice (plaquette) geometric topological density q_geom(x*) = (1/(8*pi)){A(s(1),s(2),s(3)) + A(s(1),s(3),s(4)) + A(s(1),s(2),s(4)) + A(s(2),s(3),s(4))}, where A(.,.,.) is the signed area of the spherical triangle of the four plaquette corners 1,2,3,4, symmetrized from [bl] to be antisymmetric under time reflections as required for RP."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:06Z"
+    notes: Symmetrization over both diagonal triangulations of the plaquette makes q_geom time-reflection odd.
+  - id: "Aguado:2005kp#DEF-06"
+    kind: definition
+    title: Rescaled 2D lattice topological correlator F_a(x) and continuum limit F_0(x)
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 165
+      line_end: 176
+      latex_label: null
+      snippet_sha256: 8f033c9f08d53d72bf79ebd5c03e3c9c6ba4229096d3d048d578939e418861d7
+    latex_verbatim: "We study the two-point correlation function at a certain value of $\\beta$, \nwhich we prefer to parameterize by $a(\\beta)=\\ell_0/\\xi(\\beta)$ \n\\be\nF_a(x)\\ =\\ -a^{-4} \\left\\la q(0)q(\\frac{x}{a})\\right\\ra\n\\ee\nwhere we inserted the prefactor $a^{-4}$ in anticipation of the continuum \nlimit \n\\be\nF_0(x)=\\lim_{a\\to 0}F_a(x)\\ ,\n\\ee\nwhich is not expected to require any divergent field strength\nrenormalization."
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: defined] Defines the rescaled 2D lattice two-point correlator F_a(x) = -a^{-4}<q(0)q(x/a)> parameterized by a(beta) = l_0/xi(beta) and its continuum limit F_0(x) = lim_{a->0} F_a(x)."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-05"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:07Z"
+    notes: "Prefactor a^{-4} reflects canonical mass dimension 2 of q(x) in 2D; existence of F_0(x) without divergent renormalization is assumed (ASSUMP-05)."
+  - id: "Aguado:2005kp#DEF-07"
+    kind: definition
+    title: 4D continuum topological charge density
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 358
+      line_end: 360
+      latex_label: null
+      snippet_sha256: 643f6bcbf85ee689058b58693f9868b8c85210099b4ed5042807f7597f7c0121
+    latex_verbatim: "The topological density, being given by \n$\\frac {g^2}{32}\\pi^2 F_{\\mu\\nu}\\tilde F_{\\mu\\nu}$ in the continuum, is \nnow a dimension 4 operator and hence its two point correlator on the "
+    mathematical_summary: "[Domain: 4D gauge theory (QCD) | Status in paper: defined] States the 4D continuum topological density as a dimension-4 operator (printed in main.tex L359 as (g^2/32)*pi^2 F_{mu,nu} F_tilde_{mu,nu}, intended as (g^2/(32*pi^2)) F_{mu,nu} F_tilde_{mu,nu})."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:07Z"
+    notes: "Audit note: L359 has a LaTeX typo '\\frac {g^2}{32}\\pi^2' placing \\pi^2 in the numerator instead of the denominator '\\frac{g^2}{32\\pi^2}'."
+  - id: "Aguado:2005kp#DEF-08"
+    kind: definition
+    title: Rescaled 4D lattice topological correlator F_a(x)
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 360
+      line_end: 365
+      latex_label: null
+      snippet_sha256: 686a71f98fe907cd2a53c439eec877aec8a14f66448355c4dc6eb3e6368f8562
+    latex_verbatim: "now a dimension 4 operator and hence its two point correlator on the \nlattice should be defined as\n\\be\n-F_a(x) = a^{-8} \\la q(0)q(\\frac{x}{a})\\ra,\n\\ee\nwhere $x$ may be a site of the original or the dual lattice. The short "
+    mathematical_summary: "[Domain: 4D gauge theory (QCD) | Status in paper: defined] Defines the rescaled 4D lattice two-point correlator by -F_a(x) = a^{-8}<q(0)q(x/a)>, where q is a dimension-4 operator and x lies on the original or dual lattice."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:08Z"
+    notes: "Replaces the 2D a^{-4} prefactor by a^{-8} because q has canonical dimension 4 in 4D."
+  - id: "Aguado:2005kp#EQ-01"
+    kind: equation
+    title: Finite-volume charge variance formula for chi_t
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 88
+      line_end: 92
+      latex_label: null
+      snippet_sha256: 366c3ad667bab192a21be435d6b89c513fa4aff7a25ab1766267c17690bfc33a
+    latex_verbatim: "it can be obtained as \n\\be\n\\chi_t=\\lim_{V\\to\\infty} \\frac{1}{V}\\la Q_V^2\\ra,\n\\ee\nwhere $Q_V$ is the topological charge in the finite volume $V$."
+    mathematical_summary: "[Domain: general Euclidean QFT (both 2D sigma models and 4D gauge theory) | Status in paper: assumed] Expresses the topological susceptibility as chi_t = lim_{V->infty} (1/V)<Q_V^2>, where Q_V is the topological charge in finite volume V, invoked to justify chi_t >= 0 from positivity of the Euclidean measure."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-03"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:39Z"
+    notes: "Requires theta = 0 (positive Euclidean functional measure) and <Q_V^2> < infty; identification with -sum_x F(x) requires the hidden limit-interchange and regularity hypotheses listed in ASSUMP-03."
+  - id: "Aguado:2005kp#EQ-02"
+    kind: equation
+    title: Naive short-distance scaling of 2D continuum correlator F_0(x)
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 192
+      line_end: 197
+      latex_label: naive
+      snippet_sha256: a5383856fb3757b3c7adf791a97b06593bd9cea2202e73c59118f58150ed46db
+    latex_verbatim: "Since $q(x)$ is a dimension 2 operator, naively one would expect that the \nshort distance behavior of its two point correlation function is\n\\be\nF_0(x)=O\\left(\\frac{1}{|x|^4}\\right).\n\\label{naive}\n\\ee"
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: conjectured] States the naive dimensional-analysis short-distance expectation F_0(x) = O(1/|x|^4) for the dimension-2 topological density q(x)."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:40Z"
+    notes: Baseline canonical scaling expectation later shown to conflict with beta_crt = infty under ASSUMP-07 and ASSUMP-08.
+  - id: "Aguado:2005kp#EQ-03"
+    kind: equation
+    title: 2D coincident-point lower bound from the two lattice positivities
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 207
+      line_end: 212
+      latex_label: ineq
+      snippet_sha256: 9eb47f6d49b939b624cb588b771dceea5e0b176981ffa50c7797564719c06a52
+    latex_verbatim: "These two inequalities imply \n\\be\n\\la q(0)^2\\ra\\geq -\\sum_{x\\neq 0} \\left\\la q(0)q(\\frac{x}{a})\\right\\ra\n=\\sum_{x\\neq 0}a^2 F_a(x)\\, \n\\label{ineq}\n\\ee"
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: derived] Derives from F_a(x) > 0 (x != 0) and chi_t^a = -sum_x a^2 F_a(x) >= 0 the written relation <q(0)^2> >= -sum_{x!=0} <q(0)q(x/a)> = sum_{x!=0} a^2 F_a(x)."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-06"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-02"
+      - "Aguado:2005kp#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:40Z"
+    notes: "Audit note (blind math check): Because F_a(x) = -a^{-4}<q(0)q(x/a)> (L168), -<q(0)q(x/a)> = a^4 F_a(x), not a^2 F_a(x). The equality on L210 therefore misses a factor of a^2 (for a > 0 with 0 < sum_{x!=0} F_a(x) < infty, holding verbatim if and only if a = 1; trivially both sides also agree if sum_{x!=0} F_a(x) = 0 or +infty). The exact algebraic relations from chi_t^a >= 0 (for a > 0) are <q(0)^2> >= -sum_{x!=0}<q(0)q(x/a)> = sum_{x!=0} a^4 F_a(x) and a^{-2}<q(0)^2> >= sum_{x!=0} a^2 F_a(x). This missing a^2 cancels a matching missing a^2 in L290 when producing Eq. (replace) in L297."
+  - id: "Aguado:2005kp#EQ-04"
+    kind: equation
+    title: 2D lattice susceptibility as incomplete cancellation of coincident and separated terms
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 213
+      line_end: 219
+      latex_label: canc
+      snippet_sha256: 266a18417ba106c5a8b98c8cd6eeab49a672b6e413bf016541a05e058e06cef6
+    latex_verbatim: "and if we rewrite (\\ref{poschi}) as\n\\be\n\\chi_t^a= \\la q(0)^2\\ra a^{-2}-\\sum_{x\\neq 0}a^2 F_a(x)\\geq 0\\ ,\n\\label{canc}\n\\ee\nwe see that the topological susceptibility is the remainder of the \nincomplete cancellation of the two sides of (\\ref{ineq}). "
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: derived] Splits the x = 0 term from Eq. (poschi) to write chi_t^a = <q(0)^2> a^{-2} - sum_{x!=0} a^2 F_a(x) >= 0, showing chi_t^a is the nonnegative remainder of an incomplete cancellation between the coincident-point term and the off-diagonal sum."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-06"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-02"
+      - "Aguado:2005kp#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:41Z"
+    notes: "Audit note (blind math check): Algebraically valid and dimensionally consistent for any a > 0 given <q(0)^2> < infty and summability of sum_{x!=0} a^2 F_a(x) (which follows from F_a(x) >= 0 for x != 0 and chi_t^a >= 0)."
+  - id: "Aguado:2005kp#EQ-05"
+    kind: equation
+    title: Heuristic 2D continuum integral upper bound by contact variance
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 221
+      line_end: 225
+      latex_label: null
+      snippet_sha256: a3bef214d2f61196ae2d1278e74f7942845733f9e2673cd6de837160fa1038ff
+    latex_verbatim: "Replacing heuristically the right hand side of Eq.(\\ref{ineq}) by its \ncontinuum limit one is tempted to write\n\\be\n\\int_{|x|\\ge ad} F_0(x) d^2x \\le a^{-2} \\la q(0)^2\\ra\t\t\n\\ee"
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: conjectured] Heuristically replaces the lattice sum in Eq. (ineq) by a continuum integral to write int_{|x|>=ad} F_0(x) d^2x <= a^{-2}<q(0)^2> with an O(1) constant d."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-05"
+      - "Aguado:2005kp#ASSUMP-06"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-02"
+      - "Aguado:2005kp#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:41Z"
+    notes: "Explicitly presented by the authors as a heuristic step ('one is tempted to write'), later replaced by the factor-2 annulus bound Eq. (replace)."
+  - id: "Aguado:2005kp#EQ-06"
+    kind: equation
+    title: Heuristic 2D continuum integral bound via perturbative contact variance
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 232
+      line_end: 236
+      latex_label: contineq
+      snippet_sha256: ac0a44340ef9883c628d137a1ebcf118056ad52ff695ae1e4eeb08cfae7edb79
+    latex_verbatim: "we then would conclude that \n\\be\n\\int_{|x|\\ge ad} F_0(x) d^2x \\le \\frac{c}{\\beta^2a^2} .\n\\label{contineq}\n\\ee"
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: derived] Combines the heuristic continuum bound (L224) with the tree-level perturbative bound <q(0)^2> <= c/beta^2 (L230) to obtain int_{|x|>=ad} F_0(x) d^2x <= c/(beta^2 a^2)."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-05"
+      - "Aguado:2005kp#ASSUMP-06"
+      - "Aguado:2005kp#ASSUMP-07"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-02"
+      - "Aguado:2005kp#LIMIT-03"
+      - "Aguado:2005kp#LIMIT-04"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:42Z"
+    notes: Heuristic predecessor to Eq. (replace); inherits the unrigorous continuum substitution of EQ-05.
+  - id: "Aguado:2005kp#EQ-07"
+    kind: equation
+    title: 2D annulus lattice-sum lower bound via piecewise-constant reinterpretation
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 286
+      line_end: 294
+      latex_label: null
+      snippet_sha256: 49b698316e4b016cff981c054d8ef4904ca7456d534f8551880b54f89e3563f3
+    latex_verbatim: "To use this assumption we reinterpret the lattice function $F_a(x)$ as a \npiecewise constant function in the continuum and the sum $\\sum_{|x|\\ge ad} \nF_a(x)$ as an integral. We get, using the triangle inequality \n\\bea\n&&\\sum_{\\ell_0\\ge |x|\\ge ad} F_a(x)\\cr\n&&\\ge \\int_{\\ell_0\\ge |x|\\ge ad} F_0(x)d^2x-\n\\int_{\\ell_0\\ge|x|\\ge ad}\\left|F_0(x)-F_a(x)\\right|d^2x \\cr\n&&\\ge \\frac{1}{2} \\int_{\\ell_0\\ge|x|\\ge ad} F_0(x)d^2x.\n\\eea"
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: derived] Reinterprets F_a as a piecewise-constant continuum function and applies the triangle inequality and Eq. (unif) to write sum_{l_0>=|x|>=ad} F_a(x) >= int_{l_0>=|x|>=ad} F_0(x) d^2x - int_{l_0>=|x|>=ad} |F_0(x)-F_a(x)| d^2x >= (1/2) int_{l_0>=|x|>=ad} F_0(x) d^2x."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-05"
+      - "Aguado:2005kp#ASSUMP-06"
+      - "Aguado:2005kp#ASSUMP-08"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-02"
+      - "Aguado:2005kp#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:42Z"
+    notes: "Audit notes (blind math check): Three rigorous gaps in L290-L294: (1) L290 omits the cell-area factor a^2 on the LHS (the Riemann sum corresponding to the 2D integral is sum a^2 F_a(x); this missing a^2 cancels the missing a^2 in L210 when inserted into Eq. (ineq)). (2) Lattice squares centered at points x in a Z^2 with ad <= |x| <= l_0 do not match the circular annulus A = {ad <= |y| <= l_0} boundary exactly; rigorously one needs the covering lattice-center sum sum_{x in S_cov} a^2 F_a(x) >= int_A F_a(y) d^2y and d >= sqrt(2)/2 in 2D so the open origin cell (-a/2,a/2)^2 (where F_a(0) <= 0) is disjoint from A. (3) The triangle-inequality bound requires |F_a(y)/F_0(y) - 1| <= 1/2 for a.e. continuum point y in A (not merely at lattice centers), plus F_0 > 0 and F_0 in L^1(A)."
+  - id: "Aguado:2005kp#EQ-08"
+    kind: equation
+    title: Rigorized 2D annulus integral bound with factor 2
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 295
+      line_end: 300
+      latex_label: replace
+      snippet_sha256: 50d60b0e3ae5f3d5762f67494600326f917f0193772eae5a936754a37b9ceda1
+    latex_verbatim: |-
+      Inserting this in (\ref{ineq}) we get
+      \be
+      \int_{\ell_0\ge|x|\ge ad} F_0(x)d^2x \le 2a^{-2}\la q(0)^2\ra
+      \label{replace}
+      \ee
+      which is the announced replacement for (\ref{contineq}).
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: derived] Combines Eq. (ineq) with the piecewise-constant annulus estimate (EQ-07) to obtain int_{l_0>=|x|>=ad} F_0(x) d^2x <= 2 a^{-2}<q(0)^2>, replacing heuristic Eq. (contineq)."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-05"
+      - "Aguado:2005kp#ASSUMP-06"
+      - "Aguado:2005kp#ASSUMP-08"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-02"
+      - "Aguado:2005kp#LIMIT-03"
+      - "Aguado:2005kp#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:43Z"
+    notes: "Audit note (blind math check): Although L210 and L290 each omit a factor of a^2, the two omissions cancel and L297 is dimensionally consistent. It holds rigorously given F_a(x) >= 0 for x != 0, chi_t^a >= 0, d >= sqrt(2)/2 (so the open origin cell (-a/2,a/2)^2 avoids A), ad < l_0, F_0 > 0 in L^1(A), and continuum-pointwise uniformity |F_a(y)/F_0(y) - 1| <= 1/2 a.e. on A. Combining with ASSUMP-07 yields <= 2c/(beta^2 a^2)."
+  - id: "Aguado:2005kp#EQ-09"
+    kind: equation
+    title: Logarithmically softened 2D short-distance correlator
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 313
+      line_end: 316
+      latex_label: null
+      snippet_sha256: 72c1520c775638bf30bb5c6f45e49dd086645cf725bd5dbfb7d177257998fd5f
+    latex_verbatim: |-
+      we get
+      \be
+      F_0(x)\sim\frac{\rm const}{|x|^4 (\ln\mu|x|)^2}\  ,
+      \ee
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: derived] Inserts the paper's stated running coupling g^2(x) ~ const/(ln(mu|x|))^2 (L311) into the RG-improved tree-level form Eq. (rgpt) to obtain F_0(x) ~ const/(|x|^4 (ln(mu|x|))^2) as x -> 0."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:43Z"
+    notes: "Audit note (blind math check): Follows algebraically from L306 and L311; in L306's loop-parameter convention g = 1/beta, L311 (g^2(x) ~ const/(ln(mu|x|))^2) matches standard 1-loop 2D O(3) asymptotic freedom g(x) ~ 2*pi/|ln(mu|x|)| (see ASSUMP-09)."
+  - id: "Aguado:2005kp#EQ-10"
+    kind: equation
+    title: 2D annulus integral asymptotic for the softened correlator
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 318
+      line_end: 324
+      latex_label: null
+      snippet_sha256: e3ffc457e8406240b856a8d6681f10057dd207fd6e1dbb484c2cb8ebf5fef07c
+    latex_verbatim: "It is now not hard to see that with this behavior one gets\n\\be\n\\int_{\\ell_0\\ge|x|\\ge ad} F_0(x)d^2x= \nO\\left(\\frac {a^{-2}}{(\\ln (\\mu ad))^2}\\right). \n\\ee\nThis is consistent with (\\ref{replace}) if one assumes asymptotic \nscaling, because then to leading order $\\beta^2=O((\\ln a)^2)$."
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: derived] Evaluates int_{l_0>=|x|>=ad} F_0(x) d^2x = O(a^{-2}/(ln(mu a d))^2) from EQ-09 and notes consistency with Eq. (replace) under asymptotic scaling beta^2 = O((ln a)^2)."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-07"
+      - "Aguado:2005kp#ASSUMP-08"
+      - "Aguado:2005kp#ASSUMP-09"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-04"
+      - "Aguado:2005kp#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:44Z"
+    notes: "Audit notes (blind math check): For F_0(x) = C |x|^{-4}|ln(mu|x|)|^{-p} with p = 2 and positive constants C, mu, l_0, d > 0 on ad <= |x| <= l_0, finiteness for all sufficiently small a > 0 holds if and only if mu*l_0 < 1 (strictly necessary because at mu*l_0 = 1 the double pole at |x| = 1/mu hits the upper boundary |x| = l_0 for all 0 < a < 1/(mu*d)). Under mu*l_0 < 1, integration by parts gives exact leading asymptotic pi*C/(d^2 * a^2 * (ln a)^2) * (1 + O(1/|ln a|)). Under asymptotic scaling beta(a) ~ K|ln a| with K > 0 and c > 0, the RHS 2c/(beta^2 a^2) ~ 2c/(K^2 a^2 (ln a)^2) has the same asymptotic order, so compatibility is constant-dependent borderline: it holds for sufficiently small a > 0 when pi*C/d^2 < 2c/K^2 and fails when pi*C/d^2 > 2c/K^2 (with equality undecided by leading order). For exponent p = 1 instead of p = 2 (with C, mu, l_0, d > 0 and mu*l_0 < 1), the integral behaves as pi*C/(d^2 a^2 |ln a|) * (1 + O(1/|ln a|)), violating O(a^{-2}(ln a)^{-2}) for every choice of positive constants."
+  - id: "Aguado:2005kp#EQ-11"
+    kind: equation
+    title: Naive short-distance scaling of 4D continuum correlator F_0(x)
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 365
+      line_end: 369
+      latex_label: null
+      snippet_sha256: 2756f29dc2bdf5f90a31b25313f9ca5b52c27edd46981c219601f65712cd761c
+    latex_verbatim: "where $x$ may be a site of the original or the dual lattice. The short \ndistance behavior of the continuum limit $F_0(x)$ is now naively\n\\be\nF_0(x)=O\\left(\\frac{1}{|x|^8}\\right)\n\\ee"
+    mathematical_summary: "[Domain: 4D gauge theory (QCD) | Status in paper: conjectured] States the naive dimensional-analysis short-distance expectation F_0(x) = O(1/|x|^8) for the dimension-4 topological charge density in 4D."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-10"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:44Z"
+    notes: "Replaces the 2D naive O(1/|x|^4) scaling with O(1/|x|^8) due to canonical mass dimension 4 in 4D."
+  - id: "Aguado:2005kp#EQ-12"
+    kind: equation
+    title: 4D lattice susceptibility decomposition into contact and separated terms
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 370
+      line_end: 374
+      latex_label: null
+      snippet_sha256: 0759e59fb2e5635f9362fad6d21925d7954543f46f38a216af3e4329299163af
+    latex_verbatim: "and the topological susceptibility is the difference of two almost \ncancelling positive terms:\n\\be\n\\chi_t^a=\\la q(0)^2\\ra a^{-4}-\\sum_{x\\neq 0}a^4  F_a(x)\\ \n\\ee"
+    mathematical_summary: "[Domain: 4D gauge theory (QCD) | Status in paper: derived] Writes the 4D lattice topological susceptibility as chi_t^a = <q(0)^2> a^{-4} - sum_{x!=0} a^4 F_a(x), the difference of two almost cancelling positive terms."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-03"
+      - "Aguado:2005kp#ASSUMP-10"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-01"
+      - "Aguado:2005kp#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:45Z"
+    notes: "Audit note (blind math check): Algebraically valid for a > 0 given chi_t^a = -sum_x a^4 F_a(x) >= 0, F_a(x) >= 0 for x != 0, and <q(0)^2> < infty. Replaces 2D weights a^{-2} and a^2 with a^{-4} and a^4. For nonlocal overlap-Dirac densities where RP is only evidenced at lattice distance > 2 (L355-L356), negative F_a(x) at short lattice separations 0 < |x|/a <= 2 would contribute positively alongside the coincident-point term."
+  - id: "Aguado:2005kp#EQ-13"
+    kind: equation
+    title: 4D annulus integral bound by contact variance
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 381
+      line_end: 386
+      latex_label: null
+      snippet_sha256: 0f357dd7a0d0a0e5bc6da5543b0763e13de179bbe71f24e1fd950c3b73bdc767
+    latex_verbatim: "The approach to the continuum should satisfy the same uniformity as in two \ndimensions (see Eq.(\\ref{unif})). By the same reasoning as above we obtain \nthen\n\\be\n\\int_{\\ell_0\\ge|x|\\ge ad} F_0(x)d^4x \\le 2a^{-4}\\la q(0)^2\\ra\\ \n\\ee "
+    mathematical_summary: "[Domain: 4D gauge theory (QCD) | Status in paper: derived] Applies the 2D piecewise-constant triangle-inequality argument under the 4D uniformity assumption (ASSUMP-12) to derive int_{l_0>=|x|>=ad} F_0(x) d^4x <= 2 a^{-4}<q(0)^2>."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-03"
+      - "Aguado:2005kp#ASSUMP-10"
+      - "Aguado:2005kp#ASSUMP-12"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-01"
+      - "Aguado:2005kp#LIMIT-03"
+      - "Aguado:2005kp#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:45Z"
+    notes: "Audit note (blind math check): Replaces 2D factor a^{-2} and d^2x by a^{-4} and d^4x. Rigorously requires d >= 1 in 4D so the open origin hypercube (-a/2,a/2)^4 (half-diagonal a) is disjoint from {ad <= |y| <= l_0}, plus F_a >= 0 on covering lattice sites, ad < l_0, F_0 > 0 in L^1(A), and continuum-pointwise uniformity |F_a(y)/F_0(y) - 1| <= 1/2 a.e. on A. Combining with ASSUMP-11 yields <= 2c/(beta^2 a^4)."
+  - id: "Aguado:2005kp#EQ-14"
+    kind: equation
+    title: Logarithmically softened 4D short-distance correlator
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 387
+      line_end: 392
+      latex_label: null
+      snippet_sha256: a3189f14a3bfd6db8c36d4f26efaf36d93e0bcb78c29021881e1a643c8371b30
+    latex_verbatim: "and again we find that this can be satisfied either by assuming the softened \nshort distance behavior \n\\be\nF_0(x)\\sim \\frac{1}{|x|^8(\\ln(\\mu|x|))^2}\n\\ee\nor, of course, by the existence of a critical point at finite $\\beta$."
+    mathematical_summary: "[Domain: 4D gauge theory (QCD) | Status in paper: assumed] Proposes the logarithmically softened 4D short-distance form F_0(x) ~ 1/(|x|^8 (ln(mu|x|))^2) as one way to satisfy the 4D annulus bound EQ-13."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-11"
+      - "Aguado:2005kp#ASSUMP-12"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:57:46Z"
+    notes: "Audit notes (blind math check): For F_0(x) = C |x|^{-8}|ln(mu|x|)|^{-p} with p = 2 and positive constants C, mu, l_0, d > 0 in R^4 (|S^3| = 2*pi^2), finiteness on ad <= |x| <= l_0 for all sufficiently small a > 0 holds if and only if mu*l_0 < 1 (strictly necessary since at mu*l_0 = 1 the double pole at |x| = 1/mu hits the upper boundary |x| = l_0 for all 0 < a < 1/(mu*d)), yielding exact leading asymptotic (pi^2 * C)/(2 d^4 a^4 (ln a)^2) * (1 + O(1/|ln a|)). Under asymptotic scaling beta(a) ~ K|ln a| with K > 0 and c > 0, compatibility with 2c/(beta^2 a^4) ~ 2c/(K^2 a^4 (ln a)^2) is constant-dependent borderline: holds for sufficiently small a > 0 when pi^2 * C/(2 d^4) < 2c/K^2 and fails when pi^2 * C/(2 d^4) > 2c/K^2 (with equality undecided by leading order). Note that in 4D Yang-Mills, q ~ g^2 F F_tilde yields tree-level <q(0)q(x)> proportional to g^4(x)/|x|^8, so 1-loop g^2(x) ~ const/|ln(mu|x|)| produces p = 2 naturally (analogous to 2D O(3), where <q(0)q(x)> ~ beta^{-2}/|x|^4 likewise yields p = 2 from 1-loop running 1/beta(x) ~ const/|ln(mu|x|)|; see ASSUMP-09)."
+  - id: "Aguado:2005kp#CLAIM-01"
+    kind: claim
+    title: Contact terms required to reconcile RP and susceptibility non-negativity
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 93
+      line_end: 97
+      latex_label: null
+      snippet_sha256: 05fc70ae93a995873e473190ff82b35feafbefeeb51dc84ac06b3e4790adb01c
+    latex_verbatim: "As has been stressed repeatedly, these two properties can be reconciled \nonly by requiring specific contact terms in $F(x)$, something that \nis of no physical relevance in axiomatic quantum field theory, because \ncontact terms do not contribute to the analytic continuation from Euclidean \nto Minkowski space."
+    mathematical_summary: "[Domain: general Euclidean QFT (both 2D sigma models and 4D gauge theory) | Status in paper: derived] Claims that reconciling F(x) > 0 for x != 0 with chi_t >= 0 requires specific contact terms in F(x) at x = 0, which have no physical effect on analytic continuation from Euclidean to Minkowski space in axiomatic QFT."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-01"
+      - "Aguado:2005kp#ASSUMP-02"
+      - "Aguado:2005kp#ASSUMP-03"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:58:03Z"
+    notes: "Core motivation of the paper: contact terms are unphysical in axiomatic Wightman reconstruction yet constrained by simultaneous lattice positivities."
+  - id: "Aguado:2005kp#CLAIM-02"
+    kind: claim
+    title: Open mathematical status of beta_crt = infty vs finite beta_crt in 2D O(3)
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 131
+      line_end: 134
+      latex_label: null
+      snippet_sha256: 617569aff384b1c6684bd58b1b7b998e7a08e95dbc66404bd39617051b9c1a1a
+    latex_verbatim: "Of course according to the standard wisdom $\\beta_{crt}=\\infty$, but \nPatrascioiu and Seiler have raised doubts about this over the years (for a \nrecent summary see \\cite{kyoto} and references given there) and the issue \nremains an open mathematical question \\cite{iamp}.  "
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: conjectured] Notes that standard wisdom conjectures beta_crt = infty in the 2D O(3) model, whereas Patrascioiu and Seiler have questioned this and whether beta_crt is infinite or finite remains an open mathematical problem."
+    assumptions: []
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:58:04Z"
+    notes: "Cites [kyoto, iamp] for the dissident finite-beta_crt debate."
+  - id: "Aguado:2005kp#CLAIM-03"
+    kind: claim
+    title: Dichotomy linking 2D short-distance singularity of F_0(x) and beta_crt
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 241
+      line_end: 251
+      latex_label: null
+      snippet_sha256: 08aee522ee438d9ba0126dfd6c818fc12a75949fc82a3bba88c1ff30134ddd3d
+    latex_verbatim: "Note that in this equation $a$ should be considered as a function of \n$\\beta$. It has to remain valid as $a\\to 0$, i.e. $\\beta\\to\\beta_{crt}$. \nSo Eq.(\\ref{contineq}) expresses a remarkable link between the short \ndistance behavior of the topological correlator and the value of the \ncritical coupling $\\beta_{crt}$. If, as commonly believed, \n$\\beta_{crt}=\\infty$, it implies that the short distance singularity of \n$F_0(x)$ has to be softer than $1/|x|^4$. As will be discussed, this is in \nfact consistent with RG improved perturbation theory. But Eq.(\\ref{contineq})\ncan obviously also easily be satisfied in the dissident scenario of a \nfinite value of $\\beta_{crt}$; in this case the `classical' behavior \n(\\ref{naive}) is allowed."
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: derived] Infers from the continuum bound along a(beta) -> 0 (beta -> beta_crt) that if beta_crt = infty then the short-distance singularity of F_0(x) must be softer than 1/|x|^4, whereas a finite beta_crt allows the naive classical O(1/|x|^4) behavior."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-05"
+      - "Aguado:2005kp#ASSUMP-06"
+      - "Aguado:2005kp#ASSUMP-07"
+      - "Aguado:2005kp#ASSUMP-08"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-02"
+      - "Aguado:2005kp#LIMIT-04"
+      - "Aguado:2005kp#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:58:05Z"
+    notes: "Audit note (blind math check): For d > 0, l_0 > 0, and 0 < ad <= l_0, if F_0(x) >= c_0 |x|^{-4} on ad <= |x| <= l_0 (c_0 > 0), then a^2 int_{ad<=|x|<=l_0} F_0 d^2x >= pi*c_0*(d^{-2} - a^2*l_0^{-2}) -> pi*c_0/d^2 > 0 as a -> 0, contradicting <= 2c/beta^2 -> 0 whenever beta -> infty as a -> 0. Thus beta_crt = infty forces a^2 int_{ad<=|x|<=l_0} F_0 d^2x = O(1/beta^2) -> 0 under ASSUMP-06, ASSUMP-07, and ASSUMP-08 (together with the rigorous EQ-08 hypotheses: d >= sqrt(2)/2, continuum-pointwise uniformity, and F_0 > 0 in L^1)."
+  - id: "Aguado:2005kp#CLAIM-04"
+    kind: claim
+    title: Almost complete O(1/beta^2) cancellation in 2D O(3) asymptotic scaling
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 253
+      line_end: 265
+      latex_label: null
+      snippet_sha256: a7e41e08dfe08033ea4b750775caabdefc3426f0d0c03830b18bbd6730dd7f67
+    latex_verbatim: "Another remarkable feature in the conventional scenario is this: according \nto asymptotic scaling the topological susceptibility should be \nexponentially small in $\\beta$, but the first term on the right hand side \nof (\\ref{canc}) is $O(1/\\beta^2)$. That means that also the second term \nhas to be of that order and the cancellation between the two terms has to \nbe almost complete. It has of course been known for a long time that for \ninstance the geometric definition does not satisfy asymptotic scaling \n\\cite{bl} numerically; it is an open question if it is satisfied for any \ndefinition that also obeys RP in the continuum limit. But maybe one \nshould not worry about this point too much, since asymptotic scaling has \nalso not been verified for the correlation length; the only interesting \nopen question is the existence of a nontrivial continuum limit of \n$\\chi_t^a$, which is, however, not our concern here."
+    mathematical_summary: "[Domain: 2D sigma models (O(3) nonlinear sigma model) | Status in paper: derived] Claims that under conventional asymptotic scaling (where chi_t^a is exponentially small in beta while the contact variance in Eq. (canc) is O(1/beta^2) times a^{-2}), the off-diagonal sum in Eq. (canc) must be of the same order so the cancellation is almost complete; also notes numerical non-scaling of q_geom and open existence of a nontrivial continuum limit of chi_t^a."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-06"
+      - "Aguado:2005kp#ASSUMP-07"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-02"
+      - "Aguado:2005kp#LIMIT-03"
+      - "Aguado:2005kp#LIMIT-04"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:58:06Z"
+    notes: "Note that L254-L256 refers to chi_t^a as exponentially small in beta and the first term of Eq. (canc) as O(1/beta^2), implicitly referring to the dimensionless lattice quantities a^2 chi_t^a and <q(0)^2> (suppressing the overall a^{-2} dimensional prefactor present in <q(0)^2> a^{-2})."
+  - id: "Aguado:2005kp#CLAIM-05"
+    kind: claim
+    title: "Extension to 2D CP^{N-1} models and contrast with 2D Schwinger models"
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 326
+      line_end: 337
+      latex_label: null
+      snippet_sha256: 6db788ee881aabbc4424cda4a5cf4844769d9ab6e555515a7b2f6e03e3e39bfb
+    latex_verbatim: "The above discussion carries over without any essential changes to the \ntwo-dimensional $\\C\\P^{N-1}$ models; in fact it is even simpler due to the \nfact that there is a very natural definition of the topological density \nas the field strength of the auxiliary abelian gauge field in these models.\n\nIn the (massive or massless) Schwinger model the situation is slightly \ndifferent: the value of $\\beta_{crt}$ is finite; in the massless version \nthere is perfect cancellation between the two terms in (\\ref{replace}), \nwhereas in the massive Schwinger model the cancellation is incomplete. \nThe Schwinger model is also atypical in that the topological density is \nreally a dimension 0 field -- this is due to the fact that there is a \ndimensional parameter (the electric charge) in this model. "
+    mathematical_summary: "[Domain: 2D sigma models (CP^{N-1}) and 2D gauge theory (massless and massive Schwinger models) | Status in paper: conjectured] Claims the 2D O(3) discussion carries over without essential changes (and more simply, via the auxiliary abelian gauge field strength) to 2D CP^{N-1} models, whereas the 2D Schwinger models have finite beta_crt and a dimension-0 density, with perfect cancellation in the massless Schwinger model and incomplete cancellation in the massive Schwinger model."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-06"
+      - "Aguado:2005kp#ASSUMP-07"
+      - "Aguado:2005kp#ASSUMP-08"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-06"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:58:06Z"
+    notes: "Audit note: L333 contains a cross-reference typo citing Eq. (\\ref{replace}) instead of Eq. (\\ref{canc}) when describing cancellation between the two terms of the susceptibility."
+  - id: "Aguado:2005kp#CLAIM-06"
+    kind: claim
+    title: 4D gauge theory dichotomy between logarithmic softening and finite beta_crt
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 387
+      line_end: 392
+      latex_label: null
+      snippet_sha256: a3189f14a3bfd6db8c36d4f26efaf36d93e0bcb78c29021881e1a643c8371b30
+    latex_verbatim: "and again we find that this can be satisfied either by assuming the softened \nshort distance behavior \n\\be\nF_0(x)\\sim \\frac{1}{|x|^8(\\ln(\\mu|x|))^2}\n\\ee\nor, of course, by the existence of a critical point at finite $\\beta$."
+    mathematical_summary: "[Domain: 4D gauge theory (QCD) | Status in paper: derived] Claims that the 4D annulus inequality EQ-13 combined with the 4D contact bound ASSUMP-11 can be satisfied either by logarithmically softened short-distance behavior F_0(x) ~ 1/(|x|^8 (ln(mu|x|))^2) or by a critical point at finite beta."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-10"
+      - "Aguado:2005kp#ASSUMP-11"
+      - "Aguado:2005kp#ASSUMP-12"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-01"
+      - "Aguado:2005kp#LIMIT-03"
+      - "Aguado:2005kp#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:58:07Z"
+    notes: "Mirrors the 2D dichotomy CLAIM-03 with 4D scaling exponent 8 in place of 4 and a^{-4} in place of a^{-2}; see EQ-14 notes for the constant-dependent borderline condition when p = 2."
+  - id: "Aguado:2005kp#CLAIM-07"
+    kind: claim
+    title: "Overall conclusion: contact-term constraints and universal 2D/4D dichotomy"
+    inspire_key: "Aguado:2005kp"
+    arxiv_eprint: hep-lat/0503015v2
+    source_ref:
+      file: main.tex
+      line_start: 397
+      line_end: 411
+      latex_label: null
+      snippet_sha256: dd6ca14fe6e35891bd4d4d7cbb3a46e6579b089b35564ee40d5af105a145f5ab
+    latex_verbatim: "The two positivities of the topological two-point function are superficially \nin conflict with each other. To reconcile them, one needs first of all \nspecific contact terms. It is a remarkable fact that we obtain restrictions \non non-universal `unphysical' quantities from these considerations.\n\nIn addition we found out that:\n\\begin{itemize}\n\\item either the short distance behavior of $F_0(x)$ is softened \nlogarithmically compared to the naive tree level behavior,  in a way \nconsistent with RG improved tree level perturbation theory,\n\\item or there is a critical point at a finite value of $\\beta$.\n\\end{itemize}\nIn another paper \\cite{as} we report on a direct lattice \nperturbation calculation for the $2D$ $O(3)$ model, which verifies \nconsistency with the RG improved tree level expression Eq. (\\ref{rgpt})."
+    mathematical_summary: "[Domain: both 2D sigma models and 4D gauge theory (QCD) | Status in paper: derived] Concludes that reconciling the two positivities requires specific contact terms (restricting non-universal quantities) and implies a dichotomy: either the short-distance behavior of F_0(x) is logarithmically softened relative to naive tree-level scaling (consistent with RG-improved tree-level PT), or there is a critical point at finite beta; notes a companion direct lattice PT calculation [as] for 2D O(3) verifying consistency with Eq. (rgpt)."
+    assumptions:
+      - "Aguado:2005kp#ASSUMP-01"
+      - "Aguado:2005kp#ASSUMP-03"
+      - "Aguado:2005kp#ASSUMP-07"
+      - "Aguado:2005kp#ASSUMP-08"
+      - "Aguado:2005kp#ASSUMP-11"
+      - "Aguado:2005kp#ASSUMP-12"
+    validity_limits:
+      - "Aguado:2005kp#LIMIT-01"
+      - "Aguado:2005kp#LIMIT-03"
+      - "Aguado:2005kp#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2026-12-31T09:58:08Z"
+    notes: "Concluding synthesis of the paper; note that the companion paper [as] addresses 2D O(3) lattice perturbation theory for Eq. (rgpt)."
