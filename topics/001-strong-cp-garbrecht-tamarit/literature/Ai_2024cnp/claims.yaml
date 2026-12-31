@@ -10795,14 +10795,25 @@ items:
       - "Ai:2024cnp#ASSUMP-67"
     validity_limits:
       - "Ai:2024cnp#LIMIT-44"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupled_fullVolume_susc_eq_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupled_susc_eq_spectral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupled_susc_boundary_bound
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupled_susc_tendsto_and_screening
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupled_largeN_and_limits_do_not_commute
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:12Z"
-    notes: "Ai:2024cnp#EQ-49 and Ai:2024cnp#EQ-50 record the contraction and tensor form. L1106 specifies the scope of the zero-momentum projection."
+    notes: "Ai:2024cnp#EQ-49 and Ai:2024cnp#EQ-50 record the contraction and tensor form. L1106 specifies the scope of the zero-momentum projection.
+      T001-206 evaluates the coupled N-site zero-flux lattice susceptibility chi_W(eps) = <(sum_{i in W} (D L)_i)^2>_eps / |W| for real (g eta q) and imaginary (i g eta q) scalar couplings with m0sq > 0: coupled_fullVolume_susc_eq_zero proves exact full-volume vanishing (W = Finset.univ) whenever im D subset 1^perp (a genuine normalized expectation value in every convergent regime with Z > 0 and N >= 1, and holding formally via Lean's 0 / 0 = 0 if Z = 0 or N = 0); for eps > 0, coupled_susc_eq_spectral proves the finite-eps spectral formulas (real under strict positive definiteness of coupledActionReal; imaginary for all g : R) and coupled_susc_boundary_bound proves for W.Nonempty the upper bound 0 <= chi_W(eps) <= ||D^T 1_W||^2 / (eps |W|) (real-coupled for g^2 <= m0sq with exact equality at g^2 = m0sq; imaginary-coupled (chi^I_W).re with (chi^I_W).im = 0 for all g : R); coupled_susc_tendsto_and_screening proves for N >= 1, im D = 1^perp, W.Nonempty that as eps -> 0+, real-coupled chi_W -> (m0sq / (m0sq - g^2)) (1 - |W|/N) for g^2 < m0sq (strictly enhanced for g != 0, |W| < N) and diverges to +infty at g^2 = m0sq (|W| < N), while imaginary-coupled chi^I_W -> (m0sq / (m0sq + g^2)) (1 - |W|/N) for all g : R (strictly screened for g != 0, |W| < N, with the limiting value tending to 0 as m0sq -> 0+ for g != 0); coupled_largeN_and_limits_do_not_commute proves fixed-|W| N -> infty limit kappa, fixed-ratio limit kappa (1 - r), full-volume vs N -> infty non-commutativity for kappa != 0, and fixed-eps > 0 vs eps -> 0+ non-commutativity on chainDiv ((k+1)^2 + 1) with initWindow ((k+1)^2 + 1) (k+1) for g^2 < m0sq (real) and all g : R (imaginary). Continuum 4D three-form path integrals remain separate."
   - id: "Ai:2024cnp#EQ-88"
     kind: equation
     title: Action for the dual three-form variable
@@ -10836,12 +10847,25 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.projImDiv_unique
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.periodicLatticeDiv_range_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupledActionReal
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupledActionImag
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.effMat_eq_schur
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupledActionReal_complete_square_L
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.integrateOutL_real_and_imag
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.effMat_mode_shifts_and_tendsto
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:13Z"
-    notes: "T001-198 discretizes S = int d^d x (div L)^2 with a transverse regulator as S_eps(L) = dV ||D L||^2 + eps ||L||^2 (divActionEps) for any matrix D : Matrix (Fin N) (Fin M) R, dV > 0, eps > 0, proving via multidimensional Lebesgue Gaussian integration that <(D L)_x (D L)_y>_eps -> (1 / (2 dV)) (P_{im D})_{xy} as eps -> 0+ (gaussian_div_correlator_eps, gaussian_div_correlator_tendsto, projImDiv_unique), together with a concrete d-dimensional periodic lattice divergence witness having im(D_lat) = 1^perp for every d : N and L >= 1 (periodicLatticeDiv_range_iff)."
+    notes: "T001-198 discretizes S = int d^d x (div L)^2 with a transverse regulator as S_eps(L) = dV ||D L||^2 + eps ||L||^2 (divActionEps) for any matrix D : Matrix (Fin N) (Fin M) R, dV > 0, eps > 0, proving via multidimensional Lebesgue Gaussian integration that <(D L)_x (D L)_y>_eps -> (1 / (2 dV)) (P_{im D})_{xy} as eps -> 0+ (gaussian_div_correlator_eps, gaussian_div_correlator_tendsto, projImDiv_unique), together with a concrete d-dimensional periodic lattice divergence witness having im(D_lat) = 1^perp for every d : N and L >= 1 (periodicLatticeDiv_range_iff).
+      T001-206 extends this discrete model by coupling a real scalar field eta : Fin N -> R (m0sq > 0) to q = D L via coupledActionReal = (1/2) m0sq ||eta||^2 + (1/2) ||D L||^2 + g <eta, D L> + (1/2) eps ||L||^2 and imaginary-coupled coupledActionImag (with i g <eta, D L>): effMat_eq_schur, coupledActionReal_complete_square_L, and integrateOutL_real_and_imag prove the exact Schur complement and Lebesgue L-marginal integration for every eps > 0, while effMat_mode_shifts_and_tendsto proves for N >= 1, im D = 1^perp that for every eps > 0, span{1} stays unshifted at eigenvalue m0sq whereas 1^perp eigenmodes (lambda_k > 0) shift to m0sq -/+ g^2 lambda_k / (lambda_k + eps) (strictly lowered/raised for g != 0) and converge entrywise as eps -> 0+ to m0sq P_0 + (m0sq -/+ g^2) P. Continuum 4D three-form path integrals remain separate."
   - id: "Ai:2024cnp#CLAIM-120"
     kind: claim
     title: Meaning of massless in the action
@@ -10858,14 +10882,21 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-68"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupledActionReal_posDef_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupledActionReal_posDef_one
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.effMat_mode_shifts_and_tendsto
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:13Z"
-    notes: "Compare Ai:2024cnp#CLAIM-79."
+    notes: "Compare Ai:2024cnp#CLAIM-79.
+      T001-206 analyzes the coupled N-site zero-flux model (im D = 1^perp, m0sq > 0): for N >= 1 and eps > 0, effMat_mode_shifts_and_tendsto proves that effMatReal/effMatImag leave span{1} unshifted at m0sq while shifting 1^perp eigenmodes (lambda_k > 0) to m0sq -/+ g^2 lambda_k / (lambda_k + eps) (converging entrywise to m0sq P_0 + (m0sq -/+ g^2) P as eps -> 0+); coupledActionReal_posDef_iff classifies strict positive definiteness of coupledActionReal for N >= 2, eps > 0 as g^2 < m0sq (1 + eps / lamMax), with a nonzero eps = 0 zero-action mode at g^2 = m0sq and supercritical threshold epsC = lamMax (g^2 - m0sq) / m0sq > 0 (nonzero null vector at epsC, negative-action direction for 0 <= eps < epsC) when g^2 > m0sq; coupledActionReal_posDef_one covers the degenerate N = 1 case (m0sq > 0, eps > 0) where D = 0 and strict positive definiteness holds for all g : R. Continuum 4D three-form path integrals remain separate."
   - id: "Ai:2024cnp#EQ-89"
     kind: equation
     title: Variation with the surface term retained
@@ -11097,13 +11128,26 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.cycleDiv_correlator_tendsto
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.discrete_fourier_zero_flux
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupledReal_correlators_eps
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupledImag_correlators_eps
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupledReal_critical_correlators_eps
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupledReal_correlators_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupledImag_correlators_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.chainDiv_eps_zero_and_cycleDiv_comparison
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:18Z"
     notes: "Ai:2024cnp#EQ-92 is the starting equation. L1102 returns to the constant. To use the contact term directly as the infrared input in a working copy of cpconservation.tex L1062–1073, write “We assume the translation-invariant contact form \\(\\langle(\\partial_\\mu L_\\mu(x))(\\partial_\\nu L_\\nu(y))\\rangle=4\\delta^4(x-y)+C\\), with \\(C\\) fixed by the flux condition.” T001-198 refutes the printed coefficient 4 from the printed action S = int (div L)^2: for N > 0, dV > 0, Omega = N dV, and any D with im D = 1^perp, as eps -> 0+ the regularized Gaussian correlator converges to (1/2)(delta_{xy}/dV) - 1/(2 Omega) for zero flux (gaussian_div_correlator_zero_flux) and (1/2)(delta_{xy}/dV) + theta_L^2 - 1/(2 Omega) for fixed boundary flux theta_L with mean theta_L (gaussian_div_correlator_fixed_flux); integrating over free flux theta_L with weight exp(-Omega theta_L^2) (Omega > 0) cancels -1/(2 Omega) leaving (1/2)(delta_{xy}/dV) (gaussian_free_flux_cancellation). In continuum momentum space for every d : N, p : Fin d -> R, eps > 0, momPropEps_inverse_and_limit proves the regulated propagator inverts 2(p_mu p_nu + eps delta_{mu nu}) and gives longitudinal correlator ||p||^2 / (2(||p||^2 + eps)) -> 1/2 as eps -> 0+ whenever p != 0 (universal d-independent 1/2 != 4).
-      T001-203 extends R001-198's single-edge check to the concrete N-site open chain chainDiv N (N >= 2, dV > 0: im = 1^perp, trivial kernel ker = {0}, tridiagonal positive-definite D^T D, directly convergent at eps = 0 with Z_0 > 0 and exact correlator zeroFluxCorr N dV x y = (1/2)(delta_{xy}/dV) - 1/(2 N dV)) and closed cycle cycleDiv N (N >= 2, dV > 0: im = 1^perp, 1D constant kernel span{1}, identical eps -> 0+ correlator with positive diagonal (N-1)/(2 N dV) and negative off-diagonal -1/(2 N dV)), and proves the discrete Fourier transform dV sum_j exp(-2 pi i k j / N) C_{0,j} equals 0 at k = 0 and 1/2 for every nonzero k : Fin N (0 < k < N; N >= 1, dV > 0)."
+      T001-203 extends R001-198's single-edge check to the concrete N-site open chain chainDiv N (N >= 2, dV > 0: im = 1^perp, trivial kernel ker = {0}, tridiagonal positive-definite D^T D, directly convergent at eps = 0 with Z_0 > 0 and exact correlator zeroFluxCorr N dV x y = (1/2)(delta_{xy}/dV) - 1/(2 N dV)) and closed cycle cycleDiv N (N >= 2, dV > 0: im = 1^perp, 1D constant kernel span{1}, identical eps -> 0+ correlator with positive diagonal (N-1)/(2 N dV) and negative off-diagonal -1/(2 N dV)), and proves the discrete Fourier transform dV sum_j exp(-2 pi i k j / N) C_{0,j} equals 0 at k = 0 and 1/2 for every nonzero k : Fin N (0 < k < N; N >= 1, dV > 0).
+      T001-206 extends the finite-N correlator analysis to the coupled scalar + three-form lattice actions coupledActionReal and coupledActionImag (m0sq > 0, eps > 0): coupledReal_correlators_eps (in every strictly positive-definite real regime) and coupledImag_correlators_eps (for all g : R) prove the exact finite-eps spectral correlators for <q_x q_y>, <eta_x q_y>, and <eta_x eta_y> via genuine product-measure Gaussian integration; coupledReal_correlators_tendsto (g^2 < m0sq) and coupledImag_correlators_tendsto (all g : R) prove for N >= 1, im D = 1^perp the exact eps -> 0+ limits <q_x q_y> -> (m0sq / (m0sq -/+ g^2)) P_{xy}, <eta_x q_y> -> -(g / (m0sq - g^2)) P_{xy} (real) or -(i g / (m0sq + g^2)) P_{xy} (imaginary), and <eta_x eta_y> -> (1 / (m0sq -/+ g^2)) delta_{xy} -/+ g^2 / (m0sq (m0sq -/+ g^2) N); coupledReal_critical_correlators_eps proves for N >= 2, im D = 1^perp, eps > 0 the exact O(1/eps) critical correlators <q_x q_y>_eps = (1/eps) (D D^T)_{xy} (plus <eta_x q_y> and <eta_x eta_y>) at g^2 = m0sq; chainDiv_eps_zero_and_cycleDiv_comparison proves direct eps = 0 real-coupled convergence on chainDiv N (N >= 2, g^2 < m0sq) matching the eps -> 0+ limit, contrasted with cycleDiv N's (eta = 0, L = 1) zero mode at eps = 0 while sharing the same eps -> 0+ <q_x q_y> limit. Continuum 4D three-form path integrals remain separate."
   - id: "Ai:2024cnp#CLAIM-123"
     kind: claim
     title: Infrared interpretation of the contact term
@@ -11529,14 +11573,21 @@ items:
       - "Ai:2024cnp#ASSUMP-76"
       - "Ai:2024cnp#ASSUMP-65"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupled_freeFlux_vs_zeroFlux
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupled_fullVolume_susc_eq_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupled_susc_tendsto_and_screening
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:26Z"
-    notes: "See Ai:2024cnp#EQ-86, Ai:2024cnp#CLAIM-130 and Ai:2024cnp#EQ-97."
+    notes: "See Ai:2024cnp#EQ-86, Ai:2024cnp#CLAIM-130 and Ai:2024cnp#EQ-97.
+      T001-206 compares zero-flux (q = D L) against free-flux (q = theta 1 + D L) in the coupled N-site scalar + three-form model (N >= 1, m0sq > 0, im D subset 1^perp): coupled_freeFlux_vs_zeroFlux proves the orthogonal decoupling of theta in the eps = 0 real-coupled action, shows that integrating out theta in R (for both real and imaginary couplings) adds -/+ g^2 P_0 to the effective eta-Hessian so the uniform zero mode span{1} shifts alongside 1^perp to the uniform matrix (m0sq -/+ g^2) I_N, and proves that under the explicit 1D Gaussian free-flux weights exp(-(1/2) N (1 -/+ g^2 / m0sq) theta^2), the resulting variance <theta^2> = m0sq / (N (m0sq -/+ g^2)) (valid for g^2 < m0sq in the real case and all g : R in the imaginary case) cancels the zero-flux -M_W / N term identically so M_W <theta^2> + coupledSuscLim (m0sq / (m0sq -/+ g^2)) N M_W = m0sq / (m0sq -/+ g^2) for every M_W : N (including full volume M_W = N, contrasting with coupled_fullVolume_susc_eq_zero and coupled_susc_tendsto_and_screening). Continuum 4D three-form path integrals remain separate."
   - id: "Ai:2024cnp#EQ-98"
     kind: equation
     title: Fourier integral over a finite subvolume
