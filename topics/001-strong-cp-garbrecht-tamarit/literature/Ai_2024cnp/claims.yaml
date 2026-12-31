@@ -12046,13 +12046,17 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.tendsto_exactAlphaU_sub_linAlphaU_div_cube
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.tendsto_linAlpha_isovectorSinResidual_div_cube
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_205.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_205.linear_allocation_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:37Z"
     notes: "The allocation uses m_u + m_d ≠ 0. The perturbative application at L1177 keeps first order. For a linearized reading in a working copy of cpconservation.tex L1164, qualify the vacuum alignment by “to first order in \\(\\bar\\alpha\\) about the aligned vacuum.”
-      T001-200 proves (linAlpha_unique_iff) that for m_u + m_d != 0, (linAlphaU, linAlphaD) is the unique allocation with alpha_u + alpha_d = alpha_bar satisfying m_u alpha_u - m_d alpha_d = 0; at exact nonlinear order for m_u, m_d > 0 and alpha_bar in (-pi, pi), the unique positive-cosine (massCosineSum > 0) allocation with alpha_u + alpha_d = alpha_bar and alpha_u in (-pi, pi) solving m_u sin alpha_u - m_d sin alpha_d = 0 is (exactAlphaU, exactAlphaD) with exactAlphaU = alpha_bar/2 + arctan(((m_d - m_u)/(m_u + m_d)) tan(alpha_bar/2)) and exactAlphaD = alpha_bar - exactAlphaU (sin_cos_exactAlpha, exactAlpha_unique_in_Ioo), matching linAlphaU identically when m_u = m_d and only at alpha_bar = 0 on (-pi, pi) when m_u != m_d (exactAlpha_eq_linAlpha_iff_on_Ioo), with exact punctured O(alpha_bar^3) limits as alpha_bar -> 0 (punctured, nhdsWithin 0 {0}^c) (exactAlphaU - linAlphaU)/alpha_bar^3 -> m_u m_d (m_d - m_u) / (6 (m_u + m_d)^3) and (m_u sin(linAlphaU) - m_d sin(linAlphaD))/alpha_bar^3 -> m_u m_d (m_u - m_d) / (6 (m_u + m_d)^2)."
+      T001-200 proves (linAlpha_unique_iff) that for m_u + m_d != 0, (linAlphaU, linAlphaD) is the unique allocation with alpha_u + alpha_d = alpha_bar satisfying m_u alpha_u - m_d alpha_d = 0; at exact nonlinear order for m_u, m_d > 0 and alpha_bar in (-pi, pi), the unique positive-cosine (massCosineSum > 0) allocation with alpha_u + alpha_d = alpha_bar and alpha_u in (-pi, pi) solving m_u sin alpha_u - m_d sin alpha_d = 0 is (exactAlphaU, exactAlphaD) with exactAlphaU = alpha_bar/2 + arctan(((m_d - m_u)/(m_u + m_d)) tan(alpha_bar/2)) and exactAlphaD = alpha_bar - exactAlphaU (sin_cos_exactAlpha, exactAlpha_unique_in_Ioo), matching linAlphaU identically when m_u = m_d and only at alpha_bar = 0 on (-pi, pi) when m_u != m_d (exactAlpha_eq_linAlpha_iff_on_Ioo), with exact punctured O(alpha_bar^3) limits as alpha_bar -> 0 (punctured, nhdsWithin 0 {0}^c) (exactAlphaU - linAlphaU)/alpha_bar^3 -> m_u m_d (m_d - m_u) / (6 (m_u + m_d)^3) and (m_u sin(linAlphaU) - m_d sin(linAlphaD))/alpha_bar^3 -> m_u m_d (m_u - m_d) / (6 (m_u + m_d)^2).
+      T001-205 extends the allocation to three positive masses. At fixed phase sum, equality of all three mass-weighted phases determines each phase uniquely."
+
   - id: "Ai:2024cnp#CLAIM-139"
     kind: claim
     title: Condensate for the θ choice
@@ -12173,13 +12177,17 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.tendsto_linNLIsoscalar_sub_exact_div_cube
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.exactIsoscalarCoeff_global_bounds
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_205.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_205.common_coefficient
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:39Z"
     notes: "See Ai:2024cnp#EQ-54 and Ai:2024cnp#EQ-105.
-      T001-200 proves (linAlpha_eq106_coeffs) that for m_u + m_d != 0, substituting EQ-105 yields purely isoscalar first-order coefficient reducedMass m_u m_d * alpha_bar = (m_u m_d / (m_u + m_d)) * alpha_bar with zero isovector component; at exact nonlinear order for m_u, m_d > 0, exactIsoscalarCoeff = m_u m_d sin(alpha_bar) / R(alpha_bar) satisfies as alpha_bar -> 0 (punctured, nhdsWithin 0 {0}^c) (exactIsoscalarCoeff - reducedMass * alpha_bar)/alpha_bar^3 -> -m_u m_d (m_u^2 - m_u m_d + m_d^2) / (6 (m_u + m_d)^3) < 0, (linNLIsoscalar - exactIsoscalarCoeff)/alpha_bar^3 -> m_u m_d (m_u - m_d)^2 / (12 (m_u + m_d)^3), and exactIsoscalarCoeff_global_bounds (for R > 0); continuum QCD fermion bilinears and PCAC operator derivations are kept separate."
+      T001-200 proves (linAlpha_eq106_coeffs) that for m_u + m_d != 0, substituting EQ-105 yields purely isoscalar first-order coefficient reducedMass m_u m_d * alpha_bar = (m_u m_d / (m_u + m_d)) * alpha_bar with zero isovector component; at exact nonlinear order for m_u, m_d > 0, exactIsoscalarCoeff = m_u m_d sin(alpha_bar) / R(alpha_bar) satisfies as alpha_bar -> 0 (punctured, nhdsWithin 0 {0}^c) (exactIsoscalarCoeff - reducedMass * alpha_bar)/alpha_bar^3 -> -m_u m_d (m_u^2 - m_u m_d + m_d^2) / (6 (m_u + m_d)^3) < 0, (linNLIsoscalar - exactIsoscalarCoeff)/alpha_bar^3 -> m_u m_d (m_u - m_d)^2 / (12 (m_u + m_d)^3), and exactIsoscalarCoeff_global_bounds (for R > 0); continuum QCD fermion bilinears and PCAC operator derivations are kept separate.
+      T001-205 extends the common first-order coefficient to three positive masses. It is the total phase divided by the sum of the three reciprocal masses. The operator matrix element is outside this calculation."
+
   - id: "Ai:2024cnp#EQ-107"
     kind: equation
     title: PCAC contribution with two neutral pions
