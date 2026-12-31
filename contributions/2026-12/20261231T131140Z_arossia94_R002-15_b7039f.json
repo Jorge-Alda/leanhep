@@ -1,0 +1,36 @@
+{
+  "id": "20261231T131140Z_arossia94_R002-15_b7039f",
+  "task_id": "R002-15",
+  "reviewed_task_id": "T002-15",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-15] Certified T002-15 at fixed lattice size. A continuous real charge on the full grid takes only integer values exactly when it is a single integer constant. For such a charge and nonzero partition function, its phase cancels in the normalized tilted average. On the side-two grid the real part of a link entry attains every value from −1 to 1. For the six-flavour paired regulator at constant charge −1 and volume 2, the principal energy is −iπ/2 at both t = −π and t = π. The affine formula near zero would give +iπ/2 at t = π.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-15.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_15.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1137,
+  "created_at": "2026-12-31T13:11:40Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "6be7f3958d99337bdc179a83f83c384a920a921263598466d84fe803ece2976b",
+    "report_sha256": "998d634a081d1124a3cb9dadf430aceb706579a75e43699a97e40110b2dbcc55",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T13:11:29Z"
+  }
+}
