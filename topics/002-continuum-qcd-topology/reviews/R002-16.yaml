@@ -1,0 +1,31 @@
+review_task_id: R002-16
+reviewed_task_id: T002-16
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Fix n, F and R. Write d for the real weight, Z for its integral, Aₖ(t) for the integral of exp(itQ)Qᵏd, C=A₀/Z, M for the integral of |Qd|, mⱼ for the first two moments divided by Z, and E=−log(C)/V. Continuous Q is bounded measurable and recovers all seven earlier quantities. The weight is bounded. Measurability alone suffices for the oscillatory integrand at k=0. For bounded measurable Q all absolute and oscillatory moments are integrable, Aₖ′=iAₖ₊₁ at every real t, and C′=iA₁/Z. A₀ is M-Lipschitz, C continuous and its nonzero set open. A₀(0)=Z. A nonzero neighborhood exists exactly for Z≠0, when C(0)=1 and Re C≥1−M|t|/‖Z‖. Positive real part and slit-plane membership hold for |t|<‖Z‖/(1+M), also |t|<‖Z‖/M if M>0. M=0 gives C≡1 for Z≠0. With d≥0, Re Z>0 and |Q|≤b for b>0 the radius π/(2b) also works.
+  On the slit plane E′=−C′/C/V. At Z≠0 and V>0 the derivatives at zero are −im₁/V and (m₂−m₁²)/V, including the second iterated derivative. Any local logarithm continuous at zero differs locally by one fixed integer multiple of 2πi and gives the same derivatives after scaling. Z=0 collapses C to zero with empty nonzero set. Either Z=0 or V=0 collapses E and both derivatives by totalization. The moments and curvature expression are real. At nonzero Z,V the latter is the integral of (Q−Re m₁)²d divided by V Re Z. With d≥0, Re Z>0 and V>0 curvature is nonnegative and vanishes exactly for Q equal to its mean almost everywhere where d≠0. An injective sequence and null singleton results support two binary examples for each such R,V. One has vanishing moments and curvature yet differs from its mean at a point of nonzero weight. Another has strictly positive curvature. All results are at fixed parameters.
+stage1_sha256: 5064e2e246a06907d023cc89067756c27807dc431b41dd3de4478c90ee3583fb
+stage1_locked_at: "2026-12-31T18:04:11Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T18:04:11Z"
+edge_cases_tested: For a fixed regulator, a bounded measurable charge and nonzero normalization, the Lipschitz estimate gives a sufficient slit-plane radius on an open interval about zero. For equal weights at charges 0 and 1, the normalized tilt (1 + exp(it))/2 vanishes at π for all 12 fuzzer cutoffs. The moments at zero are both 1/2, giving curvature 1/4 at unit volume. With nonzero normalization a constant unit charge gives zero curvature and reaches the cut at π. For bounded measurable charges with nonzero normalization, a zero absolute moment gives constant tilt 1. Lean totalizes zero normalization or zero volume to zero energy. The signed two-point example with weights 2 and −1 on 0 and 1 gives curvature −2 at unit volume, so signed weights can give negative curvature. These finite sums test the formulas separately from the regulator witness. With nonzero normalization, a logarithm of the bounded measurable charge tilt that is continuous at zero differs locally from the principal branch by one fixed multiple of 2πi. No cutoff limit or literature badge is involved.
+summary: |-
+  I certify the finite unit-observable formulas in T002-16. For bounded measurable charges with nonnegative gauge rate, positive real partition function and positive volume, zero curvature requires equality to the mean almost everywhere on the nonzero-weight set. A singleton can violate pointwise equality. The Lean witness bounds real curvature by 1/4 for bounded measurable {0, 1}-valued charges at unit volume with nonzero partition function and realizes positive curvature at side two, unit coupling and zero flavors.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_16.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_16.binary_curvature_le
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_16.positive_binary_witness
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-31T18:13:34Z"
