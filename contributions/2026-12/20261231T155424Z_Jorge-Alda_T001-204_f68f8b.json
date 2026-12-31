@@ -1,0 +1,34 @@
+{
+  "id": "20261231T155424Z_Jorge-Alda_T001-204_f68f8b",
+  "task_id": "T001-204",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Evaluated the 1D sharp-window [-R, R] massive-correlator susceptibility sharpSusceptibility chi_0 R mK = chi_0 * exp(-mK * R) (R >= 0, all chi_0, mK : R; with oriented negative-radius value chi_0 * (2 - exp(mK * R)) for R <= 0), proved equivalence with both the L^1-decomposed Fourier integral (mK > 0, all R : R) and the symmetric improper sinc-kernel integral chi_0 * int_{-M}^M (p^2 / (p^2 + mK^2)) * sincKernel R p dp -> sharpSusceptibility chi_0 R mK as M -> +infinity (mK > 0, R > 0; non-L^1 proved for both sincKernel R and (p^2 / (p^2 + mK^2)) * sincKernel R p, and with sincKernel 0 p = 0 so the R = 0 improper integral tends to 0 as M -> +infinity for all chi_0, mK : R), determined the R -> 0^+, R -> +infinity (fixed mK > 0), and mK -> 0^+ (fixed R > 0) limits, and contrasted sharpShape u = exp(-u) against T001_199.susceptibilityShape (u^2 / 4) (global strict dominance sharpShape u < (1 + u^2 / 4)^(-1) < T001_199.susceptibilityShape (u^2 / 4) for all u > 0, small-radius ratio -> 1 as u -> 0^+, super-polynomial ratio decay u^p * (sharpShape u / T001_199.susceptibilityShape (u^2 / 4)) -> 0 as u -> +infinity for every p : N, and head-to-head tails R^2 mK^2 * sharpSusceptibility -> 0 vs R^2 mK^2 * gaussianSusceptibility -> 8 * chi_0 as R -> +infinity for fixed mK > 0); linked Ai:2024cnp#EQ-98, #EQ-99, #CLAIM-132..#CLAIM-135 in claims.yaml (keeping 4D QCD renormalization separate).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_204.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 49,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1121,
+  "created_at": "2026-12-31T15:54:24Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "50cb0cb5a3a5ab8eabc0ddf24c9127bb593c18aa0192c59f27d68764912f2cb2",
+    "report_sha256": "fb319116a28bef68805732936454ac4d1c6c7f08e2ccf2c01f10c23e2b4fd8cc",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 4,
+    "attested_at": "2026-12-31T15:30:32Z"
+  }
+}
