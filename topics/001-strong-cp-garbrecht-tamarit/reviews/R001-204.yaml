@@ -1,0 +1,30 @@
+review_task_id: R001-204
+reviewed_task_id: T001-204
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Write S = c(1 − (m/2)∫_{−R}^R exp(−m|x|)dx), E(u) = exp(−u), W = (R/π)sinc(pR), G for the four-dimensional Gaussian integral and H(z) = ∫₀^∞ y² exp(−y)/(y+z) dy. For real m the oriented S equals cE(mR) for R ≥ 0 and c(2−exp(mR)) for R ≤ 0. S = c at m = 0 or R = 0. The integral divided by m requires m ≠ 0. E decreases strictly, from 1 at 0 to 0 at infinity. For fixed m > 0 S tends to c at R → 0+ and 0 as R → ∞, and for fixed R > 0 to c at m → 0+. W is the normalized interval transform, even in p and odd in R, bounded by |R|/π with W(R,0) = R/π. The sine quotient requires p ≠ 0. For m > 0 the transform of m/(p²+m²) at x is π exp(−m|x|), and the absolutely integrable m²W/(p²+m²) gives the subtracted part before scaling by c. At R,m > 0 neither W nor p²W/(p²+m²) is Lebesgue integrable. The positive-cutoff sinc error is bounded by 3/(2M) and symmetric truncations tend respectively to 1 and, after scaling the second by c, S. At R = 0 the latter limit is zero even when S ≠ 0. For u > 0, E(u) < 1/(1+u²/4) < H(u²/4). S < G for c,R,m > 0. E/H tends to 1 at 0+ and falls faster than any inverse natural power at infinity. For fixed m > 0, R²m² times (S,G) tends to (0,8c), with S/G tending to 0 for c ≠ 0. This gives no joint m,R limit or equivalence of the two domains."
+stage1_sha256: 06b7f16fe33183663679cb8d36ef6441de5fa7f8dbf600360ced4fc45cc789b3
+stage1_locked_at: "2026-12-31T19:15:36Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T19:15:37Z"
+edge_cases_tested: "I checked the removable sinc value 3/π at momentum zero and the joint zero of p² + m² at p = m = 0. For mass 1 and amplitude 2 the oriented radius −3 gives 2(2 − exp(−3)). Strict susceptibility ordering uses positive amplitude, radius and mass. As R → +∞ at fixed m > 0, the R²m²-scaled sharp and Gaussian limits are 0 and 8χ₀. For R > 0, taking m = 1/R instead keeps the sharp shape at exp(−1). The comparison uses the corrected Gaussian convention already documented under Ai:2024cnp#EQ-101. For a working copy of cpconservation.tex use ${\\rm e}^{-r^2/R^2}$ at L1121 and L1123, $\\chi_{\\Omega_R}$ at L1123 and $R^4 m_K^4/16$ at L1127. The pinned text stays unchanged."
+summary: |-
+  I certify T001-204 within the stated one-dimensional sharp-window model. At amplitude 2, mass 1 and radius 3, symmetric momentum cutoffs converge to 2 exp(−3), strictly below the four-dimensional Gaussian value. The whole-line integrand fails Lebesgue integrability, so Lean’s default integral of zero cannot represent that limit. At radius zero every cutoff gives zero while the position-space definition gives 2. The six linked claims retain partial status.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_204.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_204.cutoff_vs_integral
+  - LeanHEP.Topics.StrongCP.Audits.R001_204.zero_radius
+  - LeanHEP.Topics.StrongCP.Audits.R001_204.strict_comparison
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-31T19:31:51Z"

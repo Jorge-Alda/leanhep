@@ -1,0 +1,36 @@
+{
+  "id": "20261231T193151Z_philip-soerensen-physics_R001-204_e3e510",
+  "task_id": "R001-204",
+  "reviewed_task_id": "T001-204",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-204] I certify T001-204 within the stated one-dimensional sharp-window model. At amplitude 2, mass 1 and radius 3, symmetric momentum cutoffs converge to 2 exp(−3), strictly below the four-dimensional Gaussian value. The whole-line integrand fails Lebesgue integrability, so Lean’s default integral of zero cannot represent that limit. At radius zero every cutoff gives zero while the position-space definition gives 2. The six linked claims retain partial status.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-204.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_204.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1149,
+  "created_at": "2026-12-31T19:31:51Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "2a2e18601811ca18cbc0c483dcd72122e48b12f3d8415f5f88b2c491adcb0f92",
+    "report_sha256": "60576e0563d73a91f259a743f21924f263f0f19ce39d80ecadacd1fc0357e42c",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T19:19:01Z"
+  }
+}
