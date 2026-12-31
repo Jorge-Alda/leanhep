@@ -2,7 +2,7 @@
 
 - **Topic ID:** `002-continuum-qcd-topology`
 - **Status:** `active`
-- **Last Generated:** `2026-12-31T09:50:04Z`
+- **Last Generated:** `2026-12-31T10:19:12Z`
 
 Under which conditions does the vacuum angle affect local observables in massive QCD, and how does the answer depend on the continuum and thermodynamic limits?
 
@@ -11,14 +11,14 @@ Under which conditions does the vacuum angle affect local observables in massive
 | Metric | Count |
 | :--- | :---: |
 | Locked Source Papers (InspireHEP / arXiv) | 1 |
-| Extracted Equations (`EQ`) | 0 |
-| Explicit Physical Assumptions (`ASSUMP`) | 0 |
-| Validity Limits (`LIMIT`) | 0 |
-| Formal Claims, Definitions & Extensions | 0 |
+| Extracted Equations (`EQ`) | 14 |
+| Explicit Physical Assumptions (`ASSUMP`) | 12 |
+| Validity Limits (`LIMIT`) | 6 |
+| Formal Claims, Definitions & Extensions | 15 |
 | Partially Proved Claims | 0 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 0 |
-| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `9 / 1 / 0 / 0 / 30` |
+| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `9 / 1 / 1 / 0 / 30` |
 
 ## 2. Locked Literature Sources
 
@@ -28,7 +28,55 @@ Under which conditions does the vacuum angle affect local observables in massive
 
 ## 3. Literature-to-Lean Traceability Matrix
 
-_No equations, assumptions, or validity limits recorded yet._
+| ID | Kind | Paper & LaTeX Line | Assumptions & Limits | Lean Code | Status | Signed By |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `Aguado:2005kp#ASSUMP-01` | `assumption` | [Aguado:2005kp (`main.tex:L67-L72`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#ASSUMP-02` | `assumption` | [Aguado:2005kp (`main.tex:L73-L79`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#ASSUMP-03` | `assumption` | [Aguado:2005kp (`main.tex:L81-L92`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#ASSUMP-04` | `assumption` | [Aguado:2005kp (`main.tex:L99-L108`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#ASSUMP-05` | `assumption` | [Aguado:2005kp (`main.tex:L165-L176`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#ASSUMP-06` | `assumption` | [Aguado:2005kp (`main.tex:L198-L206`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#ASSUMP-07` | `assumption` | [Aguado:2005kp (`main.tex:L226-L231`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#ASSUMP-08` | `assumption` | [Aguado:2005kp (`main.tex:L267-L284`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#ASSUMP-09` | `assumption` | [Aguado:2005kp (`main.tex:L302-L316`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#ASSUMP-10` | `assumption` | [Aguado:2005kp (`main.tex:L345-L356`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#ASSUMP-11` | `assumption` | [Aguado:2005kp (`main.tex:L375-L379`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#ASSUMP-12` | `assumption` | [Aguado:2005kp (`main.tex:L381-L382`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#LIMIT-01` | `validity_limit` | [Aguado:2005kp (`main.tex:L86-L91`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#LIMIT-02` | `validity_limit` | [Aguado:2005kp (`main.tex:L122-L129`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#LIMIT-03` | `validity_limit` | [Aguado:2005kp (`main.tex:L178-L190`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#LIMIT-04` | `validity_limit` | [Aguado:2005kp (`main.tex:L226-L242`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#LIMIT-05` | `validity_limit` | [Aguado:2005kp (`main.tex:L271-L284`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#LIMIT-06` | `validity_limit` | [Aguado:2005kp (`main.tex:L331-L337`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#DEF-01` | `definition` | [Aguado:2005kp (`main.tex:L62-L66`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#DEF-02` | `definition` | [Aguado:2005kp (`main.tex:L81-L85`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#DEF-03` | `definition` | [Aguado:2005kp (`main.tex:L116-L129`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#DEF-04` | `definition` | [Aguado:2005kp (`main.tex:L142-L147`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#DEF-05` | `definition` | [Aguado:2005kp (`main.tex:L149-L163`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#DEF-06` | `definition` | [Aguado:2005kp (`main.tex:L165-L176`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-05`, `Aguado:2005kp#LIMIT-02` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#DEF-07` | `definition` | [Aguado:2005kp (`main.tex:L358-L360`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#DEF-08` | `definition` | [Aguado:2005kp (`main.tex:L360-L365`)](literature/Aguado_2005kp/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#EQ-01` | `equation` | [Aguado:2005kp (`main.tex:L88-L92`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-03`, `Aguado:2005kp#LIMIT-01` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#EQ-02` | `equation` | [Aguado:2005kp (`main.tex:L192-L197`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-05` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#EQ-03` | `equation` | [Aguado:2005kp (`main.tex:L207-L212`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-06`, `Aguado:2005kp#LIMIT-02`, `Aguado:2005kp#LIMIT-03` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#EQ-04` | `equation` | [Aguado:2005kp (`main.tex:L213-L219`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-06`, `Aguado:2005kp#LIMIT-02`, `Aguado:2005kp#LIMIT-03` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#EQ-05` | `equation` | [Aguado:2005kp (`main.tex:L221-L225`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-05`, `Aguado:2005kp#ASSUMP-06`, `Aguado:2005kp#LIMIT-02`, `Aguado:2005kp#LIMIT-03` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#EQ-06` | `equation` | [Aguado:2005kp (`main.tex:L232-L236`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-05`, `Aguado:2005kp#ASSUMP-06`, `Aguado:2005kp#ASSUMP-07`, `Aguado:2005kp#LIMIT-02`, `Aguado:2005kp#LIMIT-03`, `Aguado:2005kp#LIMIT-04` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#EQ-07` | `equation` | [Aguado:2005kp (`main.tex:L286-L294`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-05`, `Aguado:2005kp#ASSUMP-06`, `Aguado:2005kp#ASSUMP-08`, `Aguado:2005kp#LIMIT-02`, `Aguado:2005kp#LIMIT-05` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#EQ-08` | `equation` | [Aguado:2005kp (`main.tex:L295-L300`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-05`, `Aguado:2005kp#ASSUMP-06`, `Aguado:2005kp#ASSUMP-08`, `Aguado:2005kp#LIMIT-02`, `Aguado:2005kp#LIMIT-03`, `Aguado:2005kp#LIMIT-05` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#EQ-09` | `equation` | [Aguado:2005kp (`main.tex:L313-L316`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-09` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#EQ-10` | `equation` | [Aguado:2005kp (`main.tex:L318-L324`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-07`, `Aguado:2005kp#ASSUMP-08`, `Aguado:2005kp#ASSUMP-09`, `Aguado:2005kp#LIMIT-04`, `Aguado:2005kp#LIMIT-05` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#EQ-11` | `equation` | [Aguado:2005kp (`main.tex:L365-L369`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-10` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#EQ-12` | `equation` | [Aguado:2005kp (`main.tex:L370-L374`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-03`, `Aguado:2005kp#ASSUMP-10`, `Aguado:2005kp#LIMIT-01`, `Aguado:2005kp#LIMIT-03` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#EQ-13` | `equation` | [Aguado:2005kp (`main.tex:L381-L386`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-03`, `Aguado:2005kp#ASSUMP-10`, `Aguado:2005kp#ASSUMP-12`, `Aguado:2005kp#LIMIT-01`, `Aguado:2005kp#LIMIT-03`, `Aguado:2005kp#LIMIT-05` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#EQ-14` | `equation` | [Aguado:2005kp (`main.tex:L387-L392`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-11`, `Aguado:2005kp#ASSUMP-12`, `Aguado:2005kp#LIMIT-05` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#CLAIM-01` | `claim` | [Aguado:2005kp (`main.tex:L93-L97`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-01`, `Aguado:2005kp#ASSUMP-02`, `Aguado:2005kp#ASSUMP-03`, `Aguado:2005kp#LIMIT-01` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#CLAIM-02` | `claim` | [Aguado:2005kp (`main.tex:L131-L134`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#LIMIT-02` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#CLAIM-03` | `claim` | [Aguado:2005kp (`main.tex:L241-L251`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-05`, `Aguado:2005kp#ASSUMP-06`, `Aguado:2005kp#ASSUMP-07`, `Aguado:2005kp#ASSUMP-08`, `Aguado:2005kp#LIMIT-02`, `Aguado:2005kp#LIMIT-04`, `Aguado:2005kp#LIMIT-05` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#CLAIM-04` | `claim` | [Aguado:2005kp (`main.tex:L253-L265`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-06`, `Aguado:2005kp#ASSUMP-07`, `Aguado:2005kp#LIMIT-02`, `Aguado:2005kp#LIMIT-03`, `Aguado:2005kp#LIMIT-04` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#CLAIM-05` | `claim` | [Aguado:2005kp (`main.tex:L326-L337`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-06`, `Aguado:2005kp#ASSUMP-07`, `Aguado:2005kp#ASSUMP-08`, `Aguado:2005kp#LIMIT-06` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#CLAIM-06` | `claim` | [Aguado:2005kp (`main.tex:L387-L392`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-10`, `Aguado:2005kp#ASSUMP-11`, `Aguado:2005kp#ASSUMP-12`, `Aguado:2005kp#LIMIT-01`, `Aguado:2005kp#LIMIT-03`, `Aguado:2005kp#LIMIT-05` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Aguado:2005kp#CLAIM-07` | `claim` | [Aguado:2005kp (`main.tex:L397-L411`)](literature/Aguado_2005kp/claims.yaml) | `Aguado:2005kp#ASSUMP-01`, `Aguado:2005kp#ASSUMP-03`, `Aguado:2005kp#ASSUMP-07`, `Aguado:2005kp#ASSUMP-08`, `Aguado:2005kp#ASSUMP-11`, `Aguado:2005kp#ASSUMP-12`, `Aguado:2005kp#LIMIT-01`, `Aguado:2005kp#LIMIT-03`, `Aguado:2005kp#LIMIT-05` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
 
 ## 4. Micro-Tasks & Partial Checkpoints
 
@@ -49,6 +97,7 @@ _No equations, assumptions, or validity limits recorded yet._
 | [`R002-17`](tasks/R002-17.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R002-17.yaml`](reviews/R002-17.yaml), [`R002_17.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_17.lean) | — |
 | [`R002-18`](tasks/R002-18.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R002-18.yaml`](reviews/R002-18.yaml), [`R002_18.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_18.lean) | — |
 | [`R002-22`](tasks/R002-22.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R002-22.yaml`](reviews/R002-22.yaml), [`R002_22.lean`](lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_22.lean) | — |
+| [`R002-25`](tasks/R002-25.yaml) | `review` | `micro` | ⚪ Open | [`R002-25.yaml`](reviews/R002-25.yaml) | — |
 | [`T002-01`](tasks/T002-01.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T002_01.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_01.lean) | — |
 | [`T002-02`](tasks/T002-02.yaml) | `extension` | `micro` | ✅ Audited & Completed | [`T002_02.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_02.lean) | — |
 | [`T002-03`](tasks/T002-03.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T002_03.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_03.lean) | — |
@@ -73,7 +122,7 @@ _No equations, assumptions, or validity limits recorded yet._
 | [`T002-22`](tasks/T002-22.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T002_22.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_22.lean) | — |
 | [`T002-23`](tasks/T002-23.yaml) | `extension` | `deep` | ⚪ Open | [`T002_23.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_23.lean) | — |
 | [`T002-24`](tasks/T002-24.yaml) | `extension` | `deep` | ⚪ Open | [`T002_24.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_24.lean) | — |
-| [`T002-25`](tasks/T002-25.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Aguado_2005kp/claims.yaml) | — |
+| [`T002-25`](tasks/T002-25.yaml) | `literature` | `standard` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Aguado_2005kp/claims.yaml) | — |
 
 ## 5. Independent Adversarial Reviews
 
@@ -103,6 +152,7 @@ _No paper-level anomalies proposed yet. Run `./leanhep-cli audit lint --topic 00
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-31T10:13:23Z` | `T002-25` | `literature` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | Digested Aguado:2005kp (hep-lat/0503015v2, main.tex) into 47 SHA-256-verified items (12 assumptions, 6 validity limits, 8 definitions, 14 equations, 7 claims) covering 2D sigma-model and 4D gauge-theory correlator-susceptibility relations, coincident-point cancellation, continuum-approach uniformity, and blind-worker algebraic/analytic audits. |
 | `2026-12-31T09:45:39Z` | `R002-22` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | [Review CERTIFIED on T002-22] Certified T002-22: the product tilt factorization, real zero-set and extended zeroDistance invariance for n >= 1, T002-10 radius 1/(1 + E\|S_n\|) bounds for n >= 1 (Theta(1/n) for integrable nonzero-mean charges via product_radius_comparison and Theta(1/sqrt n) for bounded measurable centered positive-variance charges via centered_radius_bounds), and fair-sign comparisons for n >= 1 (nearest real zeros +-pi/2 vs +-pi/(2n)) match their stated hypotheses and public summary with no division-by-zero or sqrt-domain hazards. R002_22.lean proves exact n = 2 fair-sign evaluation (fair_sign_concrete_n2_witness: E\|S_2\| = 1, radius 1/2 < pi/2, zeroDistance = ENNReal.ofReal (pi/2) vs rescaled radius 1/3 < pi/4, zeroDistance = ENNReal.ofReal (pi/4)), a biased nonzero-mean law with empty real zero set for n >= 1 (biased_sign_empty_real_zeros_witness: zeroDistance = top while radius is pinched in [1/(n+1), 1/(n/2+1)]), constant-charge radius 1/(n+1) and zeroDistance = top for n >= 1 together with n = 0 necessity for product_zeroDistance (constant_charge_and_n0_necessity_witness), the B < v^2 vacuity regime of absMoment_sqrt_bounds (absMoment_sqrt_bounds_impossible_below_v_sq), and a non-measurable Bochner-junk probe at (Bool, bot) (non_measurable_bochner_junk_witness). |
 | `2026-12-31T09:17:15Z` | `R002-18` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | [Review CERTIFIED on T002-18] Certified T002-18: all one-point scaling, vacuum-decomposition, and componentwise covariance theorems (odd_onePoint_origin, odd_onePoint_eq_zero, component_onePoint_symmetries, component_odd_covariance_iff, odd_onePoint_decomposition) and the honestly scoped two-component scalar example (two_component_onePoint_example) match their stated hypotheses and public summary. R002_18.lean proves the proper-rotation vanishing half of the proper-vs-improper split (component_eq_zero_of_isRotation_odd: under hD : P.Decomposes S T X, when s.IsRotation and F.action s v = -v, every component one-point function onePoint (P.ensemble p) x v vanishes for all p : P.X and x : E4 without Fields.Scaling) and upgrades the scalar Bool example to a concrete all-arity two-component Euclidean kernel model (pinFields, compKernel, avgKernel) where both components and avgKernel satisfy all 13 Fields.Euclidean axioms, avgKernel satisfies full-arity EuPin covariance and fairBoolMeasure averaging at every arity (without instantiating the remaining Vacua.Decomposes or Fields.Scaling clauses), and at pseudoscalar = (0, 1) for any improper s (¬ s.IsRotation) and any x : E4 the components take one-point values +3/2 (true) and -3/2 (false) (breaking componentwise s-covariance) with avgKernel value and fairBoolMeasure mean 0 and component second absolute moment 9/4. |
 | `2026-12-31T08:52:51Z` | `R002-17` | `review` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | [Review CERTIFIED on T002-17] Certified T002-17: all five sign and density theorems (reflected_nonpos, time_nonpos, rotated_nonpos, exists_time_neg, not_ae_nonneg) match their stated Euclidean hypotheses and public summary, with no division-by-zero or coincident-point hazards. R002_17.lean constructs a concrete nontrivial YM.Massive.Fields and kernel satisfying all 13 fields of Fields.Euclidean, instantiating all five T002-17 theorems at oddField = (0, 1) with two-point value -1, and proving non-redundancy of hv (via evenField = (0, I) with value +1) and hn (via v = 0 with value 0). |
@@ -127,4 +177,3 @@ _No paper-level anomalies proposed yet. Run `./leanhep-cli audit lint --topic 00
 | `2026-12-30T03:10:59Z` | `R002-02` | `review` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | [Review CERTIFIED on T002-02] Certified T002-02 for a fixed finite regulator. The average preserves the unit exactly when the real partition function is nonzero. A zero partition function makes the average vanish on every insertion under the total inverse. The audit proves positivity for zero flavors at any real coupling and exhibits a side-two regulator at unit coupling whose average takes 1 to 1 and 1 + 1 to 2. |
 | `2026-12-30T01:07:53Z` | `T002-09` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | For finite positive Borel measures on Euclidean four-space with a fixed restriction off the origin, the attainable total masses form the closed ray starting at the mass of that restriction. The difference of any two totals equals the difference of their masses at zero. For two positions, separation is equivalent to nonzero relative displacement. Applying the measure result to a kernel requires a relative-coordinate measure representation. |
 | `2026-12-29T23:15:08Z` | `T002-07` | `extension` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | Characterized constancy of separated moments across vacuum components under YM.Massive.Vacua.Decomposes in T002_07.lean: for fixed x in YM.conf n and fixed field slots v : Fin n -> F.W, justified integrability of p \|-> \|\|P.ensemble p n x v - S n x v\|\|^2 and p \|-> \|\|P.ensemble p n x v\|\|^2 from compactness (P.compact), Borel measurability (P.borel), probability measure (Decomposes.accessible), and continuity (Decomposes.continuous), proved nonnegativity and the complex variance identity meanSquaredDeviation P S n x v = (integral p, \|\|P.ensemble p n x v\|\|^2 dP.mu) - \|\|S n x v\|\|^2 (via Decomposes.preserves), proved mutual equivalence of (forall p, P.ensemble p n x v = S n x v), constancy across P.X, P.mu-a.e. equality, meanSquaredDeviation P S n x v = 0, and (integral p, \|\|P.ensemble p n x v\|\|^2 dP.mu) = \|\|S n x v\|\|^2 (using Decomposes.support), proved abstract measure-space necessity counterexamples (for f : X -> C on Bool, [0, 1], and Unit) for full open support, continuity, and probability normalization plus an abstract two-point full-support probability-space example on Bool with variance 1 > 0, and verified all 12 cited upstream declarations via checkSource. |
-| `2026-12-29T23:09:31Z` | `T002-08` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | Assuming Signals.PCAC and distinct flavor indices, the unique complex coefficient of the unrescaled pseudoscalar in the axial divergence is the off-diagonal axial signal. The fitted mass sum gives that coefficient exactly when it equals the signal. With Signals.Masses, renP is nonzero and its unique coefficient is the fitted mass sum. The results concern only distinct flavor pairs. |
