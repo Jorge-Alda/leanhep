@@ -1,0 +1,36 @@
+{
+  "id": "20261231T191658Z_arossia94_R002-20_232f05",
+  "task_id": "R002-20",
+  "reviewed_task_id": "T002-20",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T002-20] Two entries in the T002-20 module overview omit hypotheses that the Lean theorems require. The Vitali result assumes holomorphy of each function on the common disk. The holomorphic-log result assumes pointwise convergence of the energies −Lₖ(t)/Vₖ on a real interval about zero. The review witnesses show why each hypothesis matters. On the unit disk, a bounded sequence that vanishes on the real axis oscillates at i/2. At unit volume, the entire log branches 0 and z² on alternating indices have exponentially bounded tilts, yet the energy curvatures at zero alternate between 0 and −2.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-20.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_20.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1144,
+  "created_at": "2026-12-31T19:16:58Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "5cf41d1b340a1dc9a02c1b073ee424ada318eab6bd1a4660dbad7fbb934b5cda",
+    "report_sha256": "105d3b68c9cff4cf36db164a9eaaa762316a4a4b147b4f611b9cb714c7b545f7",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T19:16:52Z"
+  }
+}

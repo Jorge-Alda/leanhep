@@ -1,0 +1,32 @@
+review_task_id: R002-20
+reviewed_task_id: T002-20
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: |-
+  For H(z)=1-p+p cos(az) and e(t)=-Log H(t)/V, 0≤p<1/2 bounds the real H between 1-2p and 1. For V>0 the uniform norm bound is 2p/[V(1-2p)], e′(0)=0 and e″(0)=p a²/V. Three sequences converge uniformly to zero on the real line while their second derivatives at zero respectively stay at a prescribed c>0, grow as k+3, or alternate between 0 and 1. In the first family every positive-radius disk eventually contains a zero of each transform and the real part at ir/2 diverges. A different entire zero-free exponential example still has curvature c. Another example obeys exponential-in-volume growth and has curvature one. Neither real uniform convergence nor either disk condition alone suffices. At p=1/2 the real lower bound degenerates, and with a=1 the transform vanishes at π. At V=0 totalized division loses its analytic interpretation.
+
+  Restriction of a holomorphic function to the real axis preserves every derivative on its open domain. Local uniform convergence on a common positive-radius disk gives all derivative limits there. For 0<ρ<r, a common bound M gives the derivative and Lipschitz bound 2M/(r-ρ) on the closed inner disk. A bounded holomorphic family on the common disk, converging pointwise for real |t|<δ with δ>0, converges locally uniformly to a holomorphic E agreeing on |t|<min(r,δ). A zero-free holomorphic transform G with G(0)=1 admits a holomorphic L with exp L=G and L(0)=0. Given V>0, C≥0 and |G|≤exp(CV) on the disk, |L(z)/V|≤2C|z|/(r-|z|). Common bounds and real-axis pointwise convergence of the normalized branches give locally uniform convergence and all real-restriction derivatives at zero. With conjugate symmetry, convergence of -log|G(t)|/V alone suffices for convergence of the full complex second derivatives at zero.
+
+  The weighted exponential integral and its normalized multiple extend the real-axis functions holomorphically to the plane. The normalized value at zero is one when Z≠0 and the real-axis values at ±t are conjugate. For Z≠0, V>0 and any holomorphic logarithm on a disk, second derivatives at zero of the normalized principal and analytic logs agree. Their values need not agree across the disk. The real part of the normalized negative principal log is -log|G(t)|/V under the totalized conventions. For sequences with every Z_k≠0, V_k>0 and a common bound |G_k(z)|≤exp(C V_k) on |z|<r, three implications give a holomorphic E agreeing with the limiting data for |t|<min(r,δ) and convergence of the full principal-log real-parameter second derivatives at zero. The first assumes normalized analytic logs and pointwise convergence of their negative V_k-scalings on |t|<δ. The second assumes a common zero-free disk and pointwise convergence of the real parts for |t|<δ. The third assumes the common zero-free disk, real-valued normalized transforms on the real disk interval and pointwise convergence of full principal energies on |t|<δ. No limit of V_k is required. The real-part version controls curvature without asserting convergence of the full energies or their odd derivatives.
+stage1_sha256: 8307717cf917c86ef2ad36462a50a8a62bdb80af121247776caf289d22daf75a
+stage1_locked_at: "2026-12-31T19:12:15Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T19:12:18Z"
+edge_cases_tested: On the unit disk the even terms are zero and the odd terms equal Im z, giving values 0 and 1/2 at i/2. For the alternating log branches the negative branch values at 1/2 are 0 and −1/4, while every exponential has norm at most exp(1) on the disk. In the three-point model at p=1/2 and a=1 the transform vanishes at π, outside the strict p<1/2 positivity hypothesis. The rational-angle grid detected this zero at all twelve tested cutoffs.
+summary: Two entries in the T002-20 module overview omit hypotheses that the Lean theorems require. The Vitali result assumes holomorphy of each function on the common disk. The holomorphic-log result assumes pointwise convergence of the energies −Lₖ(t)/Vₖ on a real interval about zero. The review witnesses show why each hypothesis matters. On the unit disk, a bounded sequence that vanishes on the real axis oscillates at i/2. At unit volume, the entire log branches 0 and z² on alternating indices have exponentially bounded tilts, yet the energy curvatures at zero alternate between 0 and −2.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_20.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_20.no_limit_of_parity
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_20.real_axis_without_holomorphy
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_20.bounded_branches_without_real_limit
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-31T19:16:58Z"
