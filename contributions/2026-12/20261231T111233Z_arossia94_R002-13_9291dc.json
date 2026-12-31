@@ -1,0 +1,36 @@
+{
+  "id": "20261231T111233Z_arossia94_R002-13_9291dc",
+  "task_id": "R002-13",
+  "reviewed_task_id": "T002-13",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-13] Certified T002-13 at fixed finite regulator. Signed lattice pullbacks preserve the gauge weight. For a continuous real charge, an affine law almost everywhere on the nonzero-weight set gives the raw moment identity. When the slope differs from 1, the normalized moment is the offset divided by one minus the slope if the partition function is nonzero, and is zero otherwise. The witness realizes a nonconstant mirror-odd charge and a shifted charge of mean 2 on the side-two, unit-coupling regulator with paired masses 1, 2 and 3.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-13.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_13.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1133,
+  "created_at": "2026-12-31T11:12:33Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "c9241fa03e3fa74910938016009cdf4ab92ec34718543bfecd48e526d93bb5f4",
+    "report_sha256": "ea6d4e307818d063ee4b5574c1d697e4059c82ea083a28d3e3bb42dde42cdcd4",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T11:12:22Z"
+  }
+}
