@@ -1,0 +1,26 @@
+review_task_id: R002-21
+reviewed_task_id: T002-21
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "For each allowed finite size and t the row count is even and negation preserves the determinant. Its real part is positive below -8, nonnegative at -8, and negativity requires -8<m<0. At zero its kernel consists of common fixed vectors. A full-period multiplier of -1 at the identity gives positive determinant real part there, whereas the explicit diagonal seam gives zero real part. For six nonnegative entries the weight is everywhere nonnegative, positive at identity and has positive nonzero normalization. Strictly positive masses give strict positivity everywhere. A zero entry gives a weight zero on the seam and is unique under injectivity. Continuous nonnegative functions positive at one configuration have positive integral for the specified measure. Finite character orthogonality and the two unitary identities factor the determinant for axis-constant matrices into mode blocks. A common diagonal real phase basis yields squared sums of real squares. A fixed phase choice gives a configuration with positive determinant real part for every real mass. If each of six entries lies outside (-8,0), mixed choices and endpoints included, positivity at that configuration gives positive normalization and pointwise nonnegativity. The four explicit matrices are unitary and determinant one under the corresponding scalar identities. They give a continuous angle family. A permutation decomposes a 12-dimensional block into sizes 1,2,2,7; the 7-dimensional determinant identities include the specializations a=0, s=0 and sigma=0. The mode-zero factor is a(b²+2s²)² times the remaining determinant. At size one the full determinant is ab⁵(ab+4 sigma²)²(ab+8 sigma²), with a=m+4-4cos(theta), b=m+6-2cos(theta), sigma=sin(theta). At pi/2 it vanishes at -6 and -4 and equals -63 at -5. At size one and injective six-entry masses, a negative weight exists iff at least one entry is strictly in (-8,0). At every size the product over nonzero modes has positive real part and zero imaginary part at zero angle and mass. For each delta>0 some positive angle and some -min(8,delta)<m<0 give opposite determinant signs at that angle and zero angle. For each size, t and real beta, there exist injective masses including an interior mass for which one fixed record has negative, zero and positive weight at different configurations and positive nonzero normalization. This is existential in the masses. A separate construction chooses a strictly positive continuous weight with a negative integral of the product of six real determinant parts. It does not identify that integral with the given normalization. Along a sequence satisfying the specified path predicate the conclusions are pointwise in its index: even size at least four, injective masses, positive nonzero normalization, and pointwise nonnegative weights conditional on nonnegative entries u."
+stage1_sha256: d9fcb3a58bdf21244d6813d690379895530cc2faef495ccb65d2e45266925fee
+stage1_locked_at: "2026-12-31T15:06:42Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T15:06:56Z"
+edge_cases_tested: At side one and arbitrary real coupling and seam, the masses (-5,1,7,13,19,25) give positive, negative and zero weight at angles 0, pi/2 and arccos(-1/4), respectively. With all six masses equal to -5 the weight is everywhere nonnegative at every finite side. The exterior sign bound includes the mass endpoints -8 and 0. The sequence result assumes a Path. A negative integral with a chosen continuous positive reweighting leaves the sign of the Wilson partition function open for general injective masses.
+summary: Certified the finite-regulator sign results of T002-21. At side one the existence of a negative gauge weight for six injective masses is equivalent to at least one mass in (-8,0). At every finite side there exist injective masses giving all three signs and a positive Wilson partition function. The review witnesses give explicit angles for six fixed masses at side one and test the role of injectivity with six equal masses.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_21.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_21.sixMasses_three_signs
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_21.repeated_mass_nonnegative
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-31T15:12:07Z"

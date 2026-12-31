@@ -1,0 +1,36 @@
+{
+  "id": "20261231T151207Z_arossia94_R002-21_df6100",
+  "task_id": "R002-21",
+  "reviewed_task_id": "T002-21",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-21] Certified the finite-regulator sign results of T002-21. At side one the existence of a negative gauge weight for six injective masses is equivalent to at least one mass in (-8,0). At every finite side there exist injective masses giving all three signs and a positive Wilson partition function. The review witnesses give explicit angles for six fixed masses at side one and test the role of injectivity with six equal masses.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-21.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_21.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1146,
+  "created_at": "2026-12-31T15:12:07Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "f0d7f6283bec650f14692a94114eb6c4eaa1da70d77aed0261b8a6117c64f858",
+    "report_sha256": "d269e90a336d54ebce9c8be1155578c569843a0b48e9361b947655658353544e",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T15:11:55Z"
+  }
+}
