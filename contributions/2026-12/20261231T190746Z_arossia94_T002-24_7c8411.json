@@ -1,0 +1,34 @@
+{
+  "id": "20261231T190746Z_arossia94_T002-24_7c8411",
+  "task_id": "T002-24",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "The oriented sum of three curvature pairings defines a horizon-eight label. Each pairing changes sign under time reflection, and a constant Maxwell field detects a nonzero free projection. For a comparison frame satisfying Content and a kernel satisfying Euclidean, at each comparison scale the two-point function of the selected density field is nonpositive at every positive time separation from any base point and strictly negative at some positive separation from the origin.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_24.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 24,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": true,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1125,
+  "created_at": "2026-12-31T19:07:46Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "787685a3e1eb18a2593dfdfab1af92755580a69cd967c9dca87f8a0877c7c3bd",
+    "report_sha256": "248b917a39b35c2bf91cc722c44838e7d76e131fae319e83f09ffb37d0c8612a",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T19:07:39Z"
+  }
+}
