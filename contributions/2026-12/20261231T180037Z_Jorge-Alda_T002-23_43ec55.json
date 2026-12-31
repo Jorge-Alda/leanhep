@@ -1,0 +1,34 @@
+{
+  "id": "20261231T180037Z_Jorge-Alda_T002-23_43ec55",
+  "task_id": "T002-23",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized T002-23 in LeanHEP.Topics.ContinuumQCD.Extensions.T002_23: for real or complex kernels K : E4 → 𝕜 ([RCLike 𝕜]) continuous on punctured := ({0} : Set E4)ᶜ satisfying a polynomial inverse-distance bound HasInversePolyBound K m A (derived for twoPointKernel S v₁ v₂ from Fields.Euclidean.smooth and Fields.Euclidean.capped at j = 0), characterized all finite-order linear functionals T : TestFn 𝕜 →ₗ[𝕜] 𝕜 of order ≤ k agreeing with K away from 0: proved via scaled smooth bump functions and an MVT downward-induction bound that Δ := T₁ - T₂ satisfies HasOrderLe k Δ ∧ SupportedAtOrigin Δ iff Δ φ = ∑ α ∈ multiIdxLe k, c α * partialDeriv α φ 0 for unique coefficients c (with (multiIdxLe k).card = Nat.choose (k + 4) 4), and conversely adding any deltaCombo k c preserves IsExtensionOfOrder K k; proved that on any test function ψ equal to 1 near 0 (IsOneNearOrigin ψ), T₁ ψ - T₂ ψ = c 0 independently of all higher-order coefficients and the choice of ψ, that fixing T ψ₀ for one such ψ₀ uniquely fixes T ψ for all IsOneNearOrigin ψ (and fixes all of T when k = 0, but leaves T non-unique whenever 1 ≤ k and an extension exists), and that O(4)-invariance leaves deltaZero invariant (and for k ≥ 2 also leaves nonzero laplacianAtZero invariant while vanishing on IsOneNearOrigin ψ); proved existence of an order-≤ k Taylor-subtracted extension for every R > 0 and k with m ≤ k + 3 via dyadic cube-shell integrability (with sharp non-integrability of ‖x‖⁻¹ ^ m on Metric.ball 0 1 for all m ≥ 4 and explicit order-< k cutoff-radius shift); and showed where T002-17 changes admissibility: for any h : Fields.Euclidean S and nonzero time-reflection-odd v (F.adj timeAxis v = -v), no positive Borel measure agrees with (twoPointKernel S v v ·).re away from 0 (ruling out T002-09's positive-measure class), whereas signed/complex order-≤ k extensions (m ≤ k + 3) still exist and can realize any target pairing z : ℂ (or t : ℝ for the real part) on any IsOneNearOrigin ψ.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_23.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 106,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1124,
+  "created_at": "2026-12-31T18:00:37Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "9f7725ccfe25a6d9238328dafba04a2b1aa0b27a713d8b4f739620a3f1be1376",
+    "report_sha256": "6bc955bf1a1ea3d5052a629fb99fac17d02696581a1cbfd2878810b72a537470",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T17:55:16Z"
+  }
+}

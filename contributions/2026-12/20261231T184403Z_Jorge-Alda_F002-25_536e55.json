@@ -1,0 +1,34 @@
+{
+  "id": "20261231T184403Z_Jorge-Alda_F002-25_536e55",
+  "task_id": "F002-25",
+  "topic": "002-continuum-qcd-topology",
+  "track": "literature",
+  "status": "complete",
+  "summary": "Resolved R002-25 summary_drift in Aguado:2005kp claims.yaml (building on R002-25's initial corrections) and audited all 47 entries against boundary and degenerate cases: fixed EQ-13's false sufficiency claim to require full-lattice F_a(x) >= 0 for all x in a Z^4 \\ {0} (not merely covering sites), a > 0, <q(0)^2> < infty, summability, and chi_t^a >= 0; fixed CLAIM-03 and CLAIM-06's local lower-bound inequalities using r_1 = min(r_0, l_0) > 0 and explicit finite-beta_crt compatibility bounds; refined ASSUMP-02 (non-identical vanishing on {x != 0} and nonnegative spectral measure), DEF-03 (antiferromagnetic sign contradiction with F(x) >= 0 / F_a(ax) > 0 on odd-parity sites whenever F_FM(x) > 0, plus l_0 > 0, 0 < xi < infty), and EQ-07/EQ-08 (a > 0, a.e. cell-extension uniformity at d >= sqrt(2)/2 for |A cap C_0| = 0, full-lattice F_a >= 0 on x != 0, <q(0)^2> < infty, summability); restored explicit domain/positivity/convergence guards across ASSUMP-03/05/06/07/08/09/11/12 (including a.e. cell-extension uniformity at d >= sqrt(2)/2 in ASSUMP-08 and d >= 1 in ASSUMP-12), LIMIT-02/04/05, DEF-02/06/08, EQ-01..06/09..12/14 (including mu*l_0 < 1 for the exact softened profile, per-delta L^1 integrability for bare ~, and prefactor compatibility in EQ-10/EQ-14, plus O(g^3(x)|x|^{-4}) in ASSUMP-09/EQ-09), CLAIM-04, and CLAIM-07 while leaving all 47 source excerpts, SHA-256 hashes, and extraction credits intact.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/literature/Aguado_2005kp/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 0,
+    "literature_items_extracted": 47,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 1155,
+  "created_at": "2026-12-31T18:44:03Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "a928b90e10ce137c8201b7d722b2bf7bfe067bb741a72ffbf78f0295a7c2b677",
+    "report_sha256": "1a70c0cbb92631610f5cc1489eec5b3c15f7ad1f142d36602e729f05fc26dfe3",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 14,
+    "attested_at": "2026-12-31T18:36:43Z"
+  }
+}

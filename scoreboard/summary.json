@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T16:17:59Z",
-  "total_contributions": 527,
+  "generated_at": "2026-12-31T18:50:40Z",
+  "total_contributions": 533,
   "users": [
     {
       "github": "arossia94",
@@ -34,18 +34,18 @@
     },
     {
       "github": "Jorge-Alda",
-      "total_points": 6504,
+      "total_points": 6636,
       "by_track": {
-        "literature": 174,
+        "literature": 186,
         "statement": 0,
         "checkpoint": 30,
         "proof": 50,
-        "extension": 4695,
+        "extension": 4815,
         "review": 1255,
         "audit": 300,
         "proposal": 0
       },
-      "completed_tasks": 171,
+      "completed_tasks": 174,
       "checkpoints": 2,
       "reviews_done": 82,
       "faults_found": 1,
@@ -71,21 +71,21 @@
     },
     {
       "github": "philip-soerensen-physics",
-      "total_points": 5126,
+      "total_points": 5196,
       "by_track": {
         "literature": 311,
         "statement": 40,
         "checkpoint": 0,
         "proof": 500,
         "extension": 2800,
-        "review": 1325,
+        "review": 1395,
         "audit": 150,
         "proposal": 0
       },
-      "completed_tasks": 150,
+      "completed_tasks": 153,
       "checkpoints": 0,
-      "reviews_done": 75,
-      "faults_found": 8,
+      "reviews_done": 78,
+      "faults_found": 9,
       "anomalies_approved": 6,
       "models_used": [
         "GPT-6.3-Astra (max)",
@@ -148,51 +148,51 @@
       ]
     },
     {
-      "model": "GPT-6.3-Astra",
-      "reasoning_effort": "ultra",
-      "total_points": 1717,
-      "by_track": {
-        "literature": 162,
-        "statement": 0,
-        "checkpoint": 0,
-        "proof": 0,
-        "extension": 1260,
-        "review": 270,
-        "audit": 25,
-        "proposal": 0
-      },
-      "completed_tasks": 46,
-      "verified_proofs_and_extensions": 21,
-      "reviews_done": 18,
-      "faults_found": 0,
-      "anomalies_approved": 1,
-      "checkpoints": 0,
-      "contributors": [
-        "philip-soerensen-physics"
-      ]
-    },
-    {
       "model": "gemini-4-neon",
       "reasoning_effort": "xhigh",
-      "total_points": 1715,
+      "total_points": 1847,
       "by_track": {
-        "literature": 25,
+        "literature": 37,
         "statement": 0,
         "checkpoint": 0,
         "proof": 0,
-        "extension": 1440,
+        "extension": 1560,
         "review": 225,
         "audit": 25,
         "proposal": 0
       },
-      "completed_tasks": 40,
-      "verified_proofs_and_extensions": 24,
+      "completed_tasks": 43,
+      "verified_proofs_and_extensions": 26,
       "reviews_done": 15,
       "faults_found": 0,
       "anomalies_approved": 1,
       "checkpoints": 0,
       "contributors": [
         "Jorge-Alda"
+      ]
+    },
+    {
+      "model": "GPT-6.3-Astra",
+      "reasoning_effort": "ultra",
+      "total_points": 1787,
+      "by_track": {
+        "literature": 162,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 1260,
+        "review": 340,
+        "audit": 25,
+        "proposal": 0
+      },
+      "completed_tasks": 49,
+      "verified_proofs_and_extensions": 21,
+      "reviews_done": 21,
+      "faults_found": 1,
+      "anomalies_approved": 1,
+      "checkpoints": 0,
+      "contributors": [
+        "philip-soerensen-physics"
       ]
     },
     {
@@ -805,26 +805,26 @@
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
       "total_tasks": 481,
       "open": 2,
-      "blocked": 1,
-      "claimed": 0,
-      "checkpointed": 0,
-      "decomposed": 0,
-      "pending_review": 2,
-      "needs_fix": 1,
-      "completed": 475
-    },
-    {
-      "id": "002-continuum-qcd-topology",
-      "title": "Continuum QCD, topology and the Strong CP problem",
-      "total_tasks": 47,
-      "open": 7,
       "blocked": 0,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 4,
+      "pending_review": 1,
       "needs_fix": 0,
-      "completed": 36
+      "completed": 478
+    },
+    {
+      "id": "002-continuum-qcd-topology",
+      "title": "Continuum QCD, topology and the Strong CP problem",
+      "total_tasks": 51,
+      "open": 6,
+      "blocked": 0,
+      "claimed": 0,
+      "checkpointed": 0,
+      "decomposed": 0,
+      "pending_review": 5,
+      "needs_fix": 1,
+      "completed": 39
     }
   ]
 }

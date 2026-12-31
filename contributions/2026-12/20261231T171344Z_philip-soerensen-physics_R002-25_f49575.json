@@ -1,0 +1,35 @@
+{
+  "id": "20261231T171344Z_philip-soerensen-physics_R002-25_f49575",
+  "task_id": "R002-25",
+  "reviewed_task_id": "T002-25",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T002-25] The extraction notes flag missing powers of a, but EQ-03 and EQ-07 repeat the printed formulas without their corrections. I corrected the unscaled weight to a⁴ in two dimensions and used clipped cell areas in the annulus estimate. The factor-two bound survives under the stated uniformity and sign assumptions. I also separated the upper bound on the contact term from the extra hypothesis needed for near cancellation. The claims include working-copy LaTeX keyed to main.tex. All 47 source excerpts, hashes and extraction credits are unchanged.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-25.yaml"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1131,
+  "created_at": "2026-12-31T17:13:44Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "f36631ce762c2d514d06109ea05087c531b857ce518a90076d38db2671f85d5a",
+    "report_sha256": "5935949c8e9152cc0588707086032aa20a2f4895a8754d35d1bd8ddb665006b8",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 5,
+    "attested_at": "2026-12-31T17:12:02Z"
+  }
+}

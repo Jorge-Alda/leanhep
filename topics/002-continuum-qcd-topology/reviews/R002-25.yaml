@@ -1,0 +1,30 @@
+review_task_id: R002-25
+reviewed_task_id: T002-25
+reviewed_track: literature
+topic: 002-continuum-qcd-topology
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: |-
+  In dimension D = 2 or 4 write C(z) = E[q(0)q(z)], m = C(0) and T = −∑_{z≠0} C(z). With convergent sums, the imposed off-site sign and nonnegative full sum give 0 ≤ T ≤ m. Strict off-site positivity of −C uses a spectral assumption and excludes the identically zero case. Positivity from the variance per volume assumes a positive measure, the stated limit and its identification with the full sum. For a > 0, F_a(az) = −a^(−2D) C(z), hence H_a = a^(−D)(m − T). A zero remainder can coexist with nonzero correlations. The unscaled T equals ∑ a^(2D) F_a off site. The displayed a² in the unscaled D = 2 identity misses a factor a². At a = 1/2, m = 1 and T = 1/2 the weighted off-site sum and H_a are each 2 in D = 2 and 8 in D = 4.
+
+  Pointwise convergence alone gives no uniform control down to ad. Assume the relative half-error throughout ad ≤ |x| ≤ L for the cell extension, with fixed d > 0 and positive F₀, or use the absolute error ≤ F₀/2 at zeros. Integrate with clipped cell volumes, bound each noncontact volume by a^D and discard the nonpositive contact contribution. Then ∫ F₀ over this annulus is at most 2a^(−D)m. The all-distance replacement is heuristic. The large-β bound m ≤ c/β² controls the scaled contact by c a^(−D)/β². An unsuppressed positive r^(−2D) leading singularity conflicts with β → ∞ under these bounds. An inverse squared logarithm is compatible in order with β² = O(log² a). Neither exact asymptotics, a cancellation rate nor convergence of H_a follows. Centered differences, oriented spherical areas and the literal coefficient g²π²/32 are definition choices, not proofs of these assumptions.
+stage1_sha256: 0fdff7ef3190f1ca75db32967f4c7e77b120e34a46f53e9145fe3704e93ebba7
+stage1_locked_at: "2026-12-31T17:05:11Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T17:05:11Z"
+edge_cases_tested: "Take a = 1/2, m = 1 and T = 1/2 for the unscaled contact and separated sum. The two-dimensional weighted sum is 2, so replacing T by that sum in the unscaled inequality would give 1 ≥ 2. EQ-04 gives 4 − 2 = 2 and EQ-12 gives 16 − 8 = 8. At m = T > 0 the remainder is zero. At m = exp(−β), T = m/2 the remainder is exponentially small in lattice units and T/m stays 1/2. For the annulus I tested the half-error endpoint, excluded F₀ = 0 from the quotient and checked that a boundary cell can contribute even with its center outside. The integral uses the overlap volume. Pointwise convergence at fixed nonzero distance does not supply the annulus bound."
+summary: |-
+  The extraction notes flag missing powers of a, but EQ-03 and EQ-07 repeat the printed formulas without their corrections. I corrected the unscaled weight to a⁴ in two dimensions and used clipped cell areas in the annulus estimate. The factor-two bound survives under the stated uniformity and sign assumptions. I also separated the upper bound on the contact term from the extra hypothesis needed for near cancellation. The claims include working-copy LaTeX keyed to main.tex. All 47 source excerpts, hashes and extraction credits are unchanged.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-31T17:13:44Z"

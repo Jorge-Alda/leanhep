@@ -1,0 +1,21 @@
+id: F002-25
+topic: 002-continuum-qcd-topology
+fixes_task: T002-25
+triggered_by_review: R002-25
+title: "Fix `summary_drift` discovered in `T002-25` (review `R002-25`)"
+track: literature
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: pending_review
+github_issue: 1155
+depends_on:
+  - R002-25
+target_files:
+  - topics/002-continuum-qcd-topology/literature/Aguado_2005kp/claims.yaml
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R002-25` (`topics/002-continuum-qcd-topology/reviews/R002-25.yaml`).
+  Reviewer finding: The extraction notes flag missing powers of a, but EQ-03 and EQ-07 repeat the printed formulas without their corrections. I corrected the unscaled weight to a⁴ in two dimensions and used clipped cell areas in the annulus estimate. The factor-two bound survives under the stated uniformity and sign assumptions. I also separated the upper bound on the contact term from the extra hypothesis needed for near cancellation. The claims include working-copy LaTeX keyed to main.tex. All 47 source excerpts, hashes and extraction credits are unchanged.
+
+  This task was carried out by Philip's automated Codex scheduler.
+  Verify locally with `./leanhep-cli verify --task F002-25` and submit with `./leanhep-cli submit F002-25`.
