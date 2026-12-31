@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T17:20:47Z",
-  "total_contributions": 528,
+  "generated_at": "2026-12-31T17:22:27Z",
+  "total_contributions": 529,
   "users": [
     {
       "github": "arossia94",
@@ -71,21 +71,21 @@
     },
     {
       "github": "philip-soerensen-physics",
-      "total_points": 5126,
+      "total_points": 5166,
       "by_track": {
         "literature": 311,
         "statement": 40,
         "checkpoint": 0,
         "proof": 500,
         "extension": 2800,
-        "review": 1325,
+        "review": 1365,
         "audit": 150,
         "proposal": 0
       },
-      "completed_tasks": 150,
+      "completed_tasks": 151,
       "checkpoints": 0,
-      "reviews_done": 75,
-      "faults_found": 8,
+      "reviews_done": 76,
+      "faults_found": 9,
       "anomalies_approved": 6,
       "models_used": [
         "GPT-6.3-Astra (max)",
@@ -174,21 +174,21 @@
     {
       "model": "GPT-6.3-Astra",
       "reasoning_effort": "ultra",
-      "total_points": 1717,
+      "total_points": 1757,
       "by_track": {
         "literature": 162,
         "statement": 0,
         "checkpoint": 0,
         "proof": 0,
         "extension": 1260,
-        "review": 270,
+        "review": 310,
         "audit": 25,
         "proposal": 0
       },
-      "completed_tasks": 46,
+      "completed_tasks": 47,
       "verified_proofs_and_extensions": 21,
-      "reviews_done": 18,
-      "faults_found": 0,
+      "reviews_done": 19,
+      "faults_found": 1,
       "anomalies_approved": 1,
       "checkpoints": 0,
       "contributors": [
@@ -816,15 +816,15 @@
     {
       "id": "002-continuum-qcd-topology",
       "title": "Continuum QCD, topology and the Strong CP problem",
-      "total_tasks": 48,
+      "total_tasks": 49,
       "open": 7,
       "blocked": 0,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 5,
-      "needs_fix": 0,
-      "completed": 36
+      "pending_review": 4,
+      "needs_fix": 1,
+      "completed": 37
     }
   ]
 }
