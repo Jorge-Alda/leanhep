@@ -1,0 +1,34 @@
+{
+  "id": "20261231T143612Z_Jorge-Alda_T002-21_2ff3ad",
+  "task_id": "T002-21",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalizes sign analysis of Regulator.gaugeRate for six flavors with pairwise distinct (injective) bare masses across all lattice sides n : Side, separating nonnegative masses (gaugeRate >= 0 everywhere, > 0 at U = 1, = 0 at zeroModeConfig when some mass is 0, and 0 < R.Z.re / R.Z ≠ 0 / (0 : ℂ) < R.Z) and masses outside (-8, 0) from general real injective masses (negative, zero, and positive gaugeRate realized on every n : Side via W_config, with exact n = 1 sign dichotomy and explicit n = 1 Gaussian-integer witness single-flavor det = -63 at m = -5), plus Sequence.Path and partition-function consequences showing Sequence.Path.separate does not force pointwise nonnegativity of R.gaugeRate (while 0 < R.Z along a Sequence.Path comes from Run.Actual.normal/start), sign-changing gaugeRate is compatible with 0 < R.Z.re, and a generic positive continuous weight can yield a negative integral (leaving Wilson-weight R.Z.re <= 0 open).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_21.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 84,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1093,
+  "created_at": "2026-12-31T14:36:12Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "baff9fccf3b03f27990f213d087c84585faa48dc3920581e2bd8999dc6542c46",
+    "report_sha256": "60471cb64d5c04f67025ab5a54543457d4f9341c6a1137f286e491d4d4d14e91",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T14:32:28Z"
+  }
+}
