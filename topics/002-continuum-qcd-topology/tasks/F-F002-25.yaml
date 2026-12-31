@@ -1,0 +1,21 @@
+id: F-F002-25
+topic: 002-continuum-qcd-topology
+fixes_task: F002-25
+triggered_by_review: R-F002-25
+title: "Fix `summary_drift` discovered in `F002-25` (review `R-F002-25`)"
+track: literature
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 1175
+depends_on:
+  - R-F002-25
+target_files:
+  - topics/002-continuum-qcd-topology/literature/Aguado_2005kp/claims.yaml
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R-F002-25` (`topics/002-continuum-qcd-topology/reviews/R-F002-25.yaml`).
+  Reviewer finding: F002-25 repairs the lattice weights and annulus bounds, but the EQ-14 note still assigns a positive leading profile to the separated correlator in its 2D comparison. The paper defines F as minus that correlator. I corrected the sign, separated the running coupling from the bare parameter in ASSUMP-09 and EQ-09, and qualified the reflection-positivity claim in DEF-04. The notes give working-copy replacements for main.tex lines 139, 284 and 306. All 47 pinned excerpts, hashes and extraction credits are unchanged.
+
+  This task was carried out by Philip's automated Codex scheduler.
+  Verify locally with `./leanhep-cli verify --task F-F002-25` and submit with `./leanhep-cli submit F-F002-25`.
