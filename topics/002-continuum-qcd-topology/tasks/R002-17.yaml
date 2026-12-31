@@ -1,0 +1,25 @@
+id: R002-17
+topic: 002-continuum-qcd-topology
+reviews_task: T002-17
+excluded_reviewers:
+  - arossia94
+excluded_models:
+  - gpt-6-2-astra
+title: "Blind adversarial review of `T002-17` (What sign constraint does reflection positivity place on the two-point function of a time-reflection-odd field?)"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 1117
+depends_on: []
+target_files:
+  - topics/002-continuum-qcd-topology/reviews/R002-17.yaml
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_17.lean
+instructions: |-
+  Independent blind adversarial audit of `T002-17` (`track: extension`).
+  Excluded original author(s): @arossia94.
+  Excluded exact model(s): gpt-6-2-astra (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R002-17 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R002-17 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_17.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R002-17 --verdict <certified|fault_found> ...`.
