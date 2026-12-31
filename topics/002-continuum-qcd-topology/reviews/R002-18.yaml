@@ -1,0 +1,54 @@
+review_task_id: R002-18
+reviewed_task_id: T002-18
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "Unproved hypotheses/fields: All theorems Thm_1..Thm_9 specialize strictly to arity 1 via Fn_1 S x v := S 1 (points fun _ => x) (fun _ => v). Accessed structure fields are only hE.translation (n=1), hE.rotation (n=1, requiring hs : s.IsRotation), hE.conjugate (singleton list), hScale.improper (singleton list at x=0, unconstrained s : EuPin), hD.euclidean p, and hD.preserves (n=1), plus opaque upstream theorems UpstreamThm_1 (continuous -> integrable on Bool probability space), UpstreamThm_2 (6-tuple for fair Bool coin), and UpstreamThm_3 (pointwise-constancy iff L2-moment equality on P.Decomposes, hiding probability/integrability/continuity/full-support hypotheses). No reflection-positivity field (hE.rp) or higher arity (n >= 2) is used anywhere. Exact proved claims: Thm_1 gives conf 1 = univ; Thm_2 equates pointMoment S [(x,v)] with Fn_1 S x v; Thm_3 gives Fn_1 S x (-v) = -Fn_1 S x v; Thm_4 gives spatial constancy Fn_1 S x v = Fn_1 S 0 v under Fields.Euclidean S; Thm_5/Thm_6 give Fn_1 S 0 v = 0 (from hScale.improper and hv : F.action s v = -v) and Fn_1 S x v = 0 (adding hE); Thm_7 gives componentwise for each p : P.X under hD that Fn_1 (P.ensemble p) x (F.action s v) = Fn_1 (P.ensemble p) x v (ONLY for s.IsRotation) and Fn_1 (P.ensemble p) x (F.adj a v) = star (Fn_1 (P.ensemble p) x v) (NOT improper reflection invariance and NOT positivity); Thm_8 gives only the componentwise iff (Fn_1 (P.ensemble p) (Ortho.move s.coord x) (F.action s v) = Fn_1 (P.ensemble p) x v) <-> Fn_1 (P.ensemble p) x v = 0 under hv; Thm_9 gives under hScale, hD, hv that Fn_1 S x v = 0, integral of Fn_1 (P.ensemble p) x v is 0, and ONLY the iff (forall p, Fn_1 (P.ensemble p) x v = 0) <-> (integral of norm^2 = 0) (neither proving nor disproving componentwise vanishing); Thm_10 is a closed standalone toy model on Bool with fair coin mu and k b z = (+-1)*z having mean 0, flip equivariance k (!b) (-z) = k b z, and k b 1 != 0, NOT instantiating Fields, Kernel, Scaling, or Vacua.Decomposes. Degeneracies/hazards: no division-by-zero hazards; if s.IsRotation holds with hv then Thm_7 already forces componentwise vanishing; v=0 or S=0 collapse Thm_5..9; non-vacuity of actual Vacua.Decomposes with Scaling and componentwise nonvanishing is not proved in the snippet."
+stage1_sha256: 85878e06a688c8c1a8c98da8433e553278af5ec31b7a565fcf07d8b73d2af3f6
+stage1_locked_at: "2026-12-31T08:57:48Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T08:57:49Z"
+edge_cases_tested: "Tested proper (s.IsRotation) vs improper (¬ s.IsRotation) EuPin elements (proving component_eq_zero_of_isRotation_odd forces onePoint (P.ensemble p) x v = 0 for all p : P.X and x : E4 under hD : P.Decomposes S T X whenever s.IsRotation and F.action s v = -v); verified all 13 Fields.Euclidean axioms on compKernel false, compKernel true, and avgKernel on W = ℂ × ℂ with determinant-sign pinAction ((a, b) ↦ (a, (pinSign s : ℂ) * b), flipping the second coordinate whenever ¬ s.IsRotation); verified full-arity EuPin covariance (avgKernel_improper) and fairBoolMeasure averaging at all arities (avgKernel_preserves_all_arities); verified for any improper s : EuPin (¬ s.IsRotation) and any x : E4 that pseudoscalar = (0, 1) satisfies pinFields.action s pseudoscalar = -pseudoscalar and gives component one-point values +3/2 (true) and -3/2 (false), avgKernel value and fairBoolMeasure mean 0, component second absolute moment 9/4, and failure of componentwise s-covariance for both Bool components; verified absence of division-by-zero hazards and honest disclosure of Decomposes clauses in T002_18.two_component_onePoint_example."
+summary: "Certified T002-18: all one-point scaling, vacuum-decomposition, and componentwise covariance theorems (odd_onePoint_origin, odd_onePoint_eq_zero, component_onePoint_symmetries, component_odd_covariance_iff, odd_onePoint_decomposition) and the honestly scoped two-component scalar example (two_component_onePoint_example) match their stated hypotheses and public summary. R002_18.lean proves the proper-rotation vanishing half of the proper-vs-improper split (component_eq_zero_of_isRotation_odd: under hD : P.Decomposes S T X, when s.IsRotation and F.action s v = -v, every component one-point function onePoint (P.ensemble p) x v vanishes for all p : P.X and x : E4 without Fields.Scaling) and upgrades the scalar Bool example to a concrete all-arity two-component Euclidean kernel model (pinFields, compKernel, avgKernel) where both components and avgKernel satisfy all 13 Fields.Euclidean axioms, avgKernel satisfies full-arity EuPin covariance and fairBoolMeasure averaging at every arity (without instantiating the remaining Vacua.Decomposes or Fields.Scaling clauses), and at pseudoscalar = (0, 1) for any improper s (¬ s.IsRotation) and any x : E4 the components take one-point values +3/2 (true) and -3/2 (false) (breaking componentwise s-covariance) with avgKernel value and fairBoolMeasure mean 0 and component second absolute moment 9/4."
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_18.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.component_eq_zero_of_isRotation_odd
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.pinSign_eq_matrix_det
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.pinSign_one
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.pinSign_mul
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.pinSign_mul_self
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.pinSign_eq_one_or_neg_one
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.pinSign_eq_one_iff
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.pinSign_eq_neg_one_of_not_isRotation
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.linForm_adj
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.linForm_pinAction
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.norm_linForm_le
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.compKernel_apply
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.avgKernel_apply
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.fin_prod_eq_wordProd
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.pointMoment_compKernel
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.pointMoment_avgKernel
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.wordProd_append
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.wordProd_reflect
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.wordProd_prepend
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.wordProd_map_pinAction
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.star_mul_self_eq_normSq
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.gram_compKernel
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.gram_avgKernel
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.normSq_wordProd_le
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.compKernel_euclidean
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.avgKernel_euclidean
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.avgKernel_improper
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.avgKernel_preserves_all_arities
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.onePoint_compKernel_pseudoscalar
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_18.two_component_all_arity_nonvacuity_witness
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2026-12-31T09:17:15Z"
