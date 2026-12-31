@@ -1,0 +1,34 @@
+{
+  "id": "20261231T170824Z_Jorge-Alda_T002-14_a9301c",
+  "task_id": "T002-14",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized T002-14 in LeanHEP.Topics.ContinuumQCD.Extensions.T002_14: defined the axial mass-phase deformation axialD t U m a of bareD t U m and its determinant logarithmic derivative logDerivDetAxial t U m = deriv (detAxial t U m) 0 / (bareD t U m).det; proved Jacobi's determinant derivative formula giving logDerivDetAxial = i * m * Tr((bareD t U m)⁻¹ * chirality n) wherever det(bareD t U m) ≠ 0, proved that logDerivDetAxial is unconditionally purely imaginary (re = 0) with vanishing modulus derivative at a = 0 where det ≠ 0 while its imaginary part axialCharge t U m := (logDerivDetAxial t U m).im is real, satisfies logDerivDetAxial = i * axialCharge unconditionally, and equals m * Tr((bareD t U m)⁻¹ * chirality n).re wherever (bareD t U m).det ≠ 0; proved the exact global domain iff across all n : Side, t : Site n, m : ℝ ((∀ U, (bareD t U m).det ≠ 0) ↔ (m < -8 ∨ 0 < m)), producing an admissible continuous real charge axialChargeMap t m hm : C(Grid n, ℝ) for T002-10 through T002-12 when m < -8 ∨ 0 < m and the trivial zero extension at m = 0 (where det vanishes on zeroModeConfig t); derived the closed-form n = 1 axialCharge along W_config 1 θ showing non-constancy on m < -8 ∨ 0 < m (hence raw logDerivDetAxial is not identically real) and unbounded blow-up (no continuous extension to Grid 1) for every m ∈ [-8, 0); and proved single-axis reflection antisymmetry, seam/translation invariance, and (for Q := axialChargeMap t m hm with m < -8 ∨ 0 < m, and any finite Regulator n F) unconditional vanishing of R.raw (chargeInsertion Q) and firstMoment R Q via T002_13 (plus the same for the zero extension at m = 0), together with — whenever R.Z ≠ 0 — the T002-10 local nonvanishing radius, T002-11 linear response, and (for 0 < V) T002-12 vacuum-energy stationarity and curvature.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_14.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 65,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1136,
+  "created_at": "2026-12-31T17:08:24Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "e38a76d7bbac33d6f3c2007407df5236f409ff0e7d96645435620a7ad0c2df73",
+    "report_sha256": "3d6643845fb2b51005e48b9c6d3ab5224bf54b57d3607565ebea1d1a3c34e3df",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T17:01:50Z"
+  }
+}
