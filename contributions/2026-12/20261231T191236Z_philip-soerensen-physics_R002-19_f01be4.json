@@ -1,0 +1,36 @@
+{
+  "id": "20261231T191236Z_philip-soerensen-physics_R002-19_f01be4",
+  "task_id": "R002-19",
+  "reviewed_task_id": "T002-19",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-19] I certify T002-19 at fixed finite regulator. The backward divergence equals the mass, Wilson and insertion variations summed with positive signs under the raw integral. A one-mode test gives insertion variation 2 when the action variation vanishes. For one flavor on a lattice of side four with unit coupling and mass, the witness proves Z ≠ 0 and instantiates the normalized single-site identity. A constant profile of one kills the summed divergence while the Wilson anticommutator remains nonzero as a matrix.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-19.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_19.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1141,
+  "created_at": "2026-12-31T19:12:36Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "2d5a15521809dc68a7cd1ebb6aa07fba402cded8f88ec9df2e5c560879f45a0e",
+    "report_sha256": "a642c9b2bb294fb203ab2538a1983de6b88d7e790bab790d46daa5c3f78c8a5a",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T19:11:04Z"
+  }
+}
