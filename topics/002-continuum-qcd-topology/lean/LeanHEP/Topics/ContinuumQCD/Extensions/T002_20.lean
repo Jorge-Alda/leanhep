@@ -45,7 +45,7 @@ Main results proved in this file:
    - `countermodel_complex_disc_failure`: in `countermodel_constant_jump`, for every fixed `r > 0`,
      complex zeros of `G_k` enter `Metric.ball 0 r` for all large `k` AND
      `(G_k (Complex.I * (r / 2 : ℂ))).re → +∞`.
-   - **Necessity separation:**
+   - **Counterexamples with only one of the two disk hypotheses**
      - `countermodel_zero_free_unbounded`: entire **zero-free** tilts
        `G_k(z) = exp((c / (k + 1)^2) * (cos((k + 1) z) - 1))` (`c > 0`, `V_k = 1`) satisfy
        `E_k → 0` uniformly on `ℝ` yet `iteratedDeriv 2 (E_k) 0 = (c : ℂ) ≠ 0` (zero-freeness
@@ -63,11 +63,11 @@ Main results proved in this file:
      holomorphic functions `F k` on `Metric.ball 0 r` (`r > 0`) implies holomorphicity of the
      limit `f`, locally uniform convergence of `iteratedDeriv m (F k)` to `iteratedDeriv m f`,
      and convergence of all real derivatives at `0`.
-   - `vitali_ball`: Vitali's theorem on `Metric.ball 0 r` (`r > 0`) — uniform boundedness
-     `‖F k z‖ ≤ M` on `Metric.ball 0 r` plus pointwise convergence on a real interval `(-δ, δ)`
-     (`0 < δ`) implies existence of a holomorphic limit `E` on `Metric.ball 0 r` extending
-     the limit on `(-min δ r, min δ r)`, locally uniform convergence `F k → E` on `Metric.ball 0 r`,
-     and convergence of all derivatives `iteratedDeriv m` at `0`.
+   - `vitali_ball`: Suppose each `F k` is holomorphic on the same disk `Metric.ball 0 r`
+     (`r > 0`), with `‖F k z‖ ≤ M` for every `k` and every `z` in the disk. If `F k` converges
+     pointwise to `f₀` on the real interval `(-δ, δ)` (`0 < δ`), then it converges locally
+     uniformly on the disk to a holomorphic `E` agreeing with `f₀` on `(-min δ r, min δ r)`.
+     All real derivatives at `0` converge to the corresponding derivatives of `E`.
    - `exists_holomorphic_log_on_ball`: any zero-free holomorphic `G` on `Metric.ball 0 r` (`r > 0`)
      with `G 0 = 1` admits a holomorphic branch `L` on `Metric.ball 0 r` with `L 0 = 0` and
      `Complex.exp (L z) = G z`.
@@ -76,14 +76,17 @@ Main results proved in this file:
      `Complex.exp (L z) = G z`, `0 < V`, `0 ≤ C`, and `‖G z‖ ≤ Real.exp (C * V)` on `Metric.ball 0 r`,
      then `‖-(L z / (V : ℂ))‖ ≤ 2 * C * ‖z‖ / (r - ‖z‖)` on `Metric.ball 0 r` (independent of `V`
      even as `V → ∞` and without requiring `G` to stay in `Complex.slitPlane`).
-   - `tendsto_curvature_of_zerofree_exp_bound` and `tendsto_even_deriv_of_real_part_converges`:
-     master Vitali + Borel–Carathéodory convergence theorems on `Metric.ball 0 r` (`0 < r`,
-     `0 < δ`, `0 ≤ C`, `0 < V_k`) given normalized holomorphic log branches `L_k` (`L_k 0 = 0`,
-     `Complex.exp (L_k z) = G_k z`) with `‖G_k z‖ ≤ Real.exp (C * V_k)` (the first proves locally
-     uniform convergence and convergence of all `iteratedDeriv m` at `0`; the second requires
-     `G_k(-t) = star (G_k t)` on `(-r, r)` and only pointwise convergence of
-     `-(Real.log ‖G_k t‖ / V_k)` on `(-δ, δ)` to deduce convergence of `iteratedDeriv 2` at `0`,
-     avoiding principal-branch cut jumps as `V_k → ∞`).
+   - `tendsto_curvature_of_zerofree_exp_bound` and `tendsto_even_deriv_of_real_part_converges`
+     assume `0 < r`, `0 < δ`, `0 ≤ C`, and `0 < V_k` for every `k`. On `Metric.ball 0 r` each
+     `L_k` is holomorphic with `L_k 0 = 0`, `Complex.exp (L_k z) = G_k z`, and
+     `‖G_k z‖ ≤ Real.exp (C * V_k)`. Write `E_k(z) = -(L_k z / (V_k : ℂ))`.
+     - The first theorem assumes pointwise convergence of the complex energies `E_k(t)` on
+       the real interval `(-δ, δ)`. Then `E_k` converges locally uniformly on the disk to a
+       holomorphic limit, and all real derivatives at `0` converge to those of the limit.
+     - The second theorem assumes `G_k(-t) = star (G_k t)` on `(-r, r)` and pointwise convergence
+       of `-(Real.log ‖G_k t‖ / V_k)` on `(-δ, δ)`. It gives convergence of the second real
+       derivatives of `E_k` at `0` to that of a holomorphic extension of the real limit on
+       `(-min δ r, min δ r)`.
 
 3. **Application to a sequence of finite regulators (Section 3):**
    - Defines the entire complex extension `complexTiltedZ R Q z` and
@@ -286,8 +289,8 @@ theorem iteratedDeriv_two_threePointE_zero {p : ℝ} (hp0 : 0 ≤ p) (hp1 : p < 
   exact ⟨h1, h2, hiter⟩
 
 /-- **Countermodel 1 (Strict finite jump under global uniform convergence on `ℝ`):**
-For any `c > 0`, the 3-point positive probability-measure tilts with `p_k = 1 / (k + 4)`,
-`a_k = √(c * (k + 4))`, `V = 1` converge uniformly on all of `ℝ` to `0`, yet every `E_k` has
+For any `c > 0`, take `p_k = 1 / (k + 4)`, `a_k = √(c * (k + 4))`, and `V = 1`. The energy
+densities `E_k` of these three-point measures converge uniformly to `0` on `ℝ`, yet each has
 curvature `c ≠ 0` at `0`. -/
 theorem countermodel_constant_jump {c : ℝ} (hc : 0 < c) :
     let E : ℕ → ℝ → ℂ := fun k =>
@@ -345,8 +348,8 @@ theorem countermodel_constant_jump {c : ℝ} (hc : 0 < c) :
   exact ⟨hunif, hcurv, hnot⟩
 
 /-- **Countermodel 2 (Divergent curvature under global uniform convergence on `ℝ`):**
-3-point positive probability-measure tilts with `p_k = 1 / (k + 3)`, `a_k = k + 3`, `V = 1`
-converge uniformly on `ℝ` to `0`, yet `(iteratedDeriv 2 (E_k) 0).re = k + 3 → +∞`. -/
+For `p_k = 1 / (k + 3)`, `a_k = k + 3`, and `V = 1`, the energy densities `E_k` of the three-point
+measures converge uniformly to `0` on `ℝ`, yet `(iteratedDeriv 2 (E_k) 0).re = k + 3 → +∞`. -/
 theorem countermodel_divergent_curvature :
     let E : ℕ → ℝ → ℂ := fun k =>
       threePointE (1 / ((k : ℝ) + 3)) ((k : ℝ) + 3) 1
@@ -395,8 +398,9 @@ theorem countermodel_divergent_curvature :
   exact ⟨hunif, hcurv, hdiv⟩
 
 /-- **Countermodel 3 (Oscillating curvature under global uniform convergence on `ℝ`):**
-Alternating `δ_0` (even `k`) and 3-point tilts with curvature `1` (odd `k`) converges uniformly on
-all of `ℝ` to `0`, yet `iteratedDeriv 2 (E_k) 0` has no limit in `ℂ`. -/
+Take `δ_0` for even `k` and the three-point measure from Countermodel 1 with `c = 1` for odd `k`,
+at unit volume. The energy densities `E_k` converge uniformly to `0` on `ℝ`, yet their curvatures
+at `0` alternate between `0` and `1` and have no limit in `ℂ`. -/
 theorem countermodel_oscillating_curvature :
     let E : ℕ → ℝ → ℂ := fun k =>
       if Even k then threePointE 0 0 1
@@ -602,7 +606,7 @@ theorem countermodel_complex_disc_failure {c r : ℝ} (hc : 0 < c) (hr : 0 < r) 
       (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds).const_mul_atTop (by positivity)
     exact tendsto_atTop_mono hlower hlin
 
-/-- **Necessity of the uniform upper bound (even for globally zero-free entire tilts):**
+/-- **For zero-free entire tilts the curvature can differ from that of the limit.**
 For `c > 0`, `G_k(z) = exp((c / (k + 1)^2) * (cos((k + 1) * z) - 1))` is entire and zero-free
 on all of `ℂ`, with entire `E_k(z) = (c / (k + 1)^2) * (1 - cos((k + 1) * z))` satisfying
 `Complex.exp (-E_k z) = G_k z` and `E_k(t) → 0` uniformly on all of `ℝ`, yet
@@ -685,7 +689,7 @@ theorem countermodel_zero_free_unbounded {c : ℝ} (hc : 0 < c) :
     rw [iteratedDeriv_succ, iteratedDeriv_one, hderiv_eq]
     exact hd2.ofReal_comp.deriv
 
-/-- **Necessity of zero-freeness (even when the uniform exponential upper bound holds on every disc):**
+/-- **The curvature can differ from that of the limit even with an exponential bound on each disk.**
 3-point positive probability measures with `V_k = (k + 4)^3`, `p_k = 1 / (k + 4)`, `a_k = (k + 4)^2`
 satisfy `‖G_k z‖ ≤ Real.exp ((r + 1) * V_k)` on `Metric.ball 0 r` for every `r > 0` and
 `E_k → 0` uniformly on `ℝ`, yet `iteratedDeriv 2 (E_k) 0 = 1 ≠ 0` for all `k`. -/
@@ -1309,7 +1313,7 @@ theorem tendsto_curvature_of_zerofree_exp_bound {r δ C : ℝ} (hr : 0 < r) (hδ
 Given `0 < r`, `0 < δ`, `0 ≤ C`, `V k > 0`, holomorphic log branches `L k` on `Metric.ball 0 r`
 with `L k 0 = 0`, `Complex.exp (L k z) = G k z`, and `‖G k z‖ ≤ Real.exp (C * V k)` on
 `Metric.ball 0 r`, if `G k (-t) = star (G k t)` on `(-r, r)` (automatic for any real-weighted
-tilt), then pointwise convergence of ONLY the real parts `-(Real.log ‖G k (t : ℂ)‖ / V k)` on
+tilt), then pointwise convergence of the normalized log modulus `-(Real.log ‖G k (t : ℂ)‖ / V k)` on
 `(-δ, δ)` to `e₀ : ℝ → ℝ` implies existence of a holomorphic `E_even` on `Metric.ball 0 r` with
 `E_even (t : ℂ) = (e₀ t : ℂ)` on `(-min δ r, min δ r)` such that the second derivative (curvature)
 `iteratedDeriv 2 (fun t : ℝ => -(L k (t : ℂ) / (V k : ℂ))) 0` converges to
@@ -1329,7 +1333,7 @@ theorem tendsto_even_deriv_of_real_part_converges {r δ C : ℝ} (hr : 0 < r) (h
       (∀ t : ℝ, |t| < min δ r → E_even (t : ℂ) = (e₀ t : ℂ)) ∧
       Tendsto (fun k => iteratedDeriv 2 (fun t : ℝ => -(L k (t : ℂ) / (V k : ℂ))) 0) atTop
         (𝓝 (iteratedDeriv 2 (fun t : ℝ => E_even (t : ℂ)) 0)) := by
-  -- Define symmetrized holomorphic log Lsym k z := (L k z + L k (-z)) / 2
+  -- Define the normalized energy and its even part.
   let E_hol : ℕ → ℂ → ℂ := fun k z => -(L k z / (V k : ℂ))
   let F_even : ℕ → ℂ → ℂ := fun k z => (E_hol k z + E_hol k (-z)) / 2
   -- Show L k (-t) = star (L k t) for all t ∈ (-r, r)
