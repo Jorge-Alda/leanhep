@@ -1,0 +1,34 @@
+{
+  "id": "20261231T012642Z_arossia94_F001-203_d584f6",
+  "task_id": "F001-203",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Corrected the complementary-window documentation and the CLAIM-128 note. For N ≥ 2 and positive cell volume, zero total charge gives opposite complementary charges, and the two size formulas sum to 1/2. When the divergence image equals the zero-sum subspace and both windows are nonempty, their susceptibilities sum to 1/2 in the limit as the regulator tends to zero from above.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_203.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 29,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 1112,
+  "created_at": "2026-12-31T01:26:42Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "f19d4e458393ec53c9ae130d6e2853903ffa0b26ab246d5796e48e5df6af2147",
+    "report_sha256": "1e345cea036fb249e29b795830c54249fc3b29033e592c49aa05f85f7ceaeda3",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T01:08:18Z"
+  }
+}
