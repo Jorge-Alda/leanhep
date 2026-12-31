@@ -1,0 +1,34 @@
+{
+  "id": "20261231T114606Z_Jorge-Alda_T002-16_5a866d",
+  "task_id": "T002-16",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized T002-16 (unit observable, fixed finite regulator R and real volume V): defined tilted partition function, unit average, nonvanishing domain, moments, and principal-branch vacuum-energy density for arbitrary real charges Q : Grid n → ℝ via Bochner integrals against R.gaugeRate ∂prior su n (and |R.gaugeRate| ∂prior su n for measChargeMomentAbs); proved exact agreement with T002_10/T002_12 on continuous charges; carried over T002-10 results (tilted-integrand integrability under Measurable Q; moment/power integrability, Lipschitz continuity, continuity, openness, and local nonvanishing ↔ R.Z ≠ 0 under IsBoundedMeasurable Q; explicit slit-plane radius under IsBoundedMeasurable Q and R.Z ≠ 0, unpadded Lipschitz radius with additional 0 < measChargeMomentAbs R Q, global unit average when measChargeMomentAbs R Q = 0, and positive-weight radius π/(2*Qmax) under Measurable Q, ∀ U, |Q U| ≤ Qmax, 0 < Qmax, ∀ U, 0 ≤ R.gaugeRate U, and 0 < R.Z.re) and T002-12 results at t = 0 (differentiation, curvature, and branch uniqueness/invariance for branches L continuous at 0 with exp ∘ L = measTiltedUnitAverage near 0 under IsBoundedMeasurable Q, R.Z ≠ 0, and 0 < V, plus degenerate R.Z = 0 and V = 0 totalizations; unconditional reality of moments/curvature formula; variance-integral identity under IsBoundedMeasurable Q, R.Z ≠ 0, V ≠ 0; and nonnegativity under IsBoundedMeasurable Q, ∀ U, 0 ≤ R.gaugeRate U, 0 < R.Z.re, and 0 < V); proved under IsBoundedMeasurable Q, ∀ U, 0 ≤ R.gaugeRate U, 0 < R.Z.re, and 0 < V that vanishing curvature at t = 0 is equivalent to prior su n-a.e. equality Q U = (measFirstMoment R Q).re on {U | R.gaugeRate U ≠ 0}; and for every R and V with ∀ U, 0 ≤ R.gaugeRate U, 0 < R.Z.re, and 0 < V constructed bounded measurable {0,1}-valued witnesses refuting the pointwise vanishing criterion (via atomlessness of prior su n) and attaining strictly positive real curvature at t = 0.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_16.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 40,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1088,
+  "created_at": "2026-12-31T11:46:06Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "ce190abd078521503a1ec2cc3ade049d62b013fa4c352c3f09d9cdb564c40b01",
+    "report_sha256": "7699069b161fc345613771e064f6e362775fe69a6dd1e766aa116990ddb8176d",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2026-12-31T11:45:41Z"
+  }
+}
