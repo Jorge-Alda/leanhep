@@ -5,12 +5,14 @@ import LeanHEP.Topics.ContinuumQCD.Extensions.T002_17
 
 We consider the three pairings of four distinct curvature indices in the
 orientation 0123. The cap counts twice the engineering weight. A constant
-Maxwell field with equal 01 and 23 components detects the resulting free
-symbol. The comparison with a Euclidean two-point function uses the reality
-condition on the chosen frame and the reflection result of T002-17.
+Maxwell field with equal unit-color 01 and 23 components detects the resulting
+free symbol. Each pairing contains the time index once, so time reflection
+changes the sign of the oriented contraction.
 
-This checkpoint leaves two algebraic steps open, collecting the three
-negative summands and commuting negation with the comparison field map.
+For a comparison frame satisfying `Bases.Content` and a Euclidean kernel,
+T002-17 gives a nonpositive two-point function at every positive time
+separation. At each comparison scale, some positive separation from the
+origin gives a strictly negative value.
 -/
 
 noncomputable section
@@ -21,12 +23,12 @@ open YM YM.Massive YM.Massive.UV YM.Massive.Fields YM.QCD YM.QCD.Lat YM.QCD.Gras
 open scoped BigOperators TensorProduct InnerProductSpace ComplexOrder
 
 /-- The order-zero curvature as a real linear function of the radial Taylor jet. -/
-private def curlAt (a b : Axis) : Labels.Taylor su 0 →ₗ[ℝ] su.Color :=
+def curlAt (a b : Axis) : Labels.Taylor su 0 →ₗ[ℝ] su.Color :=
   (ContinuousMultilinearMap.apply ℝ _ su.Color (fun _ : Fin 0 => (0 : E4))).toLinearMap ∘ₗ
     LinearMap.proj b ∘ₗ LinearMap.proj a ∘ₗ (Maxwell.formSpace 0 su.Color).subtype ∘ₗ
       Maxwell.potential.toLinearMap
 
-private theorem coord_sum_repr (J : Labels.Jet su) (f : Labels.Taylor su 0 →ₗ[ℝ] ℝ) :
+theorem coord_sum_repr (J : Labels.Jet su) (f : Labels.Taylor su 0 →ₗ[ℝ] ℝ) :
     ∑ i, ((f (Labels.axes su 0 i) : ℝ) : ℂ) * Labels.coord J ⟨0,i⟩ =
       ((f (J 0) : ℝ) : ℂ) := by
   conv_rhs => rw [← (Labels.axes su 0).sum_repr (J 0)]
@@ -53,14 +55,14 @@ theorem read_curvature_pair (J : Labels.Jet su) (a b c e : Axis) :
     star_trivial, dotProduct, Complex.ofReal_sum, Complex.ofReal_mul]
   exact Finset.sum_congr rfl fun _ _ => mul_comm ..
 
-private theorem curlAt_paint (A : Labels.Taylor su 0) (u : su.El) (a b : Axis) :
+theorem curlAt_paint (A : Labels.Taylor su 0) (u : su.El) (a b : Axis) :
     curlAt a b (Labels.Taylor.paint u A) = su.adjoint u (curlAt a b A) := by
   change Maxwell.takeCurl _ a b (fun _ => 0) = su.adjoint u (Maxwell.takeCurl _ a b (fun _ => 0))
   simp only [Maxwell.takeCurl, Nat.zero_add, Nat.cast_one, one_smul, sub_apply, map_sub]
   rfl
 
 /-- A curvature coordinate is linear in variables of gauge weight two. -/
-private theorem curvature_grade (a b : Axis) (k : su.ColorIndex) :
+theorem curvature_grade (a b : Axis) (k : su.ColorIndex) :
     MvPolynomial.IsWeightedHomogeneous Labels.generation (UV.curvature a b k) 2 :=
   MvPolynomial.IsWeightedHomogeneous.sum _ _ _ fun i _ =>
     (MvPolynomial.isWeightedHomogeneous_X ℂ Labels.generation
@@ -68,7 +70,7 @@ private theorem curvature_grade (a b : Axis) (k : su.ColorIndex) :
 
 /-- Tensoring with the exterior unit preserves the doubled gauge weight bound.
 The span argument follows `YM/Tawny/Perla.lean` in the pinned source. -/
-private theorem tmul_one_mem_cap (p : UV.GPol) (h : p ∈ Labels.limited su 4) :
+theorem tmul_one_mem_cap (p : UV.GPol) (h : p ∈ Labels.limited su 4) :
     p ⊗ₜ[ℂ] (1 : UV.SpinPol 8) ∈ UV.cap 8 := by
   let L := LinearMap.flip (TensorProduct.mk ℂ UV.GPol (UV.SpinPol 8)) (1 : UV.SpinPol 8)
   change L p ∈ UV.cap 8
@@ -117,36 +119,36 @@ theorem dotF_mem (a b c e : Axis) : UV.dotF (d := 8) a b c e ∈ UV.labels 8 := 
 
 def reflectionSign (r i : Axis) : ℝ := if r = i then -1 else 1
 
-private theorem reflection_inv (r : Axis) : (Signed.reflect r)⁻¹ = Signed.reflect r :=
+theorem reflection_inv (r : Axis) : (Signed.reflect r)⁻¹ = Signed.reflect r :=
   (map_inv Signed.inclusionO (Signed.mirror r)).symm
 
-private theorem reflection_entry (r i j : Axis) : (Signed.reflect r).val i j =
+theorem reflection_entry (r i j : Axis) : (Signed.reflect r).val i j =
     if j = i then reflectionSign r i else 0 := by
   change (Signed.mirror r).matrix i j = _
   rw [Signed.matrix_at]
   split_ifs <;> simp_all [Signed.mirror, reflectionSign]
 
-private theorem reflection_basis (r a : Axis) :
+theorem reflection_basis (r a : Axis) :
     Ortho.move (Signed.reflect r) (basis a) = reflectionSign r a • basis a := by
   ext1 i
   by_cases hi : i = a
   · subst i; by_cases hr : r = a <;> simp [reflectionSign, hr, eq_comm]
   · simp [basis_eq, hi]
 
-private theorem reflected_value (r a b : Axis) (A : Labels.Taylor su 0) :
+theorem reflected_value (r a b : Axis) (A : Labels.Taylor su 0) :
     (Labels.Taylor.turn (Signed.reflect r)⁻¹ A).value b (basis a) =
       (reflectionSign r a * reflectionSign r b) • A.value b (basis a) := by
   rw [Labels.Taylor.turn_value, inv_inv, reflection_inv, reflection_basis]
   simp [reflection_entry, ite_smul, Labels.Taylor.value_hom, smul_smul, mul_comm]
 
-private theorem curl_at_zero (A : Labels.Taylor su 0) (a b : Axis) :
+theorem curl_at_zero (A : Labels.Taylor su 0) (a b : Axis) :
     Maxwell.takeCurl A a b (fun _ => 0) = A.value b (basis a) - A.value a (basis b) := by
   simp only [Maxwell.takeCurl, zero_add, Nat.cast_one, one_smul,
     sub_apply, ContinuousMultilinearMap.curryLeft_apply]
   unfold Labels.Taylor.value Tensor.diagonal
   congr 2 <;> funext i <;> fin_cases i <;> rfl
 
-private theorem reflected_curl (r a b : Axis) (A : Labels.Taylor su 0) :
+theorem reflected_curl (r a b : Axis) (A : Labels.Taylor su 0) :
     Maxwell.takeCurl (Labels.Taylor.turn (Signed.reflect r)⁻¹ A) a b (fun _ => 0) =
       (reflectionSign r a * reflectionSign r b) •
         Maxwell.takeCurl A a b (fun _ => 0) := by
@@ -181,7 +183,10 @@ theorem adj_dotF (r a b i j : Axis) :
 
 theorem negate_signed_sum (x y z : UV.Pol 8) :
     (-1 : ℂ) • x - (-1 : ℂ) • y + (-1 : ℂ) • z = -(x - y + z) := by
-  sorry
+  calc
+    _ = -x - -y + -z := congrArg₂ (· + ·)
+      (congrArg₂ (· - ·) (neg_one_smul ℂ x) (neg_one_smul ℂ y)) (neg_one_smul ℂ z)
+    _ = _ := by abel
 
 theorem adj_density_polynomial :
     UV.adj timeAxis (UV.dotF 0 1 2 3 - UV.dotF 0 2 1 3 + UV.dotF 0 3 1 2 : UV.Pol 8) =
@@ -196,13 +201,13 @@ theorem adj_density_polynomial :
   exact negate_signed_sum _ _ _
 
 /-- The nonzero upper-triangular entries of the constant two-form. -/
-private def upperEntry (a b : Axis) : ℝ :=
+def upperEntry (a b : Axis) : ℝ :=
   if (a = 0 ∧ b = 1) ∨ (a = 2 ∧ b = 3) then 1 else 0
 
-private def mixedField (c : su.ColorIndex) : Maxwell.Field su.Color :=
+def mixedField (c : su.ColorIndex) : Maxwell.Field su.Color :=
   fun a b _ => (upperEntry a b - upperEntry b a) • Maxwell.unitColor su c
 
-private theorem mixedField_wave (c : su.ColorIndex) :
+theorem mixedField_wave (c : su.ColorIndex) :
     Maxwell.WaveOn Set.univ (mixedField c) := by
   have hg (i a b : Axis) (x : E4) : Maxwell.grad i (mixedField c a b) x = 0 := by
     change (fderiv ℝ (fun _ : E4 => (upperEntry a b - upperEntry b a) • Maxwell.unitColor su c)
@@ -213,7 +218,7 @@ private theorem mixedField_wave (c : su.ColorIndex) :
     simp only [mixedField, ← neg_smul, neg_sub]
   all_goals simp [hg]
 
-private def mixedTower (c : su.ColorIndex) : Maxwell.TaylorTower su :=
+def mixedTower (c : su.ColorIndex) : Maxwell.TaylorTower su :=
   fun j => ⟨Maxwell.WaveOn.nth (mixedField c) j 0,
     (mixedField_wave c).jets isOpen_univ (Set.mem_univ _)⟩
 
@@ -278,10 +283,12 @@ theorem choice_ne_zero {F : Fields} (X : Bases F) (k : ℕ) :
   have he : X.frame k 8 (Free.projection density) = 0 := Subtype.ext h
   exact projection_ne_zero ((X.frame k 8).map_eq_zero_iff.mp he)
 
-/-- Remaining coercion step for negating a label in the comparison frame. -/
+/-- The projection, comparison frame and inclusion preserve negation. -/
 theorem choice_neg {F : Fields} (X : Bases F) (k : ℕ) (x : Label 8) :
     X.choice k (-x) = -X.choice k x := by
-  sorry
+  let L : Label 8 →ₗ[ℂ] F.W :=
+    (F.level 8).subtype.comp ((X.frame k 8).toLinearMap.comp Free.projection)
+  exact L.map_neg x
 
 /-- Compatibility of the comparison frame with adjunction makes this field odd. -/
 theorem choice_adj {F : Fields} (X : Bases F) {C : Sequence}
@@ -290,8 +297,10 @@ theorem choice_adj {F : Fields} (X : Bases F) {C : Sequence}
   rw [← hc.reality, density_adj]
   exact choice_neg X k density
 
-/-- Conditional sign statement for the comparison field. Its proof in this
-checkpoint uses the two pending identities for negation. -/
+/-- For a frame satisfying `Bases.Content` and a kernel satisfying `Fields.Euclidean`,
+the density two-point function at each comparison scale is nonpositive at every
+positive time separation from any base point. It is strictly negative at some
+positive separation from the origin. -/
 theorem time_correlator {F : Fields} (X : Bases F) {C : Sequence}
     {P : Calibration C} {T : Momentum F} (hc : X.Content P T)
     {S : F.Kernel} (hS : Fields.Euclidean S) (k : ℕ) :
@@ -303,7 +312,7 @@ theorem time_correlator {F : Fields} (X : Bases F) {C : Sequence}
   exact ⟨fun z _ hr => ReflectionOdd.time_nonpos hS hodd z hr,
     ReflectionOdd.exists_time_neg hS hodd (choice_ne_zero X k)⟩
 
-private def ref (moduleName declaration : Lean.Name) : LeanSource := {moduleName, declaration}
+def ref (moduleName declaration : Lean.Name) : LeanSource := {moduleName, declaration}
 
 /-- Primary-source declarations in the pinned continuum package. -/
 def sources : LeanProvenance where
