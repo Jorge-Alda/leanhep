@@ -1637,6 +1637,7 @@ items:
       holds for either consistent sign. For distinct coefficients s and t a smooth two-by-two example gives
       the off-diagonal entry 2(s−t) at the origin. With consistent signs and constant κ, the divergence of
       −E+κB is −D·E for C¹ E, where B is the oriented spatial curvature.
+      T001-220 treats a finite chain. With the transformations fixed to the identity at both ends, continuous functions of the full ordered link product are invariant, and for a nonempty chain these exhaust the continuous invariants. Independent endpoint transformations leave only constants. Identifying the endpoints leaves continuous functions of the normalized SU(2) trace.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.localInteriorKernel
@@ -1650,6 +1651,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.magnetic_sign_test_nonzero
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_168.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_168.shifted_divergence
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.endpoints_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.based_iff_product
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.free_iff_constant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.su2_tied_continuous
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1711,6 +1720,7 @@ items:
       nonzero) with generator omegaNP c0, the two signed contributions to
       gaugeBoundaryVariation are 4πb + 8*c0*a2*a3 and −2πb − 8*c0*a2*a3.
       Their sum is 2πb.
+      T001-220 makes the endpoint group action explicit. On a nonempty chain with two group-valued frames transforming at their respective sites, independent endpoints retain the dressed product. Tied endpoints also retain the relative frame. At fixed frames the link Hamiltonian differentiates only the link variables. The continuum surface generator and its boundary flux are separate inputs.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_51.lean
         declaration: LeanHEP.Topics.StrongCP.GaussLaw.FiniteBoundary.smearedCharge_eq_bulk_sub_boundary
@@ -1746,6 +1756,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.csFunctional_hasDerivAt_gauge_linear
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.exA_omegaNP_split
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.framed_free_functions
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.framed_tied_functions
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.dressed_link_character
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.spectator_zero
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -1840,6 +1858,7 @@ items:
       sin(s gam / 2) = 0 (Model A, guu ≠ 0 ∨ guv ≠ 0), reducing in the aliasing-free windows
       |(α - s) gam| < 2π and |s gam| < 2π (guu ≠ 0, gam ≠ 0) to s = α and s = 0 respectively.
       Continuum 4D Yang-Mills Hamiltonian domains remain separate.
+      For N ≥ 1 and κ > 0, the sum of N equally normalized link Casimirs on the SU(2) chain gives energy Nκj(j+1) on the spin-j character. With the regular class-character basis and its diagonal operator domain these are all levels, each simple. Independent endpoints leave only the zero-energy constant state in the unmarked chain. The continuum commutator retains its previous partial status.
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_169.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_169.cartanA
@@ -1953,6 +1972,20 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.trunc4_bulk_classification
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.trunc4_aliasing_free_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.intrinsic_free_levels
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.intrinsic_character_energy
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.chain_level_iff_class_eigenfunction
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.chain_levels
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.chain_simple_level
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.marked_block_dimension
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.tiedMarkedZeroEquiv
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
