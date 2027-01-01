@@ -1,0 +1,34 @@
+{
+  "id": "20270101T134141Z_arossia94_T001-216_d0eea5",
+  "task_id": "T001-216",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For positive masses a and b in the leading two-flavour weight and fixed integer n, the sector is positive for x > 0 and its first-mass logarithmic derivative divided by x tends to 1 as x grows. At fixed angle t with R = √(a²+b²+2ab cos t) > 0 the scaled mass and angle responses tend to (a+b cos t)/R and −ab sin(t)/R. At equal masses and t = π the continued weight is 1/2 and both derivatives vanish. For the symmetric-cutoff mass response at this angle and equal positive masses, taking volume first gives 1 and taking cutoff first gives 0. For m = |n|, (Z_n/Z_0)/x^(2m) tends to (ab/4)^m/(m!(m+1)!) as x tends to zero from above.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_216.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 77,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1219,
+  "created_at": "2027-01-01T13:41:41Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "6cd7d1b5d859d3a5742268d305b8e0cbba7b7f278ef1260241e49936cd77eb46",
+    "report_sha256": "00e72d2f39d8b3f9e5529580736000585ebbc70bf898ae01777131d41d7ae91e",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T13:41:19Z"
+  }
+}
