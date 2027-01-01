@@ -1,0 +1,45 @@
+review_task_id: R001-221
+reviewed_task_id: T001-221
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Defines Fn_1 n x = (U ℝ n).eval x, Fn_2 κ n = (κ/4)*n*(n+2), polynomial differential operator Fn_3 κ p x = (κ/4)*(3*x*p'(x) - (1-x^2)*p''(x)), sequence space Fn_4 = ℕ → ℂ, l^2 predicate Fn_5, parity predicate Fn_6 z a := ∀ n, (-1)^n * a n = z * a n, weighted measure Fn_7 = volume.withDensity (ofReal (2/π * sqrt(1 - x^2))) (supported on (-1,1), zero for |x| ≥ 1 via sqrt truncation, with NullSingletonClass Fn_7), Fn_8 = Lp ℂ 2 Fn_7, reflection isometry Fn_9 : Fn_8 →ₗᵢ[ℂ] Fn_8, diagonal sequence operator Fn_10 κ a n = Fn_2 κ n * a n, domain Fn_11 κ a := Fn_5 a ∧ Fn_5 (Fn_10 κ a), real eigenvalue predicate Fn_12 κ z E := ∃ a, Fn_11 κ a ∧ Fn_6 z a ∧ (∃ n, a n ≠ 0) ∧ ∀ n, Fn_10 κ a n = E * a n, step sign Fn_13 x = if x < 0 then -1 else 1, and pointwise multiplier Fn_14 f x = Fn_13 x * f x. CRITICAL UNPROVED STRUCTURE: Struct_1 bundles a HilbertBasis ℕ ℂ Fn_8 whose n-th vector equals Fn_1 n a.e. under Fn_7; its existence (L^2-membership, orthonormality, and completeness of U_n under Fn_7) is NOT proved anywhere in the file, entering solely as an unproved hypothesis parameter B : Struct_1 to Thm_8, Thm_9, Thm_10, Thm_11. Proved propositions: Thm_1–Thm_3 prove trigonometric identity, parity U_n(-x) = (-1)^n U_n(x), and Fn_3 κ (U ℝ n) x = Fn_2 κ n * U_n(x) for all κ, x ∈ ℝ; Thm_4–Thm_6 characterize z^2 = 1 ↔ z ∈ {1,-1} and Fn_6 1 / Fn_6 (-1) as even/odd-supported sequences (trivially true for a = 0); Thm_7 proves negation preserves Fn_7; Thm_8–Thm_11 (all conditional on unproved B : Struct_1) compute Fn_9 on B.field_1 n, its action on coordinates, Fn_9 f = z • f ↔ Fn_6 z (B.field_1.repr f), and l^2 ↔ unique Fn_8 element; Thm_12 (unconditional) proves Fn_9 f = z • f ↔ ∀ᵐ x ∂Fn_7, f(-x) = z * f x; Thm_13–Thm_16 prove Fn_10 preserves Fn_6 z, delta sequences lie in Fn_11, and Fn_12 κ z E ↔ ∃ n, (-1)^n = z ∧ Fn_2 κ n = E, giving κ*k*(k+1) for z = 1 and κ*(k+1/2)*(k+3/2) for z = -1 (for all κ, E ∈ ℝ); for κ > 0, Thm_17–Thm_20 prove StrictMono (Fn_2 κ), 1D eigenspaces on Fn_4, least eigenvalues 0 (z = 1) and 3κ/4 (z = -1), and spectral disjointness ¬(Fn_12 κ 1 E ∧ Fn_12 κ (-1) E); Thm_21 proves nonzero scaling preserves Fn_6 z; Thm_22–Thm_25 prove Fn_14 is an involution, Fn_13 is measurable, Fn_14 preserves MemLp 2 Fn_7 and eLpNorm 2 Fn_7, and Fn_14 swaps f(-x) = z*f(x) with g(-x) = -z*g(x) Fn_7-a.e. (not pointwise at x = 0 since Fn_13 0 = 1); Thm_26 proves ContinuousOn u (-1,1) ∧ u(-x) = -u(x) Fn_7-a.e. → u 0 = 0; Thm_27 proves for z^2 = 1, Fn_12 0 z E ↔ E = 0. STRUCTURAL GAPS: No theorem links Fn_3 to Fn_10/Fn_8, lifts Fn_10/Fn_12 to Fn_8, lifts Fn_14 to a linear isometry on Fn_8, or states/proves non-existence of a unitary intertwiner between sectors. No active division-by-zero hazard."
+stage1_sha256: 87ff97eae5525627e79e3afb435af782b803293a3c21c249268830f9688a0264
+stage1_locked_at: "2027-01-01T12:28:36Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T12:28:37Z"
+edge_cases_tested: "Constructed explicit CharacterBasis inhabitant via Chebyshev U_n orthonormality and Weierstrass polynomial density in Lp ℂ 2 weylMeasure (proving Nonempty CharacterBasis); tested κ > 0 vs κ = 0 (no_hamiltonian_intertwiner vs zero_scale_shift_intertwiner) and κ = -1 (negative_scale_unbounded_below); tested traceSign/twist on f ≡ 1 at x = 0 (pointwise failure and discontinuity on (-1, 1)); verified z ∉ {1, -1} and a = 0 boundary behavior, absence of variable denominators, ProvenanceRecord line numbers, and kernel axioms (propext, Classical.choice, Quot.sound only)."
+summary: "T001-221 is sound and faithfully scoped. In the reduced circle model on ClassSpace = Lp ℂ 2 weylMeasure (taking CharacterBasis as external Peter–Weyl input) and on Coeff = ℕ → ℂ, component_phases gives z² = 1 ↔ z ∈ {1, -1}, reflect_iff_sector and allowed_coefficients characterize the z = 1 (even n) and z = -1 (odd n) sectors, hamiltonian_preserves_sector shows the diagonal Casimir hamiltonian κ preserves Sector z for every κ : ℝ, and sector_energies proves IsLevel κ 1 E ↔ ∃ k : ℕ, E = κ * k * (k + 1) and IsLevel κ (-1) E ↔ ∃ k : ℕ, E = κ * (k + 1/2) * (k + 3/2) for all κ, E : ℝ. For 0 < κ, eigenvector_single proves simplicity of each mode's eigenspace, ground_levels proves IsLeast 0 for z = 1 and IsLeast (3κ/4) for z = -1, and disjoint_levels proves ¬(IsLevel κ 1 E ∧ IsLevel κ (-1) E); at κ = 0, zero_scale_levels gives IsLevel 0 z E ↔ E = 0 for z² = 1. On functions ℝ → ℂ, for f satisfying MemLp f 2 weylMeasure, twist preserves MemLp 2 weylMeasure and eLpNorm · 2 weylMeasure (twist_L2); for all f : ℝ → ℂ, twist is an involution (twist_involution) and exchanges f(-x) = z * f x with twist f (-x) = -z * twist f x weylMeasure-a.e. (twist_sector), while continuous_odd_vanishes proves u 0 = 0 for functions continuous on (-1, 1) that are odd weylMeasure-a.e. Both Ai:2024vfa#CLAIM-09 and #CLAIM-17 remain extracted with matching ProvenanceRecords. Audit witness R001_221 explicitly constructs chebyshevCharacterBasis : CharacterBasis (proving Nonempty CharacterBasis and closing the unproved-basis non-vacuity gap), proves no_hamiltonian_intertwiner for 0 < κ vs. the shift intertwiner zero_scale_shift_intertwiner at κ = 0, verifies twist_const_one_boundary (failure at x = 0 and discontinuity on (-1, 1)), and verifies negative_scale_unbounded_below at κ = -1."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_221.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.weylDensity_nonneg
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.weylDensity_eq_zero_of_not_mem_Icc
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.weylMeasure_compl_Icc
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.weylMeasure_eq_restrict_Ioc
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.continuous_weylDensity
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.integrable_weylDensity
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.integral_weylMeasure_eq_cos
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.integral_cos_int_mul_pi
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.integral_character_mul_character
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.memLp_of_continuousOn_Icc
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.memLp_character
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.charVec_orthonormal
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.polynomial_mem_span_U
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.polyLp_coeFn
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.poly_toLp_mem_span
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.charVec_dense
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.characterBasis_nonempty_and_sectors
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.no_hamiltonian_intertwiner
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.zero_scale_shift_intertwiner
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.twist_const_one_boundary
+  - LeanHEP.Topics.StrongCP.Audits.R001_221.negative_scale_unbounded_below
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2027-01-01T13:02:27Z"
