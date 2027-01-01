@@ -1,4 +1,2663 @@
 inspire_key: "Benabou:2025viy"
 arxiv_eprint: 2510.18951v1
 title: "Clearing up the Strong <math display=\"inline\"><mi>C</mi><mi>P</mi></math> problem"
-items: []
+items:
+  - id: "Benabou:2025viy#ASSUMP-01"
+    kind: assumption
+    title: Unit circle and periodic time
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 407
+      line_end: 413
+      latex_label: "eq:particleonring_main_text"
+      snippet_sha256: 08b2039c90b793b36266bfcde910a3d5dfa61332fed9f933588a4fb35198d4db
+    latex_verbatim: |-
+      Ref.~\cite{Albandea:2024fui} pointed out that this claim can be understood to be incorrect by analogy to a simpler setting, the quantum mechanical example of the particle on a ring (see also App.~\ref{app:1+1QED}). They consider a particle of mass $m$ moving on a circle of unit radius, with Lagrangian
+      \begin{align}
+      L = \frac{1}{2} m\dot \phi^2 + \frac{\theta}{2 \pi} \dot \phi \,,
+      \label{eq:particleonring_main_text}
+      \end{align}
+      %
+      where $\phi$ is the coordinate of the particle on the ring and there is a total derivative in analogy with the $\theta$ term of QCD. In this system time plays the role of the volume for QCD and one could work in Euclidean time $\tau=it$ with periodic boundary conditions $\tau \sim \tau +\beta$. We can define a topological charge
+    mathematical_summary: "The ring model of Albandea:2024fui has mass m and radius one. Euclidean time has period β and plays the role of volume in the analogy."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:24Z"
+    notes: "Use m > 0 and β > 0 for the Gaussian sums. Ai:2024cnp#ASSUMP-07 distinguishes the ring phase space from the gauge field description."
+  - id: "Benabou:2025viy#ASSUMP-02"
+    kind: assumption
+    title: Symmetry breaking pattern
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 466
+      line_end: 466
+      latex_label: null
+      snippet_sha256: b1bb76a8662ac08d68a9c2d4a7b10c4f6d74baaec8d8de7422f7071979000c2d
+    latex_verbatim: "Recall that in the limit of massless quarks, QCD with $N_f$ flavors possesses the flavor symmetries $S U\\left(N_f\\right)_L \\times S U\\left(N_f\\right)_R \\times U(1)_V$. At low energies, the chiral symmetry is broken down to the diagonal subgroup $S U\\left(N_f\\right)_L \\times S U\\left(N_f\\right)_R \\rightarrow S U\\left(N_f\\right)_{\\text {diag }}$ by the vacuum expectation value (VEV) of the quark condensate $\\langle\\bar{q} q\\rangle \\neq 0$. The leading order terms of the chiral Lagrangian consistent with these symmetries are"
+    mathematical_summary: In the massless theory the authors take the condensate to break the left and right SU(N_f) factors to the diagonal subgroup.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:25Z"
+  - id: "Benabou:2025viy#ASSUMP-03"
+    kind: assumption
+    title: Two light flavours
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 472
+      line_end: 472
+      latex_label: null
+      snippet_sha256: d5131f3faafbe803f7d2429cb31d4fd64bbe370f64bec1c1d1a03e4cc0f69104
+    latex_verbatim: "The chiral anomaly ensures that this term is removed after performing a chiral rotation of the quark fields $q \\rightarrow e^{i \\gamma_5 \\bar{\\theta} / 4} q$, corresponding to a rotation of the mass matrix $M \\rightarrow e^{i \\bar{\\theta} / 2} M$. Restricting to the two lightest quarks $u, d$ for simplicity, a quick computation shows that $U$ acquires a VEV of the form $\\langle U\\rangle=\\operatorname{diag}\\left(e^{i \\phi}, e^{-i \\phi}\\right)$ with"
+    mathematical_summary: The authors rotate the phase into the mass matrix and restrict to u and d with a diagonal SU(2) vacuum of phases φ and −φ.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:25Z"
+    notes: "Compare Ai:2025quf#ASSUMP-01 and Ai:2025quf#ASSUMP-02."
+  - id: "Benabou:2025viy#ASSUMP-04"
+    kind: assumption
+    title: Singlet included at the classical level
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 487
+      line_end: 493
+      latex_label: null
+      snippet_sha256: c240ac3d20596958299487a695d0d72799d7e0ce93dda39aef68a3ffdfef1f64
+    latex_verbatim: |-
+      Let us consider $N_f=3$. At the \textit{classical} level, the massless QCD Lagrangian has a $U(3)_L\times U(3)_R$ chiral symmetry and there are nine Goldstone bosons associated with the spontaneous symmetry breaking to the diagonal subgroup $U(3)_V$. These Goldstone bosons can be parametrized by the $3\times 3$ unitary matrix
+      %
+      \begin{equation}
+       U = U_0 \exp\left[\frac{i}{f_\pi}\left( \frac{\eta_1}{\sqrt{3}}I_3 + \frac{\lambda_i}{\sqrt{2}}\phi_i\right)\right]\,,
+      \end{equation}
+      %
+      where $\lambda_i$ are the Gell-Mann matrices and the $U(1)\times SU(3)$ content of the broken $U(3)_A$ is explicit. Under the chiral group, $U$ transforms as $g_R\, U\, g_L^{\dagger}$, with $g_{R,L} \in U(3)_{R,L}$. The quark mass matrix $M$ explicitly breaks $U(3)_A$.
+    mathematical_summary: For three flavours the construction starts with classical massless U(3) left and right symmetry broken to the diagonal U(3), with nine fields in U.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:25Z"
+  - id: "Benabou:2025viy#ASSUMP-05"
+    kind: assumption
+    title: Axial spurion rule
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 502
+      line_end: 508
+      latex_label: "eq:U1A"
+      snippet_sha256: acf8a1fcc7d9014a49a4712c613e9ff01ba71dbe0b730a1ab7d35fb3683ae3c7
+    latex_verbatim: |-
+      This is the route followed by the authors of Ref.~\cite{Ai:2024cnp}. Treating $\theta$ and $M$ as spurions, they should transform properly under $U(1)_A$, as
+      %
+      \begin{align}
+      \begin{split}
+      &M \rightarrow \mathrm{e}^{-2 \mathrm{i} \beta} M,\,  \theta \rightarrow \theta+2 N_f \beta \,,\\
+      &\operatorname{det} U \rightarrow \mathrm{e}^{2 \mathrm{i} N_f \beta} \operatorname{det} U \,.
+      \label{eq:U1A}
+    mathematical_summary: The comparison uses M ↦ exp(−2iβ)M, θ ↦ θ+2N_f β and det U ↦ exp(2iN_f β) det U. Here β is a rotation parameter.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:26Z"
+    notes: "Compare Ai:2024cnp#EQ-64 and Ai:2025quf#ASSUMP-03."
+  - id: "Benabou:2025viy#ASSUMP-06"
+    kind: assumption
+    title: Inputs to the large-colour construction
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 514
+      line_end: 514
+      latex_label: null
+      snippet_sha256: 3584336ffcafab3cfd5426a29b387a1218827266bf300ff1badf1d89a26df3cd
+    latex_verbatim: "Moreover, that this conclusion is incorrect can be seen via a more consistent (but still heuristic) construction of the low energy Lagrangian from QCD. In fact, requiring the correct transformation under a $U(1)$ axial rotation, the absence of color degrees of freedom (confinement) and demanding that the effective Lagrangian follows from QCD in the large-$N_c$ limit, at leading order in $1/N_c$, one gets~\\cite{DiVecchia:1980yfw}"
+    mathematical_summary: The paper requires axial covariance, confinement in the sense of no colour degrees of freedom in the effective theory, and matching to QCD at leading order in 1/N_c.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:26Z"
+  - id: "Benabou:2025viy#ASSUMP-07"
+    kind: assumption
+    title: Basis and coefficients in the auxiliary-field model
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 523
+      line_end: 523
+      latex_label: null
+      snippet_sha256: 3dd94a982167c1947f64a90bfc8d8f1e4f789acb59cb1d1e03a925cbd0b2c543
+    latex_verbatim: "where $q(x) = \\frac{g^2}{64\\pi^2}G^{\\mu\\nu}\\tilde{G}_{\\mu\\nu}$, $a$ is a constant that is of order one as $N_c\\to \\infty$, the normalization is chosen for convenience and we work in the basis where $M$ is real, so that all phases are encoded in $\\bar{\\theta}$. Removing $q(x)$ with its equation of motion, we get"
+    mathematical_summary: The masses are real and the phases are in θ̄. The parameter a is of order one at large N_c and this section sets q = g²G G̃/(64π²).
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:26Z"
+    notes: The normalization differs from L405. Eliminating q in the displayed quadratic expression presupposes nonzero a, f_π and N_c.
+  - id: "Benabou:2025viy#ASSUMP-08"
+    kind: assumption
+    title: Compact space
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 578
+      line_end: 578
+      latex_label: null
+      snippet_sha256: 57bfc193b23338390237c881965e6853e5beb5e2f018bac4489f291fb6ddd0ee
+    latex_verbatim: "We consider the space to be a circle $x \\in [0,L]$ where $x=0$ and $x=L$ are identified. "
+    mathematical_summary: The spatial coordinate of the two-dimensional example runs from 0 to L with endpoints identified.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:26Z"
+  - id: "Benabou:2025viy#ASSUMP-09"
+    kind: assumption
+    title: Common twist for the domain
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 654
+      line_end: 658
+      latex_label: null
+      snippet_sha256: 2eecd24fe4d590223aa979824818ee02e7cc77e16be1149e752a906f20bdcb8f
+    latex_verbatim: "This condition must be satisfied for all states in the domain.\nThis requirement is not just satisfied by the normal periodic boundary condition but, more generally, by the boundary conditions $\\psi(L) = e^{i \\alpha}\\psi(0)$ for any choice of $\\alpha$, so long as this boundary condition is applied consistently to all states.  The choice of boundary condition can be thought of as a choice of domain (or a choice of superselection sector) that is needed to make the momentum operator well defined on this compact space~\\cite{Bonneau:1999zq}.\n}\n\\begin{align}\n\t\\psi\\left( \\frac{2\\pi}{L} \\right) = e^{i\\theta} \\psi(0)."
+    mathematical_summary: The boundary condition uses a single gluing phase for the states of the momentum operator. The authors read the domain choice as selecting a sector.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:27Z"
+  - id: "Benabou:2025viy#ASSUMP-10"
+    kind: assumption
+    title: Spatial compactification in the analogy
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 677
+      line_end: 677
+      latex_label: null
+      snippet_sha256: ca254d1a5e6a09e815f54fda51b99bd06840608fc1e501354d891d69c92c93cb
+    latex_verbatim: "\\footnote{As a side-note, a crucial part of the arguments above is the compact nature of space, for example the compact circle in the 1+1D example.  In defining the winding numbers in QCD we also implicitly compactify space at infinity.  In contrast, the axial gauge introduced in Refs.~\\cite{Bernard:1976wt,Weinberg:1992hc} cannot be defined on a compact space; it must be formally infinite \\cite{Jackiw:1983nv}. In this case, unsurprisingly, there is no ambiguity in defining the wavefunction ({\\it i.e.}, no superselection sectors for QCD). This result seems in contrast with the standard derivation in temporal gauge. We could not solve this puzzle. On the other hand, the Lagrangian still has a theta parameter.  In UV complete examples where $\\theta + \\bar \\theta$ is calculable there is no contradiction, since it is the combination $\\theta + \\bar \\theta$ that is set by the dynamics in the UV.   } "
+    mathematical_summary: The authors invoke compact space in the circle example and implicit compactification at infinity for QCD winding numbers.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:27Z"
+    notes: "Compare Ai:2024cnp#CLAIM-05 on the endpoint and flux distinction."
+  - id: "Benabou:2025viy#ASSUMP-11"
+    kind: assumption
+    title: Massive matter pair
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 832
+      line_end: 832
+      latex_label: null
+      snippet_sha256: 9b8c71e715f336e4a91d5acc30675e88af2455bfa34a5430ac5d27800f5fd255
+    latex_verbatim: "We may also identify a phenomenon in this theory analogous to the dependence of the neutron electric dipole moment on the QCD vacuum angle. Let us now consider 1+1D QED coupled to massive matter particles of charge $e$ which we call electrons. If $m \\gg e$, the electron is non-relativistic. Suppose there is a pair of an electron and a positron. Their Lagrangian is"
+    mathematical_summary: The dipole example adds an electron and positron in the nonrelativistic regime m ≫ e.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:27Z"
+  - id: "Benabou:2025viy#ASSUMP-12"
+    kind: assumption
+    title: Fixed coupling in the colour limit
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1004
+      line_end: 1004
+      latex_label: null
+      snippet_sha256: 8ca2ad07692eeed048455e5bc8a8ca105023b48564ec188d5efe026c54103b82
+    latex_verbatim: "We work in pure Yang-Mills, and assume the 't Hooft limit, with $\\lambda=g^2N_c$ fixed, such that the Lagrangian takes the form"
+    mathematical_summary: The Yang–Mills argument uses the ’t Hooft limit with λ = g²N_c fixed.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:27Z"
+  - id: "Benabou:2025viy#ASSUMP-13"
+    kind: assumption
+    title: Pole content
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1018
+      line_end: 1024
+      latex_label: "eq:chik"
+      snippet_sha256: 3ca5c16ba34581fe77b6a3e044c90ec12e790e91d545cad3da9e9f1ebaffe480
+    latex_verbatim: |-
+      To leading order, the singularities of two-point function of the topological charge density arise from glueballs and flavor-singlet pseudoscalar mesons,
+      \begin{equation}
+      \chi(k)=\sum_{\text {glueballs }} \frac{a_n^2}{k^2-M_n^2}+\sum_{\text {mesons }} \frac{b_n^2}{N(k^2-m_n^2)} \,,
+      \label{eq:chik}
+      \end{equation}
+      with $M_n$ ($m_n$) the glueball (meson) masses, and $a_n$ ($b_n$) the
+      amplitudes for $q$ to create these states from the vacuum.
+    mathematical_summary: At leading order the authors describe the singularities with glueballs and flavour-singlet pseudoscalar mesons. The creation amplitudes are aₙ and bₙ.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:28Z"
+  - id: "Benabou:2025viy#ASSUMP-14"
+    kind: assumption
+    title: Massless quarks
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1026
+      line_end: 1026
+      latex_label: null
+      snippet_sha256: de6f51ccdf2dd3d71c2c9ac900181b3589d9ccd895b1d112d46d91ba521f5644
+    latex_verbatim: "If massless quarks are introduced, then the topological susceptibility must be zero, since a chiral rotation of the quarks can make $\\theta$ disappear, such that it cannot have any physical effects. However, quark loops contribute to $\\chi(k)$ only at order $1/N_c$, whereas the gluons contribute at order $1/N_c^0$. The cancellation that must occur in \\eqref{eq:chik} at $k=0$ is between the leading order meson pole from the $\\eta'$ and the glueball contribution (which is just the topological susceptibility of pure Yang-Mills $\\chi_\\mathrm{YM}$). Note that this can only happen if $m^2_\\mathrm{\\eta'}$ is of order $1/N$. This cancellation tells us that"
+    mathematical_summary: After adding massless quarks, a chiral rotation is taken to remove the angle and hence its physical effects.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:28Z"
+  - id: "Benabou:2025viy#ASSUMP-15"
+    kind: assumption
+    title: Relative orders of the two contributions
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1026
+      line_end: 1026
+      latex_label: null
+      snippet_sha256: de6f51ccdf2dd3d71c2c9ac900181b3589d9ccd895b1d112d46d91ba521f5644
+    latex_verbatim: "If massless quarks are introduced, then the topological susceptibility must be zero, since a chiral rotation of the quarks can make $\\theta$ disappear, such that it cannot have any physical effects. However, quark loops contribute to $\\chi(k)$ only at order $1/N_c$, whereas the gluons contribute at order $1/N_c^0$. The cancellation that must occur in \\eqref{eq:chik} at $k=0$ is between the leading order meson pole from the $\\eta'$ and the glueball contribution (which is just the topological susceptibility of pure Yang-Mills $\\chi_\\mathrm{YM}$). Note that this can only happen if $m^2_\\mathrm{\\eta'}$ is of order $1/N$. This cancellation tells us that"
+    mathematical_summary: The argument counts quark loops as order 1/N_c and gluons as order one and assigns the compensating pole at zero momentum to the η′.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:28Z"
+  - id: "Benabou:2025viy#ASSUMP-16"
+    kind: assumption
+    title: Anomaly and current conventions
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1030
+      line_end: 1036
+      latex_label: null
+      snippet_sha256: d12d1fe98bc2525b6a5e798dc98f2b35814f2b1784ea2515e7d3d23464c95780
+    latex_verbatim: "The axial anomaly gives\n\\begin{equation}\nb_{\\eta^{\\prime}}/\\sqrt{N_c} =\\langle 0| F \\tilde{F}\\left|\\eta^{\\prime}\\right\\rangle=\\frac{8 \\pi^2 N_c}{\\lambda N_f}\\langle 0| \\partial_\\mu J_A^\\mu\\left|\\eta^{\\prime}\\right\\rangle \\,,\n\\end{equation}\nwith $J^\\mu_A$ the axial current. Finally, using $\\langle 0| \\partial_\\mu J_A^\\mu\\left|\\eta^{\\prime}\\right\\rangle =p^\\mu\\langle 0| J_A^\\mu\\left|\\eta^{\\prime}\\right\\rangle$ and \n\\begin{equation}\n\\langle 0| J_A^\\mu\\left|\\eta^{\\prime}\\right\\rangle=-i \\sqrt{N_f} f_\\pi p_\\mu"
+    mathematical_summary: The appendix uses the anomaly matrix element, identifies the divergence matrix element with momentum contracted into the current and takes the latter to be −i√N_f f_π p_μ.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:29Z"
+  - id: "Benabou:2025viy#ASSUMP-17"
+    kind: assumption
+    title: Common space for two angles
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1053
+      line_end: 1053
+      latex_label: null
+      snippet_sha256: f089c9da1521074800715cd37f68c424043c417fc26d3a3599310b5a5a05e0d3
+    latex_verbatim: "with $\\theta_1 \\neq \\theta_2$. It is not clearly physically meaningful  to write a superposition of states which live in different superselection sectors; doing so would require the Hilbert space to contain multiple $|\\theta\\rangle$ sectors. Suppose however that the Hilbert space does contain at least the sectors $\\ket{\\theta_1}$ and $\\ket{\\theta_2}$. In this case, we may first note that under large gauge transformation the state \\eqref{eq:vac_linear_combo} does not transform by an overall phase, "
+    mathematical_summary: The authors provisionally allow both θ₁ and θ₂ sectors in one Hilbert space, with θ₁ ≠ θ₂.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:29Z"
+    notes: The shift argument uses distinct eigenphases, hence angles distinct modulo 2π.
+  - id: "Benabou:2025viy#ASSUMP-18"
+    kind: assumption
+    title: Resolution of the identity
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1064
+      line_end: 1064
+      latex_label: null
+      snippet_sha256: 2fb9512222793a12ba4b473d153e0d9729a1aa02427ef1e72511683f0eca746d
+    latex_verbatim: "What is more problematic is that  \\eqref{eq:vac_linear_combo} being the vacuum is inconsistent with locality, and in particular the cluster decomposition property, as we now show. We denote the eigenstates of the Hamiltonian as $\\ket{\\theta}$. They form an orthonormal basis and therefore $\\bra{\\theta}\\ket{\\theta^{\\prime}} = \\delta(\\theta-\\theta^{\\prime})$ and the identity decomposes as $\\mathds{1} = \\int_{\\theta}\\ket{\\theta}\\bra{\\theta}$. To preserve the locality of the theory, the cluster decomposition principle tells us that given two operators $A(x)$ and $B(y)$ invariant under $SU(3)$ gauge transformations, with $x$ and $y$ space-like separated and $|x-y|\\to\\infty$,"
+    mathematical_summary: The argument takes the θ-labelled Hamiltonian eigenstates to form a delta-normalized complete basis and inserts the integral of the corresponding projectors.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:29Z"
+    notes: The paper uses a formal continuum resolution. For a nonatomic direct integral, point labels alone need not give normalizable vectors.
+  - id: "Benabou:2025viy#ASSUMP-19"
+    kind: assumption
+    title: Diagonal observables
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1074
+      line_end: 1074
+      latex_label: null
+      snippet_sha256: 855de055af02d046e73a0c5c35027bad41e5fbb50ab8d0fe77d4d29af4fe2672
+    latex_verbatim: "Here we used that $\\bra{\\theta}A(x)\\ket{\\theta'}\\propto\\delta(\\theta-\\theta')$ for any gauge-invariant operator $A$. However, the relation above is clearly not satisfied by the state in \\eqref{eq:vac_linear_combo}, as we obtain"
+    mathematical_summary: The authors use matrix elements proportional to δ(θ−θ′) for gauge-invariant operators.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:30Z"
+    notes: In the one-band lattice model T001_177, AngleObservables.superselection_of_commutation gives zero matrix elements between disjoint angular bands if each allowed bounded observable commutes with the period shift.
+  - id: "Benabou:2025viy#ASSUMP-20"
+    kind: assumption
+    title: Distinguishability needed by the last inference
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1078
+      line_end: 1084
+      latex_label: "eq:D5"
+      snippet_sha256: 77ebdb9c6853db70b74750f3592d8ea79b7e5780433c91ee8e36d875d339191d
+    latex_verbatim: "    \\bra{\\alpha}A(x)B(y)\\ket{\\alpha} =& \\int_{\\theta}\\bra{\\alpha}A(x)\\ket{\\theta} \\bra{\\theta}B(y)\\ket{\\alpha}\\\\\n    =&\\frac{1}{2}\\bra{\\theta_1}A(x)\\ket{\\theta_1}\\bra{\\theta_1}B(y)\\ket{\\theta_1}\\\\\n    +&\\frac{1}{2}\\bra{\\theta_2}A(x)\\ket{\\theta_2}\\bra{\\theta_2}B(y)\\ket{\\theta_2}\\,.\n    \\label{eq:D5}\n\\end{split}\n\\end{align}\nAs \\eqref{eq:D4} and \\eqref{eq:D5} differ, $\\ket{\\alpha}$ does not satisfy the cluster decomposition principle and is therefore not a valid vacuum state. "
+    mathematical_summary: For the two displayed expressions to differ, both operators must have different diagonal expectations in the two sectors. This is implicit in the comparison at L1084.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:30Z"
+    notes: Writing Aᵢ and Bᵢ for the respective values, the difference is (A₁−A₂)(B₁−B₂)/4. A sector-independent observable makes it zero for that pair.
+  - id: "Benabou:2025viy#LIMIT-01"
+    kind: validity_limit
+    title: Ring cutoff convention
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 428
+      line_end: 445
+      latex_label: null
+      snippet_sha256: cbc31e9a54fa111f28e354541a5720347a7e12be536dbc8d443a4ca900339050
+    latex_verbatim: "The expectation value of an operator $\\mathcal{O}$ is given by\n%\n\\begin{align}\n\\langle\\mathcal{O}\\rangle=\\lim _{N \\rightarrow \\infty} \\lim _{\\beta \\rightarrow \\infty} \\sum_{|Q|<N}\\langle\\mathcal{O}\\rangle_Q p(Q) \\,,\n\\end{align}\n%\nwhere $\\langle\\mathcal{O}\\rangle_Q$ indicates the expectation value fixing the topological sector $Q$, and \nwhere the topological charge density is \n\\begin{align}\np(Q) & =\\frac{1}{2 \\pi Z(0)} \\int_{-\\pi}^\\pi d \\theta Z(\\theta) e^{-i \\theta Q} \n\\\\\n&=\\frac{1}{Z(0)} \\sqrt{\\frac{2 m \\pi}{\\beta}} \\exp \\left(-\\frac{2 m \\pi^2}{\\beta} Q^2\\right) \\,.\n\\end{align}\n%\nIf we compute the topological susceptibility in this theory,\n%\n\\begin{align}\n\\chi_t= \\langle Q^2\\rangle = \\lim _{N \\rightarrow \\infty} \\lim _{\\beta \\rightarrow \\infty} \\frac{1}{\\beta} \\frac{\\sum_{|Q|<N} Q^2 p(Q)}{\\sum_{|Q|<N} p(Q)} \\,,"
+    mathematical_summary: The integer winding Q obeys abs(Q) < N, with β taken to infinity first in the printed expressions.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:30Z"
+    notes: For the normalized sum take integer N ≥ 1 so that the denominator contains Q = 0. This window has radius N−1.
+  - id: "Benabou:2025viy#LIMIT-02"
+    kind: validity_limit
+    title: Large-colour mass relation
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 452
+      line_end: 458
+      latex_label: "eq:WV_main"
+      snippet_sha256: d6e59bfb50e0430227625d85f8c76da474ac990fd298d22426c6260f44e4e1a1
+    latex_verbatim: "the order of limits claimed to be correct in Ref.~\\cite{Ai:2024cnp} would set the topological susceptibility to zero in pure Yang-Mills, just as it would in QCD (this is claimed to be the case in~\\cite{Ai:2024cnp}), which is clearly incorrect. In the limit of large $N_c$ (number of colors), it can be proved that at leading order, the mass squared of the $\\eta'$ meson is proportional to the pure Yang-Mills topological susceptibility through the Witten-Veneziano relation \\cite{Witten:1979vv,Veneziano:1979ec}\n\\begin{align}\nm_{\\eta^{\\prime}}^2\\approx\nm_\\eta^2+m_{\\eta^{\\prime}}^2-2 m_K^2=\\frac{4 N_f}{f_\\pi^2} \\chi_\\mathrm{YM} \\,,\n\\label{eq:WV_main}\n\\end{align} \nwith $m_K$ and $m_{\\eta}$ respectively the mass of the Kaon and $\\eta$ meson. The mass of the $\\eta'$ is measured to be $m_\\mathrm{\\eta'}\\, \\approx 957\\, \\mathrm{MeV}$, and thus $\\chi_\\mathrm{YM}\\neq 0$ \\footnote{A argument using current algebra for why a massive $\\eta'$ directly implies violation of $CP$ in QCD is given in  \\cite{Shifman:1979if}.}. The relation in \\eqref{eq:WV_main} has been confirmed by lattice calculations \\cite{DelDebbio:2004ns,Cichy:2015jra}. While this holds in the large $N_c$ limit, it reproduces remarkably well the measured value of  $m_{\\eta'}$, using the value of $\\chi_\\mathrm{YM}$ extracted from pure $SU(3)$ lattice computations, $\\chi_\\mathrm{YM}\\approx 190$ MeV \\cite{DelDebbio:2004ns}. Note that \\eqref{eq:WV_main} can be derived without needing to discuss the order of the limits in the partition function (and also independently of the chiral Lagrangian), as we summarize in Appendix.~\\ref{app:WV_derivation}."
+    mathematical_summary: The paper works to leading order at large N_c and distinguishes the η′ mass approximation from the combination including η and K.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:30Z"
+  - id: "Benabou:2025viy#LIMIT-03"
+    kind: validity_limit
+    title: Chiral expansion
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 466
+      line_end: 471
+      latex_label: null
+      snippet_sha256: 571f69eebfa23f1ef79181f0fbd0419737c36c7a0d1fa335acf713a82da5e5d7
+    latex_verbatim: |-
+      Recall that in the limit of massless quarks, QCD with $N_f$ flavors possesses the flavor symmetries $S U\left(N_f\right)_L \times S U\left(N_f\right)_R \times U(1)_V$. At low energies, the chiral symmetry is broken down to the diagonal subgroup $S U\left(N_f\right)_L \times S U\left(N_f\right)_R \rightarrow S U\left(N_f\right)_{\text {diag }}$ by the vacuum expectation value (VEV) of the quark condensate $\langle\bar{q} q\rangle \neq 0$. The leading order terms of the chiral Lagrangian consistent with these symmetries are
+
+      $$
+      \mathcal{L}_{\mathrm{M}}^{\mathrm{EFT}}=\frac{f_\pi^2}{4} \operatorname{Tr} \partial_\mu U \partial^\mu U^{\dagger}+\frac{f_\pi^2 B_0}{2} \operatorname{Tr}\left(M U+U^{\dagger} M^{\dagger}\right),
+      $$
+      with $U \in S U\left(N_f\right)$ the matrix of pseudo-Goldstone bosons of the chiral symmetry breaking, $f_\pi$ the pion decay constant, and $M=\operatorname{diag}\left(m_q\right)$ the mass matrix, with $m_q$ the quark masses, and $B_0$ a constant. Note that we may parametrize $U=\exp \left(i \pi^a \tau^a\right)$ with $\pi^a$ the $N_f^2-1$ Goldstone fields and $\tau^a$ the generators of $S U\left(N_f\right)$ normalized such that $\operatorname{Tr}\left[\tau^a \tau^b\right]=2 \delta^{a b}$. Consider the topological term in the QCD Lagrangian $ \mathcal{L} \supset-\frac{\bar{\theta}}{32 \pi^2} G \tilde{G}$.
+    mathematical_summary: The meson terms are leading order in the low-energy chiral expansion.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:30Z"
+  - id: "Benabou:2025viy#LIMIT-04"
+    kind: validity_limit
+    title: Small-angle dipole estimate
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 484
+      line_end: 484
+      latex_label: null
+      snippet_sha256: af545a5c994e441eba4b390c04623cb84e357d9d692382bdfb47caa4eec36145
+    latex_verbatim: "with $N=(p, n)^T$ the proton-neutron doublet under $\\mathrm{SU}(2)$ isospin and $P_L\\left(P_R\\right)$ left (right) handed projectors. This term clearly depends on $\\bar{\\theta}$ after the rotation of $M$; expanding at small $\\bar{\\theta}$ we obtain a term $\\mathcal{L} \\sim \\bar{\\theta} \\pi^{+} \\bar{p} n$ which at one loop gives the neutron EDM $d_n \\approx 3 \\times 10^{-16} \\bar{\\theta}\\, e \\cdot \\mathrm{~cm}$."
+    mathematical_summary: The charged-pion coupling is discussed for small θ̄ and the neutron dipole estimate at one loop.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:31Z"
+  - id: "Benabou:2025viy#LIMIT-05"
+    kind: validity_limit
+    title: Large-colour effective action
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 514
+      line_end: 514
+      latex_label: null
+      snippet_sha256: 3584336ffcafab3cfd5426a29b387a1218827266bf300ff1badf1d89a26df3cd
+    latex_verbatim: "Moreover, that this conclusion is incorrect can be seen via a more consistent (but still heuristic) construction of the low energy Lagrangian from QCD. In fact, requiring the correct transformation under a $U(1)$ axial rotation, the absence of color degrees of freedom (confinement) and demanding that the effective Lagrangian follows from QCD in the large-$N_c$ limit, at leading order in $1/N_c$, one gets~\\cite{DiVecchia:1980yfw}"
+    mathematical_summary: "The paper presents a heuristic effective construction at leading order in 1/N_c, citing DiVecchia:1980yfw."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:31Z"
+  - id: "Benabou:2025viy#LIMIT-06"
+    kind: validity_limit
+    title: Higher-dimensional example
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 676
+      line_end: 676
+      latex_label: null
+      snippet_sha256: 862484489a00fc5afa5f3a9bcabe0c210fea8e5ddae5c24eab7b25f47050c7f9
+    latex_verbatim: "Now, let us consider our 5D example, where we have non-abelian gauge theory in 5D that descends to QCD in 4D by compactification on an $S^1$ of size $R$. At high energies ($E \\gg R^{-1}$) spacetime looks locally like ${\\mathbb R}^{4,1}$, so that the vacuum of the theory is characterized by $\\pi_4(SU(N))$, which is trivial for $N \\geq 3$. Thus, there is no ambiguity in the UV in terms of the structure of the vacuum and also, as we have discussed, there is no theta term in the Lagrangian in 5D. On the other hand, the 5D theory does have a 5D CS term of the form $A \\wedge F \\wedge F$, and under dimensional reduction to 4D this can generate a theta term in the Lagrangian if there are non-trivial fluxes across the $S^1$.  In this case, the combination $\\theta + \\bar \\theta$ in the IR EFT in 4D is precisely given by the magnetic fluxes of the 5D theory through the $S^1$. This is in direct analogy to our example discussed above of the dimensional reduction of QED in 4D to QED in 2D. The 4D theory has a non-ambiguous vacuum, while the 2D theory has an ambiguity in defining the vacuum along with a theta term---the combination of the two is physical. Through the Aharonov-Bohm effect the combination of these two parameters in 1+1D is set by the magnetic flux through the spatial circle."
+    mathematical_summary: The paper considers a circle of size R, energies much larger than R⁻¹ and trivial π₄(SU(N)) for N ≥ 3.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:31Z"
+  - id: "Benabou:2025viy#LIMIT-07"
+    kind: validity_limit
+    title: Field range and separation
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 878
+      line_end: 879
+      latex_label: null
+      snippet_sha256: c17fd2bd287285635ab285d28ed137b278db5bf6455f68b147e7296edb964a60
+    latex_verbatim: |-
+      In the ground state, $-\frac{1}{2} e^2<E_0<\frac{1}{2} e^2$.
+      We are interested in the limit $\left|x_1-x_2\right| \ll L \rightarrow \infty$. Then
+    mathematical_summary: The stated ground-state field lies strictly between −e²/2 and e²/2. The separation is small relative to L as L tends to infinity.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:31Z"
+    notes: L893 also discusses the boundary values separately.
+  - id: "Benabou:2025viy#LIMIT-08"
+    kind: validity_limit
+    title: Cluster limit
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1064
+      line_end: 1064
+      latex_label: null
+      snippet_sha256: 2fb9512222793a12ba4b473d153e0d9729a1aa02427ef1e72511683f0eca746d
+    latex_verbatim: "What is more problematic is that  \\eqref{eq:vac_linear_combo} being the vacuum is inconsistent with locality, and in particular the cluster decomposition property, as we now show. We denote the eigenstates of the Hamiltonian as $\\ket{\\theta}$. They form an orthonormal basis and therefore $\\bra{\\theta}\\ket{\\theta^{\\prime}} = \\delta(\\theta-\\theta^{\\prime})$ and the identity decomposes as $\\mathds{1} = \\int_{\\theta}\\ket{\\theta}\\bra{\\theta}$. To preserve the locality of the theory, the cluster decomposition principle tells us that given two operators $A(x)$ and $B(y)$ invariant under $SU(3)$ gauge transformations, with $x$ and $y$ space-like separated and $|x-y|\\to\\infty$,"
+    mathematical_summary: A(x) and B(y) are SU(3) gauge invariant and their spacelike separation tends to infinity.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:34:31Z"
+  - id: "Benabou:2025viy#LIMIT-09"
+    kind: validity_limit
+    title: Volume-first prescription under test
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 400
+      line_end: 401
+      latex_label: null
+      snippet_sha256: d2d01f9f1566175d1e21a3be4413740f07ead8abd2e4aaef59aca9262b8af992
+    latex_verbatim: "In Ref. \\cite{Ai:2024cnp} (see also \\cite{Ai:2020ptm,Ai:2022htq}) it is claimed that $CP$ is conserved in QCD, and therefore the neutron EDM vanishes, due to a subtlety in the order of limits one takes when computing the expectation value of local operators. \nIn \\eqref{eq:PathIntegral}, we sum over topological sectors labeled by $\\nu$ and send $\\nu \\to \\infty$; implicitly we also take the limit of infinite volume, $V \\to \\infty$. The claim of Ref.~\\cite{Ai:2024cnp} is that the only mathematically sound procedure is to first take $V \\to \\infty$ when computing the action in a given sector $\\nu$ and then $\\nu \\to \\infty$. This would lead to a vanishing neutron EDM, as well as a vanishing topological susceptibility of QCD, independently of $\\bar{\\theta}$ \\footnote{In later work by the same authors Ref.~\\cite{Ai:2024vfa}, a similar argument is presented that does not rely on taking the limit of infinite-volume. There it is claimed that the theta-parameter of pure Yang--Mills theory on the 4D Euclidean torus does not have physical effects. This claim is incorrect for the same reasons we discuss. Note that in Appendix \\ref{app:1+1QED} we present a finite-volume construction where the theta-term clearly has physical effects, 1+1D QED on a circle. }. Recall that the topological susceptibility of QCD is given by"
+    mathematical_summary: In the order attributed to Ai et al. one holds ν fixed as V tends to infinity and subsequently completes the sector sum.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:36:08Z"
+  - id: "Benabou:2025viy#CLAIM-01"
+    kind: claim
+    title: Consequences attributed to the prescription
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 395
+      line_end: 401
+      latex_label: "app:there_is_strong_cp_prob"
+      snippet_sha256: 1a4a51a4320974c4ac1aec27d9db51b26ccb0de7e65b476d596a3303c8eae4de
+    latex_verbatim: "In this Section we respond to recent claims in the literature that there is no Strong $CP$   problem, \\textit{i.e} that the neutron EDM vanishes even if $\\bar{\\theta }\\neq 0$. We focus on the claim of Ref.~\\cite{Ai:2024cnp} that boundary conditions in the path integral set the neutron EDM to zero. \n\n\n\\subsection{Order of limits in QCD partition function}\n\\label{app:there_is_strong_cp_prob}\nIn Ref. \\cite{Ai:2024cnp} (see also \\cite{Ai:2020ptm,Ai:2022htq}) it is claimed that $CP$ is conserved in QCD, and therefore the neutron EDM vanishes, due to a subtlety in the order of limits one takes when computing the expectation value of local operators. \nIn \\eqref{eq:PathIntegral}, we sum over topological sectors labeled by $\\nu$ and send $\\nu \\to \\infty$; implicitly we also take the limit of infinite volume, $V \\to \\infty$. The claim of Ref.~\\cite{Ai:2024cnp} is that the only mathematically sound procedure is to first take $V \\to \\infty$ when computing the action in a given sector $\\nu$ and then $\\nu \\to \\infty$. This would lead to a vanishing neutron EDM, as well as a vanishing topological susceptibility of QCD, independently of $\\bar{\\theta}$ \\footnote{In later work by the same authors Ref.~\\cite{Ai:2024vfa}, a similar argument is presented that does not rely on taking the limit of infinite-volume. There it is claimed that the theta-parameter of pure Yang--Mills theory on the 4D Euclidean torus does not have physical effects. This claim is incorrect for the same reasons we discuss. Note that in Appendix \\ref{app:1+1QED} we present a finite-volume construction where the theta-term clearly has physical effects, 1+1D QED on a circle. }. Recall that the topological susceptibility of QCD is given by"
+    mathematical_summary: The authors attribute the predictions of vanishing neutron dipole moment and susceptibility for any θ̄ to the volume-first prescription.
+    assumptions: []
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-09"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:40:34Z"
+    notes: "Compare Ai:2024cnp#EQ-01 and Ai:2024cnp#EQ-02. Ai:2024cnp#CLAIM-03 distinguishes the global result from a local contribution. L401 also mentions the separate finite-torus argument. Compare Ai:2024vfa#CLAIM-10 and Ai:2024vfa#CLAIM-19."
+  - id: "Benabou:2025viy#LIMIT-10"
+    kind: validity_limit
+    title: Evaluation angle
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 401
+      line_end: 405
+      latex_label: null
+      snippet_sha256: dfddd31a77174bde67ed5396cb27d1ab0c9775234d8fd486128bfc8104907a3c
+    latex_verbatim: |-
+      In \eqref{eq:PathIntegral}, we sum over topological sectors labeled by $\nu$ and send $\nu \to \infty$; implicitly we also take the limit of infinite volume, $V \to \infty$. The claim of Ref.~\cite{Ai:2024cnp} is that the only mathematically sound procedure is to first take $V \to \infty$ when computing the action in a given sector $\nu$ and then $\nu \to \infty$. This would lead to a vanishing neutron EDM, as well as a vanishing topological susceptibility of QCD, independently of $\bar{\theta}$ \footnote{In later work by the same authors Ref.~\cite{Ai:2024vfa}, a similar argument is presented that does not rely on taking the limit of infinite-volume. There it is claimed that the theta-parameter of pure Yang--Mills theory on the 4D Euclidean torus does not have physical effects. This claim is incorrect for the same reasons we discuss. Note that in Appendix \ref{app:1+1QED} we present a finite-volume construction where the theta-term clearly has physical effects, 1+1D QED on a circle. }. Recall that the topological susceptibility of QCD is given by
+      \begin{align}
+      &\left.\chi_{\text {QCD }} \equiv \frac{\partial^2 E(\theta)}{\partial \theta^2}\right|_{\theta=0}=\int d^4 x\langle  q(x) q(0)\rangle\,,
+      \end{align}
+      with $E(\theta)$ the vacuum energy and $q(x)=\frac{g^2}{32 \pi^2} F \tilde{F}$ the topological charge density.
+    mathematical_summary: The vacuum energy derivative used for the QCD susceptibility is evaluated at θ = 0.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:36:09Z"
+  - id: "Benabou:2025viy#DEF-01"
+    kind: definition
+    title: Susceptibility used for the comparison
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 401
+      line_end: 405
+      latex_label: null
+      snippet_sha256: dfddd31a77174bde67ed5396cb27d1ab0c9775234d8fd486128bfc8104907a3c
+    latex_verbatim: |-
+      In \eqref{eq:PathIntegral}, we sum over topological sectors labeled by $\nu$ and send $\nu \to \infty$; implicitly we also take the limit of infinite volume, $V \to \infty$. The claim of Ref.~\cite{Ai:2024cnp} is that the only mathematically sound procedure is to first take $V \to \infty$ when computing the action in a given sector $\nu$ and then $\nu \to \infty$. This would lead to a vanishing neutron EDM, as well as a vanishing topological susceptibility of QCD, independently of $\bar{\theta}$ \footnote{In later work by the same authors Ref.~\cite{Ai:2024vfa}, a similar argument is presented that does not rely on taking the limit of infinite-volume. There it is claimed that the theta-parameter of pure Yang--Mills theory on the 4D Euclidean torus does not have physical effects. This claim is incorrect for the same reasons we discuss. Note that in Appendix \ref{app:1+1QED} we present a finite-volume construction where the theta-term clearly has physical effects, 1+1D QED on a circle. }. Recall that the topological susceptibility of QCD is given by
+      \begin{align}
+      &\left.\chi_{\text {QCD }} \equiv \frac{\partial^2 E(\theta)}{\partial \theta^2}\right|_{\theta=0}=\int d^4 x\langle  q(x) q(0)\rangle\,,
+      \end{align}
+      with $E(\theta)$ the vacuum energy and $q(x)=\frac{g^2}{32 \pi^2} F \tilde{F}$ the topological charge density.
+    mathematical_summary: χ_QCD is the curvature of the vacuum energy at θ = 0, identified with ∫d⁴x ⟨q(x)q(0)⟩ for q = g²F F̃/(32π²).
+    assumptions: []
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-10"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:36:09Z"
+    notes: "Compare Ai:2020ptm#DEF-03, Ai:2024cnp#DEF-02, Ai:2024cnp#DEF-03 and Ai:2024cnp#EQ-82."
+  - id: "Benabou:2025viy#EQ-01"
+    kind: equation
+    title: Total derivative on the ring
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 407
+      line_end: 411
+      latex_label: "eq:particleonring_main_text"
+      snippet_sha256: bac65c6949e102dd29b7f0aac55e0ed678524e8f6949ee6e78af4dbc357c287f
+    latex_verbatim: |-
+      Ref.~\cite{Albandea:2024fui} pointed out that this claim can be understood to be incorrect by analogy to a simpler setting, the quantum mechanical example of the particle on a ring (see also App.~\ref{app:1+1QED}). They consider a particle of mass $m$ moving on a circle of unit radius, with Lagrangian
+      \begin{align}
+      L = \frac{1}{2} m\dot \phi^2 + \frac{\theta}{2 \pi} \dot \phi \,,
+      \label{eq:particleonring_main_text}
+      \end{align}
+    mathematical_summary: The model has L = mφ̇²/2 + θφ̇/(2π). The total derivative supplies the analogue of the QCD angle.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:36:10Z"
+  - id: "Benabou:2025viy#DEF-02"
+    kind: definition
+    title: Integer winding
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 413
+      line_end: 420
+      latex_label: "eq:Qdef"
+      snippet_sha256: b043b54054d550b9bd5336557e26e85b6948d5856df89fbf20bd8d1adb00983c
+    latex_verbatim: "where $\\phi$ is the coordinate of the particle on the ring and there is a total derivative in analogy with the $\\theta$ term of QCD. In this system time plays the role of the volume for QCD and one could work in Euclidean time $\\tau=it$ with periodic boundary conditions $\\tau \\sim \\tau +\\beta$. We can define a topological charge\n%\n\\begin{align}\nQ=\\frac{1}{2 \\pi} \\int_0^\\beta \nd \\tau \\frac{d{\\phi}}{d\\tau}\n\\in \\mathbb{Z}\\,\n\\label{eq:Qdef}.\n\\end{align}"
+    mathematical_summary: The Euclidean charge Q integrates dφ/dτ over one period and divides by 2π.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:36:10Z"
+    notes: "For the endpoint lifts compare Ai:2024cnp#CLAIM-05 and RotorWinding.liftedDisplacements_eq for increasing endpoint times."
+  - id: "Benabou:2025viy#EQ-02"
+    kind: equation
+    title: Spectrum and trace
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 422
+      line_end: 426
+      latex_label: null
+      snippet_sha256: 8c9ee8497a1d5f04c200bc7b02e237e77e68d556ef992986e5e0da11357dadcb
+    latex_verbatim: |-
+      The partition function and energy levels of the system are
+      %
+      \begin{align}
+      Z(\theta)=\sum_{n \in \mathbb{Z}} e^{-\beta E_n}\,,\quad E_n = \frac{1}{2 m}\left(n-\frac{\theta}{2 \pi}\right)^2.
+      \end{align}
+    mathematical_summary: Eₙ = (n−θ/(2π))²/(2m) and Z(θ) = Σₙ exp(−βEₙ) for integer n.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:36:10Z"
+  - id: "Benabou:2025viy#EQ-03"
+    kind: equation
+    title: Sector expectation as printed
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 428
+      line_end: 434
+      latex_label: null
+      snippet_sha256: bf4501d60258cada8d38265b2136cb30efbdca9649f4668a47908e3c31e1361b
+    latex_verbatim: "The expectation value of an operator $\\mathcal{O}$ is given by\n%\n\\begin{align}\n\\langle\\mathcal{O}\\rangle=\\lim _{N \\rightarrow \\infty} \\lim _{\\beta \\rightarrow \\infty} \\sum_{|Q|<N}\\langle\\mathcal{O}\\rangle_Q p(Q) \\,,\n\\end{align}\n%\nwhere $\\langle\\mathcal{O}\\rangle_Q$ indicates the expectation value fixing the topological sector $Q$, and "
+    mathematical_summary: "For an operator O, L431 writes the limit as N→∞ of the β→∞ limit of Σ_{abs(Q)<N} ⟨O⟩_Q p(Q)."
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-01"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:36:11Z"
+    notes: "Unlike L445 this line has no cutoff normalization. With L439, the retained probability at fixed N tends to zero, even for O = 1. For a conditional expectation at L431 use \\(\\frac{\\sum_{|Q|<N}\\langle\\mathcal O\\rangle_Q p(Q)}{\\sum_{|Q|<N}p(Q)}\\) before the two limits."
+  - id: "Benabou:2025viy#DEF-03"
+    kind: definition
+    title: Fourier weights at zero angle
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 434
+      line_end: 440
+      latex_label: null
+      snippet_sha256: d4d94c780aa63ff1c1b6a6a179b4dec654705406f66ebc750d7d481bc1e21428
+    latex_verbatim: "where $\\langle\\mathcal{O}\\rangle_Q$ indicates the expectation value fixing the topological sector $Q$, and \nwhere the topological charge density is \n\\begin{align}\np(Q) & =\\frac{1}{2 \\pi Z(0)} \\int_{-\\pi}^\\pi d \\theta Z(\\theta) e^{-i \\theta Q} \n\\\\\n&=\\frac{1}{Z(0)} \\sqrt{\\frac{2 m \\pi}{\\beta}} \\exp \\left(-\\frac{2 m \\pi^2}{\\beta} Q^2\\right) \\,.\n\\end{align}"
+    mathematical_summary: "p(Q) is the Fourier coefficient of Z on [−π,π] divided by Z(0), equal to √(2mπ/β) exp(−2mπ²Q²/β)/Z(0)."
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:36:11Z"
+    notes: "Compare Ai:2025quf#EQ-02. T001_16, RotorPoisson.poisson, relates Gaussian sums at positive scale. The phase convention here uses t = θ/(2π), s = 0 and scale 2πm/β."
+  - id: "Benabou:2025viy#EQ-04"
+    kind: equation
+    title: Normalized second moment
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 442
+      line_end: 447
+      latex_label: "eq:sum_topo"
+      snippet_sha256: a65c71725990a7043f0835f35c82f92b1c79e87df57cec77ffda0b4ef79a3cb1
+    latex_verbatim: |-
+      If we compute the topological susceptibility in this theory,
+      %
+      \begin{align}
+      \chi_t= \langle Q^2\rangle = \lim _{N \rightarrow \infty} \lim _{\beta \rightarrow \infty} \frac{1}{\beta} \frac{\sum_{|Q|<N} Q^2 p(Q)}{\sum_{|Q|<N} p(Q)} \,,
+      \label{eq:sum_topo}
+      \end{align}
+    mathematical_summary: L445 writes χ_t = ⟨Q²⟩ and then takes the two limits of Σ Q²p(Q)/(β Σ p(Q)) over the strict window.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-01"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:36:12Z"
+    notes: "For the charge of L416–418 the normalization in the ratio corresponds to \\(\\langle Q^2\\rangle_{|Q|<N}/\\beta\\) at finite N and β. Compare Ai:2024cnp#EQ-82."
+  - id: "Benabou:2025viy#CLAIM-02"
+    kind: claim
+    title: Time limit first
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 449
+      line_end: 449
+      latex_label: null
+      snippet_sha256: 01b0bec1b464875472a3856289be11111233a82bfc58de9cd9cc9c3669cbbb0c
+    latex_verbatim: "taking first the limit $\\beta \\to \\infty$, we obtain $\\chi_t=0$. On the other hand there is no issue with computing the topological charge at finite $\\beta$; the sum over $Q$ in \\eqref{eq:sum_topo} is perfectly well-defined for any value of $\\beta$, and taking first the limit $N\\to \\infty$ we get $\\chi_t=1/(4\\pi^2\\, m)$, which is the correct result that may be computed directly from the two-point function of $Q$, using~\\eqref{eq:Qdef}, without any ambiguous order of limits~\\cite{Albandea:2024fui}."
+    mathematical_summary: The authors obtain χ_t = 0 when β tends to infinity before the cutoff is removed.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-01"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:36:12Z"
+    notes: "The normalized ratio is bounded by (N−1)²/β. For Ai:2024cnp#CLAIM-03, LocalGlobal.order_of_limits in T001_57 treats the global connected rotor susceptibility, specializing here to zero offset and twist on the nonempty symmetric window."
+  - id: "Benabou:2025viy#CLAIM-03"
+    kind: claim
+    title: Existence of the finite-time sum
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 449
+      line_end: 449
+      latex_label: null
+      snippet_sha256: 01b0bec1b464875472a3856289be11111233a82bfc58de9cd9cc9c3669cbbb0c
+    latex_verbatim: "taking first the limit $\\beta \\to \\infty$, we obtain $\\chi_t=0$. On the other hand there is no issue with computing the topological charge at finite $\\beta$; the sum over $Q$ in \\eqref{eq:sum_topo} is perfectly well-defined for any value of $\\beta$, and taking first the limit $N\\to \\infty$ we get $\\chi_t=1/(4\\pi^2\\, m)$, which is the correct result that may be computed directly from the two-point function of $Q$, using~\\eqref{eq:Qdef}, without any ambiguous order of limits~\\cite{Albandea:2024fui}."
+    mathematical_summary: The authors assert that the winding sum is well defined at finite positive β.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:36:13Z"
+    notes: "T001_139.windingWeight_summable gives absolute moments for m, β > 0 and T001_139.winding_partition_pos gives a positive denominator."
+  - id: "Benabou:2025viy#CLAIM-04"
+    kind: claim
+    title: Sum first
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 449
+      line_end: 449
+      latex_label: null
+      snippet_sha256: 01b0bec1b464875472a3856289be11111233a82bfc58de9cd9cc9c3669cbbb0c
+    latex_verbatim: "taking first the limit $\\beta \\to \\infty$, we obtain $\\chi_t=0$. On the other hand there is no issue with computing the topological charge at finite $\\beta$; the sum over $Q$ in \\eqref{eq:sum_topo} is perfectly well-defined for any value of $\\beta$, and taking first the limit $N\\to \\infty$ we get $\\chi_t=1/(4\\pi^2\\, m)$, which is the correct result that may be computed directly from the two-point function of $Q$, using~\\eqref{eq:Qdef}, without any ambiguous order of limits~\\cite{Albandea:2024fui}."
+    mathematical_summary: "With all Q included before β tends to infinity, the paper gives χ_t = 1/(4π²m) and cites the two-point check of Albandea:2024fui."
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:36:14Z"
+    notes: "T001_139.thermalVariance_tendsto gives precisely the unrestricted normalized second-moment limit for positive m. Ai:2025quf#EQ-01 and Ai:2025quf#EQ-02 concern a fixed displacement."
+  - id: "Benabou:2025viy#CLAIM-05"
+    kind: claim
+    title: Extension asserted for Yang–Mills
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 451
+      line_end: 452
+      latex_label: null
+      snippet_sha256: 698315d2537f3168cafcde5462f54f41af1f94dd1b0afbe527431bda19294996
+    latex_verbatim: "As in the example above, \nthe order of limits claimed to be correct in Ref.~\\cite{Ai:2024cnp} would set the topological susceptibility to zero in pure Yang-Mills, just as it would in QCD (this is claimed to be the case in~\\cite{Ai:2024cnp}), which is clearly incorrect. In the limit of large $N_c$ (number of colors), it can be proved that at leading order, the mass squared of the $\\eta'$ meson is proportional to the pure Yang-Mills topological susceptibility through the Witten-Veneziano relation \\cite{Witten:1979vv,Veneziano:1979ec}"
+    mathematical_summary: The authors say the volume-first rule would make the pure Yang–Mills susceptibility vanish as well as that of QCD.
+    assumptions: []
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-09"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:36:14Z"
+    notes: "This is their extrapolation from the ring. Ai:2020ptm#LIMIT-05 and Ai:2024cnp#CLAIM-133 distinguish local fluctuations from the global observable."
+  - id: "Benabou:2025viy#EQ-05"
+    kind: equation
+    title: Mass combination and susceptibility
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 452
+      line_end: 457
+      latex_label: "eq:WV_main"
+      snippet_sha256: 193521a030a66417b40aac6fc1516ad7e6dc83d677ce628281e68b2d91c5704d
+    latex_verbatim: "the order of limits claimed to be correct in Ref.~\\cite{Ai:2024cnp} would set the topological susceptibility to zero in pure Yang-Mills, just as it would in QCD (this is claimed to be the case in~\\cite{Ai:2024cnp}), which is clearly incorrect. In the limit of large $N_c$ (number of colors), it can be proved that at leading order, the mass squared of the $\\eta'$ meson is proportional to the pure Yang-Mills topological susceptibility through the Witten-Veneziano relation \\cite{Witten:1979vv,Veneziano:1979ec}\n\\begin{align}\nm_{\\eta^{\\prime}}^2\\approx\nm_\\eta^2+m_{\\eta^{\\prime}}^2-2 m_K^2=\\frac{4 N_f}{f_\\pi^2} \\chi_\\mathrm{YM} \\,,\n\\label{eq:WV_main}\n\\end{align} "
+    mathematical_summary: "Following Witten:1979vv and Veneziano:1979ec the paper writes m²_η′ ≈ m²_η + m²_η′ − 2m²_K = 4N_f χ_YM/f_π²."
+    assumptions: []
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:36:15Z"
+    notes: "Compare Ai:2020ptm#CLAIM-04 and Ai:2025quf#EQ-12. For f > 0, T001_110.singlet_to_frozen compares curvatures in a three-flavour model. Matching to the gauge susceptibility is additional physical input."
+  - id: "Benabou:2025viy#ASSUMP-21"
+    kind: assumption
+    title: Mass and lattice inputs
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 458
+      line_end: 458
+      latex_label: null
+      snippet_sha256: 243a2877ead0926b5a70e7138924d8d6924d3e1449b01e44910e1aefcd8f8e2d
+    latex_verbatim: "with $m_K$ and $m_{\\eta}$ respectively the mass of the Kaon and $\\eta$ meson. The mass of the $\\eta'$ is measured to be $m_\\mathrm{\\eta'}\\, \\approx 957\\, \\mathrm{MeV}$, and thus $\\chi_\\mathrm{YM}\\neq 0$ \\footnote{A argument using current algebra for why a massive $\\eta'$ directly implies violation of $CP$ in QCD is given in  \\cite{Shifman:1979if}.}. The relation in \\eqref{eq:WV_main} has been confirmed by lattice calculations \\cite{DelDebbio:2004ns,Cichy:2015jra}. While this holds in the large $N_c$ limit, it reproduces remarkably well the measured value of  $m_{\\eta'}$, using the value of $\\chi_\\mathrm{YM}$ extracted from pure $SU(3)$ lattice computations, $\\chi_\\mathrm{YM}\\approx 190$ MeV \\cite{DelDebbio:2004ns}. Note that \\eqref{eq:WV_main} can be derived without needing to discuss the order of the limits in the partition function (and also independently of the chiral Lagrangian), as we summarize in Appendix.~\\ref{app:WV_derivation}."
+    mathematical_summary: "The paper quotes m_η′ ≈ 957 MeV, cites DelDebbio:2004ns and Cichy:2015jra for lattice support and prints χ_YM ≈ 190 MeV for pure SU(3)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:36:15Z"
+    notes: "With L455 the susceptibility has mass dimension four. The dimension-one scale at L458 would read \\(\\chi_{\\rm YM}^{1/4}\\approx190\\,{\\rm MeV}\\)."
+  - id: "Benabou:2025viy#CLAIM-06"
+    kind: claim
+    title: Inference from the η′ mass
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 458
+      line_end: 458
+      latex_label: null
+      snippet_sha256: 243a2877ead0926b5a70e7138924d8d6924d3e1449b01e44910e1aefcd8f8e2d
+    latex_verbatim: "with $m_K$ and $m_{\\eta}$ respectively the mass of the Kaon and $\\eta$ meson. The mass of the $\\eta'$ is measured to be $m_\\mathrm{\\eta'}\\, \\approx 957\\, \\mathrm{MeV}$, and thus $\\chi_\\mathrm{YM}\\neq 0$ \\footnote{A argument using current algebra for why a massive $\\eta'$ directly implies violation of $CP$ in QCD is given in  \\cite{Shifman:1979if}.}. The relation in \\eqref{eq:WV_main} has been confirmed by lattice calculations \\cite{DelDebbio:2004ns,Cichy:2015jra}. While this holds in the large $N_c$ limit, it reproduces remarkably well the measured value of  $m_{\\eta'}$, using the value of $\\chi_\\mathrm{YM}$ extracted from pure $SU(3)$ lattice computations, $\\chi_\\mathrm{YM}\\approx 190$ MeV \\cite{DelDebbio:2004ns}. Note that \\eqref{eq:WV_main} can be derived without needing to discuss the order of the limits in the partition function (and also independently of the chiral Lagrangian), as we summarize in Appendix.~\\ref{app:WV_derivation}."
+    mathematical_summary: Using the approximate mass relation, the authors infer a nonzero pure-gauge susceptibility. They say the relation can be derived independently of the partition-function limit order and the chiral Lagrangian.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-21"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:36:16Z"
+    notes: "The full combination in L455 also involves η and K. Ai:2020ptm#CLAIM-04 invokes a finite-subvolume pure-gauge quantity even with zero global susceptibility. The appendix supplies the separate large-colour argument."
+  - id: "Benabou:2025viy#CLAIM-07"
+    kind: claim
+    title: Chiral theory as an independent test
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 464
+      line_end: 464
+      latex_label: null
+      snippet_sha256: b020476beff01af5c375753ece143162af61466c18bfc3df59b173c0dd5c06a0
+    latex_verbatim: "That $\\bar{\\theta}$ has physical effects, \\textit{e.g.}, on the neutron EDM or the vacuum energy of QCD, is well established in $\\chi$-PT \\cite{Srednicki:2007qs,Baluni:1978rf,Crewther:1979pi}. The claim of Ref. \\cite{Ai:2024cnp} would imply that this textbook result is incorrect, despite $\\chi-\\mathrm{PT}$, being an effective theory of pseudoscalar mesons, knowing nothing of the topological sectors of QCD other than through Wilson coefficients. Below, we summarize the standard derivation of this result, and then point out the inconsistency in  Ref.~\\cite{Ai:2024cnp}, which argues that the chiral Lagrangian is independent of $\\bar{\\theta}$."
+    mathematical_summary: "The authors cite Srednicki:2007qs, Baluni:1978rf and Crewther:1979pi for θ̄ dependence of physical quantities and say the meson theory learns about the microscopic sectors through Wilson coefficients."
+    assumptions: []
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:37:30Z"
+    notes: "Compare Ai:2022htq#ASSUMP-07 and Ai:2022htq#CLAIM-07."
+  - id: "Benabou:2025viy#EQ-06"
+    kind: equation
+    title: Leading meson terms
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 466
+      line_end: 471
+      latex_label: null
+      snippet_sha256: 571f69eebfa23f1ef79181f0fbd0419737c36c7a0d1fa335acf713a82da5e5d7
+    latex_verbatim: |-
+      Recall that in the limit of massless quarks, QCD with $N_f$ flavors possesses the flavor symmetries $S U\left(N_f\right)_L \times S U\left(N_f\right)_R \times U(1)_V$. At low energies, the chiral symmetry is broken down to the diagonal subgroup $S U\left(N_f\right)_L \times S U\left(N_f\right)_R \rightarrow S U\left(N_f\right)_{\text {diag }}$ by the vacuum expectation value (VEV) of the quark condensate $\langle\bar{q} q\rangle \neq 0$. The leading order terms of the chiral Lagrangian consistent with these symmetries are
+
+      $$
+      \mathcal{L}_{\mathrm{M}}^{\mathrm{EFT}}=\frac{f_\pi^2}{4} \operatorname{Tr} \partial_\mu U \partial^\mu U^{\dagger}+\frac{f_\pi^2 B_0}{2} \operatorname{Tr}\left(M U+U^{\dagger} M^{\dagger}\right),
+      $$
+      with $U \in S U\left(N_f\right)$ the matrix of pseudo-Goldstone bosons of the chiral symmetry breaking, $f_\pi$ the pion decay constant, and $M=\operatorname{diag}\left(m_q\right)$ the mass matrix, with $m_q$ the quark masses, and $B_0$ a constant. Note that we may parametrize $U=\exp \left(i \pi^a \tau^a\right)$ with $\pi^a$ the $N_f^2-1$ Goldstone fields and $\tau^a$ the generators of $S U\left(N_f\right)$ normalized such that $\operatorname{Tr}\left[\tau^a \tau^b\right]=2 \delta^{a b}$. Consider the topological term in the QCD Lagrangian $ \mathcal{L} \supset-\frac{\bar{\theta}}{32 \pi^2} G \tilde{G}$.
+    mathematical_summary: For U in SU(N_f) and diagonal M the kinetic trace has coefficient f_π²/4 and the trace of MU + U†M† has coefficient f_π²B₀/2. The generators have trace pairing 2δᵃᵇ.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-02"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:37:30Z"
+    notes: "Compare the two traces in Ai:2024cnp#EQ-60."
+  - id: "Benabou:2025viy#EQ-07"
+    kind: equation
+    title: Two-flavour rotation
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 471
+      line_end: 472
+      latex_label: null
+      snippet_sha256: e20a7dc80e9e8a8cdedd6e91dc7b25d626e626587002c5cf05bc28a977f2fe21
+    latex_verbatim: |-
+      with $U \in S U\left(N_f\right)$ the matrix of pseudo-Goldstone bosons of the chiral symmetry breaking, $f_\pi$ the pion decay constant, and $M=\operatorname{diag}\left(m_q\right)$ the mass matrix, with $m_q$ the quark masses, and $B_0$ a constant. Note that we may parametrize $U=\exp \left(i \pi^a \tau^a\right)$ with $\pi^a$ the $N_f^2-1$ Goldstone fields and $\tau^a$ the generators of $S U\left(N_f\right)$ normalized such that $\operatorname{Tr}\left[\tau^a \tau^b\right]=2 \delta^{a b}$. Consider the topological term in the QCD Lagrangian $ \mathcal{L} \supset-\frac{\bar{\theta}}{32 \pi^2} G \tilde{G}$.
+      The chiral anomaly ensures that this term is removed after performing a chiral rotation of the quark fields $q \rightarrow e^{i \gamma_5 \bar{\theta} / 4} q$, corresponding to a rotation of the mass matrix $M \rightarrow e^{i \bar{\theta} / 2} M$. Restricting to the two lightest quarks $u, d$ for simplicity, a quick computation shows that $U$ acquires a VEV of the form $\langle U\rangle=\operatorname{diag}\left(e^{i \phi}, e^{-i \phi}\right)$ with
+    mathematical_summary: The authors remove the topological term by q ↦ exp(iγ₅θ̄/4)q and put the phase exp(iθ̄/2) in M.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-02"
+      - "Benabou:2025viy#ASSUMP-03"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:37:30Z"
+    notes: "Compare Ai:2025quf#ASSUMP-01. The paper switches from the quark fields q here to an auxiliary density q(x) at L519."
+  - id: "Benabou:2025viy#EQ-08"
+    kind: equation
+    title: Vacuum alignment angle
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 472
+      line_end: 475
+      latex_label: null
+      snippet_sha256: fcf029f725eb0c75e779635f6ef58823dcabef6adfb3e4fd3e82497b12323045
+    latex_verbatim: |-
+      The chiral anomaly ensures that this term is removed after performing a chiral rotation of the quark fields $q \rightarrow e^{i \gamma_5 \bar{\theta} / 4} q$, corresponding to a rotation of the mass matrix $M \rightarrow e^{i \bar{\theta} / 2} M$. Restricting to the two lightest quarks $u, d$ for simplicity, a quick computation shows that $U$ acquires a VEV of the form $\langle U\rangle=\operatorname{diag}\left(e^{i \phi}, e^{-i \phi}\right)$ with
+      $$
+      \tan \phi=\frac{m_d-m_u}{m_d+m_u} \tan \frac{\bar{\theta}}{2} \,.
+      $$
+    mathematical_summary: For the diagonal vacuum the paper gives tan φ = ((m_d−m_u)/(m_d+m_u)) tan(θ̄/2).
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-03"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:37:30Z"
+    notes: "This tangent form needs nonzero denominators and does not choose the energy branch. For positive masses the maximizing angle is the argument of (m_u+m_d) cos(θ̄/2) + i(m_d−m_u) sin(θ̄/2) when nonzero. At equal masses and θ̄ = π this leading mass term is flat. Compare Ai:2025quf#EQ-06 and T001_116.fixedSum_stationary_iff."
+  - id: "Benabou:2025viy#EQ-09"
+    kind: equation
+    title: Vacuum energy on the selected branch
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 476
+      line_end: 479
+      latex_label: null
+      snippet_sha256: a587076a4f8df887a62d8659bb0cb305e9bba354f3d29760599dde21fad6403f
+    latex_verbatim: |-
+      The vacuum energy then depends on $\bar{\theta}$ as
+      $$
+      E(\bar{\theta})=-f_\pi^2 m_\pi^2 \sqrt{1-4 \frac{m_u m_d}{\left(m_u+m_d\right)^2} \sin ^2 \frac{\bar{\theta}}{2}} \,.
+      $$
+    mathematical_summary: The reported energy is −f_π²m_π² √(1 − 4m_um_d sin²(θ̄/2)/(m_u+m_d)²).
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-03"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:40:34Z"
+    notes: "T001_116.fixedSum_polar, fixedSum_le_radius and fixedSum_radius_attained give the mass-term envelope with a = m_u, b = m_d and t = θ̄. For positive f, B, masses and vacuum radius R, T001_198.vacuumCHPT_exact gives the lower bound −f²BR and the aligned components. Ai:2025quf#EQ-03 also has a determinant term."
+  - id: "Benabou:2025viy#EQ-10"
+    kind: equation
+    title: Nucleon operator
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 480
+      line_end: 484
+      latex_label: null
+      snippet_sha256: 439b5926ad960b070f98307265b4ba0754938b1a4c940a74f7aa1ca5ed34b768
+    latex_verbatim: "The chiral Lagrangian contains terms of the form\n\\begin{align}\n\\mathcal{L} \\supset-c_3 \\operatorname{tr}\\left[M U+M^{\\dagger} U^{\\dagger}\\right] \\bar{N}\\left(U^{\\dagger} P_L+U P_R\\right) N \\,, \n\\end{align}\nwith $N=(p, n)^T$ the proton-neutron doublet under $\\mathrm{SU}(2)$ isospin and $P_L\\left(P_R\\right)$ left (right) handed projectors. This term clearly depends on $\\bar{\\theta}$ after the rotation of $M$; expanding at small $\\bar{\\theta}$ we obtain a term $\\mathcal{L} \\sim \\bar{\\theta} \\pi^{+} \\bar{p} n$ which at one loop gives the neutron EDM $d_n \\approx 3 \\times 10^{-16} \\bar{\\theta}\\, e \\cdot \\mathrm{~cm}$."
+    mathematical_summary: The paper writes −c₃ tr(MU + M†U†) multiplying the nucleon bilinear with matrix U†P_L + UP_R in the proton-neutron doublet.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-03"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:40:34Z"
+    notes: "Compare Ai:2025quf#CLAIM-02. Ai:2025quf#EQ-08 instead has U P_L + U† P_R. For that ordering with U = u² and two-sided unitary u, NucleonSpurion.c3_offDiag_zero in T001_35 gives vanishing off-diagonal scalar and pseudoscalar entries after redefinition. L482 exchanges U and U†, so the same substitution cannot be inferred from that comparison."
+  - id: "Benabou:2025viy#CLAIM-08"
+    kind: claim
+    title: Charged-pion inference
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 484
+      line_end: 484
+      latex_label: null
+      snippet_sha256: af545a5c994e441eba4b390c04623cb84e357d9d692382bdfb47caa4eec36145
+    latex_verbatim: "with $N=(p, n)^T$ the proton-neutron doublet under $\\mathrm{SU}(2)$ isospin and $P_L\\left(P_R\\right)$ left (right) handed projectors. This term clearly depends on $\\bar{\\theta}$ after the rotation of $M$; expanding at small $\\bar{\\theta}$ we obtain a term $\\mathcal{L} \\sim \\bar{\\theta} \\pi^{+} \\bar{p} n$ which at one loop gives the neutron EDM $d_n \\approx 3 \\times 10^{-16} \\bar{\\theta}\\, e \\cdot \\mathrm{~cm}$."
+    mathematical_summary: Expanding the rotated term at small angle, the authors report an interaction proportional to θ̄ π⁺ p̄ n.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-03"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-04"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:37:32Z"
+    notes: "Ai:2025quf#CLAIM-01 discusses the coupling after the field redefinition and Ai:2025quf#CLAIM-02 addresses the c₃ assignment specifically."
+  - id: "Benabou:2025viy#CLAIM-09"
+    kind: claim
+    title: Neutron dipole estimate
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 484
+      line_end: 484
+      latex_label: null
+      snippet_sha256: af545a5c994e441eba4b390c04623cb84e357d9d692382bdfb47caa4eec36145
+    latex_verbatim: "with $N=(p, n)^T$ the proton-neutron doublet under $\\mathrm{SU}(2)$ isospin and $P_L\\left(P_R\\right)$ left (right) handed projectors. This term clearly depends on $\\bar{\\theta}$ after the rotation of $M$; expanding at small $\\bar{\\theta}$ we obtain a term $\\mathcal{L} \\sim \\bar{\\theta} \\pi^{+} \\bar{p} n$ which at one loop gives the neutron EDM $d_n \\approx 3 \\times 10^{-16} \\bar{\\theta}\\, e \\cdot \\mathrm{~cm}$."
+    mathematical_summary: The authors attribute d_n ≈ 3 × 10⁻¹⁶ θ̄ e cm to a one-loop contribution.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-03"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-04"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:37:32Z"
+    notes: "Compare Ai:2022htq#CLAIM-07 and Ai:2020ptm#CLAIM-05. The algebra of the nucleon redefinition alone gives no loop estimate."
+  - id: "Benabou:2025viy#DEF-04"
+    kind: definition
+    title: Three-flavour field
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 487
+      line_end: 493
+      latex_label: null
+      snippet_sha256: c240ac3d20596958299487a695d0d72799d7e0ce93dda39aef68a3ffdfef1f64
+    latex_verbatim: |-
+      Let us consider $N_f=3$. At the \textit{classical} level, the massless QCD Lagrangian has a $U(3)_L\times U(3)_R$ chiral symmetry and there are nine Goldstone bosons associated with the spontaneous symmetry breaking to the diagonal subgroup $U(3)_V$. These Goldstone bosons can be parametrized by the $3\times 3$ unitary matrix
+      %
+      \begin{equation}
+       U = U_0 \exp\left[\frac{i}{f_\pi}\left( \frac{\eta_1}{\sqrt{3}}I_3 + \frac{\lambda_i}{\sqrt{2}}\phi_i\right)\right]\,,
+      \end{equation}
+      %
+      where $\lambda_i$ are the Gell-Mann matrices and the $U(1)\times SU(3)$ content of the broken $U(3)_A$ is explicit. Under the chiral group, $U$ transforms as $g_R\, U\, g_L^{\dagger}$, with $g_{R,L} \in U(3)_{R,L}$. The quark mass matrix $M$ explicitly breaks $U(3)_A$.
+    mathematical_summary: "U = U₀ exp[i(η₁ I₃/√3 + λᵢφᵢ/√2)/f_π] transforms as g_R U g_L†. M explicitly breaks the axial symmetry."
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:37:32Z"
+  - id: "Benabou:2025viy#EQ-11"
+    kind: equation
+    title: Determinant interaction
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 495
+      line_end: 499
+      latex_label: "eq:U1A_effective_term"
+      snippet_sha256: 100614d0c5519ef1eb463ed78a124f8b5a1ae592df91b61857a477d0c77a7b6d
+    latex_verbatim: |-
+      However, the $U(1)_A$ part of the chiral symmetry group is anomalous in QCD. A naive approach to account for the chiral symmetry breaking effect induced by the anomaly in the eﬀective low-energy theory, would be through the term
+      %
+      \begin{equation}
+      |\lambda| \mathrm{e}^{-\mathrm{i} \xi} f_\pi^4 \operatorname{det} U + \mathrm{h.c} \,.
+      \label{eq:U1A_effective_term}
+    mathematical_summary: The paper considers the anomaly term abs(λ) exp(−iξ) f_π⁴ det U plus its Hermitian conjugate.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:37:32Z"
+    notes: "Compare Ai:2024cnp#EQ-60, Ai:2025quf#EQ-04 and Ai:2020ptm#EQ-29. T001_198.chiralPotential_stationary_iff concerns variation of the two-flavour potential with f ≠ 0."
+  - id: "Benabou:2025viy#CLAIM-10"
+    kind: claim
+    title: Phase selected in the account of Ai et al.
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 511
+      line_end: 511
+      latex_label: null
+      snippet_sha256: 27ba15e42cf1122fcead69a35ae1f4df0f9ae7583e27970d113ede8f2a386e7b
+    latex_verbatim: "Ref.~\\cite{Ai:2024cnp} claims that setting $\\xi = - \\mathrm{arg}\\,\\mathrm{det}M $ is consistent with these transformations and is in fact the only option for $\\xi$ that respects their conclusion about the order of limits in the partition function, leaving the chiral Lagrangian independent of $\\theta$. In fact, a chiral rotation on $U$ that would make $M$ real, would remove every phase from the Lagrangian. "
+    mathematical_summary: The authors report that ξ = −arg det M obeys the spurion transformations and is the unique choice compatible with the conclusion that Ai et al. draw from their limit prescription.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-04"
+      - "Benabou:2025viy#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:42:05Z"
+    notes: "This argument of det M requires det M ≠ 0. Ai:2024cnp#EQ-68 lists two covariant choices. Ai:2024cnp#EQ-69 and Ai:2022htq#CLAIM-06 address matching. For N_f ≠ 0, SpurionPhases.spurionCovariant_iff in T001_34 gives the real lifts −α + h(θ+α) with arbitrary h. PhaseLifts.expCovariant_iff_exists in T001_44 treats the exponential condition."
+  - id: "Benabou:2025viy#CLAIM-11"
+    kind: claim
+    title: Rotation with the mass-phase choice
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 511
+      line_end: 511
+      latex_label: null
+      snippet_sha256: 27ba15e42cf1122fcead69a35ae1f4df0f9ae7583e27970d113ede8f2a386e7b
+    latex_verbatim: "Ref.~\\cite{Ai:2024cnp} claims that setting $\\xi = - \\mathrm{arg}\\,\\mathrm{det}M $ is consistent with these transformations and is in fact the only option for $\\xi$ that respects their conclusion about the order of limits in the partition function, leaving the chiral Lagrangian independent of $\\theta$. In fact, a chiral rotation on $U$ that would make $M$ real, would remove every phase from the Lagrangian. "
+    mathematical_summary: The paper says that making M real by a chiral field rotation then removes the phases from the Lagrangian.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-04"
+      - "Benabou:2025viy#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:37:33Z"
+    notes: "Compare Ai:2024cnp#CLAIM-101 and Ai:2025quf#EQ-05. T001_34, SpurionPhases.options_at_real_mass and options_at_rotated_mass, gives the two phase assignments in each basis."
+  - id: "Benabou:2025viy#CLAIM-12"
+    kind: claim
+    title: Extra invariance of the proposed effective term
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 512
+      line_end: 512
+      latex_label: null
+      snippet_sha256: 3b3f2eb110a99b70c495862da1a44d8bf1ef32bca49490554e8c2a6fbc554a94
+    latex_verbatim: "However, this choice for $\\xi$ is not consistent with QCD as it implies that the EFT is invariant under the simultaneous rotations of $M$ and $U$ alone  (given in \\eqref{eq:U1A}) without any shift in $\\theta$, whereas this is not a symmetry of QCD."
+    mathematical_summary: The authors argue that the mass-phase choice permits the simultaneous M and U rotations even at fixed θ.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-04"
+      - "Benabou:2025viy#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:37:33Z"
+    notes: "Compare Ai:2024cnp#EQ-64, Ai:2024cnp#EQ-65 and Ai:2024cnp#EQ-67. SpurionPhases.det_term_invariant verifies the algebra when ξ shifts by 2N_f β."
+  - id: "Benabou:2025viy#ASSUMP-22"
+    kind: assumption
+    title: Microscopic symmetry criterion
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 512
+      line_end: 512
+      latex_label: null
+      snippet_sha256: 3b3f2eb110a99b70c495862da1a44d8bf1ef32bca49490554e8c2a6fbc554a94
+    latex_verbatim: "However, this choice for $\\xi$ is not consistent with QCD as it implies that the EFT is invariant under the simultaneous rotations of $M$ and $U$ alone  (given in \\eqref{eq:U1A}) without any shift in $\\theta$, whereas this is not a symmetry of QCD."
+    mathematical_summary: The paper takes a simultaneous axial rotation without the compensating shift of θ to be absent as a symmetry of QCD.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:37:33Z"
+  - id: "Benabou:2025viy#CLAIM-13"
+    kind: claim
+    title: Objection to the phase assignment
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 512
+      line_end: 512
+      latex_label: null
+      snippet_sha256: 3b3f2eb110a99b70c495862da1a44d8bf1ef32bca49490554e8c2a6fbc554a94
+    latex_verbatim: "However, this choice for $\\xi$ is not consistent with QCD as it implies that the EFT is invariant under the simultaneous rotations of $M$ and $U$ alone  (given in \\eqref{eq:U1A}) without any shift in $\\theta$, whereas this is not a symmetry of QCD."
+    mathematical_summary: On this symmetry comparison the authors reject the mass-phase choice as inconsistent with QCD.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-05"
+      - "Benabou:2025viy#ASSUMP-22"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:37:34Z"
+    notes: "The matching premise of Ai:2024cnp#EQ-69 is distinct from the covariance test of Ai:2024cnp#EQ-68."
+  - id: "Benabou:2025viy#EQ-12"
+    kind: equation
+    title: Auxiliary density
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 514
+      line_end: 523
+      latex_label: null
+      snippet_sha256: 9b93ed7615358ffda8e0944ae52e6b19440bc750ad66a1be7b805526d523ef1e
+    latex_verbatim: |-
+      Moreover, that this conclusion is incorrect can be seen via a more consistent (but still heuristic) construction of the low energy Lagrangian from QCD. In fact, requiring the correct transformation under a $U(1)$ axial rotation, the absence of color degrees of freedom (confinement) and demanding that the effective Lagrangian follows from QCD in the large-$N_c$ limit, at leading order in $1/N_c$, one gets~\cite{DiVecchia:1980yfw}
+      %
+      \begin{align}
+      \begin{split}
+      \mathcal{L}_{\rm EFT} \supset &\frac{f_\pi^2}{4} \operatorname{Tr} \partial_\mu U \partial^\mu U^{\dagger}+\frac{f_\pi^2 B_0}{2} \operatorname{Tr}\left(M U+U^{\dagger} M^{\dagger}\right)\\
+      &\frac{i}{2}q(x)\Tr[\log U - \log U^{\dagger}] + \frac{N_c}{a f_{\pi}^2}q^2(x) -\bar{\theta} q(x)\,,
+      \end{split}
+      \end{align}
+      %
+      where $q(x) = \frac{g^2}{64\pi^2}G^{\mu\nu}\tilde{G}_{\mu\nu}$, $a$ is a constant that is of order one as $N_c\to \infty$, the normalization is chosen for convenience and we work in the basis where $M$ is real, so that all phases are encoded in $\bar{\theta}$. Removing $q(x)$ with its equation of motion, we get
+    mathematical_summary: In addition to the two traces the action contains iq Tr(log U−log U†)/2 + N_c q²/(a f_π²) − θ̄q.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-06"
+      - "Benabou:2025viy#ASSUMP-07"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:40:35Z"
+    notes: "Compare Ai:2025quf#EQ-09, Ai:2025quf#EQ-10 and the general basis in Ai:2025quf#EQ-12. For a shifting θ in that basis, T001_151.negative_change gives −4N_f βq for the printed log sign. With L506–507 the invariant general-basis coupling corresponding to L519 is \\(-\\frac{i}{2}q\\operatorname{Tr}(\\log U-\\log U^\\dagger)-\\theta q\\)."
+  - id: "Benabou:2025viy#EQ-13"
+    kind: equation
+    title: Eliminated density
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 523
+      line_end: 530
+      latex_label: "eq:correct_chiral_EFT"
+      snippet_sha256: ab0ce60285e2a924ae2cf48faa5e81f4e525ee2883349ff8d306efcfc208bec7
+    latex_verbatim: |-
+      where $q(x) = \frac{g^2}{64\pi^2}G^{\mu\nu}\tilde{G}_{\mu\nu}$, $a$ is a constant that is of order one as $N_c\to \infty$, the normalization is chosen for convenience and we work in the basis where $M$ is real, so that all phases are encoded in $\bar{\theta}$. Removing $q(x)$ with its equation of motion, we get
+      %
+      \begin{align}
+      \begin{split}
+      \mathcal{L}_{\rm EFT} \supset &\frac{f_\pi^2}{4} \operatorname{Tr} \partial_\mu U \partial^\mu U^{\dagger}+\frac{f_\pi^2 B_0}{2} \operatorname{Tr}\left(M U+U^{\dagger} M^{\dagger}\right)\\
+      &-\frac{a\, f_{\pi}^2}{4N_c}\bigg(\bar\theta - \frac{i}{2}\Tr[\log U - \log U^{\dagger}]\bigg)^2\,.
+      \label{eq:correct_chiral_EFT}
+      \end{split}
+    mathematical_summary: Solving for q gives the term −a f_π²(θ̄−i Tr(log U−log U†)/2)²/(4N_c).
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-06"
+      - "Benabou:2025viy#ASSUMP-07"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:40:35Z"
+    notes: "For positive f, N, a and sign squared equal to one, T001_151.eliminate gives the stationary value on a diagonal phase chart. On conjugate log branches with Tr log U = iφ the printed square involves θ̄+φ. Comparing to L506–507 requires tracking the real-mass basis. With a shifting θ and φ both increasing by 2N_f β, the invariant difference would instead use \\(\\theta+\\frac{i}{2}\\operatorname{Tr}(\\log U-\\log U^\\dagger)\\) before fixing the mass basis."
+  - id: "Benabou:2025viy#CLAIM-14"
+    kind: claim
+    title: Singlet scaling
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 533
+      line_end: 533
+      latex_label: null
+      snippet_sha256: cad3f8dda8a26bdcdf620e1fcf8e0c71228148f7aa0c3d1462e1165f9911a2c1
+    latex_verbatim: "Consequently after expanding, we see that $m_{\\eta'}^2$ scales as $1/N_c$. Note that \\eqref{eq:correct_chiral_EFT} can brought in a form similar to \\eqref{eq:U1A_effective_term} since $\\Tr(\\log U) = \\log\\operatorname{det}U$. The logarithm in \\eqref{eq:correct_chiral_EFT} is needed as we know from $1/N_c$ expansion counting rules that the anomaly-induced interaction is, to leading order in 1/$N_c$, quadratic in $\\eta_1$ only~\\cite{Witten:1980sp}. It is therefore evident that the low energy theory which encodes all features of QCD has a physical dependence on $\\bar{\\theta}$. A chiral rotation on $U$ would only shift it between $M$ and the last term in \\eqref{eq:correct_chiral_EFT}.  \\\\"
+    mathematical_summary: The authors say expanding the action gives m²_η′ scaling as 1/N_c.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-06"
+      - "Benabou:2025viy#ASSUMP-07"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:40:35Z"
+    notes: "The quadratic anomaly term controls the singlet contribution in this argument. Ai:2025quf#EQ-12 gives the auxiliary action. For the distinct determinant model of Ai:2020ptm#CLAIM-05, T001_96.singlet_mass_sq gives curvature 12 abs(λ) f² along the massless singlet path for f ≠ 0."
+  - id: "Benabou:2025viy#ASSUMP-23"
+    kind: assumption
+    title: Anomaly counting rule
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 533
+      line_end: 533
+      latex_label: null
+      snippet_sha256: cad3f8dda8a26bdcdf620e1fcf8e0c71228148f7aa0c3d1462e1165f9911a2c1
+    latex_verbatim: "Consequently after expanding, we see that $m_{\\eta'}^2$ scales as $1/N_c$. Note that \\eqref{eq:correct_chiral_EFT} can brought in a form similar to \\eqref{eq:U1A_effective_term} since $\\Tr(\\log U) = \\log\\operatorname{det}U$. The logarithm in \\eqref{eq:correct_chiral_EFT} is needed as we know from $1/N_c$ expansion counting rules that the anomaly-induced interaction is, to leading order in 1/$N_c$, quadratic in $\\eta_1$ only~\\cite{Witten:1980sp}. It is therefore evident that the low energy theory which encodes all features of QCD has a physical dependence on $\\bar{\\theta}$. A chiral rotation on $U$ would only shift it between $M$ and the last term in \\eqref{eq:correct_chiral_EFT}.  \\\\"
+    mathematical_summary: "Citing Witten:1980sp the paper requires the leading anomaly-induced interaction to be quadratic in the singlet alone."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:37:35Z"
+  - id: "Benabou:2025viy#CLAIM-15"
+    kind: claim
+    title: Role of the logarithm
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 533
+      line_end: 533
+      latex_label: null
+      snippet_sha256: cad3f8dda8a26bdcdf620e1fcf8e0c71228148f7aa0c3d1462e1165f9911a2c1
+    latex_verbatim: "Consequently after expanding, we see that $m_{\\eta'}^2$ scales as $1/N_c$. Note that \\eqref{eq:correct_chiral_EFT} can brought in a form similar to \\eqref{eq:U1A_effective_term} since $\\Tr(\\log U) = \\log\\operatorname{det}U$. The logarithm in \\eqref{eq:correct_chiral_EFT} is needed as we know from $1/N_c$ expansion counting rules that the anomaly-induced interaction is, to leading order in 1/$N_c$, quadratic in $\\eta_1$ only~\\cite{Witten:1980sp}. It is therefore evident that the low energy theory which encodes all features of QCD has a physical dependence on $\\bar{\\theta}$. A chiral rotation on $U$ would only shift it between $M$ and the last term in \\eqref{eq:correct_chiral_EFT}.  \\\\"
+    mathematical_summary: The authors relate Tr log U to log det U and invoke the counting rule to motivate the logarithmic interaction.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-06"
+      - "Benabou:2025viy#ASSUMP-23"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:37:35Z"
+    notes: "The identity uses consistent branches. Without a common lift it reads \\(\\operatorname{Tr}\\log U=\\log\\det U\\bmod 2\\pi i\\) at L533."
+  - id: "Benabou:2025viy#CLAIM-16"
+    kind: claim
+    title: Angle dependence of the effective theory
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 533
+      line_end: 533
+      latex_label: null
+      snippet_sha256: cad3f8dda8a26bdcdf620e1fcf8e0c71228148f7aa0c3d1462e1165f9911a2c1
+    latex_verbatim: "Consequently after expanding, we see that $m_{\\eta'}^2$ scales as $1/N_c$. Note that \\eqref{eq:correct_chiral_EFT} can brought in a form similar to \\eqref{eq:U1A_effective_term} since $\\Tr(\\log U) = \\log\\operatorname{det}U$. The logarithm in \\eqref{eq:correct_chiral_EFT} is needed as we know from $1/N_c$ expansion counting rules that the anomaly-induced interaction is, to leading order in 1/$N_c$, quadratic in $\\eta_1$ only~\\cite{Witten:1980sp}. It is therefore evident that the low energy theory which encodes all features of QCD has a physical dependence on $\\bar{\\theta}$. A chiral rotation on $U$ would only shift it between $M$ and the last term in \\eqref{eq:correct_chiral_EFT}.  \\\\"
+    mathematical_summary: The authors conclude that the angle is physical and that a field rotation moves it between the mass term and the last term of the action.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-06"
+      - "Benabou:2025viy#ASSUMP-07"
+      - "Benabou:2025viy#ASSUMP-23"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:37:36Z"
+    notes: "Compare Ai:2024cnp#EQ-66 and Ai:2024cnp#CLAIM-101. The spurion identities in T001_34 express covariance without selecting the physical matching."
+  - id: "Benabou:2025viy#DEF-05"
+    kind: definition
+    title: Two-dimensional angle parameter
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 573
+      line_end: 578
+      latex_label: null
+      snippet_sha256: 2e59f9e8391a43af457029e598811821436cc2f7ec302c7243834944d9842e71
+    latex_verbatim: "The Lagrangian density is the familiar one\n\\begin{align}\n\t{\\cal L} &= - \\frac{1}{4 e^2} F^{\\mu\\nu} F_{\\mu\\nu}\t\n\t+ \\frac{\\theta_0}{4\\pi} \\epsilon_{\\mu\\nu} F^{\\mu\\nu} .\n\\end{align}\nWe consider the space to be a circle $x \\in [0,L]$ where $x=0$ and $x=L$ are identified. "
+    mathematical_summary: "The circle example uses the density −F²/(4e²) + θ₀ ε_{μν}F^{μν}/(4π). The angle θ₀ enters the action."
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-08"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:38:37Z"
+  - id: "Benabou:2025viy#EQ-14"
+    kind: equation
+    title: Boundary phase of the zero mode
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 657
+      line_end: 661
+      latex_label: "eq:psi"
+      snippet_sha256: 6e9e18ffb2cedea8c12455a6c8fc7121bccbdfeaeeb869320d381130d60a39c5
+    latex_verbatim: "\\begin{align}\n\t\\psi\\left( \\frac{2\\pi}{L} \\right) = e^{i\\theta} \\psi(0).\n\t\\label{eq:psi}\n\\end{align}\nPhysical observables depend only on the combination $\\theta_0  - \\theta$.  One way of understanding this is to consider expectation values of the Hamiltonian, which in this case, as we discuss further below, is a function of the canonical momentum operator $\\Pi = -i \\partial_{a_0}$ in the specific combination $\\Pi - {L \\theta_0 \\over 2\\pi}$.  The boundary condition in~\\eqref{eq:psi} implies that eigenstates of the momentum operator have eigenvalues $\\Pi_n = \\theta L / (2 \\pi) + n L$, for integer $n \\geq 0$, which implies that eigenstates of the Hamiltonian only depend on the combination $\\theta - \\theta_0$. "
+    mathematical_summary: The paper takes ψ(2π/L) = exp(iθ)ψ(0), with momentum eigenvalues L(n+θ/(2π)). L661 specifies integers n ≥ 0.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-08"
+      - "Benabou:2025viy#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:38:38Z"
+    notes: "The boundary condition itself admits \\(n\\in\\mathbb Z\\) at L661, since L702–711 works also for negative n. Compare Ai:2024vfa#EQ-10 on a winding phase."
+  - id: "Benabou:2025viy#EQ-15"
+    kind: equation
+    title: Energy in the circle example
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 713
+      line_end: 717
+      latex_label: null
+      snippet_sha256: 9d2adc9f157064b3202b41010d0cabb34f311fce0f3c919177f1aa23d4be8b26
+    latex_verbatim: "Therefore, the energy eigenvalues are\n\\begin{align}\n\tH \\psi_n \n\t= \\frac{e^2L}{2} \\left( n - \\frac{\\theta_0 - \\theta}{2\\pi} \\right)^2 \\psi_n .\n\\end{align}"
+    mathematical_summary: The eigenvalue is e²L(n−(θ₀−θ)/(2π))²/2. The difference of the two angles enters at finite L.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-08"
+      - "Benabou:2025viy#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:38:38Z"
+    notes: "Compare the finite-volume objection at L401 to Ai:2024vfa#CLAIM-10 and Ai:2024vfa#CLAIM-19. T001_166.rotorEig_shift_two_pi treats the corresponding index shift in a Villain rotor."
+  - id: "Benabou:2025viy#CLAIM-17"
+    kind: claim
+    title: Observable combination and flux
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 670
+      line_end: 672
+      latex_label: null
+      snippet_sha256: 3ed3c7b2d028548513455cc0aaed36070767ec780c9b02dd76a314543f38fe4a
+    latex_verbatim: "Below, we compute the transition amplitude $\\langle a_f, t_f | a_i, t_i \\rangle$ both with the canonical formulation of quantum field theory and path integral formulation to understand the consistency as well as how each formulation handles the Lagrangian parameter and the boundary condition.  These results reinforce the conclusion that physical observables only depend on the combination $\\theta - \\theta_0$ and cannot distinguish the two contributions separately. \n\nBefore turning to these calculations, however, let us comment briefly on how to generalize the lessons from this example to QCD in 3+1D and the extra-dimensional constructions, for example in 5D, that we discuss in the main text.  First, let us understand the following conundrum. To an observer living in 1+1D on a circle, we show above that there is a non-unique way of defining the periodic boundary conditions for wavefunctions, characterized by the angle $\\theta$ as given in~\\eqref{eq:psi}.  Different values of $\\theta$ lead to physically distinct observables, such as spectra, though $\\theta$ is only observable in the combination $\\theta - \\theta_0$, with $\\theta_0$ the Lagrangian term. Now let us imagine that our 1+1D example arises from the dimensional reduction of QED in 3+1D for particles that are localized on a circle. In 3+1D Minkowski space the deficiency index for {\\it e.g.} the momentum operator is trivial, meaning that there is no ambiguity in defining boundary conditions for wavefunctions in QED. How, then, do we understand where the combination $\\theta - \\theta_0$ arises from the UV perspective? The answer is that through the Aharonov-Bohm effect the combination $\\theta - \\theta_0$ is proportional to the magnetic flux through the circle on which our 1+1D QED lives. The 1+1D observable is not able to access the interior of this circle and so is unaware of the concept of magnetic flux; to this observer, $\\theta_0$ is simply a Lagrangian parameter allowed by the theory and $\\theta$ is a generalized boundary condition that is allowed by quantum mechanics. But to the 3+1D observer who has access to the UV theory, the physical combination $\\theta - \\theta_0$ is simply set by the magnetic flux through the circle."
+    mathematical_summary: The authors say the spectrum measures the angle difference and identify it with magnetic flux up to proportionality when the particles are confined to a circle in a higher-dimensional theory.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-08"
+      - "Benabou:2025viy#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:38:39Z"
+  - id: "Benabou:2025viy#CLAIM-18"
+    kind: claim
+    title: Domain analogy for QCD
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 674
+      line_end: 674
+      latex_label: null
+      snippet_sha256: 4062086b154fe58313d754e321200ce13c0cf1969cde9ec0018fb30c346921dc
+    latex_verbatim: "Let us now apply this analogy to the theory of QCD in 3+1D and a UV completion that arises from the dimensional reduction of a 4+1D theory on a circle.  Here, we want to ask how the wave-functional $\\psi(A')$ is related to $\\psi(A)$ for $A'$ that are given by gauge transformations of the QCD vector potential $A$ (here, our discussion mirrors that of~\\cite{TongGauge}). For $A'$ that are given by gauge transformations that are continuously deformable to the identity ({\\it i.e.}, topologically trivial gauge transformations), we must take $\\psi(A') = \\psi(A)$. On the other hand, for topologically non-trivial gauge transformations, which are characterized by a winding number $n$, we are allowed to take $\\psi(A') = e^{-i \\theta n} \\psi(A)$, in analogy to the 1+1D QED example discussed above and the quantum mechanics of a particle on a ring (see~\\cite{TongGauge}). This choice of domain is precisely the choice of superselection sector in the theta vacua, but just as in 1+1D QED $\\theta$ only enters in combination with the Lagrangian parameter $\\theta_0$ for physical observables.  "
+    mathematical_summary: The paper requires invariance under transformations connected to the identity and allows ψ(A′) = exp(−iθn)ψ(A) for winding n. It identifies the choice with a sector and invokes the combination with the action parameter.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-09"
+      - "Benabou:2025viy#ASSUMP-10"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:38:39Z"
+    notes: "Compare Ai:2024vfa#LIMIT-04, Ai:2024vfa#EQ-10 and Ai:2024vfa#CLAIM-17. Ai:2024cnp#ASSUMP-07 distinguishes the gauge and rotor configuration spaces."
+  - id: "Benabou:2025viy#CLAIM-19"
+    kind: claim
+    title: Flux in the compactification example
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 676
+      line_end: 676
+      latex_label: null
+      snippet_sha256: 862484489a00fc5afa5f3a9bcabe0c210fea8e5ddae5c24eab7b25f47050c7f9
+    latex_verbatim: "Now, let us consider our 5D example, where we have non-abelian gauge theory in 5D that descends to QCD in 4D by compactification on an $S^1$ of size $R$. At high energies ($E \\gg R^{-1}$) spacetime looks locally like ${\\mathbb R}^{4,1}$, so that the vacuum of the theory is characterized by $\\pi_4(SU(N))$, which is trivial for $N \\geq 3$. Thus, there is no ambiguity in the UV in terms of the structure of the vacuum and also, as we have discussed, there is no theta term in the Lagrangian in 5D. On the other hand, the 5D theory does have a 5D CS term of the form $A \\wedge F \\wedge F$, and under dimensional reduction to 4D this can generate a theta term in the Lagrangian if there are non-trivial fluxes across the $S^1$.  In this case, the combination $\\theta + \\bar \\theta$ in the IR EFT in 4D is precisely given by the magnetic fluxes of the 5D theory through the $S^1$. This is in direct analogy to our example discussed above of the dimensional reduction of QED in 4D to QED in 2D. The 4D theory has a non-ambiguous vacuum, while the 2D theory has an ambiguity in defining the vacuum along with a theta term---the combination of the two is physical. Through the Aharonov-Bohm effect the combination of these two parameters in 1+1D is set by the magnetic flux through the spatial circle."
+    mathematical_summary: The authors invoke trivial π₄ and absence of a five-dimensional θ term, then describe generation of a four-dimensional term from a Chern–Simons interaction with flux. The authors identify the four-dimensional combination θ + θ̄ with the fluxes of the five-dimensional theory through the circle.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-10"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-06"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:42:05Z"
+    notes: The angle labels here are the paper’s. L672 uses θ−θ₀ in the circle example.
+  - id: "Benabou:2025viy#CLAIM-20"
+    kind: claim
+    title: Qualification about axial gauge
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 677
+      line_end: 677
+      latex_label: null
+      snippet_sha256: ca254d1a5e6a09e815f54fda51b99bd06840608fc1e501354d891d69c92c93cb
+    latex_verbatim: "\\footnote{As a side-note, a crucial part of the arguments above is the compact nature of space, for example the compact circle in the 1+1D example.  In defining the winding numbers in QCD we also implicitly compactify space at infinity.  In contrast, the axial gauge introduced in Refs.~\\cite{Bernard:1976wt,Weinberg:1992hc} cannot be defined on a compact space; it must be formally infinite \\cite{Jackiw:1983nv}. In this case, unsurprisingly, there is no ambiguity in defining the wavefunction ({\\it i.e.}, no superselection sectors for QCD). This result seems in contrast with the standard derivation in temporal gauge. We could not solve this puzzle. On the other hand, the Lagrangian still has a theta parameter.  In UV complete examples where $\\theta + \\bar \\theta$ is calculable there is no contradiction, since it is the combination $\\theta + \\bar \\theta$ that is set by the dynamics in the UV.   } "
+    mathematical_summary: "Citing Jackiw:1983nv, the authors say the axial gauge here requires infinite space. They report no sector ambiguity there despite the Lagrangian θ parameter and leave the difference from temporal gauge unresolved."
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-10"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:42:06Z"
+    notes: "Compare Ai:2024vfa#LIMIT-01 on a transition choice and Ai:2024vfa#CLAIM-17 on the boundary at infinity."
+  - id: "Benabou:2025viy#EQ-16"
+    kind: equation
+    title: Constraint for the dipole analogue
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 837
+      line_end: 841
+      latex_label: null
+      snippet_sha256: eeaeff4be61cbee4396543092ab3b40319e391afeb1b5a9618ad886c2f020c17
+    latex_verbatim: |-
+      Then the Gauss' law constraint is modified to
+      $$
+      \partial_x E=-\partial_x^2 A^0-\partial_x \dot{a}_0=e^2 \delta\left(x-x_1(t)\right)-e^2 \delta\left(x-x_2(t)\right),
+      $$
+      where $x_1$ is the position of the positron and $x_2$ that of electron. The solution is
+    mathematical_summary: For the positron at x₁ and the electron at x₂ the field jumps by e² at x₁ and by −e² at x₂.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-08"
+      - "Benabou:2025viy#ASSUMP-11"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:38:40Z"
+  - id: "Benabou:2025viy#EQ-17"
+    kind: equation
+    title: Field for x₁ below x₂
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 850
+      line_end: 855
+      latex_label: null
+      snippet_sha256: 64e845963d70072a7e2e5bd2689925bcfb5349b77b535865a238cc5587a336cf
+    latex_verbatim: |-
+      E(x)&=-\dot{a}_0+e^2 \begin{cases}-\frac{1}{L}\left(x_2-x_1\right) & 0 \leq x \leq x_1 \\
+      1-\frac{1}{L}\left(x_2-x_1\right) & x_1 \leq x \leq x_2 \\
+      -\frac{1}{L}\left(x_2-x_1\right) & x_2 \leq x \leq L\end{cases}
+      \end{aligned}
+      $$
+      where we assume $x_1<x_2$. When $x_1>x_2$,
+    mathematical_summary: The field equals −ȧ₀ plus e² times the indicator between the particles minus e²(x₂−x₁)/L.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-08"
+      - "Benabou:2025viy#ASSUMP-11"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:38:40Z"
+  - id: "Benabou:2025viy#EQ-18"
+    kind: equation
+    title: Field for reversed positions
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 859
+      line_end: 866
+      latex_label: null
+      snippet_sha256: b9b27123b16bd519633451939c402a74e0df41f6229466cc8bc91aebaf84b12f
+    latex_verbatim: |-
+      A^0(x)=e^2 \begin{cases}-\frac{1}{L}\left(x_1-x_2\right) x & 0 \leq x \leq x_2 \\
+      \left(x-x_2\right)-\frac{1}{L}\left(x_1-x_2\right) x & x_2 \leq x \leq x_1 \\
+      \left(x_1-x_2\right)-\frac{1}{L}\left(x_1-x_2\right) x & x_1 \leq x \leq L\end{cases} \\
+      E(x)=-\dot{a}_0+e^2 \begin{cases}\frac{1}{L}\left(x_1-x_2\right) & 0 \leq x \leq x_1 \\
+      -1+\frac{1}{L}\left(x_1-x_2\right) & x_2 \leq x \leq x_1 \\
+      \frac{1}{L}\left(x_1-x_2\right) & x_1 \leq x \leq L\end{cases} \,.
+      \end{gathered}
+      $$
+    mathematical_summary: With x₂ below x₁, the paper reverses the jump and uses the offset e²(x₁−x₂)/L.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-08"
+      - "Benabou:2025viy#ASSUMP-11"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:38:40Z"
+    notes: "At L862 the first interval overlaps the middle one. The exterior interval before the negative jump reads \\(0\\le x\\le x_2\\)."
+  - id: "Benabou:2025viy#EQ-19"
+    kind: equation
+    title: Background field eigenvalue
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 867
+      line_end: 876
+      latex_label: null
+      snippet_sha256: ea42ce1e643b0b77224e64b06dd771ec98bc25bd1455ddb40ab582bc6141881f
+    latex_verbatim: "The constant piece of the electric field depends on the wave function \\eqref{eq:eigenstates},\n\\begin{align}\nE \\psi_n\\left(a_0\\right)&=-\\dot{a}_0 \\psi_n\\left(a_0\\right)\\notag \\\\\n&=-e^2\\left(n-\\frac{\\theta_0-\\theta}{2 \\pi}\\right) \\psi_n\\left(a_0\\right)\n=E_n \\psi_n\\left(a_0\\right) ;\n\\end{align}\nthat is, the ground state energy is \n\\es{}{\nE_0 = e^2 \\left( {\\theta_0 - \\theta \\over 2 \\pi} \\right) \\,.\n}"
+    mathematical_summary: The constant field eigenvalue is −e²(n−(θ₀−θ)/(2π)), with E₀ = e²(θ₀−θ)/(2π) for n = 0.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-08"
+      - "Benabou:2025viy#ASSUMP-09"
+      - "Benabou:2025viy#ASSUMP-11"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:38:40Z"
+    notes: "L873 calls E₀ an energy. In L869–871 and L882 it is an electric field. The energy of the uniform field is \\(LE_0^2/(2e^2)\\)."
+  - id: "Benabou:2025viy#EQ-20"
+    kind: equation
+    title: Field energy in the analogy
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 878
+      line_end: 883
+      latex_label: null
+      snippet_sha256: 03bec44209b0d5941a8f020360cc5a822e6971da13c6395fe11ca3c930030692
+    latex_verbatim: |-
+      In the ground state, $-\frac{1}{2} e^2<E_0<\frac{1}{2} e^2$.
+      We are interested in the limit $\left|x_1-x_2\right| \ll L \rightarrow \infty$. Then
+
+      $$
+      \int \frac{1}{2 e^2} E^2 d x=\frac{1}{2 e^2} E_0^2 L+E_0\left(x_2-x_1\right)+\frac{1}{2} e^2\left|x_2-x_1\right| \,.
+      $$
+    mathematical_summary: For x = x₂−x₁ the paper writes the integrated energy as E₀²L/(2e²) + E₀x + e² abs(x)/2.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-08"
+      - "Benabou:2025viy#ASSUMP-11"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-07"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:38:41Z"
+    notes: "With mean field E₀ held fixed in L850–852 the cross term integrates to zero. At L882 that convention gives \\(LE_0^2/(2e^2)+e^2(|x|-x^2/L)/2\\). The printed linear term corresponds to fixing the exterior field to E₀, hence setting the mean to \\(E_0+e^2x/L\\) before subtracting the background."
+  - id: "Benabou:2025viy#EQ-21"
+    kind: equation
+    title: Relative Hamiltonian
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 884
+      line_end: 893
+      latex_label: null
+      snippet_sha256: b750b614371c88f2166e1b37a98eda2452173e882da4f0b6c4d4e1e206cf9463
+    latex_verbatim: |-
+      Therefore, the electron and positron have the Hamiltonian
+      $$
+      H=\frac{1}{2 m}\left(p_1^2+p_2^2\right)+\frac{1}{2} e^2\left|x_2-x_1\right|+E_0\left(x_2-x_1\right) .
+      $$
+      After the center of mass motion is separated, we obtain the Hamiltonian for the relative motion
+
+      $$
+      H=\frac{1}{2 \mu} p_1^2+\frac{1}{2} e^2|x|+E_0 x \,,
+      $$
+      with $\mu=\frac{1}{2} m$. With the term $|x|$, the electron and positron are confined. Yet when $E_0=\frac{e^2}{2}\left(\theta_0-\theta=\pi, n=0\right)$, it is deconfined in the $x \rightarrow-\infty$ direction while when $E_0=-\frac{e^2}{2}\left(\theta_0-\theta=-\pi, n=0\right)$, it is deconfined in the $x \rightarrow+\infty$ direction. More generally, $E_0>0$ makes the confining potential steeper in positive $x$ and shallower in negative $x$ direction, and therefore the center of the wave function is shifted to a negative value. It exhibits an electric dipole moment $d=\langle-e x\rangle \neq 0$.
+    mathematical_summary: After subtracting the background and separating the centre of mass, the paper gives the relative potential e² abs(x)/2 + E₀x with reduced mass m/2.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-11"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-07"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:38:41Z"
+  - id: "Benabou:2025viy#CLAIM-21"
+    kind: claim
+    title: Confinement and its endpoints
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 893
+      line_end: 893
+      latex_label: null
+      snippet_sha256: 98ab2ffb5912700120129856aa42674a644a164c159787537776c5cb180302af
+    latex_verbatim: "with $\\mu=\\frac{1}{2} m$. With the term $|x|$, the electron and positron are confined. Yet when $E_0=\\frac{e^2}{2}\\left(\\theta_0-\\theta=\\pi, n=0\\right)$, it is deconfined in the $x \\rightarrow-\\infty$ direction while when $E_0=-\\frac{e^2}{2}\\left(\\theta_0-\\theta=-\\pi, n=0\\right)$, it is deconfined in the $x \\rightarrow+\\infty$ direction. More generally, $E_0>0$ makes the confining potential steeper in positive $x$ and shallower in negative $x$ direction, and therefore the center of the wave function is shifted to a negative value. It exhibits an electric dipole moment $d=\\langle-e x\\rangle \\neq 0$."
+    mathematical_summary: The paper describes confinement in the interior. At E₀ = e²/2 the potential is flat toward negative x and at E₀ = −e²/2 it is flat toward positive x.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-11"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-07"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:38:41Z"
+  - id: "Benabou:2025viy#CLAIM-22"
+    kind: claim
+    title: Tilt of the potential
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 893
+      line_end: 893
+      latex_label: null
+      snippet_sha256: 98ab2ffb5912700120129856aa42674a644a164c159787537776c5cb180302af
+    latex_verbatim: "with $\\mu=\\frac{1}{2} m$. With the term $|x|$, the electron and positron are confined. Yet when $E_0=\\frac{e^2}{2}\\left(\\theta_0-\\theta=\\pi, n=0\\right)$, it is deconfined in the $x \\rightarrow-\\infty$ direction while when $E_0=-\\frac{e^2}{2}\\left(\\theta_0-\\theta=-\\pi, n=0\\right)$, it is deconfined in the $x \\rightarrow+\\infty$ direction. More generally, $E_0>0$ makes the confining potential steeper in positive $x$ and shallower in negative $x$ direction, and therefore the center of the wave function is shifted to a negative value. It exhibits an electric dipole moment $d=\\langle-e x\\rangle \\neq 0$."
+    mathematical_summary: For positive E₀ in the confining range the authors say the potential steepens toward positive x and becomes shallower toward negative x.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-11"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-07"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:38:42Z"
+  - id: "Benabou:2025viy#CLAIM-23"
+    kind: claim
+    title: Dipole in the two-dimensional model
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 893
+      line_end: 893
+      latex_label: null
+      snippet_sha256: 98ab2ffb5912700120129856aa42674a644a164c159787537776c5cb180302af
+    latex_verbatim: "with $\\mu=\\frac{1}{2} m$. With the term $|x|$, the electron and positron are confined. Yet when $E_0=\\frac{e^2}{2}\\left(\\theta_0-\\theta=\\pi, n=0\\right)$, it is deconfined in the $x \\rightarrow-\\infty$ direction while when $E_0=-\\frac{e^2}{2}\\left(\\theta_0-\\theta=-\\pi, n=0\\right)$, it is deconfined in the $x \\rightarrow+\\infty$ direction. More generally, $E_0>0$ makes the confining potential steeper in positive $x$ and shallower in negative $x$ direction, and therefore the center of the wave function is shifted to a negative value. It exhibits an electric dipole moment $d=\\langle-e x\\rangle \\neq 0$."
+    mathematical_summary: The authors infer a shift to negative x for positive interior E₀ and hence a nonzero d = ⟨−ex⟩. L832 presents the effect as an analogy to the neutron dipole moment.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-11"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-07"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:38:42Z"
+    notes: "Compare Ai:2022htq#CLAIM-07 and Ai:2020ptm#CLAIM-05. The observable here belongs to the charged pair on the circle."
+  - id: "Benabou:2025viy#CLAIM-24"
+    kind: claim
+    title: Scope of the appendix argument
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1003
+      line_end: 1003
+      latex_label: null
+      snippet_sha256: 9ff141ecbe1fcf78cee90f62ff8d5da33f52ddde86a70be74719079fe62a70c4
+    latex_verbatim: "Here we recall how the Witten-Veneziano formula \\eqref{eq:WV_main} for the mass of the $\\eta'$ can be derived via large $N$ arguments following the original work by Witten \\cite{Witten:1979vv}. We stress that this derivation does not assume anything about the order of limits in the partition function. "
+    mathematical_summary: "The authors follow Witten:1979vv and say the mass relation requires no assumption about the order of limits in the partition function."
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-12"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:39:21Z"
+    notes: "Compare Ai:2020ptm#CLAIM-04 and Ai:2024cnp#CLAIM-118."
+  - id: "Benabou:2025viy#EQ-22"
+    kind: equation
+    title: Pure gauge normalization
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1004
+      line_end: 1009
+      latex_label: "eq:Lagrangian_largeN_YM"
+      snippet_sha256: af19b7d9553e553f546535640e7827c3b1df920d9fb5c2e418b54497c7462884
+    latex_verbatim: "We work in pure Yang-Mills, and assume the 't Hooft limit, with $\\lambda=g^2N_c$ fixed, such that the Lagrangian takes the form\n\\begin{align}\n\\mathcal{L}_\\mathrm{Y M} \n& =N_c\\left(-\\frac{1}{2 \\lambda} \\operatorname{tr} F_{\\mu \\nu} F^{\\mu \\nu}+\\frac{\\theta}{16 \\pi^2 N_c} \\operatorname{tr} F_{\\mu \\nu}\\tilde{F}^{\\mu \\nu}\\right) \\,.\n\\label{eq:Lagrangian_largeN_YM}\n\\end{align}"
+    mathematical_summary: The paper factors out N_c, with kinetic coefficient −1/(2λ) and θ coefficient 1/(16π²N_c) inside the bracket multiplying the respective field-strength traces.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-12"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:39:22Z"
+  - id: "Benabou:2025viy#DEF-06"
+    kind: definition
+    title: Momentum-space convention
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1010
+      line_end: 1014
+      latex_label: null
+      snippet_sha256: 4db10674c4f31f4db3b012445dd519175e4be4e64125f702dd9e7d301b10e439
+    latex_verbatim: |-
+      The topological susceptibility is
+      \begin{equation}
+      \chi(k)=\int d^4 x e^{i k \cdot x}\left\langle q(x)q(0) \right\rangle \,,
+      \end{equation}
+      with $q(x)=F\tilde{F}$, such that
+    mathematical_summary: The appendix defines χ(k) by Fourier transformation of ⟨q(x)q(0)⟩ with q = F F̃.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-12"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:39:22Z"
+    notes: "This q has a different displayed normalization from L405 and L523. Compare Ai:2020ptm#DEF-03."
+  - id: "Benabou:2025viy#EQ-23"
+    kind: equation
+    title: Conversion to energy curvature
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1014
+      line_end: 1017
+      latex_label: null
+      snippet_sha256: 4bdb56f1fc17f202b58eaebcc33f2460df4369ec362cc1daf55c9a2181985a8e
+    latex_verbatim: |-
+      with $q(x)=F\tilde{F}$, such that
+      \begin{equation}
+      \frac{d^2 E}{d \theta^2}=\left(\frac{1}{16 \pi^2 N_c}\right)^2 \lim _{k \rightarrow 0} \chi(k) \,.
+      \end{equation}
+    mathematical_summary: L1016 relates E″ to the zero-momentum limit of χ(k) with factor (16π²N_c)⁻².
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-12"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:39:22Z"
+    notes: L1007 has an overall N_c outside the bracket. Relating the traced insertion there to the q of L1014 requires a field and trace normalization. The symbol χ_YM at L1028 is defined using χ(0) directly.
+  - id: "Benabou:2025viy#EQ-24"
+    kind: equation
+    title: Leading pole expression
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1018
+      line_end: 1024
+      latex_label: "eq:chik"
+      snippet_sha256: 3ca5c16ba34581fe77b6a3e044c90ec12e790e91d545cad3da9e9f1ebaffe480
+    latex_verbatim: |-
+      To leading order, the singularities of two-point function of the topological charge density arise from glueballs and flavor-singlet pseudoscalar mesons,
+      \begin{equation}
+      \chi(k)=\sum_{\text {glueballs }} \frac{a_n^2}{k^2-M_n^2}+\sum_{\text {mesons }} \frac{b_n^2}{N(k^2-m_n^2)} \,,
+      \label{eq:chik}
+      \end{equation}
+      with $M_n$ ($m_n$) the glueball (meson) masses, and $a_n$ ($b_n$) the
+      amplitudes for $q$ to create these states from the vacuum.
+    mathematical_summary: "The appendix writes χ(k) as a sum of aₙ²/(k²−Mₙ²) for glueballs and bₙ²/[N(k²−mₙ²)] for mesons."
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-12"
+      - "Benabou:2025viy#ASSUMP-13"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:39:23Z"
+  - id: "Benabou:2025viy#CLAIM-25"
+    kind: claim
+    title: Susceptibility with massless quarks
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1026
+      line_end: 1026
+      latex_label: null
+      snippet_sha256: de6f51ccdf2dd3d71c2c9ac900181b3589d9ccd895b1d112d46d91ba521f5644
+    latex_verbatim: "If massless quarks are introduced, then the topological susceptibility must be zero, since a chiral rotation of the quarks can make $\\theta$ disappear, such that it cannot have any physical effects. However, quark loops contribute to $\\chi(k)$ only at order $1/N_c$, whereas the gluons contribute at order $1/N_c^0$. The cancellation that must occur in \\eqref{eq:chik} at $k=0$ is between the leading order meson pole from the $\\eta'$ and the glueball contribution (which is just the topological susceptibility of pure Yang-Mills $\\chi_\\mathrm{YM}$). Note that this can only happen if $m^2_\\mathrm{\\eta'}$ is of order $1/N$. This cancellation tells us that"
+    mathematical_summary: Because the phase can be removed, the authors require the full susceptibility to vanish in the presence of massless quarks.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-14"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:39:23Z"
+    notes: "Compare Ai:2020ptm#CLAIM-05. The pure-gauge susceptibility enters separately."
+  - id: "Benabou:2025viy#CLAIM-26"
+    kind: claim
+    title: Pole enhancement at zero momentum
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1026
+      line_end: 1026
+      latex_label: null
+      snippet_sha256: de6f51ccdf2dd3d71c2c9ac900181b3589d9ccd895b1d112d46d91ba521f5644
+    latex_verbatim: "If massless quarks are introduced, then the topological susceptibility must be zero, since a chiral rotation of the quarks can make $\\theta$ disappear, such that it cannot have any physical effects. However, quark loops contribute to $\\chi(k)$ only at order $1/N_c$, whereas the gluons contribute at order $1/N_c^0$. The cancellation that must occur in \\eqref{eq:chik} at $k=0$ is between the leading order meson pole from the $\\eta'$ and the glueball contribution (which is just the topological susceptibility of pure Yang-Mills $\\chi_\\mathrm{YM}$). Note that this can only happen if $m^2_\\mathrm{\\eta'}$ is of order $1/N$. This cancellation tells us that"
+    mathematical_summary: The authors infer m²_η′ of order 1/N from cancellation of the order-one glue term by the suppressed singlet pole.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-12"
+      - "Benabou:2025viy#ASSUMP-13"
+      - "Benabou:2025viy#ASSUMP-14"
+      - "Benabou:2025viy#ASSUMP-15"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:39:24Z"
+    notes: The scaling argument uses a nonzero leading glue term and a nonvanishing leading residue after extracting 1/N.
+  - id: "Benabou:2025viy#EQ-25"
+    kind: equation
+    title: Zero-momentum balance
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1026
+      line_end: 1029
+      latex_label: null
+      snippet_sha256: 848edb1ae0497601d5884e4164ceff3d79c1cda2a1cdedc8581f1fe06b547baf
+    latex_verbatim: |-
+      If massless quarks are introduced, then the topological susceptibility must be zero, since a chiral rotation of the quarks can make $\theta$ disappear, such that it cannot have any physical effects. However, quark loops contribute to $\chi(k)$ only at order $1/N_c$, whereas the gluons contribute at order $1/N_c^0$. The cancellation that must occur in \eqref{eq:chik} at $k=0$ is between the leading order meson pole from the $\eta'$ and the glueball contribution (which is just the topological susceptibility of pure Yang-Mills $\chi_\mathrm{YM}$). Note that this can only happen if $m^2_\mathrm{\eta'}$ is of order $1/N$. This cancellation tells us that
+      \begin{equation}
+      \chi_\mathrm{YM} \equiv \left.\chi(0)\right|_{\text {Yang-Mills }}=\frac{b_{\eta^{\prime}}^2}{Nm_{\eta^{\prime}}^2} \,.
+      \end{equation}
+    mathematical_summary: The paper writes χ_YM = χ(0) in pure Yang–Mills = b²_η′/(N m²_η′).
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-12"
+      - "Benabou:2025viy#ASSUMP-13"
+      - "Benabou:2025viy#ASSUMP-14"
+      - "Benabou:2025viy#ASSUMP-15"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:39:24Z"
+    notes: "The pole term at k = 0 enters with a minus sign. Compare Ai:2020ptm#CLAIM-04 for the distinct subvolume matching."
+  - id: "Benabou:2025viy#EQ-26"
+    kind: equation
+    title: Anomaly and singlet matrix elements
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1030
+      line_end: 1036
+      latex_label: null
+      snippet_sha256: d12d1fe98bc2525b6a5e798dc98f2b35814f2b1784ea2515e7d3d23464c95780
+    latex_verbatim: "The axial anomaly gives\n\\begin{equation}\nb_{\\eta^{\\prime}}/\\sqrt{N_c} =\\langle 0| F \\tilde{F}\\left|\\eta^{\\prime}\\right\\rangle=\\frac{8 \\pi^2 N_c}{\\lambda N_f}\\langle 0| \\partial_\\mu J_A^\\mu\\left|\\eta^{\\prime}\\right\\rangle \\,,\n\\end{equation}\nwith $J^\\mu_A$ the axial current. Finally, using $\\langle 0| \\partial_\\mu J_A^\\mu\\left|\\eta^{\\prime}\\right\\rangle =p^\\mu\\langle 0| J_A^\\mu\\left|\\eta^{\\prime}\\right\\rangle$ and \n\\begin{equation}\n\\langle 0| J_A^\\mu\\left|\\eta^{\\prime}\\right\\rangle=-i \\sqrt{N_f} f_\\pi p_\\mu"
+    mathematical_summary: The paper equates b_η′/√N_c to the F F̃ matrix element and to 8π²N_c/(λN_f) times the current divergence matrix element. The current matrix element is −i√N_f f_π p_μ.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-12"
+      - "Benabou:2025viy#ASSUMP-16"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:39:24Z"
+    notes: "With a plane wave proportional to exp(−ip·x), the derivative at L1034 supplies \\(-i p^\\mu\\). A pole residue uses the product of conjugate matrix elements."
+  - id: "Benabou:2025viy#EQ-27"
+    kind: equation
+    title: Appendix mass relation
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1038
+      line_end: 1042
+      latex_label: "eq:WV_app"
+      snippet_sha256: 12311610d4c76ec3b9062aaf7611007f604a89e782837674f5f05cc39df44008
+    latex_verbatim: |-
+      we arrive at the Witten-Veneziano relation
+      \begin{align}
+      m_{\eta^{\prime}}^2=\frac{4 N_f}{f_\pi^2} \chi_\mathrm{YM}\,.
+      \label{eq:WV_app}
+      \end{align}
+    mathematical_summary: The stated conclusion is m²_η′ = 4N_f χ_YM/f_π².
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-12"
+      - "Benabou:2025viy#ASSUMP-13"
+      - "Benabou:2025viy#ASSUMP-14"
+      - "Benabou:2025viy#ASSUMP-15"
+      - "Benabou:2025viy#ASSUMP-16"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:40:36Z"
+    notes: "Keep the susceptibility convention explicit. With N = N_c, p² = m²_η′, the magnitude of L1032–1036 and the residue in L1028 give \\(m_{\\eta'}^2=4N_f\\chi_{\\rm phys}/f_\\pi^2\\) for \\(\\chi_{\\rm phys}=(\\lambda/(16\\pi^2N_c))^2\\chi(0)_{\\rm YM}\\) at L1040. The printed conversion L1016 omits λ² relative to that convention. This algebraic comparison assumes nonzero λ, N_f, f_π and m²_η′. It leaves the choice of operator normalization explicit."
+  - id: "Benabou:2025viy#CLAIM-27"
+    kind: claim
+    title: Interpretation of the mass mechanism
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1043
+      line_end: 1043
+      latex_label: null
+      snippet_sha256: ab4ab64172d07bfcdf27c8916fbec3d38f04ddf9bfc91c05839ac54105f8e9a9
+    latex_verbatim: "For a derivation of \\eqref{eq:WV_main} including the dependence of $\\chi_\\mathrm{YM}$ on the $\\eta$ and $K$ masses, see Ref.~\\cite{Veneziano:1979ec}. Interestingly, since \\eqref{eq:Lagrangian_largeN_YM} implies that the divergence of the axial current disappears in the large $N_c$ limit (as $1/N_c$), this relation suggests that $m_{\\eta'}$ is not due to instantons, and instead comes from fluctuations in the topological charge density."
+    mathematical_summary: "The authors cite Veneziano:1979ec for the η and K dependence. Invoking suppression of the axial divergence at large N_c, they suggest topological density fluctuations as the origin of the mass and question an instanton interpretation."
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-12"
+      - "Benabou:2025viy#ASSUMP-24"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:42:06Z"
+    notes: "Compare Ai:2020ptm#EQ-18 and Ai:2020ptm#CLAIM-04 on the instanton-gas interpretation."
+  - id: "Benabou:2025viy#DEF-07"
+    kind: definition
+    title: Two-sector state
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1048
+      line_end: 1053
+      latex_label: "eq:vac_linear_combo"
+      snippet_sha256: ff3e70df6fd981a986cc540d3cf6c962b98f62b0596ec457ade6de7f653fd13b
+    latex_verbatim: "Here we argue that the vacuum of QCD cannot be a superposition of $|\\theta\\rangle$ vacua, e.g, of the form\n\\begin{align}\n    \\ket{\\alpha} = \\frac{\\ket{\\theta_1} + \\ket{\\theta_2}}{\\sqrt{2}}\\,,\n    \\label{eq:vac_linear_combo}\n\\end{align}\nwith $\\theta_1 \\neq \\theta_2$. It is not clearly physically meaningful  to write a superposition of states which live in different superselection sectors; doing so would require the Hilbert space to contain multiple $|\\theta\\rangle$ sectors. Suppose however that the Hilbert space does contain at least the sectors $\\ket{\\theta_1}$ and $\\ket{\\theta_2}$. In this case, we may first note that under large gauge transformation the state \\eqref{eq:vac_linear_combo} does not transform by an overall phase, "
+    mathematical_summary: The proposed state α is the equal superposition of θ₁ and θ₂ with amplitude 1/√2 for each.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-17"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:39:25Z"
+    notes: "Compare Ai:2020ptm#CLAIM-06, Ai:2024vfa#LIMIT-02 and Ai:2024vfa#LIMIT-03 on the choice of space and normalization."
+  - id: "Benabou:2025viy#EQ-28"
+    kind: equation
+    title: Large gauge action
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1053
+      line_end: 1057
+      latex_label: "eq:vac_linear_combo_large_gauge_transformation"
+      snippet_sha256: 9ee80ade28f6f573de669c0e788615f68ba055a37ce42b80fcdde175dacc3512
+    latex_verbatim: "with $\\theta_1 \\neq \\theta_2$. It is not clearly physically meaningful  to write a superposition of states which live in different superselection sectors; doing so would require the Hilbert space to contain multiple $|\\theta\\rangle$ sectors. Suppose however that the Hilbert space does contain at least the sectors $\\ket{\\theta_1}$ and $\\ket{\\theta_2}$. In this case, we may first note that under large gauge transformation the state \\eqref{eq:vac_linear_combo} does not transform by an overall phase, \n\\begin{align}\n    U\\ket{\\alpha} =\\frac{e^{i\\theta_1} \\ket{\\theta_1} + e^{i\\theta_2} \\ket{\\theta_2}}{\\sqrt{2}}\\,,\n\\label{eq:vac_linear_combo_large_gauge_transformation}\n\\end{align}"
+    mathematical_summary: U acts on the two components by exp(iθ₁) and exp(iθ₂) respectively.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-17"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:39:26Z"
+    notes: "Compare Ai:2024vfa#EQ-10. This passage uses positive phases, while the wave-functional convention at L674 uses a negative exponent."
+  - id: "Benabou:2025viy#CLAIM-28"
+    kind: claim
+    title: State invariance
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1053
+      line_end: 1058
+      latex_label: "eq:vac_linear_combo_large_gauge_transformation"
+      snippet_sha256: 6bc1d878722ba90c094b1217dc94717df2f7b9ac35c958d9170dd1ec69def2e6
+    latex_verbatim: "with $\\theta_1 \\neq \\theta_2$. It is not clearly physically meaningful  to write a superposition of states which live in different superselection sectors; doing so would require the Hilbert space to contain multiple $|\\theta\\rangle$ sectors. Suppose however that the Hilbert space does contain at least the sectors $\\ket{\\theta_1}$ and $\\ket{\\theta_2}$. In this case, we may first note that under large gauge transformation the state \\eqref{eq:vac_linear_combo} does not transform by an overall phase, \n\\begin{align}\n    U\\ket{\\alpha} =\\frac{e^{i\\theta_1} \\ket{\\theta_1} + e^{i\\theta_2} \\ket{\\theta_2}}{\\sqrt{2}}\\,,\n\\label{eq:vac_linear_combo_large_gauge_transformation}\n\\end{align}\nso \\eqref{eq:vac_linear_combo} breaks gauge invariance of the vacuum state. Though unusual, this is not so problematic as correlation functions of gauge-invariant operators $A$ are gauge-invariant; e.g, vacuum expectation values decompose as "
+    mathematical_summary: The authors conclude that the sum does not acquire an overall phase and interpret this as breaking vacuum gauge invariance.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-17"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:40:36Z"
+    notes: "For two nonzero independent components the condition is \\(e^{i\\theta_1}\\ne e^{i\\theta_2}\\) at L1053."
+  - id: "Benabou:2025viy#EQ-29"
+    kind: equation
+    title: One-point average
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1058
+      line_end: 1062
+      latex_label: "eq:correlation_funcs"
+      snippet_sha256: 4dde2a921f1f0e5c9fd58d1aa756622fc324947675a8cb2d99cd6b3f412002c2
+    latex_verbatim: "so \\eqref{eq:vac_linear_combo} breaks gauge invariance of the vacuum state. Though unusual, this is not so problematic as correlation functions of gauge-invariant operators $A$ are gauge-invariant; e.g, vacuum expectation values decompose as \n\\begin{align}\n\\bra{\\alpha}A\\ket{\\alpha} =\\frac{1}{2}\\bra{\\theta_1}A\\ket{\\theta_1}+\\frac{1}{2}\\bra{\\theta_2}A\\ket{\\theta_2}\\,.\n\\label{eq:correlation_funcs}\n\\end{align}"
+    mathematical_summary: For a gauge-invariant A the authors write its expectation in α as (A₁+A₂)/2 with Aᵢ the two diagonal values.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-17"
+      - "Benabou:2025viy#ASSUMP-19"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:39:26Z"
+  - id: "Benabou:2025viy#CLAIM-29"
+    kind: claim
+    title: Observables versus the state
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1058
+      line_end: 1058
+      latex_label: null
+      snippet_sha256: 09a643898e4ba90acd98943ee2efb92011d19967bc64538cfffae96845fce680
+    latex_verbatim: "so \\eqref{eq:vac_linear_combo} breaks gauge invariance of the vacuum state. Though unusual, this is not so problematic as correlation functions of gauge-invariant operators $A$ are gauge-invariant; e.g, vacuum expectation values decompose as "
+    mathematical_summary: The authors distinguish gauge invariance of correlation functions of invariant operators from the transformation of the vacuum vector.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-17"
+      - "Benabou:2025viy#ASSUMP-19"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:39:27Z"
+    notes: "Compare Ai:2024vfa#CLAIM-19 and the observable criterion in T001_177, AngleObservables.commutes_iff_multiplier, for a bounded operator on the one-band lattice."
+  - id: "Benabou:2025viy#EQ-30"
+    kind: equation
+    title: Value required by clustering
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1064
+      line_end: 1072
+      latex_label: "eq:D4"
+      snippet_sha256: b4cf3420fdb674897cf79c68ababb1160a2e0949770ea70962fc6dab41d0d5c4
+    latex_verbatim: |-
+      What is more problematic is that  \eqref{eq:vac_linear_combo} being the vacuum is inconsistent with locality, and in particular the cluster decomposition property, as we now show. We denote the eigenstates of the Hamiltonian as $\ket{\theta}$. They form an orthonormal basis and therefore $\bra{\theta}\ket{\theta^{\prime}} = \delta(\theta-\theta^{\prime})$ and the identity decomposes as $\mathds{1} = \int_{\theta}\ket{\theta}\bra{\theta}$. To preserve the locality of the theory, the cluster decomposition principle tells us that given two operators $A(x)$ and $B(y)$ invariant under $SU(3)$ gauge transformations, with $x$ and $y$ space-like separated and $|x-y|\to\infty$,
+      %
+      \begin{align}
+      \begin{split}
+          \bra{\alpha}A(x)B(y)\ket{\alpha} =& \bra{\alpha}A(x)\ket{\alpha} \bra{\alpha}B(y)\ket{\alpha}\\
+          =&\frac{1}{4}\bigg(\bra{\theta_1}A(x)\ket{\theta_1} + \bra{\theta_2}A(x)\ket{\theta_2}\bigg)\\
+          &\bigg(\bra{\theta_1}B(y)\ket{\theta_1} + \bra{\theta_2}B(y)\ket{\theta_2}\bigg)\,.
+          \label{eq:D4}
+      \end{split}
+    mathematical_summary: In the spacelike limit the paper requires the two-point function to approach (A₁+A₂)(B₁+B₂)/4.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-17"
+      - "Benabou:2025viy#ASSUMP-19"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-08"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:40:37Z"
+    notes: "Compare Ai:2024cnp#ASSUMP-04 on cluster decomposition. Ai:2024cnp#EQ-10 is related to T001_48, ClusterCancellation.finiteClusterCancellable_normalized_unit_iff_exists_real_angle, a criterion for finite convolution cancellation with normalized unit-modulus weights."
+  - id: "Benabou:2025viy#EQ-31"
+    kind: equation
+    title: Value from the diagonal resolution
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1074
+      line_end: 1082
+      latex_label: "eq:D5"
+      snippet_sha256: b452cedda01983409a6ec2aae58bc38d50379d68921779efb8db6d9a9e6799b6
+    latex_verbatim: |-
+      Here we used that $\bra{\theta}A(x)\ket{\theta'}\propto\delta(\theta-\theta')$ for any gauge-invariant operator $A$. However, the relation above is clearly not satisfied by the state in \eqref{eq:vac_linear_combo}, as we obtain
+      %
+      \begin{align}
+      \begin{split}
+          \bra{\alpha}A(x)B(y)\ket{\alpha} =& \int_{\theta}\bra{\alpha}A(x)\ket{\theta} \bra{\theta}B(y)\ket{\alpha}\\
+          =&\frac{1}{2}\bra{\theta_1}A(x)\ket{\theta_1}\bra{\theta_1}B(y)\ket{\theta_1}\\
+          +&\frac{1}{2}\bra{\theta_2}A(x)\ket{\theta_2}\bra{\theta_2}B(y)\ket{\theta_2}\,.
+          \label{eq:D5}
+      \end{split}
+    mathematical_summary: The paper inserts the θ resolution and obtains (A₁B₁+A₂B₂)/2.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-17"
+      - "Benabou:2025viy#ASSUMP-18"
+      - "Benabou:2025viy#ASSUMP-19"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-08"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:39:27Z"
+    notes: If each sector also has excited states, diagonality between sectors alone gives the mean of the sector two-point functions. Their reduction to products in the limit then requires clustering within each sector.
+  - id: "Benabou:2025viy#CLAIM-30"
+    kind: claim
+    title: Conclusion about the candidate vacuum
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1084
+      line_end: 1084
+      latex_label: null
+      snippet_sha256: 435e87ed13f840d684c39fe172503fe2cf7e8508430b80683dcd2cd3f628a8f7
+    latex_verbatim: "As \\eqref{eq:D4} and \\eqref{eq:D5} differ, $\\ket{\\alpha}$ does not satisfy the cluster decomposition principle and is therefore not a valid vacuum state. "
+    mathematical_summary: The authors conclude that the two expressions differ, the proposed state fails cluster decomposition and it cannot serve as the vacuum.
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-17"
+      - "Benabou:2025viy#ASSUMP-18"
+      - "Benabou:2025viy#ASSUMP-19"
+      - "Benabou:2025viy#ASSUMP-20"
+    validity_limits:
+      - "Benabou:2025viy#LIMIT-08"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:39:28Z"
+    notes: "The comparison needs a pair of permitted operators distinguishing the sectors. A conditional formulation for L1084 is \\(\\lim_{|x-y|\\to\\infty}\\langle A(x)B(y)\\rangle_{\\alpha,c}=(A_1-A_2)(B_1-B_2)/4\\ne0\\) for such a pair with constant one-point functions and clustering in each sector. Compare Ai:2020ptm#CLAIM-03, which concerns fixed topology."
+  - id: "Benabou:2025viy#ASSUMP-24"
+    kind: assumption
+    title: Large-colour suppression invoked for the current
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 1043
+      line_end: 1043
+      latex_label: null
+      snippet_sha256: ab4ab64172d07bfcdf27c8916fbec3d38f04ddf9bfc91c05839ac54105f8e9a9
+    latex_verbatim: "For a derivation of \\eqref{eq:WV_main} including the dependence of $\\chi_\\mathrm{YM}$ on the $\\eta$ and $K$ masses, see Ref.~\\cite{Veneziano:1979ec}. Interestingly, since \\eqref{eq:Lagrangian_largeN_YM} implies that the divergence of the axial current disappears in the large $N_c$ limit (as $1/N_c$), this relation suggests that $m_{\\eta'}$ is not due to instantons, and instead comes from fluctuations in the topological charge density."
+    mathematical_summary: The authors state that the axial current divergence disappears as 1/N_c in the large-N_c limit and invoke this scaling in their discussion of the mass mechanism.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:42:06Z"
+  - id: "Benabou:2025viy#CLAIM-31"
+    kind: claim
+    title: Finite-torus objection
+    inspire_key: "Benabou:2025viy"
+    arxiv_eprint: 2510.18951v1
+    source_ref:
+      file: main.tex
+      line_start: 401
+      line_end: 401
+      latex_label: null
+      snippet_sha256: a13acc8a3d56f96ca21edb81249e1ce46872fbbcc4ac3b3d490e3424a06ee861
+    latex_verbatim: "In \\eqref{eq:PathIntegral}, we sum over topological sectors labeled by $\\nu$ and send $\\nu \\to \\infty$; implicitly we also take the limit of infinite volume, $V \\to \\infty$. The claim of Ref.~\\cite{Ai:2024cnp} is that the only mathematically sound procedure is to first take $V \\to \\infty$ when computing the action in a given sector $\\nu$ and then $\\nu \\to \\infty$. This would lead to a vanishing neutron EDM, as well as a vanishing topological susceptibility of QCD, independently of $\\bar{\\theta}$ \\footnote{In later work by the same authors Ref.~\\cite{Ai:2024vfa}, a similar argument is presented that does not rely on taking the limit of infinite-volume. There it is claimed that the theta-parameter of pure Yang--Mills theory on the 4D Euclidean torus does not have physical effects. This claim is incorrect for the same reasons we discuss. Note that in Appendix \\ref{app:1+1QED} we present a finite-volume construction where the theta-term clearly has physical effects, 1+1D QED on a circle. }. Recall that the topological susceptibility of QCD is given by"
+    mathematical_summary: "The authors separately dispute the assertion they attribute to Ai:2024vfa that the angle has no physical effect in pure Yang–Mills on a Euclidean four-torus. They point to the circle example at finite volume, independently of taking a volume limit."
+    assumptions:
+      - "Benabou:2025viy#ASSUMP-08"
+      - "Benabou:2025viy#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:42:06Z"
+    notes: "Compare Ai:2024vfa#CLAIM-10 and Ai:2024vfa#CLAIM-19. Benabou:2025viy#EQ-15 records the supporting spectrum in two dimensions."
