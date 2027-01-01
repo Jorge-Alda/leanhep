@@ -1,0 +1,34 @@
+{
+  "id": "20270101T111729Z_arossia94_F002-27_beb4f1",
+  "task_id": "F002-27",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Corrected the public scope of the radial comparison. In dimension two with gamma = 1, fixed positive c, K, mu and Lambda, and mu Lambda < 1, the integral eventually exceeds c0 / (K² log²(1/(mu eps)) eps²) as eps approaches zero from above, for any fixed real c0. The comparison fails at c = 0 with K = mu = c0 = 1 and Lambda = 1/2. For positive radii the logarithmic zero lies in the interval when eps ≤ 1/mu ≤ Lambda and mu > 0. At gamma = 0 the logarithmic factor is one there.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_27.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 12,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 1227,
+  "created_at": "2027-01-01T11:17:29Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "6f92f8ab9610a50943e55102c93a6bfc92450e499d1e11a3c060e899cf8dcb20",
+    "report_sha256": "e9f45eaaf48f88be9e0bfe00b94bfd91bb64ca5b26e3c83041d6a4ab42c56101",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T11:08:08Z"
+  }
+}
