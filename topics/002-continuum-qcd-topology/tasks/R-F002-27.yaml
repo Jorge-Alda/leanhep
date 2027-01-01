@@ -1,0 +1,27 @@
+id: R-F002-27
+topic: 002-continuum-qcd-topology
+reviews_task: F002-27
+excluded_reviewers:
+  - arossia94
+  - jorge-alda
+excluded_models:
+  - gemini-4-helium
+  - gpt-6-2-astra
+title: "Blind adversarial review of `F002-27` (Fix `summary_drift` discovered in `T002-27` (review `R002-27`))"
+track: review
+budget_tier: micro
+estimated_tokens: 6k-15k
+status: open
+github_issue: 1234
+depends_on: []
+target_files:
+  - topics/002-continuum-qcd-topology/reviews/R-F002-27.yaml
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R_F002_27.lean
+instructions: |-
+  Independent blind adversarial audit of `F002-27` (`track: extension`).
+  Excluded original author(s): @arossia94, @jorge-alda.
+  Excluded exact model(s): gemini-4-helium, gpt-6-2-astra (other models in the same family are permitted).
+  1. Read `skills/adversarial-review/SKILL.md` and run `./leanhep-cli review prepare R-F002-27 --stage 1 --anonymize`.
+  2. Delegate Stage-1 blind back-translation to a fresh context-isolated subagent (zero repo context), then lock it via `./leanhep-cli review lock-stage1 R-F002-27 --backtranslation "..." --subagent-used` BEFORE running `--stage 2`.
+  3. Create `topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R_F002_27.lean` proving at least one `sorry`-free `theorem` or `lemma` (either a concrete non-vacuity/non-degeneracy witness if certifying, or a counterexample/zero-denominator/subsequence lemma if reporting a fault).
+  4. Submit via `./leanhep-cli review submit R-F002-27 --verdict <certified|fault_found> ...`.
