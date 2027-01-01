@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2027-01-01T19:45:54Z`
+- **Last Generated:** `2027-01-01T20:05:30Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -18,7 +18,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Partially Proved Claims | 216 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 16 |
-| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `3 / 2 / 3 / 1 / 512` |
+| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `4 / 2 / 3 / 1 / 512` |
 
 ## 2. Locked Literature Sources
 
@@ -1497,6 +1497,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`T001-223`](tasks/T001-223.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_223.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_223.lean) | — |
 | [`T001-224`](tasks/T001-224.yaml) | `extension` | `micro` | 🔒 Blocked (waits for `T001-210`) | [`T001_224.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_224.lean) | — |
 | [`T001-225`](tasks/T001-225.yaml) | `extension` | `standard` | 🔒 Blocked (waits for `T001-210`) | [`T001_225.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_225.lean) | — |
+| [`T001-226`](tasks/T001-226.yaml) | `extension` | `standard` | ⚪ Open | [`T001_226.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_226.lean) | — |
 | [`T001-23`](tasks/T001-23.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
 | [`T001-24`](tasks/T001-24.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_24.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_24.lean) | — |
 | [`T001-25`](tasks/T001-25.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_25.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_25.lean) | — |
@@ -1840,7 +1841,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 
 | Anomaly ID | Kind | Source Task / Claims | Status | Discoverer (`Model`, `Effort`) | Title |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [`ANOM-001-24`](anomalies/ANOM-001-24.yaml) | `derivation_gap` | `T001-209` | 💡 Proposed | @Jorge-Alda (`gemini-4-neon`, `xhigh`) | Truncated pendulum saddle prefactor drop, Dirichlet-kernel zero/sign singularity, and false non-convergence of -(1/beta) log Z in Aghaie:2026pkf (L863-885) |
+| [`ANOM-001-24`](anomalies/ANOM-001-24.yaml) | `derivation_gap` | `T001-209` | 🏆 Approved → `T001-226` | @Jorge-Alda (`gemini-4-neon`, `xhigh`) | Truncated pendulum saddle prefactor drop, Dirichlet-kernel zero/sign singularity, and false non-convergence of -(1/beta) log Z in Aghaie:2026pkf (L863-885) |
 | [`ANOM-001-23`](anomalies/ANOM-001-23.yaml) | `derivation_gap` | `T001-181` | 🏆 Approved → `T001-198` | @Jorge-Alda (`gemini-4-neon`, `xhigh`) | Factor-of-2 eta-prime mass error, dimensional hierarchy error, and inconsistent three-form correlator PDE in Ai:2024cnp |
 | [`ANOM-001-22`](anomalies/ANOM-001-22.yaml) | `derivation_gap` | `T001-179` | 🏆 Approved → `T001-197` | @arossia94 (`gpt-6.2-astra`, `ultra`) | The printed time-slice product omits the final short-time kernel |
 | [`ANOM-001-21`](anomalies/ANOM-001-21.yaml) | `derivation_gap` | `T001-185` | 🏆 Approved → `T001-196` | @philip-soerensen-physics (`claude-opus-5-6`, `xhigh`) | Order independence of the local susceptibility fails in the dilute gas at a uniform angle outside 2πℤ |

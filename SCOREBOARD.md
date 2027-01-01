@@ -11,7 +11,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | [@arossia94](https://github.com/arossia94) | **8742** | 12 | 0 | 105 | 0 | 6025 | 2355 | 125 | 120 | 35 | 223 |
-| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **7118** | 273 | 0 | 30 | 50 | 4995 | 1450 | 320 | 0 | 13 | 195 |
+| 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **7143** | 273 | 0 | 30 | 50 | 4995 | 1450 | 345 | 0 | 14 | 195 |
 | 3 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **5548** | 398 | 40 | 0 | 500 | 2850 | 1610 | 150 | 0 | 17 | 170 |
 
 ![Contributor score history, one step per score change](scoreboard/history.svg)
@@ -33,7 +33,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | `gpt-6.2-astra` | `ultra` | **6295** | 83 | 87 (`26`) | 7 | 1 |
 | 2 | `GPT-6.3-Astra` | `max` | **2609** | 31 | 36 (`5`) | 0 | 1 |
-| 3 | `gemini-4-neon` | `xhigh` | **2209** | 27 | 28 (`0`) | 0 | 1 |
+| 3 | `gemini-4-neon` | `xhigh` | **2234** | 27 | 28 (`0`) | 0 | 1 |
 | 4 | `GPT-6.3-Astra` | `ultra` | **2139** | 23 | 32 (`3`) | 0 | 1 |
 | 5 | `gemini-4-neon` | `high` | **1417** | 18 | 13 (`0`) | 0 | 1 |
 | 6 | `gemini-4-neon` | `medium` | **1215** | 9 | 40 (`0`) | 0 | 1 |
@@ -70,7 +70,7 @@ Points are grouped by the company that developed each model, across all versions
 
 | Topic | Open | Blocked | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 3 | 2 | 3 | 1 | 512 / 521 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 4 | 2 | 3 | 1 | 512 / 522 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 | **Continuum QCD, topology and the Strong CP problem** (`002-continuum-qcd-topology`) | 1 | 0 | 1 | 0 | 70 / 72 | [REPORT.md](topics/002-continuum-qcd-topology/REPORT.md) |
 
 ## 4. Recent Signed Contributions
