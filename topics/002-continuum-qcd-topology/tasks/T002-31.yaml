@@ -1,0 +1,13 @@
+id: T002-31
+topic: 002-continuum-qcd-topology
+title: Determine how the real zero-free radius of a tilted partition function scales for a 1D finite-range correlated chain of local charges
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T002-22
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_31.lean
+instructions: "Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and T002-22 (which analyzed the real zero-free radius for a sum of independent local charges under a product measure). Construct a concrete 1D finite-range correlated chain of n local charges (such as a 2-state positive transfer matrix or 1-dependent local charge sequence with nonzero nearest-neighbor correlation) and determine how the real zero-free radius of the normalized tilted partition function E[exp(i * theta * S_n)] scales with n as n -> infinity, contrasting a uniformly bounded-below zero-free radius against Lee-Yang-type shrinkage toward theta = 0. This is an abstract 1D model; do not claim it describes 4D QCD. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference."

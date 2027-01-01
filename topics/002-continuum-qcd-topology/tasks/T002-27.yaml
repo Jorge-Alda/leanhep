@@ -1,0 +1,13 @@
+id: T002-27
+topic: 002-continuum-qcd-topology
+title: "Evaluate 2D and 4D continuum annulus integrals for power-law and logarithmically softened correlators (Aguado:2005kp#EQ-02, #EQ-09..#EQ-11, #EQ-14, #CLAIM-03, #CLAIM-06)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T002-25
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_27.lean
+instructions: "Use a fresh blind worker on neutral formulas before physical interpretation. Evaluate the exact radial annulus integrals integral_{eps <= |x| <= Lambda} F_0(x) d^d x as eps -> 0^+ in dimensions d = 2 and d = 4 for the naive power-law correlator F_0(x) = c * |x|^(-2*d) (Aguado:2005kp#EQ-02, #EQ-11) and the logarithmically softened correlator F_0(x) = c * |x|^(-2*d) * (log(1 / (mu * |x|)))^(-gamma) (Aguado:2005kp#EQ-09, #EQ-14). Derive the leading eps -> 0^+ asymptotic (testing Aguado:2005kp#EQ-10) and classify the exact divergence rate in eps and log(1/eps) across all real gamma (Aguado:2005kp#CLAIM-03, #CLAIM-06). Keep continuum QFT renormalization separate. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a source-linked ProvenanceRecord."

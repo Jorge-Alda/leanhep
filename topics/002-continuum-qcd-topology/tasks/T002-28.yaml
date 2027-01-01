@@ -1,0 +1,14 @@
+id: T002-28
+topic: 002-continuum-qcd-topology
+title: Test non-constant integer-valued charges on excised subspaces of the SU(3) lattice configuration space and their zero-extended response
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T002-15
+  - T002-16
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_28.lean
+instructions: "Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and T002-15 / T002-16. T002-15 proved that every globally continuous integer-valued charge on the full compact connected space YM.QCD.Lat.Grid n is constant and gives trivial tilted response. Test whether excising a closed non-admissible locus from YM.QCD.Lat.Grid n (or constructing a concrete disconnected open subset of Grid n) admits a non-constant continuous integer-valued charge Q whose extension by zero to all of Grid n is bounded and measurable, and determine whether the resulting zero-extended charge yields nonzero finite curvature under T002-16's bounded-measurable response formulas. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference."

@@ -1,0 +1,13 @@
+id: T002-29
+topic: 002-continuum-qcd-topology
+title: Extend finite response formulas for bounded measurable charges from the unit observable to arbitrary bounded measurable local observables
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T002-16
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_29.lean
+instructions: "Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and T002-16 (which restricted its bounded-measurable-charge response formulas to the unit observable 1). For a fixed finite regulator R : YM.Massive.Regulator n F with nonnegative gauge rate and nonzero real partition function Z, a bounded measurable real charge Q, and an arbitrary bounded measurable (or continuous) complex observable O on YM.QCD.Lat.Grid n, establish the exact first and second theta-derivatives at theta = 0 of the tilted expectation <O>_theta in terms of the connected cumulants <O Q>_c and <O Q^2>_c, and determine when the first derivative vanishes under T002-13's symmetry hypotheses. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference."

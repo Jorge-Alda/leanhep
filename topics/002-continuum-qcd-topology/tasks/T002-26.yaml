@@ -1,0 +1,13 @@
+id: T002-26
+topic: 002-continuum-qcd-topology
+title: "Formalize the 2D lattice contact-vs-separated susceptibility decomposition and clipped-cell annulus bound (Aguado:2005kp#EQ-03, #EQ-04, #EQ-07, #EQ-08, #CLAIM-01)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T002-25
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_26.lean
+instructions: "Use a fresh blind worker on neutral formulas before physical interpretation. Formalize the discrete 2D lattice topological susceptibility decomposition chi_t = C(a) - sum_{x != 0} a^2 F_a(x) (Aguado:2005kp#EQ-03, #EQ-04, #CLAIM-01) under nonnegativity chi_t >= 0 and reflection-positivity sign F_a(x) >= 0 for x != 0. Test the piecewise-constant clipped-cell annulus lower bound and the conditional factor-of-2 continuum annulus bound (Aguado:2005kp#EQ-07, #EQ-08, incorporating the lattice-spacing scaling and clipped-cell area noted in R002-25) under explicit uniform-convergence and sign hypotheses on an annulus eps <= |x| <= Lambda. Keep nonperturbative 2D O(3) dynamics separate. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a source-linked ProvenanceRecord."

@@ -631,7 +631,7 @@ Seeded on 2026-12-29 after auditing tasks and reviews closed in the last 24 hour
 | Task | Claim IDs | Question | Status |
 | :--- | :--- | :--- | :--- |
 | [`T001-202`](../tasks/T001-202.yaml) | `Ai:2024vfa#CLAIM-03`, `#EQ-12`, `#EQ-14`, `#EQ-16` | Test whether the conjugated boundary-changing constraint $G_s$ commutes with a full electric-plus-magnetic Hamiltonian $H = E^2 + V$ and preserves its kernel under finite-time evolution on `T001-187`'s 2D plane model. | *merged (`R001-202` open)* |
-| [`T001-203`](../tasks/T001-203.yaml) | `Ai:2024cnp#EQ-88`–`#EQ-94`, `#CLAIM-121`–`#CLAIM-130` | Extend `T001-198`'s single-edge zero-flux Gaussian three-form model to an $N$-site chain and evaluate the $\epsilon \to 0^+$ site correlator and subvolume vs full-volume susceptibility scaling. | *merged (`R001-203` open; coupled $\eta'$–three-form model moved to `T001-206`)* |
+| [`T001-203`](../tasks/T001-203.yaml) / [`F001-203`](../tasks/F001-203.yaml) | `Ai:2024cnp#EQ-88`–`#EQ-94`, `#CLAIM-121`–`#CLAIM-130` | Extend `T001-198`'s single-edge zero-flux Gaussian three-form model to an $N$-site chain and evaluate the $\epsilon \to 0^+$ site correlator and subvolume vs full-volume susceptibility scaling. | *completed via `F001-203`; certified by `R-F001-203` (coupled $\eta'$–three-form model moved to `T001-206`)* |
 
 ### Tier 3 Additions from `T001-180` & `T001-181` Extractions
 - Continuum Lefschetz-thimble / integration-contour prose (`Ai:2024cnp#CLAIM-08`–`#CLAIM-43`), continuum PCAC / anomalous Ward-identity operator derivations (`Ai:2024cnp#EQ-102`–`#EQ-104`, `#EQ-107`, `#CLAIM-142`–`#CLAIM-149`), and summary physical-conclusion claims (`Ai:2022htq#CLAIM-03`–`#CLAIM-08`) remain deferred in Tier 3.
@@ -642,20 +642,20 @@ Seeded on 2026-12-29 after auditing tasks and reviews closed in the last 24 hour
 
 ## Wave 20 — Focused Follow-Ups from Wave 19 (`T001-204`–`T001-206`)
 
-Seeded on 2026-12-30 after auditing Wave 19 (`T001-199`–`T001-203`, `R001-199`, `R001-200`). *(Topic 002 Wave 1 `T002-01`–`T002-12` and `R002-01`–`R002-12` were also completed in the last 24 hours and already followed up by `T002-13`–`T002-25` in PR #1085.)*
+Seeded on 2026-12-30 after auditing Wave 19 (`T001-199`–`T001-203`, `R001-199`, `R001-200`). *(Updated 2027-01-01: `T001-205` certified by `R001-205`, `T001-204` merged/`pending_review`, `T001-206` in progress; no new Topic 001 gaps to promote.)*
 
 ### Tier 1 — Analytic & Algebraic Targets (`T001-204`–`T001-205`)
 
-| Task | Claim IDs | Question | Depends on |
+| Task | Claim IDs | Question | Status |
 | :--- | :--- | :--- | :--- |
-| [`T001-204`](../tasks/T001-204.yaml) | `Ai:2024cnp#EQ-98`, `#EQ-99`, `#CLAIM-132`–`#CLAIM-135` | Evaluate the massive-correlator susceptibility $\chi_0 p^2/(p^2 + m_K^2)$ on a sharp spatial window $[-R, R]$ (1D) vs `T001-199`'s smooth Gaussian window, comparing the exact large-$R m_K$ decay rate ($e^{-m_K R}$ vs algebraic $2/z$) and small-$R m_K$ limit. | `T001-199` |
-| [`T001-205`](../tasks/T001-205.yaml) | `Ai:2024cnp#CLAIM-150`, `#EQ-105`, `#EQ-106` | Determine the three-flavour ($m_u, m_d, m_s > 0$) axial-phase allocation eliminating neutral meson mixing at linear order (testing the reduced-mass coefficient $(m_u^{-1} + m_d^{-1} + m_s^{-1})^{-1}$ of `#CLAIM-150`) and classify the exact nonlinear Dashen condition at $\bar\alpha = \pi$. | `T001-200` |
+| [`T001-204`](../tasks/T001-204.yaml) | `Ai:2024cnp#EQ-98`, `#EQ-99`, `#CLAIM-132`–`#CLAIM-135` | Evaluate the massive-correlator susceptibility $\chi_0 p^2/(p^2 + m_K^2)$ on a sharp spatial window $[-R, R]$ (1D) vs `T001-199`'s smooth Gaussian window, comparing the exact large-$R m_K$ decay rate ($e^{-m_K R}$ vs algebraic $2/z$) and small-$R m_K$ limit. | *merged (`R001-204` open)* |
+| [`T001-205`](../tasks/T001-205.yaml) | `Ai:2024cnp#CLAIM-150`, `#EQ-105`, `#EQ-106` | Determine the three-flavour ($m_u, m_d, m_s > 0$) axial-phase allocation eliminating neutral meson mixing at linear order (testing the reduced-mass coefficient $(m_u^{-1} + m_d^{-1} + m_s^{-1})^{-1}$ of `#CLAIM-150`) and classify the exact nonlinear Dashen condition at $\bar\alpha = \pi$. | *completed; certified by `R001-205`* |
 
 ### Tier 2 — Coupled Lattice Toy Model (`T001-206`)
 
-| Task | Claim IDs | Question | Depends on |
+| Task | Claim IDs | Question | Status |
 | :--- | :--- | :--- | :--- |
-| [`T001-206`](../tasks/T001-206.yaml) | `Ai:2024cnp#EQ-88`–`#EQ-94`, `#CLAIM-119`, `#CLAIM-120`, `#CLAIM-131` | Couple a massive scalar field $\eta'_i$ to `T001-203`'s $N$-site zero-flux divergence $(D L)_i$ and determine the exact $\eta'$ mass-squared shift across zero vs nonzero modes and the resulting subvolume vs full-volume susceptibility. | `T001-203` |
+| [`T001-206`](../tasks/T001-206.yaml) | `Ai:2024cnp#EQ-88`–`#EQ-94`, `#CLAIM-119`, `#CLAIM-120`, `#CLAIM-131` | Couple a massive scalar field $\eta'_i$ to `T001-203`'s $N$-site zero-flux divergence $(D L)_i$ and determine the exact $\eta'$ mass-squared shift across zero vs nonzero modes and the resulting subvolume vs full-volume susceptibility. | *open (depends on `T001-203`, now certified)* |
 
 ---
 
