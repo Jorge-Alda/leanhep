@@ -10,18 +10,25 @@ power-law correlator (`γ = 0`; `Aguado:2005kp#EQ-02`, `#EQ-11`) and the
 logarithmically softened correlator (`γ : ℝ`, including `γ = 1, 2`;
 `Aguado:2005kp#EQ-09`, `#EQ-14`).
 
-Establishes:
-1. Closed-form exact values for `γ = 0` (`d = 2` and `d = 4`).
-2. The change of variables `t = log(1 / (μ r))` and integration-by-parts
-   identity for general `d > 0` and `γ : ℝ` under the pole-avoidance constraint
-   `μ * Λ < 1` (and documents the pole locus `r = 1 / μ` when `μ * Λ ≥ 1`).
-3. The exact leading `ε → 0⁺` asymptotic:
-   `ε^d * (log(1 / ε))^γ * I_d(ε, Λ; c, μ, γ) → ω_d * c / d`
-   for all `d > 0`, `μ > 0`, `μ * Λ < 1`, and `γ : ℝ` (specializing to
-   `π c` in `d = 2` and `π² c / 2` in `d = 4`).
-4. Explicit comparison with `c_0 / (β² ε^d)` under asymptotic scaling
-   `β(ε) ~ K log(1 / ε)` (`K > 0`), testing `Aguado:2005kp#EQ-10`, `#CLAIM-03`,
-   and `#CLAIM-06`.
+For positive endpoints the power-law integrals have closed forms in dimensions
+two and four. For the substitution `t = log(1 / (μ r))`, assume `μ > 0`,
+`0 < ε ≤ Λ` and `μ * Λ < 1`. The logarithm is then positive throughout
+the interval. For `μ > 0` it vanishes at `1 / μ`, which belongs to the interval
+when `ε ≤ 1 / μ ≤ Λ`. At `γ = 0` the logarithmic factor is identically one,
+including at this point.
+
+Fix a positive natural dimension `d`, real `c, γ`, and positive `μ, Λ` with
+`μ * Λ < 1`. As `ε → 0⁺`, the product
+`ε^d * (log(1 / (μ ε)))^γ * I_d(ε, Λ; c, μ, γ)` tends to `ω_d * c / d`.
+With the surface factor used here the limit is `π c` in dimension two,
+`π² c / 2` in dimension four and zero in other positive dimensions.
+
+In dimension two, take `γ = 1` and fix `c, K, μ, Λ > 0` with `μ * Λ < 1`.
+For every fixed real `c₀`, the integral eventually exceeds
+`c₀ / (K² (log(1 / (μ ε)))² ε²)` as `ε → 0⁺`. The amplitude hypothesis
+matters. With `c = 0`, `K = μ = c₀ = 1` and `Λ = 1/2`, the integral is zero
+and the comparison term is positive for `0 < ε < 1/2`
+(see `Audits.R002_27.zero_amplitude_fails_comparison`).
 
 - **Inspire Key:** `Aguado:2005kp` (`hep-lat/0503015v2`)
 - **LaTeX Sources:**
@@ -53,7 +60,7 @@ def sphereArea : ℕ → ℝ
 def radialAnnulusIntegral (d : ℕ) (c μ γ ε Λ : ℝ) : ℝ :=
   sphereArea d * ∫ r in ε..Λ, c * r ^ (-(d : ℝ) - 1) * (Real.log (1 / (μ * r))) ^ (-γ)
 
-/-- Pole-avoidance condition: for `0 < ε ≤ Λ` and `0 < μ`, `μ * Λ < 1` ensures
+/-- For `0 < ε ≤ Λ` and `0 < μ`, `μ * Λ < 1` ensures
 `log(1 / (μ * r)) > 0` everywhere on `[ε, Λ]`. -/
 theorem log_inv_pos_on_Icc {μ ε Λ r : ℝ} (hμ : 0 < μ) (hε : 0 < ε) (hμΛ : μ * Λ < 1)
     (hr : r ∈ Set.Icc ε Λ) :
@@ -63,7 +70,7 @@ theorem log_inv_pos_on_Icc {μ ε Λ r : ℝ} (hμ : 0 < μ) (hε : 0 < ε) (hμ
   have hprod_lt : μ * r < 1 := lt_of_le_of_lt (mul_le_mul_of_nonneg_left hr.2 hμ.le) hμΛ
   exact Real.log_pos (one_lt_one_div hprod_pos hprod_lt)
 
-/-- Pole locus failure: when `μ * Λ ≥ 1` and `0 < ε ≤ 1 / μ`, the point `r = 1 / μ`
+/-- For `μ > 0`, when `μ * Λ ≥ 1` and `ε ≤ 1 / μ`, the point `r = 1 / μ`
 lies in `[ε, Λ]` and the logarithmic factor `log(1 / (μ * r))` vanishes there. -/
 theorem log_inv_vanishes_at_pole {μ ε Λ : ℝ} (hμ : 0 < μ) (hε : ε ≤ 1 / μ) (hΛ : 1 ≤ μ * Λ) :
     (1 / μ) ∈ Set.Icc ε Λ ∧ Real.log (1 / (μ * (1 / μ))) = 0 := by
@@ -71,7 +78,7 @@ theorem log_inv_vanishes_at_pole {μ ε Λ : ℝ} (hμ : 0 < μ) (hε : ε ≤ 1
   · rw [div_le_iff₀ hμ]; linarith
   · simp [hμ.ne']
 
-/-- Exact power-law radial annulus integral in `d = 2` (`γ = 0`; `Aguado:2005kp#EQ-02`). -/
+/-- For positive ε and Λ, the exact power-law radial annulus integral in `d = 2` (`γ = 0`; `Aguado:2005kp#EQ-02`). -/
 theorem exact_powerlaw_2d {c μ ε Λ : ℝ} (hε : 0 < ε) (hΛ : 0 < Λ) :
     radialAnnulusIntegral 2 c μ 0 ε Λ = π * c * (ε ^ (-2 : ℝ) - Λ ^ (-2 : ℝ)) := by
   unfold radialAnnulusIntegral sphereArea
@@ -93,7 +100,7 @@ theorem exact_powerlaw_2d {c μ ε Λ : ℝ} (hε : 0 < ε) (hΛ : 0 < Λ) :
   norm_num
   ring
 
-/-- Exact power-law radial annulus integral in `d = 4` (`γ = 0`; `Aguado:2005kp#EQ-11`). -/
+/-- For positive ε and Λ, the exact power-law radial annulus integral in `d = 4` (`γ = 0`; `Aguado:2005kp#EQ-11`). -/
 theorem exact_powerlaw_4d {c μ ε Λ : ℝ} (hε : 0 < ε) (hΛ : 0 < Λ) :
     radialAnnulusIntegral 4 c μ 0 ε Λ = (π ^ 2 * c / 2) * (ε ^ (-4 : ℝ) - Λ ^ (-4 : ℝ)) := by
   unfold radialAnnulusIntegral sphereArea
@@ -115,7 +122,7 @@ theorem exact_powerlaw_4d {c μ ε Λ : ℝ} (hε : 0 < ε) (hΛ : 0 < Λ) :
   norm_num
   ring
 
-/-- General exponential-log integral: for `0 < a < b` and any `d > 0`, `γ : ℝ`,
+/-- General exponential-log integral: for `0 < a ≤ b` and real `d, γ`,
 `∫_{t=a}^b exp(d * t) * t^{-γ} dt` satisfies integration by parts:
 `d * ∫_a^b e^{dt} t^{-γ} = e^{db} b^{-γ} - e^{da} a^{-γ} + γ ∫_a^b e^{dt} t^{-γ-1}`. -/
 theorem ibp_exp_rpow {d γ a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
@@ -156,7 +163,8 @@ theorem ibp_exp_rpow {d γ a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
   rw [hpull1, hpull2] at hftc
   linarith
 
-/-- Change of variables `t = log(1 / (μ * r))` turns the radial annulus integral
+/-- For `μ > 0`, `0 < ε ≤ Λ` and `μ * Λ < 1`, the substitution
+`t = log(1 / (μ * r))` turns the radial annulus integral
 into `ω_d * c * μ^d * ∫_{log(1/(μΛ))}^{log(1/(με))} exp(d * t) * t^{-γ} dt`. -/
 theorem radialAnnulusIntegral_eq_exp_rpow (d : ℕ) {c μ γ ε Λ : ℝ}
     (hμ : 0 < μ) (hε : 0 < ε) (hεΛ : ε ≤ Λ) (hμΛ : μ * Λ < 1) :
@@ -465,9 +473,8 @@ theorem tendsto_log_one_div_mul_atTop {μ : ℝ} (hμ : 0 < μ) :
     (tendsto_inv_nhdsGT_zero.comp hmul).congr fun ε => by simp [one_div]
   exact Real.tendsto_log_atTop.comp hinv
 
-/-- Exact `ε → 0⁺` leading asymptotic in any dimension `d ∈ {2, 4}` and for any
-exponent `γ : ℝ` under the pole-avoidance constraint `μ * Λ < 1`:
-`ε^d * (log(1 / (μ * ε)))^γ * I_d(ε, Λ; c, μ, γ) → ω_d * c / d`. -/
+/-- Fix positive natural `d`, real `c, γ`, and positive `μ, Λ` with `μ * Λ < 1`.
+As `ε → 0⁺`, `ε^d * (log(1 / (μ * ε)))^γ * I_d(ε, Λ; c, μ, γ) → ω_d * c / d`. -/
 theorem tendsto_radialAnnulus_asymptotic (d : ℕ) (hd : 0 < d) {c μ γ Λ : ℝ}
     (hμ : 0 < μ) (hΛ : 0 < Λ) (hμΛ : μ * Λ < 1) :
     Tendsto (fun ε : ℝ =>
@@ -504,7 +511,8 @@ theorem tendsto_radialAnnulus_asymptotic (d : ℕ) (hd : 0 < d) {c μ γ Λ : �
       (μ ^ (d : ℝ) * μ ^ (-(d : ℝ)) * hεd + hμd)
   simpa using hmain.congr' hcongr.symm
 
-/-- `Aguado:2005kp#EQ-10` specialization (`d = 2`, `γ = 2`):
+/-- `Aguado:2005kp#EQ-10` specialization for `d = 2`, `γ = 2`.
+Fix real `c` and positive `μ, Λ` with `μ * Λ < 1`. As `ε → 0⁺`,
 `ε² (log(1 / (μ ε)))² I_2(ε, Λ; c, μ, 2) → π c`. -/
 theorem tendsto_2d_log2 {c μ Λ : ℝ} (hμ : 0 < μ) (hΛ : 0 < Λ) (hμΛ : μ * Λ < 1) :
     Tendsto (fun ε : ℝ =>
@@ -521,7 +529,8 @@ theorem tendsto_2d_log2 {c μ Λ : ℝ} (hμ : 0 < μ) (hΛ : 0 < Λ) (hμΛ : �
   rw [hfun, ← hlim]
   exact h
 
-/-- `Aguado:2005kp#EQ-14` specialization (`d = 4`, `γ = 2`):
+/-- `Aguado:2005kp#EQ-14` specialization for `d = 4`, `γ = 2`.
+Fix real `c` and positive `μ, Λ` with `μ * Λ < 1`. As `ε → 0⁺`,
 `ε⁴ (log(1 / (μ ε)))² I_4(ε, Λ; c, μ, 2) → π² c / 2`. -/
 theorem tendsto_4d_log2 {c μ Λ : ℝ} (hμ : 0 < μ) (hΛ : 0 < Λ) (hμΛ : μ * Λ < 1) :
     Tendsto (fun ε : ℝ =>
@@ -538,9 +547,9 @@ theorem tendsto_4d_log2 {c μ Λ : ℝ} (hμ : 0 < μ) (hΛ : 0 < Λ) (hμΛ : �
   rw [hfun, ← hlim]
   exact h
 
-/-- Regime contrast for `γ = 1` vs `γ = 2` under `β ~ K log(1 / (μ ε))`:
-for `c > 0`, `K > 0`, and any `c_0 ≥ 0`, the `γ = 1` integral in `d = 2`
-eventually strictly exceeds `c_0 / (K² (log(1 / (μ ε)))² ε²)`. -/
+/-- In dimension two with `γ = 1`, fix positive `c, K, μ, Λ` with `μ * Λ < 1`.
+For any real `c₀`, the integral eventually strictly exceeds
+`c₀ / (K² (log(1 / (μ ε)))² ε²)` as `ε → 0⁺`. -/
 theorem log1_violates_beta2_bound {c c₀ K μ Λ : ℝ}
     (hc : 0 < c) (hK : 0 < K) (hμ : 0 < μ) (hΛ : 0 < Λ) (hμΛ : μ * Λ < 1) :
     ∀ᶠ ε in 𝓝[>] 0,
