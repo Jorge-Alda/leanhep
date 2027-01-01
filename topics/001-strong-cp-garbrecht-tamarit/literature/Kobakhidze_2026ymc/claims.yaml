@@ -464,7 +464,16 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:23:36Z"
-    notes: "Directly answered in Ai:2024cnp#ASSUMP-43, Ai:2024cnp#ASSUMP-44, Ai:2024cnp#EQ-52, Ai:2024cnp#CLAIM-85, Ai:2024cnp#CLAIM-86, Ai:2024cnp#CLAIM-87, and Ai:2024cnp#CLAIM-90; Chern-Simons boundary flux and gauge-shift identities appear in LeanHEP/Topics/StrongCP/Extensions/T001_152.lean and LeanHEP/Topics/StrongCP/Extensions/T001_159.lean."
+    notes: |-
+      Directly answered in Ai:2024cnp#ASSUMP-43, Ai:2024cnp#ASSUMP-44, Ai:2024cnp#EQ-52, Ai:2024cnp#CLAIM-85, Ai:2024cnp#CLAIM-86, Ai:2024cnp#CLAIM-87, and Ai:2024cnp#CLAIM-90; Chern-Simons boundary flux and gauge-shift identities appear in LeanHEP/Topics/StrongCP/Extensions/T001_152.lean and LeanHEP/Topics/StrongCP/Extensions/T001_159.lean.
+      With the DEF-01 and EQ-08 conventions, define the outward flux on \(S_r^3\) by
+      \(C_r(X)=(8\pi^2)^{-1}\int_{S_r^3}\mathrm{Tr}(X\wedge dX+\tfrac23 X^3)\),
+      where powers use wedge products. Since \(F_X=dX+X^2\), the integrand is
+      \(\mathrm{Tr}(X\wedge F_X-\tfrac13 X^3)\). Writing
+      \(F_X=\tfrac12 F_{\rho\sigma}\,dx^\rho\wedge dx^\sigma\) gives the component
+      normalization of strongCP.tex L262 and L267–268. For a smooth global potential on
+      the ball, Stokes' theorem gives \(C_R(X)=(8\pi^2)^{-1}\int_{B_R^4}\mathrm{Tr}(F_X^2)\).
+      The exterior contribution in L262 enters with a minus sign. See EQ-11 and CLAIM-05.
   - id: "Kobakhidze:2026ymc#EQ-08"
     kind: equation
     title: Pure-boundary edge-mode winding integral for nu(R)
@@ -641,6 +650,17 @@ items:
       on the exterior at strongCP.tex L308. At L315–316 use the tangential matrix equality
       \(\bar A_t=\bar g D_t[\bar{\mathcal A}]\bar g^{-1}\) on \(r=R\).
       With \(\bar g=u\), substitution gives \(s^2 u\partial_t u^{-1}/(s^2+\rho^2)\).
+      For \(R,\rho>0\) and \(|\bar x|<R\), the corrected exterior expression can be
+      extended smoothly as a potential. Multiply it by a smooth cutoff in \(s\) that
+      vanishes near zero and equals one for \(s\geq R-|\bar x|\), then set it to zero
+      at the centre. This preserves the entire exterior and realizes Ai:2024cnp#LIMIT-27.
+      The cutoff changes the field inside. Extending the gauge relation as in
+      Ai:2024cnp#LIMIT-28 would require a continuous extension of the degree-one map,
+      which would contract it by radial rescaling. In a working copy of strongCP.tex
+      replace L319 by “The boundary transition has degree one and cannot extend
+      continuously over the ball.” Inside the equation at L321 use
+      \(\bar g=u|_{S_R^3},\quad \deg\bar g=1\).
+      At L322 use `\label{edge_wind}` to avoid reusing the label at L294.
   - id: "Kobakhidze:2026ymc#EQ-12"
     kind: equation
     title: Path-integral transition amplitude with boundary edge-mode theta term
@@ -834,6 +854,28 @@ items:
       strongCP.tex L324 is \(\nu(R)=\deg(u|_{S_R^3})=1\) for \(|\bar x|<R\).
       Moving the centre to zero gives a homotopy through nonsingular boundary maps.
       This degree calculation by itself gives no convergence result for a sector sum.
+      Here is a flux check of the L324 replacement for \(R,\rho>0\), \(|\bar x|<R\).
+      Write \(f=s^2/(s^2+\rho^2)\), \(P(z)=3z^2-2z^3\) and \(\alpha=u^{-1}du\).
+      For \(\eta=\alpha\) or \(u\,du^{-1}=-u\alpha u^{-1}\), \(d\eta=-\eta^2\).
+      In the EQ-07 integrand for \(X=z\eta\) the \(dz\) term vanishes since
+      \(\mathrm{Tr}(\eta^2)=0\), leaving \(-P(z)\mathrm{Tr}(\eta^3)/3\).
+      Thus even off centre the EQ-11 replacement gives, for strongCP.tex L324,
+      \[
+      \nu(R)=C_R(\bar A)-C_R(\bar{\mathcal A})
+      =\frac{1}{24\pi^2}\int_{S_R^3}[P(f)+P(1-f)]\,\mathrm{Tr}(\alpha^3)=1
+      \]
+      since the bracket equals one and the map has degree one. In particular any
+      smooth global filling of the exterior potential in this frame has normalized
+      bulk integral one less than that of the interior potential.
+      For \(\bar x=0\) the fluxes are \(P(f_R)\) and \(-P(1-f_R)\), with
+      \(f_r=r^2/(r^2+\rho^2)\). At \(R=\rho\) they are \(1/2\) and \(-1/2\).
+      Continuing the exterior formula without a cutoff gives gauge equivalence on
+      the punctured ball. Stokes' theorem on \(\epsilon<r<R\) gives the normalized
+      bulk integral \(C_R(\bar{\mathcal A})-C_\epsilon(\bar{\mathcal A})\).
+      The inner flux tends to \(-1\) as \(\epsilon\downarrow0\).
+      For L328 a conclusion supported by this example is “At finite \(R\) the
+      matched pair has integer relative charge. Convergence of a sum over sectors
+      requires a separate argument.”
   - id: "Kobakhidze:2026ymc#CLAIM-06"
     kind: claim
     title: Reversed limit order still yields theta-dependent correlators via frozen edge modes
