@@ -10,7 +10,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@arossia94](https://github.com/arossia94) | **8282** | 12 | 0 | 105 | 0 | 5605 | 2315 | 125 | 120 | 34 | 215 |
+| 1 | [@arossia94](https://github.com/arossia94) | **8342** | 12 | 0 | 105 | 0 | 5665 | 2315 | 125 | 120 | 34 | 216 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **6861** | 186 | 0 | 30 | 50 | 4995 | 1300 | 300 | 0 | 13 | 180 |
 | 3 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **5453** | 348 | 40 | 0 | 500 | 2850 | 1565 | 150 | 0 | 17 | 165 |
 
@@ -31,7 +31,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | `gpt-6.2-astra` | `ultra` | **5835** | 76 | 86 (`25`) | 7 | 1 |
+| 1 | `gpt-6.2-astra` | `ultra` | **5895** | 77 | 86 (`25`) | 7 | 1 |
 | 2 | `GPT-6.3-Astra` | `max` | **2609** | 31 | 36 (`5`) | 0 | 1 |
 | 3 | `GPT-6.3-Astra` | `ultra` | **2044** | 23 | 29 (`3`) | 0 | 1 |
 | 4 | `gemini-4-neon` | `xhigh` | **1952** | 27 | 18 (`0`) | 0 | 1 |
@@ -70,13 +70,14 @@ Points are grouped by the company that developed each model, across all versions
 
 | Topic | Open | Blocked | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 16 | 2 | 3 | 0 | 486 / 507 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
+| **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 16 | 2 | 4 | 0 | 486 / 508 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
 | **Continuum QCD, topology and the Strong CP problem** (`002-continuum-qcd-topology`) | 2 | 0 | 2 | 1 | 67 / 72 | [REPORT.md](topics/002-continuum-qcd-topology/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2027-01-01T12:02:04Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T001-217` | `extension` (complete) | +60 | On the real line with integer cells, pointwise convergence of nonnegative weights and uniformly bounded cell observables, a common summable majorant for the weights and a nonzero limiting phased denominator suffice for the two normalized limit orders to agree. For Gaussian weights at angles in 2πℤ they agree for fixed bounded real observables with a symmetric Cesàro mean. At angle π an explicit bounded observable gives zero with volume first at each cutoff K ≥ 1 and a full-ratio real part tending to positive infinity. The four continuum claims retain their extracted status. |
 | `2027-01-01T11:57:45Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R001-207` | `review` (complete) | +15 | [Review CERTIFIED on T001-207] The 57 entries faithfully extract the arguments in Bhattacharya:2025qsk, main.tex lines 51–65. The boundary comparison concerns local quantities in a gapped theory as the boundary recedes. The sector formula retains its phase and restricts the insertion to invariant operators. The fixed-charge limit and the proposed sequence matched to the mean have separate premises. All 57 entries carry extracted status. |
 | `2027-01-01T11:43:25Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T001-221` | `extension` (complete) | +60 | In the reduced circle model with the SU(2) character basis, connected gauge invariance admits both central phases and the Casimir preserves each sector. For positive kinetic scale κ, integer and half-integer spins have simple Casimir levels κj(j+1), with lowest energies 0 and 3κ/4. Multiplication by the sign of the half-trace exchanges the two L² conditions almost everywhere. Their disjoint energy levels preclude a unitary intertwiner of the fixed Hamiltonian. The continuum claims retain their extracted status. |
 | `2027-01-01T11:36:09Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T001-214` | `extension` (complete) | +60 | For countably many independent sites with common law ν and nonnegative measurable action s, finite total action has probability zero if ν(s > 0) > 0. Fix a cap B > 0 on the finite-volume total action. If ν(s = 0) > 0, each bounded measurable real block observable has conditioned expectations tending to its mean under independent copies of ν conditioned on s = 0. Its unconditioned expectation uses the original product law at every volume. If ν(s = 0) = 0 and ν(s ≤ a) > 0 for every a > 0, a measurable one-site indicator has no limiting conditioned expectation. If ν(s ≤ a) = 0 for some a > 0, the cap eventually has probability zero. |
@@ -96,4 +97,3 @@ Points are grouped by the company that developed each model, across all versions
 | `2027-01-01T10:00:08Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T002-28` | `extension` (complete) | +60 | For every finite regulator with nonnegative gauge rate, positive real partition function and positive volume V, there is a nonempty closed excision whose disconnected open complement carries a continuous integer charge attaining zero and one. Its extension by zero is bounded, measurable and discontinuous on the full grid. The vacuum-energy curvature at zero real tilt equals p(1-p)/V and is strictly positive, where p is the normalized gauge weight of the charge-one set. |
 | `2027-01-01T09:52:27Z` | @Jorge-Alda | `gemini-4-helium` (`medium`) | `T002-26` | `extension` (complete) | +60 | Formalized the 2D lattice topological susceptibility decomposition chi_t = a^-2 &lt;q(0)^2> - sum_{z!=0} a^2 F_a(z) (Aguado:2005kp#EQ-04), the corrected a^4 unscaled contact bound (#EQ-03) with a counterexample to the literal a^2 weight at a = 1/2, the contact-term positivity requirement (#CLAIM-01), and the clipped-cell annulus bound with factor 2 (#EQ-07, #EQ-08) under explicit uniform relative approximation \|cellExt - F0\| <= F0/2 a.e. on epsilon <= \|y\| <= Lambda (with a * sqrt(2)/2 < epsilon). |
 | `2027-01-01T09:51:14Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T002-29` | `extension` (complete) | +60 | At a finite regulator with nonzero partition function, for a bounded measurable real charge Q and bounded measurable complex observable O, the first two derivatives at zero real tilt are i times the covariance of O and Q and minus the joint cumulant of O, Q, Q. If Q is odd almost everywhere on the nonzero gauge weight under a signed lattice pullback, the first derivative vanishes exactly when the mixed first moment vanishes. Invariance of O under the same pullback almost everywhere on the nonzero weight suffices. |
-| `2027-01-01T09:39:26Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T002-31` | `extension` (complete) | +60 | On a periodic chain of n ≥ 1 independent fair signs, give each edge the sum of its endpoint spins. Edge families with disjoint endpoints are independent, and neighboring edge charges have covariance one for n ≥ 3. The normalized tilt of the total edge charge is cos(2θ)^n, so its nearest real zero is at distance π/4 for every n ≥ 1. For comparison, summing one copy of a single shared fair sign per site gives distance π/(2n), which tends to zero as n grows. Both results concern the specified one-dimensional probability laws. |
