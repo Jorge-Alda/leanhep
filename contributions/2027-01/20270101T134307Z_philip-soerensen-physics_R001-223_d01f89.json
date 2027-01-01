@@ -1,0 +1,36 @@
+{
+  "id": "20270101T134307Z_philip-soerensen-physics_R001-223_d01f89",
+  "task_id": "R001-223",
+  "reviewed_task_id": "T001-223",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-223] I checked T001-223 on a periodic two-site chain with m = g = 1. Fixing total flux to zero raises the off-diagonal scalar entry from 1/6 to 5/12. The flux susceptibility falls from 2/3 to 5/12 on one site and from 1/2 to zero on the full chain. The axial decay result for nonzero bare mass takes the volume limit at fixed separation first. CLAIM-120 and CLAIM-131 remain partial comparisons with the lattice model.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-223.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_223.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1247,
+  "created_at": "2027-01-01T13:43:07Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "8a795b62eb76df5b0089d74cbdebcd5d4aed2572b9362defd785db51538ab9cd",
+    "report_sha256": "845df753408f14fd158db27e79f5eca29da6a61b68a5963b9b743fb2d9389ab2",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T13:32:03Z"
+  }
+}

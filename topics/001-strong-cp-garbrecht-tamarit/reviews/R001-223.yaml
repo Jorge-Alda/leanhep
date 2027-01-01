@@ -1,0 +1,36 @@
+review_task_id: R001-223
+reviewed_task_id: T001-223
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For real a,b with D = a + b² > 0 and complex s,t, the ordered Gaussian integral (y first) is √(2π)√(2π/D) exp(t²/2 + (s−ibt)²/(2D)). Dividing by the nonzero zero-source value after scaling sources by z gives exp(z²C/2), where C = (s²−2ibst+at²)/D. Derivatives at zero are 0 and C. Finite products give the summed exponent under componentwise positivity. With a = m² and b = t = 0 the second derivative is s²/m² for m ≠ 0. With a = 0 and b ≠ 0 the ordered zero-source answer is nonzero even though the joint integrand fails product integrability for every b. No interchange follows.
+  The real basis U, both orthogonality identities, HU = U diag(λ), λ ≥ 0 and a designated constant column o = 1/√V with λₒ = 0 are inputs. They imply V > 0, inversion, inner-product preservation, diagonalization of the quadratic form with cross term +2ig and equivalence of zero sum to a vanishing designated coordinate. No measure change follows from these algebraic statements alone. For K(f) = U diag(f) Uᵀ, altering fₒ adds its change divided by V to every entry. Put A = m²+g², χ = m²/A, G = K(1/(λ+A)), Q = K((λ+m²)/(λ+A)). For m ≠ 0, Q = I−g²G. Replacing the first multiplier at o by 1/m² adds g²/(Vm²A) to G. Setting the second to zero subtracts χ/V from Q. Deleting the G multiplier instead subtracts (1/A)/V. Fixed-parameter corrections of order 1/V vanish. Totalized zero division does not supply a normalized inverse at A = 0 or a free 1/m² mode at m = 0.
+  S_W sums entries over W² divided by |W|. The spectral weights are squared column sums divided by |W| and sum to one on nonempty W. Full sets select fₒ. For A > 0 and nonempty W, χ ≤ S_W(Q) ≤ χ + (g²/A²) S_W(H). Along sequences with S_W(H) → 0 this gives limit χ. For m ≠ 0, additionally |W|/V → 0 gives the same limit after subtracting |W|χ/V, while full-set results are χ and zero at each size. Both sequence conditions are hypotheses.
+  On a positive-length discrete torus the characters diagonalize the difference operator with multiplier λ = Σ 2(1−cos(2πkᵢ/L)). For A > 0 the inverse multiplier solves the point-source equation. With E(A) = 2 arsinh(√A/2), q = exp(−E(A)) in (0,1), (A+2)q = q²+1. The unique real cyclic point-source solution at length T ≥ 1 is q(qʲ+q^(T−j))/((1−q²)(1−qᵀ)) for 0 ≤ j < T. Its fixed-j limit c(q,j) = q^(j+1)/(1−q²) is positive. For 2j ≤ T the relative factor (1+q^(T−2j))/(1−qᵀ) increases weakly in q and tends to one at fixed j. Character synthesis of the cyclic solution at A+λ solves the mixed difference equation, with the transverse mean at zero displacement.
+  At fixed A > 0, d and j, on equal sides N+1 that mean tends to I(j), the integral of c(q(A+Σ 2(1−cos(2πuᵢ))),j) on [−1/2,1/2]^d via centered grids. With m ≠ 0 and fixed g, A = m²+g², adding g²/((N+1)^(d+1)m²A) gives the same limit. Then −log I(r)/r tends to E(A) as r grows, using continuous positive amplitude and continuous exponent minimized at zero. No joint or reversed limit or uniformity in m is asserted. The real spectral data and the explicit character construction are separate.
+stage1_sha256: 2aa51da8431e24ed4b60a3ff71526f9eec91120b0ad3c21aadac2fd38533132d
+stage1_locked_at: "2027-01-01T13:26:11Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T13:26:13Z"
+edge_cases_tested: The alternating mode at eigenvalue 4 gives a second cumulant of 1 − i/3 for unit sources. I tested the scalar denominator 2 + 2(1 − cos θ) on the rational grid through cutoff 12. It stayed positive. Removing the shift gave a zero at θ = 0 for each cutoff. At m = 0 and g ≠ 0, the unrestricted uniform mode has a nonzero flux-first normalization while the joint density fails absolute integrability. I checked that the common local flux limit for m ≠ 0 assumes nonempty windows with both boundary energy per site and occupied fraction tending to zero.
+summary: |-
+  I checked T001-223 on a periodic two-site chain with m = g = 1. Fixing total flux to zero raises the off-diagonal scalar entry from 1/6 to 5/12. The flux susceptibility falls from 2/3 to 5/12 on one site and from 1/2 to zero on the full chain. The axial decay result for nonzero bare mass takes the volume limit at fixed separation first. CLAIM-120 and CLAIM-131 remain partial comparisons with the lattice model.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_223.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_223.amplitude_sq
+  - LeanHEP.Topics.StrongCP.Audits.R001_223.alternating_response
+  - LeanHEP.Topics.StrongCP.Audits.R001_223.scalar_entry
+  - LeanHEP.Topics.StrongCP.Audits.R001_223.window_values
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2027-01-01T13:43:07Z"
