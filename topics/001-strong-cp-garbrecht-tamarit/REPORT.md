@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2027-01-01T09:20:02Z`
+- **Last Generated:** `2027-01-01T10:32:31Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -10,7 +10,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 
 | Metric | Count |
 | :--- | :---: |
-| Locked Source Papers (InspireHEP / arXiv) | 5 |
+| Locked Source Papers (InspireHEP / arXiv) | 10 |
 | Extracted Equations (`EQ`) | 201 |
 | Explicit Physical Assumptions (`ASSUMP`) | 137 |
 | Validity Limits (`LIMIT`) | 82 |
@@ -18,17 +18,22 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Partially Proved Claims | 137 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 16 |
-| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `0 / 0 / 0 / 0 / 484` |
+| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `17 / 2 / 0 / 0 / 484` |
 
 ## 2. Locked Literature Sources
 
 | Inspire Key | arXiv Version | Title | Citations |
 | :--- | :--- | :--- | :---: |
+| [`Aghaie:2026pkf`](https://inspirehep.net/literature/3111402) | [`2601.18248v2`](https://arxiv.org/abs/2601.18248v2) | A particle on a ring or: how I learned to stop worrying and love θ-vacua | 9 |
 | [`Ai:2020ptm`](https://inspirehep.net/literature/1930570) | [`2001.07152v5`](https://arxiv.org/abs/2001.07152v5) | Consequences of the order of the limit of infinite spacetime volume and the sum over topological sectors for CP violation in the strong interactions | 67 |
 | [`Ai:2022htq`](https://inspirehep.net/literature/2089044) | [`2205.15093v1`](https://arxiv.org/abs/2205.15093v1) | The limits of the strong $CP$ problem | 16 |
 | [`Ai:2024cnp`](https://inspirehep.net/literature/2780689) | [`2404.16026v2`](https://arxiv.org/abs/2404.16026v2) | CP Conservation in the Strong Interactions | 25 |
 | [`Ai:2024vfa`](https://inspirehep.net/literature/2764019) | [`2403.00747v1`](https://arxiv.org/abs/2403.00747v1) | The QCD theta-parameter in canonical quantization | 17 |
 | [`Ai:2025quf`](https://inspirehep.net/literature/3080491) | [`2511.04216v1`](https://arxiv.org/abs/2511.04216v1) | Reply to "Clearing up the Strong $CP$ problem" | 9 |
+| [`Benabou:2025viy`](https://inspirehep.net/literature/3072012) | [`2510.18951v1`](https://arxiv.org/abs/2510.18951v1) | Clearing up the Strong &lt;math display="inline">&lt;mi>C&lt;/mi>&lt;mi>P&lt;/mi>&lt;/math> problem | 38 |
+| [`Bhattacharya:2025qsk`](https://inspirehep.net/literature/3092086) | [`2512.10127v1`](https://arxiv.org/abs/2512.10127v1) | Comment on the claim of physical irrelevance of the topological term | 9 |
+| [`Khoze:2025auv`](https://inspirehep.net/literature/3090358) | [`2512.06827v2`](https://arxiv.org/abs/2512.06827v2) | A note on instantons, θ-dependence and strong CP | 15 |
+| [`Kobakhidze:2026ymc`](https://inspirehep.net/literature/3139159) | [`2604.02698v1`](https://arxiv.org/abs/2604.02698v1) | On the θ-Vacua and CP Violation | 3 |
 
 ## 3. Literature-to-Lean Traceability Matrix
 
@@ -1086,8 +1091,27 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`T001-204`](tasks/T001-204.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_204.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_204.lean) | — |
 | [`T001-205`](tasks/T001-205.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_205.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_205.lean) | — |
 | [`T001-206`](tasks/T001-206.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_206.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_206.lean) | — |
+| [`T001-207`](tasks/T001-207.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Bhattacharya_2025qsk/claims.yaml) | — |
+| [`T001-208`](tasks/T001-208.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Khoze_2025auv/claims.yaml) | — |
+| [`T001-209`](tasks/T001-209.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Aghaie_2026pkf/claims.yaml) | — |
 | [`T001-21`](tasks/T001-21.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
+| [`T001-210`](tasks/T001-210.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Kobakhidze_2026ymc/claims.yaml) | — |
+| [`T001-211`](tasks/T001-211.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Benabou_2025viy/claims.yaml) | — |
+| [`T001-212`](tasks/T001-212.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
+| [`T001-213`](tasks/T001-213.yaml) | `audit` | `standard` | ⚪ Open | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
+| [`T001-214`](tasks/T001-214.yaml) | `extension` | `standard` | ⚪ Open | [`T001_214.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_214.lean) | — |
+| [`T001-215`](tasks/T001-215.yaml) | `extension` | `standard` | ⚪ Open | [`T001_215.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_215.lean) | — |
+| [`T001-216`](tasks/T001-216.yaml) | `extension` | `standard` | ⚪ Open | [`T001_216.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_216.lean) | — |
+| [`T001-217`](tasks/T001-217.yaml) | `extension` | `standard` | ⚪ Open | [`T001_217.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_217.lean) | — |
+| [`T001-218`](tasks/T001-218.yaml) | `extension` | `standard` | ⚪ Open | [`T001_218.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_218.lean) | — |
+| [`T001-219`](tasks/T001-219.yaml) | `extension` | `standard` | ⚪ Open | [`T001_219.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_219.lean) | — |
 | [`T001-22`](tasks/T001-22.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
+| [`T001-220`](tasks/T001-220.yaml) | `extension` | `standard` | ⚪ Open | [`T001_220.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_220.lean) | — |
+| [`T001-221`](tasks/T001-221.yaml) | `extension` | `standard` | ⚪ Open | [`T001_221.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_221.lean) | — |
+| [`T001-222`](tasks/T001-222.yaml) | `extension` | `standard` | ⚪ Open | [`T001_222.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_222.lean) | — |
+| [`T001-223`](tasks/T001-223.yaml) | `extension` | `standard` | ⚪ Open | [`T001_223.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_223.lean) | — |
+| [`T001-224`](tasks/T001-224.yaml) | `extension` | `micro` | 🔒 Blocked (waits for `T001-210`) | [`T001_224.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_224.lean) | — |
+| [`T001-225`](tasks/T001-225.yaml) | `extension` | `standard` | 🔒 Blocked (waits for `T001-207`, `T001-210`) | [`T001_225.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_225.lean) | — |
 | [`T001-23`](tasks/T001-23.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
 | [`T001-24`](tasks/T001-24.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_24.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_24.lean) | — |
 | [`T001-25`](tasks/T001-25.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T001_25.lean`](../../LeanHEP/Topics/StrongCP/Extensions/T001_25.lean) | — |
