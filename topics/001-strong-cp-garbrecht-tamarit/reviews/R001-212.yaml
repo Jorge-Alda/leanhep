@@ -1,0 +1,29 @@
+review_task_id: R001-212
+reviewed_task_id: T001-212
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: |-
+  The excerpts distinguish paths on a circle at fixed endpoints from varying pure-gauge boundary data. For chosen lifts a,b the image argument is b−a+2πk for every integer k even at finite time. Shifting b by 2π relabels k. For a=0, b=π/2 and k=−1 it is −3π/2. For the other configuration space the text invokes infinite volume and finite action to select the boundary data before the integer sum. An unrestricted finite boundary need not give integer charge. The limit in the negative exponent precedes the sum, while the expression with a restricted finite boundary and the limit outside is questioned. Fixed m gives m/V→0 before either outer m limit, with no uniform bound for m growing like V. The local quantity integrates the infinite-volume correlator. The text asserts its persistence at fixed sector and contrasts it with global fluctuations that vanish in one order of limits only. Fixed total charge alone does not force local fluctuations to vanish.
+  With A₀=0, spatial transformations remain. The text requires one integration per orbit and Hermitian operators. The density is ½[(gΠ−g²θB/(8π²))²+B²], and its spatial integral acts on Ψ with eigenvalue E. The formal projector has +i∫Dω·Πᵗʳ in the exponential and includes nondecaying parameters, so boundary terms cannot simply be dropped. Under common phase and separation assumptions the text requires θᵗʳ=θ and describes a simultaneous canonical removal and a parity conclusion. These are assertions beyond the square itself. The real-time trace and the action with coefficient −1/(2g²) are formal, with nonzero g needed for that action. Restricting the parameters at infinity changes the transformations sampled. With the based condition one can consider maps on the one-point compactification S³, which is distinct from uncompactified ℝ³. No limit interchange or transfer of a parity conclusion between the two systems follows just from the image sum.
+stage1_sha256: 0720ca559f0b749691c2d6e00057a5184b6efef057eeec35f8001011d568eaa2
+stage1_locked_at: "2027-01-01T20:05:01Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T20:05:06Z"
+edge_cases_tested: Checked the 22 extracted records against reply_to_recents.tex lines 60–168. At line 92 the reply specifies a zero-momentum limit. On V periodic sites, K(j) = δ(j,0) − 1/V has unnormalized Fourier sum 0 at the zero mode and 1 at p = 2π/V for V ≥ 2. At fixed j the limiting kernel is δ(j,0), whose transform is 1 even at zero. This tests taking the zero mode before the volume limit, without positing a discontinuity of the limiting transform. At line 99 the lifts 0 to π/2 with n = −1 give −3π/2, unchanged for final lift 5π/2 and n = −2. At lines 113–117, one component with g = 2, Π = B = 1 and θ = π² gives 13/8 for the density. Checked the negative bulk and positive surface terms at line 127, the positive projector phase, the common-phase premise at line 141 and the unrestricted versus decaying parameters at lines 144 and 164–166. The nonzero g in the formal action and the distinction between fixed charge and charge growing with volume were retained. No proof of the reply’s physical conclusions is inferred.
+summary: |-
+  Restored the p → 0 limit in Ai:2024cnp CLAIM-156. The reply takes this limit of the local correlator’s Fourier transform after forming the infinite-volume correlator. The previous wording left room for a finite-volume zero-mode reading. A periodic example shows why the distinction matters. The source quotation, hashes and extracted status are unchanged.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2027-01-01T20:53:39Z"
