@@ -1,0 +1,13 @@
+id: T001-223
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Pseudoscalar coupled to a zero-flux field with a kinetic term: dispersion, uniform mode and volume corrections (Ai:2024cnp#CLAIM-120, #CLAIM-131)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-206
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_223.lean
+instructions: "T001-206 has no kinetic term, so it does not address the position of a pole. On a periodic lattice with V sites take a real field eta with action (1/2) sum (grad eta)^2 + (1/2) m^2 sum eta^2 + (1/2) sum q^2 + i g sum eta q, where q ranges over all real fields with sum q = 0, and compare with q unrestricted. Determine the two-point function of eta at every lattice momentum, the decay rate of its position-space form at large separation when V -> infinity, and the size of the term caused by the restriction on the uniform mode at finite V. Report the corresponding local and full-volume susceptibilities of q. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes, reports or audit files. State every hypothesis explicitly and report whatever the calculation gives, including failure on part of the parameter range. Include headline source-linked ProvenanceRecord(s), sorry-free proofs, and links in claims.yaml with honest statuses. Keep continuum QCD statements separate."

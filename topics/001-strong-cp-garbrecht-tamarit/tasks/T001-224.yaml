@@ -1,0 +1,13 @@
+id: T001-224
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Charge of a centred BPST field inside a finite ball (Kobakhidze:2026ymc; compare Ai:2024cnp#CLAIM-14)"
+track: extension
+budget_tier: micro
+estimated_tokens: 8k-15k
+status: open
+github_issue: null
+depends_on:
+  - T001-210
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_224.lean
+instructions: "Kobakhidze:2026ymc (strongCP.tex L257-330) prints a formula for the bulk charge of a BPST field of size rho inside a ball of radius R. Using the charge density 6 rho^4/(pi^2 (r^2 + rho^2)^4) proved in the T001-160/T001-161 conventions, evaluate its integral over the centred ball for all R, rho > 0, compare with the printed expression for small distance from the centre, and give the limits R -> infinity and rho -> infinity. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes, reports or audit files. State every hypothesis explicitly and report whatever the calculation gives, including failure on part of the parameter range. Include headline source-linked ProvenanceRecord(s), sorry-free proofs, and links in claims.yaml with honest statuses. Keep continuum QCD statements separate."

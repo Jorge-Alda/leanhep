@@ -1,0 +1,12 @@
+id: T001-217
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Normalized expectations on a connected domain with barriers that grow with the volume (Ai:2024cnp#CLAIM-12, #CLAIM-18, #CLAIM-21, #CLAIM-22)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_217.lean
+instructions: "Ai:2024cnp (cpconservation.tex L246-259) connects the sectors through configurations of infinite action and concludes that the contour fixes the order of limits. T001-189 treats unnormalized integrals only. Let the real line be divided into unit cells labelled by integers q, with an action S_V whose height at every cell boundary tends to infinity with V, cell weights w_q(V) > 0 that are summable for each V, a phase exp(i t q) and a bounded observable. Determine conditions on w_q(V) under which the normalized integral over the whole connected line and the limit of normalized integrals over finitely many cells, with V -> infinity taken first, have the same limit. Apply the result to w_q(V) proportional to exp(-q^2/(2 V)) and to weights that stay summable uniformly in V. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes, reports or audit files. State every hypothesis explicitly and report whatever the calculation gives, including failure on part of the parameter range. Include headline source-linked ProvenanceRecord(s), sorry-free proofs, and links in claims.yaml with honest statuses. Keep continuum QCD statements separate."

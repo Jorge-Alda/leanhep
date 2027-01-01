@@ -4,7 +4,7 @@ This document permanently records the triage of all unformalized `claim`, `equat
 
 It is stored under `notes/` so it is never overwritten when `./leanhep-cli report` regenerates `REPORT.md`.
 
-**Status on 2026-12-28:** every task through `T001-177` is completed and certified except `T001-176`, whose fix `F001-176` waits for the review `R-F001-176` (snapshot `76603696`). Headings and labels such as "newly seeded" for earlier waves describe the state when each entry was written. Completed waves are summarized below: [12](#wave-12), [13](#wave-13), [14](#wave-14), [15](#wave-15), [16](#wave-16) and [17](#wave-17). **[Wave 18](#wave-18)** (`T001-178`–`T001-193`) is open; its literature tasks come first. The audit behind it is [`reports/formalization-audit-T001-153-177.md`](../reports/formalization-audit-T001-153-177.md). `ANOM-001-19`, `-20` and `-21` are approved as `T001-194`–`T001-196`. `ANOM-001-22` and `-23` were approved on 2026-12-29 as `T001-197` and `T001-198`.
+**Status on 2027-01-01:** every task through `T001-206` and every fix and review is completed (snapshot `9d82f636`). Headings and labels such as "newly seeded" for earlier waves describe the state when each entry was written. Completed waves are summarized below: [12](#wave-12), [13](#wave-13), [14](#wave-14), [15](#wave-15), [16](#wave-16), [17](#wave-17), [18](#wave-18), [19](#wave-19) and [20](#wave-20). **[Wave 21](#wave-21)** (`T001-207`–`T001-225`) is open; its literature tasks come first. The audits are [`formalization-audit-T001-178-206.md`](../reports/formalization-audit-T001-178-206.md) (Waves 18 to 20) and [`formalization-audit-T001-153-177.md`](../reports/formalization-audit-T001-153-177.md) (Waves 16 and 17).
 
 ---
 
@@ -522,7 +522,7 @@ All seven tasks are certified, `T001-153` and `T001-158` after fixes. Findings a
 
 ## Wave 17 — Audited Tasks, Promoted from Tier 3 (`T001-160`–`T001-177`)
 
-Seeded on 2026-12-26. All are certified except `T001-176` (`R-F001-176` open); `T001-165`, `T001-166` and `T001-171` after fixes. Each task replaces part of a Tier 3 item by a finite-dimensional, one- or two-dimensional, lattice, or pointwise-calculus statement. The continuum statement stays deferred, so a completed task supports at most `partially_proved` for it.
+Seeded on 2026-12-26. All are certified; `T001-165`, `T001-166`, `T001-171` and `T001-176` after fixes. Each task replaces part of a Tier 3 item by a finite-dimensional, one- or two-dimensional, lattice, or pointwise-calculus statement. The continuum statement stays deferred, so a completed task supports at most `partially_proved` for it.
 
 | From | Task | Claim IDs | Narrowed target | What remains |
 | :--- | :--- | :--- | :--- | :--- |
@@ -623,14 +623,14 @@ Seeded on 2026-12-29 after auditing tasks and reviews closed in the last 24 hour
 | Task | Claim IDs | Question | Status |
 | :--- | :--- | :--- | :--- |
 | [`T001-199`](../tasks/T001-199.yaml) | `Ai:2024cnp#EQ-98`–`#EQ-101`, `#CLAIM-131`–`#CLAIM-135` | Evaluate the 4D Gaussian-windowed massive-correlator susceptibility integral (`cpconservation.tex` L1121–1135), compare against the printed `Ei(-z)` formula and inverted exponent, and classify its $R m_K \to 0$ vs $R m_K \to \infty$ limits. | *completed; certified by `R001-199` (sharp-window gap moved to `T001-204`)* |
-| [`T001-200`](../tasks/T001-200.yaml) | `Ai:2024cnp#EQ-105`, `#EQ-106`, `#CLAIM-136`–`#CLAIM-140` | Determine the two-flavour axial-phase allocation eliminating neutral-pion mixing at linear vs exact nonlinear order, and compare the resulting CP-odd mass perturbation under the two phase-placement prescriptions. | *completed; certified by `R001-200` (three-flavour `CLAIM-150` moved to `T001-205`)* |
-| [`T001-201`](../tasks/T001-201.yaml) | `Ai:2024cnp#EQ-96`, `#EQ-97`, `#CLAIM-125`–`#CLAIM-130` | Compute the mean topological charge density and disconnected vs connected second moments in the Bessel sector sum vs fixed-flux sector (`cpconservation.tex` L1095–1102). | *merged (`R001-201` open)* |
+| [`T001-200`](../tasks/T001-200.yaml) | `Ai:2024cnp#EQ-105`, `#EQ-106`, `#CLAIM-136`–`#CLAIM-140` | Determine the two-flavour axial-phase allocation eliminating neutral-pion mixing at linear vs exact nonlinear order, and compare the resulting CP-odd mass perturbation under the two phase-placement prescriptions. | *completed; certified by `R001-200` (three-flavour phase allocation moved to `T001-205`)* |
+| [`T001-201`](../tasks/T001-201.yaml) | `Ai:2024cnp#EQ-96`, `#EQ-97`, `#CLAIM-125`–`#CLAIM-130` | Compute the mean topological charge density and disconnected vs connected second moments in the Bessel sector sum vs fixed-flux sector (`cpconservation.tex` L1095–1102). | *completed; certified by `R001-201`* |
 
 ### Tier 2 — Operator & Lattice Toy Models (`T001-202`–`T001-203`)
 
 | Task | Claim IDs | Question | Status |
 | :--- | :--- | :--- | :--- |
-| [`T001-202`](../tasks/T001-202.yaml) | `Ai:2024vfa#CLAIM-03`, `#EQ-12`, `#EQ-14`, `#EQ-16` | Test whether the conjugated boundary-changing constraint $G_s$ commutes with a full electric-plus-magnetic Hamiltonian $H = E^2 + V$ and preserves its kernel under finite-time evolution on `T001-187`'s 2D plane model. | *merged (`R001-202` open)* |
+| [`T001-202`](../tasks/T001-202.yaml) | `Ai:2024vfa#CLAIM-03`, `#EQ-12`, `#EQ-14`, `#EQ-16` | Test whether the conjugated boundary-changing constraint $G_s$ commutes with a full electric-plus-magnetic Hamiltonian $H = E^2 + V$ and preserves its kernel under finite-time evolution on `T001-187`'s 2D plane model. | *completed; certified by `R001-202`* |
 | [`T001-203`](../tasks/T001-203.yaml) / [`F001-203`](../tasks/F001-203.yaml) | `Ai:2024cnp#EQ-88`–`#EQ-94`, `#CLAIM-121`–`#CLAIM-130` | Extend `T001-198`'s single-edge zero-flux Gaussian three-form model to an $N$-site chain and evaluate the $\epsilon \to 0^+$ site correlator and subvolume vs full-volume susceptibility scaling. | *completed via `F001-203`; certified by `R-F001-203` (coupled $\eta'$–three-form model moved to `T001-206`)* |
 
 ### Tier 3 Additions from `T001-180` & `T001-181` Extractions
@@ -642,20 +642,63 @@ Seeded on 2026-12-29 after auditing tasks and reviews closed in the last 24 hour
 
 ## Wave 20 — Focused Follow-Ups from Wave 19 (`T001-204`–`T001-206`)
 
-Seeded on 2026-12-30 after auditing Wave 19 (`T001-199`–`T001-203`, `R001-199`, `R001-200`). *(Updated 2027-01-01: `T001-205` certified by `R001-205`, `T001-204` merged/`pending_review`, `T001-206` in progress; no new Topic 001 gaps to promote.)*
+Seeded on 2026-12-30 after auditing Wave 19 (`T001-199`–`T001-203`, `R001-199`, `R001-200`). *(Updated 2027-01-01: all three are certified, `T001-206` after `F001-206`. The [audit](../reports/formalization-audit-T001-178-206.md#wave-20) lists one scope gap for each; follow-ups are in [Wave 21](#wave-21).)*
 
 ### Tier 1 — Analytic & Algebraic Targets (`T001-204`–`T001-205`)
 
 | Task | Claim IDs | Question | Status |
 | :--- | :--- | :--- | :--- |
-| [`T001-204`](../tasks/T001-204.yaml) | `Ai:2024cnp#EQ-98`, `#EQ-99`, `#CLAIM-132`–`#CLAIM-135` | Evaluate the massive-correlator susceptibility $\chi_0 p^2/(p^2 + m_K^2)$ on a sharp spatial window $[-R, R]$ (1D) vs `T001-199`'s smooth Gaussian window, comparing the exact large-$R m_K$ decay rate ($e^{-m_K R}$ vs algebraic $2/z$) and small-$R m_K$ limit. | *merged (`R001-204` open)* |
-| [`T001-205`](../tasks/T001-205.yaml) | `Ai:2024cnp#CLAIM-150`, `#EQ-105`, `#EQ-106` | Determine the three-flavour ($m_u, m_d, m_s > 0$) axial-phase allocation eliminating neutral meson mixing at linear order (testing the reduced-mass coefficient $(m_u^{-1} + m_d^{-1} + m_s^{-1})^{-1}$ of `#CLAIM-150`) and classify the exact nonlinear Dashen condition at $\bar\alpha = \pi$. | *completed; certified by `R001-205`* |
+| [`T001-204`](../tasks/T001-204.yaml) | `Ai:2024cnp#EQ-98`, `#EQ-99`, `#CLAIM-132`–`#CLAIM-135` | Evaluate the massive-correlator susceptibility $\chi_0 p^2/(p^2 + m_K^2)$ on a sharp spatial window $[-R, R]$ (1D) vs `T001-199`'s smooth Gaussian window, comparing the exact large-$R m_K$ decay rate ($e^{-m_K R}$ vs algebraic $2/z$) and small-$R m_K$ limit. | *completed; certified by `R001-204`* |
+| [`T001-205`](../tasks/T001-205.yaml) | `Ai:2024cnp#EQ-105`, `#EQ-106` | Determine the three-flavour ($m_u, m_d, m_s > 0$) axial-phase allocation eliminating neutral meson mixing at linear order (reduced-mass coefficient $(m_u^{-1} + m_d^{-1} + m_s^{-1})^{-1}$; the title names `#CLAIM-150`, which is about the cubic coupling and is now `T001-222`) and classify the exact nonlinear Dashen condition at $\bar\alpha = \pi$. | *completed; certified by `R001-205`* |
 
 ### Tier 2 — Coupled Lattice Toy Model (`T001-206`)
 
 | Task | Claim IDs | Question | Status |
 | :--- | :--- | :--- | :--- |
-| [`T001-206`](../tasks/T001-206.yaml) | `Ai:2024cnp#EQ-88`–`#EQ-94`, `#CLAIM-119`, `#CLAIM-120`, `#CLAIM-131` | Couple a massive scalar field $\eta'_i$ to `T001-203`'s $N$-site zero-flux divergence $(D L)_i$ and determine the exact $\eta'$ mass-squared shift across zero vs nonzero modes and the resulting subvolume vs full-volume susceptibility. | *open (depends on `T001-203`, now certified)* |
+| [`T001-206`](../tasks/T001-206.yaml) | `Ai:2024cnp#EQ-88`–`#EQ-94`, `#CLAIM-119`, `#CLAIM-120`, `#CLAIM-131` | Couple a massive scalar field $\eta'_i$ to `T001-203`'s $N$-site zero-flux divergence $(D L)_i$ and determine the exact $\eta'$ mass-squared shift across zero vs nonzero modes and the resulting subvolume vs full-volume susceptibility. | *completed via `F001-206`; certified by `R-F001-206` (kinetic term moved to `T001-223`)* |
+
+---
+
+<a id="wave-21"></a>
+
+## Wave 21 — Registered Text for Both Sides, and Tests of Three Premises (`T001-207`–`T001-225`)
+
+Seeded on 2027-01-01 from the [audit of Waves 18 to 20](../reports/formalization-audit-T001-178-206.md). The five papers that dispute Ai et al. are pinned in `literature/sources.lock.json`; until now the topic knew them only through the reply. Each task asks one question and accepts any outcome. None is a statement about continuum QCD.
+
+### Literature and bookkeeping
+
+| Task | Source | Scope | Status |
+| :--- | :--- | :--- | :--- |
+| [`T001-207`](../tasks/T001-207.yaml) | `Bhattacharya:2025qsk` | Boundary conditions, superselection, fixed charge | *open* |
+| [`T001-208`](../tasks/T001-208.yaml) | `Khoze:2025auv` | Connected correlators, order of limits, supersymmetric examples | *open* |
+| [`T001-209`](../tasks/T001-209.yaml) | `Aghaie:2026pkf` | Rotor and pendulum, winding cutoff, superselection | *open* |
+| [`T001-210`](../tasks/T001-210.yaml) | `Kobakhidze:2026ymc` | Boundary variables and charge quantization in a finite volume | *open* |
+| [`T001-211`](../tasks/T001-211.yaml) | `Benabou:2025viy` | Order of limits, chiral Lagrangian, superposition of angles | *open* |
+| [`T001-212`](../tasks/T001-212.yaml) | `Ai:2024cnp`, `reply_to_recents.tex` L60–168 | Rotor comparison, boundary data, canonical conditions | *open* |
+| [`T001-213`](../tasks/T001-213.yaml) | `Ai:2024cnp`, `Ai:2024vfa`, `Ai:2022htq` | Link registered items to existing Lean results; note on `#CLAIM-150` | *open* |
+
+### Calculations
+
+| Task | Claim IDs | Question | Status |
+| :--- | :--- | :--- | :--- |
+| [`T001-214`](../tasks/T001-214.yaml) | `Ai:2024cnp#CLAIM-13`, `#CLAIM-14` | Probability of finite total action in infinite-volume lattice measures, and the effect of conditioning on it | *open* |
+| [`T001-215`](../tasks/T001-215.yaml) | `Ai:2024cnp#CLAIM-03` | First $1/V$ correction to fixed-charge expectations | *open* |
+| [`T001-216`](../tasks/T001-216.yaml) | `Ai:2024cnp#EQ-07`, `#CLAIM-03` | Two-flavour chiral sector weights in both orders of limits | *open* |
+| [`T001-217`](../tasks/T001-217.yaml) | `Ai:2024cnp#CLAIM-12`, `#CLAIM-18`, `#CLAIM-21`, `#CLAIM-22` | Normalized expectations on a connected domain with growing barriers | *open* |
+| [`T001-218`](../tasks/T001-218.yaml) | `Ai:2024cnp#CLAIM-74`, `#CLAIM-75`, `#CLAIM-77`, `#CLAIM-78` | Long-time form of fixed-winding and fixed-angle amplitudes | *open* |
+| [`T001-219`](../tasks/T001-219.yaml) | `Ai:2022htq#CLAIM-01` | Response of a local charge density in 4D SU(2) lattice gauge theory at strong coupling | *open* |
+| [`T001-220`](../tasks/T001-220.yaml) | `Ai:2024vfa#CLAIM-03`, `#EQ-15`, `#EQ-16` | SU(2) chain with independent or identified endpoint transformations | *open* |
+| [`T001-221`](../tasks/T001-221.yaml) | `Ai:2024vfa#CLAIM-09`, `#CLAIM-17` | SO(3) gauge fields on a circle: states and spectrum for each phase | *open* |
+| [`T001-222`](../tasks/T001-222.yaml) | `Ai:2024cnp#CLAIM-150`, `#EQ-73` | Cubic pseudoscalar coefficient for two and three flavours | *open* |
+| [`T001-223`](../tasks/T001-223.yaml) | `Ai:2024cnp#CLAIM-120`, `#CLAIM-131` | Pseudoscalar with a kinetic term coupled to a zero-flux field | *open* |
+| [`T001-224`](../tasks/T001-224.yaml) | `Kobakhidze:2026ymc` | BPST charge inside a finite ball against the printed formula | *open (needs `T001-210`)* |
+| [`T001-225`](../tasks/T001-225.yaml) | `Kobakhidze:2026ymc`, `Bhattacharya:2025qsk` | Open 2D U(1) window with an integer boundary variable | *open (needs `T001-207`, `T001-210`)* |
+
+### Audit candidates not seeded (2027-01-01)
+
+- **Sharp ball in four dimensions.** Separates the window shape from the dimension in `T001-199` and `T001-204`. Small effect on the central question.
+- **Conditional distributions of fixed-charge limits** for general $d$-dimensional lattice models, extending `T001-184` and `T001-192`. Too large for one task.
+- **Further sources:** `Ringwald:2026apz`, `Albandea:2024fui`, after the first five.
 
 ---
 

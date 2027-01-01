@@ -1,0 +1,12 @@
+id: T001-207
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Extract the boundary-condition, superselection and fixed-charge arguments of Bhattacharya:2025qsk"
+track: literature
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Bhattacharya_2025qsk/claims.yaml
+instructions: "Source: main.tex of arXiv:2512.10127, section 'Specific Rebuttal' to the end. The paper disputes Ai:2020ptm and is so far known to this topic only through the reply in Ai:2024cnp. Cover at least: when the surface integral of the Chern-Simons current vanishes; why zero boundary field is called a convenient choice; the statement that boundary conditions change local quantities only by terms exponentially small in the distance to the boundary in a gapped theory, and the inference to 2 pi periodicity with open boundaries; superselection sectors from large gauge transformations; the susceptibility at large volume; expectations at fixed charge and their Q^2/V corrections; and the statement that a volume-dependent charge Q(V) equal to the mean charge at a given angle reproduces that angle. Run `./leanhep-cli lit sync --topic 001` first. Record each statement with exact 1-based line numbers through `./leanhep-cli lit record`, as claim, equation, definition, assumption or validity limit. Quote what the text asserts and what it assumes, without judging it. Where the text says that something follows, record the premises and the conclusion as separate items. In the notes, name the registry items of the Ai et al. papers that the statement answers, and any existing Lean result on the same point, without changing their status. Verify with `./leanhep-cli lit verify --topic 001 --require-source`. No Lean changes."

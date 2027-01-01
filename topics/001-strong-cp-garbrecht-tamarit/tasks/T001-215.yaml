@@ -1,0 +1,12 @@
+id: T001-215
+topic: 001-strong-cp-garbrecht-tamarit
+title: "First finite-volume correction to fixed-charge expectations (Ai:2024cnp#CLAIM-03; compare Brower:2003yx)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_215.lean
+instructions: T001-183 shows that fixed-charge expectations of a model with partition function exp(-V f(t)) tend to the value at the unique minimum of f. Determine the next order. For smooth 2 pi periodic f and O, with f having a unique nondegenerate minimum at t0, let R_Q(V) = (int exp(-i Q t) O(t) exp(-V f(t)) dt)/(int exp(-i Q t) exp(-V f(t)) dt) over one period. Determine the coefficient of 1/V in R_Q(V) at fixed integer Q, with a remainder bound, and which derivatives of O and f at t0 can be recovered from the values at several Q. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes, reports or audit files. State every hypothesis explicitly and report whatever the calculation gives, including failure on part of the parameter range. Include headline source-linked ProvenanceRecord(s), sorry-free proofs, and links in claims.yaml with honest statuses. Keep continuum QCD statements separate.

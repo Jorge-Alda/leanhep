@@ -1,0 +1,12 @@
+id: T001-209
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Extract the rotor and pendulum arguments of Aghaie:2026pkf"
+track: literature
+budget_tier: standard
+estimated_tokens: 20k-40k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Aghaie_2026pkf/claims.yaml
+instructions: "Source: revised_manuscript.tex of arXiv:2601.18248. The paper tests the prescription of Ai:2020ptm in quantum mechanics on a ring and is so far known to this topic only through the reply. Cover at least: the spectrum and propagator of the free ring (L89-346); the local and global susceptibility (L347-606); the pendulum partition function (L607-812); the partition function with a winding cutoff, its large-beta form, the prefactor and the logarithmic term, and the conclusion on the ground-state energy (L813-886); and the section on order of limits and superselection, including what the analogy with Yang-Mills theory assumes (L888-936). Note in the record whether the sign and prefactor of the logarithmic term agree with the preceding line. Run `./leanhep-cli lit sync --topic 001` first. Record each statement with exact 1-based line numbers through `./leanhep-cli lit record`, as claim, equation, definition, assumption or validity limit. Quote what the text asserts and what it assumes, without judging it. Where the text says that something follows, record the premises and the conclusion as separate items. In the notes, name the registry items of the Ai et al. papers that the statement answers, and any existing Lean result on the same point, without changing their status. Verify with `./leanhep-cli lit verify --topic 001 --require-source`. No Lean changes."

@@ -1,0 +1,12 @@
+id: T001-221
+topic: 001-strong-cp-garbrecht-tamarit
+title: "States and spectrum on a circle for gauge group SO(3), with transformations not connected to the identity (Ai:2024vfa#CLAIM-09, #CLAIM-17)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_221.lean
+instructions: "Ai:2024vfa argues that a phase under gauge transformations not connected to the identity is fixed by the other conditions. Test this for a simple gauge group with a finite set of such classes: su(2) gauge fields on a circle, with gauge functions in SU(2) that are periodic or antiperiodic, so that the SO(3) gauge functions fall in two classes. After gauge fixing the state is a class function of the SU(2) holonomy h, antiperiodic functions act by h -> -h, and the kinetic energy is the Casimir operator. Determine the allowed class functions and their energy levels for each of the two one-dimensional phases of the antiperiodic class, whether the Hamiltonian or invariance under connected transformations selects one of them, and whether a rephasing of the states maps one case to the other. Note that no theta term or boundary functional appears in this model. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes, reports or audit files. State every hypothesis explicitly and report whatever the calculation gives, including failure on part of the parameter range. Include headline source-linked ProvenanceRecord(s), sorry-free proofs, and links in claims.yaml with honest statuses. Keep continuum QCD statements separate."

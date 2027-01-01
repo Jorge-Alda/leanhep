@@ -1,0 +1,12 @@
+id: T001-213
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Link registry items of Ai:2024cnp, Ai:2024vfa and Ai:2022htq to existing Lean results on the same formulas"
+track: audit
+budget_tier: standard
+estimated_tokens: 20k-40k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
+instructions: "Bookkeeping audit of claims.yaml for Ai_2024cnp, Ai_2024vfa and Ai_2022htq. On 2027-01-01 these files hold 196, 53 and 6 items of kind claim, equation or definition with status `extracted` and no Lean link. Many were extracted after the Lean files that treat the same formulas. Start with reply_to_recents.tex EQ-26 to EQ-44 and CLAIM-45 to CLAIM-66 against T001_194, and torus.tex EQ-17 to EQ-20, CLAIM-07, CLAIM-09 and CLAIM-17 against T001_186, T001_187 and T001_202; then go through the rest. Link an item only when a named declaration addresses its formula or a stated special case, set the status to what that declaration supports, and say in the notes which part is not covered. Record in the notes of CLAIM-150 that T001-205 treats the linear phase allocation and not the cubic coefficient named in that item. Leave items without a matching declaration as they are. Validate with `./leanhep-cli lit verify --topic 001`. No Lean changes."
