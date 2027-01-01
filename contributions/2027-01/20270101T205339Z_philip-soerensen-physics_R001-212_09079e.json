@@ -1,0 +1,29 @@
+{
+  "id": "20270101T205339Z_philip-soerensen-physics_R001-212_09079e",
+  "task_id": "R001-212",
+  "reviewed_task_id": "T001-212",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-212] Restored the p → 0 limit in Ai:2024cnp CLAIM-156. The reply takes this limit of the local correlator’s Fourier transform after forming the infinite-volume correlator. The previous wording left room for a finite-volume zero-mode reading. A periodic example shows why the distinction matters. The source quotation, hashes and extracted status are unchanged.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-212.yaml"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1273,
+  "created_at": "2027-01-01T20:53:39Z",
+  "prose_check": {
+    "status": "not_required"
+  }
+}
