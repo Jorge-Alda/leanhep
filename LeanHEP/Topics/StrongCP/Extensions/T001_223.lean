@@ -27,7 +27,7 @@ For nonzero bare mass, the restriction adds the constant
 `g²/[V m²(m²+g²)]` to the scalar covariance. Subtracting the uniform flux
 mode changes the susceptibility of a nonempty window by
 `−(|W|/V) m²/(m²+g²)`, with both insertions summed. The unrestricted
-window itself depends on its geometry. For positive shifted precision its large-window limit equals the
+window itself depends on its geometry. For `m²+g² > 0` its large-window limit equals the
 zero-momentum response when its indicator has vanishing Dirichlet energy
 per window site. The constrained local limit additionally uses a vanishing
 occupied volume fraction. At zero bare mass the constrained constant scalar
@@ -89,9 +89,10 @@ theorem modeZ_eval (a b : ℝ) (h : 0 < a + b^2) (s t : ℂ) :
   rw [hc]
   ring
 
-/-- With sources in the direction `(s,t)`, the quadratic coefficient is
-the second cumulant. Its diagonal entries are the two propagators and its
-off-diagonal entry is the mixed covariance. -/
+/-- For `a+b² > 0`, this quadratic form gives the second cumulant in
+the source direction `(s,t)`. Its matrix contains the scalar and flux
+propagators on the diagonal and the mixed covariance off diagonal. The
+coefficient of `z²` in the logarithm of the normalized transform is half this form. -/
 def quadraticResponse (a b : ℝ) (s t : ℂ) : ℂ :=
   (s^2 - 2*I*b*s*t + a*t^2)/(a+b^2)
 
@@ -227,12 +228,12 @@ theorem zero_mode_correction (f : Fin V → ℝ) (c : ℝ) (x y : Fin V) :
   rw [← mul_inv_rev, Real.mul_self_sqrt B.volume_pos.le]
   ring
 
-/-- Scalar and flux multipliers on every unrestricted mode. The scalar `m`
+/-- Scalar and flux multipliers on an unrestricted mode with `ell+m²+g² > 0`. The scalar `m`
 is the bare mass; `ell` is the lattice Laplacian eigenvalue. -/
 def scalar (m g ell : ℝ) := 1/(ell+m^2+g^2)
 def flux (m g ell : ℝ) := (ell+m^2)/(ell+m^2+g^2)
 
-/-- The restricted scalar propagator is `1/m²` on the uniform momentum and
+/-- For `m ≠ 0` the restricted scalar propagator is `1/m²` on the uniform momentum and
 unchanged elsewhere; the restricted flux propagator is zero there. These are
 the inverse Fourier transforms, including the contact term in the flux. -/
 theorem position_propagators (m g : ℝ) (hm : m ≠ 0) (x y : Fin V) :
@@ -274,7 +275,7 @@ theorem window_add_const (W : Finset (Fin V)) (hW : W.Nonempty)
   simp only [window, Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul]
   field_simp [hcard]
 
-/-- Difference of the two finite-volume window susceptibilities. The
+/-- For `m ≠ 0` and a nonempty window, the flux
 restriction subtracts the zero-momentum susceptibility times `|W|/V`. -/
 theorem window_susceptibility (m g : ℝ) (hm : m ≠ 0) (W : Finset (Fin V))
     (hW : W.Nonempty) :
@@ -327,7 +328,7 @@ end Modes
 namespace Modes
 variable {V : ℕ} (B : Modes V)
 
-/-- The normalized window weights sum to one by completeness. -/
+/-- For a nonempty window the normalized weights sum to one by completeness. -/
 theorem sum_windowWeight (W : Finset (Fin V)) (hW : W.Nonempty) :
     ∑ k, B.windowWeight W k = 1 := by
   have hw : (W.card:ℝ) ≠ 0 := by exact_mod_cast hW.card_ne_zero
@@ -348,8 +349,9 @@ theorem kernel_eigenvalues (x y : Fin V) : B.kernel B.lam x y = B.kinetic x y :=
   rw [Finset.sum_comm]
   simp [← Finset.mul_sum, B.orthogonal, mul_ite]
 
-/-- The uniform flux susceptibility bounds the unrestricted window average
-from below. The error is controlled by its boundary energy per site. -/
+/-- For `m²+g² > 0` the uniform flux susceptibility bounds the unrestricted
+average of a nonempty window from below. Its boundary energy per site
+controls the error. -/
 theorem local_bounds (m g : ℝ) (hshift : 0 < m^2+g^2) (W : Finset (Fin V)) (hW : W.Nonempty) :
     let M2 := m^2+g^2
     let chi := window W (B.kernel fun k => flux m g (B.lam k))
@@ -394,8 +396,9 @@ theorem local_bounds (m g : ℝ) (hshift : 0 < m^2+g^2) (W : Finset (Fin V)) (hW
   intro k _
   ring
 
-/-- The unrestricted large-window response needs only positive shifted mass
-squared, even at zero bare mass under flux-first integration. -/
+/-- For `m²+g² > 0` the unrestricted susceptibility of nonempty windows
+converges to `m²/(m²+g²)` when their boundary energy per window site tends
+to zero. This includes zero bare mass under flux-first integration. -/
 theorem unrestricted_local_limit (m g : ℝ) (h : 0 < m^2+g^2) (sizes : ℕ → ℕ)
     (D : ∀ n, Modes (sizes n)) (W : ∀ n, Finset (Fin (sizes n)))
     (hw : ∀ n, (W n).Nonempty)
@@ -407,9 +410,9 @@ theorem unrestricted_local_limit (m g : ℝ) (h : 0 < m^2+g^2) (sizes : ℕ → 
     (fun n => (b n).2)
   simpa using (hboundary.const_mul (g^2/(m^2+g^2)^2)).const_add (m^2/(m^2+g^2))
 
-/-- Two ordered-limit observables. For windows with vanishing boundary energy
-per site and vanishing volume fraction, both ensembles give the same local
-susceptibility. For the entire box the restricted sum vanishes at every size. -/
+/-- For `m ≠ 0`, both ensembles give the same local susceptibility for
+nonempty windows with vanishing boundary energy per window site and vanishing
+volume fraction. For the entire box the restricted sum vanishes at every size. -/
 theorem local_limit (m g : ℝ) (hm : m ≠ 0) (sizes : ℕ → ℕ)
     (D : ∀ n, Modes (sizes n)) (W : ∀ n, Finset (Fin (sizes n)))
     (hw : ∀ n, (W n).Nonempty)
@@ -534,8 +537,8 @@ theorem lattice_response {V : ℕ} (a b : Fin V → ℝ) (h : ∀ k, 0 < a k + b
     exact Finset.prod_congr rfl fun k _ => (mode_response _ _ (h k) (s k) (t k) z).2
 
 
-/-- The measured second cumulant in source direction `(s,t)`; sources are in
-unit-normalized real normal coordinates. -/
+/-- For `a+b² > 0` this is the measured second cumulant in source direction
+`(s,t)` in unit-normalized real normal coordinates. -/
 def cumulant (a b : ℝ) (s t : ℂ) : ℂ :=
   deriv (deriv (fun z : ℂ => modeZ a b (z*s) (z*t) / modeZ a b 0 0)) 0
 
@@ -555,10 +558,9 @@ theorem momentum_two_point (ell m g : ℝ) (s t : ℂ) :
     have h : 0 < m^2 + (0:ℝ)^2 := by simpa using sq_pos_of_ne_zero hm
     simpa [cumulant, quadraticResponse] using (mode_second_cumulant _ _ h s 0).2
 
-/-- The susceptibility at nonzero momentum approaches the unrestricted
-zero-momentum value even when the restricted zero-momentum measurement is zero.
-In particular the flux-first unrestricted susceptibility tends to zero when
-the bare mass vanishes at fixed nonzero coupling. -/
+/-- For `m²+g² > 0`, the unrestricted flux multiplier tends to
+`m²/(m²+g²)` as the Laplacian eigenvalue `ell` tends to zero. At `m=0`
+and fixed `g ≠ 0`, this infrared limit is zero under flux-first integration. -/
 theorem infrared_flux (m g : ℝ) (h : 0 < m^2+g^2) :
     Tendsto (Modes.flux m g) (𝓝 0) (𝓝 (m^2/(m^2+g^2))) := by
   have hc : ContinuousAt (Modes.flux m g) 0 := by
@@ -581,9 +583,10 @@ theorem mixed_position (m g : ℝ) (x y : Fin V) :
   rw [B.zero_mode_correction, B.zero_eigenvalue]
   simp [scalar, sub_eq_add_neg, neg_div]
 
-/-- At fixed mass and coupling the restriction changes each scalar entry by
-a term tending to zero with volume. Summing both flux insertions in a fixed
-window also gives a vanishing difference, unlike a full-volume sum. -/
+/-- For fixed `m ≠ 0` and fixed coupling, the change in each scalar entry
+tends to zero with volume. The same holds for the difference between the two
+flux susceptibilities in a fixed nonempty window. The displayed limits of
+rational expressions are algebraic for all real `m,g`. -/
 theorem finite_size_limits (m g : ℝ) (w : ℕ) :
     Tendsto (fun V : ℕ => g^2/((V:ℝ)*m^2*(m^2+g^2))) atTop (𝓝 0) ∧
     Tendsto (fun V : ℕ => ((w:ℝ)/V)*(m^2/(m^2+g^2))) atTop (𝓝 0) := by
@@ -673,7 +676,8 @@ theorem wave_eigen (k x : Fin d → ZMod L) : laplacian (wave k) x = (symbol k:�
   have hc := Complex.two_cos (a:ℂ)
   linear_combination (wave k x)*hc
 
-/-- The finite inverse Fourier sum for the unrestricted Green function. -/
+/-- For mass squared `A > 0`, this finite inverse Fourier sum is the
+unrestricted Green function. -/
 def green (A : ℝ) (x : Fin d → ZMod L) : ℂ :=
   (∑ k, wave k x / ((A+symbol k : ℝ):ℂ)) / (L:ℂ)^d
 
@@ -783,7 +787,7 @@ def prevSite {n : ℕ} (i : Fin (n+1)) : Fin (n+1) :=
 def cyclicOp {n : ℕ} (A : ℝ) (f : Fin (n+1) → ℝ) (i : Fin (n+1)) : ℝ :=
   (A+2)*f i - f (nextSite i) - f (prevSite i)
 
-/-- The periodic formula gives the column sourced at the origin. -/
+/-- For `A > 0` the periodic formula gives the column sourced at the origin. -/
 theorem cyclicOp_column {A : ℝ} (hA : 0 < A) (n : ℕ) (i : Fin (n+1)) :
     cyclicOp A (fun j => periodic (root A) (n+1) j.val) i = if i.val=0 then 1 else 0 := by
   let q := root A
@@ -805,7 +809,7 @@ theorem cyclicOp_column {A : ℝ} (hA : 0 < A) (n : ℕ) (i : Fin (n+1)) :
     have hn : n+1=a+b+2 := by dsimp [b]; omega
     simpa [hn] using periodic_interior hc a b
 
-/-- Strict diagonal dominance makes the periodic difference operator injective. -/
+/-- For `A > 0`, strict diagonal dominance makes the periodic difference operator injective. -/
 theorem cyclicOp_injective {A : ℝ} (hA : 0 < A) (n : ℕ) :
     Function.Injective (cyclicOp (n := n) A) := by
   intro f g hfg
@@ -942,7 +946,7 @@ theorem centeredGrid_tendsto {d : ℕ} {F : (Fin d → ℝ) → ℝ} (hc : Conti
     tendsto_tsum_div_pow_atTop_integral (gridCell d) F hc
       (gridCell_bounded d) hm (hconv.addHaar_frontier volume)
 
-/-- Fixed-separation transverse grid averages of infinite axial columns converge to the compact
+/-- For `A > 0`, fixed-separation transverse grid averages of infinite axial columns converge to the compact
     momentum integral. -/
 theorem fiberGrid_tendsto {A : ℝ} (hA : 0 < A) (d j : ℕ) :
     Tendsto (fun N => gridAverage N (fun u : Fin d → ℝ =>
@@ -958,7 +962,8 @@ theorem momentumGrid_finite {N : ℕ} (hN : 0 < N) (d : ℕ) :
   rw [← Submodule.coe_pointwise_smul, ZSpan.smul _ (inv_ne_zero hn)]
   exact ZSpan.setFinite_inter _ (gridCell_bounded d)
 
-/-- Multiplicative correction relating the periodic column to the infinite column. -/
+/-- For `0 < q < 1`, `N > 0` and `2*j ≤ N`, multiplying the infinite column
+by this factor gives the periodic column at separation `j`. -/
 def correction (q : ℝ) (N j : ℕ) : ℝ := (1+q^(N-2*j))/(1-q^N)
 
 theorem periodic_eq_mul {q : ℝ} (hq : 0 < q) (hq1 : q < 1) {N j : ℕ}
@@ -998,7 +1003,7 @@ theorem root_antitone : Antitone root := by
   apply mul_le_mul_of_nonneg_left _ (by norm_num : (0:ℝ) ≤ 2)
   exact Real.arsinh_le_arsinh.mpr (div_le_div_of_nonneg_right (Real.sqrt_le_sqrt h) (by norm_num))
 
-/-- The diagonal thermodynamic limit: the axial period and inverse transverse grid spacing
+/-- For `A > 0`, the axial period and inverse transverse grid spacing
     increase together at fixed separation. -/
 theorem periodicFiberGrid_tendsto {A : ℝ} (hA : 0 < A) (d j : ℕ) :
     Tendsto (fun N => gridAverage N (fun u : Fin d → ℝ =>
@@ -1213,7 +1218,7 @@ open MeasureTheory Filter Topology
 open Complex (I)
 open Box
 
-/-- Along a coordinate axis the infinite-volume scalar covariance is the
+/-- For `A > 0`, the infinite-volume scalar covariance along a coordinate axis is the
 transverse Fourier average of the one-dimensional inverse. Here `d` counts
 the transverse directions, so the total dimension is `d+1`. -/
 def axialGreen (A : ℝ) (d j : ℕ) : ℝ :=
@@ -1281,7 +1286,7 @@ theorem laplacian_synth (f : (Fin d → ZMod L) → ℂ) (y : Fin d → ZMod L) 
   rw [wave_eigen]
   ring
 
-/-- In a periodic box with axial period `n+1` and transverse period `L` the
+/-- For `A > 0`, in a periodic box with axial period `n+1` and transverse period `L` the
 inverse is a finite transverse Fourier synthesis of cyclic inverses. -/
 def boxColumn (A : ℝ) (n : ℕ) (i : Fin (n+1)) (y : Fin d → ZMod L) : ℂ :=
   synth (fun k => (periodic (root (A+symbol k)) (n+1) i.val : ℂ)) y
@@ -1321,8 +1326,8 @@ theorem boxColumn_axis (A : ℝ) (n : ℕ) (i : Fin (n+1)) :
       (((∑ k : Fin d → ZMod L, periodic (root (A+symbol k)) (n+1) i.val)/(L:ℝ)^d : ℝ) : ℂ) := by
   simp [boxColumn, synth, wave]
 
-/-- Axial entry on a cube of side `N+1`. The finite coordinate is periodic
-and at fixed separation the wrap disappears as the period grows. -/
+/-- For `A > 0`, the axial entry on a cube of side `N+1`. The finite coordinate is periodic
+and at fixed axial separation the wrap disappears as the period grows. -/
 def finiteAxis (A : ℝ) (d j N : ℕ) : ℝ :=
   (boxColumn A N ⟨j%(N+1), Nat.mod_lt _ (Nat.succ_pos N)⟩ (0 : Fin d → ZMod (N+1))).re
 
@@ -1338,7 +1343,7 @@ theorem axis_eq_grid (A : ℝ) (d j N : ℕ) (hj : j < N+1) :
   have hg := gridAverage_mass (d := d) (N := N+1) A (fun a => periodic (root a) (N+1) j)
   exact ha.trans hg.symm
 
-/-- Fixed-separation limit of the actual finite periodic inverse column. -/
+/-- Fixed-separation limit of the finite periodic inverse column for `A > 0`. -/
 theorem finiteAxis_tendsto (A : ℝ) (hA : 0 < A) (d j : ℕ) :
     Tendsto (finiteAxis A d j) atTop (𝓝 (axialGreen A d j)) := by
   have h := (periodicFiberGrid_tendsto hA d j).comp (tendsto_add_atTop_nat 1)
