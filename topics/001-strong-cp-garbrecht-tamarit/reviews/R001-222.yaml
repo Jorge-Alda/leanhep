@@ -1,0 +1,33 @@
+review_task_id: R001-222
+reviewed_task_id: T001-222
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  For any finite size, Hermitian X gives exp(iX/f)† = exp(−iX/f) even at Lean's totalized f = 0. With diagonal D and Eᵣ(Y) = Yʳ/r!, the defined Bf²/2 times the trace of D Eᵣ(iX/f) + Eᵣ(−iX/f) D† at r = 3 equals +Bk tr(X³)/(6f) for arbitrary complex X, f ≠ 0 and Im Dᵢᵢ = k for every i. Positive mᵢ and the prescribed Dᵢᵢ = mᵢ(1 + i k/mᵢ), k = t(Σ 1/mᵢ)⁻¹, supply this case. An empty index set gives k = 0. Only one series term is evaluated.
+  For j = 2,3 let q₂ = 1, q₃ = √(2/3). The chosen qⱼ Iⱼ each have squared trace norm tr((qⱼ Iⱼ)²) = 2. Add the upper block [[z,u],[v,−z]] to qⱼ e Iⱼ. For arbitrary complex entries the cube has trace j(qⱼ e)³ + 6qⱼ e(z² + uv). Scaling by Bk/(6f) leaves mixed coefficient C(k,qⱼ) = Bkqⱼ/f even under total division. Taking u = √2 p and v = √2 m gives uv = 2pm. The series result then uses the respective constant imaginary parts kⱼ and f ≠ 0. No conjugacy of p and m is required.
+  For real α with α(0) = 0 and α′(0) = a, (m sin α)′(0) = ma. For real Q(x) = Σ mᵢ xᵢ², equal sums and mᵢ xᵢ = k give Q(y) − Q(x) = Q(y−x). Positive mᵢ,B,f give the corresponding inequality after scaling by Bf²/2. For positive mᵢ with Σ 1/mᵢ > 0, xᵢ = k/mᵢ sums to t, has common product k and minimizes Q at that sum. This is quadratic minimization only.
+  For u,d,s > 0, A = 1/u + 1/d and H = A + 1/s, equal products and sum t give k₂ = t/A and k₃ = t/H. With f > 0 and B,t nonzero, C(k₃,q₃)/C(k₂,1) = q₃ A/H lies strictly between 0 and q₃. The same ratio of slopes at t = 0 holds for B ≠ 0 under those positivity conditions. At B = 0 or t = 0 both values vanish unconditionally, so their raw Lean quotient is zero. Zero f also collapses C. For fixed positive u,d, q₃ A/H tends to q₃ as s tends to positive infinity.
+stage1_sha256: b7977c6b2669e0781f97586c32a2a4479bee54ce9c284df63443d6ec0bb9cd24
+stage1_locked_at: "2027-01-01T13:05:33Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T13:05:35Z"
+edge_cases_tested: With unit singlet, neutral and charged field inputs the full cubics are 140/9 and 40√(2/3)/3, including the pure singlet. For these masses with B₀ = f = 1 the angle grid hit a zero denominator at the origin for every cutoff from 1 to 12. The formula is independent of the cutoff. Lean assigns the raw quotient zero there. I also checked that B₀ = 0 kills both coefficients and that the ratio theorem requires positive masses and f, nonzero B₀ and nonzero angle.
+summary: |-
+  I checked the cubic term on the linearly aligned branch in T001-222. With masses (1, 2) and (1, 2, 4), B₀ = f = 1 and total angle 7 as an algebraic test, the mixed coefficients are 14/3 and 4√(2/3). Their ratio is 6√(2/3)/7. At zero angle both coefficients vanish, and the same ratio holds for their slopes. EQ-73 and CLAIM-150 remain partially proved. The calculation uses linear alignment and keeps the full sine dependence outside its scope.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_222.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_222.cubic_values
+  - LeanHEP.Topics.StrongCP.Audits.R001_222.ratio_and_origin
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2027-01-01T13:23:02Z"
