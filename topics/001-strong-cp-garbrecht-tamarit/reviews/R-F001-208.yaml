@@ -1,0 +1,24 @@
+review_task_id: R-F001-208
+reviewed_task_id: F001-208
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For every fixed integer m and positive real x tending to infinity, the excerpt gives I_m(x)/A(x) tending to one, with A(x) = exp(x)/sqrt(2*pi*x). For fixed k and m, normalizing each factor by A(x) gives the same limit one for I_j(x)/I_m(x), j = k-1, k, k+1, since I_m is eventually nonzero. Taking k=3 and m=2 yields I_4/I_2, I_2/I_2 and I_3/I_2, with only the middle quotient identically one wherever defined. The thresholds may depend on the fixed indices. No uniform error rate, growing-order estimate or absolute-error limit follows."
+stage1_sha256: cccc8175a52f450e68c2869631bb787aef30379e3c7e3280d777dbbb266d1ba7
+stage1_locked_at: "2027-01-01T21:02:36Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T21:02:38Z"
+edge_cases_tested: "With k=3 and m=2 the source gives I_4/I_2, I_2/I_2 and I_3/I_2 tending to one. The denominator is eventually positive by its fixed-order asymptotic. The cited besselRatio_expansion and normalized_asymptotic use I_0 as denominator; the general fixed-pair limit follows by normalizing each factor by the same positive leading term. At theta=0 and N=2 the symmetric phase factor in EQ-15 is 5. At theta=2*pi/3 the CLI fuzzer detects its zeros at N=1,4,7,10, so canceling that separate phase sum needs another argument. In printedBound_fixed_ratio the hypotheses require x tending to infinity and M/x tending to A>exp(1); the actual tail divided by the printed comparison tends to infinity. numerator_error_uniform assumes y>0 and |k|<=M. Recompiled both cited modules, kernel-checked the K=0 specialization and axiom dependencies, and verified the topic with lit verify --require-source."
+summary: "Certified the F001-208 citation repair in EQ-15, LIMIT-02 and CLAIM-07. For each fixed integer n, T001_147.scaledBessel_expansion at truncation zero gives sqrt(2 pi x) exp(-x) I_n(x) = 1 + O(1/x) as x tends to positive infinity. T001_98 treats cutoff-dependent tail estimates and normalized numerator errors. All 41 Khoze:2025auv records retain extracted status and empty lean_refs."
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2027-01-01T21:04:14Z"
