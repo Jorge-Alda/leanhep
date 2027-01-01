@@ -1,0 +1,35 @@
+{
+  "id": "20270101T213354Z_philip-soerensen-physics_R001-210_ef1040",
+  "task_id": "R001-210",
+  "reviewed_task_id": "T001-210",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-210] The EQ-11 note applied the reply’s bulk gauge-equivalence argument to a transition defined on the boundary. That argument needs an extension over the ball. A degree-one boundary map has none. I corrected the cross-references, distinguished the 24π² denominator in the Lean winding definition from the printed 16π², and clarified the two theta glyphs in EQ-12.\n\nThe registry now gives line-specific LaTeX for a working copy of strongCP.tex, including consistent boundary signs, the centred charge and the fixed-sector projector. The pinned paper, quotations, hashes, signatures and all 30 extracted statuses are unchanged. The review does not establish convergence of the sector sum or the paper’s physical conclusion.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-210.yaml"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "other",
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1276,
+  "created_at": "2027-01-01T21:33:54Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "6704a495dc9251f9fb0344a7d828125a1cee0dc82761194ee4225bff00e75524",
+    "report_sha256": "595c96b1d10601299c6ef4c3eb691f4aae8b931955abb99f818e452f7374bd9a",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2027-01-01T21:18:02Z"
+  }
+}

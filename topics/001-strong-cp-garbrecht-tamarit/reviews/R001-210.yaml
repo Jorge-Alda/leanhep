@@ -1,0 +1,34 @@
+review_task_id: R001-210
+reviewed_task_id: T001-210
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: other
+blind_backtranslation: |-
+  The excerpts assume a compact simple group, a smooth interior field, a smooth boundary map g that may be singular in the interior, and a spherical boundary for the winding argument. The negative surface term in the action couples an antisymmetric multiplier to A − gD[B]g⁻¹, with B the exterior potential. The listed equations prescribe normal flux, a current equation and tangential matching. For smooth fields and that matching the text identifies the bulk integral minus the B surface integral with a cubic winding integral divided by 16π². It asserts integrality for the total. The printed signs require scrutiny. For B = A = 0 and g = 1, the stated transformation gives −h∂h⁻¹ for A and +h∂h⁻¹ for the new matching field.
+
+  For an interior centre the two printed radial coefficients multiply the same u∂u⁻¹. At the centred north pole with ρ = R, u = 1, the interior coefficient is 1/2 while −u⁻¹D[B]u gives 3/2 on a nonzero tangent. The printed small-d bulk approximation gives 1/4 there, tends to 1 at fixed size as R grows and to 0 as ρ/R grows. The near-surface approximation is 1/2 for a separation small compared with ρ ≪ R. These are distinct from the claimed unit total.
+
+  The n to n−ν transition carries +iθν in the sum. A sector-independent fixed-index limit before summation is a disputed prescription. The displayed integral of exp(iθQ) with dθ/(2π) selects Q = 0 for integral Q, even for ν = Q = 1. Selection of Q = ν needs exp(iθ(Q−ν)). Gaussian factorisation except for translation and scale, freezing fluctuations as R grows, survival of the integer background phase and the limiting action 8π²|ν|/c² for nonzero coupling c are assertions. The last excerpts link an index imbalance to a condensate phase and condition the loss of angle dependence on a classically exact anomalous symmetry.
+stage1_sha256: 2f522feb90e9ac96cd2921692489429a483065947c6e09b572ce73c7a092e102
+stage1_locked_at: "2027-01-01T21:05:45Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T21:05:50Z"
+edge_cases_tested: "Reconstructed the n = 2 to n − ν = 1 term at θ = π/2 from EQ-01. It carries +i. For ν = ν(R) = 1, EQ-12 integrates to zero with a common angle, whereas the shifted exponent gives one. At θ = 2π/3 the symmetric sums at cutoffs 9, 10 and 11 give 1, 0 and −1. At d = 0 and R = ρ > 0, EQ-10 prints 1/4. The centred integral with F = dA + A∧A and positive unit winding gives 1/2. For fixed ρ both expressions approach one as R grows. At u = 1 the two sides of the printed boundary match have tangent coefficients 1/2 and 3/2. A nonconstant h acting on zero potentials exposes the opposite signs in EQ-03 and EQ-05. Checked the reply at L355–367, the winding definition and the extension hypothesis against the cited sources."
+summary: |-
+  The EQ-11 note applied the reply’s bulk gauge-equivalence argument to a transition defined on the boundary. That argument needs an extension over the ball. A degree-one boundary map has none. I corrected the cross-references, distinguished the 24π² denominator in the Lean winding definition from the printed 16π², and clarified the two theta glyphs in EQ-12.
+
+  The registry now gives line-specific LaTeX for a working copy of strongCP.tex, including consistent boundary signs, the centred charge and the fixed-sector projector. The pinned paper, quotations, hashes, signatures and all 30 extracted statuses are unchanged. The review does not establish convergence of the sector sum or the paper’s physical conclusion.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2027-01-01T21:33:54Z"
