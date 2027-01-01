@@ -1,0 +1,28 @@
+{
+  "id": "20270101T171057Z_Jorge-Alda_T001-208_29e8b8",
+  "task_id": "T001-208",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "literature",
+  "status": "complete",
+  "summary": "Extracted 41 items (ASSUMP-01..05, LIMIT-01..03, DEF-01..02, EQ-01..16, CLAIM-01..15) from Khoze:2025auv (arXiv:2512.06827v2, in-theta_v2.tex), covering the dilute-instanton-gas partition function, log Z, and virial/cluster expansion (L94-180), connected correlators and single-instanton cancellation (L183-280), fixed-charge re-indexing and the volume-first ACGT limit with its 1/sqrt(2 pi x) power prefactor and (2N+1) factor (L292-428), singular-gauge LSZ and constrained-instanton arguments (L429-451), weak-coupling scope (L667-699), and the cited supersymmetric statements in items 5 and 6 (L457-611), cross-referenced against Ai et al. registry items and existing Lean models.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Khoze_2025auv/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 0,
+    "literature_items_extracted": 127,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1211,
+  "created_at": "2027-01-01T17:10:57Z",
+  "prose_check": {
+    "status": "not_required"
+  }
+}

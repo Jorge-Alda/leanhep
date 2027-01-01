@@ -1,4 +1,1085 @@
 inspire_key: "Khoze:2025auv"
 arxiv_eprint: 2512.06827v2
 title: A note on instantons, θ-dependence and strong CP
-items: []
+items:
+  - id: "Khoze:2025auv#ASSUMP-01"
+    kind: assumption
+    title: Weak coupling, massive quarks, and standard Euclidean theta term
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 94
+      line_end: 96
+      latex_label: null
+      snippet_sha256: eec13eac7296bff801b2721d7d8fa83e841a88a7b7e63b8604c7b8c857b51d1b
+    latex_verbatim: "Consider QCD with massive quarks and include the conventionally normalised $\\theta$-term,\n$-\\,\\frac{i \\theta }{16 \\pi^2}\\, {\\rm tr}\\, F_{\\mu\\nu} \\tilde F_{\\mu\\nu}$, in the Euclidean Lagrangian. \nAssume that the theory is weakly coupled so that a semiclassical treatment is reliable. [Situations in which this assumption fails are discussed at the end of this paper.] "
+    mathematical_summary: "The paper considers QCD with massive quarks and the conventionally normalized Euclidean theta-term -(i theta / (16 pi^2)) tr(F_{mu nu} Ftilde_{mu nu}), assuming weak coupling so that a semiclassical treatment is reliable (deferring strong-coupling failures to the end of the paper)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:15Z"
+    notes: "Setup premise for the dilute instanton gas calculation in L97-149. Connects to Ai:2024cnp#LIMIT-02, Ai:2024cnp#LIMIT-03, Ai:2024cnp#ASSUMP-01, and Ai:2020ptm#ASSUMP-03."
+  - id: "Khoze:2025auv#ASSUMP-02"
+    kind: assumption
+    title: Dilute non-interacting instanton and anti-instanton expansion
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 104
+      line_end: 105
+      latex_label: null
+      snippet_sha256: 34d3104fa0fbbc0bf317a1a4ec1a6e113fc671be678e234c6949d4e8a9a5c0a9
+    latex_verbatim: |-
+      To proceed, we further assume that the dominant contributions to the path integral for $Z(\theta)$ arise from expanding around classical field configurations consisting of $n+\bar n$ widely separated, non-interacting instantons and anti-instantons.
+      Summing over all possible numbers $n$ of instantons and $\bar n$ of anti-instantons leads to the standard dilute instanton gas approximation (DIGA) formula~\cite{Callan:1976je,Jackiw:1976pf,Coleman1985Aspects},
+    mathematical_summary: "The paper assumes that dominant contributions to the path integral for Z(theta) arise from expanding around classical configurations of n + nbar widely separated, non-interacting instantons and anti-instantons, summing over all n, nbar >= 0 in the dilute instanton gas approximation (citing Callan:1976je, Jackiw:1976pf, Coleman1985Aspects)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:16Z"
+    notes: "Premise for eq:Zth (L106-111) and eq:Zth2 (L126-132). Parallels Ai:2024cnp#ASSUMP-01, Ai:2024cnp#LIMIT-01, Ai:2024cnp#ASSUMP-24, and dilute-gas Lean models in LeanHEP/Topics/StrongCP/Extensions/T001_102.lean and LeanHEP/Topics/StrongCP/Extensions/T001_194.lean."
+  - id: "Khoze:2025auv#ASSUMP-03"
+    kind: assumption
+    title: Massive quarks lift fermion zero modes so instanton densities do not vanish
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 115
+      line_end: 115
+      latex_label: null
+      snippet_sha256: bf9dec1ac2479bc3a8caf171fdac6c6a62ec28652f8cd9c94195b90c52f2ac28
+    latex_verbatim: "Since all quarks are assumed to be massive, the fermion zero modes of (anti-)instantons are lifted by the Dirac masses, and therefore the factors $K$ appearing on the right-hand side of~\\eqref{eq:Zth} are proportional to $\\det M_f$ and do not vanish."
+    mathematical_summary: "Because all quarks are assumed massive, the paper states that (anti-)instanton fermion zero modes are lifted by Dirac masses, making the density factors K in eq:Zth proportional to det M_f and non-vanishing."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:16Z"
+    notes: "Premise for K_I, K_{Ibar} != 0 in L117-123. Connects to Ai:2024cnp#LIMIT-02, Ai:2024cnp#ASSUMP-31, Ai:2024cnp#CLAIM-65, and Ai:2024cnp#CLAIM-66."
+  - id: "Khoze:2025auv#ASSUMP-04"
+    kind: assumption
+    title: Ideal dilute-gas truncation with vanishing cluster interactions
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 183
+      line_end: 185
+      latex_label: null
+      snippet_sha256: d0497e320e91f83bc81b028be1714171f69aec48b5b2a5e3714c33d8771acb18
+    latex_verbatim: |-
+      Using the \emph{dilute} instanton gas formalism to compute the partition function -- and, more generally, any correlator -- automatically generates the full set of \emph{disconnected} instanton diagrams.
+      The physically relevant \emph{connected} part of this set consists solely of the \emph{single}-instanton ($1$) and \emph{single}-anti-instanton ($\bar 1$) contributions,\footnote{%
+      This statement applies specifically to the DIGA framework, where the instanton gas is taken to be ideal, i.e.\ all interaction terms $B_{k\ge 2}$ are set to zero by construction.}
+    mathematical_summary: "In identifying the connected part with solely single-instanton and single-anti-instanton contributions, the paper states (L185 footnote) that this applies specifically within DIGA, where the instanton gas is taken to be ideal and all interaction coefficients B_{k >= 2} are set to zero by construction."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:17Z"
+    notes: "Premise for eq:E1p2 and eq:Gconn (L186-193). Answered in Ai:2024cnp#CLAIM-44, Ai:2024cnp#CLAIM-47, Ai:2024cnp#CLAIM-55, and Ai:2024cnp#CLAIM-59."
+  - id: "Khoze:2025auv#ASSUMP-05"
+    kind: assumption
+    title: Attributed ACGT rationale for taking infinite volume before summing sectors
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 429
+      line_end: 429
+      latex_label: null
+      snippet_sha256: 68a73e5dedda15a76968110f3051e29e4f1cb7ece4468f24d90e94582bcbc3cd
+    latex_verbatim: "\\item[{\\bf 3.}] The rationale in Refs.~\\cite{Ai:2020ptm,Ai:2024cnp} for taking the large-$V_4$ limit before summing over all topological sectors~$\\Delta n$ was to localise instantons well inside $V_4$, sufficiently far from the boundary at infinity. This was intended to ensure that, in every topological sector, the gauge fields approach the required pure-gauge boundary conditions. "
+    mathematical_summary: "The author characterizes the rationale of Ai:2020ptm and Ai:2024cnp for taking the large-V_4 limit before summing over all topological sectors Delta n as localizing instantons well inside V_4 far from the boundary at infinity so that gauge fields approach pure-gauge boundary conditions in each sector."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:17Z"
+    notes: "Premise targeted by the singular-gauge and constrained-instanton counterarguments in L431-443. Refers to Ai:2020ptm#ASSUMP-03, Ai:2022htq#LIMIT-01, Ai:2024cnp#LIMIT-06, Ai:2024cnp#ASSUMP-15, and Ai:2024cnp#CLAIM-23."
+  - id: "Khoze:2025auv#LIMIT-01"
+    kind: validity_limit
+    title: Finite-volume convergence regime for re-indexing DIGA by net topological charge
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 292
+      line_end: 295
+      latex_label: null
+      snippet_sha256: c73227fa7269fa01e439c188a4f84b45f0af346840c5feea5c58c5f6d09ac5c1
+    latex_verbatim: "Specifically, the sum over $n$ and $\\bar n$ \nis re-arranged by first holding the net instanton number $\\Delta n = n-\\bar n$ fixed while summing over individual values of $n$, and second, summing over all values of $\\Delta n$. In so far this procedure is\n harmless\\footnote{The radius of convergence of the exponent and also of the Bessel functions appearing below is infinite, so the convergence criterium for the sums is $V_4 e^{-8\\pi^2/g^2} |K| < \\infty$ which works for any arbitrarily large finite volume}. Equation~\\eqref{eq:Gconn1}\ncan be presented in an equivalent form as,"
+    mathematical_summary: "The paper states that re-arranging the double sum over n, nbar by fixing Delta n = n - nbar first and then summing over Delta n is harmless at finite volume, noting in the L294 footnote that the exponential and Bessel series have infinite radius of convergence so the convergence criterion is V_4 e^{-8 pi^2 / g^2} |K| < infty for any arbitrarily large finite volume."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:17Z"
+    notes: "Regime condition for eq:GconnDn (L296-305) and eq:num/eq:den (L309-328). Connects to Ai:2024cnp#EQ-30, Ai:2024cnp#CLAIM-49, and finite-argument Bessel convergence models in LeanHEP/Topics/StrongCP/Extensions/T001_74.lean and LeanHEP/Topics/StrongCP/Extensions/T001_102.lean."
+  - id: "Khoze:2025auv#LIMIT-02"
+    kind: validity_limit
+    title: Fixed-order large-argument modified Bessel asymptotic
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 354
+      line_end: 360
+      latex_label: null
+      snippet_sha256: 580e311c066b3a1354ba0e4df7c14b1c7f1cb7fc09f0510917a42c70b3a7e543
+    latex_verbatim: " In these settings, one makes use of the asymptotic values of the Bessel functions,\n\\begin{equation}\nI_m (x) \\,\\approx\\, \\frac{1}{\\sqrt{2\\pi x}}\\,\\,  e^x\\,,    \\quad \n{\\rm as} \\,\\, x\\to \\infty,    \\quad \n{\\rm for \\,\\, any} \\,\\, m\\in Z,\n\\end{equation}\nso that all ratios of $I_{\\Delta n\\pm1}(x)/ I_{m}(x)$ and $I_{\\Delta n}(x)/ I_{m}(x)$ are universal and $=1$ in the $V_4\\to \\infty$ limit."
+    mathematical_summary: "In the volume-first prescription, the paper quotes the large-argument asymptotic I_m(x) approx e^x / sqrt(2 pi x) as x -> infty for each fixed integer m in Z, stating that the ratios I_{Delta n +/- 1}(x) / I_m(x) and I_{Delta n}(x) / I_m(x) tend to 1 in the V_4 -> infty limit."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:18Z"
+    notes: "Fixed-index asymptotic invoked in L361-388 and L396-419. Parallels Ai:2024cnp#ASSUMP-02, Ai:2024cnp#EQ-34, Ai:2024cnp#EQ-35, and Ai:2020ptm#EQ-16; formalized in LeanHEP/Topics/StrongCP/Extensions/T001_27.lean, LeanHEP/Topics/StrongCP/Extensions/T001_98.lean, and LeanHEP/Topics/StrongCP/Extensions/T001_147.lean."
+  - id: "Khoze:2025auv#LIMIT-03"
+    kind: validity_limit
+    title: Weak-coupling scope of instanton-based semiclassical methods
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 667
+      line_end: 699
+      latex_label: null
+      snippet_sha256: 00da446eabb842e2f9b8c4b670395041db56937e6853bf391928b54628dbcb35
+    latex_verbatim: "\\item[{\\bf 8.}] {\\tt Conclusion -- when instantons are and are not enough:} \nInstanton-based semiclassical methods are reliable only in weakly coupled\ntheories. QCD in normal conditions does not\nsatisfy this criterion. Consequently, the use of instantons to determine the\n\\(\\theta\\)-dependence of physical observables requires modifying the theoretical\nsetting so as to access a weakly coupled phase. One may then apply\ninstanton-based techniques and subsequently assess whether the resulting\ninsights can be meaningfully extrapolated to the original strongly coupled\ntheory.\n%\nA phenomenologically relevant example is provided by QCD at high temperature,\n\\(T \\gg \\Lambda\\). In this regime the theory becomes weakly coupled, the\ninstanton formalism~\\cite{Gross:1980br} is well justified, and the vacuum energy\n\\(E(\\bar\\theta; T)_{\\rm QCD}\\) can be reliably computed using the dilute\ninstanton gas approximation (DIGA).\n\nAnother class of controlled modifications involves introducing scalar fields\nwith vacuum expectation values much larger than the strong-coupling scale,\n\\(\\langle\\phi\\rangle \\gg \\Lambda\\). In such settings (which include applications\nto the electroweak theory and to supersymmetric models) one employs constrained instanton configurations~\\cite{Affleck:1980mp}.\nThese can be used to compute, for example, the Seiberg--Witten\nprepotential~\\cite{Finnell:1995dr,Dorey:1996hu,Nekrasov:2002qd}\nor the gluino condensate~\\cite{Novikov:1985ic}. The resulting expressions can\nthen be analytically continued to the strongly coupled regime, as discussed\nabove, thereby recovering the  \\(\\theta\\)-dependence of the gauge theory.\n\nOne can also consider compactifying compactifying spacetime on\n\\(\\mathbb{R}^3 \\times S^1\\), which allows the use of fractionally charged\ninstanton--monopole configurations~\\cite{Davies:1999uw}. Other more recent\napplications of semiclassical techniques to the computation of the\n\\(\\theta\\)-dependence and axion potentials based on small instanton-like\nconfigurations in gauge theories, can be found in\nRefs.~\\cite{Agrawal:2017ksf,Csaki:2019vte,Gherghetta:2020keg}."
+    mathematical_summary: "The paper states that instanton-based semiclassical methods are reliable only in weakly coupled theories and that QCD under normal conditions does not satisfy this criterion, listing controlled weak-coupling settings where instanton methods apply: high-temperature QCD T >> Lambda (Gross:1980br), large scalar VEVs <phi> >> Lambda via constrained instantons (Affleck:1980mp, Finnell:1995dr, Dorey:1996hu, Nekrasov:2002qd, Novikov:1985ic), R^3 x S^1 compactification via fractional monopole-instantons (Davies:1999uw), and small-instanton setups (Agrawal:2017ksf, Csaki:2019vte, Gherghetta:2020keg)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:18Z"
+    notes: "Scope restriction foreshadowed on L96. Connects to Ai:2024cnp#LIMIT-03 (dilute instanton gas convergence and non-applicability to strongly coupled QCD)."
+  - id: "Khoze:2025auv#DEF-01"
+    kind: definition
+    title: Instanton density K_I, complex mass phase alpha, and combined angle theta-bar
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 112
+      line_end: 123
+      latex_label: null
+      snippet_sha256: 827ed71f7022a274418d1b82d29179c38072c5a5da0d165a8e7440f5b3bf2598
+    latex_verbatim: "In this expression, $x_0^\\mu$ denotes the position of each individual single-instanton or single-anti-instanton configuration, and $K_{I,\\bar I}$ is the corresponding instanton or anti-instanton density.\\footnote{%\n$K_I = \\frac{\\int d\\mu_I}{\\int d^4 x_0}$, where $d\\mu_I$ is the integration measure over the one-instanton collective coordinates, including the Jacobian factors and the `t~Hooft determinants of the quadratic fluctuation operators around the instanton.}\nThe factors $e^{-8\\pi^2/g^2 \\pm i\\theta}$ are the semiclassical suppression factors $e^{-S_E}$ associated with the Euclidean action of a single instanton or anti-instanton, including the contribution of the $\\theta$-term.\nSince all quarks are assumed to be massive, the fermion zero modes of (anti-)instantons are lifted by the Dirac masses, and therefore the factors $K$ appearing on the right-hand side of~\\eqref{eq:Zth} are proportional to $\\det M_f$ and do not vanish.\nIf the fermion masses $M_f$ are taken to be complex-valued,\n\\begin{equation}\nK_I \\,=\\, |K| \\, e^{i \\alpha}\\,, \\quad K_{\\bar I} \\,=\\, |K| \\, e^{-i \\alpha}\\,, \\quad\n\\alpha\\,\\equiv\\, \\log {\\rm arg} \\det M_f\n\\end{equation} \nwhere $|K|$ is a positive constant of  mass-dimension 4, so that \n$\\int d^4 x_0 \\, |K| = V_4 \\, |K|$ is dimensionless.\nIt is also convenient to define the combined phase parameter $\\bar\\theta \\,=\\, \\theta + \\alpha$."
+    mathematical_summary: "The paper defines x_0^mu as the position of each single (anti-)instanton, K_I = (integral d mu_I) / (integral d^4 x_0) as the instanton density (with collective-coordinate measure d mu_I, Jacobians, and 't Hooft determinants), writes K_I = |K| e^{i alpha} and K_{Ibar} = |K| e^{-i alpha} for complex quark masses (printing alpha === log arg det M_f on L119) with positive mass-dimension-4 constant |K|, and defines theta-bar = theta + alpha."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:19Z"
+    notes: "Note that L119 literally prints 'alpha equiv log arg det M_f' rather than 'arg det M_f'. Connects to Ai:2024cnp#ASSUMP-25, Ai:2024cnp#ASSUMP-27, Ai:2024cnp#EQ-27, and Ai:2020ptm#EQ-02."
+  - id: "Khoze:2025auv#DEF-02"
+    kind: definition
+    title: Connected massive-quark two-point correlation function
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 200
+      line_end: 205
+      latex_label: null
+      snippet_sha256: 4839e655f8411e9f7da0d633569045efcf0c0f89ef29a6c21e9688f0391ce996
+    latex_verbatim: |-
+      Let us now examine more closely the structure of a connected correlator in an instanton background. For a direct comparison with the ACGT approach, we consider the two-point correlation function of a massive quark in QCD (as in Eq.~(26) of Ref.~\cite{Ai:2024cnp}),
+      \begin{eqnarray}
+      \langle {\rm Correlator}\rangle_{\rm conn}  &\equiv&
+      \langle \psi(x_i) \bar\psi(x_j)\rangle_{\rm conn} \,=\, -\frac{\delta^2 \log Z[\eta,\bar\eta]}{\delta\bar\eta(x_i) \delta\eta(x_j)}|_{\bar\eta=0=\eta} \,=\,
+      \frac{\int DA_\mu D\bar\psi D\psi \,\psi(x_i) \bar\psi(x_j)\,e^{-S}}{\int DA_\mu D\bar\psi D\psi \,e^{-S}}
+      \end{eqnarray}
+    mathematical_summary: "For direct comparison with Ai:2024cnp (citing Eq. (26) thereof), the paper defines the connected two-point correlator <Correlator>_conn === <psi(x_i) psibar(x_j)>_conn = -delta^2 log Z[eta, etabar] / (delta etabar(x_i) delta eta(x_j))|_{etabar=0=eta} and equates it to the normalized path-integral expectation of psi(x_i) psibar(x_j)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:19Z"
+    notes: "Target correlator for the DIGA comparison in L206-428. Directly answers Ai:2024cnp#EQ-01, Ai:2024cnp#EQ-02, and is answered in Ai:2024cnp#EQ-25, Ai:2024cnp#EQ-32, Ai:2024cnp#CLAIM-44, and LeanHEP/Topics/StrongCP/Extensions/T001_102.lean and LeanHEP/Topics/StrongCP/Extensions/T001_194.lean."
+  - id: "Khoze:2025auv#EQ-01"
+    kind: equation
+    title: Vacuum energy density from the Euclidean partition function
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 97
+      line_end: 103
+      latex_label: "eq:Eth"
+      snippet_sha256: c4c643eaf1e524b4e907683e4249af0603a714d1f7be3a342aff1c1c9e907d98
+    latex_verbatim: |-
+      Our goal is to compute the partition function $Z(\theta)$ and thereby determine the vacuum energy density as a function of~$\theta$,
+      \begin{equation}
+      E(\theta)
+      = -\frac{\log Z(\theta)}{V_4},
+      \label{eq:Eth}
+      \end{equation}
+      where $V_4$ is the four-dimensional Euclidean volume.
+    mathematical_summary: The paper defines the theta-dependent vacuum energy density as E(theta) = -log Z(theta) / V_4, where V_4 is the four-dimensional Euclidean volume.
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:56Z"
+    notes: "Answered in Ai:2024cnp#ASSUMP-30, Ai:2024cnp#EQ-42, Ai:2024cnp#CLAIM-60, Ai:2024cnp#CLAIM-62, and Ai:2024cnp#CLAIM-64."
+  - id: "Khoze:2025auv#EQ-02"
+    kind: equation
+    title: Dilute instanton gas double-sum partition function
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 106
+      line_end: 111
+      latex_label: "eq:Zth"
+      snippet_sha256: 9b10fe570ec8349a4b1d51d9229c4b5679f1767ba8261e60d19bfbf2d5c3cb9e
+    latex_verbatim: |-
+      \begin{equation}
+      Z(\theta) =\, \sum_{n=0}^\infty \sum_{\bar n=0}^\infty \frac{1}{n! \, \bar n!}
+      \left(\int d^4 x_0\, K_I \, e^{-\frac{8\pi^2}{g^2} +i \theta}\right)^n
+      \left(\int d^4 x_0 \, K_{\bar I} \, e^{-\frac{8\pi^2}{g^2} - i \theta}\right)^{\bar n}.
+      \label{eq:Zth}
+      \end{equation}
+    mathematical_summary: "In the dilute instanton gas approximation, the paper writes Z(theta) = sum_{n=0}^infty sum_{nbar=0}^infty (1 / (n! nbar!)) (integral d^4 x_0 K_I e^{-8 pi^2 / g^2 + i theta})^n (integral d^4 x_0 K_{Ibar} e^{-8 pi^2 / g^2 - i theta})^nbar."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-01"
+      - "Khoze:2025auv#ASSUMP-02"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:57Z"
+    notes: "Parallels Ai:2020ptm#EQ-02, Ai:2024cnp#EQ-27, and dilute-gas factorized weight models in LeanHEP/Topics/StrongCP/Extensions/T001_102.lean, LeanHEP/Topics/StrongCP/Extensions/T001_148.lean, and LeanHEP/Topics/StrongCP/Extensions/T001_155.lean."
+  - id: "Khoze:2025auv#EQ-03"
+    kind: equation
+    title: Finite-volume evaluation of the DIGA partition function
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 125
+      line_end: 132
+      latex_label: "eq:Zth2"
+      snippet_sha256: 08c599800b8b603e041fc3cce4284563537cfd0c6a26365466df5799dcb30f3c
+    latex_verbatim: "The standard (and ultimately correct) procedure within the DIGA framework is to evaluate the infinite double sum on the right-hand side of~\\eqref{eq:Zth} at finite Euclidean volume $V_4$,\n\\begin{equation}\nZ(\\theta) =\\, \\sum_{n=0}^\\infty \\frac{1}{n!} \\left(V_4\\, |K| \\, e^{-\\frac{8\\pi^2}{g^2} +i \\bar\\theta}\\right)^n\n\\times \\, \n\\sum_{\\bar n=0}^\\infty \\frac{1}{\\bar n!} \\left(V_4\\, |K| \\, e^{-\\frac{8\\pi^2}{g^2} -i \\bar\\theta}\\right)^{\\bar n}\n=\\, e^{\\, 2 V_4  |K| e^{-8\\pi^2/g^2} \\cos \\bar\\theta}\n\\label{eq:Zth2}\n\\end{equation}"
+    mathematical_summary: "Evaluating the double sum in eq:Zth at finite Euclidean volume V_4, the paper writes Z(theta) = [sum_{n=0}^infty (V_4 |K| e^{-8 pi^2 / g^2 + i theta-bar})^n / n!] [sum_{nbar=0}^infty (V_4 |K| e^{-8 pi^2 / g^2 - i theta-bar})^nbar / nbar!] = exp(2 V_4 |K| e^{-8 pi^2 / g^2} cos theta-bar)."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-01"
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-03"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:57Z"
+    notes: "Standard sum-first DIGA partition function. Contrasted with Ai:2024cnp#EQ-01, Ai:2024cnp#EQ-02, Ai:2024cnp#EQ-42, and Ai:2024cnp#EQ-43; the exponential generating sum sum_k e^{i k theta-bar} I_k(x) = exp(x cos theta-bar) is formalized in LeanHEP/Topics/StrongCP/Extensions/T001_74.lean, LeanHEP/Topics/StrongCP/Extensions/T001_102.lean, and LeanHEP/Topics/StrongCP/Extensions/T001_201.lean."
+  - id: "Khoze:2025auv#EQ-04"
+    kind: equation
+    title: DIGA vacuum energy density and corresponding axion potential
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 133
+      line_end: 142
+      latex_label: "eq:Eth2"
+      snippet_sha256: cf89e8e808e0dec2a599a23ced552b11755bae043ea2482cbf823b58641681dd
+    latex_verbatim: " and then divide by the volume the logarithm of the result, as in~\\eqref{eq:Eth},\n\\begin{equation}\nE(\\theta)  =\\, -\\,  \\frac{\\log Z(\\theta)}{V_4} \\, =\\, - 2 |K|\\, e^{-8\\pi^2/g^2}\\, \\cos \\bar\\theta .\n\\label{eq:Eth2}\n\\end{equation}\nFor non-trivial values of $\\bar\\theta$, CP symmetry is broken by strong interactions. A popular solution to the resulting strong CP problem is provided by promoting the CP-violating phase $\\bar \\theta$ to a dynamical axion field $a(x)$ via $\\bar \\theta(x) = a(x)/f_a$, where $f_x$ is the axion decay constant. The axion potential is then read from~\\eqref{eq:Eth2},\n\\begin{equation}\nV(a)  =\\, 2 |K|\\, e^{-8\\pi^2/g^2}(1- \\cos (a (x)/f_a)) .\n\\label{eq:Eth2a}\n\\end{equation}"
+    mathematical_summary: "Dividing -log Z(theta) from eq:Zth2 by V_4, the paper obtains E(theta) = -2 |K| e^{-8 pi^2 / g^2} cos theta-bar (eq:Eth2), and upon promoting theta-bar to a(x)/f_a writes the axion potential V(a) = 2 |K| e^{-8 pi^2 / g^2} (1 - cos(a(x)/f_a)) (eq:Eth2a)."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-01"
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-03"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:58Z"
+    notes: "Answered in Ai:2024cnp#ASSUMP-30, Ai:2024cnp#EQ-42, Ai:2024cnp#CLAIM-60, Ai:2024cnp#CLAIM-61, Ai:2024cnp#CLAIM-62, and Ai:2024cnp#CLAIM-64."
+  - id: "Khoze:2025auv#EQ-05"
+    kind: equation
+    title: Grand-canonical pressure and virial (Mayer cluster) expansion analogy
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 155
+      line_end: 168
+      latex_label: "eq:virial"
+      snippet_sha256: 5fea327c5fc9d936561ac4fc5153a64c9778a7b1f5a50f3788ef9ae3beb47578
+    latex_verbatim: "For example, the pressure $p$ of a non-dilute gas is\n\\begin{equation}\np = k_B T\\, \\frac{1}{V} \\log Z(T,V,\\mu),\n\\end{equation}\nwhere $Z(T,V,\\mu)$ is the grand canonical partition function and $V$ is the volume.  \nThe quantity analogous to the vacuum energy $E(\\theta)\\,V_4$ in~\\eqref{eq:Eth2} is therefore \n$-p\\, V/(k_B T)$.\nThe virial expansion gives\n\\begin{equation}\n\\label{eq:virial}\n\\frac{pV}{k_B T} \n= \\log Z(T,V,\\mu) \n= V \\kappa \\left( 1 + \\kappa B_2(T) + \\kappa^2 B_3(T) + \\ldots \\right),\n\\end{equation}"
+    mathematical_summary: "By analogy with a non-dilute gas with pressure p = k_B T (1/V) log Z(T, V, mu) (so -p V / (k_B T) parallels E(theta) V_4), the paper writes the virial expansion p V / (k_B T) = log Z(T, V, mu) = V kappa (1 + kappa B_2(T) + kappa^2 B_3(T) + ...), where kappa parallels |K| e^{-8 pi^2 / g^2} and B_2, B_3, ... encode 2-particle, 3-particle, and higher-particle interactions."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:58Z"
+    notes: Statistical-mechanics analogy invoked for systematic cluster corrections beyond DIGA (L174-180).
+  - id: "Khoze:2025auv#EQ-06"
+    kind: equation
+    title: Ideal-gas connected vacuum energy and connected correlator identities
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 186
+      line_end: 193
+      latex_label: "eq:E1p2"
+      snippet_sha256: fa51e8c8f15f5e926336c789ef0e1dd2bf178933cad4a0f7d10cb44d8541f4a7
+    latex_verbatim: "\\begin{eqnarray}\n\\label{eq:E1p2}\nE &=&E_{1} +E_{\\bar 1} \\,=\\, \\frac{- \\, \\log Z_{\\rm DIGA}}{V_4},\\\\ \n\\label{eq:Gconn}\n\\langle {\\rm Correlator}\\rangle_{\\rm conn}  &=& \\langle {\\rm Correlator}\\rangle_{1} +\\langle {\\rm Correlator}\\rangle_{\\bar 1} \n\\,=\\,\n\\frac{\\langle {\\rm Correlator}\\rangle_{\\rm DIGA}}{Z_{\\rm DIGA}}.\n\\end{eqnarray}"
+    mathematical_summary: "Within DIGA (where B_{k >= 2} = 0), the paper writes E = E_1 + E_{1bar} = -(log Z_DIGA)/V_4 (eq:E1p2) and <Correlator>_conn = <Correlator>_1 + <Correlator>_{1bar} = <Correlator>_DIGA / Z_DIGA (eq:Gconn), noting in the L195 footnote that a 0-instanton perturbative term <Correlator>_0 may also be included without modifying the theta-dependence."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:59Z"
+    notes: "Directly answered in Ai:2024cnp#CLAIM-44, Ai:2024cnp#CLAIM-47, Ai:2024cnp#CLAIM-52, Ai:2024cnp#CLAIM-54, Ai:2024cnp#CLAIM-55, Ai:2024cnp#CLAIM-58, and Ai:2024cnp#CLAIM-59; related one-flavour dilute-gas ratios appear in LeanHEP/Topics/StrongCP/Extensions/T001_102.lean and LeanHEP/Topics/StrongCP/Extensions/T001_194.lean."
+  - id: "Khoze:2025auv#EQ-07"
+    kind: equation
+    title: DIGA ratio expression for the connected two-point correlator
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 207
+      line_end: 213
+      latex_label: "eq:Gconn1"
+      snippet_sha256: edb8a9f9d75fa89e1d6d04dbdb0d8b8ce56c82f73c164a2d7e1734f9700ba245
+    latex_verbatim: |-
+      \begin{eqnarray}
+      \label{eq:Gconn1}
+      \langle {\rm Correlator}\rangle_{\rm conn}  \,=\,
+      \frac{\langle {\rm Correlator}\rangle_{\rm DIGA}}{Z_{\rm DIGA}}\,=\,
+      \frac{\sum_{n=0}^\infty \sum_{\bar n=0}^\infty \, \langle {\rm Correlator}\rangle_{n,\bar n}}
+      {\sum_{n=0}^\infty \sum_{\bar n=0}^\infty \, Z_{n,\bar n}},
+      \end{eqnarray}
+    mathematical_summary: "Evaluating the connected quark two-point function in DIGA, the paper writes <Correlator>_conn = <Correlator>_DIGA / Z_DIGA = (sum_{n=0}^infty sum_{nbar=0}^infty <Correlator>_{n, nbar}) / (sum_{n=0}^infty sum_{nbar=0}^infty Z_{n, nbar})."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:59Z"
+    notes: "Answered in Ai:2024cnp#EQ-25, Ai:2024cnp#EQ-29, and Ai:2024cnp#EQ-38; related Lean models appear in LeanHEP/Topics/StrongCP/Extensions/T001_102.lean and LeanHEP/Topics/StrongCP/Extensions/T001_194.lean."
+  - id: "Khoze:2025auv#EQ-08"
+    kind: equation
+    title: Factorized (n, nbar) DIGA weights and correlator decomposition
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 217
+      line_end: 229
+      latex_label: "eq:Znnbar"
+      snippet_sha256: 80d95378557cae8cfd6e56f99f1408df95df8b7b4ce62c8891842b459e4d25dc
+    latex_verbatim: "\\begin{eqnarray}\n\\label{eq:Znnbar}\nZ_{n,\\bar n} &=&\n\\frac{(V_4 |E_1| e^{i\\bar\\theta})^n}{n!} \\,\\,\n\\frac{(V_4 |E_1| e^{-i\\bar\\theta})^{\\bar n}}{\\bar n!},\\\\\n\\label{eq:Gnnbar}\n\\langle {\\rm Correlator}\\rangle_{n,\\bar n} &=&\n\\langle {\\rm Correlator}\\rangle_{1} \\, Z_{n-1,\\bar n} \\,+\\,\n\\langle {\\rm Correlator}\\rangle_{\\bar 1} \\, Z_{n,\\bar n-1} \\,+\\,\n\\langle {\\rm Correlator}\\rangle_{0} \\, Z_{n,\\bar n},\n\\end{eqnarray}\nwhere $\\langle {\\rm Correlator}\\rangle_{1}$, $\\langle {\\rm Correlator}\\rangle_{\\bar 1} $ and\n$\\langle {\\rm Correlator}\\rangle_{0} $ denote  $\\langle \\psi(x_i) \\bar\\psi(x_j)\\rangle$ computed in the background of a single instanton, single anti-instanton, and in perturbation theory respectively. "
+    mathematical_summary: "The paper writes the ideal-gas (n, nbar)-instanton weights as Z_{n, nbar} = ((V_4 |E_1| e^{i theta-bar})^n / n!) ((V_4 |E_1| e^{-i theta-bar})^nbar / nbar!) (eq:Znnbar) and the correlator contribution as <Correlator>_{n, nbar} = <Correlator>_1 Z_{n-1, nbar} + <Correlator>_{1bar} Z_{n, nbar-1} + <Correlator>_0 Z_{n, nbar} (eq:Gnnbar), where indices 1, 1bar, and 0 denote single-instanton, single-anti-instanton, and perturbative backgrounds."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:08:59Z"
+    notes: "Uses |E_1| = |K| e^{-8 pi^2 / g^2} and the boundary convention Z_{-1, nbar} = Z_{n, -1} = 0. Directly parallels Ai:2024cnp#EQ-26, Ai:2024cnp#EQ-27, Ai:2024cnp#EQ-29, and LeanHEP/Topics/StrongCP/Extensions/T001_102.lean and LeanHEP/Topics/StrongCP/Extensions/T001_194.lean."
+  - id: "Khoze:2025auv#EQ-09"
+    kind: equation
+    title: Cancellation of disconnected Z factors in the unrestricted DIGA ratio
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 238
+      line_end: 245
+      latex_label: "eq:Gconn2"
+      snippet_sha256: 1bb358ab361f90c1a396b030a6a956d9868e156d558b97f360cb745945b2d0d0
+    latex_verbatim: |-
+      After carrying out the sums over $n$ and $\bar n$ in both the numerator and the denominator in~\eqref{eq:Gconn1}, all of the $Z$-factors cancel, and we obtain the simple result,
+      \begin{eqnarray}
+      \label{eq:Gconn2}
+      \frac{\langle {\rm Correlator}\rangle_{\rm DIGA}}{Z_{\rm DIGA}} \,=\,
+      \langle {\rm Correlator}\rangle_{1} \,+\,
+      \langle {\rm Correlator}\rangle_{\bar 1} \,+\,
+      \langle {\rm Correlator}\rangle_{0},
+      \end{eqnarray}
+    mathematical_summary: "After summing eq:Znnbar and eq:Gnnbar over all n, nbar >= 0 in numerator and denominator of eq:Gconn1, the paper states that all Z-factors cancel, yielding <Correlator>_DIGA / Z_DIGA = <Correlator>_1 + <Correlator>_{1bar} + <Correlator>_0."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:00Z"
+    notes: "Answered in Ai:2024cnp#EQ-38, Ai:2024cnp#EQ-39, Ai:2024cnp#CLAIM-58, and Ai:2024cnp#CLAIM-59; formalized in the dilute-gas ratio models LeanHEP/Topics/StrongCP/Extensions/T001_102.lean and LeanHEP/Topics/StrongCP/Extensions/T001_194.lean."
+  - id: "Khoze:2025auv#EQ-10"
+    kind: equation
+    title: Explicit theta-bar phase dependence of the DIGA connected correlator
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 251
+      line_end: 258
+      latex_label: "eq:Gconn3"
+      snippet_sha256: 237fa7ec9bc4e929191f50231478a5bb2b95a971c92d953e6d635fb1ee11a881
+    latex_verbatim: "\\item[{\\bf 1.}] The correlators in~\\eqref{eq:Gconn2} do depend on $\\theta$ and this dependence can be made explicit,\n\\begin{eqnarray}\n\\label{eq:Gconn3}\n\\frac{\\langle {\\rm Correlator}\\rangle_{\\rm DIGA}}{Z_{\\rm DIGA}} \\,=\\,\ne^{i \\bar \\theta}\\,\\langle {\\rm Correlator}\\rangle_{1, \\,\\bar \\theta=0} \\,+\\,\ne^{-i \\bar \\theta} \\, \\langle {\\rm Correlator}\\rangle_{\\bar 1, \\,\\bar \\theta=0} \\,+\\,\n\\langle {\\rm Correlator}\\rangle_{\\rm pert. th.} \n\\end{eqnarray}"
+    mathematical_summary: "Making the theta-dependence of eq:Gconn2 explicit, the paper writes <Correlator>_DIGA / Z_DIGA = e^{i theta-bar} <Correlator>_{1, theta-bar=0} + e^{-i theta-bar} <Correlator>_{1bar, theta-bar=0} + <Correlator>_{pert. th.}."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:00Z"
+    notes: "Contrasted directly with eq:G_AGT2 (L382-388) and answered in Ai:2020ptm#CLAIM-01, Ai:2024cnp#EQ-39, Ai:2024cnp#CLAIM-58, Ai:2024cnp#CLAIM-59, and LeanHEP/Topics/StrongCP/Extensions/T001_102.lean and LeanHEP/Topics/StrongCP/Extensions/T001_194.lean."
+  - id: "Khoze:2025auv#EQ-11"
+    kind: equation
+    title: DIGA correlator re-indexed by net instanton number Delta n at finite volume
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 296
+      line_end: 305
+      latex_label: "eq:GconnDn"
+      snippet_sha256: 1b6fe15e6841d0ffdfd445cf4f8457b90acf365e7505f51f000847c905191b9d
+    latex_verbatim: |-
+      \begin{eqnarray}
+      \label{eq:GconnDn}
+      \langle {\rm Correlator}\rangle_{\rm conn}  \,=\,
+      \frac{\langle {\rm Correlator}\rangle_{\rm DIGA}}{Z_{\rm DIGA}}\,=\,\,
+      \lim_{N\to \infty}
+      \frac{\sum_{\Delta n=-N}^N \sum_{n}\, \langle {\rm Correlator}\rangle_{n,\,\bar n=n-\Delta n}
+      }{
+      \sum_{\Delta n=-N}^N \sum_{n} \, Z_{n,\,\bar n=n-\Delta n}
+      }.
+      \end{eqnarray}
+    mathematical_summary: "At finite volume V_4, the paper rewrites eq:Gconn1 by grouping terms at fixed Delta n = n - nbar before taking N -> infty: <Correlator>_conn = lim_{N -> infty} (sum_{Delta n = -N}^N sum_n <Correlator>_{n, nbar = n - Delta n}) / (sum_{Delta n = -N}^N sum_n Z_{n, nbar = n - Delta n})."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-04"
+    validity_limits:
+      - "Khoze:2025auv#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:01Z"
+    notes: "Parallels Ai:2024cnp#EQ-02, Ai:2024cnp#EQ-30, Ai:2024cnp#EQ-38, and LeanHEP/Topics/StrongCP/Extensions/T001_102.lean."
+  - id: "Khoze:2025auv#EQ-12"
+    kind: equation
+    title: Fixed-Delta-n modified Bessel sums for DIGA numerator and denominator
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 309
+      line_end: 331
+      latex_label: "eq:num"
+      snippet_sha256: b4273dd3969ba1c28e3647fcbc02540435fd80b10d728e9a8e56249cba24421f
+    latex_verbatim: "\\begin{eqnarray}\n\\nonumber\n\\sum_{n}\\, &&\\langle {\\rm Correlator}\\rangle_{n,\\,\\bar n=n-\\Delta n} \\,=\\, \\\\\n&&\n\\label{eq:num}\ne^{i \\Delta n \\bar \\theta}\n\\left(\nI_{\\Delta n-1}(x) \\, \\langle {\\rm Correlator}\\rangle_{1, \\,\\bar \\theta=0} \\,+\\, \nI_{\\Delta n+1}(x) \\, \\langle {\\rm Correlator}\\rangle_{\\bar 1, \\,\\bar \\theta=0} \\,+\\, \nI_{\\Delta n}(x) \\, \\langle {\\rm Correlator}\\rangle_{0} \n\\right),\n\\end{eqnarray}\nand\n\\begin{eqnarray}\n\\label{eq:den}\n\\sum_{n} \\, Z_{n,\\,\\bar n=n-\\Delta n} \\,=\\,\ne^{i \\Delta n \\bar \\theta}\n\\,\nI_{\\Delta n}(x).\n\\end{eqnarray}\n Here \n$I_{\\Delta n\\pm1}(x)$ and $I_{\\Delta n}(x)$ are the modified Bessel functions of the first kind, and their argument is\n\\[x= 2 V_4 \\, e^{-8\\pi^2/g^2} |K|.\\]"
+    mathematical_summary: "Performing the inner sum over n at fixed Delta n, the paper obtains sum_n <Correlator>_{n, nbar = n - Delta n} = e^{i Delta n theta-bar} (I_{Delta n - 1}(x) <Correlator>_{1, theta-bar=0} + I_{Delta n + 1}(x) <Correlator>_{1bar, theta-bar=0} + I_{Delta n}(x) <Correlator>_0) (eq:num) and sum_n Z_{n, nbar = n - Delta n} = e^{i Delta n theta-bar} I_{Delta n}(x) (eq:den), with modified Bessel argument x = 2 V_4 e^{-8 pi^2 / g^2} |K|."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-04"
+    validity_limits:
+      - "Khoze:2025auv#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:01Z"
+    notes: "Parallels Ai:2020ptm#EQ-02, Ai:2020ptm#EQ-03, Ai:2024cnp#EQ-06, Ai:2024cnp#EQ-31, Ai:2024cnp#EQ-33, and Bessel-sum Lean models in LeanHEP/Topics/StrongCP/Extensions/T001_102.lean, LeanHEP/Topics/StrongCP/Extensions/T001_194.lean, and LeanHEP/Topics/StrongCP/Extensions/T001_201.lean."
+  - id: "Khoze:2025auv#EQ-13"
+    kind: equation
+    title: Volume-first ACGT order-of-limits correlator definition
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 342
+      line_end: 351
+      latex_label: "eq:G_AGT"
+      snippet_sha256: 8313c01a8b36014d105bbd465ea9fe61d874bf76b32bcd68e5699c0b11f20236
+    latex_verbatim: " \\begin{eqnarray}\n\\label{eq:G_AGT}\n\\langle {\\rm Correlator}\\rangle_{\\rm ACGT}  \\,=\\,\n%\\frac{\\langle {\\rm Correlator}\\rangle_{\\rm DIGA}}{Z_{\\rm DIGA}}\\,=\\,\\,\n\\lim_{N\\to \\infty}\\, \\lim_{V_4 \\to \\infty}\n\\frac{\\sum_{\\Delta n=-N}^N \\sum_{n}\\, \\langle {\\rm Correlator}\\rangle_{n,\\,\\bar n=n-\\Delta n}\n}{\n\\sum_{\\Delta n=-N}^N \\sum_{n} \\, Z_{n,\\bar n=n-\\Delta n}\n}\n\\end{eqnarray} "
+    mathematical_summary: "The paper represents the Ai:2020ptm and Ai:2024cnp prescription as <Correlator>_ACGT = lim_{N -> infty} lim_{V_4 -> infty} (sum_{Delta n = -N}^N sum_n <Correlator>_{n, nbar = n - Delta n}) / (sum_{Delta n = -N}^N sum_n Z_{n, nbar = n - Delta n}), imposing V_4 -> infty prior to N -> infty."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:02Z"
+    notes: "Directly reproduces the order of limits of Ai:2020ptm#EQ-04, Ai:2024cnp#EQ-01, and Ai:2024cnp#EQ-37; formalized in LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean, LeanHEP/Topics/StrongCP/Extensions/T001_74.lean, LeanHEP/Topics/StrongCP/Extensions/T001_102.lean, and LeanHEP/Topics/StrongCP/Extensions/T001_194.lean."
+  - id: "Khoze:2025auv#EQ-14"
+    kind: equation
+    title: Large-volume fixed-cutoff numerator, denominator, and theta-independent ACGT ratio
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 361
+      line_end: 388
+      latex_label: "eq:G_AGT2"
+      snippet_sha256: a7062f7560922150c1e07d246947d9e630eaedd4d848aec3bcdaec432f7af697
+    latex_verbatim: "Normalising the numerator and denominator expressions~\\eqref{eq:num}-\\eqref{eq:den} by the same \n$I_m(x)$ and taking the limit $x\\to \\infty$, one obtains for the numerator of~\\eqref{eq:G_AGT}:\n\\begin{eqnarray}\n\\label{eq:num2}\n\\frac{1}{\\sqrt{2\\pi x}}\\,\\,  e^x\n\\left(\n\\langle {\\rm Correlator}\\rangle_{1, \\,\\bar \\theta=0} \\,+\\, \n\\langle {\\rm Correlator}\\rangle_{\\bar 1, \\,\\bar \\theta=0} \\,+\\, \n\\langle {\\rm Correlator}\\rangle_{0} \n\\right)\n\\left(\\sum_{\\Delta n=-N}^N\ne^{i \\Delta n \\bar \\theta}\\right),\n\\end{eqnarray}\nand for the denominator:\n\\begin{eqnarray}\n\\label{eq:den2}\n\\frac{1}{\\sqrt{2\\pi x}}\\,\\,  e^x\n\\left(\\sum_{\\Delta n=-N}^N\ne^{i \\Delta n \\bar \\theta}\\right),\n\\end{eqnarray}\nTaking the ratio of these expressions, one immediately sees that the entire $\\theta$-dependence cancels out in~\\eqref{eq:G_AGT},\n\\begin{eqnarray}\n\\label{eq:G_AGT2}\n\\langle {\\rm Correlator}\\rangle_{\\rm ACGT}  \\,=\\,\n\\langle {\\rm Correlator}\\rangle_{1, \\,\\bar \\theta=0} \\,+\\,\n \\langle {\\rm Correlator}\\rangle_{\\bar 1, \\,\\bar \\theta=0} \\,+\\,\n\\langle {\\rm Correlator}\\rangle_{\\rm pert. th.} \n\\end{eqnarray}  "
+    mathematical_summary: "Substituting the fixed-index Bessel asymptotic I_m(x) approx e^x / sqrt(2 pi x) into eq:num and eq:den, the paper writes the x -> infty numerator as (e^x / sqrt(2 pi x)) (<Correlator>_{1, theta-bar=0} + <Correlator>_{1bar, theta-bar=0} + <Correlator>_0) (sum_{Delta n = -N}^N e^{i Delta n theta-bar}) (eq:num2), the denominator as (e^x / sqrt(2 pi x)) (sum_{Delta n = -N}^N e^{i Delta n theta-bar}) (eq:den2), and their ratio as <Correlator>_ACGT = <Correlator>_{1, theta-bar=0} + <Correlator>_{1bar, theta-bar=0} + <Correlator>_{pert. th.} (eq:G_AGT2)."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-04"
+    validity_limits:
+      - "Khoze:2025auv#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:02Z"
+    notes: "Mirrors Ai:2020ptm#EQ-04, Ai:2024cnp#EQ-36, Ai:2024cnp#EQ-37, and Ai:2024cnp#CLAIM-57; note that cancelling sum_{Delta n = -N}^N e^{i Delta n theta-bar} requires it to be nonzero (non-vanishing phase-window condition analyzed in LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean, LeanHEP/Topics/StrongCP/Extensions/T001_74.lean, LeanHEP/Topics/StrongCP/Extensions/T001_81.lean, LeanHEP/Topics/StrongCP/Extensions/T001_102.lean, LeanHEP/Topics/StrongCP/Extensions/T001_141.lean, and LeanHEP/Topics/StrongCP/Extensions/T001_194.lean)."
+  - id: "Khoze:2025auv#EQ-15"
+    kind: equation
+    title: Volume-first partition function with 1/sqrt(2 pi x) power prefactor and (2N+1) factor
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 396
+      line_end: 416
+      latex_label: null
+      snippet_sha256: 81017548625d94b57bff60352a6350044b53ca469bb7cffbc7abab768c6adcd9
+    latex_verbatim: "Let us examine the denominator first. Equation~\\eqref{eq:den2} shows that the partition function takes the form,\n\\begin{equation}\nZ\\,=\\, \\lim_{N\\to \\infty}\\, \\lim_{V_4 \\to \\infty}\n\\sum_{\\Delta n=-N}^N \\sum_{n} \\, Z_{n,\\bar n}\\,=\\,\n\\lim_{N\\to \\infty}\\, \n\\left(\\sum_{\\Delta n=-N}^N\ne^{i \\Delta n \\bar \\theta}\\right)\\,\n\\lim_{x \\to \\infty} \\,\\frac{1}{\\sqrt{2\\pi x}}\\,\\,  e^x\n\\end{equation}\nTo simplify matters further we can temporarily set $\\bar\\theta=0$, so that,\n\\begin{equation}\nZ\\,=\\, \n\\left[\\lim_{N\\to \\infty} (2N+1) \\right] \\times\n\\left[\\lim_{x \\to \\infty} \\,\\frac{1}{\\sqrt{2\\pi x}}\\,\\,  e^x\\right]\n\\end{equation}\nOnly the factor $e^x=e^{\\, 2 V_4  |K| e^{-8\\pi^2/g^2}}$ in this expression can be interpreted as the \nsum of disconnected instanton and anti-instanton contributions, in accordance with the result~\\eqref{eq:Zth2} evaluated at $\\bar\\theta=0$. However, this interpretation is spoiled by the additional multiplicative factor\n\\[\n\\frac{1}{\\sqrt{2\\pi x}}\\,=\\, \\frac{1}{\\sqrt{2\\pi}}\\, \\frac{e^{4\\pi^2/g^2}}{\\sqrt{2 V_4  |K|}},\n\\]\nwhich introduces a square-root dependence on the instanton density together with an explicit inverse power of the (infinite) spacetime volume."
+    mathematical_summary: "From eq:den2, the paper writes the volume-first partition function as Z = lim_{N -> infty} (sum_{Delta n = -N}^N e^{i Delta n theta-bar}) lim_{x -> infty} (e^x / sqrt(2 pi x)), reducing at theta-bar = 0 to Z = [lim_{N -> infty} (2N + 1)] x [lim_{x -> infty} e^x / sqrt(2 pi x)], and highlights the multiplicative prefactor 1 / sqrt(2 pi x) = e^{4 pi^2 / g^2} / (sqrt(2 pi) sqrt(2 V_4 |K|))."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-04"
+    validity_limits:
+      - "Khoze:2025auv#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:03Z"
+    notes: "Directly answered in Ai:2024cnp#EQ-43, Ai:2024cnp#CLAIM-52, Ai:2024cnp#CLAIM-53, and Ai:2024cnp#CLAIM-63; large-argument Bessel prefactor 1/sqrt(2 pi x) is formalized in LeanHEP/Topics/StrongCP/Extensions/T001_98.lean and LeanHEP/Topics/StrongCP/Extensions/T001_147.lean."
+  - id: "Khoze:2025auv#EQ-16"
+    kind: equation
+    title: Non-vanishing on-shell LSZ reduction of a singular-gauge BPST instanton
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 432
+      line_end: 437
+      latex_label: "eq:LSZ"
+      snippet_sha256: 05bac26d4fd831cadece83433896e51882c6fbaafbb62853417f3d8c909d0b5f
+    latex_verbatim: |-
+      \begin{equation}
+       A^{a\, {\rm inst}}_{LSZ}(p,\lambda)\,=\, \lim_{p^2\to 0} p^2 \epsilon^\mu(p,\lambda) \, A_\mu^{a\, {\rm inst}}(p)
+       \,=\, \epsilon^\mu(p,\lambda) \,\bar{\eta}^a_{\mu\nu} p_\nu \, \frac{4i\pi^2 \rho^2}{g} \, e^{ip \cdot x_0}\,
+       \neq 0
+       \,. \label{eq:LSZ}
+      \end{equation}
+    mathematical_summary: "For a BPST instanton in singular gauge, the paper states that the on-shell LSZ reduction is non-vanishing: A^{a inst}_{LSZ}(p, lambda) = lim_{p^2 -> 0} p^2 epsilon^mu(p, lambda) A_mu^{a inst}(p) = epsilon^mu(p, lambda) eta-bar^a_{mu nu} p_nu (4 i pi^2 rho^2 / g) e^{i p . x_0} != 0."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:03Z"
+    notes: "Supports the singular-gauge argument in L431-438 against the boundary rationale attributed to Ai:2020ptm and Ai:2024cnp (L429)."
+  - id: "Khoze:2025auv#CLAIM-01"
+    kind: claim
+    title: Connected versus disconnected diagram interpretation of log Z and Z in DIGA
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 144
+      line_end: 149
+      latex_label: null
+      snippet_sha256: 9bb3037ab5b916b93a07078338bce9b0c9d59ce52f42d79bf786cc0d9faf8239
+    latex_verbatim: "We emphasise that although the dilute instanton gas expression for $Z(\\theta)$\ninvolves a summation over all possible numbers of instantons and anti-instantons, the expression for \n$\\log Z(\\theta)$ is determined solely by the contribution of a single instanton together with its Hermitian conjugate -- namely, a single anti-instanton. In diagrammatic language, this corresponds to the sum of two minimal \\emph{connected} diagrams: the single-instanton vertex and the single-anti-instanton vertex. These diagrams are `connected' in the sense that a single instanton is an elementary semiclassical configuration whose vertex cannot be factorised into products of more basic ones.\n\nThe DIGA partition function $Z(\\theta) = e^{-V_4\\, E(\\theta)}$ in~\\eqref{eq:Zth2} does receive \ncontributions from multi-instanton--multi-anti-instanton sectors, but these enter only through \\emph{disconnected} diagrams. This is exactly as expected: the exponential of the sum of connected diagrams automatically generates all disconnected diagrams built from them."
+    mathematical_summary: The paper states that although Z(theta) sums over all n and nbar, log Z(theta) in DIGA is determined solely by a single instanton and a single anti-instanton (two minimal connected vertices), whereas multi-instanton and multi-anti-instanton sectors enter Z(theta) = exp(-V_4 E(theta)) solely as disconnected diagrams generated by exponentiating the connected sum.
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-01"
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-03"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:45Z"
+    notes: "Answered in Ai:2024cnp#CLAIM-47, Ai:2024cnp#CLAIM-52, and Ai:2024cnp#CLAIM-54."
+  - id: "Khoze:2025auv#CLAIM-02"
+    kind: claim
+    title: Virial cluster expansion as systematic improvement of DIGA
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 152
+      line_end: 180
+      latex_label: "eq:virial"
+      snippet_sha256: 71c872d1e2b4eaa1059c093af398ba2f41a08b76022233e782e353d36d5861f5
+    latex_verbatim: "\\item[] {\\tt Note} that, in principle, the dilute gas approximation can be systematically improved \nby incorporating 2-particle, 3-particle, and all higher-particle interactions.  \nIn statistical mechanics this procedure is known as the virial (or Mayer cluster) expansion.  \nFor example, the pressure $p$ of a non-dilute gas is\n\\begin{equation}\np = k_B T\\, \\frac{1}{V} \\log Z(T,V,\\mu),\n\\end{equation}\nwhere $Z(T,V,\\mu)$ is the grand canonical partition function and $V$ is the volume.  \nThe quantity analogous to the vacuum energy $E(\\theta)\\,V_4$ in~\\eqref{eq:Eth2} is therefore \n$-p\\, V/(k_B T)$.\nThe virial expansion gives\n\\begin{equation}\n\\label{eq:virial}\n\\frac{pV}{k_B T} \n= \\log Z(T,V,\\mu) \n= V \\kappa \\left( 1 + \\kappa B_2(T) + \\kappa^2 B_3(T) + \\ldots \\right),\n\\end{equation}\nwhere $\\kappa$ is the particle density (the analogue of the instanton density \n$|K|\\, e^{-8\\pi^2/g^2}$ in~\\eqref{eq:Eth2}),\nand $B_2$, $B_3$, \\textit{etc.} are the 2-particle, 3-particle, and higher-particle \ninteraction coefficients that encode systematic corrections to the ideal gas approximation.\n\nFollowing the same logic, the expression~\\eqref{eq:Eth2} for the vacuum energy $E(\\theta)$\nwill receive power corrections of the form  \n$\\sum_{k=2}^\\infty B_k \\left(|K|\\, e^{-8\\pi^2/g^2}\\right)^k$\nmultiplied by trigonometric functions of integer multiples of $\\bar\\theta$.  \nFor each $k$ there is a $k$-cluster of interacting instanton and anti-instanton \nconfigurations; each such cluster corresponds to a connected diagram.\n\\end{enumerate}"
+    mathematical_summary: "The paper states that, in principle, DIGA can be systematically improved via a virial (Mayer cluster) expansion adding corrections sum_{k=2}^infty B_k (|K| e^{-8 pi^2 / g^2})^k multiplied by trigonometric functions of integer multiples of theta-bar to E(theta), where each k-cluster of interacting instantons and anti-instantons represents a connected diagram."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:46Z"
+    notes: "Motivates treating DIGA as the ideal-gas (B_{k >= 2} = 0) limit of a cluster expansion (Khoze:2025auv#ASSUMP-04)."
+  - id: "Khoze:2025auv#CLAIM-03"
+    kind: claim
+    title: Single-instanton contributions determine full theta-dependence in DIGA
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 194
+      line_end: 196
+      latex_label: null
+      snippet_sha256: 37952434f2e5316f9cb23f1f0b04fdac78c7845a962942c8de0ba5b307eca235
+    latex_verbatim: |-
+      The single-instanton contributions, $E_{1}(\theta)$ and
+      $\langle {\rm Correlator} \rangle_{1}(\theta)$, are entirely sufficient to determine the full $\theta$-dependence of physical observables.\footnote{On the right-hand side of~\eqref{eq:Gconn} one may also include the $0$-instanton (perturbative) contribution, $\langle{\rm Correlator}\rangle_{0}$, if it is non-zero. This does not modify the $\theta$-dependence.}
+      These quantities can be computed directly simply by evaluating the one-instanton contributions, without any reference to or need for performing the infinite summations over $n$ and $\bar n$ appearing in the disconnected DIGA expressions on the right-hand sides of~\eqref{eq:E1p2}-\eqref{eq:Gconn}.
+    mathematical_summary: "The paper asserts that within DIGA the single-instanton quantities E_1(theta) and <Correlator>_1(theta) determine the full theta-dependence of physical observables and can be computed directly without performing the infinite summations over n and nbar in the disconnected DIGA expressions eq:E1p2 and eq:Gconn."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:46Z"
+    notes: "Answered in Ai:2024cnp#CLAIM-44, Ai:2024cnp#CLAIM-55, Ai:2024cnp#CLAIM-58, and Ai:2024cnp#CLAIM-59; related one-flavour dilute-gas calculations appear in LeanHEP/Topics/StrongCP/Extensions/T001_102.lean and LeanHEP/Topics/StrongCP/Extensions/T001_194.lean."
+  - id: "Khoze:2025auv#CLAIM-04"
+    kind: claim
+    title: "Finite-volume derivation of eq:Gconn2 and role of connected correlators"
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 260
+      line_end: 270
+      latex_label: "eq:Gconn4"
+      snippet_sha256: eeda439125bdeb798d87b55d54b6ddde314ad9497de3f722d367e310f24bc38d
+    latex_verbatim: "\\item[{\\bf 2.}]  At no stage in deriving \\eqref{eq:Gconn2} we had to take an infinite volume limit. \n\\item[{\\bf 3.}]  The use of the dilute-instanton-gas formulae and the associated sums over instanton numbers is entirely unnecessary for evaluating $\\langle {\\rm Correlator}\\rangle_{\\rm conn}$.\nThis quantity can be computed directly in the single-instanton approximation (with perturbative contributions added if desired), and given by the right-hand side of~\\eqref{eq:Gconn2}.\n%\\begin{eqnarray}\n%\\label{eq:Gconn4}\n %\\langle {\\rm Correlator}\\rangle_{\\rm conn} \\,=\\,\n%e^{i \\bar \\theta}\\,\\langle {\\rm Correlator}\\rangle_{1, \\,\\bar \\theta=0} \\,+\\,\n%e^{-i \\bar \\theta} \\, \\langle {\\rm Correlator}\\rangle_{\\bar 1, \\,\\bar \\theta=0} \\,+\\,\n%\\langle {\\rm Correlator}\\rangle_{\\rm pert. th.} \n%\\end{eqnarray}\nNote that it is always the connected part of the correlator that is directly related to terms in the effective action."
+    mathematical_summary: "The paper states that no infinite-volume limit was taken at any stage in deriving eq:Gconn2, that the DIGA instanton-number sums are not needed to evaluate <Correlator>_conn (which can be computed directly in the single-instanton approximation plus perturbative terms), and notes that the connected part of the correlator is what directly relates to terms in the effective action."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:47Z"
+    notes: "Contrasts with the infinite-volume-first order of Ai:2020ptm#ASSUMP-03, Ai:2020ptm#EQ-04, and Ai:2024cnp#EQ-01; answered in Ai:2024cnp#CLAIM-44, Ai:2024cnp#CLAIM-55, Ai:2024cnp#CLAIM-58, and Ai:2024cnp#CLAIM-59."
+  - id: "Khoze:2025auv#CLAIM-05"
+    kind: claim
+    title: Interacting multi-instanton ADHM corrections as virial k-instanton terms
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 271
+      line_end: 280
+      latex_label: null
+      snippet_sha256: 2a655f7d549be9449633a1109da4628e859769f07d945beca1fbdf4f3db4c0b1
+    latex_verbatim: "\\item[{\\bf 4.}] When interactions are included, additional genuine multi-instanton\ncontributions can appear in~\\eqref{eq:Gconn2}.  \nThese correspond to true multi-instanton ADHM solutions, whose effects have been\nexplicitly computed in $N=2$ and $N=4$ SYM theories in\nRefs.~\\cite{Finnell:1995dr,Dorey:1996hu,Nekrasov:2002qd,Dorey:1999pd}.  \nSuch multi-instanton contributions are unrelated to the dilute gas\napproximation; rather, they represent systematic $k$-instanton corrections in\nthe sense of the virial expansion~\\eqref{eq:virial}.\nThese effects do not play a role in our present analysis of $\\theta$-dependence\nto leading order in the instanton number."
+    mathematical_summary: "The paper states that when interactions are included, genuine multi-instanton ADHM contributions (citing N=2 and N=4 SYM computations in Finnell:1995dr, Dorey:1996hu, Nekrasov:2002qd, Dorey:1999pd) can appear in eq:Gconn2 as systematic k-instanton virial corrections unrelated to DIGA, and do not affect its leading-order instanton-number analysis of theta-dependence."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:47Z"
+    notes: "Distinguishes connected interacting multi-instanton clusters from the disconnected DIGA sums discussed in Ai:2024cnp#DEF-01 and Ai:2024cnp#ASSUMP-01."
+  - id: "Khoze:2025auv#CLAIM-06"
+    kind: claim
+    title: "Finite-volume recovery of eq:Gconn2 without explicit V_4 divergences"
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 333
+      line_end: 335
+      latex_label: null
+      snippet_sha256: 27b76285664ebc4dfec7551d2dbee7124e502cc329aee1ef761245a5ef213a50
+    latex_verbatim: "If we sum these expressions in~\\eqref{eq:num}-\\eqref{eq:den} over $\\Delta n$ and evaluate the ratio on the right-hand side of~\\eqref{eq:GconnDn}, we recover the result~\\eqref{eq:Gconn2} for the connected correlator $\\langle {\\rm Correlator}\\rangle_{\\rm conn}$.\nIt is important to stress, that there are no infinities appearing in the final expression on the right hand side of~\\eqref{eq:Gconn2} associated with an infinite volume. The integration over the instanton  position $x_0$ is soaked up by the $(x_i-x_0)$ and $(x_i-x_0)$ arguments of the two fermion zero modes in the correlator \n$\\langle \\psi(x_i) \\bar\\psi(x_j)\\rangle_{1}$ (or for the anti-instanton, in $\\langle \\psi(x_i) \\bar\\psi(x_j) \\rangle_{\\bar 1}$) and no explicit factors of $V_4$ are left in~\\eqref{eq:Gconn2}. So, in the standard statistical mechanics-inspired ideal instanton gas approach, one keeps the volume finite: as already noted, the sums in~\\eqref{eq:Zth2} and~\\eqref{eq:Gconn1} converge for any finite value of $x$, and  the dependence on the spacetime volume cancels in the ratio appearing in~\\eqref{eq:Gconn2}. "
+    mathematical_summary: "The paper states that summing eq:num and eq:den over Delta n at finite volume recovers eq:Gconn2 with no infinite-volume divergences, because the instanton position integral x_0 is absorbed by the two fermion zero modes in <psi(x_i) psibar(x_j)>_{1, 1bar}, the sums in eq:Zth2 and eq:Gconn1 converge for finite x, and spacetime volume cancels in the ratio."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-04"
+    validity_limits:
+      - "Khoze:2025auv#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:47Z"
+    notes: "Answered in Ai:2024cnp#CLAIM-46, Ai:2024cnp#CLAIM-58, and Ai:2024cnp#CLAIM-59; finite-x convergence of Bessel series is formalized in LeanHEP/Topics/StrongCP/Extensions/T001_74.lean and LeanHEP/Topics/StrongCP/Extensions/T001_102.lean."
+  - id: "Khoze:2025auv#CLAIM-07"
+    kind: claim
+    title: Power prefactor 1/sqrt(2 pi x) and divergent 2N factor spoil disconnected-diagram structure
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 411
+      line_end: 419
+      latex_label: null
+      snippet_sha256: d43928e9b6ba462ee630f5bc162d8cfa1006b21c86db9f3f7b14b0e24a354144
+    latex_verbatim: "Only the factor $e^x=e^{\\, 2 V_4  |K| e^{-8\\pi^2/g^2}}$ in this expression can be interpreted as the \nsum of disconnected instanton and anti-instanton contributions, in accordance with the result~\\eqref{eq:Zth2} evaluated at $\\bar\\theta=0$. However, this interpretation is spoiled by the additional multiplicative factor\n\\[\n\\frac{1}{\\sqrt{2\\pi x}}\\,=\\, \\frac{1}{\\sqrt{2\\pi}}\\, \\frac{e^{4\\pi^2/g^2}}{\\sqrt{2 V_4  |K|}},\n\\]\nwhich introduces a square-root dependence on the instanton density together with an explicit inverse power of the (infinite) spacetime volume.\nThis is further compounded by the overall factor $2N$ which itself diverges in the limit of $N\\to \\infty$. \n\nApplying the same line of reasoning to the numerator, one finds that the expression~\\eqref{eq:num2} in~\\eqref{eq:G_AGT} similarly lacks the structure of a sum over disconnected contributions to the correlator."
+    mathematical_summary: "Examining the volume-first partition function at theta-bar = 0, the paper states that only e^x = exp(2 V_4 |K| e^{-8 pi^2 / g^2}) admits interpretation as a sum of disconnected instanton and anti-instanton contributions matching eq:Zth2, and argues that this interpretation is spoiled by the multiplicative factor 1 / sqrt(2 pi x) = e^{4 pi^2 / g^2} / (sqrt(2 pi) sqrt(2 V_4 |K|)) (introducing square-root density dependence and V_4^{-1/2}) together with the divergent factor 2N as N -> infty, with the same reasoning showing that the numerator eq:num2 lacks a disconnected-sum structure."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-04"
+    validity_limits:
+      - "Khoze:2025auv#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:48Z"
+    notes: "Directly answered in Ai:2024cnp#EQ-43, Ai:2024cnp#CLAIM-52, Ai:2024cnp#CLAIM-53, Ai:2024cnp#CLAIM-63, and Ai:2024cnp#CLAIM-64; the large-argument Bessel 1/sqrt(2 pi x) prefactor and sum-cutoff comparison are formalized in LeanHEP/Topics/StrongCP/Extensions/T001_74.lean, LeanHEP/Topics/StrongCP/Extensions/T001_98.lean, LeanHEP/Topics/StrongCP/Extensions/T001_102.lean, and LeanHEP/Topics/StrongCP/Extensions/T001_147.lean."
+  - id: "Khoze:2025auv#CLAIM-08"
+    kind: claim
+    title: Conclusion that the volume-first ACGT correlator loses connected-correlator meaning in DIGA
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 424
+      line_end: 428
+      latex_label: null
+      snippet_sha256: 1d0d41e112492f35a8140b481685200b3f6da4e376ffd771406c49ecbc9001e8
+    latex_verbatim: |-
+      The bottom line is that the object formally defined in~\eqref{eq:G_AGT} and computed in~\eqref{eq:G_AGT2} does not appear to possess any clear physical meaning or interpretation.
+      \begin{enumerate}
+      \item[{\bf 1.}] Since the framework of Refs.~\cite{Ai:2020ptm,Ai:2024cnp} does not attempt to go beyond the ideal, non-interacting instanton gas and does not incorporate genuine \emph{multi}-instanton contributions, it is particularly puzzling that the instanton correlators arising in their construction differ from the leading, single-instanton contributions on the right-hand side of~\eqref{eq:Gconn2}.
+      \item[{\bf 2.}] The role normally played by dressing the minimal single-instanton correlators with the dilute instanton gas is to generate all disconnected diagrams. Once the connected graphs are extracted from this enlarged set, one should recover precisely the original single-instanton correlators. The order-of-limits prescription imposed in~\eqref{eq:G_AGT} obscures this standard construction. Consequently, after taking these limits, the quantity
+      $\langle {\rm Correlator}\rangle_{\rm ACGT}$ can no longer be interpreted as the proper connected part of the correlator within the DIGA approximation presented in~\eqref{eq:Gconn1}.
+    mathematical_summary: "From the prefactor and diagram-factorization analysis (L393-419), the author concludes that <Correlator>_ACGT (eq:G_AGT, eq:G_AGT2) lacks a clear physical meaning or interpretation: within an ideal non-interacting gas without multi-instanton interactions it puzzlingly departs from the single-instanton correlator eq:Gconn2, and the volume-first limit obscures disconnected-diagram cancellation so <Correlator>_ACGT can no longer be interpreted as the proper connected part of the correlator within DIGA."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-02"
+      - "Khoze:2025auv#ASSUMP-04"
+    validity_limits:
+      - "Khoze:2025auv#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:48Z"
+    notes: "Conclusion separated from the prefactor analysis in L411-419. Directly answered in Ai:2024cnp#CLAIM-44, Ai:2024cnp#CLAIM-55, Ai:2024cnp#CLAIM-56, Ai:2024cnp#CLAIM-58, Ai:2024cnp#CLAIM-59, and Ai:2024cnp#CLAIM-71; both limit orders are compared in LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean, LeanHEP/Topics/StrongCP/Extensions/T001_102.lean, and LeanHEP/Topics/StrongCP/Extensions/T001_194.lean."
+  - id: "Khoze:2025auv#CLAIM-09"
+    kind: claim
+    title: Singular-gauge BPST instantons bypass the pure-gauge boundary rationale
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 431
+      line_end: 438
+      latex_label: "eq:LSZ"
+      snippet_sha256: 8ba27836b1b96aba599f2198e73426fc22ab27fb96b9ad8e12f896eefa2c7ba9
+    latex_verbatim: "However, such concerns can be safely bypassed by expanding path integral around BPST instantons in \\emph{singular} gauge. In this gauge, the instanton gauge fields fall off as $\\rho^2/x^3$ and therefore approach zero -- not a non-trivial pure gauge -- at large~$|x|$. The topological winding is instead encoded around the (pure-gauge) singularity at the instanton centre. The singularity itself is harmless, being a removable gauge artefact. Indeed, it is well known that instantons in singular (rather than regular) gauge are the correct configurations to use when computing, for example, scattering amplitudes: their rapid fall-off guarantees that the LSZ reduction of the instanton background is non-vanishing on-shell, \n\\begin{equation}\n A^{a\\, {\\rm inst}}_{LSZ}(p,\\lambda)\\,=\\, \\lim_{p^2\\to 0} p^2 \\epsilon^\\mu(p,\\lambda) \\, A_\\mu^{a\\, {\\rm inst}}(p)\n \\,=\\, \\epsilon^\\mu(p,\\lambda) \\,\\bar{\\eta}^a_{\\mu\\nu} p_\\nu \\, \\frac{4i\\pi^2 \\rho^2}{g} \\, e^{ip \\cdot x_0}\\,\n \\neq 0\n \\,. \\label{eq:LSZ}\n\\end{equation}\nwhile regular-gauge instantons would give a trivially vanishing contribution."
+    mathematical_summary: "Responding to the boundary rationale attributed in L429, the author states that expanding the path integral around BPST instantons in singular gauge gives fields falling off as rho^2 / x^3 -> 0 (not a non-trivial pure gauge) at large |x|, with winding localized around a removable gauge-artifact singularity at the instanton center, and notes that singular-gauge (unlike regular-gauge) instantons yield the non-vanishing on-shell LSZ reduction eq:LSZ."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-01"
+      - "Khoze:2025auv#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:49Z"
+    notes: "Counters Ai:2020ptm#ASSUMP-03, Ai:2022htq#LIMIT-01, Ai:2024cnp#LIMIT-06, and Ai:2024cnp#CLAIM-23."
+  - id: "Khoze:2025auv#CLAIM-10"
+    kind: claim
+    title: Constrained instantons decay exponentially and remove justification for infinite volume first
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 440
+      line_end: 443
+      latex_label: null
+      snippet_sha256: 42b32297254c03dde81d33d4dbaaee312d86e386cb796ba2da1e6ad6d72608d7
+    latex_verbatim: "In the presence of scalar field VEVs the gauge fields are massive and in practice one employs the so-called `constrained' instantons~\\cite{Affleck:1980mp}\nwhose gauge fields decay as $A_\\mu \\sim e^{-m|x|}$ at large distances outside the instanton core. In this case instantons are always automatically localised within the spacetime volume $V_4$: the gauge fields vanish at infinity rather than approaching a pure-gauge configuration. Consequently, there is no valid justification for taking the infinite-volume limit prior to summing over distinct instanton-charge sectors.\n \nOverall, I see no compelling reason to impose the infinite-volume limit in~\\eqref{eq:G_AGT} in the first place."
+    mathematical_summary: "The author states that with scalar field VEVs massive gauge fields employ constrained instantons (citing Affleck:1980mp) decaying as A_mu ~ e^{-m|x|} outside the core, which are automatically localized inside V_4 and vanish at infinity rather than approaching a non-trivial pure gauge; the author concludes there is no valid justification or compelling reason to take V_4 -> infty prior to summing over instanton-charge sectors in eq:G_AGT."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-01"
+      - "Khoze:2025auv#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:49Z"
+    notes: "Counters Ai:2020ptm#ASSUMP-03, Ai:2024cnp#LIMIT-03, Ai:2024cnp#LIMIT-06, Ai:2024cnp#CLAIM-23, and Ai:2024cnp#CLAIM-28."
+  - id: "Khoze:2025auv#CLAIM-11"
+    kind: claim
+    title: Summary prescription for connected instanton correlators with explicit theta-bar phase
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 445
+      line_end: 451
+      latex_label: "eq:Gconn222"
+      snippet_sha256: 8d3e39048e62a720991338dc54db4c27c24135a08c8f4b6c073a93e30749c3fe
+    latex_verbatim: |-
+      \item[{\bf 4.}] {\tt In summary}, we conclude that one should simply employ standard instanton calculus and compute the instanton contributions to the relevant connected correlators directly, as in~\eqref{eq:Gconn}:
+      \begin{eqnarray}
+      \label{eq:Gconn222}
+      \langle {\rm Correlator}\rangle_{\rm conn}  \,=\, \langle {\rm Correlator}\rangle_{1} +\langle {\rm Correlator}\rangle_{\bar 1} \,+\, \ldots
+      \end{eqnarray}
+      where the ellipsis denotes higher-order contributions from connected multi-instanton clusters. The correlators on the right-hand side exhibit the standard dependence on the $\theta$-parameter, as shown in~\eqref{eq:Gconn3}, with $\langle {\rm Correlator}\rangle_{1}\propto e^{i\bar\theta}$ and
+      $\langle {\rm Correlator}\rangle_{\bar 1}\propto e^{-i\bar\theta}$.
+    mathematical_summary: "Summarizing items 1-3, the paper concludes that one should compute connected correlators directly via standard instanton calculus as <Correlator>_conn = <Correlator>_1 + <Correlator>_{1bar} + ... (eq:Gconn222, with higher connected multi-instanton clusters in the ellipsis), carrying the standard phase dependence <Correlator>_1 propto e^{i theta-bar} and <Correlator>_{1bar} propto e^{-i theta-bar} as in eq:Gconn3."
+    assumptions:
+      - "Khoze:2025auv#ASSUMP-01"
+      - "Khoze:2025auv#ASSUMP-02"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:50Z"
+    notes: "Directly opposes Ai:2020ptm#CLAIM-01, Ai:2024cnp#CLAIM-02, and Ai:2024cnp#CLAIM-70; answered in Ai:2024cnp#CLAIM-55, Ai:2024cnp#CLAIM-58, and Ai:2024cnp#CLAIM-59."
+  - id: "Khoze:2025auv#CLAIM-12"
+    kind: claim
+    title: "Supersymmetric example (item 5a): N=2 SU(2) Seiberg-Witten prepotential theta phase"
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 457
+      line_end: 500
+      latex_label: "eq:prep1"
+      snippet_sha256: fb92756277298882665f4e5bcd4f74876da0b1a3afb8823d0a3fb865d443c384
+    latex_verbatim: "\\item[{\\bf 5.}] {\\tt Theta-dependence beyond QCD}:  Instanton contributions in 4-dimensional gauge theories always carry complex phases\nwhich are naturally organised as a Fourier series in\n$q = e^{2\\pi i\\tau}$, where $\\tau = \\frac{\\theta}{2\\pi} + \\frac{4\\pi i}{g^2}$. In the Seiberg--Witten $\\mathcal N=2$ supersymmetric $SU(2)$ gauge theory~\\cite{Seiberg:1994rs}, the low-energy effective action is encoded in the holomorphic prepotential \n$\\mathcal F(a,\\tau)$ where $a$ is the VEV of the $\\mathcal N=1$ chiral superfield $\\Phi$.\nFor large $|a|\\gg |\\Lambda_{\\sst\\mathcal N=2}|$, the theory is weakly coupled and one obtains an expansion\n\\begin{eqnarray}\n\\label{eq:prep1}\n\\mathcal F(a,\\tau)\n&=& \\mathcal F_{\\mathrm{\\rm pert}}(a,\\tau)\n+ \\sum_{k\\ge 1} \\mathcal F_k(a)\\, e^{2\\pi i k \\tau}\\\\\n&=&\n\\label{eq:prep2}\n{i\\over2\\pi}\na^2\\,\\log{2a^2\\over e^3\\Lambda_{\\sst\\mathcal N=2}^2}\\ -\\ {i\\over\\pi}\n\\sum_{k=1}^\\infty\nF_k \\,\\left({\\Lambda_{\\sst\\mathcal N=2}\\over a}\\right)^{4k}a^2\n\\end{eqnarray}\nwhere the summation is over all instanton numbers $k$. \nMulti-instanton coefficients \\(F_k\\) were computed from first principles in\nRefs.~\\cite{Finnell:1995dr,Dorey:1996hu,Nekrasov:2002qd} and were shown to agree\nprecisely with the Seiberg--Witten predictions~\\cite{Seiberg:1994rs}. The complex\nphases \\(e^{2\\pi i k \\tau}\\) of the multi-instanton contributions appearing in\nline~\\eqref{eq:prep1} are essential for ensuring holomorphy and for reproducing\nthe correct monodromy structure of the prepotential.\nThe complex-valued dimensional transmutation scale\n\\(\\Lambda_{\\sst\\mathcal N=2}\\) in~\\eqref{eq:prep2} is given by the standard\nRG-invariant (in the supersymmetric setting) expression\n\\begin{equation}\n\\label{eq:LamN2}\n\\Lambda_{\\sst\\mathcal N=2}^{b_0}\n\\,=\\, \\mu^{b_0}\\, e^{2\\pi i \\tau(\\mu)}\n\\,=\\, \\mu^{b_0}\\, e^{-\\frac{8\\pi^2}{g^2(\\mu)} + i \\theta}\n\\,, \\qquad b_0 = 2N_c = 4 \\, ,\n\\end{equation}\nwhere \\(\\mu \\in \\mathbb{R}\\) is the RG scale, which may be chosen as\n\\(\\mu = |a|\\). The dependence on the \\(\\theta\\)-parameter in\nline~\\eqref{eq:prep2} therefore remains explicit and is encoded in the phase of\n\\(\\Lambda_{\\sst\\mathcal N=2}\\).\nThis phase can be combined with the phase of the scalar VEV \\(a\\)\ninto a single physical CP-odd parameter,\n\\begin{equation}\n\\bar\\theta \\;=\\; \\theta - 4\\,\\arg a \\, ,\n\\end{equation}\nwhich is invariant under anomalous \\(U(1)_R\\) transformations."
+    mathematical_summary: "Recorded as a cited statement (not derived): citing Seiberg:1994rs, Finnell:1995dr, Dorey:1996hu, and Nekrasov:2002qd, the paper states that in N=2 supersymmetric SU(2) gauge theory at large |a| >> |Lambda_{N=2}|, the holomorphic prepotential F(a, tau) expands in multi-instanton powers e^{2 pi i k tau} with tau = theta/(2 pi) + 4 pi i/g^2 (eq:prep1, eq:prep2) and complex scale Lambda_{N=2}^4 = mu^4 e^{-8 pi^2/g^2(mu) + i theta} (b_0 = 4, eq:LamN2), preserving holomorphy and monodromy and yielding the U(1)_R-invariant phase theta-bar = theta - 4 arg a."
+    assumptions: []
+    validity_limits:
+      - "Khoze:2025auv#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:50Z"
+    notes: "Statement from item 5 with cited sources Seiberg:1994rs, Finnell:1995dr, Dorey:1996hu, Nekrasov:2002qd (recorded as a statement, not a derivation). Presented as evidence beyond QCD against theta-independence claims such as Ai:2020ptm#CLAIM-01 and Ai:2024cnp#CLAIM-70."
+  - id: "Khoze:2025auv#CLAIM-13"
+    kind: claim
+    title: "Supersymmetric example (item 5b): N=4 SYM modular forms and S-duality theta phase"
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 502
+      line_end: 507
+      latex_label: null
+      snippet_sha256: 08470e2ad5608f46c995868c24f9b098a8160cd396a5f924990b0343c28d0111
+    latex_verbatim: |-
+      Turning now to the case of $\mathcal N=4$ SYM theory,
+      we note that the factors of $e^{2\pi i k \tau}$
+      allow non-perturbative correlators  to be organised into genuine modular or quasi-modular forms~\cite{Banks:1998nr,Green:1997tv} and \cite{Dorey:1999pd}.
+      They implement S-duality by providing the correct transformation behaviour under $SL(2,\mathbb Z)$.
+
+      We see that $\theta$-phases are not a fantom, instead they play an essential role in the non-perturbative QFT dynamics based on well-established exact results in supersymmetric YM models.
+    mathematical_summary: "Recorded as a cited statement (not derived): citing Banks:1998nr, Green:1997tv, and Dorey:1999pd, the paper states that in N=4 SYM theory the instanton phase factors e^{2 pi i k tau} organize non-perturbative correlators into modular or quasi-modular forms implementing SL(2, Z) S-duality, concluding that theta-phases play an essential role in exact supersymmetric Yang-Mills dynamics."
+    assumptions: []
+    validity_limits:
+      - "Khoze:2025auv#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:51Z"
+    notes: "Statement from item 5 with cited sources Banks:1998nr, Green:1997tv, Dorey:1999pd (recorded as a statement, not a derivation). Presented against theta-independence claims such as Ai:2020ptm#CLAIM-01 and Ai:2024cnp#CLAIM-70."
+  - id: "Khoze:2025auv#CLAIM-14"
+    kind: claim
+    title: "Supersymmetric example (item 6a): N=1 SU(2) gluino condensate theta phase"
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 510
+      line_end: 561
+      latex_label: "eq:lam22"
+      snippet_sha256: 7930a217123b484c583d0e2bd110d4e1ed50c489399abab829813f90d4a160ee
+    latex_verbatim: "\\item[{\\bf 6.}] {\\tt Strong CP from SUSY}: To actually generate a $\\bar\\theta$-dependent vacuum energy, $E(\\bar\\theta)$, aka the axion potential, we have to softly break supersymmetry.\\footnote{Otherwise the vacuum energy is trivially vanishing in any supersymmetric vacuum due to an exact cancellation between bosonic and fermionic contributions.} \nArguably, the simplest starting point is an $\\mathcal N=1$ supersymmetric $SU(2)$ pure gauge theory.\nThe theory has a mass gap and there are two (confining) supersymmetric vacua, \n$|{\\rm vac}\\rangle_{\\pm}$ characterised by the corresponding values of the gluino condensate,\n\\begin{equation}\n\\label{eq:lam22}\n\\frac{1}{16 \\pi^2}\\, \\langle {\\rm tr} \\lambda^2 \\rangle_{\\pm} \\,=\\, \\pm \\, \\Lambda_{\\sst \\mathcal{N}=1}^3\n\\,=\\, \\pm \\,  e^{i \\frac{1}{2} \\theta}\\, |\\Lambda_{\\sst \\mathcal{N}=1}|^3.\n\\end{equation}\nwhere the complex-valued dimensional transmutation scale of the $\\mathcal N=1$ theory is \n({\\it cf.} eq.~\\eqref{eq:LamN2}),\n \\begin{equation}\n\\label{eq:LamN1}\n\\Lambda_{\\sst \\mathcal{N}=1}^{3}\n\\,=\\, \\mu^{3}\\, e^{\\, \\frac{1}{2}2\\pi i \\tau(\\mu)}\\,=\\, \n\\mu^{3}\\, e^{-\\frac{4\\pi^2}{g^2(\\mu)}\\,+\\, i \\frac{1}{2}\\theta}\n\\,, \\quad b_0=3N_c=6\n\\end{equation}\nSince $b_0=6$ in our model, the expression for $\\Lambda_{\\sst \\mathcal{N}=1}^{3}$ in~\\eqref{eq:LamN1} \ncorresponds to a square root of a \\mbox{1-instanton} factor, or more precisely, to a contribution from a fractional instanton carrying instanton charge $1/2$. \n\nThis reasoning was made precise in Refs.~\\cite{Davies:1999uw,Davies:2000nw} where the where the theory was compactified on $\\mathbb{R}^3 \\times S^1$. The gauge field component along the compact direction acquires a vacuum expectation value $\\langle A_4^{(3)} \\rangle \\, = \\, v ~\\sim 1/R$, where $R$ is the radius of $S^1$. In the small radius regime, $R \\ll 1/|\\Lambda_{\\sst \\mathcal{N}=1}|$, the theory is weakly-coupled, \nwith $v/|\\Lambda_{\\sst \\mathcal{N}=1}| \\gg 1$, and a semi-classical approximation is therefore justified. \nThe semi-classical configurations of minimal Euclidean action on $\\mathbb{R}^3 \\times S^1$ are the monopole-instantons which carry the instanton charge  $1/2$. \nFor gauge group $SU(2)$ there are two such configurations on $\\mathbb{R}^3 \\times S^1$, constructed in Refs.~\\cite{Lee:1998bb,Kraan:1998pm}, commonly referred to as the BPS and KK monopoles. \nTheir semi-classical contributions the gluino condensate were computed in~\\cite{Davies:1999uw},\n\\begin{equation}\n\\VEV{\\tr \\lambda^2\\over16\\pi^2}_{\\sst\\rm BPS\\,mono} \\ =\\ \n\\VEV{\\tr \\lambda^2\\over16\\pi^2}_{\\sst\\rm KK\\,mono}\\ =\\ \n\\hf\\,  \\mu^3 \\, e^{-{4\\pi^2 \\over g^2(\\mu)}\\,+\\, i \\frac{1}{2} \\theta}\\,=\\,\n\\hf\\, e^{i \\frac{1}{2} \\theta}\\, |\\Lambda_{\\sst \\mathcal{N}=1}|^3.\n\\label{lctw}\n\\end{equation}\nSumming the contributions of both monopole configurations reproduces the value\nof the gluino condensate in~\\eqref{eq:lam22}. The relative sign of the condensate\nin the two vacua is recovered by shifting the \\(\\theta\\)-parameter in~\\eqref{lctw}\nby \\(2\\pi\\). Importantly, since the gluino condensate is a holomorphic \\(F\\)-term,\nits value, computed in the weakly coupled regime at small \\(R\\), can be\nanalytically continued to the decompactified, strongly coupled theory by taking\nthe limit \\(R \\to \\infty\\). In this limit, the result~\\eqref{eq:lam22} remains\nvalid~\\cite{Davies:1999uw}.\n\nThere is also an alternative and complementary semiclassical approach: the\nweak-coupling instanton calculation of Novikov, Shifman, Vainshtein, and Zakharov~\\cite{Novikov:1985ic}. \nIn this framework, the gluino\ncondensate~\\eqref{eq:lam22} is computed in a theory augmented by additional\nmatter fields, whose presence renders the model weakly coupled and justifies a\nconventional constrained instanton analysis. Holomorphy of\nsupersymmetric \\(F\\)-terms is then exploited to decouple the extra matter fields\nand to flow to the original pure \\(\\mathcal N=1\\) gauge theory, once again\nreproducing the expression on the right-hand side of~\\eqref{eq:lam22}, including\nits crucial \\(\\theta\\)-dependence."
+    mathematical_summary: "Recorded as a cited statement (not derived): citing Davies:1999uw, Davies:2000nw, Lee:1998bb, Kraan:1998pm, and Novikov:1985ic, the paper states that pure N=1 SU(2) gauge theory has a mass gap and two confining vacua |vac>_+/- with gluino condensate (1 / (16 pi^2)) <tr lambda^2>_+/- = +/- Lambda_{N=1}^3 = +/- e^{i theta / 2} |Lambda_{N=1}|^3 (eq:lam22, Lambda_{N=1}^3 = mu^3 e^{-4 pi^2 / g^2(mu) + i theta / 2}, b_0 = 6, eq:LamN1), reproduced by summing BPS and KK charge-1/2 monopole-instantons on R^3 x S^1 at R << 1/|Lambda_{N=1}| (lctw) and analytically continuing to R -> infty via F-term holomorphy, as well as independently via constrained instantons with decoupling matter (NSVZ)."
+    assumptions: []
+    validity_limits:
+      - "Khoze:2025auv#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:51Z"
+    notes: "Statement from item 6 with cited sources Davies:1999uw, Davies:2000nw, Lee:1998bb, Kraan:1998pm, Novikov:1985ic (recorded as a statement, not a derivation). Presented as the starting point for softly broken strong-CP vacuum energy in L563-611."
+  - id: "Khoze:2025auv#CLAIM-15"
+    kind: claim
+    title: "Supersymmetric example (item 6b): softly broken N=1 SU(2) multi-branch E(theta-bar)"
+    inspire_key: "Khoze:2025auv"
+    arxiv_eprint: 2512.06827v2
+    source_ref:
+      file: in-theta_v2.tex
+      line_start: 563
+      line_end: 611
+      latex_label: "eq:N=0"
+      snippet_sha256: cc00463c3d3bc31d8fc76b0d8db905c0ed32c90f71aac3150dc7690d19cacfad
+    latex_verbatim: "We now break supersymmetry to $\\mathcal N=0$ by introducing a mass term for the gluino,\n\\begin{equation}\n\\label{eq:N=0}\n\\Delta\\mathcal L_{\\rm soft}\n=  m_\\lambda\\,\\lambda\\lambda + \\text{h.c.}\n\\end{equation}\nThe soft mass term above involves a complex-valued \nmass parameter $m_\\lambda$, and the ordering, $ |m_\\lambda| \\ll \\Lambda_{\\sst\\mathcal N=1}$, ensures that this is a small deformation of the original theory.\nAs a result, the vacuum energy \\(E\\), which vanishes in\nthe supersymmetric theory, is lifted by the soft breaking terms in\n\\eqref{eq:N=0}, yielding:\n\\begin{equation}\n\\label{eq:2branches}\n\\Delta E_{\\pm}\n\\,=\\, -\\left(m_\\lambda \\langle \\lambda\\lambda\\rangle_{\\pm}\n  \\,+\\,  m_\\lambda^* \\langle \\bar\\lambda\\bar\\lambda\\rangle_{\\pm}\\right) \n   \\,=\\, \\mp \\,\\varepsilon\\, \\cos\\left(\\bar\\theta/2\\right)\n\\end{equation}\nto first order in $m_\\lambda$. Here we defined \n$\\varepsilon\\,=\\, 32\\pi^2 |m_\\lambda \\Lambda_{\\sst\\mathcal N=1}|$ \nand introduced the physical $\\bar\\theta$ phase, which is invariant under chiral $U(1)_R$ rotations,\n%\\begin{equation}\n$\\bar\\theta \\,=\\, \\theta+2\\,{\\rm arg}\\, m_\\lambda$.\n%\\end{equation}\n\nThe vacuum energy density is obtained by taking the lower envelope of\nthe two branches,\n\\begin{equation}\n\\label{eq:2branchesC}\nE(\\bar\\theta) \\,=\\, {\\rm min}\\, \\left(-\\, \\varepsilon \\cos (\\bar\\theta/2)\\, ,\\, +\\,\\varepsilon \\cos (\\bar\\theta/2)\\right)\n\\end{equation}\nAs \\(\\bar\\theta\\) is varied, a first-order phase transition occurs at\n\\(\\bar\\theta = \\pi\\), where the theory switches from one branch to the other.\n\\begin{figure}[t]\n    \\centering\n   {{\\includegraphics[width=6cm]{fig1.pdf} }}%\n    \\qquad \\quad\n{{\\includegraphics[width=6cm]{fig2.pdf} }}%\n    \\caption{The figure on the left displays the two branches of the vacuum energy in~\\eqref{eq:2branches}.\n    The physical (combined multi-branch) vacuum energy density $E(\\bar\\theta)$ of the $SU(2)$ YM theory of~\\eqref{eq:2branchesC} is shown on the right. $E(\\bar\\theta)$ is a periodic function with a period $2\\pi$ and cusps at $\\bar\\theta=\\pi$ (mod $2\\pi$). }%\n    \\label{fig:example}%\n\\end{figure}\nThe resulting multi-branch structure $E(\\bar\\theta) $, or equivalently of the axion potential, \\eqref{eq:2branchesC}\n is plottted \nin the right-hand-side panel of Fig.~\\ref{fig:example}. \nOur simple \\(SU(2)\\) Yang--Mills model thus provides a concrete realisation of\nWitten's general multi-branch periodic potential, originally motivated in the\nlarge-\\(N_c\\) limit by Witten, Di Vecchia, and Veneziano in\nRefs.~\\cite{Witten:1978bc,DiVecchia:1980yfw}."
+    mathematical_summary: "Recorded as a cited statement (not derived): adding a soft complex gluino mass Delta L_soft = m_lambda lambda lambda + h.c. (eq:N=0) with small deformation |m_lambda| << Lambda_{N=1} (as printed on L570), the paper states that first-order vacuum energy lifting gives Delta E_+/- = -/+ varepsilon cos(theta-bar / 2) (eq:2branches) with varepsilon = 32 pi^2 |m_lambda Lambda_{N=1}| (as printed on L582) and U(1)_R-invariant phase theta-bar = theta + 2 arg m_lambda, yielding the 2 pi-periodic lower-envelope vacuum energy E(theta-bar) = min(-varepsilon cos(theta-bar / 2), +varepsilon cos(theta-bar / 2)) (eq:2branchesC) with cusps and a first-order phase transition at theta-bar = pi (mod 2 pi), realizing Witten's large-N_c multi-branch potential (citing Witten:1978bc, DiVecchia:1980yfw)."
+    assumptions: []
+    validity_limits:
+      - "Khoze:2025auv#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:09:52Z"
+    notes: "Statement from item 6 citing Witten:1978bc and DiVecchia:1980yfw (recorded as a statement, not a derivation). Note that L582 literally prints varepsilon = 32 pi^2 |m_lambda Lambda_{N=1}| (without a cube on Lambda_{N=1}) and L570 prints |m_lambda| << Lambda_{N=1}. Presented against theta-independence claims such as Ai:2020ptm#CLAIM-01 and Ai:2024cnp#CLAIM-70."
