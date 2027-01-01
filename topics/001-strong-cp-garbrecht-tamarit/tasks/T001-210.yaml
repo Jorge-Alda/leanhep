@@ -4,9 +4,11 @@ title: "Extract the boundary-variable and charge-quantization arguments of Kobak
 track: literature
 budget_tier: standard
 estimated_tokens: 15k-30k
-status: pending_review
+status: needs_fix
 github_issue: 1213
 depends_on: []
 target_files:
   - topics/001-strong-cp-garbrecht-tamarit/literature/Kobakhidze_2026ymc/claims.yaml
 instructions: "Source: strongCP.tex of arXiv:2604.02698, L138-380. The paper argues that an open boundary carries its own degrees of freedom and is so far known to this topic only through the reply. Cover at least: the action with boundary fields and its gauge invariance; the boundary conditions that follow; the charge with the boundary term and its integrality; the printed charge of a BPST field inside a ball and the limits stated for it; the matching of regular and singular gauge at the boundary; the amplitude with the theta term carried by the boundary fields; the limit in which the boundary fields stop fluctuating; and the section on fermions. Record the smoothness and compactness assumptions as separate items. Run `./leanhep-cli lit sync --topic 001` first. Record each statement with exact 1-based line numbers through `./leanhep-cli lit record`, as claim, equation, definition, assumption or validity limit. Quote what the text asserts and what it assumes, without judging it. Where the text says that something follows, record the premises and the conclusion as separate items. In the notes, name the registry items of the Ai et al. papers that the statement answers, and any existing Lean result on the same point, without changing their status. Verify with `./leanhep-cli lit verify --topic 001 --require-source`. No Lean changes."
+fix_tasks:
+  - F001-210
