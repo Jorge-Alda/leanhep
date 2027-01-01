@@ -1,0 +1,34 @@
+{
+  "id": "20270101T123806Z_arossia94_T001-215_dec685",
+  "task_id": "T001-215",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For a smooth real 2π-periodic potential with a unique nondegenerate minimum modulo 2π and a smooth complex periodic observable, the normalized Fourier-sector expectation at each fixed integer Q equals the observable at the minimum plus its first inverse-volume correction, with an O(V⁻²) remainder and an eventually nonzero denominator. The first coefficients at two distinct charges determine the derivative ratio and the charge-independent combination. An exact derivative insertion exhibits nonidentifiability of the curvature when the observable varies with the potential.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_215.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 34,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1218,
+  "created_at": "2027-01-01T12:38:06Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "d3534b52fee67c6906c890f039c8227813f315866359f22c937655320983652b",
+    "report_sha256": "ac2a5d1c3658077d2a5b903097974859bf18b8e63ce2d65e0c73f56ad25f264b",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T12:37:59Z"
+  }
+}
