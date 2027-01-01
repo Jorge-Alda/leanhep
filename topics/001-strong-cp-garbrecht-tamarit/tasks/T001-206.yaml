@@ -4,10 +4,12 @@ title: "Analyze the coupled N-site pseudoscalar and zero-flux three-form lattice
 track: extension
 budget_tier: standard
 estimated_tokens: 15k-30k
-status: pending_review
+status: needs_fix
 github_issue: 1157
 depends_on:
   - T001-203
 target_files:
   - LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
 instructions: "Extending T001-203's N-site zero-flux Gaussian three-form model (Ai:2024cnp, cpconservation.tex L1039-1080, EQ-88..EQ-94, CLAIM-119, CLAIM-120, CLAIM-131), couple a real scalar field eta_i (bare mass-squared m_0^2 > 0) to the zero-flux divergence q_i = (D L)_i on the N-site chain/cycle via the quadratic Euclidean action S(eta, L) = (1/2) sum_i m_0^2 eta_i^2 + (1/2) sum_i q_i^2 + g sum_i eta_i q_i (plus optional regulator eps > 0). Integrate out L (or compute the exact Schur complement on im D = 1^perp) to determine how the effective quadratic form for eta shifts the mass-squared of the spatially uniform zero mode (span{1}) versus the N - 1 orthogonal nonzero modes (1^perp), and evaluate the resulting subvolume vs full-volume topological susceptibility as eps -> 0^+ and N -> infinity. Keep continuum 4D three-form path integrals separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
+fix_tasks:
+  - F001-206
