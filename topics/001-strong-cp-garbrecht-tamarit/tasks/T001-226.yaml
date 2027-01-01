@@ -1,0 +1,12 @@
+id: T001-226
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Determine the fixed-cutoff large-beta asymptotic and logarithmic limit of the dilute-gas pendulum partition function (Aghaie:2026pkf#EQ-41, #EQ-42, #EQ-43, #CLAIM-22, #CLAIM-25)"
+track: extension
+budget_tier: standard
+estimated_tokens: 8k-20k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+instructions: "Promoted from paper anomaly ANOM-001-24 (topics/001-strong-cp-garbrecht-tamarit/anomalies/ANOM-001-24.yaml). Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting the anomaly record, registry notes, reports or audit files. Aghaie:2026pkf revised_manuscript.tex L830-885. Take the truncated dilute-gas pendulum partition function Z(theta, beta; Delta) = exp(-omega*beta/2) * sum_{j=-Delta}^{Delta} exp(i*j*theta) * I_{|j|}(2*K*beta*exp(-S)) = (1/(2*pi)) * int_0^{2*pi} dtheta' f(theta'; theta, Delta) * exp(-omega*beta/2 + 2*K*beta*exp(-S)*cos(theta')) with f(theta'; theta, Delta) = sum_{j=-Delta}^{Delta} exp(i*j*(theta - theta')), for K > 0, omega, S, theta in R, and fixed Delta in N. (1) Determine the large-beta (beta -> infinity) asymptotic behavior of Z(theta, beta; Delta) for every theta in R and fixed Delta in N: compute the leading prefactor and its sign, identify any exceptional values of theta where the leading term vanishes and determine the behavior there, and determine the O(1/beta) relative correction. (2) Determine for which (theta, Delta) real log Z(theta, beta; Delta) is defined for large beta, whether -(1/beta)*log Z(theta, beta; Delta) and -(1/beta)*log |Z(theta, beta; Delta)| converge as beta -> infinity (and to what value if so), what the leading (1/beta)*log(beta) and 1/beta terms are, and whether Z(theta, beta; Delta) obeys pure-exponential large-beta scaling. Afterwards compare each result with revised_manuscript.tex L863-885 (Aghaie:2026pkf#EQ-41, #EQ-42, #EQ-43, #CLAIM-22, #CLAIM-25). Report whatever the calculation gives, including failure on part of the parameter range. State every hypothesis explicitly. Include headline source-linked ProvenanceRecord(s) (claims.yaml stays the single source of truth for full lean_refs), sorry-free proofs, and links in claims.yaml with honest statuses. Keep continuum QCD statements separate."
