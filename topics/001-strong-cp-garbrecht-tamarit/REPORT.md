@@ -2,7 +2,7 @@
 
 - **Topic ID:** `001-strong-cp-garbrecht-tamarit`
 - **Status:** `active`
-- **Last Generated:** `2027-01-01T17:58:00Z`
+- **Last Generated:** `2027-01-01T17:59:02Z`
 
 Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Björn Garbrecht, and Carlos Tamarit (arXiv:2001.07152, 2205.15093, 2403.00747, 2404.16026, 2511.04216) on topological sector summation, infinite-volume limits, cluster decomposition, and canonical quantization in QCD.
 
@@ -11,14 +11,14 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | Metric | Count |
 | :--- | :---: |
 | Locked Source Papers (InspireHEP / arXiv) | 10 |
-| Extracted Equations (`EQ`) | 269 |
-| Explicit Physical Assumptions (`ASSUMP`) | 171 |
-| Validity Limits (`LIMIT`) | 100 |
-| Formal Claims, Definitions & Extensions | 334 |
+| Extracted Equations (`EQ`) | 281 |
+| Explicit Physical Assumptions (`ASSUMP`) | 177 |
+| Validity Limits (`LIMIT`) | 102 |
+| Formal Claims, Definitions & Extensions | 344 |
 | Partially Proved Claims | 142 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 16 |
-| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `6 / 2 / 3 / 0 / 506` |
+| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `6 / 2 / 4 / 0 / 506` |
 
 ## 2. Locked Literature Sources
 
@@ -915,6 +915,36 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | `Khoze:2025auv#CLAIM-13` | `claim` | [Khoze:2025auv (`in-theta_v2.tex:L502-L507`)](literature/Khoze_2025auv/claims.yaml) | `Khoze:2025auv#LIMIT-03` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
 | `Khoze:2025auv#CLAIM-14` | `claim` | [Khoze:2025auv (`in-theta_v2.tex:L510-L561`)](literature/Khoze_2025auv/claims.yaml) | `Khoze:2025auv#LIMIT-03` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
 | `Khoze:2025auv#CLAIM-15` | `claim` | [Khoze:2025auv (`in-theta_v2.tex:L563-L611`)](literature/Khoze_2025auv/claims.yaml) | `Khoze:2025auv#LIMIT-03` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#ASSUMP-01` | `assumption` | [Kobakhidze:2026ymc (`strongCP.tex:L178-L178`)](literature/Kobakhidze_2026ymc/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#ASSUMP-02` | `assumption` | [Kobakhidze:2026ymc (`strongCP.tex:L183-L183`)](literature/Kobakhidze_2026ymc/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#ASSUMP-03` | `assumption` | [Kobakhidze:2026ymc (`strongCP.tex:L219-L219`)](literature/Kobakhidze_2026ymc/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#ASSUMP-04` | `assumption` | [Kobakhidze:2026ymc (`strongCP.tex:L221-L221`)](literature/Kobakhidze_2026ymc/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#ASSUMP-05` | `assumption` | [Kobakhidze:2026ymc (`strongCP.tex:L284-L284`)](literature/Kobakhidze_2026ymc/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#ASSUMP-06` | `assumption` | [Kobakhidze:2026ymc (`strongCP.tex:L346-L346`)](literature/Kobakhidze_2026ymc/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#LIMIT-01` | `validity_limit` | [Kobakhidze:2026ymc (`strongCP.tex:L296-L304`)](literature/Kobakhidze_2026ymc/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#LIMIT-02` | `validity_limit` | [Kobakhidze:2026ymc (`strongCP.tex:L348-L348`)](literature/Kobakhidze_2026ymc/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#DEF-01` | `definition` | [Kobakhidze:2026ymc (`strongCP.tex:L200-L217`)](literature/Kobakhidze_2026ymc/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#EQ-01` | `equation` | [Kobakhidze:2026ymc (`strongCP.tex:L143-L159`)](literature/Kobakhidze_2026ymc/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#EQ-02` | `equation` | [Kobakhidze:2026ymc (`strongCP.tex:L163-L171`)](literature/Kobakhidze_2026ymc/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#EQ-03` | `equation` | [Kobakhidze:2026ymc (`strongCP.tex:L179-L182`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-01`, `Kobakhidze:2026ymc#ASSUMP-02` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#EQ-04` | `equation` | [Kobakhidze:2026ymc (`strongCP.tex:L186-L199`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-01`, `Kobakhidze:2026ymc#ASSUMP-02`, `Kobakhidze:2026ymc#ASSUMP-03` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#EQ-05` | `equation` | [Kobakhidze:2026ymc (`strongCP.tex:L224-L242`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-01`, `Kobakhidze:2026ymc#ASSUMP-02` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#EQ-06` | `equation` | [Kobakhidze:2026ymc (`strongCP.tex:L245-L251`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-01`, `Kobakhidze:2026ymc#ASSUMP-02`, `Kobakhidze:2026ymc#ASSUMP-03` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#EQ-07` | `equation` | [Kobakhidze:2026ymc (`strongCP.tex:L260-L270`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-01`, `Kobakhidze:2026ymc#ASSUMP-04` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#EQ-08` | `equation` | [Kobakhidze:2026ymc (`strongCP.tex:L271-L279`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-01`, `Kobakhidze:2026ymc#ASSUMP-02`, `Kobakhidze:2026ymc#ASSUMP-03`, `Kobakhidze:2026ymc#ASSUMP-04` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#EQ-09` | `equation` | [Kobakhidze:2026ymc (`strongCP.tex:L286-L295`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-01`, `Kobakhidze:2026ymc#ASSUMP-04` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#EQ-10` | `equation` | [Kobakhidze:2026ymc (`strongCP.tex:L296-L303`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-01`, `Kobakhidze:2026ymc#ASSUMP-04`, `Kobakhidze:2026ymc#LIMIT-01` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#EQ-11` | `equation` | [Kobakhidze:2026ymc (`strongCP.tex:L306-L323`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-01`, `Kobakhidze:2026ymc#ASSUMP-02`, `Kobakhidze:2026ymc#ASSUMP-04` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#EQ-12` | `equation` | [Kobakhidze:2026ymc (`strongCP.tex:L335-L342`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-01`, `Kobakhidze:2026ymc#ASSUMP-02`, `Kobakhidze:2026ymc#ASSUMP-03`, `Kobakhidze:2026ymc#ASSUMP-04` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#CLAIM-01` | `claim` | [Kobakhidze:2026ymc (`strongCP.tex:L162-L174`)](literature/Kobakhidze_2026ymc/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#CLAIM-02` | `claim` | [Kobakhidze:2026ymc (`strongCP.tex:L223-L243`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-01`, `Kobakhidze:2026ymc#ASSUMP-02`, `Kobakhidze:2026ymc#ASSUMP-03` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#CLAIM-03` | `claim` | [Kobakhidze:2026ymc (`strongCP.tex:L253-L255`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-01`, `Kobakhidze:2026ymc#ASSUMP-02`, `Kobakhidze:2026ymc#ASSUMP-03`, `Kobakhidze:2026ymc#ASSUMP-04` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#CLAIM-04` | `claim` | [Kobakhidze:2026ymc (`strongCP.tex:L280-L284`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-01`, `Kobakhidze:2026ymc#ASSUMP-02`, `Kobakhidze:2026ymc#ASSUMP-03`, `Kobakhidze:2026ymc#ASSUMP-04`, `Kobakhidze:2026ymc#ASSUMP-05` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#CLAIM-05` | `claim` | [Kobakhidze:2026ymc (`strongCP.tex:L324-L328`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-01`, `Kobakhidze:2026ymc#ASSUMP-02`, `Kobakhidze:2026ymc#ASSUMP-04`, `Kobakhidze:2026ymc#ASSUMP-05`, `Kobakhidze:2026ymc#LIMIT-01` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#CLAIM-06` | `claim` | [Kobakhidze:2026ymc (`strongCP.tex:L332-L332`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-01`, `Kobakhidze:2026ymc#ASSUMP-04`, `Kobakhidze:2026ymc#LIMIT-02` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#CLAIM-07` | `claim` | [Kobakhidze:2026ymc (`strongCP.tex:L343-L348`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-06`, `Kobakhidze:2026ymc#LIMIT-02` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#CLAIM-08` | `claim` | [Kobakhidze:2026ymc (`strongCP.tex:L352-L359`)](literature/Kobakhidze_2026ymc/claims.yaml) | — | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
+| `Kobakhidze:2026ymc#CLAIM-09` | `claim` | [Kobakhidze:2026ymc (`strongCP.tex:L361-L370`)](literature/Kobakhidze_2026ymc/claims.yaml) | `Kobakhidze:2026ymc#ASSUMP-01`, `Kobakhidze:2026ymc#ASSUMP-04`, `Kobakhidze:2026ymc#ASSUMP-05`, `Kobakhidze:2026ymc#LIMIT-02` | — | 📄 Extracted | @Jorge-Alda (`gemini-4-neon`, `xhigh`) |
 
 ## 4. Micro-Tasks & Partial Checkpoints
 
@@ -1123,6 +1153,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`R001-208`](tasks/R001-208.yaml) | `review` | `micro` | ⚪ Open | [`R001-208.yaml`](reviews/R001-208.yaml) | — |
 | [`R001-209`](tasks/R001-209.yaml) | `review` | `micro` | ⚪ Open | [`R001-209.yaml`](reviews/R001-209.yaml) | — |
 | [`R001-21`](tasks/R001-21.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-21.yaml`](reviews/R001-21.yaml), [`R001_21.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_21.lean) | — |
+| [`R001-210`](tasks/R001-210.yaml) | `review` | `micro` | ⚪ Open | [`R001-210.yaml`](reviews/R001-210.yaml) | — |
 | [`R001-212`](tasks/R001-212.yaml) | `review` | `micro` | ⚪ Open | [`R001-212.yaml`](reviews/R001-212.yaml) | — |
 | [`R001-214`](tasks/R001-214.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-214.yaml`](reviews/R001-214.yaml), [`R001_214.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_214.lean) | — |
 | [`R001-215`](tasks/R001-215.yaml) | `review` | `micro` | ✅ Audited & Completed | [`R001-215.yaml`](reviews/R001-215.yaml), [`R001_215.lean`](../../LeanHEP/Topics/StrongCP/Audits/R001_215.lean) | — |
@@ -1343,7 +1374,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | [`T001-208`](tasks/T001-208.yaml) | `literature` | `standard` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Khoze_2025auv/claims.yaml) | — |
 | [`T001-209`](tasks/T001-209.yaml) | `literature` | `standard` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Aghaie_2026pkf/claims.yaml) | — |
 | [`T001-21`](tasks/T001-21.yaml) | `proof` | `micro` | ✅ Audited & Completed | [`PhysicalParityEigenstates.lean`](../../LeanHEP/Topics/StrongCP/Claims/PhysicalParityEigenstates.lean) | — |
-| [`T001-210`](tasks/T001-210.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Kobakhidze_2026ymc/claims.yaml) | — |
+| [`T001-210`](tasks/T001-210.yaml) | `literature` | `standard` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Kobakhidze_2026ymc/claims.yaml) | — |
 | [`T001-211`](tasks/T001-211.yaml) | `literature` | `standard` | ⚪ Open | [`claims.yaml`](literature/Benabou_2025viy/claims.yaml) | — |
 | [`T001-212`](tasks/T001-212.yaml) | `literature` | `standard` | 🔍 Pending Adversarial Audit | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
 | [`T001-213`](tasks/T001-213.yaml) | `audit` | `standard` | ⚪ Open | [`claims.yaml`](literature/Ai_2024cnp/claims.yaml) | — |
@@ -1728,6 +1759,7 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 
 | Timestamp | Task | Track | Status | Contributor | Model (`Effort`) | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2027-01-01T17:46:42Z` | `T001-210` | `literature` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | Extracted 30 items (ASSUMP-01..06, LIMIT-01..02, DEF-01, EQ-01..12, CLAIM-01..09) from Kobakhidze:2026ymc (arXiv:2604.02698v1, strongCP.tex L138-380), separating smoothness and compactness assumptions, and covering the finite-volume action with boundary edge modes and gauge transformations, boundary equations of motion, topological charge with exterior Chern-Simons term and integrality argument, printed BPST ball charge and its stated regimes, regular/singular boundary matching, boundary Wess-Zumino-Witten theta amplitude, the R -> infty edge-mode freezing limit, and the fermion section, cross-referenced against Ai et al. registry items and existing Lean models. |
 | `2027-01-01T17:31:03Z` | `T001-209` | `literature` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | Recorded the free rotor spectrum, both propagators and the susceptibility calculations in Aghaie:2026pkf. The entries distinguish integration at finite time from integrating the limiting correlator. They also separate the pendulum’s WKB and dilute gas approximations from the winding cutoff and the assumptions behind the Yang–Mills analogy.<br>The notes check the +log β/(2β) contribution implied by line 876, distinguish the Gaussian normalization from the prefactor on the next line, and give working-copy LaTeX where the formulas differ. Source quotations and existing Lean statuses are unchanged.<br>This task was carried out by Philip's automated Codex scheduler. |
 | `2027-01-01T17:10:57Z` | `T001-208` | `literature` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | Extracted 41 items (ASSUMP-01..05, LIMIT-01..03, DEF-01..02, EQ-01..16, CLAIM-01..15) from Khoze:2025auv (arXiv:2512.06827v2, in-theta_v2.tex), covering the dilute-instanton-gas partition function, log Z, and virial/cluster expansion (L94-180), connected correlators and single-instanton cancellation (L183-280), fixed-charge re-indexing and the volume-first ACGT limit with its 1/sqrt(2 pi x) power prefactor and (2N+1) factor (L292-428), singular-gauge LSZ and constrained-instanton arguments (L429-451), weak-coupling scope (L667-699), and the cited supersymmetric statements in items 5 and 6 (L457-611), cross-referenced against Ai et al. registry items and existing Lean models. |
 | `2027-01-01T17:00:11Z` | `T001-212` | `literature` | `complete` | @Jorge-Alda | `gemini-4-neon` (`xhigh`) | Extracted 22 non-duplicate items (ASSUMP-93..98, LIMIT-54..55, EQ-108..109, CLAIM-151..162) from Ai:2024cnp reply_to_recents.tex L60-168, covering the infinite-volume/finite-action limit-ordering premise and conclusion, both rotor-versus-Yang-Mills differences, local-versus-global susceptibility rebuttal, finite-volume boundary data and temporal-gauge Hamiltonian H:classical, Schrodinger equation and orbit-separation/path-integral premises, and the closing canonical-quantization comparison including the missing second bullet (L161) and vanishing-at-infinity symmetry conclusion, with cross-references to existing Ai et al. items and Lean models. |
@@ -1752,4 +1784,3 @@ Formalizing, auditing, and testing the claims by Wen-Yuan Ai, Juan S. Cruz, Bjö
 | `2027-01-01T11:43:25Z` | `T001-221` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | In the reduced circle model with the SU(2) character basis, connected gauge invariance admits both central phases and the Casimir preserves each sector. For positive kinetic scale κ, integer and half-integer spins have simple Casimir levels κj(j+1), with lowest energies 0 and 3κ/4. Multiplication by the sign of the half-trace exchanges the two L² conditions almost everywhere. Their disjoint energy levels preclude a unitary intertwiner of the fixed Hamiltonian. The continuum claims retain their extracted status. |
 | `2027-01-01T11:36:09Z` | `T001-214` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | For countably many independent sites with common law ν and nonnegative measurable action s, finite total action has probability zero if ν(s > 0) > 0. Fix a cap B > 0 on the finite-volume total action. If ν(s = 0) > 0, each bounded measurable real block observable has conditioned expectations tending to its mean under independent copies of ν conditioned on s = 0. Its unconditioned expectation uses the original product law at every volume. If ν(s = 0) = 0 and ν(s ≤ a) > 0 for every a > 0, a measurable one-site indicator has no limiting conditioned expectation. If ν(s ≤ a) = 0 for some a > 0, the cap eventually has probability zero. |
 | `2027-01-01T11:35:51Z` | `T001-207` | `literature` | `complete` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | Recorded 57 entries from the Specific Rebuttal in Bhattacharya:2025qsk. They separate the premises for the boundary and superselection arguments from the conclusions and distinguish fixed Q from the proposed choice Q(V) = ⟨Q⟩θ(V). The notes identify the corresponding Ai et al. registry items and the scope of related Lean results. All entries retain extracted status.<br>The CLI counts 609 entries for this contributor across topic 001 in the manifest. This PR adds 57 of them.<br>This task was carried out by Philip's automated Codex scheduler. |
-| `2027-01-01T11:33:40Z` | `T001-222` | `extension` | `complete` | @arossia94 | `gpt-6.2-astra` (`ultra`) | For positive quark masses and shared f > 0, the matrix exponential gives the cubic singlet–pion coefficients on the linearly aligned branch. This branch minimizes the quadratic mass potential for B₀ > 0. At shared nonzero B₀ and equal nonzero total angle the three-to-two ratio is √(2/3)(1/m_u + 1/m_d)/(1/m_u + 1/m_d + 1/m_s), strictly below √(2/3) for finite m_s and approaching it as m_s grows with m_u and m_d fixed. At zero angle both coefficients vanish and the same ratio applies to their slopes for B₀ ≠ 0. |
