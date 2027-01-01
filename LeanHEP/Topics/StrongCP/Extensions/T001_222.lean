@@ -18,10 +18,13 @@ imaginary argument. We normalize the isosinglet and pion generators by Tr(T²) =
 branch the imaginary parts of those entries are equal.
 
 We compute the term of degree three in the matrix exponential and retain the
-coefficient of one singlet and two pions. For first-order vacuum alignment we
-minimize the quadratic energy in the flavour phases at fixed total phase.
-Its minimizing allocation fixes the common imaginary mass. The two theories
-have the same up and down masses, total angle, mass coupling and decay constant.
+coefficient of one singlet and two pions. For positive quark masses and first-order
+vacuum alignment we minimize the quadratic energy in the flavour phases at fixed total phase.
+Its minimizing allocation fixes the common imaginary mass. For B > 0 and f > 0 the mass potential
+has this same quadratic minimum. Once the aligned branch is specified, the
+coefficient quotient applies algebraically to either sign of nonzero B.
+At zero angle the two coefficients vanish, and their derivatives can be compared.
+The two theories have the same up and down masses, total angle, mass coupling and decay constant.
 
 The comparison concerns the chiral mass operator with all other meson fields
 set to zero. The heavy-strange limit is a limit of the resulting coefficient
@@ -193,6 +196,17 @@ theorem phase_cost_difference {n : ℕ} (m x y : Fin n → ℝ) (k : ℝ)
   simp_rw [h, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_sub_distrib, hs,
     sub_self, mul_zero, add_zero, add_sub_cancel_left]
 
+/-- With the sign B > 0 in the mass potential and f > 0, alignment minimizes
+its quadratic energy at fixed angle for positive masses. -/
+theorem quadratic_mass_energy_min {n : ℕ} (m x y : Fin n → ℝ) (k B f : ℝ)
+    (hm : ∀ i, 0 < m i) (hB : 0 < B) (hf : 0 < f)
+    (hx : ∀ i, m i * x i = k) (hs : ∑ i, y i = ∑ i, x i) :
+    B * f ^ 2 / 2 * (∑ i, m i * x i ^ 2) ≤ B * f ^ 2 / 2 * ∑ i, m i * y i ^ 2 := by
+  apply mul_le_mul_of_nonneg_left _ (by positivity)
+  apply sub_nonneg.mp
+  rw [phase_cost_difference m x y k hx hs]
+  exact Finset.sum_nonneg fun i _ => mul_nonneg (hm i).le (sq_nonneg _)
+
 /-- For positive masses with positive reciprocal sum, the reciprocal-mass
 allocation realizes the minimum of the quadratic energy
 at fixed total angle. Its common imaginary mass is the total angle divided by
@@ -254,6 +268,19 @@ theorem equal_angle_ratio {u d s B f t : ℝ}
   refine ⟨?_, by positivity, (div_lt_iff₀ hD).2 ?_⟩
   · field_simp [hB, hf.ne', ht, hA.ne', hD.ne']
   · nlinarith [mul_pos hN hS]
+
+/-- At zero total angle, compare the derivatives of the linearized coefficients.
+For positive masses, shared B ≠ 0 and f > 0 their ratio equals the nonzero-angle result. -/
+theorem zero_angle_slope_ratio {u d s B f : ℝ} (hu : 0 < u) (hd : 0 < d)
+    (hs : 0 < s) (hB : B ≠ 0) (hf : 0 < f) :
+    deriv (fun t => mixedCoeff B f (T001_205.linearCoeff u d s t) singlet3) 0 /
+      deriv (fun t => mixedCoeff B f (linearCoeff2 u d t) 1) 0 = massRatio u d s := by
+  have slope (r q : ℝ) : deriv (fun t => mixedCoeff B f (r * t) q) 0 = mixedCoeff B f r q := by
+    simp [mixedCoeff]
+  unfold linearCoeff2 T001_205.linearCoeff
+  rw [slope, slope]
+  simpa [linearCoeff2, T001_205.linearCoeff] using
+    (equal_angle_ratio (t := 1) hu hd hs hB hf one_ne_zero).1
 
 /-- The two coefficients vanish at zero angle or zero mass coupling. -/
 theorem coefficients_vanish {B t : ℝ} (u d s f : ℝ) (hz : B = 0 ∨ t = 0) :
