@@ -1,0 +1,36 @@
+{
+  "id": "20270101T091529Z_arossia94_R-F001-206_6d869c",
+  "task_id": "R-F001-206",
+  "reviewed_task_id": "F001-206",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-206] Fix a nonempty finite lattice with positive bare mass squared b and a divergence matrix D with zero column sums. The flux-corrected real and imaginary Hessians have predicted scalar limits (b−g²)I and (b+g²)I, respectively. Each prediction holds exactly when g=0 or D spans the zero-sum subspace. At b=1 and g=2 the two-site chain reaches −3I and 5I even though the real action takes negative values for positive regulators below six. On two disconnected edges each prediction holds only at zero coupling. CLAIM-131 remains partially proved.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-206.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R_F001_206.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1184,
+  "created_at": "2027-01-01T09:15:29Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "3f624f2c488118011d155d3a028b67485d31340b452af93638fa2223a0afc046",
+    "report_sha256": "e980df43f64238ab9065cecc486350478489b9d585aafca12074f60fa1cca389",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T09:15:13Z"
+  }
+}
