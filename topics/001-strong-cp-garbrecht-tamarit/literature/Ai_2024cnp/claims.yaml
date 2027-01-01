@@ -10012,14 +10012,17 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-37"
       - "Ai:2024cnp#LIMIT-38"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_222.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_222.mass_term_pion_channels
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:54Z"
-    notes: "The comparison concerns the η′ππ term in the trace. Ai:2024cnp#EQ-72 also displays the singlet cubic. To display this channel alone in a working copy of cpconservation.tex L881, use \\(\\left.{\\rm Tr}[\\Phi^3]\\right|_{\\eta'\\pi\\pi}\\) for the trace."
+    notes: "The comparison concerns the η′ππ term in the trace. Ai:2024cnp#EQ-72 also displays the singlet cubic. To display this channel alone in a working copy of cpconservation.tex L881, use \\(\\left.{\\rm Tr}[\\Phi^3]\\right|_{\\eta'\\pi\\pi}\\) for the trace.
+      For f ≠ 0, T001-222 extracts the homogeneous cubic of the two exponential branches for diagonal masses with a common imaginary part k. In the two-flavour pion block the mixed term has coefficient B₀ k/f. The exact trigonometric dependence of k in EQ-70 is outside this calculation."
   - id: "Ai:2024cnp#CLAIM-105"
     kind: claim
     title: Possible CP-odd two-pion decay
@@ -12648,11 +12651,14 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2024cnp#LIMIT-38"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_222.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_222.equal_angle_ratio
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:41:09Z"
-    notes: "Ai:2024cnp#EQ-73 records the two-flavour expression."
+    notes: "Ai:2024cnp#EQ-73 records the two-flavour expression.
+      T001-222 obtains √(2/3) from canonical singlet normalization. For positive masses, equal nonzero total angle and shared B₀ ≠ 0 and f > 0, linearized alignment multiplies this factor by (1/m_u + 1/m_d)/(1/m_u + 1/m_d + 1/m_s). The ratio lies strictly below the printed factor for finite positive masses and tends to it as m_s tends to infinity at fixed m_u and m_d."
