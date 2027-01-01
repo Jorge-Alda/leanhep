@@ -189,12 +189,12 @@ theorem factor_two_attained :
   · rw [testProfile_integral]
     norm_num [exampleCorrelator]
 
-/-- The three reviewed records omit the equation anchors. The pinned source has
-`canc` at line 216, `ineq` at line 211 and `replace` at line 298 of `main.tex`. -/
+/-- The three anchors identified as missing by the original review now agree
+with the pinned source, with `canc` at line 216, `ineq` at line 211 and `replace` at line 298 of `main.tex`. -/
 theorem omitted_equation_anchors :
-    chiT_decomp_provenance.source.latexLabel = none ∧
-    unscaled_eq03_provenance.source.latexLabel = none ∧
-    annulus_bound_provenance.source.latexLabel = none := ⟨rfl, rfl, rfl⟩
+    chiT_decomp_provenance.source.latexLabel = some "canc" ∧
+    unscaled_eq03_provenance.source.latexLabel = some "ineq" ∧
+    annulus_bound_provenance.source.latexLabel = some "replace" := ⟨rfl, rfl, rfl⟩
 
 end
 
