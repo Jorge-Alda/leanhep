@@ -1,0 +1,29 @@
+{
+  "id": "20270101T190919Z_arossia94_R001-208_936746",
+  "task_id": "R001-208",
+  "reviewed_task_id": "T001-208",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-208] EQ-15 correctly transcribes the fixed-order Bessel prefactor, but its note attributes that result to T001-98. In T001-98 the square-root factor depends on the cutoff M in a tail estimate. The fixed-order coefficient as x tends to infinity follows from T001-147.scaledBessel_expansion at K = 0. Keep T001-147 as the reference for the prefactor and reserve T001-98 for tail and relative-error bounds. All 41 Khoze records have extracted status.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-208.yaml"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "other",
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1274,
+  "created_at": "2027-01-01T19:09:19Z",
+  "prose_check": {
+    "status": "not_required"
+  }
+}

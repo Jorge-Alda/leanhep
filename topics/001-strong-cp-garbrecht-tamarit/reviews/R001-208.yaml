@@ -1,0 +1,24 @@
+review_task_id: R001-208
+reviewed_task_id: T001-208
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: other
+blind_backtranslation: "Take V and c positive, z=exp(it), and x=2Vc. The two independent factorial sums at finite V converge absolutely to Z=exp(x cos t)>0. Dividing the sum of the shifted weights by Z gives Az+B/z+C, with negative occupation indices interpreted as zero and A,B the amplitudes at t=0. Thus -log(Z)/V=-2c cos t. This factorization assumes an ideal noninteracting expansion; the higher cluster coefficients enter if interactions are allowed. Nonzero masses justify a nonzero density in the stated regime. The printed log arg(det M) requires care even for a positive real determinant. Grouping by the integer difference gives z^j times A I_(j-1)+B I_(j+1)+C I_j over the sum of z^j I_j. Summing all j at finite x recovers Az+B/z+C. At fixed cutoff N, replacing each fixed-order Bessel factor by its common leading asymptotic gives A+B+C only where D_N=sum from -N to N of z^j is nonzero. A primitive odd-order root of order q>1 makes D_N vanish whenever q divides 2N+1. The displayed leading terms then decide neither the quotient nor the full iterated limit. At z=1 the unnormalised denominator grows as (2N+1)exp(x)/sqrt(2πx) at fixed N. Localization and extension outside the weakly coupled regime require separate physical input. The large-|a| series has phases exp(ik(t-4 arg a)) in the powers, and log branches require a convention. In the soft-deformation example the opposite branches exchange under a 2π shift; to first order the lower envelope is -ε|cos((t+2 arg m)/2)| with crossings at odd multiples of π in the combined angle."
+stage1_sha256: b5e13285c4d9954feb61187766f0945fbb646832b9fb5dd835626166c26509f7
+stage1_locked_at: "2027-01-01T19:04:50Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T19:04:52Z"
+edge_cases_tested: "For amplitudes (A,B,C)=(1,2,3) and angle π/2, EQ-10 gives 3−i. At zero angle EQ-15 gives the leading multiplier 2N+1. At a primitive cube root the leading phase sum vanishes at N=1,4,7,10 on the CLI grid, as required by the qualification in the EQ-14 note. For the exact Bessel-weighted quotient at x=400 and angle 2π/3 the same grid gives 5.99712+0.01322i at N=9 and 5.98976−3.45819i at N=10. For EQ-15, T001_98.printedBound_fixed_ratio takes M/x → A > e and concerns a tail. Its factor is 1/√(2πM). Its numerator_error_uniform controls a ratio, which leaves common normalization undetermined. By contrast T001_147.scaledBessel_expansion n 0 yields √(2πx) exp(−x) I_n(x) − 1 = O(1/x) for every fixed integer n. Both modules compiled and the kernel reported only propext, Classical.choice and Quot.sound for the three cited declarations and this specialization. Topic 001 passed byte-exact literature verification."
+summary: EQ-15 correctly transcribes the fixed-order Bessel prefactor, but its note attributes that result to T001-98. In T001-98 the square-root factor depends on the cutoff M in a tail estimate. The fixed-order coefficient as x tends to infinity follows from T001-147.scaledBessel_expansion at K = 0. Keep T001-147 as the reference for the prefactor and reserve T001-98 for tail and relative-error bounds. All 41 Khoze records have extracted status.
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2027-01-01T19:09:19Z"
