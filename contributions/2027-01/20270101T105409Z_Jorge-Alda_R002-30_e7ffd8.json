@@ -1,0 +1,36 @@
+{
+  "id": "20270101T105409Z_Jorge-Alda_R002-30_e7ffd8",
+  "task_id": "R002-30",
+  "reviewed_task_id": "T002-30",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-30] T002-30 is sound and faithfully scoped. For every finite lattice side n and reference site t, open_mass_threshold_iff and closed_mass_threshold_iff prove exact biconditionals characterizing uniform strict positivity of (bareD t U m).det across all link configurations U for m > a (iff 0 ≤ a) and m ≥ a (iff 0 < a), using the massless seam-twisted zero witness zeroModeConfig t. For six nonnegative bare masses, gaugeRate_pos_everywhere_iff_mass_pos proves strict positivity of R.gaugeRate everywhere iff every mass is strictly positive (with pairwise distinct masses allowed), and when at least one bare mass equals zero (∃ i : Flavor 6, R.m i = 0), zero_mass_boundary proves nonnegative gauge weight vanishing at zeroModeConfig R.t with strictly positive R.Z.re. The audit witness R002_30 instantiates all three regimes on every side n, coupling β, and seam t: distinct positive masses 1..6, distinct boundary masses 0..5, and distinct negative masses −9..−14 (all < −8), where ∀ i, R.m i < 0, ∀ U, 0 < R.gaugeRate U, and (0 : ℂ) < R.Z confirm that the nonnegative-mass hypothesis ∀ i, 0 ≤ R.m i cannot be dropped from the forward implication of gaugeRate_pos_everywhere_iff_mass_pos.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-30.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_30.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1201,
+  "created_at": "2027-01-01T10:54:09Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "879ddc15ae5c1063e22dd0608a60ef922cd9d77fea0ab721decc0d0646e2ef77",
+    "report_sha256": "4972363d5b334099085beface8a21b77075711b34c0d122b76d6e28140f2c16c",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T10:45:26Z"
+  }
+}
