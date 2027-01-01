@@ -1,0 +1,36 @@
+{
+  "id": "20270101T105322Z_Jorge-Alda_R002-29_fea9c7",
+  "task_id": "R002-29",
+  "reviewed_task_id": "T002-29",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-29] T002-29 is sound and faithfully scoped. At any finite regulator with R.Z ≠ 0, for any bounded measurable real charge Q and bounded measurable complex observable O, response_derivatives_zero establishes exact first and second derivatives i * connectedOQ and -connectedOQQ at zero real tilt, while first_response_zero_iff_of_odd and first_response_zero_of_odd_invariant prove that when Q is prior-almost-everywhere odd on {R.gaugeRate ≠ 0} under a signed lattice pullback pull s b, vanishing of the first derivative at zero tilt is equivalent to rawMoment R Q O 1 = 0 and follows when O is prior-almost-everywhere invariant on {R.gaugeRate ≠ 0} under that same pullback. The audit witness R002_29 instantiates these theorems at side 2, β = 1, seam 0, six pairwise distinct positive masses 1..6, and a continuous mirror-odd charge Q, showing zero first derivative with explicit second derivative -connectedOQQ at zero tilt for O_even = Q^2 and strictly nonzero first derivative at zero tilt with positive imaginary part for O_odd = Q.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-29.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_29.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1195,
+  "created_at": "2027-01-01T10:53:22Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "1daf8d8f1ec51f474d613c2047eaf3db5e42fb1f04f3b1dd1c8d52ee9ad073b1",
+    "report_sha256": "7afde851b4095e90c5bebd932585ecf2eab403e1a761471c6707bfdcac5d315e",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T10:45:24Z"
+  }
+}
