@@ -1,0 +1,36 @@
+{
+  "id": "20270101T132710Z_Jorge-Alda_R001-217_c0df88",
+  "task_id": "R001-217",
+  "reviewed_task_id": "T001-217",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-217] T001-217 is sound and faithfully scoped. In the one-dimensional integer-cell model, weights_orders proves SameOrders (agreement of the two iterated normalized limits with eventual denominator nonvanishing) under pointwise convergence of both nonnegative weights w n q → W q (dominated by a common summable majorant g) and uniformly bounded complex cell observables b n q → O q, with a nonzero limiting phased denominator ∑' q, (W q : ℂ) * phase t q ≠ 0; cellAction_integral, cellAction_cut, and boundary_height realize prescribed strictly positive weights via the Boltzmann density exp(-cellAction H w x) for cell-constant observables b ⌊x⌋ (requiring absolutely summable weighted cell moments for whole-line cellAction_integral), with boundary heights H n → +∞ at integers without changing the Lebesgue integrals (since ℤ has measure zero). For Gaussian weights exp(-q²/(2V)), gaussian_orders_trivial_phase proves denominator positivity (V ≥ 1 full, all V, K : ℕ truncated) and full iterated-limit agreement (with fixed-V cutoff removal for V ≥ 1) at every t ∈ 2πℤ for bounded real observables with a symmetric Cesàro mean L. For t ∉ 2πℤ, gaussianFull_centralCell_nontrivial proves divergence of the full centralCell ratio real part to +∞; at t = π, gaussianWitness gives volume-first limit 0 at every K ≥ 1 (gaussianCutoff_ratio_pi_tendsto_zero) vs. full-ratio real part tending to +∞ (gaussianFull_ratio_pi_tendsto_atTop); and gaussianCutoff_dirichlet_root proves that the V → ∞ limit of the fixed-K truncated Gaussian denominator vanishes at the Dirichlet-root angles 2πj/(2K+1) (K, j : ℕ, K ≥ 1, 1 ≤ j ≤ 2K, where exp(i·2πj/(2K+1)) is a nontrivial (2K+1)-th root of unity). All four Ai:2024cnp claims (#CLAIM-12, #CLAIM-18, #CLAIM-21, #CLAIM-22) remain extracted with matching ProvenanceRecords. Audit witness R001_217 instantiates gaussian_orders_trivial_phase for evenIndicator at t = 2π (limit 1), proves the V = 1, K = 1 truncated denominator vanishes at zeroCutoffAngle = arccos(-(exp(1/2)/2)) while tightWeight_orders (for b ≡ 1) still yields SameOrders, checks the K = 0 boundary (gaussianWitness truncated ratio at t = π identically 2 for all V : ℕ) and V = 0 totalization boundary (gaussianWeight 0 q = 1 for all q : ℤ and non-summable tsum gaussianFull 0 0 (fun _ => 1) = 0), and instantiates the t = 2π/3 divergence/Dirichlet-zero and cellAction Boltzmann-integral barrier-independence witnesses.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-217.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_217.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 8,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1245,
+  "created_at": "2027-01-01T13:27:10Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "ca02db8e7e03a7839cd3b7ccc8ea4bd192a678bf0e33b3bb4f8c68fd14eae72f",
+    "report_sha256": "d38244336b9f7f0ee1355d53339e36e08e35c510ae3e269098402f66494f5f49",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T13:25:54Z"
+  }
+}
