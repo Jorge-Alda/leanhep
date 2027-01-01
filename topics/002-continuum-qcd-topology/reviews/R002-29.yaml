@@ -1,0 +1,26 @@
+review_task_id: R002-29
+reviewed_task_id: T002-29
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "For fixed parameters n : Side, F : N, R : Regulator n F, and ambient measure mu := prior su n on Grid n, the module defines global bounded-measurability predicates (UpstreamFn_5 on Q : Grid n -> R, Fn_1 on O : Grid n -> C), complex Bochner-integral moments Fn_2 R Q O k t = integral exp(i t Q) Q^k w O dmu (with w := R.gaugeRate), normalized moments Fn_3 R Q O k = (integral Q^k w O dmu) / R.Z, the quotient Fn_4 R Q O t = Fn_2 R Q O 0 t / UpstreamFn_6 R Q t, and algebraic moment combinations Fn_5 and Fn_6. Relying on unproved upstream integrability theorems (UpstreamThm_2, UpstreamThm_3), Thm_1 proves that for globally bounded measurable Q and O, t |-> Fn_2 R Q O k t has derivative i * Fn_2 R Q O (k + 1) t at every t in R and all k : N, while Thm_4 and Thm_5 record the unconditional identities Fn_2 R Q 1 0 t = UpstreamFn_6 R Q t and Fn_2 R Q O k 0 / R.Z = Fn_3 R Q O k. Relying on UpstreamFn_6 R Q 0 = R.Z (UpstreamThm_4) and continuity at 0 (UpstreamThm_5), Thm_6 shows UpstreamFn_6 R Q t != 0 on a neighborhood of 0 whenever Q is bounded measurable and R.Z != 0; independently, Thm_7 computes the first and second derivatives at 0 of A 0 t / B 0 t for sequences satisfying (A k)' = i A (k + 1), (B k)' = i B (k + 1), and B 0 0 != 0. Instantiating Thm_7, Thm_8 establishes that for bounded measurable Q, O and R.Z != 0, Fn_4 R Q O has first derivative i * Fn_5 R Q O and second derivative -Fn_6 R Q O at t = 0. Using measure preservation of pull s b (prior_pull), pointwise invariance of w (UpstreamThm_1), and continuity of w, Thm_2 and Thm_3 prove Fn_3 R Q O 1 = 0 (and Fn_3 R Q 1 1 = 0) when Q is mu-a.e. odd and O is mu-a.e. invariant under pull s b on {w != 0}, without assuming integrability or R.Z != 0. Combining Thm_8, Thm_3, and Thm_2 under bounded measurability of Q and O, R.Z != 0, and mu-a.e. oddness of Q on {w != 0}, Thm_9 proves the biconditional deriv (Fn_4 R Q O) 0 = 0 <-> Fn_3 R Q O 1 = 0, and Thm_10 deduces deriv (Fn_4 R Q O) 0 = 0 when O is also mu-a.e. pull s b-invariant on {w != 0}. Nothing establishes vanishing of -Fn_6 R Q O, constancy or evenness of Fn_4 R Q O t for t != 0, non-negativity of w, or any asymptotic limit."
+stage1_sha256: 00d33494671427e1970cf68f0a8c21cf1ec61e34bba09083f35400df48197a89
+stage1_locked_at: "2027-01-01T10:26:32Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T10:26:33Z"
+edge_cases_tested: "Tested zero-denominator guards (hZ : R.Z ≠ 0 in eventually_tiltedZ_ne_zero, response_derivatives_zero, first_response_zero_iff_of_odd, and first_response_zero_of_odd_invariant; explicit totalized-integral/division docstring on rawMoment_one_eq_zero_of_odd_invariant), exact signs and coefficients of connectedOQ and -connectedOQQ, non-vacuity at side 2 with β = 1, seam 0, and six pairwise distinct positive masses 1..6, contrast at zero tilt between invariant O_even = Q^2 (zero first derivative, explicit second derivative) and odd O_odd = Q (nonzero mixed first moment with strictly positive real part, and nonzero first derivative at t = 0 with strictly positive imaginary part), and Stage-1 vs Stage-2 prose alignment."
+summary: "T002-29 is sound and faithfully scoped. At any finite regulator with R.Z ≠ 0, for any bounded measurable real charge Q and bounded measurable complex observable O, response_derivatives_zero establishes exact first and second derivatives i * connectedOQ and -connectedOQQ at zero real tilt, while first_response_zero_iff_of_odd and first_response_zero_of_odd_invariant prove that when Q is prior-almost-everywhere odd on {R.gaugeRate ≠ 0} under a signed lattice pullback pull s b, vanishing of the first derivative at zero tilt is equivalent to rawMoment R Q O 1 = 0 and follows when O is prior-almost-everywhere invariant on {R.gaugeRate ≠ 0} under that same pullback. The audit witness R002_29 instantiates these theorems at side 2, β = 1, seam 0, six pairwise distinct positive masses 1..6, and a continuous mirror-odd charge Q, showing zero first derivative with explicit second derivative -connectedOQQ at zero tilt for O_even = Q^2 and strictly nonzero first derivative at zero tilt with positive imaginary part for O_odd = Q."
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_29.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_29.distinctPositiveRegulator_masses_pos
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_29.odd_charge_invariant_vs_odd_observable_witness
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2027-01-01T10:53:22Z"
