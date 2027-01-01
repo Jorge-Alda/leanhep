@@ -1,4 +1,834 @@
 inspire_key: "Kobakhidze:2026ymc"
 arxiv_eprint: 2604.02698v1
 title: On the θ-Vacua and CP Violation
-items: []
+items:
+  - id: "Kobakhidze:2026ymc#ASSUMP-01"
+    kind: assumption
+    title: Compact simple gauge group G and partition of Euclidean R^4 into M and its complement
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 178
+      line_end: 178
+      latex_label: null
+      snippet_sha256: 820d58cd5cee8cac47995f32db7af6745762501dcd9f50c6e45d904c38e12079
+    latex_verbatim: "Let us consider a gauge theory based on the compact and simple gauge group $G$. The theory is defined on 4D Euclidean space $\\mathbb{R}^4$. We partition $\\mathbb{R}^4$ into two parts $M$ and $R^4/M$, with a boundary between them $\\partial M$. The $G$-valued gauge potential confined to a subspace $M$ we denote as $A_{\\mu}$, while $\\mathcal{A}_{\\mu}$ is the gauge potential defined on $R^4/M$. These two are glued on the boundary up to a gauge transform $g\\in G$, i.e.,"
+    mathematical_summary: The paper considers a gauge theory with a compact and simple gauge group G on 4D Euclidean space R^4, partitioned into a region M (carrying G-valued potential A_mu) and its complement R^4/M (carrying exterior potential calA_mu) separated by a boundary partial M.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:22:32Z"
+    notes: "Compactness assumption on the gauge group G recorded separately. Answered in Ai:2024cnp#ASSUMP-40, Ai:2024cnp#ASSUMP-41, and Ai:2024cnp#ASSUMP-42."
+  - id: "Kobakhidze:2026ymc#ASSUMP-02"
+    kind: assumption
+    title: Bulk smoothness of A_mu versus boundary-only smoothness of edge mode g
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 183
+      line_end: 183
+      latex_label: null
+      snippet_sha256: 5faac1449e66efa94a372763ea550b7e5d590107e84ef7ecef2da5314599f756
+    latex_verbatim: "The gauge potential is assumed to be a smooth function, while the gauge function $g$ is required to be smooth only on the boundary, i.e., it can be singular in the bulk. The associated degrees of freedom localised on the boundary $\\partial M$ are in fact dynamical boundary degrees of freedom, known as \\emph{edge modes}."
+    mathematical_summary: The paper assumes that the gauge potential A_mu is a smooth function, while the boundary gluing gauge function g is required to be smooth only on partial M and may be singular in the bulk, identifying its boundary degrees of freedom as dynamical edge modes.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:22:33Z"
+    notes: "Smoothness assumption recorded separately. Answered in Ai:2024cnp#ASSUMP-41, Ai:2024cnp#LIMIT-27, Ai:2024cnp#LIMIT-28, and Ai:2024cnp#CLAIM-88."
+  - id: "Kobakhidze:2026ymc#ASSUMP-03"
+    kind: assumption
+    title: Smoothness of bulk fields on M for the variational boundary term and finite-volume reference potential
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 219
+      line_end: 219
+      latex_label: null
+      snippet_sha256: 621c3b8c447c691f1ccdf3369ac0dd192bea1e5764a0863eef53cc12d695be5b
+    latex_verbatim: "Furthermore, the boundary term in Eq. (\\ref{action}) is required to render the variational principle well defined \\cite{Gervais:1976ec}.\\footnote{In the infinite-volume clssical theory one sets $\\mathcal{A}_{\\mu}=0$ \\cite{Gervais:1976ec}, which implies that classical gauge fields approach pure-gauge configurations at infinity and thus have finite action. In a finite-volume theory, however, we retain a non-vanishing 'reference' potential, because the relevant on-shell configurations with minimal action and non-trivial topological winding, the instantons, are not pure gauge at the finite boundary. We stress that this technical point has no implication for physical processes mediated by instantons. Indeed, one could alternatively impose pure-gauge boundary conditions within the finite volume at the expense that instanton configurations, while still regular and of finite action, become off-shell \\cite{tHooft:1986ooh}.}  We remark, however, that the boundary term in Eq. (\\ref{action}) arises from field variations under the implicit assumption that the fields are smooth functions on $M$. If these is not the case, one must introduce further partition of the spacetime manifold to properly treat singular gauge fields \\cite{new}."
+    mathematical_summary: "The paper states that the boundary term in Eq. (action) renders the variational principle well defined (citing Gervais:1976ec) under the implicit assumption that the fields are smooth functions on M (noting that singular gauge fields would require further partitioning of spacetime, citing new), and in the footnote explains that a nonzero reference potential calA_mu is retained at finite volume because on-shell instantons are not pure gauge on a finite boundary (whereas imposing pure-gauge boundary conditions at finite volume makes instantons off-shell, citing tHooft:1986ooh)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:22:33Z"
+    notes: "Smoothness assumption for the variational principle recorded separately. Connects to Ai:2024cnp#LIMIT-06, Ai:2024cnp#CLAIM-04, Ai:2024cnp#CLAIM-28, Ai:2024cnp#CLAIM-84, and Ai:2024cnp#LIMIT-27."
+  - id: "Kobakhidze:2026ymc#ASSUMP-04"
+    kind: assumption
+    title: Compactness of the IR-regulated spacetime region M
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 221
+      line_end: 221
+      latex_label: null
+      snippet_sha256: 143603532f6befe0bf36f818f1c1eea4863c91b9b5497ca1308a0f8f79886614
+    latex_verbatim: "From the perspective of quantum theory, the partition of the full spacetime $\\mathbb{R}^4$ is viewed as a step for infrared regularization of the theory. Indeed, if $M$ is taken to be compact (but not necessarily closed), e.g., a 4D ball of radius $R$, $M\\equiv B_R^4$ with a closed boundary $S^3$, the above set-up would define a theory with an infrared cut-off $\\propto 1/R$. Upon the relevant regularisation, the boundary must be taken to infinity, $R\\to \\infty$.    "
+    mathematical_summary: "For quantum infrared regularization, the paper assumes M is taken to be compact (not necessarily closed), exemplified by a 4D ball B^4_R of radius R with closed boundary S^3 providing an infrared cutoff proportional to 1/R, with R -> infty taken after regularization."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:22:33Z"
+    notes: "Compactness assumption on M recorded separately. Answered in Ai:2024cnp#ASSUMP-40 and Ai:2024cnp#CLAIM-86."
+  - id: "Kobakhidze:2026ymc#ASSUMP-05"
+    kind: assumption
+    title: Boundary S^3 topology and pi_3(G) = Z premise for charge integrality
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 284
+      line_end: 284
+      latex_label: null
+      snippet_sha256: d2a907c9c3a71543b6988cae8891ca2e1294b91677f9a2374b28e9e9ed226492
+    latex_verbatim: "This result is hardly surprising, as topological quantisation is deeply ingrained in non-Abelian gauge theories. The integrality of the topological charge fundamentally follows from the fact that the boundary spacetime is homeomorphic to a closed three-sphere, $\\partial M \\cong S^3$, regardless of whether the spacetime is infinitely extended or regulated at finite volume. This follows from the observation that any smooth gauge transformation on the boundary\\footnote{Note, while 'large' gauge transformations are smooth on the 3D boundary, they cannot be smoothly extended to the 4D bulk.} can be continuously deformed such that it approaches the identity matrix at the boundary $\\partial M$. This identification collapses all boundary points of $\\partial M$ into a single point, rendering $\\partial M$ topologically equivalent to $S^3$. Consequently, field configurations that define maps from $S^3$ to the compact manifold of a simple gauge group $G$ (and the corresponding quantum states) are classified by an integer-valued topological charge associated with the third homotopy group, $\\pi_3(G) = \\mathbb{Z}$. "
+    mathematical_summary: "As the premise for topological charge integrality, the paper states that the boundary partial M is homeomorphic to a closed three-sphere S^3 whether spacetime is infinite or finite-volume regulated, that any smooth gauge transformation on the boundary can be continuously deformed such that it approaches the identity matrix at the boundary partial M (noting in the footnote that large gauge transformations are smooth on the 3D boundary but cannot extend smoothly to the 4D bulk), which the paper says collapses all boundary points of partial M into a single point and renders partial M topologically equivalent to S^3, and that maps S^3 -> G for a compact simple gauge group G are classified by pi_3(G) = Z."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:22:34Z"
+    notes: "Topological compactness and smoothness premise for Kobakhidze:2026ymc#CLAIM-04. Connects to Ai:2024cnp#ASSUMP-40, Ai:2024cnp#ASSUMP-42, Ai:2024cnp#CLAIM-83, Ai:2024vfa#ASSUMP-05, and boundary-map SU(2)/SU(N) Lean models in LeanHEP/Topics/StrongCP/Extensions/T001_152.lean and LeanHEP/Topics/StrongCP/Extensions/T001_159.lean."
+  - id: "Kobakhidze:2026ymc#ASSUMP-06"
+    kind: assumption
+    title: Semiclassical Gaussian factorization of bulk and edge-mode fluctuations
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 346
+      line_end: 346
+      latex_label: null
+      snippet_sha256: 8272dd4347caf3c9fba20a7c67b31179c2202763ee405d00704bb814d33daa6b
+    latex_verbatim: "To evaluate the above path integral in the semiclassical approximation, one decomposes the gauge field into a classical instanton configuration and small fluctuations around it. Correspondingly, the edge modes are split into background configuration, which carry an integer topological charge (\\ref{topcharge2}), and small fluctuations about these backgrounds. In the Gaussian approximation, the path integrals over bulk and edge fluctuations factorise, except for the integrations over the instanton translational and dilatational zero modes. As a result, a complete evaluation of the amplitude (\\ref{path}) in finite volume remains technically involved, even in the non-interacting instanton gas approximation. However, the key point to observe is that the effective dynamics of 3D boundary edge modes entirely determine the topological features of the transition.  "
+    mathematical_summary: To evaluate Eq. (path) semiclassically, the paper decomposes the gauge field into a classical instanton plus small fluctuations and the edge modes into an integer-charge background plus small fluctuations, assuming that in the Gaussian approximation the bulk and edge fluctuation path integrals factorize except for the instanton translational and dilatational zero modes.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:22:34Z"
+    notes: "Semiclassical premise for evaluating the finite-volume edge-mode amplitude Eq. (path). Connects to Ai:2024cnp#ASSUMP-01 and Ai:2024cnp#CLAIM-91."
+  - id: "Kobakhidze:2026ymc#LIMIT-01"
+    kind: validity_limit
+    title: Finite-ball BPST constrained-instanton regimes for nu_bulk(R, d, rho)
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 296
+      line_end: 304
+      latex_label: null
+      snippet_sha256: 545daeb107765ffbb8338d9e6ed99a6c81d06fcb76b3560c59b6169f31cf211e
+    latex_verbatim: |-
+      The bulk contribution to the topological charge (the first term in Eq.~(\ref{topcharge1})) is non-integer and depends on both the instanton location, \(d=|\bar x|\), and its size.\footnote{Both scale and translational invariances are explicitly broken in the presence of a boundary. Hence, the corresponding instanton zero modes are only approximate, i.e. we are dealing with constrained instantons.}
+      \begin{equation}
+      \nu_{\rm bulk}(R,d,\rho)\approx
+      \begin{cases}
+      \dfrac{R^4\left(R^2+\rho^2\right)}{\left(R^2+\rho^2\right)^3}, & d\ll R, \\[8pt]
+      \dfrac{1}{2}, & (d-R)\ll\rho\ll R.
+      \end{cases}
+      \end{equation}
+      For large instantons, \(\rho\gg R\), one finds \(\nu_{\rm bulk}\approx 0\). Since \(\nu_{\rm bulk}\) explicitly depends on geometric quantities, its physical interpretation is that of the instanton number density contained within the bounded region, rather than a genuine topological charge.
+    mathematical_summary: "For the regular-gauge SU(2) BPST instanton inside B^4_R, the paper notes (L296 footnote) that the boundary breaks scale and translational invariances so instanton zero modes are approximate (constrained instantons), gives approximate values of nu_bulk(R, d, rho) in the regimes d << R and (d - R) << rho << R (as printed on L301, with d = |x-bar|), and states that nu_bulk approx 0 for large instantons rho >> R."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:22:35Z"
+    notes: "Regime restrictions for the printed BPST bulk-charge formula (L297-303). Connects to Ai:2024cnp#LIMIT-03, Ai:2024cnp#LIMIT-05, Ai:2024cnp#CLAIM-04, and finite-domain winding models in LeanHEP/Topics/StrongCP/Extensions/T001_52.lean and LeanHEP/Topics/StrongCP/Extensions/T001_167.lean."
+  - id: "Kobakhidze:2026ymc#LIMIT-02"
+    kind: validity_limit
+    title: "Infinite-volume limit R -> infty freezing boundary edge-mode fluctuations"
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 348
+      line_end: 348
+      latex_label: null
+      snippet_sha256: 97133ced2abe6b9bd726fddc53868ef7340872af9f43f5b90c9cb0d4ae5725bc
+    latex_verbatim: "If one instead takes the infinite 4-volume limit first, \\(R \\to \\infty\\), the effective kinetic term for the edge modes, $\\propto R\\int d^3x {\\rm Tr}\\left(g\\partial_{\\mu} g^{-1}\\right)\\left(g\\partial^{\\mu} g^{-1}\\right)$, would diverge, rendering the modes non-dynamical in this limit. What survives is solely their contribution to the topological \\(\\uptheta\\)-term through the background edge-mode configuration, which, as discussed above, ensures that \\(\\nu(R)\\) is integer-valued. At the same time, the bulk instanton action approaches its standard value \\(8\\pi^{2}|\\nu|/g^{2}\\), since the bulk contribution to the topological charge also becomes an integer, $\\lim_{R\\to\\infty}\\nu_{\\rm bulk}\\in \\nu \\in \\mathbf{Z}\\,$. In this way, one recovers the standard \\(\\nu\\)-dependence of the amplitude (\\ref{amp}) through the \\(\\uptheta\\)-term in (\\ref{path})."
+    mathematical_summary: "The paper states that if the infinite 4-volume limit R -> infty is taken first, the effective kinetic term for the edge modes proportional to R integral d^3x Tr(g partial_mu g^{-1})(g partial^mu g^{-1}) diverges, rendering the edge modes non-dynamical while leaving their background topological theta-term contribution intact, and simultaneously the bulk instanton action approaches 8 pi^2 |nu| / g^2 as the bulk charge approaches an integer (printed lim_{R -> infty} nu_bulk in nu in Z)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:22:35Z"
+    notes: "Regime in which boundary edge modes stop fluctuating. Directly contrasts with Ai:2020ptm#ASSUMP-03, Ai:2024cnp#LIMIT-06, Ai:2024cnp#CLAIM-23, Ai:2024cnp#LIMIT-29, and Ai:2024cnp#CLAIM-90."
+  - id: "Kobakhidze:2026ymc#DEF-01"
+    kind: definition
+    title: "Bulk field strength, anti-Hermitian generators, Lagrange multiplier g_{mu nu}, and edge mode g"
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 200
+      line_end: 217
+      latex_label: field
+      snippet_sha256: a14ff1fc6a8eb03805f9b5e6635839bf9be04c679e60a836e332ba5afdb0c72a
+    latex_verbatim: "where the first term is the standard Yang–Mills action. The field strength and gauge potential are defined on the four-dimensional manifold $M$, parametrised by coordinates $x_{\\mu}=(\\tau,x_i)$ with $i=1,2,3$,\n\\begin{eqnarray}\nF_{\\mu\\nu}(\\tau,x_i)\n&\\equiv&\nF_{\\mu\\nu}^a T^a\n\\label{field}\n\\nonumber\\\\\n&=&\n\\partial_{\\mu}A_{\\nu}-\\partial_{\\nu}A_{\\mu}\n-[A_{\\mu},A_{\\nu}]\\, \\\\\nA_{\\mu}(\\tau,x_i) &\\equiv& A_{\\mu}^a T^a\\, \\label{potential} \n\\end{eqnarray} \nwith $T^a$ denoting the anti-Hermitian generators of $G$ in the fundamental representation. \n\nThe second term in Eq.~(\\ref{action}) with $D_{\\mu}[\\mathcal{A}]=\\partial_{\\mu}+\\mathcal{A}_{\\mu}$ represents implementation of the matching condition of Eq.~(\\ref{match}) via  $G$-valued Lagrange multiplier field $g^{\\mu\\nu}$. This field, together with edge modes are considered as an additional set of fields defined on $\\partial M$, with outward-pointing unit normal vector $n_{\\mu}$ and coordinates $(\\tau,x_{\\alpha})$, $\\alpha=1,2$:  \n\\begin{eqnarray} \ng_{\\mu\\nu}(\\tau,x_{\\alpha}) &\\equiv& g_{\\mu\\nu}^a T^a\\,, \\qquad (g_{\\mu\\nu}=-g_{\\nu\\mu})\\,, \\\\ g(\\tau,x_{\\alpha}) &=& \\exp\\!\\left(i\\phi^a T^a\\right)\\,. \n\\end{eqnarray} "
+    mathematical_summary: "On M with coordinates x_mu = (tau, x_i) (i = 1, 2, 3), the paper defines A_mu = A_mu^a T^a and F_{mu nu} = F_{mu nu}^a T^a = partial_mu A_nu - partial_nu A_mu - [A_mu, A_nu] with anti-Hermitian fundamental generators T^a; on partial M with outward unit normal n_mu and coordinates (tau, x_alpha) (alpha = 1, 2), it defines D_mu[calA] = partial_mu + calA_mu, an antisymmetric Lagrange multiplier g_{mu nu} = g_{mu nu}^a T^a (g_{mu nu} = -g_{nu mu}), and the boundary edge-mode field g(tau, x_alpha) = exp(i phi^a T^a)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:22:35Z"
+    notes: "Conventions printed verbatim on L200-217 (labels field and potential). Parallels Ai:2024cnp#ASSUMP-41 and Ai:2024cnp#ASSUMP-43."
+  - id: "Kobakhidze:2026ymc#EQ-01"
+    kind: equation
+    title: Standard theta-vacuum state and Euclidean generating functional
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 143
+      line_end: 159
+      latex_label: ampl
+      snippet_sha256: cb04cbe91968fdf5355974daec63bf48458892d6ac2e55dc710322fb4c5f10fd
+    latex_verbatim: |-
+      \begin{equation}
+      \lvert \uptheta \rangle = \sum_n e^{i n \uptheta} \lvert n \rangle~.
+      \label{theta}
+      \end{equation}
+      The corresponding (Euclidean) generating functional of the theory (and thus any physically relevant observable),
+      \begin{eqnarray}
+      Z[\uptheta]
+      &\equiv&
+      \lim_{V,T\to\infty}
+      \langle \uptheta \lvert e^{-H_V T} \rvert \uptheta \rangle
+      \nonumber \\
+      &=&
+      \lim_{V,T\to\infty}
+      \sum_{n,\nu} e^{i \uptheta \nu}
+      \langle n-\nu \lvert e^{-H_V T} \rvert n \rangle~,
+      \label{ampl}
+      \end{eqnarray}
+    mathematical_summary: "Within the standard approach, the paper writes the gauge-invariant vacuum eigenstate as |theta> = sum_n e^{i n theta} |n> (label theta) and the Euclidean generating functional as Z[theta] === lim_{V, T -> infty} <theta | e^{-H_V T} | theta> = lim_{V, T -> infty} sum_{n, nu} e^{i theta nu} <n - nu | e^{-H_V T} | n> (label ampl)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:23:33Z"
+    notes: "Standard-approach benchmark contrasted against Ai:2020ptm#EQ-04 and Ai:2024cnp#EQ-01."
+  - id: "Kobakhidze:2026ymc#EQ-02"
+    kind: equation
+    title: Fixed-sector transition amplitude and attributed ACGT infinite-volume limit
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 163
+      line_end: 171
+      latex_label: amp
+      snippet_sha256: 20f24d2fbc71f7dfcb7baf33129f949cb714906cab538a76f69b5b9d0b273cfa
+    latex_verbatim: "\\begin{equation}\nA(V,T, n,\\nu)=\\langle n-\\nu \\lvert e^{-H_V T} \\rvert n \\rangle\n\\label{amp}\n\\end{equation}\nbecomes independent of $\\nu$ in the infinite volume limit, i.e., \n\\begin{equation}\n A(n)=\\lim_{V,T \\to \\infty}A(V,T,n,\\nu)\\,. \n \\label{amp2}\n\\end{equation}"
+    mathematical_summary: "The paper defines the fixed-sector transition amplitude A(V, T, n, nu) = <n - nu | e^{-H_V T} | n> (label amp) and represents the Ai:2020ptm and Ai:2024cnp volume-first claim as nu-independence in the infinite-volume limit, A(n) = lim_{V, T -> infty} A(V, T, n, nu) (label amp2)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:23:33Z"
+    notes: "Characterizes Ai:2020ptm#EQ-04, Ai:2024cnp#EQ-01, Ai:2024cnp#EQ-07, Ai:2024cnp#EQ-43, Ai:2024cnp#CLAIM-01, and Ai:2024cnp#CLAIM-63; compared against limit-order models in LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean."
+  - id: "Kobakhidze:2026ymc#EQ-03"
+    kind: equation
+    title: Boundary gauge-matching condition between interior A_mu and exterior calA_mu
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 179
+      line_end: 182
+      latex_label: match
+      snippet_sha256: a35c9002532a91ec13f6965dc752732be7e653073c37df58f82098861d39a9f6
+    latex_verbatim: |-
+      \begin{equation}
+      \left.A_{\mu}\right\vert_{\partial M}=\left.g\mathcal{A}_{\mu}g^{-1}+g\partial_{\mu}g^{-1}\right\vert_{\partial M}\,.
+          \label{match}
+      \end{equation}
+    mathematical_summary: "The paper glues the interior potential A_mu on M and exterior potential calA_mu on R^4/M along partial M via a gauge function g in G: A_mu|_{partial M} = (g calA_mu g^{-1} + g partial_mu g^{-1})|_{partial M}."
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-01"
+      - "Kobakhidze:2026ymc#ASSUMP-02"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:23:34Z"
+    notes: "Directly answered in Ai:2024cnp#ASSUMP-41 and Ai:2024cnp#EQ-51."
+  - id: "Kobakhidze:2026ymc#EQ-04"
+    kind: equation
+    title: Classical Yang-Mills action with boundary edge-mode Lagrange multiplier term
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 186
+      line_end: 199
+      latex_label: action
+      snippet_sha256: 2165d49ca348e8036746d77bace343ba9e9656cefe03a0de4377b307853eba9f
+    latex_verbatim: "\\begin{eqnarray}\nS&=&\n\\int_{M} d^4x\n\\left[\n\\frac{1}{2g^2}\n\\mathrm{Tr}\\left(F_{\\mu\\nu} F^{\\mu\\nu}\\right)\n\\right] \\label{action}\\\\\n&-&\\int_{\\partial M} \\frac{d^3x}{g^2}\\,\nn_{\\mu}\n\\mathrm{Tr}\\left(\ng^{\\mu\\nu}\n\\bigl(A_{\\nu}-gD_{\\nu}[\\mathcal{A}]g^{-1}\\bigr)\n\\right)\\,,\\nonumber \n\\end{eqnarray}"
+    mathematical_summary: "The paper writes the finite-volume classical action for an observer in M as S = integral_M d^4x [(1 / (2 g^2)) Tr(F_{mu nu} F^{mu nu})] - integral_{partial M} (d^3x / g^2) n_mu Tr(g^{mu nu} (A_nu - g D_nu[calA] g^{-1}))."
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-01"
+      - "Kobakhidze:2026ymc#ASSUMP-02"
+      - "Kobakhidze:2026ymc#ASSUMP-03"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:23:35Z"
+    notes: "Answered in Ai:2024cnp#CLAIM-84 and Ai:2024cnp#CLAIM-91."
+  - id: "Kobakhidze:2026ymc#EQ-05"
+    kind: equation
+    title: Gauge transformations non-vanishing on the boundary partial M
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 224
+      line_end: 242
+      latex_label: trans
+      snippet_sha256: 0b65ccb7c61b5543e2a722bc3c354fae6337f1e5b0a35f3989b4b73c14f82bb6
+    latex_verbatim: "\\begin{equation*}\n\\left.h\\right|_{\\partial M} \\equiv h(\\tau,x_{\\alpha}) \\in G\\, \n\\end{equation*}\nthe fields transform as\n\\begin{eqnarray}\ng_{\\mu\\nu}\n&\\to&\nhg_{\\mu\\nu}h^{-1}\\,,\n\\nonumber\\\\\ng\n&\\to&\nh g\\,,\n\\nonumber\\\\\nA_{\\mu}\n&\\to&\nh A_{\\mu} h^{-1}-\nh\\partial_{\\mu} h^{-1}\\,.\n\\label{trans}\n\\end{eqnarray}"
+    mathematical_summary: "For a gauge transformation h with nontrivial boundary value h|_{partial M} === h(tau, x_alpha) in G, the paper writes the field transformation rules as g_{mu nu} -> h g_{mu nu} h^{-1}, g -> h g, and A_mu -> h A_mu h^{-1} - h partial_mu h^{-1} (as printed on L228-242)."
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-01"
+      - "Kobakhidze:2026ymc#ASSUMP-02"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:23:35Z"
+    notes: "Transformation law cited in Kobakhidze:2026ymc#CLAIM-02 and Kobakhidze:2026ymc#CLAIM-04. Connects to Ai:2024cnp#ASSUMP-44, Ai:2024cnp#CLAIM-87, and boundary-transformation Lean models in LeanHEP/Topics/StrongCP/Extensions/T001_152.lean, LeanHEP/Topics/StrongCP/Extensions/T001_159.lean, and LeanHEP/Topics/StrongCP/Extensions/T001_220.lean."
+  - id: "Kobakhidze:2026ymc#EQ-06"
+    kind: equation
+    title: "Boundary equations of motion from varying A_nu^a, g_{mu nu}^a, and phi^a"
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 245
+      line_end: 251
+      latex_label: bc1
+      snippet_sha256: 1671c82a8d99e1548c379c86e28ba5db1349bc7c6592fe51ccfa4f1dfa18c9b3
+    latex_verbatim: |-
+      The variation of the action (\ref{action}) with respect to $A^a_{\nu}$, $g_{\mu\nu}^a$, and $\phi^a$ yields, in addition to the standard classical bulk equations of motion, the boundary equations of motion (i.e., the boundary conditions):
+      \begin{align}
+       \left. n_{\mu} F^{\mu\nu}\right\vert_{\partial M}&=n_{\mu}g^{\mu\nu} \,, \label{bc1} \\
+      \partial_{\mu} (g^{\mu\nu} n_{\nu})&= \left[ g^{\mu\nu} n_{\nu}\,,\, g^{-1} D_{\mu}[\mathcal{A}] g \right]\,, \label{bc2} \\
+      \left.A_{(\tau,\alpha)}\right \vert_{\partial M} &= g D_{(\tau,\alpha)}[\mathcal{A}] g^{-1}\,.
+      \label{bc3}
+      \end{align}
+    mathematical_summary: "Varying the action Eq. (action) with respect to A_nu^a, g_{mu nu}^a, and phi^a, the paper states the resulting boundary conditions as n_mu F^{mu nu}|_{partial M} = n_mu g^{mu nu} (bc1), partial_mu (g^{mu nu} n_nu) = [g^{mu nu} n_nu, g^{-1} D_mu[calA] g] (bc2, as printed on L248), and A_{(tau, alpha)}|_{partial M} = g D_{(tau, alpha)}[calA] g^{-1} (bc3)."
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-01"
+      - "Kobakhidze:2026ymc#ASSUMP-02"
+      - "Kobakhidze:2026ymc#ASSUMP-03"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:23:36Z"
+    notes: "Dynamical open boundary conditions contrasted against fixed finite-surface pure-gauge boundaries in Ai:2024cnp#EQ-02 and Ai:2024cnp#CLAIM-28 (compare general finite-boundary data in Ai:2024cnp#CLAIM-04 and Ai:2024cnp#LIMIT-06, open finite-volume boundary conditions in Ai:2024cnp#CLAIM-80, and Ai et al.'s restatement of the surface gluing condition bc3 in Ai:2024cnp#EQ-51)."
+  - id: "Kobakhidze:2026ymc#EQ-07"
+    kind: equation
+    title: Finite-volume topological charge with exterior Chern-Simons boundary term
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 260
+      line_end: 270
+      latex_label: topcharge1
+      snippet_sha256: b19e709deedc1866210a1e43b6ca42633c4a5477cafda505f5e7bcd31b6e2519
+    latex_verbatim: |-
+      \begin{equation}
+      \nu(R)=\int_M\frac{d^4x}{16\pi^2}\,\mathrm{Tr}\left(F_{\mu\nu}\tilde F^{\mu\nu}\right)
+      -\int_{\partial M}\frac{d^3x}{16\pi^2}\, n_{\mu} K^{\mu}[\mathcal{A}]\,,
+      \label{topcharge1}
+      \end{equation}
+      where
+      \begin{equation}
+      K^{\mu}[\mathcal A]=\epsilon^{\mu\nu\rho\sigma}\,\mathrm{Tr}\left(\mathcal{A}_{\nu}\mathcal{F}_{\rho\sigma}
+      -\frac{2}{3}\mathcal{A}_{\nu}\mathcal{A}_{\rho}\mathcal{A}_{\sigma}\right)
+      \label{CS}
+      \end{equation}
+    mathematical_summary: "In the presence of a boundary partial M, the paper writes the topological charge as nu(R) = integral_M (d^4x / (16 pi^2)) Tr(F_{mu nu} Ftilde^{mu nu}) - integral_{partial M} (d^3x / (16 pi^2)) n_mu K^mu[calA] (topcharge1), where K^mu[calA] = epsilon^{mu nu rho sigma} Tr(calA_nu calF_{rho sigma} - (2/3) calA_nu calA_rho calA_sigma) (CS) is the Chern-Simons current of the reference potential calA_mu."
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-01"
+      - "Kobakhidze:2026ymc#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:23:36Z"
+    notes: "Directly answered in Ai:2024cnp#ASSUMP-43, Ai:2024cnp#ASSUMP-44, Ai:2024cnp#EQ-52, Ai:2024cnp#CLAIM-85, Ai:2024cnp#CLAIM-86, Ai:2024cnp#CLAIM-87, and Ai:2024cnp#CLAIM-90; Chern-Simons boundary flux and gauge-shift identities appear in LeanHEP/Topics/StrongCP/Extensions/T001_152.lean and LeanHEP/Topics/StrongCP/Extensions/T001_159.lean."
+  - id: "Kobakhidze:2026ymc#EQ-08"
+    kind: equation
+    title: Pure-boundary edge-mode winding integral for nu(R)
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 271
+      line_end: 279
+      latex_label: topcharge2
+      snippet_sha256: 5a2815f1bf6ae0f15b8ed4652a7b4948a6d6c8961b08b61a3476dc0a875892ed
+    latex_verbatim: |-
+      is the Chern–Simons current built out of the 'reference' gauge potential $\mathcal{A}_{\mu}$ defined on $\partial M$. Under the boundary condition given in Eq.~(\ref{bc3}) and for smooth bulk field configurations, the topological charge can then be expressed purely as a boundary integral over the edge modes,
+      \begin{equation}
+      \nu(R)=\int_{\partial M}\frac{d^3x\,n_{\mu}\epsilon^{\mu\nu\rho\sigma}}{16\pi^2}\mathrm{Tr}\left[
+      (g^{-1}\partial_{\nu}g)
+      (g^{-1}\partial_{\rho}g)
+      (g^{-1}\partial_{\sigma}g)
+      \right].
+      \label{topcharge2}
+      \end{equation}
+    mathematical_summary: "Under boundary condition bc3 and for smooth bulk field configurations, the paper expresses the topological charge purely as a boundary integral over edge modes: nu(R) = integral_{partial M} (d^3x n_mu epsilon^{mu nu rho sigma} / (16 pi^2)) Tr[(g^{-1} partial_nu g)(g^{-1} partial_rho g)(g^{-1} partial_sigma g)] (printed verbatim with prefactor 1/(16 pi^2) on L273-277)."
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-01"
+      - "Kobakhidze:2026ymc#ASSUMP-02"
+      - "Kobakhidze:2026ymc#ASSUMP-03"
+      - "Kobakhidze:2026ymc#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:23:37Z"
+    notes: "Directly answered in Ai:2024cnp#EQ-52, Ai:2024cnp#CLAIM-83, Ai:2024cnp#CLAIM-88, and Ai:2024cnp#CLAIM-89; the Chern-Simons winding integral of SU(2)/SU(N) maps is formalized in LeanHEP/Topics/StrongCP/Extensions/T001_152.lean and LeanHEP/Topics/StrongCP/Extensions/T001_159.lean."
+  - id: "Kobakhidze:2026ymc#EQ-09"
+    kind: equation
+    title: Regular-gauge SU(2) BPST instanton inside a finite 4-ball B^4_R
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 286
+      line_end: 295
+      latex_label: inst_reg
+      snippet_sha256: 2757eedfdc229524d7f439ca5c4ae35f4ebdbc0461bff99c37ed02d51e580356
+    latex_verbatim: "A concrete illustration of the general considerations above is provided by the \\(SU(2)\\) BPST instanton solution \\cite{Belavin:1975fg} in a regular gauge, considered in a finite-volume theory defined on a four-dimensional Euclidean ball \\(B^4_R\\) of radius \\(R\\):\n\\begin{equation}\n\\bar A_{\\mu}(x)=\\frac{(x-\\bar x)^2}{(x-\\bar x)^2+\\rho^{2}} u\\partial_{\\mu} u^{-1}\\,,~~ |x-\\bar x|<R\\,,~ \\bar x\\in B^4_R,\n\\label{inst_reg}\n\\end{equation}\nwhere \\(\\bar x\\) is the position of the instanton within the bounded region, \\(\\rho\\) is its size, and  \n\\begin{equation}\n u(x)=\\frac{(x_{4}-\\bar x_4)\\,\\mathbbm{1}+i\\,(x_{a}-\\bar x_a)\\tau^{a}}{|x-\\bar x|}.\n\\label{wind}\n\\end{equation}"
+    mathematical_summary: "To illustrate the finite-volume charge, the paper writes the regular-gauge SU(2) BPST instanton (citing Belavin:1975fg) on B^4_R as Abar_mu(x) = ((x - xbar)^2 / ((x - xbar)^2 + rho^2)) u partial_mu u^{-1} (printed domain |x - xbar| < R, xbar in B^4_R, label inst_reg) with u(x) = ((x_4 - xbar_4) I + i (x_a - xbar_a) tau^a) / |x - xbar| (label wind)."
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-01"
+      - "Kobakhidze:2026ymc#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:23:37Z"
+    notes: Concrete SU(2) example on B^4_R for comparing bulk vs total charge in L296-325.
+  - id: "Kobakhidze:2026ymc#EQ-10"
+    kind: equation
+    title: Printed bulk topological charge nu_bulk(R, d, rho) of the BPST field inside B^4_R
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 296
+      line_end: 303
+      latex_label: null
+      snippet_sha256: 534b9d05c3154c909b5d0991a0d55dc6ad452d6031bca54485e305c54d282857
+    latex_verbatim: |-
+      The bulk contribution to the topological charge (the first term in Eq.~(\ref{topcharge1})) is non-integer and depends on both the instanton location, \(d=|\bar x|\), and its size.\footnote{Both scale and translational invariances are explicitly broken in the presence of a boundary. Hence, the corresponding instanton zero modes are only approximate, i.e. we are dealing with constrained instantons.}
+      \begin{equation}
+      \nu_{\rm bulk}(R,d,\rho)\approx
+      \begin{cases}
+      \dfrac{R^4\left(R^2+\rho^2\right)}{\left(R^2+\rho^2\right)^3}, & d\ll R, \\[8pt]
+      \dfrac{1}{2}, & (d-R)\ll\rho\ll R.
+      \end{cases}
+      \end{equation}
+    mathematical_summary: "For the bulk term of Eq. (topcharge1) evaluated on the BPST configuration with d = |xbar|, the paper prints nu_bulk(R, d, rho) approx R^4 (R^2 + rho^2) / (R^2 + rho^2)^3 for d << R and approx 1/2 for (d - R) << rho << R (recorded verbatim from L298-302)."
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-01"
+      - "Kobakhidze:2026ymc#ASSUMP-04"
+    validity_limits:
+      - "Kobakhidze:2026ymc#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:23:38Z"
+    notes: "Quoted verbatim from L297-303 (the regime rho >> R with nu_bulk approx 0 follows on L304). Parallels Ai:2024cnp#CLAIM-04 on non-integer finite-volume bulk charge and finite-domain non-integer bulk-charge Lean models in LeanHEP/Topics/StrongCP/Extensions/T001_52.lean and LeanHEP/Topics/StrongCP/Extensions/T001_167.lean."
+  - id: "Kobakhidze:2026ymc#EQ-11"
+    kind: equation
+    title: Singular-gauge exterior BPST field and boundary matching at r = R
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 306
+      line_end: 323
+      latex_label: inst_sing
+      snippet_sha256: 8b72c88440d3fb5174c815daa12ad875e72d79b174d2e6fc41ee4d1a79544317
+    latex_verbatim: |-
+      To ensure that the winding is confined within the finite volume \(r<R\), one may consider the extension of the instanton configuration to the region outside the ball, \(\mathbb{R}^4/ B^4_R\), given by the configuration in the singular gauge:
+      \begin{equation}
+      \bar {\mathcal{A}}_{\mu}(x)=-\frac{\rho^2}{(x-\bar x)^2+\rho^{2}} u\partial_{\mu} u^{-1}\,,~~ |x|>R,~\bar x\in B^4_R,
+      \label{inst_sing}
+      \end{equation}
+      with the singular centre placed inside \(B_R^4\). Note that \eqref{inst_sing} is regular outside the region \(B^4_R\) as well as on its boundary \(S^3_R\), that is, in the domain of spacetime where it is defined.
+
+      On the boundary \(r=R\), the two gauge fields \eqref{inst_reg} and \eqref{inst_sing} are matched according to Eq.~(\ref{bc3}),
+      \begin{equation}
+      \left.\bar A_{\mu}^{a}\right|_{r=R}
+      =-\left.\bar g^{-1}\,D_{\mu}[\bar{\mathcal{A}}]\,\bar g\right|_{r=R},
+      \label{gauge_match}
+      \end{equation}
+      with the specific edge mode configuration where \(\bar g\) carrying an unit winding:
+      \begin{equation}
+      \bar g(x)=\left. u\right\vert_{\partial M}\,.
+      \label{wind}
+      \end{equation}
+    mathematical_summary: "Extending the BPST configuration outside B^4_R (R^4/B^4_R) in singular gauge, the paper writes calAbar_mu(x) = -(rho^2 / ((x - xbar)^2 + rho^2)) u partial_mu u^{-1} (|x| > R, xbar in B^4_R, label inst_sing), prints the boundary matching at r = R (invoking bc3) as Abar_mu^a|_{r=R} = -gbar^{-1} D_mu[calAbar] gbar|_{r=R} (label gauge_match), and sets the unit-winding edge mode to gbar(x) = u|_{partial M} (label wind)."
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-01"
+      - "Kobakhidze:2026ymc#ASSUMP-02"
+      - "Kobakhidze:2026ymc#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:23:38Z"
+    notes: "Quoted verbatim from L306-323. Directly answered by Ai:2024cnp#EQ-51, Ai:2024cnp#LIMIT-27, Ai:2024cnp#LIMIT-28, and Ai:2024cnp#CLAIM-88."
+  - id: "Kobakhidze:2026ymc#EQ-12"
+    kind: equation
+    title: Path-integral transition amplitude with boundary edge-mode theta term
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 335
+      line_end: 342
+      latex_label: path
+      snippet_sha256: a1f04a5ced9ab1e3d500ec715cf510b906be2750f2ba09a8a115b6ae715a8b9f
+    latex_verbatim: "Our goal is to evaluate the transition amplitude (\\ref{amp}). In the path integral representation, the integral over the fields must be taken in a given topological sector $\\nu$. This can be enforced by inserting $\\delta(\\nu -\\nu(R))\\equiv \\int_{-\\pi}^{\\pi}\\frac{d\\theta}{2\\pi}{\\rm e}^{i\\uptheta \\nu(R)}$ in the full functional integral. One thus obtains: \n\n\\begin{eqnarray}\n\\label{path}\n&\\langle n-\\nu \\lvert e^{-H_V T} \\rvert n \\rangle\n= \\\\\n&\\int_{-\\pi}^{\\pi}\\frac{d\\uptheta}{2\\pi}\\int DA_{\\mu}Dg^{\\mu\\nu}D\\phi^a\\,{\\rm e}^{-S_{\\rm bulk} -S_{\\rm bdry}+i\\theta \\nu(R)+\\text{g.f.+gh.}}\\,, \\nonumber \n\\end{eqnarray}"
+    mathematical_summary: "To evaluate Eq. (amp) in a fixed topological sector nu, the paper inserts delta(nu - nu(R)) === integral_{-pi}^{pi} (d theta / (2 pi)) e^{i theta nu(R)} (as printed on L335) into the functional integral and writes <n - nu | e^{-H_V T} | n> = integral_{-pi}^{pi} (d theta / (2 pi)) integral D A_mu D g^{mu nu} D phi^a exp(-S_bulk - S_bdry + i theta nu(R) + g.f. + gh.)."
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-01"
+      - "Kobakhidze:2026ymc#ASSUMP-02"
+      - "Kobakhidze:2026ymc#ASSUMP-03"
+      - "Kobakhidze:2026ymc#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:23:39Z"
+    notes: "Quoted verbatim from L335-342 (note that the printed exponent has +i theta nu(R) without -i theta nu). Directly answered in Ai:2024cnp#CLAIM-84 and Ai:2024cnp#CLAIM-91."
+  - id: "Kobakhidze:2026ymc#CLAIM-01"
+    kind: claim
+    title: Characterization of the ACGT limit-order claim and open-boundary edge-mode thesis
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 162
+      line_end: 174
+      latex_label: amp
+      snippet_sha256: 10b326dd6809f7fed3e10dec4e06b2d74d0b1ca733a81a0e083d2322fcec33dd
+    latex_verbatim: "The key technical claim emphasised in Refs.~\\cite{Ai:2020ptm, Ai:2024cnp} is that the operations of summing over topological sectors $\\nu \\in \\mathbb{Z}$ and taking the infinite four-volume limit do not commute. The authors argue that, since the integer-valued topological charge $\\nu$ is only well defined in the infinite-volume limit, one must first take $V,T\\to\\infty$ and only then perform the sum over $\\nu$. Under this prescription, the $\\uptheta$-dependent phase in Eq.~(\\ref{ampl}) factors out, and since $\\uptheta$ then appears only as an overall phase in quantum amplitudes, it becomes unobservable. Equivalently, if one takes the limit $V,T \\to \\infty$ prior to summing over topological sectors, the amplitude\n\\begin{equation}\nA(V,T, n,\\nu)=\\langle n-\\nu \\lvert e^{-H_V T} \\rvert n \\rangle\n\\label{amp}\n\\end{equation}\nbecomes independent of $\\nu$ in the infinite volume limit, i.e., \n\\begin{equation}\n A(n)=\\lim_{V,T \\to \\infty}A(V,T,n,\\nu)\\,. \n \\label{amp2}\n\\end{equation}\nThis effectively eliminates interference between different topological sectors, rendering the CP-violating $\\uptheta$ parameter redundant, $Z[\\theta]\\propto \\sum_{\\nu}{\\rm e}^{i\\nu\\uptheta}=2\\pi\\delta(\\uptheta)$. Given the central role of such interference in constructing a gauge-invariant vacuum and in computing physical correlators, this conclusion is highly nontrivial and requires careful scrutiny.\n\nIn what follows, we argue that a careful treatment of the theory at finite spacetime volume with open boundaries, as opposed to fixed pure-gauge boundary conditions, reveals the presence of dynamical boundary degrees of freedom.\\footnote{The necessity to carefully account for additional degrees of freedom in finite-volume theories has also been argued by Dvali \\cite{Dvali:2022fdv}, based on an effective three-form gauge field description of $\\uptheta$ vacua.} These edge modes carry topological information and persist in the infinite-volume limit, thereby preserving interference between topological sectors and ensuring that the $\\uptheta$ parameter appears in CP-violating observables."
+    mathematical_summary: "The paper characterizes Ai:2020ptm and Ai:2024cnp as claiming that because integer nu is defined in infinite volume, taking V, T -> infty before summing nu renders A(V, T, n, nu) -> A(n) and Z[theta] propto sum_nu e^{i nu theta} = 2 pi delta(theta), eliminating interference and making theta redundant; the paper argues that treating finite spacetime volume with open boundaries rather than fixed pure-gauge boundaries reveals dynamical edge modes (citing Dvali:2022fdv in the footnote) that carry topological information and persist at infinite volume."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:24:06Z"
+    notes: "Frames the paper's rebuttal to Ai:2020ptm#ASSUMP-03, Ai:2020ptm#CLAIM-01, Ai:2024cnp#EQ-01, Ai:2024cnp#LIMIT-06, and Ai:2024cnp#CLAIM-04; answered in Ai:2024cnp#CLAIM-84, Ai:2024cnp#CLAIM-91, and Ai:2024cnp#CLAIM-92 (compare also Ai:2024cnp#CLAIM-80 on open boundary conditions in reply to Bhattacharya:2025qsk)."
+  - id: "Kobakhidze:2026ymc#CLAIM-02"
+    kind: claim
+    title: Claimed invariance of the boundary matching and full action under non-vanishing boundary gauge transformations
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 223
+      line_end: 243
+      latex_label: trans
+      snippet_sha256: 307967dc479d82e1aeb345d89bdac8321497135c9703861effdfee389ed1ae80
+    latex_verbatim: "It is important to emphasise that the boundary fields $\\phi^a$ are essential for ensuring invariance of the boundary action under gauge transformations that do not vanish at the boundary (so-called 'large' gauge transformations). For a gauge transformation $h$ with nontrivial boundary value, \n\\begin{equation*}\n\\left.h\\right|_{\\partial M} \\equiv h(\\tau,x_{\\alpha}) \\in G\\, \n\\end{equation*}\nthe fields transform as\n\\begin{eqnarray}\ng_{\\mu\\nu}\n&\\to&\nhg_{\\mu\\nu}h^{-1}\\,,\n\\nonumber\\\\\ng\n&\\to&\nh g\\,,\n\\nonumber\\\\\nA_{\\mu}\n&\\to&\nh A_{\\mu} h^{-1}-\nh\\partial_{\\mu} h^{-1}\\,.\n\\label{trans}\n\\end{eqnarray}\nIt is straightforward to see that the boundary value of the gauge potential (\\ref{match}), as well as the entire action (\\ref{action}) is invariant under these transformations. "
+    mathematical_summary: "The paper asserts that the boundary fields phi^a ensure invariance of the boundary action under gauge transformations h non-vanishing on partial M ('large' gauge transformations), stating that both the boundary matching condition Eq. (match) and the entire action Eq. (action) are invariant under the transformation laws Eq. (trans)."
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-01"
+      - "Kobakhidze:2026ymc#ASSUMP-02"
+      - "Kobakhidze:2026ymc#ASSUMP-03"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:24:06Z"
+    notes: "Answered in Ai:2024cnp#ASSUMP-44, Ai:2024cnp#CLAIM-84, and Ai:2024cnp#CLAIM-87; related finite-domain boundary-transformation Lean models appear in LeanHEP/Topics/StrongCP/Extensions/T001_152.lean, LeanHEP/Topics/StrongCP/Extensions/T001_159.lean, and LeanHEP/Topics/StrongCP/Extensions/T001_220.lean."
+  - id: "Kobakhidze:2026ymc#CLAIM-03"
+    kind: claim
+    title: Dynamical edge-mode boundary conditions compensate bulk charge leakage
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 253
+      line_end: 255
+      latex_label: null
+      snippet_sha256: 5f1b9bcbebc9bbe05c9dbbbc747ddfaca68ec1f4a1279833c617355c7083046e
+    latex_verbatim: |-
+      A remark on the utility of the edge-mode formalism is in order. At the classical level, the connection between the variational principle and the resulting equations of motion typically assumes one of two conditions: either the fields fall off sufficiently rapidly near the boundary so that boundary terms can be neglected, or the boundary values of the fields are fixed so that their variations vanish on the boundary. In theories with nontrivial topological structure and long-range fields, the first assumption is generally invalid. The second option is also problematic: there may exist no field configuration compatible with the assumed boundary values, or the imposed conditions may select a particular solution while excluding other physically relevant configurations. This issue becomes especially acute in quantum theory, where different field histories contribute to the same physical observable. Introducing boundary conditions dynamically via edge modes resolves these difficulties.
+
+      In particular, in the quantisation of topological charge in a finite-volume theory, the bulk topological charge can “leak” through the boundary and is, in general, no longer integer-valued. However, the associated flux induces a change in the state of the edge modes, which restores large gauge invariance at the boundary. As a result, the total topological charge, including contributions from the boundary edge modes, remains an integer. In other words, edge modes on the boundary encode the topological winding beyond the boundary, ensuring that an observer within the bounded spacetime $M$ perceives the full winding of the infinite-volume theory. Therefore, a proper treatment of edge-mode dynamics is essential when analysing quantum tunnelling between states of different topological numbers. This will be demonstrated in the following sections.
+    mathematical_summary: Contrasting edge modes with fast fall-off or fixed boundary values (which the paper notes can exclude physically relevant configurations in quantum theory), the paper states that in a finite volume the bulk topological charge can leak across partial M and become non-integer, while the flux changes the edge-mode state to restore large gauge invariance and keep the total topological charge (bulk plus boundary edge modes) integer.
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-01"
+      - "Kobakhidze:2026ymc#ASSUMP-02"
+      - "Kobakhidze:2026ymc#ASSUMP-03"
+      - "Kobakhidze:2026ymc#ASSUMP-04"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:24:06Z"
+    notes: "Contrasts with Ai:2024cnp#CLAIM-04, Ai:2024cnp#CLAIM-05, Ai:2024cnp#CLAIM-26, and Ai:2024cnp#CLAIM-28; answered in Ai:2024cnp#CLAIM-83, Ai:2024cnp#CLAIM-85, Ai:2024cnp#CLAIM-86, and Ai:2024cnp#CLAIM-90; boundary-flux leakage on finite domains is modeled in LeanHEP/Topics/StrongCP/Extensions/T001_52.lean and LeanHEP/Topics/StrongCP/Extensions/T001_167.lean."
+  - id: "Kobakhidze:2026ymc#CLAIM-04"
+    kind: claim
+    title: Integrality and large-gauge invariance of total charge nu(R) versus bulk-only charge
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 280
+      line_end: 284
+      latex_label: null
+      snippet_sha256: 5380f6f1bf47a3cc109e9fe738809779c059bfc2748564c66c0cea6392c10f68
+    latex_verbatim: "For edge-mode configurations $g:\\,S^3\\to G$, this expression is immediately recognised as an integer-valued winding number. Hence, the full information about topology is encoded in the boundary edge modes.\n\nAt this point, we stress the importance of maintaining invariance under the large gauge transformations given in Eq.~(\\ref{trans}). In particular, the topological index defined in Eq.~(\\ref{topcharge2}) is manifestly gauge invariant. If one were to retain only the “standard” bulk term in Eq.~(\\ref{topcharge1}), it would be neither gauge invariant nor integer-valued. \n\nThis result is hardly surprising, as topological quantisation is deeply ingrained in non-Abelian gauge theories. The integrality of the topological charge fundamentally follows from the fact that the boundary spacetime is homeomorphic to a closed three-sphere, $\\partial M \\cong S^3$, regardless of whether the spacetime is infinitely extended or regulated at finite volume. This follows from the observation that any smooth gauge transformation on the boundary\\footnote{Note, while 'large' gauge transformations are smooth on the 3D boundary, they cannot be smoothly extended to the 4D bulk.} can be continuously deformed such that it approaches the identity matrix at the boundary $\\partial M$. This identification collapses all boundary points of $\\partial M$ into a single point, rendering $\\partial M$ topologically equivalent to $S^3$. Consequently, field configurations that define maps from $S^3$ to the compact manifold of a simple gauge group $G$ (and the corresponding quantum states) are classified by an integer-valued topological charge associated with the third homotopy group, $\\pi_3(G) = \\mathbb{Z}$. "
+    mathematical_summary: "From Eq. (topcharge2) and the boundary-topology premise partial M homeomorphic to S^3 with pi_3(G) = Z (ASSUMP-05), the paper concludes that nu(R) is an integer-valued, manifestly large-gauge-invariant winding number of g : S^3 -> G encoding full topology in boundary edge modes, whereas retaining only the bulk term of Eq. (topcharge1) would be neither gauge invariant nor integer-valued."
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-01"
+      - "Kobakhidze:2026ymc#ASSUMP-02"
+      - "Kobakhidze:2026ymc#ASSUMP-03"
+      - "Kobakhidze:2026ymc#ASSUMP-04"
+      - "Kobakhidze:2026ymc#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:24:07Z"
+    notes: "Conclusion separated from the topological premise Kobakhidze:2026ymc#ASSUMP-05 (L284). Directly answered in Ai:2024cnp#EQ-52, Ai:2024cnp#CLAIM-83, Ai:2024cnp#CLAIM-87, Ai:2024cnp#CLAIM-88, Ai:2024cnp#CLAIM-89, and Ai:2024cnp#CLAIM-90; winding numbers of SU(2)/SU(N) maps appear in LeanHEP/Topics/StrongCP/Extensions/T001_152.lean and LeanHEP/Topics/StrongCP/Extensions/T001_159.lean."
+  - id: "Kobakhidze:2026ymc#CLAIM-05"
+    kind: claim
+    title: Unit charge of matched BPST instanton and rejection of infinite-volume-only quantization
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 324
+      line_end: 328
+      latex_label: null
+      snippet_sha256: 70f850f3eba90270c07a117990bcb5f9a1b97412d1a305145f5bb023ae4d524c
+    latex_verbatim: "Substituting (\\ref{gauge_match}) into Eq.~(\\ref{topcharge2}) yields the unit topological charge precisely, provided the instanton is located within the confined region, \\(\\bar x\\in B^4_R\\).\n \nWe emphasise that our construction does not employ fixed pure-gauge boundary conditions, which underlie the standard analysis and have been criticised in Refs.~\\cite{Ai:2020ptm, Ai:2024cnp}. Instead, the dynamically determined boundary conditions (\\ref{bc1})–(\\ref{bc3}) allow flux to cross the boundary. Gauge invariance in the presence of boundaries then necessarily requires the inclusion of boundary edge modes to compensate for this flux, thereby preserving the topological structure of the theory.\n\nThe claim of Refs.~\\cite{Ai:2020ptm, Ai:2024cnp} that topological charge is quantised only in the infinite-volume limit, where the gauge field becomes pure gauge, is therefore incorrect. It follows from an inconsistent treatment of boundary conditions in finite-volume gauge theory, leading to a gauge-noninvariant and non-integer definition of the topological charge. When boundary edge modes are properly accounted for, topological quantisation holds already at finite volume, and there is no obstruction to summing over topological sectors prior to taking the infinite-volume limit."
+    mathematical_summary: "The paper states that substituting the matched regular-and-singular BPST configuration Eq. (gauge_match) into Eq. (topcharge2) yields unit topological charge provided xbar in B^4_R, and concludes that because dynamical open boundary conditions (bc1-bc3) with edge modes quantize topological charge already at finite volume without fixed pure-gauge boundaries, the claim of Ai:2020ptm and Ai:2024cnp that topological charge is quantized only at infinite volume is incorrect and poses no obstruction to summing sectors prior to taking infinite volume."
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-01"
+      - "Kobakhidze:2026ymc#ASSUMP-02"
+      - "Kobakhidze:2026ymc#ASSUMP-04"
+      - "Kobakhidze:2026ymc#ASSUMP-05"
+    validity_limits:
+      - "Kobakhidze:2026ymc#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:24:07Z"
+    notes: "Directly opposes Ai:2020ptm#ASSUMP-03, Ai:2022htq#LIMIT-01, Ai:2024cnp#LIMIT-06, Ai:2024cnp#CLAIM-04, and Ai:2024cnp#CLAIM-23; answered in Ai:2024cnp#CLAIM-88, Ai:2024cnp#CLAIM-89, Ai:2024cnp#CLAIM-90, and Ai:2024cnp#CLAIM-92."
+  - id: "Kobakhidze:2026ymc#CLAIM-06"
+    kind: claim
+    title: Reversed limit order still yields theta-dependent correlators via frozen edge modes
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 332
+      line_end: 332
+      latex_label: null
+      snippet_sha256: 914c89e749aab8e20538fe1a601274ff1b1694729d3e603c59090823100be568
+    latex_verbatim: "Now we will show that the reversed order of limits, that is, first taking an infinite-volume limit and then performing an infinite sum over the topological sectors, also leads to a consistent result. In our picture, moving the boundary to infinity does not completely eliminate the boundary edge modes; rather, the dynamics of edge modes are effectively frozen at infinity, but they still carry a topological charge. These charges produce a nontrivial weighting of topological sectors when they are subsequently summed over, leading to the emergence of the $\\uptheta$-parameter in physical correlators."
+    mathematical_summary: The paper states that even taking the infinite-volume limit before summing over topological sectors gives a consistent result in its edge-mode construction, because moving the boundary to infinity freezes edge-mode dynamics while retaining their topological charge, producing nontrivial sector weighting and the emergence of theta in physical correlators.
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-01"
+      - "Kobakhidze:2026ymc#ASSUMP-04"
+    validity_limits:
+      - "Kobakhidze:2026ymc#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:24:08Z"
+    notes: "Preview thesis for L335-348, opposing Ai:2020ptm#CLAIM-01 and Ai:2024cnp#EQ-01; answered in Ai:2024cnp#CLAIM-91 and Ai:2024cnp#CLAIM-92."
+  - id: "Kobakhidze:2026ymc#CLAIM-07"
+    kind: claim
+    title: "Wess-Zumino-Witten boundary theta term and recovery of standard nu-dependence as R -> infty"
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 343
+      line_end: 348
+      latex_label: null
+      snippet_sha256: 424b0fcd120cdc984312d0737e397fcf88add16263e0f2cdf565e61de3fb8f74
+    latex_verbatim: "where the classical action is split into bulk and boundary contributions as in Eq. (\\ref{action}), and the topological charge $\\nu(R)$ is given by Eq. (\\ref{topcharge2}). Thus, the $\\theta$-term contributes as the Wess-Zumino-Witten term to the boundary action of the edge modes.\\footnote{Our treatment closely parallels the description of instantons in terms of a boundary nonlinear $\\sigma$-model within the gauge-invariant framework of the vacuum wavefunctional \\cite{Brown:1998cp}.\n} \n\nTo evaluate the above path integral in the semiclassical approximation, one decomposes the gauge field into a classical instanton configuration and small fluctuations around it. Correspondingly, the edge modes are split into background configuration, which carry an integer topological charge (\\ref{topcharge2}), and small fluctuations about these backgrounds. In the Gaussian approximation, the path integrals over bulk and edge fluctuations factorise, except for the integrations over the instanton translational and dilatational zero modes. As a result, a complete evaluation of the amplitude (\\ref{path}) in finite volume remains technically involved, even in the non-interacting instanton gas approximation. However, the key point to observe is that the effective dynamics of 3D boundary edge modes entirely determine the topological features of the transition.  \n\nIf one instead takes the infinite 4-volume limit first, \\(R \\to \\infty\\), the effective kinetic term for the edge modes, $\\propto R\\int d^3x {\\rm Tr}\\left(g\\partial_{\\mu} g^{-1}\\right)\\left(g\\partial^{\\mu} g^{-1}\\right)$, would diverge, rendering the modes non-dynamical in this limit. What survives is solely their contribution to the topological \\(\\uptheta\\)-term through the background edge-mode configuration, which, as discussed above, ensures that \\(\\nu(R)\\) is integer-valued. At the same time, the bulk instanton action approaches its standard value \\(8\\pi^{2}|\\nu|/g^{2}\\), since the bulk contribution to the topological charge also becomes an integer, $\\lim_{R\\to\\infty}\\nu_{\\rm bulk}\\in \\nu \\in \\mathbf{Z}\\,$. In this way, one recovers the standard \\(\\nu\\)-dependence of the amplitude (\\ref{amp}) through the \\(\\uptheta\\)-term in (\\ref{path})."
+    mathematical_summary: "The paper interprets i theta nu(R) in Eq. (path) as a Wess-Zumino-Witten term in the boundary edge-mode action (citing Brown:1998cp), states that boundary edge-mode dynamics determine the transition's topological features, and concludes from the freezing limit LIMIT-02 (R -> infty first) that surviving background edge-mode topology together with bulk instanton action approaching 8 pi^2 |nu| / g^2 recovers the standard nu-dependence of Eq. (amp) through the theta-term in Eq. (path)."
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-06"
+    validity_limits:
+      - "Kobakhidze:2026ymc#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:24:08Z"
+    notes: "Conclusion separated from Kobakhidze:2026ymc#ASSUMP-06 (L346) and Kobakhidze:2026ymc#LIMIT-02 (L348). Answered in Ai:2024cnp#LIMIT-29, Ai:2024cnp#CLAIM-84, Ai:2024cnp#CLAIM-90, Ai:2024cnp#CLAIM-91, and Ai:2024cnp#CLAIM-92."
+  - id: "Kobakhidze:2026ymc#CLAIM-08"
+    kind: claim
+    title: "Fermion zero modes, 't Hooft condensate phase, and Higgs-regime anomalous breaking via three-form coupling"
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 352
+      line_end: 359
+      latex_label: null
+      snippet_sha256: c44803c37131ff4b6b0e84e17601a760faa039656723b657504fdbd234d3a920
+    latex_verbatim: "Fermions in an instanton background exhibit spectral asymmetry through Euclidean zero-energy modes that carry an unbalanced anomalous global charge. The charge associated with these vacuum modes is precisely determined by the instanton’s topological charge, $\\nu$, in accordance with the index theorem \\cite{Atiyah:1963zz}.\n\nThis has profound consequences for the $\\uptheta$-vacuum structure of the theory. The anomalous global charge carried by the fermion zero modes manifests itself as a vacuum condensate of a composite fermion operator, the ’t Hooft vertex. The collective phase of this condensate then emerges as a propagating degree of freedom, dynamically linking previously disconnected $\\uptheta$-sectors.\n\nThe spontaneous breaking of an anomalous global symmetry is realised not in the conventional Goldstone mode, but rather in a Higgs regime \\cite{Dvali:2005an, Dvali:2005ws}. This occurs because the anomaly induces a coupling between the emergent would-be Goldstone boson and a long-range composite three-form gauge field, generating a $BF$-type topological mass term.\n\nThis phenomenon is very generic and fundamentally rooted in the topological structure of gauge theory. It arises in confined theories such as QCD (through the $\\eta'$ meson), in theories in the Higgs phase, most notably in the electroweak sector of the Standard Model \\cite{Dvali:2024zpc, Dvali:2025pcx}, and (super)gravity \\cite{Dvali:2024dlb}. \n  "
+    mathematical_summary: "In the fermion section, the paper states that Euclidean fermion zero modes in an instanton background carry an unbalanced anomalous global charge fixed by nu via the index theorem (Atiyah:1963zz), manifesting as a composite 't Hooft-vertex condensate whose collective phase emerges as a propagating degree of freedom linking disconnected theta-sectors; citing Dvali:2005an, Dvali:2005ws, Dvali:2024zpc, Dvali:2025pcx, and Dvali:2024dlb, it states that spontaneous breaking of this anomalous symmetry occurs in a Higgs regime via a BF-type topological mass coupling to a composite three-form gauge field (arising in QCD via eta-prime, the electroweak sector, and (super)gravity)."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:24:09Z"
+    notes: "Connects to Ai:2020ptm#ASSUMP-06, Ai:2024cnp#EQ-62, Ai:2024cnp#EQ-88, Ai:2024cnp#CLAIM-119, Ai:2024cnp#CLAIM-120, Ai:2024cnp#CLAIM-125, and finite-lattice three-form and coupled pseudoscalar Lean models in LeanHEP/Topics/StrongCP/Extensions/T001_198.lean, LeanHEP/Topics/StrongCP/Extensions/T001_203.lean, and LeanHEP/Topics/StrongCP/Extensions/T001_206.lean."
+  - id: "Kobakhidze:2026ymc#CLAIM-09"
+    kind: claim
+    title: Overall conclusion on CP violation and removal of theta by classically exact anomalous symmetries
+    inspire_key: "Kobakhidze:2026ymc"
+    arxiv_eprint: 2604.02698v1
+    source_ref:
+      file: strongCP.tex
+      line_start: 361
+      line_end: 370
+      latex_label: null
+      snippet_sha256: 9483536434520d92627147edb548ca30ba1f93c4ebee11cb356249e1b31dbdb1
+    latex_verbatim: "In this paper, we scrutinise the claim made in Refs.~\\cite{Ai:2020ptm, Ai:2024cnp} that theories with a $\\uptheta$-vacuum structure, most notably quantum chromodynamics, exhibit no physical \n$\\uptheta$-term and hence no CP violation. We have shown, contrary to these assertions, that an integer-valued topological charge can be rigorously defined already in a finite-volume theory. This is achieved by formulating the theory with open boundary conditions supplemented by dynamical boundary degrees of freedom, the edge modes. The crucial role of these edge modes is to restore invariance under large gauge transformations, which would otherwise be violated in the presence of a boundary. At the same time, they ensure the integrality of the properly defined topological charge. In this framework, topological charge and its fluctuations are correctly attributed to the dynamics of the boundary edge modes.\n\nHaving established a consistent finite-volume formulation, we then addressed the issue of the order of limits, which constitutes a central criticism of the standard calculations in Refs.~\\cite{Ai:2020ptm, Ai:2024cnp}. In our construction, taking the infinite-volume limit renders the edge modes non-dynamical. Nevertheless, the topological information carried by their background configurations survives this limit and precisely reproduces an integer topological charge, entering physical correlators through the CP-violating $\\uptheta$-term.\n\nIn summary, we conclude that the claim of $\\uptheta$-independence of physical correlators, and the associated absence of CP violation, is incorrect. The underlying error in Refs.~\\cite{Ai:2020ptm, Ai:2024cnp} stems from an improper treatment of boundary conditions in finite-volume gauge theory and a consequent misinterpretation of the infinite-volume limit. \n\nIn the presence of fermions carrying an anomalous charge, a scalar degree of freedom generically emerges that links previously disconnected $\\uptheta$-sectors via the spontaneous breaking of the anomalous symmetry. If this symmetry is exact at the classical level, the $\\uptheta$-parameter ceases to be observable.\n\nIn the context of QCD, this scenario is realised when the up-quark is massless, in which case the $\\eta'$ meson dynamically removes the $\\uptheta$-term. \\cite{Dvali:2005an}. In the electroweak theory, the relevant anomalous symmetry is $(B+L)$. The electroweak $\\uptheta$-term is removed by a yet-to-be-discovered emergent particle state, referred to as the electroweak $\\eta_{\\rm w}$."
+    mathematical_summary: "Summarizing the paper, the author concludes that the claim of theta-independence and absence of CP violation in Ai:2020ptm and Ai:2024cnp is incorrect due to improper treatment of finite-volume boundary conditions and the infinite-volume limit; the author adds that when fermions carry an anomalous symmetry that is exact at the classical level, the emergent scalar dynamically removes theta (e.g. eta-prime in QCD for a massless up quark, citing Dvali:2005an, or an electroweak eta_w for B + L)."
+    assumptions:
+      - "Kobakhidze:2026ymc#ASSUMP-01"
+      - "Kobakhidze:2026ymc#ASSUMP-04"
+      - "Kobakhidze:2026ymc#ASSUMP-05"
+    validity_limits:
+      - "Kobakhidze:2026ymc#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: Jorge-Alda
+      model: gemini-4-neon
+      reasoning_effort: xhigh
+    recorded_at: "2027-01-01T17:24:09Z"
+    notes: "Closing summary opposing Ai:2020ptm#CLAIM-01, Ai:2024cnp#CLAIM-01, Ai:2024cnp#CLAIM-70, and Ai:2024cnp#CLAIM-92; connects to Ai:2024cnp#CLAIM-114 and Ai:2024cnp#CLAIM-116 on unobservability of theta with a massless quark (compare also Ai:2024cnp#CLAIM-65 and Ai:2024cnp#CLAIM-66 on m -> 0 regularity in the dilute gas)."
