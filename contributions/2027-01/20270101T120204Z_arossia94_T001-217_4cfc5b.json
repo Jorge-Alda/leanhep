@@ -1,0 +1,34 @@
+{
+  "id": "20270101T120204Z_arossia94_T001-217_4cfc5b",
+  "task_id": "T001-217",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "On the real line with integer cells, pointwise convergence of nonnegative weights and uniformly bounded cell observables, a common summable majorant for the weights and a nonzero limiting phased denominator suffice for the two normalized limit orders to agree. For Gaussian weights at angles in 2πℤ they agree for fixed bounded real observables with a symmetric Cesàro mean. At angle π an explicit bounded observable gives zero with volume first at each cutoff K ≥ 1 and a full-ratio real part tending to positive infinity. The four continuum claims retain their extracted status.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_217.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 64,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1220,
+  "created_at": "2027-01-01T12:02:04Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "ee25c5eb10a991aa075bdcd295399a081d1b73e8f34b0f892f14ccd2b586917d",
+    "report_sha256": "b9fa27d334b88a61d1485ec4e266a8c587343abf750d38b367507ecea920f4c2",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 4,
+    "attested_at": "2027-01-01T12:01:57Z"
+  }
+}

@@ -3861,13 +3861,22 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-11"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_217.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_217.normalized_integrals
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_217.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_217.rescale_ratios
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_217.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_217.weights_orders
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_217.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_217.tightWeight_orders
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:08:37Z"
-    notes: "The prescriptions are Ai:2024cnp#EQ-01 and Ai:2024cnp#EQ-02."
+    notes: "The prescriptions are Ai:2024cnp#EQ-01 and Ai:2024cnp#EQ-02.
+      In the real-line model of T001-217, both orders agree for a bounded array of cell observables and nonnegative weights when both arrays converge pointwise, the weights have a common summable majorant, and the limiting phased denominator is nonzero. The integral identities allow variation within each cell when the densities are integrable and their cell moments are specified. The gauge-theory contour prescription remains an extracted claim."
   - id: "Ai:2024cnp#CLAIM-13"
     kind: claim
     title: Existence of minima in the argument
@@ -4017,12 +4026,19 @@ items:
       - "Ai:2024cnp#ASSUMP-16"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_217.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_217.boundary_height
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_217.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_217.cellAction_integral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_217.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_217.cellAction_cut
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:08:39Z"
+    notes: "T001-217 realizes prescribed strictly positive cell weights on the connected real line by a piecewise action. The values assigned at integer endpoints may grow without bound. For absolutely summable weighted cell moments, these endpoints make zero contribution to the whole-line integral. The continuum statement about intersections of thimbles remains an extracted claim."
   - id: "Ai:2024cnp#CLAIM-19"
     kind: claim
     title: Obstruction at a fixed finite boundary
@@ -4087,13 +4103,18 @@ items:
       - "Ai:2024cnp#ASSUMP-18"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_217.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_217.cellAction_cut
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_217.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_217.gaussian_orders_trivial_phase
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:08:40Z"
-    notes: "See Ai:2024cnp#CLAIM-18 and Ai:2024cnp#CLAIM-19 for the connection criteria."
+    notes: "See Ai:2024cnp#CLAIM-18 and Ai:2024cnp#CLAIM-19 for the connection criteria.
+      For the unit-cell model, the finite-cutoff integrals are exactly the sums over those cells. With weights that are positive multiples of exp(−q²/(2V)) and a trivial phase, both normalized orders give the symmetric Cesàro mean whenever that mean exists for a fixed bounded real cell observable. The Cauchy deformation of continuum integration cycles remains an extracted claim."
   - id: "Ai:2024cnp#CLAIM-22"
     kind: claim
     title: Effect of rearranging sector integrals
@@ -4112,13 +4133,22 @@ items:
       - "Ai:2024cnp#ASSUMP-18"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_217.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_217.gaussianFull_centralCell_nontrivial
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_217.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_217.gaussianFull_ratio_pi_tendsto_atTop
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_217.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_217.gaussianCutoff_ratio_pi_tendsto_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_217.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_217.gaussianCutoff_dirichlet_root
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:08:40Z"
-    notes: "Compare Ai:2024cnp#EQ-01 with Ai:2024cnp#EQ-02."
+    notes: "Compare Ai:2024cnp#EQ-01 with Ai:2024cnp#EQ-02.
+      In the Gaussian cell model a bounded observable supported at 0 and ±1 has full-ratio real part tending to positive infinity at angle π, while its ratio tends to zero at each fixed symmetric cutoff K ≥ 1. The central-cell indicator has full-ratio real part tending to positive infinity at every angle outside 2πℤ. These results concern the one-dimensional model. The continuum sector-rearrangement claim remains extracted."
   - id: "Ai:2024cnp#CLAIM-23"
     kind: claim
     title: Origin of the sector decomposition
