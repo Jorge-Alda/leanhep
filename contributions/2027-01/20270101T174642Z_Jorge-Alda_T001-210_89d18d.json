@@ -1,0 +1,34 @@
+{
+  "id": "20270101T174642Z_Jorge-Alda_T001-210_89d18d",
+  "task_id": "T001-210",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "literature",
+  "status": "complete",
+  "summary": "Extracted 30 items (ASSUMP-01..06, LIMIT-01..02, DEF-01, EQ-01..12, CLAIM-01..09) from Kobakhidze:2026ymc (arXiv:2604.02698v1, strongCP.tex L138-380), separating smoothness and compactness assumptions, and covering the finite-volume action with boundary edge modes and gauge transformations, boundary equations of motion, topological charge with exterior Chern-Simons term and integrality argument, printed BPST ball charge and its stated regimes, regular/singular boundary matching, boundary Wess-Zumino-Witten theta amplitude, the R -> infty edge-mode freezing limit, and the fermion section, cross-referenced against Ai et al. registry items and existing Lean models.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Kobakhidze_2026ymc/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 0,
+    "literature_items_extracted": 116,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1213,
+  "created_at": "2027-01-01T17:46:42Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "014c4c179a70d1f123f6278f6ecfcf2af9e6f2b8a0fdb15a7178740804df0289",
+    "report_sha256": "77dbb27fb59993846f840e991e0988c2d636352ddc975277483a30dd9322f2d5",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 2,
+    "attested_at": "2027-01-01T17:45:54Z"
+  }
+}
