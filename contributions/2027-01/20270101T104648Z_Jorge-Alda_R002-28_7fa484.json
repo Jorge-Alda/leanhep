@@ -1,0 +1,36 @@
+{
+  "id": "20270101T104648Z_Jorge-Alda_R002-28_7fa484",
+  "task_id": "R002-28",
+  "reviewed_task_id": "T002-28",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-28] T002-28 is sound and faithfully scoped. For every finite regulator with nonnegative gauge rate, positive real partition function, and positive volume V, exists_excised_charge_pos_curvature constructs a nonempty closed excision Dᶜ leaving a disconnected open complement D carrying a continuous {0, 1}-valued integer charge q attaining both 0 and 1 whose discontinuous bounded measurable zero extension Q yields real curvature p (1 − p) / V > 0 at zero real tilt with p = sectorMass R {U | Q U = 1} ∈ (0, 1). The audit witness R002_28 instantiates this at side 2, coupling β = 1, seam 0, six pairwise distinct positive bare masses 1..6, and V = 2 (verifying real zero-tilt curvature in (0, 1/8]), and verifies for this witness regulator (where R.Z ≠ 0) and V = 2 that the empty and full sectors have sectorMass 0 and 1 with zero curvature at zero tilt under indicator_curvature.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-28.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_28.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1200,
+  "created_at": "2027-01-01T10:46:48Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "6101aa5b2d678cbb767da760a700ff3ec089f1f3716be0b53833d789f9be3d34",
+    "report_sha256": "655b668506a8af4463397c54a4b9f698bef4cd34bedd5f7a5e35e2a6f6f189ef",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T10:44:40Z"
+  }
+}

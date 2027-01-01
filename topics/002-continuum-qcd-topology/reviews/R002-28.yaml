@@ -1,0 +1,28 @@
+review_task_id: R002-28
+reviewed_task_id: T002-28
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "On an arbitrary type X, Thm_1-Thm_5 establish elementary indicator facts: for disjoint open sets A, B in X, the {0,1}-valued indicator Fn_1 A B : (A union B) -> Z of A is continuous, attains both 0 and 1 when A and B are nonempty (making A union B not preconnected), and agrees on A union B with the real indicator Fn_2 A : X -> R, which vanishes outside A union B. On a fixed compact Hausdorff preconnected measurable space Grid n with an atomless open-positive measure prior su n and a structure R : Regulator n F carrying a continuous weight R.gaugeRate : Grid n -> R whose integral equals a real R.Z : C, Thm_6 shows every measurable indicator satisfies bounded measurability (UpstreamFn_5), and Thm_9 shows via UpstreamThm_1 that Fn_2 A is discontinuous for every proper nonempty A in Grid n. Assuming the unproved upstream second-derivative formula UpstreamThm_2, Thm_7 proves that for any fixed R with R.Z != 0, any measurable A in Grid n, and any free scalar V > 0, iteratedDeriv 2 (UpstreamFn_10 R (1_A) V) 0 equals (p * (1 - p) / V : C), where p = (integral over A of R.gaugeRate) / R.Z.re (without assuming R.gaugeRate >= 0, so the result can be negative or zero). Assuming additionally forall U, 0 <= R.gaugeRate U and 0 < R.Z.re, Thm_8 constructs nonempty disjoint open subsets A, B in {R.gaugeRate > 0} with 0 < integral_A R.gaugeRate < R.Z.re. Combining these results, Thm_10 is a purely existential one-way theorem asserting that for each fixed n, F, R (with 0 <= R.gaugeRate and 0 < R.Z.re), and arbitrary V > 0, there exist a disconnected proper open set D in Grid n, a continuous {0,1}-valued map q : D -> Z attaining 0 and 1, and a discontinuous bounded measurable {0,1}-valued extension Q : Grid n -> R vanishing on D^c whose weight fraction p = Fn_3 R {Q = 1} lies strictly in (0, 1) and satisfies iteratedDeriv 2 (UpstreamFn_10 R Q V) 0 = (p * (1 - p) / V : C) with strictly positive real part. No theorem establishes an iff equivalence, uniqueness/canonicality of (D, q, Q), any measure/density condition on D^c, any link between V and (n, R), or any limit or uniform lower bound as V -> infinity or across n."
+stage1_sha256: 7d292d0a87cacff6825915b16ef06bf724af4dcf13840828e615709c4a5d2341
+stage1_locked_at: "2027-01-01T10:26:32Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T10:26:33Z"
+edge_cases_tested: "Tested zero-denominator guards (hZ : R.Z ≠ 0 and hV : 0 < V in indicator_curvature; hZpos : 0 < R.Z.re and hV : 0 < V in exists_excised_charge_pos_curvature), boundary sectors at distinctPositiveRegulator (R.Z ≠ 0) and V = 2: A = ∅ (sectorMass = 0, zero-tilt curvature = 0) and A = Set.univ (sectorMass = 1, zero-tilt curvature = 0), sign-changing gauge rates where indicator_curvature makes no positivity claim, non-vacuity at side 2 with β = 1, seam 0, six pairwise distinct positive masses 1..6, and V = 2 giving real zero-tilt curvature in (0, 1/8], and Stage-1 vs Stage-2 prose alignment."
+summary: "T002-28 is sound and faithfully scoped. For every finite regulator with nonnegative gauge rate, positive real partition function, and positive volume V, exists_excised_charge_pos_curvature constructs a nonempty closed excision Dᶜ leaving a disconnected open complement D carrying a continuous {0, 1}-valued integer charge q attaining both 0 and 1 whose discontinuous bounded measurable zero extension Q yields real curvature p (1 − p) / V > 0 at zero real tilt with p = sectorMass R {U | Q U = 1} ∈ (0, 1). The audit witness R002_28 instantiates this at side 2, coupling β = 1, seam 0, six pairwise distinct positive bare masses 1..6, and V = 2 (verifying real zero-tilt curvature in (0, 1/8]), and verifies for this witness regulator (where R.Z ≠ 0) and V = 2 that the empty and full sectors have sectorMass 0 and 1 with zero curvature at zero tilt under indicator_curvature."
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_28.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_28.distinctPositiveRegulator_masses_pos
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_28.distinctPositiveRegulator_masses_nonneg
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_28.excised_charge_concrete_witness
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_28.indicator_curvature_boundary_cases
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2027-01-01T10:46:48Z"
