@@ -1,0 +1,33 @@
+review_task_id: R002-27
+reviewed_task_id: T002-27
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: "The quantity is defined as an oriented one-dimensional radial integral with density c*r^(-d-1)*L(r)^(-gamma), L(r)=log(1/(mu*r)), and a factor S(d)=2π in dimension two, 2π² in four and zero otherwise. It is zero at c=0 and outside those dimensions. On a positive interval below 1/mu the log is positive. Reaching or crossing 1/mu places a zero of the log in the interval, without implying nonintegrability. At gamma=0 and positive endpoints either orientation gives πc(eps^-2−Lambda^-2) or π²c(eps^-4−Lambda^-4)/2. Substitution t=L(r) puts L(Lambda) first, L(eps) last, and contributes mu^d. Integration by parts on 0<a≤b gives d times the integral of exp(dt)t^-gamma as the endpoint difference plus gamma times the exponent-shifted integral. For fixed real d,a>0 and fixed gamma the ratio to exp(db)b^-gamma/d tends to one as b tends to infinity. With all c,gamma,mu,Lambda fixed, mu,Lambda>0 and mu*Lambda<1, eps^d L(eps)^gamma times the radial integral tends to S(d)c/d as eps→0+ for positive natural d. For d=2,4 and nonzero c this gives signed divergence of order eps^-d L(eps)^-gamma. At gamma=2 the constants are πc and π²c/2. With d=2,gamma=1, c,K>0 and any fixed real c0, the integral eventually strictly exceeds c0/(K²L(eps)²eps²). No vector-space-to-radial integration identity, uniformity in varying endpoints, finite-cutoff equality to an asymptote, or divergence at the log zero is asserted. For c=mu=1, gamma=0, eps=1/4 and Lambda=1/2 the exact values are 12π and 120π²."
+stage1_sha256: e17d27fb8d60fd8feb1330c3e0df604b6d35fc29fe0863b97c3a19e2a92b12fd
+stage1_locked_at: "2027-01-01T10:23:51Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T10:23:51Z"
+edge_cases_tested: "For unit amplitude and scale, gamma=0 and radii 1/4 and 1/2 give 12 pi in dimension two and 120 pi squared in dimension four. In dimension two with the outer radius twice the positive inner radius, the unit-amplitude power-law integral multiplied by the inner radius squared is 3 pi/4, illustrating the fixed-outer-radius hypothesis. At mu=1 the interval [2,3] excludes the log zero despite meeting the upper-endpoint test. The interval [1/2,2] includes it and gives a finite integral of 15 pi/4 for d=2, c=1 and gamma=0. At gamma=-1 the log factor vanishes at this point. The gamma=1 bound holds eventually with unit positive amplitude, K=mu=c0=1 and fixed outer radius 1/2."
+summary: The radial power-law formulas and fixed-parameter limits pass the independent checks. The public gamma=1 comparison omits the positive amplitude hypothesis. At c=0, with K=mu=c0=1 and outer radius 1/2, the integral is zero and the claimed eventual strict inequality fails. The theorem assumes c, K, mu and the outer radius are positive and mu times the outer radius is less than one. The logarithm has a zero in the integration interval when it contains 1/mu. At gamma=0 the integrand can be continuous there.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_27.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_27.powerlaw_values
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_27.moving_outer_radius
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_27.zero_amplitude_fails_comparison
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_27.unit_amplitude_satisfies_comparison
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_27.interior_log_zero
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_27.zero_exponent_integrand_continuous
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_27.zero_exponent_crossing_integral
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_27.upper_condition_outside_annulus
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_27.negative_one_exponent_zero_factor
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-helium
+created_at: "2027-01-01T10:29:13Z"

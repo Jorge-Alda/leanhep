@@ -1,0 +1,36 @@
+{
+  "id": "20270101T102913Z_arossia94_R002-27_d39687",
+  "task_id": "R002-27",
+  "reviewed_task_id": "T002-27",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T002-27] The radial power-law formulas and fixed-parameter limits pass the independent checks. The public gamma=1 comparison omits the positive amplitude hypothesis. At c=0, with K=mu=c0=1 and outer radius 1/2, the integral is zero and the claimed eventual strict inequality fails. The theorem assumes c, K, mu and the outer radius are positive and mu times the outer radius is less than one. The logarithm has a zero in the integration interval when it contains 1/mu. At gamma=0 the integrand can be continuous there.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-27.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_27.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 9,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1206,
+  "created_at": "2027-01-01T10:29:13Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "f51f142263830176f576376ef7b861e15a80408e567bb1410cf79c79db63c854",
+    "report_sha256": "8ba5675deeb6e65280503181790388910fcf6f2243d476484da25281f38505df",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T10:29:05Z"
+  }
+}
