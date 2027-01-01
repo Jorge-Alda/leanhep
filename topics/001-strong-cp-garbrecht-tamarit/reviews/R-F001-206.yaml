@@ -1,0 +1,32 @@
+review_task_id: R-F001-206
+reviewed_task_id: F001-206
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Let D be a real n-by-m matrix, V its range, Z the zero-sum subspace, J the all-ones matrix divided by n and P the projector onto V. For every positive e, each column of (H(e)-bI)/c-J belongs to V if H(e)=bI+c(DB_eDᵀ+J), c≠0. Entrywise convergence to (b+c)I as e tends to zero from above forces the columns of I-J into the closed space V. With V contained in Z this implies V=Z, without any convergence requirement on B_e. For n>0, b>0 and V contained in Z, the two spectral kernels have eigenvalues b±g²μ/(μ+e), μ from DDᵀ. With respective corrections ±g²J their limits are bI±g²(P+J). Each sign separately attains (b±g²)I exactly when g=0 or V=Z. Nonzero g detects every missing zero-sum direction; at g=0 both limits are automatic. For n=3 and D=(1,-1,0)ᵀ the zero-sum vector (1,1,-2) is missing. For n=1 the image inclusion forces D=0 and Z=0. These statements concern fixed finite matrices and right-hand limits.
+
+  The preceding types distinguish the real quadratic weight and the weight with imaginary bilinear term. Integration in the second variable at fixed first variable requires e>0 and yields a common positive Gaussian factor and opposite kernel shifts. Joint real normalization and moment formulas require positivity of the real form (for n≥2, V=Z, b>0, equivalently g²<b(1+e/μmax) at e>0); b,e>0 suffice for the imaginary model for every real g. The spectral qq coefficients are bμ/((b∓g²)μ+be); mixed factors are −g/b and −ig/b and uu includes δ/b with respective corrections ±g²qq/b². At g²=b the real coefficient is μ/e; above threshold a critical regulator has a null direction and smaller nonnegative regulators admit a negative direction. Under V=Z, taking e down to zero first gives the nonempty-window answer κ(1−w/n) with κ=b/(b−g²) in the subcritical real case or b/(b+g²) in the imaginary case. Proper nonempty windows diverge at real critical coupling; whole windows vanish under the image inclusion. Division by an empty cardinality or by a zero normalizer is totalized and does not justify probabilistic normalization. A path admits the stated subcritical real result at e=0; a cycle has a constant flat direction and a regulated qq limit. At path sizes n=(k+1)²+1,w=k+1 the fixed-e limit is zero while regulator-first then k→∞ gives κ. The scalar Gaussian identities with the image inclusion alone give a shift expansion, scalar integrals, formal projector identities and a separate scalar variance κ/n. They do not by themselves identify a deficient-range spectral limit with a scalar matrix or compute a new joint three-variable integral.
+stage1_sha256: b076f16ef05c30947e12b6b96fedc48e3c828c18d03b49329cb108d60efd2433
+stage1_locked_at: "2027-01-01T09:06:32Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T09:06:33Z"
+edge_cases_tested: "At b=1 and g=2 on the two-site chain, the real action at η=(−2,2), L=1 is ε/2−3. On two disconnected edges the zero-sum vector (1,1,−1,−1) is outside the image. At critical coupling b=g=1 on the three-site chain, the real charge correlator at (0,2) is zero and at (0,1) it is −1/ε for every ε>0. All Hessian limits in the criterion are entrywise at fixed finite size as ε tends to zero from above."
+summary: Fix a nonempty finite lattice with positive bare mass squared b and a divergence matrix D with zero column sums. The flux-corrected real and imaginary Hessians have predicted scalar limits (b−g²)I and (b+g²)I, respectively. Each prediction holds exactly when g=0 or D spans the zero-sum subspace. At b=1 and g=2 the two-site chain reaches −3I and 5I even though the real action takes negative values for positive regulators below six. On two disconnected edges each prediction holds only at zero coupling. CLAIM-131 remains partially proved.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R_F001_206.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_206.twoSite_supercritical
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_206.twoEdges_limits
+  - LeanHEP.Topics.StrongCP.Audits.R_F001_206.threeSite_critical_entries
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gemini-4-neon
+  - gpt-6-3-astra
+created_at: "2027-01-01T09:15:29Z"
