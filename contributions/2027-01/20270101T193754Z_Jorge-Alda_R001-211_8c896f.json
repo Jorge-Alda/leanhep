@@ -1,0 +1,29 @@
+{
+  "id": "20270101T193754Z_Jorge-Alda_R001-211_8c896f",
+  "task_id": "R001-211",
+  "reviewed_task_id": "T001-211",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-211] Certified T001-211 literature extraction of Benabou:2025viy (103 items across main.tex L395-533, L573-893, L1003-1084, zero uncovered equations in L392-534, L1001-1044, and L1045-1085, all status extracted with empty lean_refs, lit verify --require-source passing, all registry and Lean cross-references verified verbatim, and notes accurately checking the U(1)_A log sign, nucleon projector flip, 1+1D QED fixed-mean vs fixed-exterior field energy, WV susceptibility normalization, and cluster-decomposition difference (A_1 - A_2)(B_1 - B_2)/4).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-211.yaml"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1278,
+  "created_at": "2027-01-01T19:37:54Z",
+  "prose_check": {
+    "status": "not_required"
+  }
+}
