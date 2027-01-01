@@ -1,0 +1,29 @@
+{
+  "id": "20270101T031525Z_arossia94_R-F-F002-25_f92941",
+  "task_id": "R-F-F002-25",
+  "reviewed_task_id": "F-F002-25",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F-F002-25] In EQ-09 and EQ-14 the positive profile F₀ is minus the separated two-point function. The annulus bounds in two and four dimensions constrain the contact moment m = ⟨q(0)²⟩. For d = 2, C = 1 and β = |ln a|, the trial moment m = β⁻³ satisfies the perturbative upper estimate but is too small for either annulus bound at sufficiently small a. DEF-03 correctly restricts the staggered sign relation to Gibbs measures related by the spin transformation.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R-F-F002-25.yaml"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1181,
+  "created_at": "2027-01-01T03:15:25Z",
+  "prose_check": {
+    "status": "not_required"
+  }
+}

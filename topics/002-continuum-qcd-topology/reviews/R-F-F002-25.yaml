@@ -1,0 +1,26 @@
+review_task_id: R-F-F002-25
+reviewed_task_id: F-F002-25
+reviewed_track: literature
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "Write D=⟨q(0)²⟩ and B=−Σ_{x≠0}⟨q(0)q(x/a)⟩. The two-dimensional definition gives Fₐ(0)=−a⁻⁴D, B=a⁴Σoff Fₐ, and χₐ=a⁻²(D−B). Off-site positivity and nonnegative susceptibility, restricted to discretisations admitting both and to the positive-measure regime, give 0≤B≤D. The printed unweighted B=a²Σoff Fₐ in the contact inequality disagrees with that definition at nonunit spacing and nonzero B. The subsequent weighted identity uses a⁻²D. The contact is kept, and a pointwise off-site limit gives no limit of χₐ. The expectation of strict positivity allows the identically zero exception. The finite b<bcrit regime sets a=ℓ₀/ξ. The four-triangle symmetrisation fixes a reflection convention. For fixed d>0, 0<a≤a₀ and ad≤|x|≤ℓ₀, the relative error hypothesis at F₀≠0 bounds a positive Fₐ between F₀/2 and 3F₀/2. Pointwise convergence alone allows a moving bump at |x|≈√a. With the cell-integral comparison the finite-annulus bound is 2a⁻²D in two dimensions and 2a⁻⁴D in four. The exterior bound with coefficient one is heuristic. D≤c/b² is conditional. A positive pure-power K/r⁴ in two dimensions gives a² times the annular integral tending to πK/d². In four dimensions K/r⁸ gives π²K/(2d⁴) after multiplication by a⁴. A short-distance inverse log squared softens each expression. A dimensional big-O alone gives no such positive lower bound or exhaustive dichotomy. In four dimensions χₐ=a⁻⁴D−a⁴Σoff Fₐ. Empirical off-site sign beyond two lattice units does not cover shorter distances. The typeset continuum prefactor reads (g²/32)π². Scaling and model-specific statements about complete or incomplete cancellation supply additional physical input. The packet supplies literature expressions and hypotheses only."
+stage1_sha256: 038608e5e55acdea5d16843c771d4fd5bba427e0c3b2629b4da77f8ad0339e3b
+stage1_locked_at: "2027-01-01T03:04:12Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T03:04:17Z"
+edge_cases_tested: For the exact profiles take μ = 1, ℓ₀ = 1/2, d = 2, C = 1, a = exp(−n), and β = n. In dimensions D = 2 and 4, integration with r = exp(−u) gives n²aᴰI_D → π/4 and π²/32, respectively. Both limits lie strictly between 0 and 2. Thus the trial contact m = n⁻³ obeys m ≤ 1/n² while 2m < aᴰI_D < 2/n² eventually. Taking ℓ₀ = 1 instead places the double pole at the outer endpoint. On the bipartite lattice the central spin gains the site parity and each centered difference gains its negative. For measures related by this change of variables, F at (1,0) changes sign and F at (1,1) keeps its sign. All 47 records retain extracted status, source ranges, snippet hashes and extraction credits.
+summary: "In EQ-09 and EQ-14 the positive profile F₀ is minus the separated two-point function. The annulus bounds in two and four dimensions constrain the contact moment m = ⟨q(0)²⟩. For d = 2, C = 1 and β = |ln a|, the trial moment m = β⁻³ satisfies the perturbative upper estimate but is too small for either annulus bound at sufficiently small a. DEF-03 correctly restricts the staggered sign relation to Gibbs measures related by the spin transformation."
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gemini-4-neon
+  - gpt-6-3-astra
+created_at: "2027-01-01T03:15:25Z"
