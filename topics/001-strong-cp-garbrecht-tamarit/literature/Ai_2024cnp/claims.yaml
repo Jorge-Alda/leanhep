@@ -6990,14 +6990,17 @@ items:
       - "Ai:2024cnp#ASSUMP-36"
     validity_limits:
       - "Ai:2024cnp#LIMIT-25"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_218.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_218.fixedAngle_spectral_sum
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:22:34Z"
-    notes: "See Ai:2024cnp#EQ-47."
+    notes: "See Ai:2024cnp#EQ-47.
+      T001-218 gives the finite Hermitian matrix identity for a trace with an insertion. Convergence of the infinite spectral series in the source remains open here."
   - id: "Ai:2024cnp#CLAIM-75"
     kind: claim
     title: Projection with a gap and fixed data
@@ -7015,14 +7018,17 @@ items:
       - "Ai:2024cnp#ASSUMP-37"
     validity_limits:
       - "Ai:2024cnp#LIMIT-25"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_218.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_218.fixedAngle_signed_periphery
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:22:36Z"
-    notes: "The convergence premise is Ai:2024cnp#CLAIM-74."
+    notes: "The convergence premise is Ai:2024cnp#CLAIM-74.
+      For a finite Hermitian matrix and a positive spectral-radius bound ρ, T001-218 divides the trace amplitude by ρ^N. The absolute error after retaining the weights at ±ρ is geometric. The negative eigenvalue, if present at −ρ, contributes a parity factor."
   - id: "Ai:2024cnp#CLAIM-76"
     kind: claim
     title: Possible loss of uniform convergence
@@ -7074,14 +7080,23 @@ items:
       - "Ai:2024cnp#ASSUMP-38"
     validity_limits:
       - "Ai:2024cnp#LIMIT-26"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_218.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_218.fixedWinding_asymptotic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_218.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_218.normalized_winding_ratio_rate
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_218.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_218.walk_normalized_current
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_218.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_218.walk_normalized_constant
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:22:38Z"
-    notes: "See Ai:2024cnp#CLAIM-76 and the fixed-data comparison in Ai:2024cnp#CLAIM-75."
+    notes: "See Ai:2024cnp#CLAIM-76 and the fixed-data comparison in Ai:2024cnp#CLAIM-75.
+      For integrable finite Hermitian trace amplitudes at fixed winding, T001-218 derives the Gaussian prefactor and scaled inverse-time error. On a central arc the normalized band is even and C⁴ with a unique nondegenerate maximum in modulus at zero and a C² overlap. The sum of absolute weights is uniformly bounded. Every omitted eigenvalue, including the entire exterior spectrum, has a common modulus bound strictly below the positive band maximum. Inverse-time estimates for numerator and denominator with a common scaling give an inverse-time ratio bound when the leading denominator is nonzero. At winding one the example gives exactly the inverse time for the signed step and gives the constant itself for a constant insertion."
   - id: "Ai:2024cnp#CLAIM-78"
     kind: claim
     title: Status of the spectral gap
@@ -7104,6 +7119,8 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:22:39Z"
+    notes: >-
+      T001-218 distinguishes an algebraic factor from loss of a spectral gap. Its results concern finite transfer symbols and leave the continuum gap question open.
   - id: "Ai:2024cnp#CLAIM-79"
     kind: claim
     title: Infrared correlations and propagation
