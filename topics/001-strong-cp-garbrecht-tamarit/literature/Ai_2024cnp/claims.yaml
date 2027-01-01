@@ -10936,13 +10936,20 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupledActionReal_posDef_one
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.effMat_mode_shifts_and_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_223.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_223.momentum_two_point
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_223.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_223.uniform_massless
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_223.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_223.NearestNeighbour.kinetic_pole
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:13Z"
     notes: "Compare Ai:2024cnp#CLAIM-79.
-      T001-206 analyzes the coupled N-site zero-flux model (im D = 1^perp, m0sq > 0): for N >= 1 and eps > 0, effMat_mode_shifts_and_tendsto proves that effMatReal/effMatImag leave span{1} unshifted at m0sq while shifting 1^perp eigenmodes (lambda_k > 0) to m0sq -/+ g^2 lambda_k / (lambda_k + eps) (converging entrywise to m0sq P_0 + (m0sq -/+ g^2) P as eps -> 0+); coupledActionReal_posDef_iff classifies strict positive definiteness of coupledActionReal for N >= 2, eps > 0 as g^2 < m0sq (1 + eps / lamMax), with a nonzero eps = 0 zero-action mode at g^2 = m0sq and supercritical threshold epsC = lamMax (g^2 - m0sq) / m0sq > 0 (nonzero null vector at epsC, negative-action direction for 0 <= eps < epsC) when g^2 > m0sq; coupledActionReal_posDef_one covers the degenerate N = 1 case (m0sq > 0, eps > 0) where D = 0 and strict positive definiteness holds for all g : R. Continuum 4D three-form path integrals remain separate."
+      T001-206 analyzes the coupled N-site zero-flux model (im D = 1^perp, m0sq > 0): for N >= 1 and eps > 0, effMat_mode_shifts_and_tendsto proves that effMatReal/effMatImag leave span{1} unshifted at m0sq while shifting 1^perp eigenmodes (lambda_k > 0) to m0sq -/+ g^2 lambda_k / (lambda_k + eps) (converging entrywise to m0sq P_0 + (m0sq -/+ g^2) P as eps -> 0+); coupledActionReal_posDef_iff classifies strict positive definiteness of coupledActionReal for N >= 2, eps > 0 as g^2 < m0sq (1 + eps / lamMax), with a nonzero eps = 0 zero-action mode at g^2 = m0sq and supercritical threshold epsC = lamMax (g^2 - m0sq) / m0sq > 0 (nonzero null vector at epsC, negative-action direction for 0 <= eps < epsC) when g^2 > m0sq; coupledActionReal_posDef_one covers the degenerate N = 1 case (m0sq > 0, eps > 0) where D = 0 and strict positive definiteness holds for all g : R. Continuum 4D three-form path integrals remain separate.
+      T001-223 compares the unrestricted and zero-total-flux kinetic Gaussian. On a Laplacian mode of eigenvalue ell, the unrestricted scalar covariance is 1/(ell+m²+g²) for positive shifted precision, using the flux-first integral. For m ≠ 0 removing the uniform flux leaves the other modes unchanged and replaces the uniform scalar covariance by 1/m². On nearest-neighbour periodic cubes of unit spacing this adds g²/[V m²(m²+g²)] at every pair of sites. At fixed axial separation both ensembles have the same thermodynamic limit. Along a coordinate axis its inverse correlation length is 2 asinh(sqrt(m²+g²)/2). At m = 0 the constrained uniform scalar is flat. For g ≠ 0 the unrestricted flux-first integral still has positive shifted precision. These are statements about the lattice scalar."
   - id: "Ai:2024cnp#EQ-89"
     kind: equation
     title: Variation with the surface term retained
@@ -11629,6 +11636,14 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupled_fullVolume_susc_eq_zero
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupled_susc_tendsto_and_screening
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_223.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_223.Modes.position_propagators
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_223.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_223.Modes.window_susceptibility
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_223.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_223.Modes.local_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_223.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_223.Modes.unrestricted_local_limit
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -11638,7 +11653,8 @@ items:
       T001-206 compares q = D L with q = theta 1 + D L for N >= 1 and m0sq > 0. With zero column sums, coupled_freeFlux_vs_zeroFlux separates theta from D L in the real action. The scalar integrals at fixed eta add -g^2 P_0 (real) or +g^2 P_0 (imaginary) to the Hessian. For im D = 1^perp, effMat_mode_shifts_and_tendsto supplies the complementary shift as eps -> 0+, giving (m0sq - g^2) I_N or (m0sq + g^2) I_N respectively.
       F001-206 proves the converse for each sign in coupled_freeFlux_limits_iff. With zero column sums and g != 0, either predicted Hessian limit forces im D = 1^perp. At g = 0 both limits reduce to m0sq I_N regardless of the image.
       Zero column sums alone allow missing modes. For the column (1,-1,0) at m0sq = 2 and g = 1, the flux-corrected third diagonal is 5/3 or 7/3 for every eps > 0. The real zero-flux susceptibility on the isolated site vanishes even though coupledSuscLim 2 3 1 = 4/3.
-      For kappa = m0sq / (m0sq -/+ g^2), with g^2 < m0sq in the real case, the stated scalar Gaussian has variance kappa/N. For every M_W, adding M_W times this variance to coupledSuscLim kappa N M_W gives kappa. Identifying the latter function with the zero-flux limit for all nonempty windows uses im D = 1^perp in coupled_susc_tendsto_and_screening. This finite lattice calculation leaves the continuum pole question open."
+      For kappa = m0sq / (m0sq -/+ g^2), with g^2 < m0sq in the real case, the stated scalar Gaussian has variance kappa/N. For every M_W, adding M_W times this variance to coupledSuscLim kappa N M_W gives kappa. Identifying the latter function with the zero-flux limit for all nonempty windows uses im D = 1^perp in coupled_susc_tendsto_and_screening. This finite lattice calculation leaves the continuum pole question open.
+      T001-223 adds a kinetic term in the finite periodic Gaussian. For m ≠ 0 the zero-flux constraint subtracts [m²/(m²+g²)] |W|/V from the unrestricted flux susceptibility of any nonempty window W, with both insertions summed and divided by |W|. For the entire box the constrained susceptibility is zero and the unrestricted value is m²/(m²+g²). This same unrestricted value is obtained by both local limits for nonempty windows when the indicator Dirichlet energy per window site and the occupied fraction tend to zero. A fixed finite window retains its unrestricted window response when V grows. The comparison concerns this lattice flux, and does not determine the continuum current pole."
   - id: "Ai:2024cnp#EQ-98"
     kind: equation
     title: Fourier integral over a finite subvolume
