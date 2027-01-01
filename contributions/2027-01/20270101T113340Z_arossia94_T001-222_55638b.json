@@ -1,0 +1,34 @@
+{
+  "id": "20270101T113340Z_arossia94_T001-222_55638b",
+  "task_id": "T001-222",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For positive quark masses and shared f > 0, the matrix exponential gives the cubic singlet–pion coefficients on the linearly aligned branch. This branch minimizes the quadratic mass potential for B₀ > 0. At shared nonzero B₀ and equal nonzero total angle the three-to-two ratio is √(2/3)(1/m_u + 1/m_d)/(1/m_u + 1/m_d + 1/m_s), strictly below √(2/3) for finite m_s and approaching it as m_s grows with m_u and m_d fixed. At zero angle both coefficients vanish and the same ratio applies to their slopes for B₀ ≠ 0.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_222.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 18,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1225,
+  "created_at": "2027-01-01T11:33:40Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "359ba5aef393470f037aa803896fa9acab6b4108adccfc8592f726ce83c626ab",
+    "report_sha256": "8be548c3ebbd5a0a1e4eabb58e4b9490ae9fd6bc47764e83ea97160fe0a783e2",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T11:32:36Z"
+  }
+}
