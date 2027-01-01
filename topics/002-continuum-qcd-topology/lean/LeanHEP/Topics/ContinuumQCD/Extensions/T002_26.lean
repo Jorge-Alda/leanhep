@@ -51,11 +51,11 @@ def cell (a : ℝ) (z : Site2D) : Set Plane :=
   Ico ((z.1 : ℝ) * a - a / 2) ((z.1 : ℝ) * a + a / 2) ×ˢ
   Ico ((z.2 : ℝ) * a - a / 2) ((z.2 : ℝ) * a + a / 2)
 
-/-- Lattice index assigning each continuum point to its unique half-open cell. -/
+/-- For positive spacing, the index assigns each continuum point to its unique half-open cell. -/
 def cellIndex (a : ℝ) (y : Plane) : Site2D :=
   (⌊y.1 / a + 1 / 2⌋, ⌊y.2 / a + 1 / 2⌋)
 
-/-- Piecewise-constant cell extension of a discrete lattice function `F`. -/
+/-- For positive spacing, this extends the discrete function `F` by a constant on each cell. -/
 def cellExt (a : ℝ) (F : Site2D → ℝ) : Plane → ℝ :=
   fun y => F (cellIndex a y)
 
@@ -123,8 +123,8 @@ theorem iUnion_cell {a : ℝ} (ha : 0 < a) :
   simp only [mem_iUnion, mem_univ, iff_true]
   exact ⟨cellIndex a y, (mem_cell_iff_cellIndex ha (cellIndex a y) y).mpr rfl⟩
 
-/-- When `ε > a √2 / 2`, the origin cell `cell a (0, 0)` is completely disjoint
-from the annulus `ε ≤ |y| ≤ Λ`. -/
+/-- For positive spacing `a` and inner radius `ε > a √2 / 2`, the closed annulus
+`ε ≤ |y| ≤ Λ` is disjoint from the origin cell. -/
 theorem origin_cell_disjoint_annulus {a ε Λ : ℝ} (ha : 0 < a)
     (hsep : a * (Real.sqrt 2 / 2) < ε) :
     Disjoint (annulus ε Λ) (cell a (0, 0)) := by
@@ -251,10 +251,9 @@ theorem contact_term_strictly_positive (L : LatticeCorrelator2D)
   have hprod_pos : 0 < L.a⁻¹ ^ 2 * L.q2 := lt_of_lt_of_le hsep_pos hbound
   exact pos_of_mul_pos_right hprod_pos (sq_nonneg _)
 
-/-- Clipped-cell upper bound (`Aguado:2005kp#EQ-07` upper side):
-when the origin cell is disjoint from the annulus `A = {ε ≤ |y| ≤ Λ}`, the
-Lebesgue integral of the piecewise-constant cell extension `cellExt a F` over
-`A` is bounded above by the full separated lattice sum `∑_{z ≠ 0} a² F(z)`. -/
+/-- Clipped-cell upper bound for `Aguado:2005kp#EQ-07`. If `a √2 / 2 < ε` then the
+annulus misses the origin cell and the integral of the nonnegative cell extension over
+the clipped cells is at most the full separated sum. -/
 theorem lintegral_cellExt_le_separatedSum (L : LatticeCorrelator2D) {ε Λ : ℝ}
     (hsep : L.a * (Real.sqrt 2 / 2) < ε) :
     ∫⁻ y in annulus ε Λ, ENNReal.ofReal (cellExt L.a L.F y) ≤
@@ -306,9 +305,10 @@ theorem lintegral_cellExt_le_separatedSum (L : LatticeCorrelator2D) {ε Λ : ℝ
             exact ENNReal.ofReal_tsum_of_nonneg
               (fun z => mul_nonneg (sq_nonneg _) (L.hRP z.1 z.2)) L.hSummable
 
-/-- `Aguado:2005kp#EQ-07` & `#EQ-08`: conditional 2D continuum annulus bound
-with factor 2 under uniform relative approximation `|cellExt a F - F₀| ≤ F₀ / 2`
-a.e. on the annulus `ε ≤ |y| ≤ Λ` (avoiding `0 / 0` division hazards). -/
+/-- Factor-two bounds for `Aguado:2005kp#EQ-07` and `#EQ-08` at fixed positive spacing
+`a` with `a √2 / 2 < ε`. Assume that `F₀` is integrable on the annulus and that both
+`0 ≤ F₀` and `|cellExt a F - F₀| ≤ F₀ / 2` hold almost everywhere there. Wherever
+the latter inequality holds and `F₀ = 0`, the cell extension vanishes. -/
 theorem annulus_bound_factor_two (L : LatticeCorrelator2D) {ε Λ : ℝ}
     (hsep : L.a * (Real.sqrt 2 / 2) < ε)
     {F₀ : Plane → ℝ}
@@ -349,8 +349,9 @@ theorem annulus_bound_factor_two (L : LatticeCorrelator2D) {ε Λ : ℝ}
   have hbound : L.separatedSum ≤ L.a⁻¹ ^ 2 * L.q2 := (chiT_decomp_and_bounds L).2.2.2
   linarith
 
-/-- Combining `annulus_bound_factor_two` with a perturbative contact bound
-`<q(0)²> ≤ c / β²` (`Aguado:2005kp#ASSUMP-07`) yields `∫_A F₀ ≤ 2c / (β² a²)`. -/
+/-- Under the hypotheses of `annulus_bound_factor_two`, also assume `0 < β` and the
+contact bound `<q(0)²> ≤ c / β²` from `Aguado:2005kp#ASSUMP-07`. Then
+`∫_A F₀ ≤ 2c / (β² a²)`. -/
 theorem annulus_bound_with_perturbative_contact (L : LatticeCorrelator2D) {ε Λ c β : ℝ}
     (hsep : L.a * (Real.sqrt 2 / 2) < ε)
     (hβ : 0 < β)
@@ -416,6 +417,7 @@ def chiT_decomp_provenance : ProvenanceRecord where
     file := "main.tex"
     lineStart := 213
     lineEnd := 219
+    latexLabel := some "canc"
   }
   assumptions := ["Aguado:2005kp#ASSUMP-06"]
   validityLimits := ["Aguado:2005kp#LIMIT-02", "Aguado:2005kp#LIMIT-03"]
@@ -435,6 +437,7 @@ def unscaled_eq03_provenance : ProvenanceRecord where
     file := "main.tex"
     lineStart := 207
     lineEnd := 212
+    latexLabel := some "ineq"
   }
   assumptions := ["Aguado:2005kp#ASSUMP-06"]
   validityLimits := ["Aguado:2005kp#LIMIT-02", "Aguado:2005kp#LIMIT-03"]
@@ -454,6 +457,7 @@ def annulus_bound_provenance : ProvenanceRecord where
     file := "main.tex"
     lineStart := 295
     lineEnd := 300
+    latexLabel := some "replace"
   }
   assumptions := ["Aguado:2005kp#ASSUMP-05", "Aguado:2005kp#ASSUMP-06", "Aguado:2005kp#ASSUMP-08"]
   validityLimits := ["Aguado:2005kp#LIMIT-02", "Aguado:2005kp#LIMIT-03", "Aguado:2005kp#LIMIT-05"]
