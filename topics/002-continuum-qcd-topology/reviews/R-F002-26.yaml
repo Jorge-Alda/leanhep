@@ -1,0 +1,32 @@
+review_task_id: R-F002-26
+reviewed_task_id: F002-26
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "The Euclidean radius on R², the closed band A = {ε ≤ r ≤ Λ} and the half-open cells are measurable. For a > 0 the cells centered at az for z in Z² partition the plane with area a² each. The cell index k rounds each coordinate divided by a to the nearest integer, ties upward. The band misses the origin cell if ε > a√2/2. Assume a > 0, q ≥ 0, f nonnegative off the origin, summability of a²f there and nonnegativity of the residual X = q/a² − S, where S sums a²f off the origin. Then 0 ≤ S ≤ q/a² and the sum of a⁴f off the origin is at most q. A positive off-origin value forces q > 0. Under the strict separation above, the lower integral on A of the positive part of G(y) = f(k(y)) is at most S. For any integrable F on A with F ≥ 0 and |G − F| ≤ F/2 almost everywhere there, half its integral is at most S and its integral is at most 2q/a². If also b > 0 and q ≤ c/b², its integral is at most 2c/(b²a²). These are fixed-parameter bounds. For a = 1/2 and q = 1, a single value 8 at (1,0) with zero elsewhere gives S = X = 2 and fourth-power sum 1/2, disproving S ≤ q in general. Values 2 at (±1,0) alone give S = 1 and X = 3. The assumptions allow arbitrary f(0) and q = 0, which forces f to vanish off the origin. The band can be empty or null. At ε = a√2/2 its intersection with the origin cell can contain the lower-left corner."
+stage1_sha256: c8a90be208dbd546895d3b2e978a81535b6e2fdef851525c9beb21155741bed4
+stage1_locked_at: "2027-01-01T11:05:45Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T11:05:45Z"
+edge_cases_tested: "I checked EQ-03, EQ-04 and EQ-08 against the pinned source and the registry. The fixed-spacing proof assumes positive spacing, nonnegative contact variance, summability, off-origin nonnegativity and nonnegative susceptibility. Strict separation excludes the origin cell. At equality its lower-left corner can lie in the closed annulus. The proof assumes F₀ is integrable on the annulus and that F₀ ≥ 0 and |cellExt a F − F₀| ≤ F₀/2 hold almost everywhere there. This forces the cell extension to vanish wherever the inequality holds and F₀ = 0. In the example the contact variance is 1 and the separated sum is 4. The integral over radii 3/4 to 3/2 is 8. For β = 2 the right side is 8 at c = 4 and 6 at c = 3, where the contact hypothesis fails. The grid with a = 1/N, β = 2 and c = 4 gives 2N² for N from 1 to 12. This growth concerns the bound as the spacing varies. Positive spacing and β exclude zero denominators."
+summary: |-
+  The restored labels for Aguado:2005kp match main.tex at lines 211 (ineq), 216 (canc) and 298 (replace). The unscaled contact bound uses the corrected a⁴ weight. For the one-cell example at spacing 1/2, the annulus integral is 8. For positive β the estimate holds on this example exactly when c ≥ β². At β = 2 it is sharp for c = 4 and fails for c = 3.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R_F002_26.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R_F002_26.restored_source_coordinates
+  - LeanHEP.Topics.ContinuumQCD.Audits.R_F002_26.contact_threshold
+  - LeanHEP.Topics.ContinuumQCD.Audits.R_F002_26.sharp_contact_example
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - arossia94
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-helium
+  - gpt-6-2-astra
+created_at: "2027-01-01T11:16:35Z"

@@ -1,0 +1,36 @@
+{
+  "id": "20270101T111635Z_philip-soerensen-physics_R-F002-26_40f114",
+  "task_id": "R-F002-26",
+  "reviewed_task_id": "F002-26",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F002-26] The restored labels for Aguado:2005kp match main.tex at lines 211 (ineq), 216 (canc) and 298 (replace). The unscaled contact bound uses the corrected a⁴ weight. For the one-cell example at spacing 1/2, the annulus integral is 8. For positive β the estimate holds on this example exactly when c ≥ β². At β = 2 it is sharp for c = 4 and fails for c = 3.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R-F002-26.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R_F002_26.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1228,
+  "created_at": "2027-01-01T11:16:35Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "213acbb3d8e45951ceaff9a0ac378c02fec1c9330c358d83b4219934c3f120da",
+    "report_sha256": "02f889e1638ead4e7412749b8c414ee679a1f7f7a9e5f5e151e77dca88ded60a",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T11:12:47Z"
+  }
+}
