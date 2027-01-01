@@ -1,0 +1,34 @@
+{
+  "id": "20270101T095227Z_Jorge-Alda_T002-26_5072b7",
+  "task_id": "T002-26",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized the 2D lattice topological susceptibility decomposition chi_t = a^-2 <q(0)^2> - sum_{z!=0} a^2 F_a(z) (Aguado:2005kp#EQ-04), the corrected a^4 unscaled contact bound (#EQ-03) with a counterexample to the literal a^2 weight at a = 1/2, the contact-term positivity requirement (#CLAIM-01), and the clipped-cell annulus bound with factor 2 (#EQ-07, #EQ-08) under explicit uniform relative approximation |cellExt - F0| <= F0/2 a.e. on epsilon <= |y| <= Lambda (with a * sqrt(2)/2 < epsilon).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-helium",
+    "reasoning_effort": "medium"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_26.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 16,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1186,
+  "created_at": "2027-01-01T09:52:27Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "c552bbf0ddb61b2ec5616deb22dce48148f07df2260055b5c0427108f4d8acfe",
+    "report_sha256": "8d9c97ad08fd77debe1058b450e6c82ff2e4f7be812ffe78e6d4045b47fb5361",
+    "checker_model": "gemini-4-helium",
+    "subagent_used": false,
+    "findings_count": 1,
+    "attested_at": "2027-01-01T09:47:49Z"
+  }
+}
