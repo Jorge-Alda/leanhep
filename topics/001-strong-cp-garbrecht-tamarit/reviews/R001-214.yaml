@@ -1,0 +1,29 @@
+review_task_id: R001-214
+reviewed_task_id: T001-214
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Over an arbitrary measurable space (E, [MeasurableSpace E]) with probability measure ν and function s : E → ℝ (using Fn_1 s B N = {x : Fin N → E | ∑ i, s (x i) ≤ B}, Fn_2 k n = prefix projection Fin (k+n) → Fin k, Fn_3 s k = {y | s y = 0}^k, Fn_4 = pushforward of cond ν^⊗(k+n) (Fn_1 s B (k+n)) along Fn_2 k n, and Fn_5 = 0-th marginal of cond ν^⊗(n+1) (Fn_1 s B (n+1))): (1) Thm_1 and Thm_2 assume measurable s ≥ 0 pointwise and ν {s > 0} > 0, and prove that under ν^⊗ℕ the partial sums ∑_{i<n} s(x_i) → +∞ a.e. and {x | Summable (s ∘ x)} has ν^⊗ℕ-measure 0. (2) Thm_11 proves that for measurable f : (Fin k → E) → ℝ (without an Integrable hypothesis, so non-integrable f totalizes to 0 = 0 on both sides), ∫ f(Fn_2 k n x) dν^⊗(k+n) = ∫ f dν^⊗k for all k, n. (3) In the positive-zero-mass regime (measurable s ≥ 0 pointwise, ν {s = 0} ≠ 0, fixed B ≥ 0), Thm_6 proves ν^⊗N (Fn_1 s B N) ≠ 0 for all N; Thm_5 and Thm_7 prove finite-N Markov and Radon-Nikodym-type marginal bounds (no active division-by-zero hazards); Thm_14 and Thm_18 prove the probability of any fixed coordinate (or first k coordinates) leaving {s = 0} tends to 0 as volume grows; Thm_17 proves exact factorization of (Fn_4 ν s B k n).restrict (Fn_3 s k) = (Fn_4 ν s B k n) (Fn_3 s k) • (cond ν {s = 0})^⊗k (which degenerates to 0 = 0 if ν^⊗(k+n)(Fn_1 s B (k+n)) = 0 since B ≥ 0 is omitted in Thm_17); and Thm_19 proves that for every fixed k and bounded measurable f : (Fin k → E) → ℝ (‖f‖ ≤ M pointwise; vacuous if M < 0), ∫ f(Fn_2 k n x) d(cond ν^⊗(k+n) (Fn_1 s B (k+n))) → ∫ f d(cond ν {s = 0})^⊗k as n → ∞ (setwise/bounded-measurable convergence for fixed k, limit independent of B ≥ 0, no uniformity over f or growing k). (4) In the zero-mass-at-zero essential-infimum-zero regime (measurable s ≥ 0 pointwise, ν {s = 0} = 0, ∀ a > 0, ν {s ≤ a} > 0, strict B > 0), Thm_20 proves ν^⊗(n+1) (Fn_1 s B (n+1)) > 0 for all n (so Fn_5 ν s B n is a genuine probability measure), and Thm_23–Thm_24 prove existence of a measurable set S ⊆ E (depending on ν, s, B) whose indicator integral ∫ S.indicator 1 d(Fn_5 ν s B n) fails to converge to any real limit as n → ∞ (failure of setwise convergence on measurable indicators; does not rule out weak convergence on topological spaces; strict B > 0 is essential since B ≤ 0 collapses Fn_5 to the zero measure). (5) In the positive-essential-infimum regime (¬ ∀ a > 0, ν {s ≤ a} > 0, or a.e. s ≥ a > 0, for any fixed B : ℝ), Thm_21–Thm_22 prove ν^⊗n (Fn_1 s B n) = 0 eventually as n → ∞ (for n = 0 and B ≥ 0 it equals 1, so only eventually; for large n Mathlib cond/Fn_4/Fn_5 degenerate to the zero measure). No theorem has an active a/0 = 0 junk-value hazard."
+stage1_sha256: 12c99fdc1e7742410e90242540063b4267e5a43598a7de8b6a23502bb5dc29c5
+stage1_locked_at: "2027-01-01T12:06:20Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T12:06:22Z"
+edge_cases_tested: "Tested positive-atom (fair Bernoulli on Bool, B ≥ 0), atomless-at-zero (uniform on (0, 1] with s = abs, B > 0 vs B = 0 boundary where firstMarginal collapses to 0), positive-gap (dirac 1 with s = abs, B ≥ 0: n = 0 measure 1 vs eventual nullity as n → ∞), zero-measure conditioning (cond on null sets), division-by-zero guards in cond_coordinate_tail_le and cond_coordinate_le_of_atom, Bochner totalization in unconditioned_local_expectation, and kernel axioms (propext, Classical.choice, Quot.sound only)."
+summary: "T001-214 is sound and faithfully scoped. In the independent-site product model with probability law ν and nonnegative measurable action s, finiteAction_probability_zero proves infinite-product measure zero for summable action when ν {s > 0} > 0, unconditioned_local_expectation gives the original k-site block product integral for any measurable real block observable at every volume k + n, tendsto_capped_local_expectation proves convergence of bounded measurable block expectations conditioned on ∑ s ≤ B to (cond ν {s = 0})^⊗k when ν {s = 0} ≠ 0 and B ≥ 0, atomless_cap_oscillates proves existence of a measurable one-site indicator with no limiting conditioned expectation when ν {s = 0} = 0, ∀ a > 0, ν {s ≤ a} > 0, and B > 0, and cap_null_of_not_small proves the cap is eventually null for every B : ℝ when ∃ a > 0, ν {s ≤ a} = 0. Both Ai:2024cnp#CLAIM-13 and #CLAIM-14 remain extracted with matching ProvenanceRecords and no continuum overclaim. Audit witness R001_214 instantiates all three regimes: a fair Bernoulli law separating conditioned limit 0 from unconditioned mean 1/2 at every positive volume 1 + n for every B ≥ 0, the uniform law on (0, 1] with s x = |x| showing oscillation for every B > 0 and collapse of firstMarginal to 0 at B = 0, and dirac 1 with s x = |x| showing measure 1 at n = 0 (for B ≥ 0) and eventual nullity as n → ∞."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_214.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_214.fairBool_zero_mass
+  - LeanHEP.Topics.StrongCP.Audits.R001_214.fairBool_pos_mass
+  - LeanHEP.Topics.StrongCP.Audits.R001_214.bernoulli_positive_atom_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_214.uniform_atomless_and_zero_cap_boundary
+  - LeanHEP.Topics.StrongCP.Audits.R001_214.dirac_gap_witness
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2027-01-01T12:23:53Z"
