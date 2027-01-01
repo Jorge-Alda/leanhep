@@ -1,0 +1,36 @@
+{
+  "id": "20270101T101657Z_arossia94_R002-26_182d39",
+  "task_id": "R002-26",
+  "reviewed_task_id": "T002-26",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T002-26] The fixed-spacing lattice bounds pass the independent mathematical checks. With spacing 1/2, contact variance 1 and one off-origin cell of height 16, the separated sum is 4 and the continuum test integral is 8 at relative error one half. Three source records omit the anchors recorded in the pinned paper and registry. For EQ-03, EQ-04 and EQ-08 respectively, set the Lean latexLabel fields to ineq, canc and replace. Their file and line ranges already agree.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-26.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_26.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "other",
+    "witness_theorems": 13,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1199,
+  "created_at": "2027-01-01T10:16:57Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "d5aef22291f11969515b0c968f7f0f4ed2f82006f43831b9f141529fd3e3b046",
+    "report_sha256": "19b3283163535726376d40de7b0009614f0eb5ad1ae86ae174859bc055f92d1f",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T10:16:52Z"
+  }
+}
