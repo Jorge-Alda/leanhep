@@ -1,0 +1,24 @@
+review_task_id: R001-207
+reviewed_task_id: T001-207
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: For a smooth global one-form the graded trace gives d tr j = tr(b wedge b), hence a boundary term by Stokes and zero on a closed manifold. With patching there may be an integer plus a boundary contribution. A 2pi shift of t multiplies the weight by exp(2pi i x), unity for integer x. A positive gap m gives local exponential decay as distance grows under dilation; a polynomial volume prefactor requires control of md minus p log V. An eigenvalue equation alone gives neither completeness nor an ordering. Invariance under the identity component allows a Z action. Formally reindexing the sum with positive exponent int gives the generator eigenphase exp(-it); distinct characters cannot mix under invariant B. The delta is periodic and distributional, and the sums need a normalization/convergence convention. In a fixed x sector the common exp(itx) cancels from normalized expectations if the denominator is nonzero. Comparison to unrestricted t=0 uses a separate large-volume statement. A term proportional to x^2/V vanishes at fixed x; extending it to a growing sequence requires uniform control, and x of order sqrt(V) can keep the expression finite and nonzero. Finite second moment per volume does not set the limiting value or the full distribution. Tracking the increasing mean x(V) at prescribed t is a separate regime assuming ensemble equivalence; an integer label may require choosing an admissible sequence. A separate order-of-magnitude estimate 1/(t^2 L) at t near 10^-9 has unspecified coefficient.
+stage1_sha256: 13a45a77851bf7d0edf2aa29e1a58bc5b70c85aba07e2a7ff34fc03f7c7f3560
+stage1_locked_at: "2027-01-01T11:55:16Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T11:55:24Z"
+edge_cases_tested: "Checked all eight paragraphs, including the lattice and multiparticle qualifications, the eleven assumptions and five validity limits. Verified the pinned lines and checked the registry references and named Lean results in the notes. For an integer bulk charge 2 plus a boundary term 1/2, a 2π shift multiplies the phase by −1. With zero boundary term the multiplier is 1. At θ = π/2 the n = 1 and −1 coefficients of EQ-02 are i and −i, and one generator shift gives eigenphase −i. The delta in EQ-03 gives zero after integrating θ′ over [1,2] at θ = π/6. Its support meets the same interval at θ = π/2. For charges 0 and 2 with probabilities 1/4 and 3/4 at V = 4, DEF-03 gives 3/4. The connected moment per volume is 3/16. The nonintegral mean 3/2 illustrates why LIMIT-05 is a prescription with an admissibility question. At fixed Q = 3 the scale Q²/V falls from 1/4 to 1/16 as V grows from 36 to 144. Along V = k² and Q = k the scale is 1, so the fixed-Q estimate alone gives no matched-ensemble conclusion. For Q = 2 a common phase cancels from a nonzero normalized ratio. The CLI grid found no zero of the phase itself over eight angles and N ≤ 12. The notes scope the smooth-box, lattice, and Bessel comparisons to their respective models."
+summary: "The 57 entries faithfully extract the arguments in Bhattacharya:2025qsk, main.tex lines 51–65. The boundary comparison concerns local quantities in a gapped theory as the boundary recedes. The sector formula retains its phase and restricts the insertion to invariant operators. The fixed-charge limit and the proposed sequence matched to the mean have separate premises. All 57 entries carry extracted status."
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2027-01-01T11:57:45Z"
