@@ -455,13 +455,24 @@ items:
     mathematical_summary: A sector with winding Δn contains quasistationary configurations of n instantons and n̄ anti-instantons constrained by n − n̄ = Δn.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: defined
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.charge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Blocks.charge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_92.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.instantonPair
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_92.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.instantonPair_sub
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_92.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_92.instantonPair_mem_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: max
     recorded_at: "2026-12-13T13:52:08Z"
+    notes: "T001_103.charge and T001_191.Blocks.charge define the integer winding difference n - nbar on N x N, and T001_92.instantonPair (with instantonPair_sub, instantonPair_mem_iff) parametrizes all pairs (n, nbar) in N x N with n - nbar = d. Not covered: ADHM construction, collective coordinates, and steepest-descent thimble geometry."
   - id: "Ai:2024cnp#EQ-03"
     kind: equation
     title: Propagator in a single anti-instanton background
@@ -3340,13 +3351,18 @@ items:
     mathematical_summary: "S contains S_YM = (1/(2g²)) ∫_Ω d⁴x tr F_{μν}F_{μν}."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.actionDensity
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_161.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_161.actionDensity_mass
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:07:44Z"
+    notes: "T001_161.actionDensity defines (1/(4 g^2)) sum F^a_{ij}^2 (matching (1/(2 g^2)) tr F_{mu nu} F_{mu nu} under tr(T^a T^b) = delta^{ab}/2) for the special case of centred SU(2) BPST instantons and anti-instantons of scale rho > 0, and actionDensity_mass proves integrability on R^4 with total action 8 pi^2 / g^2 for g != 0, rho > 0. Not covered: general gauge fields, gauge groups beyond SU(2), and finite Euclidean volumes Omega."
   - id: "Ai:2024cnp#EQ-22"
     kind: equation
     title: Asymptotic potential at a local minimum
@@ -3886,14 +3902,19 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-19"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_117.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_117.density_volume_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_117.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_117.density_charge_first
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:08:41Z"
-    notes: "This is the termwise claim. Ai:2024cnp#CLAIM-01 gives the iterated limit and Ai:2024cnp#EQ-01 the order of summation."
+    notes: "This is the termwise claim. Ai:2024cnp#CLAIM-01 gives the iterated limit and Ai:2024cnp#EQ-01 the order of summation.
+      T001_117.density_volume_first proves IteratedLimit (fun n Omega => (n : R) / Omega) tail atTop 0 for any filter tail on Z (in particular lim_{Omega -> infinity} Delta n / Omega = 0 for each fixed integer Delta n), while density_charge_first proves divergence to +-infinity as n -> +-infinity at any fixed Omega > 0. Not covered: the physical inference that vanishing fixed-sector winding density implies no CP-violating contribution in QCD."
   - id: "Ai:2024cnp#CLAIM-25"
     kind: claim
     title: Angle criterion under the reverse order
@@ -5123,14 +5144,21 @@ items:
       - "Ai:2024cnp#ASSUMP-26"
     validity_limits:
       - "Ai:2024cnp#LIMIT-20"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.corrTerm
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_sectorCorr
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_double_corr
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:20:29Z"
-    notes: "The first line uses ψ†. See Ai:2024cnp#DEF-01 and Ai:2024cnp#EQ-04."
+    notes: "The first line uses ψ†. See Ai:2024cnp#DEF-01 and Ai:2024cnp#EQ-04.
+      T001_102.corrTerm encodes the fixed-(n, nbar) summand in an abstract C-algebra with element g5 : R (these three declarations do not require g5 * g5 = 1; y = kappa, V = Omega, scalar h, S, and chiral projectors projL g5, projR g5), and hasSum_sectorCorr / hasSum_double_corr resum it for V != 0, m != 0 (in a topological C-algebra with continuous addition and scalar multiplication). Not covered: spinor-tensor structure of hbar(x, x') and S_free(x, x'), collective-coordinate derivation, and the literal negative power Omega^(-1) at (n, nbar) = (0, 0) (where Lean uses natural subtraction 0 - 1 = 0 multiplied by n = nbar = 0)."
   - id: "Ai:2024cnp#EQ-26"
     kind: equation
     title: Connected factors for the two chiralities and the free field
@@ -5156,14 +5184,21 @@ items:
       - "Ai:2024cnp#ASSUMP-26"
     validity_limits:
       - "Ai:2024cnp#LIMIT-20"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.leftEvent
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.rightEvent
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.event_coefficients
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:20:32Z"
-    notes: "C denotes the corresponding two-point function throughout these entries. Compare Ai:2024cnp#ASSUMP-32 for the scaling printed at line 305. ANOM-001-19 concerns the sector factors."
+    notes: "C denotes the corresponding two-point function throughout these entries. Compare Ai:2024cnp#ASSUMP-32 for the scaling printed at line 305. ANOM-001-19 concerns the sector factors.
+      T001_194.leftEvent and rightEvent define the scalar matrix-element factors (kappa/m) L exp(i(alpha - chi)) and (kappa/m) R exp(i(chi - alpha)), and event_coefficients verifies leftEvent * phase chi = (kappa/m) L exp(i alpha) and rightEvent / phase chi = (kappa/m) R exp(-i alpha). Not covered: the spinor tensor hbar(x, x') P_{L,R}, the free propagator S_free(x, x'), collective-coordinate integration, and m > 0 / m != 0 guards (Lean uses totalized real division kappa/m)."
   - id: "Ai:2024cnp#EQ-27"
     kind: equation
     title: Weight for n instantons and n̄ anti-instantons
@@ -5186,14 +5221,21 @@ items:
       - "Ai:2024cnp#ASSUMP-25"
       - "Ai:2024cnp#ASSUMP-27"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.zTerm
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_148.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_148.gasWeight
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_148.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_148.gasWeight_eq_pairWeight
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:20:34Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. Compare Ai:2024cnp#DEF-01."
+    notes: "ANOM-001-19 discusses the printed sector formulas. Compare Ai:2024cnp#DEF-01.
+      T001_102.zTerm y V alpha theta (n, nbar) equals (1/(nbar! n!)) V^{n+nbar} y^{n+nbar} (-1)^{n+nbar} exp(i(n - nbar)(alpha + theta)) (matching EQ-27 at y = kappa, V = Omega, alpha = chi, theta = 0), and T001_148.gasWeight 1 (kappa * Omega) chi (n, nbar) equals (kappa * Omega)^{n+nbar}/(n! nbar!) (-1)^{n+nbar} exp(i(n - nbar) chi) and factors via gasWeight_eq_pairWeight. Not covered: continuum DIGA derivation of kappa and Omega from collective coordinates."
   - id: "Ai:2024cnp#EQ-28"
     kind: equation
     title: Two allocations of the common phase
@@ -5224,14 +5266,25 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-27"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.signed_phase_pow
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sectorPoint_expansion
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sourceRatio_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.event_coefficients
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sum_first_coefficients
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:20:35Z"
-    notes: ANOM-001-19 discusses the printed sector formulas.
+    notes: "ANOM-001-19 discusses the printed sector formulas.
+      T001-194 proves for all real chi, phi that (-phase (chi + phi))^d = (-phase chi)^d * phase phi^d (signed_phase_pow), rewrites sectorPoint and sourceRatio in terms of -phase (chi + phi), p * phase chi, and q / phase chi (sectorPoint_expansion, sourceRatio_eq), and shows that after substituting p = leftEvent L kappa m alpha chi and q = rightEvent R kappa m alpha chi (via event_coefficients, which cancels phase chi), sectorPoint and sourceRatio depend on (chi, phi) only through chi + phi (covering both (0, alpha + theta) and (alpha + theta, 0) when chi + phi = alpha + theta, with sum_first_coefficients giving b - (kappa/m) L exp(-i theta) - (kappa/m) R exp(i theta)). Not covered: physical interpretation of the two phase allocations in continuum QCD path integrals."
   - id: "Ai:2024cnp#EQ-29"
     kind: equation
     title: Connected factors times shifted vacuum weights
@@ -5284,14 +5337,21 @@ items:
       - "Ai:2024cnp#ASSUMP-27"
       - "Ai:2024cnp#ASSUMP-28"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sectorWeight
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sectorWeight_printed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_sectorZ
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:20:37Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. Ai:2024cnp#EQ-06 gives the main text weight with the full phase. Here χ is variable as in Ai:2024cnp#EQ-28."
+    notes: "ANOM-001-19 discusses the printed sector formulas. Ai:2024cnp#EQ-06 gives the main text weight with the full phase. Here χ is variable as in Ai:2024cnp#EQ-28.
+      T001_102.hasSum_sectorZ proves HasSum (fun k => zTerm y V alpha theta (instantonPair d k)) (sectorZ y V alpha theta d) = (-1)^d exp(i d (alpha + theta)) besselIC d (2 y V) for all complex y, V, real alpha, theta, and integer d (giving EQ-30 at y = kappa, V = Omega, alpha = chi, theta = 0); T001_194.sectorWeight_printed gives the real-argument RHS (-1)^d exp(i d chi) I_d(x). Not covered: continuum DIGA contour decomposition."
   - id: "Ai:2024cnp#EQ-31"
     kind: equation
     title: The two shifted sector sums
@@ -5315,14 +5375,21 @@ items:
       - "Ai:2024cnp#ASSUMP-27"
       - "Ai:2024cnp#ASSUMP-28"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_pair_snd
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_pair_fst
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sectorWeight_printed
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:20:39Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. The summation bounds are as printed. See Ai:2024cnp#EQ-30."
+    notes: "ANOM-001-19 discusses the printed sector formulas. The summation bounds are as printed. See Ai:2024cnp#EQ-30.
+      T001_102.hasSum_pair_snd and hasSum_pair_fst prove for all integer d and complex w that summing nbar * w^{n+nbar}/(n! nbar!) over n - nbar = d yields w I_{d+1}(2w) and summing n * w^{n+nbar}/(n! nbar!) yields w I_{d-1}(2w) (where the nbar = 0 and n = 0 terms vanish automatically, avoiding negative indices), and T001_194.sectorWeight_printed gives the signed RHS (-1)^{d +- 1} exp(i(d +- 1) chi) I_{d +- 1}(x). Not covered: literal negative-index terms Xi_{n, -1} or Xi_{-1, nbar} if the printed bounds n, nbar >= 0 are read without excluding 0."
   - id: "Ai:2024cnp#EQ-32"
     kind: equation
     title: Definition of the fixed-sector two-point sum
@@ -5345,13 +5412,20 @@ items:
       - "Ai:2024cnp#ASSUMP-28"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.corrTerm
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.sectorCorr
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_sectorCorr
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:20:43Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. The repeated x and factorial on line 241 are transcribed as printed. Ai:2024cnp#EQ-25 records the prefactor at fixed counts."
+    notes: "ANOM-001-19 discusses the printed sector formulas. The repeated x and factorial on line 241 are transcribed as printed. Ai:2024cnp#EQ-25 records the prefactor at fixed counts.
+      T001_102.hasSum_sectorCorr (for V != 0, m != 0 in a topological C-algebra) resums corrTerm (which already includes 1/(nbar! n!) as in EQ-25) over n - nbar = d WITHOUT the duplicated 1/(nbar! n!) factor printed on line 241, and uses abstract chiral projectors rather than the printed psi-bar(x) and repeated argument x. Status remains extracted because the printed formula duplicates the factorial prefactor and contains the x/psi-bar typos."
   - id: "Ai:2024cnp#EQ-33"
     kind: equation
     title: Two-point function in terms of adjacent sector weights
@@ -5374,14 +5448,23 @@ items:
       - "Ai:2024cnp#ASSUMP-27"
       - "Ai:2024cnp#ASSUMP-28"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sectorPoint
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sectorPoint_expansion
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.event_coefficients
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_sectorCorr
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:20:44Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-26 and Ai:2024cnp#EQ-31. Line 242 is a TeX comment."
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-26 and Ai:2024cnp#EQ-31. Line 242 is a TeX comment.
+      T001_194.sectorPoint and sectorPoint_expansion encode the scalar combination phase phi^d * (-p * sectorWeight chi (d+1) x - q * sectorWeight chi (d-1) x + b * sectorWeight chi d x) for all real chi, phi, x and rewrite it in terms of (-phase(chi + phi))^d and I_{d+-1}, I_d; T001_102.hasSum_sectorCorr proves the corresponding resummation in a topological C-algebra at chi = alpha + theta, phi = 0 for V != 0, m != 0. Not covered: continuum spinor-tensor propagator structure and DIGA derivation."
   - id: "Ai:2024cnp#EQ-34"
     kind: equation
     title: Large-volume asymptotic used at fixed winding
@@ -5398,14 +5481,19 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2024cnp#LIMIT-22"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_147.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_147.scaledBessel_expansion
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.norm_zero_asymp
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:25:19Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. Ai:2024cnp#ASSUMP-02 gives the fixed-index ratio premise."
+    notes: "ANOM-001-19 discusses the printed sector formulas. Ai:2024cnp#ASSUMP-02 gives the fixed-index ratio premise.
+      T001_147.scaledBessel_expansion n 0 (with a n 0 = 1) proves sqrt(2 pi x) exp(-x) I_n(x) - 1 = O(x^-1) as x -> +infinity for every integer n (yielding EQ-34 at x = 2 kappa Omega when kappa > 0), and T001_107.norm_zero_asymp proves sqrt(R) exp(-R cos phi) ||besselIC 0 (ray phi R)|| -> sqrt(pi/2)/pi = 1/sqrt(2 pi) as R -> +infinity for every complex ray with |phi| < pi/2. Not covered: DIGA disconnected vacuum-diagram interpretation."
   - id: "Ai:2024cnp#EQ-35"
     kind: equation
     title: Printed ratio of adjacent sector weights
@@ -5430,13 +5518,18 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-22"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sectorWeight_ratio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.both_neighbors_at_zero
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:20:50Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. The signed weights appear in Ai:2024cnp#EQ-30 and Ai:2024cnp#EQ-31. The value here is transcribed from line 248."
+    notes: "ANOM-001-19 discusses the printed sector formulas. The signed weights appear in Ai:2024cnp#EQ-30 and Ai:2024cnp#EQ-31. The value here is transcribed from line 248.
+      T001_194.sectorWeight_ratio proves sectorWeight chi (d + s) x / sectorWeight chi d x -> (-phase chi)^s as x -> +infinity for all real chi and integers d, s, and both_neighbors_at_zero proves that at chi = 0 both neighbor ratios tend to -1 as x -> +infinity; setting x = 2 kappa Omega with kappa > 0 gives Xi_{d +- 1}/Xi_d -> -1 as Omega -> +infinity, refuting the printed +1 on line 248 (while I_{d +- 1}(x)/I_d(x) -> 1 as x -> +infinity, the alternating sign gives (-1)^{d +- 1}/(-1)^d = -1). Status remains extracted because for kappa > 0 the printed value +1 is false for the signed weights of EQ-30."
   - id: "Ai:2024cnp#EQ-36"
     kind: equation
     title: Normalized two-point limit in a fixed sector
@@ -5462,13 +5555,18 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-22"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.fixed_point_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.fixed_physical_value
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:20:52Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-26, Ai:2024cnp#EQ-33 and Ai:2024cnp#EQ-35. The term indexed by 1 uses ψ̄ at x′ in line 253."
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-26, Ai:2024cnp#EQ-33 and Ai:2024cnp#EQ-35. The term indexed by 1 uses ψ̄ at x′ in line 253.
+      T001_194.fixed_point_limit proves for all real chi, phi, complex b, p, q, and integer d that sectorPoint chi phi b p q d x / (phase phi^d * sectorWeight chi d x) -> b + p * phase chi + q / phase chi as x -> +infinity, and fixed_physical_value specializes p = leftEvent L kappa m alpha chi, q = rightEvent R kappa m alpha chi to give b + (kappa/m) L exp(i alpha) + (kappa/m) R exp(-i alpha) as x -> +infinity (using Lean totalized real division kappa/m). Setting x = 2 kappa Omega with kappa > 0 gives PLUS signs on both chiral terms as Omega -> +infinity, contradicting the minus signs printed on line 253 (which inherited the +1 sign error from EQ-35) whenever (kappa/m) (L exp(i alpha) + R exp(-i alpha)) != 0. Also not covered: spinor tensor structure, m > 0 positivity, and the psi-bar typo on line 253. Status remains extracted because the printed chiral signs are refuted."
   - id: "Ai:2024cnp#EQ-37"
     kind: equation
     title: Volume limit before removing the symmetric cutoff
@@ -5497,13 +5595,28 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-22"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sourceRatio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sourceRatio_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.source_volume_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.cutoffValue
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.cutoff_exceptional_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.cutoffValue_tendsto_iff_angle
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.physical_outer_limit_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:20:54Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. The signs and ψ̄ in the term indexed by 1 follow line 263. Compare Ai:2024cnp#EQ-07 and Ai:2024cnp#EQ-36."
+    notes: "ANOM-001-19 discusses the printed sector formulas. The signs and ψ̄ in the term indexed by 1 follow line 263. Compare Ai:2024cnp#EQ-07 and Ai:2024cnp#EQ-36.
+      For kappa > 0, T001_194.source_volume_first proves that the inner Omega -> +infinity limit of sourceRatio N chi phi b p q (2 kappa Omega) is cutoffValue N (-phase (chi + phi)) b (p * phase chi) (q / phase chi). Specializing to p = leftEvent L kappa m alpha chi and q = rightEvent R kappa m alpha chi (giving h = (kappa/m) L exp(i alpha), j = (kappa/m) R exp(-i alpha) via event_coefficients), cutoffValue equals b + (kappa/m) L exp(i alpha) + (kappa/m) R exp(-i alpha) (PLUS signs on both chiral terms, refuting the printed minus signs on line 263) at regular cutoffs (dirichletSum N w != 0), acquires the correction -2 (h - j) (w - 1)/(w + 1) at exceptional cutoffs (orderOf w divides 2 N + 1 and w != 1, cutoff_exceptional_iff for w != 0), and (by physical_outer_limit_iff) has an outer N -> infinity limit (equal to b + h + j) iff (kappa/m) L exp(i alpha) = (kappa/m) R exp(-i alpha) or dirichletSum N (-phase(chi + phi)) != 0 for all N; under chi + phi = alpha + theta, the latter holds iff alpha + theta != pi * p / r for all odd p in Z and odd r in N with r not dividing p (cutoffValue_tendsto_iff_angle). Not covered: spinor tensor structure, m > 0 positivity, and continuum path-integral motivation. Status remains extracted because both the printed signs and the unconditional outer limit fail."
   - id: "Ai:2024cnp#EQ-38"
     kind: equation
     title: Sum-first numerator
@@ -5530,14 +5643,23 @@ items:
       - "Ai:2024cnp#ASSUMP-27"
     validity_limits:
       - "Ai:2024cnp#LIMIT-23"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.cutoff_sums_of_hasSum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.signed_bilateral_sums
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sum_first_coefficients
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_all_corr
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:20:56Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-26. Line 273 uses ψ̄ at x′ in the term indexed by 1."
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-26. Line 273 uses ψ̄ at x′ in the term indexed by 1.
+      For chi + phi = alpha + theta, T001-194 (signed_bilateral_sums, cutoff_sums_of_hasSum, sum_first_coefficients) proves that the symmetric cutoff sum of sectorPoint converges as N -> infinity to (b - (kappa/m) L exp(-i theta) - (kappa/m) R exp(i theta)) exp(-x cos(alpha + theta)), matching (-C_{1bar} - C_1 + C_0) exp(-2 kappa Omega cos chi) at chi = alpha + theta, phi = 0 in both signs and exponent; T001_102.hasSum_all_corr proves unconditional HasSum in a topological C-algebra for complex y, V. Not covered: spinor tensor structure, m > 0 positivity, and the psi-bar typo on line 273."
   - id: "Ai:2024cnp#EQ-39"
     kind: equation
     title: Sum-first expression with an explicit alternating factor
@@ -5562,13 +5684,20 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-23"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sector_sums
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.signed_bilateral_sums
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.mixed_cutoff_sum_first
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:20:59Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. Line 279 prints (−1)^k in addition to the sign in Ai:2024cnp#EQ-30."
+    notes: "ANOM-001-19 discusses the printed sector formulas. Line 279 prints (−1)^k in addition to the sign in Ai:2024cnp#EQ-30.
+      T001_194.sector_sums proves that inserting the extra (-1)^d factor printed on line 279 yields HasSum (fun d : Z => (-1)^d * phase phi^d * sectorWeight chi d x) (Complex.exp (x * Real.cos (chi + phi))), giving exp(+2 kappa Omega cos(alpha + theta)) rather than the printed exp(-2 kappa Omega cos chi) (disagreeing whenever 2 kappa Omega cos(alpha + theta) != 0); omitting the extra (-1)^d yields exp(-x cos(chi + phi)). Status remains extracted because the printed equality with the extra (-1)^d has the wrong exponent sign."
   - id: "Ai:2024cnp#EQ-40"
     kind: equation
     title: Generating function invoked in the summation
@@ -5587,14 +5716,17 @@ items:
     mathematical_summary: "The text uses exp((x/2)(t + 1/t)) = ∑_{n∈ℤ} tⁿ I_n(x)."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_genFun
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:21:00Z"
-    notes: ANOM-001-19 discusses the printed sector formulas. This is the premise on line 285.
+    notes: "ANOM-001-19 discusses the printed sector formulas. This is the premise on line 285.
+      T001_102.hasSum_genFun proves HasSum (fun d : Z => q^d * besselIC d (2 * w)) (Complex.exp (w * (q + q^-1))) for all w, q : C with q != 0, yielding EQ-40 at w = x/2 and q = t. Not covered: the printed text omits the required guard t != 0 (at q = 0, Lean's totalized 0^-1 = 0 does not match the Laurent series)."
   - id: "Ai:2024cnp#EQ-41"
     kind: equation
     title: Alternating Bessel series
@@ -5614,14 +5746,21 @@ items:
     mathematical_summary: "The reply gives ∑_{k∈ℤ} exp(i k α) (−1)^k I_k(2κΩ) = exp(−2κΩ cos α)."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.signed_bilateral_sums
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sectorWeight_printed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_all_Z
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:21:02Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. The implication uses Ai:2024cnp#EQ-40. The printed angle is α. The shifted sum after the percent sign on line 287 is commented out."
+    notes: "ANOM-001-19 discusses the printed sector formulas. The implication uses Ai:2024cnp#EQ-40. The printed angle is α. The shifted sum after the percent sign on line 287 is commented out.
+      T001_194.signed_bilateral_sums proves HasSum (fun d : Z => (-phase t)^d * besselI d x) (Complex.exp (-(x * Real.cos t))) for all real t, x (giving EQ-41 at t = alpha, x = 2 kappa Omega via sectorWeight_printed), and T001_102.hasSum_all_Z covers complex y, V at angle alpha + theta. Not covered: the commented-out shifted series after % on line 287 (see T001_194.cutoff_sums_of_hasSum for shifted bilateral sums)."
   - id: "Ai:2024cnp#EQ-42"
     kind: equation
     title: Energy from the sum-first prescription
@@ -5645,13 +5784,20 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-23"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sector_sums
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.partition
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.full_sum
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:21:03Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-39. The logarithm has a positive prefactor in the definition."
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-39. The logarithm has a positive prefactor in the definition.
+      By T001_194.sector_sums, the series inside log(...) with the printed extra (-1)^k factor sums to Complex.exp (x * Real.cos (chi + phi)) = exp(+2 kappa Omega cos(alpha + theta)), whose real logarithm divided by Omega != 0 is +2 kappa cos(alpha + theta), contradicting the printed -2 kappa cos(alpha + theta) whenever kappa cos(alpha + theta) != 0; omitting the extra (-1)^k yields exp(-2 kappa Omega cos(alpha + theta)). T001_103.full_sum sums the unalternated weights to partition t phi = Real.exp (2 * t * Real.cos phi). Not covered: complex logarithm branch choice, division by Omega, and the physical vacuum-energy identification. Status remains extracted because the printed formula with (-1)^k has the wrong sign."
   - id: "Ai:2024cnp#EQ-43"
     kind: equation
     title: Partition function with volume taken first
@@ -5674,13 +5820,22 @@ items:
       - "Ai:2024cnp#ASSUMP-29"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sectorWeight_ratio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.normSum_volume
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_107.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_107.no_pointwise_volume_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_188.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_188.gasAngle_limiting_phases_not_summable
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:21:04Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. The authors invoke Ai:2024cnp#EQ-35. Line 301 gives proportionality without an explicit alternating factor on the right."
+    notes: "ANOM-001-19 discusses the printed sector formulas. The authors invoke Ai:2024cnp#EQ-35. Line 301 gives proportionality without an explicit alternating factor on the right.
+      For kappa > 0 and chi + phi = alpha + theta, T001_194.sectorWeight_ratio (at x = 2 kappa Omega -> +infinity) shows that normalizing by Xi_0 = I_0(2 kappa Omega) yields Xi_k exp(i k phi)/Xi_0 -> (-1)^k exp(i k (alpha + theta)) as Omega -> +infinity, so the printed RHS omits (-1)^k; furthermore, T001_107.no_pointwise_volume_first (for symmetric partial sums on any complex ray w = R exp(i psi) with |psi| < pi/2, using normSum_volume) and T001_188.gasAngle_limiting_phases_not_summable (unconditional summability over Z) prove that the outer bilateral sum of unit-modulus phases fails to converge pointwise for every real angle. Status remains extracted because both the omitted alternating sign and the divergent outer series are refuted."
   - id: "Ai:2024cnp#EQ-44"
     kind: equation
     title: Weight rewritten with complex mass variables
@@ -5725,13 +5880,22 @@ items:
     mathematical_summary: "The authors use (1/(16π²)) tr F_{μν} F̃_{μν} = ∂_μ K_μ."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.printedK
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.printedTopoDensity
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.printedTopoDensity_eq_div4_printedK
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.matrix_printedTopoDensity_eq_div4_printedK
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:21:07Z"
+    notes: "T001_171.printedTopoDensity_eq_div4_printedK and matrix_printedTopoDensity_eq_div4_printedK prove printedTopoDensity tau A x = div4 (printedK tau A) x for every C^2 potential A : Fin 4 -> Spacetime -> R in a normed unital C-algebra with continuous cyclic trace tau (and N x N complex matrices via traceCLM N), using F_{mu nu} = d_mu A_nu - d_nu A_mu - i[A_mu, A_nu] and Ftilde_{mu nu} = (1/2) eps_{mu nu alpha beta} F_{alpha beta}. Not covered: the boundary-selection and mass-gap physics argument in the surrounding prose."
   - id: "Ai:2024cnp#EQ-46"
     kind: equation
     title: Euclidean amplitude for specified endpoints
@@ -5753,13 +5917,20 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-35"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.kernel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.kernel_hasSum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_65.lean
+        declaration: LeanHEP.Topics.StrongCP.SpectralProjection.evolution_basis
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:21:08Z"
+    notes: "VacuumProjection.kernel (T001_58.lean) defines the discrete Euclidean spectral sum tsum_n a_n b_n exp(-E_n T), and SpectralProjection.evolution_basis / kernel_hasSum (T001_65.lean) prove evolution e E hE T hT (e n) = exp(-E n * T) • e n and HasSum (term e b E T i j) <b_i, evolution e E hE T hT (b_j)> for two countable Hilbert bases e, b : HilbertBasis N C H, discrete spectrum bounded below by E 0 (forall n, E 0 <= E n), and nonnegative Euclidean time T >= 0. Not covered: the path-integral equality = int Dphi exp(-S[phi]), continuum field eigenstates |phi_{i,f}>, and T < 0."
   - id: "Ai:2024cnp#EQ-47"
     kind: equation
     title: Ground energy removed at fixed endpoints
@@ -5781,14 +5952,23 @@ items:
       - "Ai:2024cnp#ASSUMP-35"
     validity_limits:
       - "Ai:2024cnp#LIMIT-25"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.exp_mul_kernel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.rescaled
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.tendsto_rescaled
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_58.lean
+        declaration: LeanHEP.Topics.StrongCP.VacuumProjection.tendsto_exp_mul_kernel
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:21:09Z"
-    notes: "See Ai:2024cnp#EQ-46."
+    notes: "See Ai:2024cnp#EQ-46.
+      VacuumProjection.exp_mul_kernel (T001_58.lean) proves exp(E_0 T) * kernel E a b T = rescaled E (fun n => a n * b n) T, and VacuumProjection.tendsto_rescaled (for general c : N -> C, tending to c 0) / tendsto_exp_mul_kernel (at c n = a n * b n) prove convergence to a 0 * b 0 as T -> +infinity assuming a pointwise ground-state gap (forall n != 0, E 0 < E n) and summability of ||a n * b n|| exp(-(E n - E 0) T_0) at some real T_0. Not covered: continuum field eigenstates and path-integral overlap decay."
   - id: "Ai:2024cnp#EQ-48"
     kind: equation
     title: Sector and energy sums
@@ -5845,14 +6025,21 @@ items:
     mathematical_summary: "The p → 0 limit of p_μ p_ν times the Fourier transform of ⟨K_μ(x) K_ν(0)⟩ equals the same limit of the transform of ⟨F_{μν}(x) F̃_{μν}(x) F_{ρσ}(0) F̃_{ρσ}(0)⟩, denoted χ."
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.momPropEps
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.momPropEps_inverse_and_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.rescaling_iff_from_true_correlator
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:21:11Z"
-    notes: Both transforms use exp(i p·x) d⁴x. Here χ denotes the susceptibility.
+    notes: "Both transforms use exp(i p·x) d⁴x. Here χ denotes the susceptibility.
+      In the regulated quadratic three-form EFT model S_eps[L] = int d^d x [(d_mu L_mu)^2 + eps L^2], T001_198.momPropEps_inverse_and_limit proves for any dimension d, p : Fin d -> R, and eps > 0 that momOpEps p eps * momPropEps p eps = 1 and sum_{nu, rho} p_nu p_rho momPropEps p eps nu rho = (1/2) ||p||^2 / (||p||^2 + eps), tending to 1/2 as eps -> 0+ whenever p != 0; for alpha > 0, chi > 0, rescaling_iff_from_true_correlator matches 1/(2 alpha^2) = chi iff alpha = 1/sqrt(2 chi). Not covered: continuum QCD Fourier-transform identity for <F Ftilde F Ftilde>, the p -> 0 infrared limit in QCD, and non-quadratic EFT corrections."
   - id: "Ai:2024cnp#EQ-50"
     kind: equation
     title: Small-momentum current correlator
@@ -5901,13 +6088,22 @@ items:
       - "Ai:2024cnp#ASSUMP-40"
       - "Ai:2024cnp#ASSUMP-41"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.gauge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.cs_gauge_consistent
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.FaceGlued
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.GaugeFaceGluedAll
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:21:13Z"
+    notes: "T001_152.gauge I U A defines U^-1 A U + i U^-1 d U for Banach C-algebra potentials on R^3 (and cs_gauge_consistent computes the local Chern-Simons gauge shift for C^2 invertible U, C^1 A, and continuous cyclic trace tau), while T001_171.FaceGlued and GaugeFaceGluedAll encode opposite-face gauge matching on a 4-box. Not covered: curved S^3 = dOmega' bundle patching between Omega' and R^4 \\ Omega' in SU(3)."
   - id: "Ai:2024cnp#EQ-52"
     kind: equation
     title: Surface winding as a flux difference
@@ -5927,14 +6123,29 @@ items:
       - "Ai:2024cnp#ASSUMP-42"
       - "Ai:2024cnp#ASSUMP-43"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.csFunctional_gauge_boundary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.csFunctional_gauge_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_152.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_152.csFunctional_shift_Uk
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.csFunctional_shift_Vk
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.csFunctional_shift_VkN
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_eight_faces
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_winding_periodic
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:21:14Z"
-    notes: "F is associated with A and ℱ with 𝒜. The matching condition is Ai:2024cnp#EQ-51."
+    notes: "F is associated with A and ℱ with 𝒜. The matching condition is Ai:2024cnp#EQ-51.
+      In a Banach C-algebra with continuous cyclic trace tau, C^2 pointwise-invertible U, and C^1 A, T001_152.csFunctional_gauge_boundary proves on any 3-box [a, b] that csFunctional(gauge I U A) - csFunctional(A) = winding(U) plus an explicit boundary divergence integral; on the unit 3-cube [0, 1]^3, this boundary term vanishes for period-one A, U (csFunctional_gauge_periodic), giving integer shift k in Z for the period-one SU(2) map Uk k with period-one C^1 A (csFunctional_shift_Uk) and for the boundary-constant SU(2)/block-SU(N) maps Vk k and VkN N k (N >= 2) with arbitrary C^1 A (T001_159.csFunctional_shift_Vk, csFunctional_shift_VkN). On a 4-box [a, b] with a <= b, continuous cyclic tau, and C^2 A, T001_171.box_topoCharge_eq_eight_faces (in a normed unital C-algebra) equates the bulk integral of printedTopoDensity with the sum of face fluxes of printedK, and box_topoCharge_eq_winding_periodic (in a Banach C-algebra, assuming SpatialPeriodicFaces a b A, C^2 pointwise-invertible U4, temporal face gluing, and hyperplane periodicity of faceField A 3 (b 3) and U4) equates it with winding tau U4. Not covered: curved S^3 = dOmega' geometry in R^4, the exterior potential script-A on R^4 \\ Omega', and the i theta nu(S) action proposal."
   - id: "Ai:2024cnp#CLAIM-44"
     kind: claim
     title: Factorization question
@@ -6102,14 +6313,29 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-27"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.signed_phase_pow
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sectorPoint_expansion
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sourceRatio_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.event_coefficients
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sum_first_coefficients
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.fixed_physical_value
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.physical_sum_first
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:22:04Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-28."
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-28.
+      In the scalar one-flavour DIGA model of T001-194, for fixed chi + phi = alpha + theta, signed_phase_pow, sectorPoint_expansion, sourceRatio_eq, event_coefficients, sum_first_coefficients, fixed_physical_value, and physical_sum_first prove that the sector amplitudes, symmetric cutoff ratios, fixed-sector limits, and sum-first limits depend only on chi + phi and agree between (0, alpha + theta) and (alpha + theta, 0), with chi = 0 placing exp(i d phi) outside (-1)^d I_d. Not covered: continuum QCD path-integral interpretation and the subjective preference ('perhaps more minimal')."
   - id: "Ai:2024cnp#CLAIM-51"
     kind: claim
     title: Equivalence of the two allocations
@@ -6126,14 +6352,29 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-27"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.signed_phase_pow
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sectorPoint_expansion
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sourceRatio_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.event_coefficients
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sum_first_coefficients
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.fixed_physical_value
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.physical_sum_first
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:22:05Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#CLAIM-50."
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#CLAIM-50.
+      T001-194 proves exact mathematical equivalence of the two phase allocations (chi, phi) = (0, alpha + theta) and (alpha + theta, 0) (and any real split with chi + phi = alpha + theta) for all scalar sector amplitudes, finite-cutoff ratios, fixed-sector limits, and sum-first limits. Not covered: continuum QCD path-integral amplitudes beyond this scalar model and the preference for the first allocation."
   - id: "Ai:2024cnp#CLAIM-52"
     kind: claim
     title: Exponential of connected vacuum diagrams
@@ -6175,14 +6416,23 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2024cnp#LIMIT-22"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.sectorWeight_ratio
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.fixed_point_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_147.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_147.scaledBessel_expansion
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_147.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_147.besselRatio_expansion
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:22:07Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-34."
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#EQ-34.
+      T001_147.scaledBessel_expansion and besselRatio_expansion (with a n 0 = 1, rPoly 0 = 1) prove that the common 1/sqrt(2 pi x) prefactor cancels in I_n(x)/I_0(x) = 1 + O(x^-1) as x -> +infinity, and T001_194.sectorWeight_ratio / fixed_point_limit show cancellation in the scalar fixed-sector ratio. Not covered: continuum connected-correlator interpretation and the sign error introduced at EQ-35/EQ-36."
   - id: "Ai:2024cnp#CLAIM-54"
     kind: claim
     title: Identification of the connected pieces
@@ -6297,14 +6547,27 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-21"
       - "Ai:2024cnp#LIMIT-23"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.signed_cutoff_sum_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.physical_sum_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.mixed_cutoff_sum_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.mixedValue_tendsto_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.mixedValue_of_cos_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.mixedValue_norm_diverges
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:22:13Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. Line 290 cites the numerator in Ai:2024cnp#EQ-38 and the series labelled wrongorder:denom in Ai:2024cnp#EQ-41. Ai:2024cnp#EQ-39 has a separate label."
+    notes: "ANOM-001-19 discusses the printed sector formulas. Line 290 cites the numerator in Ai:2024cnp#EQ-38 and the series labelled wrongorder:denom in Ai:2024cnp#EQ-41. Ai:2024cnp#EQ-39 has a separate label.
+      In the scalar pointlike DIGA model of T001-194, taking the N -> +infinity ratio of the consistently signed numerator (EQ-38) and denominator (EQ-41) cancels exp(-x cos(alpha + theta)) and gives the x-independent limit b - (kappa/m) L exp(-i theta) - (kappa/m) R exp(i theta) (signed_cutoff_sum_first, physical_sum_first for chi + phi = alpha + theta). By contrast, dividing by EQ-39's extra-alternating denominator gives the N -> +infinity limit mixedValue = coeff * exp(-2 x cos(alpha + theta)) (mixed_cutoff_sum_first), which as x -> +infinity tends to 0 for cos(alpha + theta) > 0, equals the constant coefficient for every x when cos(alpha + theta) = 0, and diverges in norm as x -> +infinity for cos(alpha + theta) < 0 when the coefficient is nonzero (mixedValue_tendsto_zero, mixedValue_of_cos_zero, mixedValue_norm_diverges). Not covered: non-pointlike instantons, continuum QCD, and the generic QFT factorization claim."
   - id: "Ai:2024cnp#CLAIM-59"
     kind: claim
     title: Scope of the factorization conclusion
@@ -6467,13 +6730,18 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-24"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.mass_ratio_limit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.inverse_mass_ratio_diverges
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:22:21Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. See the printed premise in Ai:2024cnp#ASSUMP-32 and the factors in Ai:2024cnp#EQ-26."
+    notes: "ANOM-001-19 discusses the printed sector formulas. See the printed premise in Ai:2024cnp#ASSUMP-32 and the factors in Ai:2024cnp#EQ-26.
+      T001_194.mass_ratio_limit_iff proves kappa(m)/m -> c as m -> 0+ iff kappa(m) - c m = o(m), whereas inverse_mass_ratio_diverges proves that under the printed premise kappa(m) = c/m with c > 0 (ASSUMP-32), (c/m)/m -> +infinity as m -> 0+, refuting a finite massless limit from kappa propto m^-1. Not covered: spinor tensors hbar(x, x') and QCD instanton mass scaling. Status remains extracted because the printed premise gives divergence."
   - id: "Ai:2024cnp#CLAIM-66"
     kind: claim
     title: Massless limit of the volume-first result
@@ -6492,13 +6760,24 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-24"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.mass_ratio_limit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.inverse_mass_ratio_diverges
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.normCorr_tendsto_massless_pos
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.fixedSectorRatio_pos_not_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.fixedSectorRatio_neg_not_tendsto
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:22:24Z"
-    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#CLAIM-65 and Ai:2024cnp#EQ-37."
+    notes: "ANOM-001-19 discusses the printed sector formulas. See Ai:2024cnp#CLAIM-65 and Ai:2024cnp#EQ-37.
+      T001_194.inverse_mass_ratio_diverges refutes a finite m -> 0+ limit under the printed premise kappa(m) = c/m (c > 0), while mass_ratio_limit_iff requires kappa(m) - c m = o(m) as m -> 0+. In a C-algebra R with continuous addition and scalar multiplication, under linear scaling kappa(m) = c m at fixed real V and cutoff N >= 1, T001_141.normCorr_tendsto_massless_pos proves a finite m -> 0+ limit S • 1 - (H * c) • chiralPhase G (-theta) (sending m -> 0+ at fixed V, not Omega -> +infinity first), whereas if R is also Hausdorff, at fixed nonzero sector d > 0 (resp. d < 0) with c > 0, V > 0, and H • projR G != 0 (resp. H • projL G != 0), fixedSectorRatio_pos_not_tendsto and fixedSectorRatio_neg_not_tendsto prove no finite m -> 0+ limit exists in R. Not covered: observables beyond the DIGA. Status remains extracted."
   - id: "Ai:2024cnp#CLAIM-67"
     kind: claim
     title: Mass dependence assigned to κ/m
@@ -9311,14 +9590,17 @@ items:
       - "Ai:2024cnp#ASSUMP-48"
     validity_limits:
       - "Ai:2024cnp#LIMIT-35"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.chiralPotential_su2_axial_invariant
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:44Z"
-    notes: "See Ai:2024cnp#EQ-59 and Ai:2024cnp#EQ-63."
+    notes: "See Ai:2024cnp#EQ-59 and Ai:2024cnp#EQ-63.
+      T001_200.chiralPotential_su2_axial_invariant proves the diagonal sigma_3-subgroup special case of simultaneous SU(2)_A invariance: shifting (alpha_u, alpha_d) -> (alpha_u + delta, alpha_d - delta) and (phi_u, phi_d) -> (phi_u - delta, phi_d + delta) preserves alpha_u + alpha_d, phi_u + phi_d, and chiralPotential p p1 p2 p3 q for all real delta and meson fields (p1, p2, p3, q). Not covered: non-diagonal SU(2)_A generators (sigma_1, sigma_2), kinetic terms, correlator matching of B_0, and higher-order EFT terms."
   - id: "Ai:2024cnp#EQ-64"
     kind: equation
     title: Singlet axial rotation of quarks and masses
@@ -9335,14 +9617,23 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-47"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.mass_term_invariant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.mass_term_full_invariant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.SpurionCovariant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.negAlpha_covariant
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:45Z"
-    notes: "See Ai:2024cnp#EQ-57."
+    notes: "See Ai:2024cnp#EQ-57.
+      T001_34.SpurionPhases.mass_term_invariant and mass_term_full_invariant prove invariance of Tr(M U) and Tr(M U + U^dagger M^dagger) under M -> exp(-2 i beta) M and U -> exp(2 i beta) U for arbitrary N_f x N_f complex matrices M, U and real beta, while SpurionCovariant and negAlpha_covariant encode alphabar -> alphabar - 2 N_f beta. Not covered: the quark spinor transformation psi_i -> exp(i beta gamma^5) psi_i and invariance of the QCD kinetic Lagrangian."
   - id: "Ai:2024cnp#EQ-65"
     kind: equation
     title: Shift of the topological coefficient
@@ -9363,13 +9654,18 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-50"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.SpurionCovariant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.theta_covariant
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:45Z"
+    notes: "T001_34.SpurionPhases.SpurionCovariant encodes the shift theta -> theta + 2 N_f beta, and theta_covariant verifies covariance of xi(theta, alphabar) = theta under this shift. Not covered: derivation of the chiral anomaly from the QCD path-integral fermion measure."
   - id: "Ai:2024cnp#EQ-66"
     kind: equation
     title: Invariant sum of phases
@@ -9392,14 +9688,21 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-50"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.SpurionInvariant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.spurionInvariant_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.options_differ_by_thetaBar
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:46Z"
-    notes: "See Ai:2024cnp#EQ-64 and Ai:2024cnp#EQ-65."
+    notes: "See Ai:2024cnp#EQ-64 and Ai:2024cnp#EQ-65.
+      For N_f != 0, T001_34.SpurionPhases.spurionInvariant_iff proves that a function f(theta, alphabar) is invariant under (theta, alphabar) -> (theta + 2 N_f beta, alphabar - 2 N_f beta) iff f(theta, alphabar) = F(theta + alphabar), and options_differ_by_thetaBar verifies theta - (-alphabar) = theta + alphabar. Not covered: whether thetabar produces physical effects in QCD."
   - id: "Ai:2024cnp#EQ-67"
     kind: equation
     title: Axial charge of the meson determinant
@@ -9420,13 +9723,16 @@ items:
     mathematical_summary: The singlet axial rotation sends det U to exp(2iN_f β) det U.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.det_phase_rotate
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:47Z"
+    notes: "T001_34.SpurionPhases.det_phase_rotate proves (exp(2 i beta) smul U).det = exp(2 i N_f beta) * U.det for every N_f : N, beta : R, and U : Matrix (Fin N_f) (Fin N_f) C. Not covered: deriving U -> exp(2 i beta) U from the microscopic quark transformation."
   - id: "Ai:2024cnp#EQ-68"
     kind: equation
     title: Two choices for the determinant spurion
@@ -9453,14 +9759,29 @@ items:
       - "Ai:2024cnp#ASSUMP-50"
     validity_limits:
       - "Ai:2024cnp#LIMIT-36"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.det_term_invariant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.det_term_phase_forced
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.theta_covariant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.negAlpha_covariant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_34.lean
+        declaration: LeanHEP.Topics.StrongCP.SpurionPhases.spurionCovariant_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_44.lean
+        declaration: LeanHEP.Topics.StrongCP.PhaseLifts.detTermInvariant_iff_expCovariant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_44.lean
+        declaration: LeanHEP.Topics.StrongCP.PhaseLifts.detSumInvariant_iff_expCovariant
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:47Z"
-    notes: "The transformations are Ai:2024cnp#EQ-64, Ai:2024cnp#EQ-65 and Ai:2024cnp#EQ-67. L821 uses −α in prose and L830 uses −ᾱ."
+    notes: "The transformations are Ai:2024cnp#EQ-64, Ai:2024cnp#EQ-65 and Ai:2024cnp#EQ-67. L821 uses −α in prose and L830 uses −ᾱ.
+      T001-34 proves that exp(-i xi) det U is invariant under U -> exp(2 i beta) U when xi -> xi + 2 N_f beta (det_term_invariant), that both xi = -alphabar and xi = theta satisfy SpurionCovariant (negAlpha_covariant, theta_covariant), and that for N_f != 0 all exact SpurionCovariant assignments have the form xi(theta, alphabar) = -alphabar + h(theta + alphabar) (spurionCovariant_iff); when U.det != 0, invariance of exp(-i xi) det U (or of the real sum exp(-i xi) det U + exp(i xi) det U^dagger, with N_f != 0) forces/is equivalent to the shift law modulo 2 pi (ExpCovariant: det_term_phase_forced, T001_44.detTermInvariant_iff_expCovariant, T001_44.detSumInvariant_iff_expCovariant). Not covered: physical selection between xi = -alphabar and xi = theta and kinetic terms in the chiral Lagrangian."
   - id: "Ai:2024cnp#CLAIM-99"
     kind: claim
     title: Choice of spurion for the linear mass term
@@ -9555,14 +9876,21 @@ items:
       - "Ai:2024cnp#ASSUMP-53"
     validity_limits:
       - "Ai:2024cnp#LIMIT-36"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.claim140_aligned_condensate_cancellation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.claim139_real_condensate_comparison
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.chiral_aligned_xi_unique_of_pos
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:50Z"
-    notes: "See Ai:2024cnp#EQ-69 and the invariant angle in Ai:2024cnp#EQ-66."
+    notes: "See Ai:2024cnp#EQ-69 and the invariant angle in Ai:2024cnp#EQ-66.
+      In the two-flavour chiral potential (T001-200), claim140_aligned_condensate_cancellation proves that at xi = -(alpha_u + alpha_d) and phi_u = -alpha_u, phi_d = -alpha_d, chiralPotential equals the zero-phase potential identically for all meson fields (p1, p2, p3, q); by contrast, at xi = 0, phi_u = phi_d = 0, and the exact nonlinear allocation (exactAlphaU, exactAlphaD) with f, B, m_u, m_d > 0 and alphabar in (-pi, pi) \\ {0}, claim139_real_condensate_comparison proves the purely isoscalar pseudoscalar coefficient exactIsoscalarCoeff is nonzero (and U_0 = 1 is not a finite-c stationary point). At xi = -thetabar with symmetric mass phases alpha_u = alpha_d = thetabar / 2, ChiralVacuumClassification.chiral_aligned_xi_unique_of_pos (T001_17.lean) proves uniqueness of the aligned vacuum minimizer phi_u = phi_d = -thetabar / 2 modulo 2 pi under f_pi != 0, B0 > 0, m_u, m_d, lam >= 0, and ((m_u > 0 and m_d > 0) or (lam > 0 and (m_u > 0 or m_d > 0))). Not covered: kinetic/derivative EFT terms, general N_f > 2 potentials, and QCD matching."
   - id: "Ai:2024cnp#CLAIM-102"
     kind: claim
     title: Singlet mass in the light-quark limit
@@ -9580,14 +9908,25 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-34"
       - "Ai:2024cnp#LIMIT-36"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.etaPrime_curv_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.neutralEig_large_c_tendsto
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.etaPrimeMassSq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.etaPrime_second_derivative
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_96.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_96.singlet_mass_sq
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:50Z"
-    notes: "The mass expression is Ai:2024cnp#EQ-62."
+    notes: "The mass expression is Ai:2024cnp#EQ-62.
+      In the two-flavour chiral potential (f != 0), T001_198.etaPrime_curv_eq and T001_17.etaPrime_second_derivative (the latter using symmetric mass phases alpha_u = alpha_d = thetabar / 2) prove that the eta' second derivative equals massSumA + 8 c f^2 cos(xi - phi_u - phi_d) (retaining the 8 c f^2 cos(...) term at m_u = m_d = 0; neutralEig_large_c_tendsto gives the large-c asymptotics for f != 0 and cos gam > 0), and T001_96.singlet_mass_sq yields 12 |lam| f^2 at zero quark masses M = 0 and zero determinant phase xi = 0 (at the identity U = 1) in three flavours (f != 0). Note that T001-198 finds factor 8 rather than the factor 16 printed in EQ-62. Not covered: QCD determination of c != 0 and non-tree-level contributions to the eta' mass."
   - id: "Ai:2024cnp#CLAIM-103"
     kind: claim
     title: What the mass hierarchy can distinguish
@@ -9697,14 +10036,21 @@ items:
       - "Ai:2024cnp#ASSUMP-49"
     validity_limits:
       - "Ai:2024cnp#LIMIT-37"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.chiralPotential_line_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.massLine_expansion
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_222.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_222.massTraceTerm_three
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:53Z"
-    notes: "See Ai:2024cnp#EQ-61 and Ai:2024cnp#EQ-70."
+    notes: "See Ai:2024cnp#EQ-61 and Ai:2024cnp#EQ-70.
+      T001_198.chiralPotential_line_eq writes the two-flavour mass trace along meson rays as -(f^2 B) Re Tr(M U_0 exp(i t Phi / f)), T001_104.massLine_expansion computes exact order 0, 1, 2, 3 derivatives (separating even cos and odd sin terms) for Hermitian 3 x 3 Phi and f > 0, and T001_222.massTraceTerm_three evaluates the cubic odd-trace coefficient for diagonal mass matrices with common imaginary part k and f != 0. Not covered: the explicit closed-form Tr[Utilde +- Utilde^dagger] decomposition with separated pi^0-eta' mixing terms as printed in EQ-71."
   - id: "Ai:2024cnp#EQ-72"
     kind: equation
     title: Odd trace through cubic order
@@ -9726,14 +10072,23 @@ items:
       - "Ai:2024cnp#ASSUMP-49"
     validity_limits:
       - "Ai:2024cnp#LIMIT-33"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.mesonPhi_trace
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_222.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_222.trace_phi2_cube
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_222.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_222.pion_channel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_222.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_222.mass_term_pion_channels
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:53Z"
-    notes: "See Ai:2024cnp#EQ-61."
+    notes: "See Ai:2024cnp#EQ-61.
+      T001_198.mesonPhi_trace proves Tr(mesonPhi p1 p2 p3 q) = 2 q (giving (2 i / f_pi) Tr[Phi] = (4 i / f_pi) eta' for f_pi != 0), and T001_222.trace_phi2_cube proves Tr(phi2 e z u v ^ 3) = 2 e^3 + 6 e (z^2 + u v) (giving -(i/(3 f_pi^3)) Tr[Phi^3] = -(i/f_pi^3)[(2/3) eta'^3 + 2 eta' ((pi^0)^2 + 2 pi^+ pi^-)] for u = sqrt(2) pi^+, v = sqrt(2) pi^-, and f_pi != 0; T001_222.pion_channel splits (B k / (6 f)) Tr(phi2^3) and Tr(phi3^3), and mass_term_pion_channels evaluates the cubic mass-term trace massTraceTerm ... 3 for f != 0 and diagonal masses d_2, d_3 with common imaginary parts (d_2 i).im = k_2, (d_3 i).im = k_3). Not covered: higher-order O(Phi^5) remainder bounds in Tr[Utilde - Utilde^dagger]."
   - id: "Ai:2024cnp#EQ-73"
     kind: equation
     title: Cubic interaction for two pions and a singlet
@@ -9847,13 +10202,22 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-47"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.c1Pair
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.c2Pair
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.c3Pair
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.weyl_transformed_bilinear
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:56Z"
+    notes: "T001_35 models the non-derivative chiral nucleon bilinears M^dagger P_L + M P_R (c1Pair), U M U P_L + U^dagger M^dagger U^dagger P_R (c2Pair), and U P_L + U^dagger P_R (c3Pair), and T001_47.weyl_transformed_bilinear constructs the corresponding 4-component Weyl-basis Dirac bilinears. Not covered: the nucleon kinetic term i Nbar slash-d N and the derivative coupling i c Nbar U^dagger slash-d U P_L N."
   - id: "Ai:2024cnp#EQ-75"
     kind: equation
     title: Chiral transformation of the nucleon doublet
@@ -9874,13 +10238,18 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-48"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.redef
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_47.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralProjectors.weyl_transformed_bilinear
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:56Z"
+    notes: "T001_35.redef and T001_47.weyl_transformed_bilinear formalize the axial special case N = (u^dagger P_L + u P_R) script-N (L = u^dagger, R = u) in 4-component Weyl spinors and arbitrary flavour dimension n. Not covered: general independent L, R in SU(2) transformations (L != R^dagger) and spacetime-dependent fields."
   - id: "Ai:2024cnp#CLAIM-107"
     kind: claim
     title: Nucleon action with a mass source
@@ -9929,13 +10298,30 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-37"
       - "Ai:2024cnp#LIMIT-39"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.redef_c1
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.redef_c2
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.redef_c3
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.scalarPart_c1_eq_c2
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.smallAngle_coefficient
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.Kang_re_eq_zero_of_sum_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.nucleon_vacuum_bilinears
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.nucleon_scalar_linear
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:36:58Z"
+    notes: "T001-35 proves the algebraic redefinition of the non-derivative nucleon bilinears (redef_c1..redef_c3, scalarPart_c1_eq_c2 for unitary u and U = u^2), vanishing of Re(Kang) at beta + xi = 0 (Kang_re_eq_zero_of_sum_zero for m_1, m_2 > 0, |phi_1 - phi_2| < 2 pi, C1, C2), and the linearized (beta + xi) coefficient (smallAngle_coefficient under C1: phi_1 + phi_2 = xi and linearized C2: m_1 (beta/2 + phi_1) = m_2 (beta/2 + phi_2)); T001_104.nucleon_vacuum_bilinears (unitary W, v) and nucleon_scalar_linear (f > 0, equal m_i sin(phi_i) = C, Hermitian P) compute the linear scalar pion-nucleon derivative in three flavours. Not covered: the derivative axial coupling c_1 d_mu pi^a Nbar (tau^a/2) gamma^mu gamma^5 N, explicit SU(2) Pauli-matrix normalization tau^a/2, and higher-order meson terms."
   - id: "Ai:2024cnp#CLAIM-108"
     kind: claim
     title: Parity of the pion–nucleon interactions
@@ -10201,13 +10587,18 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-62"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.det_mass
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_109.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_109.det_phase
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:04Z"
+    notes: "T001_109.det_mass proves for a finite chiral block matrix W : Matrix (Fin a) (Fin b) C and m != 0 that det(block W (mass m alpha)) = (det(gram W m) * m^b / m^a) * exp(i alpha (b - a)) (with det_phase giving the modulus-phase factorization ||det|| * exp(i alpha (b - a)) for m > 0), where gram W m = m^2 I_a + W W^dagger depends on m so when b = a + 1 (chiral index 1) the explicit ratio m^b / m^a reduces to m (true O(m) small-m scaling and a single massless zero mode require W W^dagger invertible, i.e., rank W = a, whereas e.g. W = 0 with a = 1, b = 2 gives m^3 exp(i alpha)). Not covered: the continuum QCD Dirac determinant, multi-flavour product |det M|, and nonperturbative instanton density varpi / kappa."
   - id: "Ai:2024cnp#CLAIM-116"
     kind: claim
     title: Removal of the remaining phase after integrating out gluons
@@ -10224,14 +10615,21 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2024cnp#LIMIT-41"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_141.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_141.normCorr_tendsto_massless_pos
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.volume_first_common_rotation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.effective_mass_common_rotation_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:05Z"
-    notes: "See Ai:2024cnp#EQ-07 and Ai:2024cnp#EQ-56. Ai:2024cnp#CLAIM-66 already records regularity in the reply."
+    notes: "See Ai:2024cnp#EQ-07 and Ai:2024cnp#EQ-56. Ai:2024cnp#CLAIM-66 already records regularity in the reply.
+      Under linear scaling kappa = c m at fixed V and cutoff N >= 1 (in a topological C-algebra with continuous addition and scalar multiplication), T001_141.normCorr_tendsto_massless_pos proves a finite m -> 0+ limit S • 1 - (H * c) • chiralPhase G (-theta) (note: taking m -> 0+ at fixed V, not Omega -> +infinity first); T001_102.volume_first_common_rotation proves that for g5^2 = 1 and nonzero chiral projectors a common chiral rotation removes alpha from two c_i chiralPhase g5 alpha factors, and under EffectiveOperatorMatching g5 b Gamma Meff (Gamma != 0, Meff = Gamma smul chiralPhase g5 (-b)) with g5^2 = 1, nonzero projectors, and m != 0, effective_mass_common_rotation_iff proves a common chiral rotation removes the phases of m smul chiralPhase g5 (-alpha) and Meff iff alpha - b in pi Z. Not covered: taking Omega -> +infinity before m -> 0, multi-flavour effective vertex EQ-56, and continuum QCD gluon integration."
   - id: "Ai:2024cnp#CLAIM-117"
     kind: claim
     title: Which prescription the finite-volume objection addresses
@@ -10272,13 +10670,18 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-64"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.printedK
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.csCurrent_generator_match_L188
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:06Z"
+    notes: "T001_171.printedK defines K_mu = (1/(4 pi^2)) sum eps_{mu nu alpha beta} tau((1/2) A_nu d_alpha A_beta - (i/3) A_nu A_alpha A_beta) for potentials in a normed unital C-algebra with continuous linear functional tau, and csCurrent_generator_match_L188 proves the component expansion for cyclic tau over a finite generator basis T : iota -> R under tau(T^a T^b) = (1/2) delta^{ab} and [T^a, T^b] = i f^{abc} T^c for components differentiable at x. Not covered: global principal-bundle formulation of K_mu on curved manifolds."
   - id: "Ai:2024cnp#EQ-81"
     kind: equation
     title: Charge density as a divergence
@@ -10300,14 +10703,21 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-64"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.printedTopoDensity
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.printedTopoDensity_eq_div4_printedK
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.matrix_printedTopoDensity_eq_div4_printedK
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:07Z"
-    notes: "See Ai:2024cnp#EQ-80."
+    notes: "See Ai:2024cnp#EQ-80.
+      T001_171.printedTopoDensity_eq_div4_printedK and matrix_printedTopoDensity_eq_div4_printedK prove printedTopoDensity tau A x = div4 (printedK tau A) x for every C^2 potential A in a normed unital C-algebra with continuous cyclic trace tau (and N x N complex matrices via traceCLM N), using F_{mu nu} = d_mu A_nu - d_nu A_mu - i[A_mu, A_nu] and Ftilde_{mu nu} = (1/2) eps_{mu nu alpha beta} F_{alpha beta}. Not covered: singular or non-C^2 gauge configurations."
   - id: "Ai:2024cnp#EQ-82"
     kind: equation
     title: Susceptibility equalities at the selected angle
@@ -10332,14 +10742,25 @@ items:
       - "Ai:2024cnp#ASSUMP-65"
     validity_limits:
       - "Ai:2024cnp#LIMIT-42"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.theta0
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.unit_phase
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.phased_moment
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.reference_contrast
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.besselSecondMoments_eq
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:08Z"
-    notes: "Ai:2024cnp#DEF-02 and Ai:2024cnp#DEF-03 give the two prescriptions in the reply. This display places them in one chain. For a finite region with general boundary data, the direct expansion of the second moment in a working copy of cpconservation.tex L996 is \\(\\Omega^{-1}\\int_\\Omega {\\rm d}^4x\\int_\\Omega {\\rm d}^4y\\,\\langle q(x)q(y)\\rangle\\) at the same angle. The single-integral form uses a y-independent integral over x, as on a translation-invariant torus."
+    notes: "Ai:2024cnp#DEF-02 and Ai:2024cnp#DEF-03 give the two prescriptions in the reply. This display places them in one chain. For a finite region with general boundary data, the direct expansion of the second moment in a working copy of cpconservation.tex L996 is \\(\\Omega^{-1}\\int_\\Omega {\\rm d}^4x\\int_\\Omega {\\rm d}^4y\\,\\langle q(x)q(y)\\rangle\\) at the same angle. The single-integral form uses a y-independent integral over x, as on a translation-invariant torus.
+      T001-103 defines the CP-even angle theta0 nf = (1 - (-1)^nf)/2 * pi, proves phaseExp (theta0 nf + nf * pi) = 1 (unit_phase), and evaluates the dilute-gas second moment per volume at that angle to 2 kappa for kappa > 0, Omega > 0 (reference_contrast, with general-angle formulas in phased_moment for Omega > 0 and T001_201.besselSecondMoments_eq for Omega != 0). Not covered: continuum QCD correlation-function equality Omega^-1 <(int_Omega q)^2> = int_Omega d^4x <q(x) q(0)>."
   - id: "Ai:2024cnp#CLAIM-118"
     kind: claim
     title: Angle and boundary dependence of the susceptibility
@@ -10356,14 +10777,29 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2024cnp#LIMIT-42"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.reference_contrast
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.split_susceptibility
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.volume_first_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_196.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_196.Gas.full_values
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_196.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_196.Gas.fixed_limits
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.besselSecondMoments_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.tendsto_subvol_infinite_bath
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:08Z"
-    notes: "See Ai:2024cnp#EQ-01, Ai:2024cnp#EQ-02 and Ai:2024cnp#CLAIM-03."
+    notes: "See Ai:2024cnp#EQ-01, Ai:2024cnp#EQ-02 and Ai:2024cnp#CLAIM-03.
+      In the dilute-gas and Bessel models (T001-103, T001-196, T001-201), at theta0 N_f the sum-first full-volume susceptibility equals 2 kappa > 0 (kappa > 0, Omega > 0, reference_contrast; general-angle full-volume formulas in T001_201.besselSecondMoments_eq for Omega != 0, and unrestricted-sum subvolume formulas independent of exterior volume W in T001_196.Gas.full_values for V > 0), the fixed-sector subvolume susceptibility tends to 2 kappa as the exterior volume grows (split_susceptibility, Gas.fixed_limits, tendsto_subvol_infinite_bath for kappa > 0, subvolume > 0), and the volume-first full-volume susceptibility tends to 0 iff phaseWindowSum phi N != 0 for all N (volume_first_iff for kappa > 0, so the angle is not irrelevant at cancelling angles where phaseWindowSum vanishes). Not covered: continuum QCD vacuum energy minimization and non-DIGA dynamics."
   - id: "Ai:2024cnp#EQ-83"
     kind: equation
     title: Connected charge variance per volume
@@ -10385,14 +10821,21 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-65"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.connected_moment
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_196.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_196.Gas.full_values
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.besselSecondMoments_eq
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:09Z"
-    notes: "The unsubtracted expression is Ai:2024cnp#EQ-82."
+    notes: "The unsubtracted expression is Ai:2024cnp#EQ-82.
+      Evaluates the connected charge variance per volume chi_Omega - <Delta n>^2 / Omega = 2 kappa cos phi (or 2 (-1)^{N_f} kappa cos thetabar) in the dilute-gas and Bessel models (T001_103.connected_moment for Omega > 0, T001_196.Gas.full_values for V > 0, T001_201.besselSecondMoments_eq for Omega != 0). Not covered: continuum QCD beyond the dilute-gas and Bessel partition functions."
   - id: "Ai:2024cnp#EQ-84"
     kind: equation
     title: Local double insertion with the exterior removed
@@ -10420,14 +10863,23 @@ items:
       - "Ai:2024cnp#LIMIT-05"
       - "Ai:2024cnp#LIMIT-42"
       - "Ai:2024cnp#LIMIT-43"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.localPhase
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.localWeighted
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12_ratio_regular
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_56.lean
+        declaration: LeanHEP.Topics.StrongCP.ExteriorRemoval.eq12_iteratedLimit_regular
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:10Z"
-    notes: "Ai:2024cnp#EQ-13 supplies the exterior cancellation. The evaluation continues on L1013."
+    notes: "Ai:2024cnp#EQ-13 supplies the exterior cancellation. The evaluation continues on L1013.
+      T001-56 formalizes the local subvolume sector weighting ((-1)^{N_f} exp(i alpha))^-j (localPhase, localWeighted) obtained after removing the exterior in the factorized kernel model at regular cutoffs (eq12_ratio_regular when phaseWindowSum (effAngle theta alpha Nf) N != 0 and window 0 N_1 (localWeighted Nf alpha Z_1) != 0; eq12_iteratedLimit_regular under eventual nonvanishing of phaseWindowSum (effAngle theta alpha Nf) N, HasSum (localWeighted Nf alpha O_1) L_O, HasSum (localWeighted Nf alpha Z_1) L_Z, and L_Z != 0). Not covered: the continuum path-integral double insertion (int_{Omega_1} q)^2 / Omega_1, non-integer subvolume charges, and exceptional odd-root angles where the outer limit fails."
   - id: "Ai:2024cnp#EQ-85"
     kind: equation
     title: Gas result for the subvolume susceptibility
@@ -10450,14 +10902,23 @@ items:
       - "Ai:2024cnp#LIMIT-01"
       - "Ai:2024cnp#LIMIT-42"
       - "Ai:2024cnp#LIMIT-43"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.unphased_moment
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.split_susceptibility
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_196.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_196.Gas.fixed_limits
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.tendsto_subvol_infinite_bath
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:10Z"
-    notes: "This is the last line of the calculation starting at Ai:2024cnp#EQ-84."
+    notes: "This is the last line of the calculation starting at Ai:2024cnp#EQ-84.
+      T001_103.unphased_moment proves the exact double-sum identity (sum (n_1 - nbar_1)^2 (kappa Omega_1)^{n_1 + nbar_1} / (n_1! nbar_1!)) / (Omega_1 sum (kappa Omega_1)^{n_1 + nbar_1} / (n_1! nbar_1!)) = 2 kappa for all Omega_1 > 0 and real kappa, and T001_103.split_susceptibility, T001_196.Gas.fixed_limits, and T001_201.tendsto_subvol_infinite_bath prove convergence to 2 kappa as the complement volume grows for kappa > 0, Omega_1 > 0. Not covered: continuum QCD derivation reducing EQ-84 to the dilute-gas double sum."
   - id: "Ai:2024cnp#EQ-86"
     kind: equation
     title: Full-volume value inferred from the density limit
@@ -10481,14 +10942,23 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-42"
       - "Ai:2024cnp#LIMIT-43"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.fixed_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.volume_first_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_103.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_103.reference_volume_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_201.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_201.fixedSector_moments
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:11Z"
-    notes: "Compare Ai:2024cnp#EQ-85 and the distinction in Ai:2024cnp#CLAIM-03."
+    notes: "Compare Ai:2024cnp#EQ-85 and the distinction in Ai:2024cnp#CLAIM-03.
+      T001_103.fixed_limit and T001_201.fixedSector_moments prove d^2/Omega -> 0 as Omega -> +infinity for every fixed charge d; for kappa > 0, T001_103.reference_volume_first proves the volume-first full-volume susceptibility vanishes when phaseExp phi = 1, and volume_first_iff proves it vanishes iff phaseWindowSum phi N != 0 for all N (failing at cancelling angles). Not covered: continuum QCD beyond the dilute-gas and fixed-sector models."
   - id: "Ai:2024cnp#EQ-87"
     kind: equation
     title: Fourier transform of the density correlator
@@ -10728,14 +11198,23 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-69"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.divAction_first_variation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.gaussian_div_correlator_fixed_flux
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.chainDiv_range_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.fixedFlux_windowSusc_tendsto
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:15Z"
-    notes: "See Ai:2024cnp#EQ-89."
+    notes: "See Ai:2024cnp#EQ-89.
+      In the finite-dimensional discrete divergence model (T001-198, T001-203), divAction_first_variation gives the exact first variation 2 dV <D^T D L, dL>, chainDiv_range_iff characterizes the divergence image on N >= 2 sites by zero sum (so a constant shift theta_L lies orthogonal to the image), and for N > 0, dV > 0, and im D = 1^perp (hIm_eq), gaussian_div_correlator_fixed_flux proves exact finite-regulator mean <q_x>_eps = theta_L for every eps > 0 (and the eps -> 0+ correlator limit) for the fixed-flux shifted field q_z = theta_L + (D L)_z, while fixedFlux_windowSusc_tendsto (for every nonempty window 0 < |W|) evaluates its eps > 0 and eps -> 0+ connected and total window susceptibilities. Not covered: continuum 4D PDE d_mu L_mu = theta_L and boundary variation condition delta L_mu = 0 on dOmega."
   - id: "Ai:2024cnp#EQ-91"
     kind: equation
     title: Flux condition on the integration constant
@@ -10757,14 +11236,21 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-69"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.gaussian_div_correlator_fixed_flux
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.chainDiv_range_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_203.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_203.fixedFlux_windowSusc_tendsto
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:16Z"
-    notes: "The bulk equation is Ai:2024cnp#EQ-90."
+    notes: "The bulk equation is Ai:2024cnp#EQ-90.
+      In the discrete N-site model of T001-198 and T001-203 (N > 0, dV > 0, Omega = N * dV, im D = 1^perp [hIm_eq], and N >= 2 in chainDiv_range_iff), every fluctuation D L has zero total sum, so the fixed-flux shifted field q_z = theta_L + (D L)_z has spatial average (1/Omega) sum dV q_z = theta_L (and exact expectation <q_x>_eps = theta_L for every eps > 0 in gaussian_div_correlator_fixed_flux), while for every eps > 0 (taking any nonempty window 0 < |W|) fixedFlux_windowSusc_tendsto proves total full-volume susceptibility fixedFluxSuscTotEps = Omega * theta_L^2 and connected full-volume susceptibility fixedFluxSuscConnEps = 0. Not covered: the continuum Stokes surface integral Omega^-1 int_{dOmega} da_nu L_nu."
   - id: "Ai:2024cnp#CLAIM-122"
     kind: claim
     title: Field size at fixed divergence
@@ -11039,14 +11525,17 @@ items:
     assumptions:
       - "Ai:2024cnp#ASSUMP-69"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_eight_faces
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:21Z"
-    notes: "See Ai:2024cnp#EQ-91 and Ai:2024cnp#EQ-94. L1091 prints F F̃ without an explicit trace."
+    notes: "See Ai:2024cnp#EQ-91 and Ai:2024cnp#EQ-94. L1091 prints F F̃ without an explicit trace.
+      T001_171.box_topoCharge_eq_eight_faces proves on a 4-box [a, b] (a <= b) for C^2 potentials A in a normed unital C-algebra with continuous cyclic trace tau that int_{[a,b]} printedTopoDensity tau A = sum_{l : Fin 4} faceFlux (printedK tau A) a b l (including the explicit trace tau, which is omitted in the printed F Ftilde on line 1091). Not covered: smooth curved boundaries dOmega and the EFT-to-QCD matching of L_nu with K_nu."
   - id: "Ai:2024cnp#CLAIM-126"
     kind: claim
     title: Boundary fields in the two finite-volume setups
@@ -11988,14 +12477,19 @@ items:
     mathematical_summary: At θ = ᾱ = 0 the authors obtain ξ = 0 with either order of limits and report no CP violation.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.chiralPotential_zero_mesons
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.claim140_aligned_condensate_cancellation
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:39Z"
-    notes: "This is the initial point of Ai:2024cnp#LIMIT-52."
+    notes: "This is the initial point of Ai:2024cnp#LIMIT-52.
+      Specializing T001_200.claim140_aligned_condensate_cancellation to alpha_u = alpha_d = 0 verifies that xi = 0, phi_u = phi_d = 0 gives zero effective pseudoscalar couplings, matches zeroPhaseParams for all meson fields, and globally minimizes the static potential (chiralPotential_zero_mesons) for B, c, m_u, m_d >= 0. Not covered: deriving xi = 0 from both QCD path-integral limit orders."
   - id: "Ai:2024cnp#EQ-106"
     kind: equation
     title: First-order two-flavour perturbation
@@ -12092,14 +12586,19 @@ items:
       - "Ai:2024cnp#ASSUMP-83"
     validity_limits:
       - "Ai:2024cnp#LIMIT-52"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_222.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_222.singlet_canonical
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_222.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_222.equal_angle_ratio
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:41Z"
-    notes: "See Ai:2024cnp#EQ-73 and Ai:2024cnp#EQ-107."
+    notes: "See Ai:2024cnp#EQ-73 and Ai:2024cnp#EQ-107.
+      T001_222.singlet_canonical proves Tr(I_2^2) = 2 and Tr((singlet3 * I_3)^2) = 2 for singlet3 = sqrt(2/3), while T001_222.equal_angle_ratio proves (for u, d, s > 0, B != 0, f > 0, t != 0) that on the linearly aligned branch the mixed-channel ratio equals sqrt(2/3) * (u^-1 + d^-1)/(u^-1 + d^-1 + s^-1), strictly positive and strictly below sqrt(2/3) at finite positive masses. Not covered: the PCAC reduction of EQ-107, matching to Ref. Shifman:1979if, and the EFT derivation at xi = theta = 0."
   - id: "Ai:2024cnp#CLAIM-143"
     kind: claim
     title: Amplitude under the finite-boundary prescription
@@ -12119,14 +12618,19 @@ items:
       - "Ai:2024cnp#ASSUMP-88"
     validity_limits:
       - "Ai:2024cnp#LIMIT-52"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.claim139_real_condensate_comparison
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.chiralPotential_zero_mesons
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:42Z"
-    notes: "See Ai:2024cnp#EQ-105 and Ai:2024cnp#EQ-107."
+    notes: "See Ai:2024cnp#EQ-105 and Ai:2024cnp#EQ-107.
+      For f, B, m_u, m_d > 0, finite c : R, and alphabar in (-pi, pi), T001_200.claim139_real_condensate_comparison analyzes the xi = 0, phi_u = phi_d = 0 (real condensate U_0 = 1) prescription: for alpha_u + alpha_d = alphabar and alpha_u in (-pi, pi), the pi^0 tadpole vanishes with positive massCosineSum iff (alpha_u, alpha_d) = (exactAlphaU, exactAlphaD) (whereas EQ-105's linearized phases leave a nonzero pi^0 tadpole for m_u != m_d, alphabar != 0), and at the exact allocation the effective pseudoscalar couplings are purely isoscalar and nonzero whenever alphabar != 0, so U_0 = 1 is not a finite-c stationary point of chiralPotential. Not covered: the path-integral derivation of xi = theta and the PCAC matrix element EQ-107."
   - id: "Ai:2024cnp#CLAIM-144"
     kind: claim
     title: Amplitude under the connected-contour prescription
@@ -12145,14 +12649,19 @@ items:
       - "Ai:2024cnp#ASSUMP-88"
     validity_limits:
       - "Ai:2024cnp#LIMIT-52"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.claim140_aligned_condensate_cancellation
+      - file: LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
+        declaration: LeanHEP.Topics.StrongCP.chiral_potential_global_min_at_aligned_xi
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:42Z"
-    notes: "See Ai:2024cnp#EQ-73 and Ai:2024cnp#EQ-107. L1187 prints α_u + α in its final phase sum. For the L1164 notation in a working copy of cpconservation.tex L1187, write \\(\\bar\\alpha=\\alpha_u+\\alpha_d\\)."
+    notes: "See Ai:2024cnp#EQ-73 and Ai:2024cnp#EQ-107. L1187 prints α_u + α in its final phase sum. For the L1164 notation in a working copy of cpconservation.tex L1187, write \\(\\bar\\alpha=\\alpha_u+\\alpha_d\\).
+      T001_200.claim140_aligned_condensate_cancellation proves for all real f, B, c, m_u, m_d, alpha_u, alpha_d that at xi = -(alpha_u + alpha_d) and phi_u = -alpha_u, phi_d = -alpha_d, det(condensateU0) = exp(-i alphabar), both effective pseudoscalar couplings vanish, chiralPotential equals the zero-phase potential identically for all meson fields, all directional first derivatives at 0 vanish (for f != 0), and the static potential achieves the global minimum over all (phi_u', phi_d') for B, c, m_u, m_d >= 0 (strictly below the real-condensate energy when f != 0, B, m_u, m_d > 0, alphabar in (-pi, pi) \\ {0}); chiral_potential_global_min_at_aligned_xi gives the symmetric-angle specialization. Not covered: the connected-contour QCD derivation of xi = -alphabar and the PCAC matrix-element calculation."
   - id: "Ai:2024cnp#CLAIM-145"
     kind: claim
     title: Scope of the PCAC conclusion
@@ -12388,7 +12897,9 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:41:09Z"
-    notes: "Ai:2024cnp#EQ-73 records the two-flavour expression. T001-222 obtains √(2/3) from canonical singlet normalization. For positive masses, equal nonzero total angle and shared B₀ ≠ 0 and f > 0, comparison on the linearly aligned branch multiplies this factor by (1/m_u + 1/m_d)/(1/m_u + 1/m_d + 1/m_s). The ratio lies strictly below the printed factor for finite positive masses and tends to it as m_s tends to infinity at fixed m_u and m_d. For B₀ > 0 this branch minimizes the quadratic mass potential. At zero angle both coefficients vanish and the same ratio applies to their slopes for B₀ ≠ 0."
+    notes: >-
+      Ai:2024cnp#EQ-73 records the two-flavour expression. T001-222 obtains √(2/3) from canonical singlet normalization. For positive masses, equal nonzero total angle and shared B₀ ≠ 0 and f > 0, comparison on the linearly aligned branch multiplies this factor by (1/m_u + 1/m_d)/(1/m_u + 1/m_d + 1/m_s). The ratio lies strictly below the printed factor for finite positive masses and tends to it as m_s tends to infinity at fixed m_u and m_d. For B₀ > 0 this branch minimizes the quadratic mass potential. At zero angle both coefficients vanish and the same ratio applies to their slopes for B₀ ≠ 0.
+      T001-205 (T001_205.linear_allocation_iff, T001_205.common_coefficient) treats the three-flavour linear phase allocation (x + y + z = t, a x = b y = c z for a, b, c > 0) and not the cubic meson coefficient or sqrt(2/3) factor named in this item.
   - id: "Ai:2024cnp#ASSUMP-93"
     kind: assumption
     title: Infinite volume and finite action as premise for integer sectors

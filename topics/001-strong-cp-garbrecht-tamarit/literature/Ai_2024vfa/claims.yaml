@@ -2830,14 +2830,35 @@ items:
       - "Ai:2024vfa#ASSUMP-12"
       - "Ai:2024vfa#ASSUMP-13"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.strict_rephased_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.derivative_along_rephased_orbit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.conjConstraint
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.conjConstraint_eq_conj
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.ker_conjConstraint_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.rephasedElectric_preserves_ker_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.bulkElectric_preserves_ker_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.rephasedHamiltonian_preserves_ker_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.bulkHamiltonian_preserves_ker_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.gaugeInvariant_hamiltonian_classification
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:34:39Z"
-    notes: "Ai:2024vfa#EQ-12 gives the basis change and Ai:2024vfa#EQ-13 the earlier infinitesimal constraint."
+    notes: "Ai:2024vfa#EQ-12 gives the basis change and Ai:2024vfa#EQ-13 the earlier infinitesimal constraint.
+      In the 1D character-sector model of T001-186, derivative_along_rephased_orbit computes the orbit derivative i(k - b) times the rephased lift, which is orbit-invariant iff k = b when u is somewhere nonzero (strict_rephased_iff). In the 2D PlaneSpec model of T001-187 and T001-202, conjConstraint s W Psi = d_v Psi - i s (d_v W) Psi equals exp(i s W) d_v (exp(-i s W) Psi) (conjConstraint_eq_conj for v-differentiable W, Psi) and, for v-differentiable Psi, has kernel {exp(i s p.W(u,v)) f(u)} (ker_conjConstraint_iff); for p.guu != 0, p.gam != 0, and any v-independent potential V_0(u), conjConstraint s p.W commutes (on Smooth2 = C^3(R^2) wavefunctions) with, and its kernel is preserved (on C^2 profiles f(u)) by, rephasedHamiltonian iff s = alpha and bulkHamiltonian iff s = 0 (gaugeInvariant_hamiltonian_classification, extending the V = 0 electric-only characterizations rephasedElectric/bulkElectric_preserves_ker_iff to V_0(u) and specializing rephasedHamiltonian/bulkHamiltonian_preserves_ker_iff for v-differentiable V). Not covered: continuum 4D Yang-Mills functional derivatives delta/delta A(sigma_{dF_4}) and infinite-dimensional Hilbert-space domains."
   - id: "Ai:2024vfa#EQ-18"
     kind: equation
     title: Unit transitions and their powers in the primed basis
@@ -2861,14 +2882,27 @@ items:
       - "Ai:2024vfa#ASSUMP-14"
       - "Ai:2024vfa#ASSUMP-15"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.TranslationPhase.full_turn_periodic_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.TranslationPhase.invariant_under_all_translations_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.strict_rephased_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.bloch_iff_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.compensatedCS_along_path_const
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.no_boundary_only_real_compensation
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:34:40Z"
-    notes: "See Ai:2024vfa#EQ-17 and Ai:2024vfa#CLAIM-08."
+    notes: "See Ai:2024vfa#EQ-17 and Ai:2024vfa#CLAIM-08.
+      In 1D models (T001-186, T001-50), invariance of phase k under all continuous real translations forces k = 0 (invariant_under_all_translations_iff), 2 pi-periodicity holds iff k in Z (full_turn_periodic_iff), rephased lifts with somewhere-nonzero u are orbit-invariant iff k = b (strict_rephased_iff), and for smooth f and real t, Bloch t f holds iff twist (-t) f is 1-periodic (bloch_iff_periodic). In 3D on the unit cube (T001-187), in a complete normed C-algebra R with continuous linear functional tau, compensatedCS_along_path_const keeps the coboundary-compensated functional constant along a C^2 pointwise-invertible transformation U acting on A, while for SU(2) no_boundary_only_real_compensation proves that for any C^1 potential A and any functional F depending only on the potential's values on the six boundary hyperplanes {x | x_i = 0 or x_i = 1}, csFunctional + F still shifts by 1 under Vk 1. Not covered: continuum 4D Yang-Mills wave functionals Psi'[A] on T^3 and composing arbitrary U_4^(1) from infinitesimal transformations 1 + i Omega_K."
   - id: "Ai:2024vfa#EQ-19"
     kind: equation
     title: Gauge invariance in the primed basis
@@ -2890,14 +2924,23 @@ items:
       - "Ai:2024vfa#ASSUMP-11"
       - "Ai:2024vfa#ASSUMP-14"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.OrbitRestriction.restrictionEquiv
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.strict_rephased_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.free_iff_constant
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_220.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_220.tied_iff_class
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:34:42Z"
-    notes: "The preceding power law is Ai:2024vfa#EQ-18. Ai:2024vfa#ASSUMP-03 uses gauge invariance in the subsequent parity argument."
+    notes: "The preceding power law is Ai:2024vfa#EQ-18. Ai:2024vfa#ASSUMP-03 uses gauge invariance in the subsequent parity argument.
+      Models gauge-invariant wave functions in the primed basis via cocycle orbit-slice equivalence given a normalized section s with s y • b = y and s b = 1 (T001_186.OrbitRestriction.restrictionEquiv), rephased invariance iff k = b for somewhere-nonzero u (strict_rephased_iff), and finite group-link chains in T001-220 where free endpoint gauge invariance forces constant functions (free_iff_constant) and identified-endpoint invariance for continuous functions on nonempty chains (n + 1 links) in a topological group G factors through continuous class functions of the holonomy (tied_iff_class). Not covered: continuum Yang-Mills configuration-space wave functionals Psi'[A] = Psi'_{g.i.}[A] on T^3."
   - id: "Ai:2024vfa#EQ-20"
     kind: equation
     title: Original-basis phase for the unit transition
@@ -2920,14 +2963,29 @@ items:
       - "Ai:2024vfa#ASSUMP-15"
     validity_limits:
       - "Ai:2024vfa#LIMIT-07"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.rephase_lift
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.lift_translate
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.strict_rephased_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.bloch_phase_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.ker_conjConstraint_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.csFunctional_unitPath_nhatPot
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.gaugeInvariant_hamiltonian_classification
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:34:42Z"
-    notes: "Ai:2024vfa#EQ-18 supplies invariance for integer n. Compare the undetermined phase in Ai:2024vfa#EQ-10."
+    notes: "Ai:2024vfa#EQ-18 supplies invariance for integer n. Compare the undetermined phase in Ai:2024vfa#EQ-10.
+      In 1D models (T001-186, T001-50), rephased orbit invariance for somewhere-nonzero u fixes the original-basis translation phase to k = b (rephase_lift, lift_translate, strict_rephased_iff; and Bloch t (phase kappa) iff kappa = t + 2 pi n via bloch_phase_iff). In the 2D PlaneSpec model (T001-187, T001-202) with p.guu != 0, p.gam != 0, and v-independent V_0(u), on v-differentiable states (ker_conjConstraint_iff), C^2 profiles f(u) (kernel preservation), and Smooth2 = C^3(R^2) wavefunctions (commutation), rephasedHamiltonian selects s = alpha while bulkHamiltonian selects s = 0 (gaugeInvariant_hamiltonian_classification). Along the 3D SU(2) path unitPath t acting on nhatPot lam mu, csFunctional_unitPath_nhatPot shifts by 1 from t = 0 to t = 1 via winding term t - sin(2 pi t)/(2 pi) plus intermediate boundary-flux contribution -(2 lam/pi) sin^2(pi t). Not covered: continuum 4D Yang-Mills wave functionals on T^3 with theta - theta_Pi."
   - id: "Ai:2024vfa#EQ-21"
     kind: equation
     title: Thermal sector sum after the basis change
@@ -2978,14 +3036,23 @@ items:
     assumptions:
       - "Ai:2024vfa#ASSUMP-17"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.constraint_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.D_primed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_173.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_173.rephased_constraint_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.conjConstraint_eq_conj
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:34:44Z"
-    notes: "The preceding change of basis is already recorded as Ai:2024vfa#DEF-02. See also Ai:2024vfa#LIMIT-04."
+    notes: "The preceding change of basis is already recorded as Ai:2024vfa#DEF-02. See also Ai:2024vfa#LIMIT-04.
+      Proves the algebraic/differential equivalence between the primed directional derivative vanishing and the shifted original-basis derivative vanishing in 1D smooth/differentiable models (T001_50.constraint_iff, D_primed; T001_173.rephased_constraint_iff for differentiable w, psi) and the 2D model (T001_187.conjConstraint_eq_conj for v-differentiable W, Psi). Not covered: continuum Minkowski Yang-Mills functional derivatives delta/delta A(sigma_gauge) and identification with the identity component of the Minkowski gauge group."
   - id: "Ai:2024vfa#EQ-23"
     kind: equation
     title: Minkowski states with the restriction lifted
@@ -3007,14 +3074,21 @@ items:
       - "Ai:2024vfa#ASSUMP-17"
       - "Ai:2024vfa#ASSUMP-18"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_50.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.RealLine.constraint_solutions
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.rephase_lift
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.ker_conjConstraint_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:34:44Z"
-    notes: "The authors use the connectedness assertion at line 723 and Ai:2024vfa#EQ-22. Ai:2024vfa#DEF-02 records the basis change."
+    notes: "The authors use the connectedness assertion at line 723 and Ai:2024vfa#EQ-22. Ai:2024vfa#DEF-02 records the basis change.
+      Proves in 1D smooth functions (T001_50.constraint_solutions) and the 2D PlaneSpec model (T001_187.ker_conjConstraint_iff for v-differentiable Psi) that states annihilated by the conjugated constraint have the exact form exp(i s W) times an invariant function; in the 1D character-sector model, T001_186.CharacterSector.rephase_lift proves the corresponding algebraic rephasing identity mode (-b) a * lift k u a t = lift (k - b) u a t (reducing lift b u to mode b a times the orbit-invariant lift 0 u). Not covered: lifting the Minkowski constant-at-infinity condition and establishing full gauge invariance of continuum Minkowski wave functionals Psi'[A]."
   - id: "Ai:2024vfa#EQ-24"
     kind: equation
     title: Minkowski vacuum amplitude at zero temperature
@@ -3065,13 +3139,26 @@ items:
     assumptions:
       - "Ai:2024vfa#ASSUMP-11"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.faceTransition_unitPath_z
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.faceTransition_unitPath_z_endpoints
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.no_periodic_unit_path
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.no_rel_boundary_unit_path
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.pairRelated_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.unrestricted_orbits
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:35:09Z"
+    notes: "For SU(2) on [0,1]^3 (T001-187), faceTransition_unitPath_z evaluates the z-face transition along unitPath t to unitPath t at z = 1 (equal to 1 at t = 0 and t = 1 by faceTransition_unitPath_z_endpoints), and no_periodic_unit_path / no_rel_boundary_unit_path prove that no jointly C^2, pointwise-invertible (on R x R^3) 2x2 matrix path H from H 0 = 1 to winding 1 on [0,1]^3 can remain globally 1-periodic (Periodic3) for all s in [0,1] or remain fixed to H 0 = 1 for all s in [0,1] on the six boundary hyperplanes {x in R^3 | x_i = 0 or x_i = 1}. T001_186.pairRelated_iff and unrestricted_orbits give the 1D circle-transition analogue. Not covered: general T^3 transition-function cocycles U_4 and gauge groups beyond SU(2) on the unit cube."
   - id: "Ai:2024vfa#CLAIM-06"
     kind: claim
     title: Derivatives omitted from the Hamiltonian
@@ -3089,14 +3176,31 @@ items:
       - "Ai:2024vfa#ASSUMP-12"
       - "Ai:2024vfa#ASSUMP-13"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.scalar_action
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.pair_mode_energy
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.rephasedElectric_preserves_ker_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.bulkElectric_preserves_ker_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.rephasedHamiltonian_preserves_ker_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.bulkHamiltonian_preserves_ker_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.rephased_spectral_core_evolution
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.bulk_spectral_core_evolution
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:35:10Z"
-    notes: "Ai:2024vfa#EQ-17 gives the corresponding condition on Ψ′."
+    notes: "Ai:2024vfa#EQ-17 gives the corresponding condition on Ψ′.
+      In the 1D character-sector model (T001-186), scalar_action and pair_mode_energy show the shifted kinetic operator acts with eigenvalues (k - b)^2/2 and (n + k - b)^2/2 (removing the orbit derivative when k = b). In the 2D PlaneSpec model (T001-187, T001-202) on C^2 profiles f(u) with p.guu != 0, p.gam != 0, and v-independent V, rephasedElectric/rephasedHamiltonian preserve the constraint kernel iff s = alpha whereas bulkElectric/bulkHamiltonian preserve it iff s = 0; for the harmonic potential V(u, v) = omega^2 u^2 / 2, rephased_spectral_core_evolution (p.guu > 0, omega > 0) evolves finite superpositions in ker G_alpha under rephasedHamiltonian with alpha-independent 1D harmonic eigenvalues omega * sqrt(p.guu) * (n + 1/2) (so d_v drops out in the primed basis on v-independent profiles f(u), equivalently P_v^reph = -i G_alpha annihilates ker G_alpha) and coefficient l^2-norm preserved, while bulk_spectral_core_evolution (p.guu > 0, p.guu*p.gvv - p.guv^2 > 0, omega > 0) constructs the corresponding finite-span harmonic evolution in ker G_0. Not covered: continuum Yang-Mills Hamiltonian, Hermiticity and slice-independence derivation on a gauge-fixing hypersurface A, and infinite-dimensional operator domains."
   - id: "Ai:2024vfa#CLAIM-07"
     kind: claim
     title: Large transformations within the enlarged class
@@ -3114,14 +3218,35 @@ items:
       - "Ai:2024vfa#ASSUMP-11"
       - "Ai:2024vfa#ASSUMP-14"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.unitPath
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.unitPath_contDiff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.unitPath_su
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.unitPath_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.unitPath_one
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.winding_unitPath
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.no_periodic_unit_path
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.no_rel_boundary_unit_path
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.unrestricted_orbits
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.winding_orbits
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:35:12Z"
-    notes: "See Ai:2024vfa#LIMIT-04 for the scope of the earlier argument."
+    notes: "See Ai:2024vfa#LIMIT-04 for the scope of the earlier argument.
+      For SU(2) on the unit cube [0,1]^3, T001-187 constructs the smooth SU(2) homotopy unitPath from 1 (t = 0) to Uk 1 (t = 1) with winding t - sin(2 pi t)/(2 pi) (reaching 1 at t = 1), while proving no jointly C^2, pointwise-invertible (on R x R^3) 2x2 matrix path H from H 0 = 1 to winding 1 on [0,1]^3 can stay globally 1-periodic (Periodic3) for all s in [0,1] (no_periodic_unit_path) or fixed to H 0 = 1 on the six boundary hyperplanes {x in R^3 | x_i = 0 or x_i = 1} for all s in [0,1] (no_rel_boundary_unit_path). T001-186 proves the 1D orbit analogue (unrestricted_orbits vs winding_orbits). Not covered: general simple compact gauge groups beyond SU(2) on [0,1]^3, arbitrary torus transition functions U_4^(1), and functional-derivative quantization."
   - id: "Ai:2024vfa#CLAIM-08"
     kind: claim
     title: Building a unit transition
@@ -3140,14 +3265,27 @@ items:
       - "Ai:2024vfa#ASSUMP-14"
       - "Ai:2024vfa#ASSUMP-15"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.unitPath
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.winding_unitPath
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.hasDerivAt_winding_unitPath
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.no_rel_boundary_unit_path
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.csFunctional_hasDerivAt_gauge_linear
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.gaugeBoundaryVariation_eq_linear_flux
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:35:12Z"
-    notes: Line 669 describes the usual large transformations as constant at the boundary. The quotation retains the wording about U₄⁽¹⁾ at line 671.
+    notes: "Line 669 describes the usual large transformations as constant at the boundary. The quotation retains the wording about U₄⁽¹⁾ at line 671.
+      For SU(2) on [0,1]^3, T001-187 connects 1 to Uk 1 smoothly via unitPath with winding derivative 2 sin^2(pi t) (winding_unitPath, hasDerivAt_winding_unitPath), proves no jointly C^2, pointwise-invertible (on R x R^3) 2x2 matrix path from H 0 = 1 fixed on the six boundary hyperplanes {x in R^3 | x_i = 0 or x_i = 1} for s in [0,1] achieves winding 1 (no_rel_boundary_unit_path), and proves in a complete normed C-algebra R for C^2 fields A, h and continuous cyclic trace tau that the first-order (t = 0) variation of csFunctional along A + t covD (-I) A h equals the outward boundary flux of flux tau A (pd h) / (8 pi^2) (csFunctional_hasDerivAt_gauge_linear, gaugeBoundaryVariation_eq_linear_flux), so this first-order variation vanishes whenever tangential derivatives pd j h vanish on the faces (e.g., for C^2 generators vanishing on d[0,1]^3). Not covered: discrete product composition prod(1 + i Omega_K) for arbitrary U_4^(1) in general gauge groups or the inference to wave-functional invariance."
   - id: "Ai:2024vfa#CLAIM-09"
     kind: claim
     title: Scope of the derivative constraint
@@ -3165,7 +3303,7 @@ items:
       - "Ai:2024vfa#ASSUMP-11"
     validity_limits:
       - "Ai:2024vfa#LIMIT-14"
-    formalization_status: extracted
+    formalization_status: partially_proved
     lean_refs:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_221.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_221.reflect_iff_sector
@@ -3173,13 +3311,28 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_221.ground_levels
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_221.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_221.disjoint_levels
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.derivative_along_rephased_orbit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.conjConstraint_eq_conj
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.ker_conjConstraint_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.csFunctional_hasDerivAt_gauge_linear
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.exA_omegaNP_split
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.rephasedElectric_preserves_ker_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.rephasedHamiltonian_preserves_ker_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:06:08Z"
     notes: "See Ai:2024vfa#EQ-17 for the primed constraint and Ai:2024vfa#LIMIT-14 for its scope.
-      T001-221 takes the class Peter–Weyl basis as input for a separate circle model. Connected invariance admits both central phases. For positive kinetic scale κ their lowest energies are 0 and 3κ/4. The derivative constraint on the continuum boundary is outside this calculation."
+      T001-221 takes the class Peter–Weyl basis as input for a separate circle model. Connected invariance admits both central phases. For positive kinetic scale κ their lowest energies are 0 and 3κ/4. The derivative constraint on the continuum boundary is outside this calculation.
+      In T001-187, csFunctional_hasDerivAt_gauge_linear (in a complete normed C-algebra R, for C^2 fields A, h and continuous cyclic tau) and the explicit SU(2) witness exA_omegaNP_split compute a linear variation of csFunctional equal to b/(4 pi) for exA and omegaNP (nonzero whenever b != 0); in 1D, T001_186.CharacterSector.derivative_along_rephased_orbit computes the orbit derivative i(k - b) times the rephased lift, while in the 2D PlaneSpec model, for v-differentiable W and Psi, conjConstraint_eq_conj and ker_conjConstraint_iff equate d_v Psi' = 0 with d_v Psi = i s (d_v W) Psi (nonzero whenever s != 0, d_v W != 0, and Psi != 0), and rephasedElectric_preserves_ker_iff / T001_202.rephasedHamiltonian_preserves_ker_iff characterize kernel preservation on C^2 profiles f(u) (selecting s = alpha when p.guu != 0, p.gam != 0, and V is v-independent). Not covered: continuum 4D Yang-Mills functional derivatives on T^3."
   - id: "Ai:2024vfa#CLAIM-10"
     kind: claim
     title: Simultaneous phase removal
@@ -3198,14 +3351,27 @@ items:
     assumptions:
       - "Ai:2024vfa#ASSUMP-15"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.rephase_lift
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.IntervalRealization.spectrum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_174.hamiltonian_intertwines
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.BlochBoundary.RephasedHilbert.twisted_to_periodic_spectrum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.rephased_spectral_core_evolution
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.bulkEnergy_gt_rephasedEnergy
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:35:14Z"
-    notes: "See Ai:2024vfa#EQ-20 and Ai:2024vfa#EQ-12."
+    notes: "See Ai:2024vfa#EQ-20 and Ai:2024vfa#EQ-12.
+      In 1D models, T001_186.IntervalRealization.spectrum depends only on k - b (eliminating b when k = b via rephase_lift), and T001_174.hamiltonian_intertwines (C^2 W, f) and twisted_to_periodic_spectrum equate the magnetic-graph spectrum at coupling b and boundary angle 0 (periodic on smooth representatives when L > 0 and W is C^2 with W(x + L) = W(x) + 1) with the zero-coupling twisted spectrum (0, b). In the 2D PlaneSpec model of T001-202 (p.guu > 0, omega > 0), rephased_spectral_core_evolution has alpha-independent energies, whereas under p.guu*p.gvv - p.guv^2 > 0 bulkEnergy strictly exceeds rephasedEnergy iff alpha != 0 and p.kap != 0 (bulkEnergy_gt_rephasedEnergy). Not covered: continuum 4D Yang-Mills/QCD CP-odd parameter removal and physical Hilbert space."
   - id: "Ai:2024vfa#CLAIM-11"
     kind: claim
     title: Restriction to normalizable states
@@ -3224,14 +3390,23 @@ items:
       - "Ai:2024vfa#ASSUMP-12"
       - "Ai:2024vfa#ASSUMP-13"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.cover_memLp_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CellNormalization.memLp_iff_ae_zero_of_periodic_norm
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.CharacterSector.slice_pairing
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.product_pairing_eq_section
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:06:08Z"
-    notes: "The eigenvalue fixed by the observables is given in Ai:2024vfa#EQ-20. Compare Ai:2024vfa#EQ-09 and Ai:2024vfa#EQ-11."
+    notes: "The eigenvalue fixed by the observables is given in Ai:2024vfa#EQ-20. Compare Ai:2024vfa#EQ-09 and Ai:2024vfa#EQ-11.
+      In 1D models (T001-186), cover_memLp_iff and memLp_iff_ae_zero_of_periodic_norm (for period L > 0) prove that periodic-norm states not almost everywhere zero (and nonzero modes c * mode k in cover_memLp_iff) fail to lie in L^2(R), while slice_pairing shows the pointwise mixed density on a fixed slice is independent of the orbit coordinate a; on a product space X x K with s-finite mu and probability measure nu, T001_175.product_pairing_eq_section proves that the pairing of invariant states with integrable overlap equals the integral over any graph section s : X -> K. Not covered: continuum Yang-Mills gauge-fixed inner product on A and the inference from non-constant boundary transitions on dF_4 to Hilbert-space restriction."
   - id: "Ai:2024vfa#CLAIM-12"
     kind: claim
     title: Comparison with a parity argument
@@ -3346,13 +3521,26 @@ items:
     assumptions: []
     validity_limits:
       - "Ai:2024vfa#LIMIT-09"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.winding_Vk
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.csFunctional_shift_Vk
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.winding_VkN
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.csFunctional_shift_VkN
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_159.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_159.winding_homotopy_invariant_rel_boundary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.no_rel_boundary_unit_path
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:06:08Z"
+    notes: "For SU(2) and block-embedded SU(N) (N >= 2) on the unit cube [0,1]^3 (T001-159, T001-187), the boundary-constant smooth maps Vk k and VkN N k have winding k and shift csFunctional by k in Z for every C^1 potential A (winding_Vk, csFunctional_shift_Vk, winding_VkN, csFunctional_shift_VkN), while winding_homotopy_invariant_rel_boundary (in a complete normed C-algebra R with continuous cyclic tau, for a jointly C^2 pointwise-invertible homotopy H on R x R^3 fixed in s in [0,1] on all six boundary hyperplanes {x in R^3 | x_i = 0 or x_i = 1}) and no_rel_boundary_unit_path (specialized to 2x2 matrices and winding 1) prove that maps of nonzero winding cannot be joined to the identity relative to those six boundary hyperplanes. Not covered: continuum Minkowski R^3 decay-at-infinity maps, non-block-embedded SU(N) maps, and CP-odd transformation phases of Psi'."
   - id: "Ai:2024vfa#CLAIM-17"
     kind: claim
     title: Connectedness after lifting the restriction
@@ -3377,13 +3565,30 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_221.twist_sector
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_221.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_221.continuous_odd_vanishes
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.unitPath
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.unitPath_contDiff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.unitPath_su
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.unitPath_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.unitPath_one
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.winding_unitPath
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_187.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_187.no_rel_boundary_unit_path
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_186.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_186.unrestricted_orbits
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:35:22Z"
     notes: "The comparison restriction is Ai:2024vfa#LIMIT-09.
-      T001-221 assumes that the circle gauge functions have periodic or antiperiodic SU(2) lifts. Integer and half-integer spins occur in the respective sectors. A measurable sign of the half-trace exchanges the two L² constraints. For positive kinetic scale their energy levels are disjoint. The connectedness claim for the continuum transformation group remains open here."
+      T001-221 assumes that the circle gauge functions have periodic or antiperiodic SU(2) lifts. Integer and half-integer spins occur in the respective sectors. A measurable sign of the half-trace exchanges the two L² constraints. For positive kinetic scale their energy levels are disjoint. The connectedness claim for the continuum transformation group remains open here.
+      On the unit cube [0,1]^3 for SU(2), T001-187 constructs an unrestricted smooth SU(2) path unitPath from 1 to Uk 1 with winding 1 at t = 1 (while no_rel_boundary_unit_path rules out any jointly C^2, pointwise-invertible (on R x R^3) 2x2 matrix path from 1 to winding 1 fixed on the six boundary hyperplanes {x in R^3 | x_i = 0 or x_i = 1} for s in [0,1]), and T001_186.unrestricted_orbits proves single-orbit transitivity of unrestricted derivative shifts on continuous 1D profiles (classifying pair orbits by s * exp(coordinate B) = t * exp(coordinate A)). Not covered: connectedness of the full unrestricted Minkowski R^3 gauge group after dropping U(x) -> const at infinity and gauge groups beyond SU(2) on [0,1]^3; status remains extracted."
   - id: "Ai:2024vfa#CLAIM-18"
     kind: claim
     title: Extension of the Minkowski constraint
@@ -3635,14 +3840,23 @@ items:
     assumptions:
       - "Ai:2024vfa#ASSUMP-16"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_202.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_202.exp_unitaryPhase4_conj
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_38.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_shiftedMomentum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_49.lean
+        declaration: LeanHEP.Topics.StrongCP.MomentumShift.conj_matching_square
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_174.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_174.hamiltonian_intertwines
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:36:16Z"
-    notes: "See Ai:2024vfa#EQ-12."
+    notes: "See Ai:2024vfa#EQ-12.
+      T001_202.exp_unitaryPhase4_conj proves exp(U M U^dagger) = U exp(M) U^dagger for the 4x4 unitary phase matrix unitaryPhase4 p alpha and any 4x4 complex matrix M; in a commutative C-algebra with derivation D and phase unit E satisfying IsPhase D W c E, T001_38.conj_shiftedMomentum proves first-order shifted-momentum conjugation and T001_49.conj_matching_square proves ordered-square plus potential conjugation; T001_174.hamiltonian_intertwines (C^2 W, f) proves the 1D-differential Hamiltonian intertwining. Not covered: infinite-dimensional Yang-Mills thermal kernels <A_1|exp(-beta H)|A_2> and field eigenstates |A>."
   - id: "Ai:2024vfa#EQ-29"
     kind: equation
     title: Trace in the diagonal basis
@@ -3738,14 +3952,19 @@ items:
       - "Ai:2024vfa#ASSUMP-06"
       - "Ai:2024vfa#ASSUMP-21"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.graph_meets_orbit_once
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_175.lean
+        declaration: LeanHEP.Topics.StrongCP.WindingSlice.translate_free
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:36:20Z"
-    notes: The quoted premise concerns the orbit representative. The conclusion is stated for the transformation.
+    notes: "The quoted premise concerns the orbit representative. The conclusion is stated for the transformation.
+      T001_175.WindingSlice.graph_meets_orbit_once proves on a product space X x K with translation action that for any graph section s : X -> K and any z in X x K there is a unique base point x : X in the orbit hitting (x, s x), while WindingSlice.translate_free proves translate g z = z iff g = 1 (making the group element g = s x * z.2^-1 unique). Not covered: continuum Yang-Mills Gribov obstructions, non-free gauge orbits, and the gauge-fixing condition F(A_U) = 0."
   - id: "Ai:2024vfa#EQ-31"
     kind: equation
     title: Projector supported on the slice
@@ -3922,13 +4141,28 @@ items:
       - "Ai:2024vfa#ASSUMP-22"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.printed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.weighted
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.closed
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.composition
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.finite_failure
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.persistent_failure
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_197.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_197.varying_failure
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:36:31Z"
-    notes: "This substitutes Ai:2024vfa#EQ-31 and Ai:2024vfa#EQ-34 into Ai:2024vfa#EQ-33. The substitution retains the same open endpoint as EQ-33. The closing factor in T001-197 also belongs inside the integrations at L962."
+    notes: "This substitutes Ai:2024vfa#EQ-31 and Ai:2024vfa#EQ-34 into Ai:2024vfa#EQ-33. The substitution retains the same open endpoint as EQ-33. The closing factor in T001-197 also belongs inside the integrations at L962.
+      In the finite matrix-kernel model of T001-197, printed evaluates the open-endpoint slice product as sum over z of ((P K)^n)_{z a} and weighted proves the one-step diagonal-weight recurrence slices (diagonal w) K 1 (n+1) a = sum_x slices (diagonal w) K 1 n x * (w x * K x a), while closed and composition show that inserting the closing factor K a recovers (K * (P K)^n)_{a a} (and (K^{n+1})_{a a} when P K = K). Via explicit 2x2 (P = 1) counterexamples, finite_failure, persistent_failure, and varying_failure refute proportionality of the open-endpoint product to the closed diagonal amplitude for both constant and n-dependent proportionality factors. Not covered: continuum path-integral Faddeev-Popov measure and delta functionals; status remains extracted because the printed open-endpoint proportionality fails."
   - id: "Ai:2024vfa#EQ-36"
     kind: equation
     title: Elimination of the auxiliary fields and transformations
@@ -4124,13 +4358,18 @@ items:
       - "Ai:2024vfa#ASSUMP-06"
     validity_limits:
       - "Ai:2024vfa#LIMIT-13"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.faceFlux_three_eq_csFunctional_diff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_171.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_171.box_topoCharge_eq_eight_faces
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:36:41Z"
+    notes: "For C^1 (faceFlux_three_eq_csFunctional_diff) and C^2 (box_topoCharge_eq_eight_faces, a <= b, continuous cyclic tau) potentials in a normed unital C-algebra on a 4-box [a, b], T001-171 proves that the temporal (l = 3) face flux of printedK equals csFunctional on the bottom face minus csFunctional on the top face (hence vanishes when the spatial potential agrees on both time faces), while the box topological integral equals the sum of all four opposite-pair face fluxes (retaining the three spatial face fluxes). Not covered: continuum T^4 path-integral gauge fixing to A and global topological charge quantization."
   - id: "Ai:2024vfa#CLAIM-31"
     kind: claim
     title: Sector sum with periodic data

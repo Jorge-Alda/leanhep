@@ -964,14 +964,27 @@ items:
     mathematical_summary: The authors state that instanton calculus can reproduce both the partition-function form and the alignment of the correlators with the α_i.
     assumptions: []
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_sectorZ
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.hasSum_sectorCorr
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.tendsto_normCorr_euclidean
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_102.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_102.volume_first_common_rotation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Counting.partition_sector
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Mass.volume_first
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:48Z"
-    notes: "The underlying results appear in Ai:2022htq#EQ-02 and Ai:2022htq#EQ-03."
+    notes: "The underlying results appear in Ai:2022htq#EQ-02 and Ai:2022htq#EQ-03.
+      In the one-flavour dilute instanton gas algebra of T001-102, summing instanton-anti-instanton pairs at fixed charge d recovers (-1)^d exp(i d (alpha + theta)) I_d(2 y V) for all complex y, V (hasSum_sectorZ) and resums the correlator for V != 0, m != 0 (hasSum_sectorCorr); at fixed cutoff N and real kappa > 0, the Euclidean volume-first ratio tends to volumeLimit (tendsto_normCorr_euclidean), and for an involution g5 with g5^2 = 1 and nonzero chiral projectors a common chiral rotation removes alpha from two c_i exp(-i alpha g5) factors (chiralPhase g5 alpha = exp(i alpha) P_L + exp(-i alpha) P_R; volume_first_common_rotation). In the factorial block-determinant model of T001-191, Counting.partition_sector recovers exp(i d (theta + alpha)) I_d(2 x m) and Mass.volume_first yields exp(-i k alpha) for c > 0, m > 0 at any cutoff N with dirichletKernel N (theta + alpha) != 0. Not covered: multi-flavour 2N_f continuum QCD instanton calculus, effective 't Hooft vertex matching, and exceptional cutoffs where the Dirichlet sum vanishes."
   - id: "Ai:2022htq#CLAIM-05"
     kind: claim
     title: Scope of the phase result under sector summation
@@ -989,14 +1002,29 @@ items:
       - "Ai:2022htq#ASSUMP-06"
     validity_limits:
       - "Ai:2022htq#LIMIT-03"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.fixed_physical_value
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.physical_outer_limit_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_194.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_194.physical_sum_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Mass.fixed_charge_volume_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Mass.volume_first
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_191.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_191.Mass.full_at_all_scales
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_166.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_166.order_of_limits_phase_noncommute
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:48Z"
-    notes: "Ai:2022htq#EQ-07 records the phase and Ai:2022htq#CLAIM-02 compares it with the opposite order."
+    notes: "Ai:2022htq#EQ-07 records the phase and Ai:2022htq#CLAIM-02 compares it with the opposite order.
+      In the one-flavour scalar DIGA model of T001-194, fixed_physical_value gives b + (kappa/m) L exp(i alpha) + (kappa/m) R exp(-i alpha) at every fixed sector d as x -> +infinity, physical_outer_limit_iff shows the symmetric-cutoff outer N -> infinity limit gives the same value iff (kappa/m) L exp(i alpha) = (kappa/m) R exp(-i alpha) or dirichletSum N (-phase (chi + phi)) != 0 for all N, and physical_sum_first (for chi + phi = alpha + theta) gives b - (kappa/m) L exp(-i theta) - (kappa/m) R exp(i theta) when summing sectors first; note these theorems quantify over all real m using Lean's totalized division (at m = 0, kappa/0 = 0 makes the chiral terms vanish and the equality disjunct in physical_outer_limit_iff hold trivially; the physical kappa/m interpretation assumes m > 0). In T001-191 (c > 0, m > 0), Mass.fixed_charge_volume_first and Mass.volume_first (when dirichletKernel N (theta + alpha) != 0) both give exp(-i k alpha), whereas Mass.full_at_all_scales gives exp(i k theta). T001_166.order_of_limits_phase_noncommute gives a compact-rotor noncommutativity witness at beta > 0, theta = pi/2, alpha = 0, m = 1 (N -> infinity first at fixed T >= 1 gives i, vs T -> infinity first at fixed N gives 1). Not covered: multi-flavour 't Hooft vertex matching, the claim that mathematical consistency forces one order of limits, and CP conservation in full QCD."
   - id: "Ai:2022htq#CLAIM-06"
     kind: claim
     title: Predicted phases of the chiral determinant terms
@@ -1037,14 +1065,23 @@ items:
     assumptions:
       - "Ai:2022htq#ASSUMP-07"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Claims/RotorAndChiralEFT.lean
+        declaration: LeanHEP.Topics.StrongCP.chiral_potential_global_min_at_aligned_xi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_200.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_200.claim140_aligned_condensate_cancellation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_35.lean
+        declaration: LeanHEP.Topics.StrongCP.NucleonSpurion.Kang_re_eq_zero_of_sum_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_104.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_104.aligned_pion_zero
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:49Z"
-    notes: "The phase conclusion is Ai:2022htq#CLAIM-06."
+    notes: "The phase conclusion is Ai:2022htq#CLAIM-06.
+      At aligned determinant phases in tree-level chiral EFT potentials: chiral_potential_global_min_at_aligned_xi (B0, m_u, m_d, lam >= 0) proves that at xi = -thetabar, (-thetabar/2, -thetabar/2) globally minimizes the two-flavour static potential with zero residual phase; T001_200.claim140_aligned_condensate_cancellation proves that at xi = -(alpha_u + alpha_d), phi_u = -alpha_u, phi_d = -alpha_d the full two-flavour meson potential equals the zero-phase potential for all meson fields (p1, p2, p3, q); NucleonSpurion.Kang_re_eq_zero_of_sum_zero (T001_35.lean) proves Re(Kang) = 0 for m_1, m_2 > 0, |phi_1 - phi_2| < 2 pi, phi_1 + phi_2 = xi, m_1 sin(beta/2 + phi_1) = m_2 sin(beta/2 + phi_2), and beta + xi = 0; T001_104.aligned_pion_zero proves the three-flavour cubic pion coupling vanishes at any global minimizer phi : Fin 3 -> R of the diagonal-angle potential shiftedPotential when f, b > 0, m_i >= 0, and xi + sum alpha_i in 2 pi Z. Not covered: matching QCD to ChPT, loop-level or hadronic neutron EDM calculations, and weak-interaction contributions."
   - id: "Ai:2022htq#CLAIM-08"
     kind: claim
     title: Singlet mass enhancement
@@ -1061,11 +1098,20 @@ items:
     assumptions:
       - "Ai:2022htq#ASSUMP-07"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_96.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_96.singlet_mass_sq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_198.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_198.etaPrime_curv_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.etaPrimeMassSq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_17.lean
+        declaration: LeanHEP.Topics.StrongCP.ChiralVacuumClassification.etaPrime_second_derivative
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-29T02:37:49Z"
-    notes: "See Ai:2022htq#CLAIM-06 and Ai:2022htq#CLAIM-07."
+    notes: "See Ai:2022htq#CLAIM-06 and Ai:2022htq#CLAIM-07.
+      Tree-level chiral-potential curvature formulas retain the determinant contribution to the singlet mass squared: for f != 0, T001_96.singlet_mass_sq yields 12 |lam| f^2 at zero quark masses and zero determinant phase (xi = 0, at U = 1) in the three-flavour model, while in the two-flavour model T001_198.etaPrime_curv_eq (for p.f != 0) yields massSumA + 8 c f^2 cos(xi - phi_u - phi_d) and T001_17.etaPrime_second_derivative (for f_pi != 0) yields 8 lam f_pi^2 cos(xi - phi_u - phi_d) + B0(m_u cos(thetabar/2 + phi_u) + m_d cos(thetabar/2 + phi_d)) (defining etaPrimeMassSq). Not covered: QCD derivation that c != 0 (or lam != 0) from effective-operator matching, loop corrections, and quantitative physical eta' mass predictions."
