@@ -1,0 +1,34 @@
+{
+  "id": "20270101T120759Z_arossia94_T001-223_e95760",
+  "task_id": "T001-223",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "In the periodic kinetic Gaussian with nonzero bare mass m, fixing total flux leaves the nonuniform scalar propagator unchanged and adds g²/[V m²(m²+g²)] to its position kernel. On unit nearest-neighbour cubes both ensembles have axial inverse correlation length 2 asinh(sqrt(m²+g²)/2) after the volume limit. Full-box flux susceptibilities are zero and m²/(m²+g²) for fixed and unrestricted flux. For nonempty windows both local susceptibilities approach the latter value when boundary energy per window site and occupied volume fraction vanish. At m=0 the constrained uniform scalar is flat. With g nonzero the unrestricted flux-first integral exists at zero bare mass although its joint density is not absolutely integrable.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_223.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 76,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1226,
+  "created_at": "2027-01-01T12:07:59Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "0239d0fd022429a2b6f6aa67e41f3da1074b37d26f27253e53c8a101e1e572c0",
+    "report_sha256": "e09be4ee29236a42ee297bf3e25be32c56e0e8f3f62e85260134c8d15ea2491b",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 3,
+    "attested_at": "2027-01-01T12:07:04Z"
+  }
+}
