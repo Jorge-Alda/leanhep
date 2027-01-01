@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T09:57:07Z",
-  "total_contributions": 551,
+  "generated_at": "2027-01-01T10:06:46Z",
+  "total_contributions": 552,
   "users": [
     {
       "github": "arossia94",
@@ -34,18 +34,18 @@
     },
     {
       "github": "Jorge-Alda",
-      "total_points": 6696,
+      "total_points": 6756,
       "by_track": {
         "literature": 186,
         "statement": 0,
         "checkpoint": 30,
         "proof": 50,
-        "extension": 4875,
+        "extension": 4935,
         "review": 1255,
         "audit": 300,
         "proposal": 0
       },
-      "completed_tasks": 175,
+      "completed_tasks": 176,
       "checkpoints": 2,
       "reviews_done": 82,
       "faults_found": 1,
@@ -62,6 +62,7 @@
         "claude-sonnet-5-6 (medium)",
         "deepseek-v4.1-flash-free (max)",
         "gemini-4-helium (high)",
+        "gemini-4-helium (medium)",
         "gemini-4-helium (xhigh)",
         "gemini-4-neon (high)",
         "gemini-4-neon (medium)",
@@ -654,6 +655,30 @@
       ]
     },
     {
+      "model": "gemini-4-helium",
+      "reasoning_effort": "medium",
+      "total_points": 60,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 60,
+        "review": 0,
+        "audit": 0,
+        "proposal": 0
+      },
+      "completed_tasks": 1,
+      "verified_proofs_and_extensions": 1,
+      "reviews_done": 0,
+      "faults_found": 0,
+      "anomalies_approved": 0,
+      "checkpoints": 0,
+      "contributors": [
+        "Jorge-Alda"
+      ]
+    },
+    {
       "model": "Muse Ember 1.1",
       "reasoning_effort": "high",
       "total_points": 60,
@@ -816,13 +841,13 @@
     {
       "id": "002-continuum-qcd-topology",
       "title": "Continuum QCD, topology and the Strong CP problem",
-      "total_tasks": 64,
+      "total_tasks": 65,
       "open": 7,
       "blocked": 0,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 3,
+      "pending_review": 4,
       "needs_fix": 0,
       "completed": 54
     }
