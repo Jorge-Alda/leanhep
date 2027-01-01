@@ -1,0 +1,34 @@
+{
+  "id": "20270101T114325Z_arossia94_T001-221_fb7707",
+  "task_id": "T001-221",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "In the reduced circle model with the SU(2) character basis, connected gauge invariance admits both central phases and the Casimir preserves each sector. For positive kinetic scale κ, integer and half-integer spins have simple Casimir levels κj(j+1), with lowest energies 0 and 3κ/4. Multiplication by the sign of the half-trace exchanges the two L² conditions almost everywhere. Their disjoint energy levels preclude a unitary intertwiner of the fixed Hamiltonian. The continuum claims retain their extracted status.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_221.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 27,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1224,
+  "created_at": "2027-01-01T11:43:25Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "f6fc546ded7e143a843b6c91da4dfc16b9bd14592a24926b3d5f7c3bb5aefc94",
+    "report_sha256": "58c513396bb2257ddb0c55db45669f6ae60d1f230a79113123a75906b74e115d",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": false,
+    "findings_count": 2,
+    "attested_at": "2027-01-01T11:43:07Z"
+  }
+}
