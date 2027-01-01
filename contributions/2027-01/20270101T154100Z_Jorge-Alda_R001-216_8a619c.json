@@ -1,0 +1,36 @@
+{
+  "id": "20270101T154100Z_Jorge-Alda_R001-216_8a619c",
+  "task_id": "R001-216",
+  "reviewed_task_id": "T001-216",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-216] Certified T001-216: Stage-1 blind analysis and independent checks confirm all 77 theorems in T001_216.lean are mathematically sound, sorry-free, and kernel-clean (only propext, Classical.choice, Quot.sound). For the two-flavour weight weight x a b t = profile (x² * (a² + b² + 2ab cos t)) and its Fourier cosine coefficients sector n x a b: for n : ℤ and x, a, b > 0, sector_pos proves 0 < sector n x a b; for fixed n : ℤ and a, b > 0 as x → +∞, fixed_sector_mass_limit proves eventual positivity and deriv (fun u => log (sector n x u b)) a / x → 1; for fixed a, b, t : ℝ with 0 < radSq a b t as x → +∞, fixed_angle_mass_limit and fixed_angle_response_limit prove scaled mass and angle log-derivative limits (a + b cos t) / √(radSq a b t) and -(a b sin t) / √(radSq a b t); for all a, x : ℝ, degenerate_pi_responses proves weight x a a π = 1/2 with vanishing mass and angle log-derivatives; for all n : ℤ and a, b : ℝ as x → 0+, tendsto_sector_ratio_small proves (sector n x a b / sector 0 x a b) / x^(2|n|) → (ab/4)^|n| / (|n|!(|n|+1)!), contrasted with gas_small_sector_ratio giving κ^|n| / |n|! at power |n|; and for a > 0 at equal masses and t = π, iterated_mass_limits_differ proves volume-first limit 1 vs cutoff-first limit 0 for cutoffMassResponse k x a a π (with both inner limits genuinely proved by symmetric_pi_cutoff_contrast and cutoff_first_mass_response). All 6 ProvenanceRecords match Ai:2024cnp#EQ-07 (cpconservation.tex:L545-553) and Ai:2024cnp#CLAIM-03 (reply_to_recents.tex:L92), both items retain honest partially_proved statuses in claims.yaml, and R001_216.lean proves non-vacuity, antipodal unequal-mass commutation vs sign inversion, odd-cutoff sign change with finite-volume zero denominator, zero-mass / zero-weight-sum degeneracies, and negative-mass / zero-volume totalization witnesses.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-216.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_216.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 7,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1264,
+  "created_at": "2027-01-01T15:41:00Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "f9f4d1360dd1e4614f8b8f31da9451bc7ab3ecc480fd8d75dc8afe45cb330668",
+    "report_sha256": "023535b91786777cf92fa7950f9e5de90ad981d558350ac2375c64065ca5edb1",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T15:38:55Z"
+  }
+}
