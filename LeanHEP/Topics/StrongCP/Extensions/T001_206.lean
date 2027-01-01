@@ -74,21 +74,22 @@ Continuum 4D three-form path integrals remain separate.
      `(m0sq / (m0sq - g²)) (1 - |W|/N)` for subcritical real `g² < m0sq` (and real critical
      `g² = m0sq` divergence to `+∞` for `W.card < N`), and `(m0sq / (m0sq + g²)) (1 - |W|/N)` for
      imaginary (all `g : ℝ`) with the limiting value tending to `0` as `m0sq → 0⁺` for `g ≠ 0`
-     (`coupled_susc_tendsto_and_screening`) — and large-`N` scaling together with both
-     order-of-limits non-commutativity results: full-volume vs. `N → ∞` for `κ ≠ 0`, and
-     fixed-`eps > 0` vs. `eps → 0⁺` on `chainDiv ((k + 1)² + 1)` for `m0sq > 0` (`g² < m0sq` real;
-     all `g : ℝ` imaginary) (`coupled_largeN_and_limits_do_not_commute`).
+     (`coupled_susc_tendsto_and_screening`).
+   - For `κ ≠ 0`, a fixed window gives limit `κ` while the full window gives zero at every
+     positive size. These are different window scalings. On the chain with `N = (k + 1)² + 1`
+     and prefix size `k + 1`, the two orders of `k → ∞` and `eps → 0⁺` give zero and `κ`,
+     respectively, for the subcritical real case and for every imaginary coupling (`coupled_largeN_and_limits_do_not_commute`).
 
 4. **Free-flux vs. zero-flux (`q = θ 1 + D L`) comparison:**
-   - Proves (`coupled_freeFlux_vs_zeroFlux`, for `N ≥ 1`, `m0sq > 0`, `im D ⊆ 1^⊥`) orthogonal
-     decoupling of `θ` in the `eps = 0` real-coupled action, shows that integrating over free
-     uniform flux `θ ∈ ℝ` adds `∓ g² P₀` so `span{1}` shifts to `m0sq ∓ g²` (restoring a uniform
-     mass-squared `(m0sq ∓ g²) I_N` across all `N` modes), and proves that under the explicit 1D
-     Gaussian free-flux weights `exp(-(1/2) N (1 ∓ g² / m0sq) θ²)`, the resulting variance
-     `⟨θ²⟩ = m0sq / (N (m0sq ∓ g²))` (valid for `g² < m0sq` in the real case and all `g : ℝ` in
-     the imaginary case) cancels `-M_W / N` identically:
-     `M_W * ⟨θ²⟩ + coupledSuscLim (m0sq / (m0sq ∓ g²)) N M_W = m0sq / (m0sq ∓ g²)` for every
-     `M_W : ℕ` (including full volume `M_W = N`).
+   - For `N ≥ 1`, `m0sq > 0` and `im D ⊆ 1^⊥`, `coupled_freeFlux_vs_zeroFlux` separates
+     the uniform flux from `D L` in the real action. The scalar integrals at fixed `η` add
+     `∓ g² P₀` to the Hessian (real sign first). If `im D = 1^⊥`, combining this shift with
+     the `eps → 0⁺` limit in `effMat_mode_shifts_and_tendsto` gives `(m0sq ∓ g²) I_N`.
+     With a smaller image, some nonconstant modes can keep their bare mass squared.
+   - Set `κ = m0sq / (m0sq ∓ g²)`, with `g² < m0sq` for the real weight. The stated scalar
+     Gaussian has variance `κ/N`. Adding `M_W` times that variance to `coupledSuscLim κ N M_W`
+     gives `κ` algebraically. Identifying that function with the limiting zero-flux
+     susceptibility for every nonempty window uses the full image hypothesis.
 
 - **Inspire Key:** `Ai:2024cnp` (`arXiv:2404.16026v2`)
 - **LaTeX Source:** `cpconservation.tex:L1027-L1080,L1104`
@@ -3271,8 +3272,8 @@ lemma chainDiv_transpose_initWindow_norm_sq {N M_W : ℕ} (hMpos : 1 ≤ M_W) (h
 /-- **Large-`N` scaling and non-commuting limits for the coupled model (`m0sq > 0`):**
 1. Fixed-`M_W` limit (`N → ∞`): `coupledSuscLim κ N M_W → κ`.
 2. Fixed-ratio limit (`M_k / N_k → r`): `coupledSuscLim κ N_k M_k → κ * (1 - r)`.
-3. Full-volume vs. `N → ∞` non-commutativity (for `κ ≠ 0`):
-   `coupledSuscLim κ (N + 1) (N + 1) = 0 → 0 ≠ κ`.
+3. For `κ ≠ 0`, the full-window sequence `coupledSuscLim κ (N + 1) (N + 1)` is identically
+   zero. Its limit differs from the fixed-window limit in part 1.
 4. Fixed-`eps > 0` vs. `eps → 0⁺` non-commutativity on `chainDiv ((k + 1)² + 1)` with
    `initWindow ((k + 1)² + 1) (k + 1)` for `m0sq > 0`, both real (`g² < m0sq`) and imaginary
    (all `g : ℝ`) couplings. -/
@@ -3417,14 +3418,17 @@ theorem coupled_largeN_and_limits_do_not_commute {m0sq g : ℝ} (hm0 : 0 < m0sq)
 `im D ⊆ 1^⊥`):**
 1. Orthogonal decoupling of `θ` from `L` in the `eps = 0` real-coupled action (`θ` couples only to
    `∑_i η_i`).
-2. Integrating `θ ∈ ℝ` in the real and imaginary actions adds `∓ g² P₀` to the effective
-   `η`-Hessian, restoring uniform mass-squared `(m0sq ∓ g²) • 1` across all `N` modes (`span{1}`
-   shifts too!).
+2. The two scalar integrals at fixed `η` give the Hessian corrections `∓ g² P₀`.
+   The matrix identities apply these corrections to the two explicit projector sums.
+   To identify those sums with the limiting Hessians, `effMat_mode_shifts_and_tendsto`
+   uses `im D = 1^⊥`. Under that hypothesis the corrected limits are `(m0sq ∓ g²) • 1`.
 3. Under the explicit 1D Gaussian free-flux weights `exp(-(1/2) N (1 ∓ g² / m0sq) θ²)`, the
    variance `⟨θ²⟩ = m0sq / (N (m0sq ∓ g²))` (for `g² < m0sq` in the real case and all `g : ℝ` in
-   the imaginary case) cancels the `-M_W / N` term in `coupledSuscLim` identically so
+   the imaginary case) satisfies
    `M_W * ⟨θ²⟩ + coupledSuscLim (m0sq / (m0sq ∓ g²)) N M_W = m0sq / (m0sq ∓ g²)` for every
-   `M_W : ℕ` (including full volume `M_W = N`). -/
+   `M_W : ℕ`. The zero-flux window limit in `coupled_susc_tendsto_and_screening` uses
+   `im D = 1^⊥` and a nonempty window. The scalar identity alone gives no joint
+   normalization at `eps = 0`. -/
 theorem coupled_freeFlux_vs_zeroFlux {N M : ℕ} (hN : 0 < N) {m0sq : ℝ} (hm0 : 0 < m0sq) (g : ℝ)
     (D : Matrix (Fin N) (Fin M) ℝ)
     (hIm : ∀ L : Fin M → ℝ, ∑ i : Fin N, (D *ᵥ L) i = 0) :

@@ -1,0 +1,36 @@
+{
+  "id": "20261231T223903Z_philip-soerensen-physics_R001-206_219634",
+  "task_id": "R001-206",
+  "reviewed_task_id": "T001-206",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "fault_found",
+  "summary": "[Review FAULT_FOUND on T001-206] T001-206 correctly computes the uniform flux shift, but the prose applied the resulting scalar Hessian to every matrix with zero column sums. For the single column (1, −1, 0) at bare mass squared 2 and coupling 1, the corrected third diagonal is 5/3 for real coupling and 7/3 for imaginary coupling at every positive regulator. The real singleton susceptibility there is zero despite a positive partition function.\n\nI proved these facts and the scalar Hessian limit under the full zero-sum image hypothesis. I corrected the extension documentation and the notes for CLAIM-131 and CLAIM-119, distinguishing different window scalings from the two orders of the regulator and size limits on the chain. The continuum pole question remains open in this model.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-206.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_206.lean"
+  ],
+  "metrics": {
+    "verdict": "fault_found",
+    "fault_category": "summary_drift",
+    "witness_theorems": 4,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1174,
+  "created_at": "2026-12-31T22:39:03Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "30ec2b9261398625eb3bec3b90801cadae186e1e84ea0acf11cabc1507edb9c3",
+    "report_sha256": "fb342ba406a084cda176b6283e4830203185675355a130da8e920330acbedb15",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 7,
+    "attested_at": "2026-12-31T22:13:58Z"
+  }
+}

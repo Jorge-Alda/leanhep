@@ -1,0 +1,40 @@
+review_task_id: R001-206
+reviewed_task_id: T001-206
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: fault_found
+fault_category: summary_drift
+blind_backtranslation: |-
+  Write q = D y for a real N by M matrix, b for the coefficient of |x|², e for the regulator and t = 1 or i. The two forms are S_t = (b|x|² + |q|² + e|y|²)/2 + t g x·q. The finite Gaussian identities use positive quadratic coefficients and ordinary products, including for complex linear terms. For e > 0, integrating y at fixed x gives a positive common factor times exp(−xᵀH_t x/2). On a DDᵀ mode of eigenvalue μ the curvature is b − t²g²μ/(μ+e). This step alone gives no joint normalization.
+
+  For N > 0 and image D exactly the zero-sum subspace, constants retain b. As e decreases to zero the complementary projector P = I − J/N (J all ones) has coefficient a = b − t²g². For N ≥ 2 and b > 0, L = max μ is positive. At e > 0 the real form is positive definite exactly for g² < b(1 + e/L). At g² = b it has a nonzero null pair at zero regulator. Above that coupling a null pair occurs at L(g²−b)/b and negative values occur below this threshold down to zero. N = 1 forces D = 0 under the image hypothesis.
+
+  For b,e > 0 and arbitrary D, requiring positive definiteness in the real case, the joint normalizers are positive real. The normalized qqᵀ, xqᵀ and xxᵀ moments have respective mode coefficients bμ/d, −tgμ/d and (μ+e)/d with d = aμ+be. For the stated image and N > 0 their right limits are bP/a, −tgP/a and P/a + J/(Nb), requiring g² < b for t = 1. At g² = b and N ≥ 2 the regulated real qqᵀ moment is DDᵀ/e. The subcritical real path matrix for N ≥ 2 realizes all three limiting values at zero regulator, while the cycle has a constant null direction and a regulated qqᵀ limit.
+
+  For a nonempty window of size m the normalized squared sum per site has right limit (b/a)(1−m/N) under the same limit assumptions. For proper windows and nonzero g the real subcritical factor exceeds the uncoupled value and the imaginary case lies below it. The latter expression tends to zero as b decreases to zero at fixed nonzero g. The critical real proper-window value diverges. At positive e the squared norm of Dᵀ applied to the indicator divided by em bounds both values for g² ≤ b and the imaginary case for all g, with equality in the critical real case. For a path prefix m = n+1 and N = m²+1, growing n first at fixed e > 0 gives zero, whereas removing e first gives outer limit b/a. The scalar ratio formula separately covers fixed m and convergent m/N. Full-window cancellation needs only zero column sums and can hold even with undefined normalization in ordinary analysis. Empty windows and division by zero are totalized in Lean. Integrating a separate constant coordinate shifts the constant coefficient to a and its variance b/(Na) restores the missing fraction algebraically in the stable regimes. This does not evaluate a general joint integral at e = 0.
+stage1_sha256: 935254657f5ecf73e03e0a471a8333ec1a00bc995b72e9a6bfd9ff02c622ab53
+stage1_locked_at: "2026-12-31T22:05:22Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T22:05:23Z"
+edge_cases_tested: Checked the two-site chain with bare mass squared 2 and coupling 1. Its one-site limits are 1 and 1/3, and the full window gives zero. At bare mass squared 1 and coupling 1 the proper-window value grows as 1/eps. With coupling 2 the real denominator vanishes at eps = 6 for eigenvalue 2. The rational-angle grid adds no phase dependence. N = 1 forces D = 0 under the image hypothesis. Empty windows and zero normalizers can give formal zeros. The three-site witness has a positive real normalizer and an isolated site. The chain prefix grows as k + 1 in (k + 1)^2 + 1 sites.
+summary: |-
+  T001-206 correctly computes the uniform flux shift, but the prose applied the resulting scalar Hessian to every matrix with zero column sums. For the single column (1, −1, 0) at bare mass squared 2 and coupling 1, the corrected third diagonal is 5/3 for real coupling and 7/3 for imaginary coupling at every positive regulator. The real singleton susceptibility there is zero despite a positive partition function.
+
+  I proved these facts and the scalar Hessian limit under the full zero-sum image hypothesis. I corrected the extension documentation and the notes for CLAIM-131 and CLAIM-119, distinguishing different window scalings from the two orders of the regulator and size limits on the chain. The continuum pole question remains open in this model.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_206.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_206.oneEdge_zeroSum
+  - LeanHEP.Topics.StrongCP.Audits.R001_206.oneEdge_diagonal
+  - LeanHEP.Topics.StrongCP.Audits.R001_206.oneEdge_window
+  - LeanHEP.Topics.StrongCP.Audits.R001_206.fullImage_flux_limit
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2026-12-31T22:39:03Z"
