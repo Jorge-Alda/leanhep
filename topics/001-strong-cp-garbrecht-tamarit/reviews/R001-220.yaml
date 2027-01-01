@@ -1,0 +1,32 @@
+review_task_id: R001-220
+reviewed_task_id: T001-220
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "BlindModule_1 consists of five blocks: (A) On group chains Fn_1 G n = Fin n -> G with product Fn_2 and action Fn_3 a x i = a_i x_i a_{i+1}^{-1}, Thm_1-Thm_7 prove Fn_2(Fn_3 a x) = a_0 Fn_2(x) a_n^{-1}, transitivity of Fn_3 (so Fn_5-invariant functions are constant, Thm_7), and that endpoint-identified orbits (a_0 = a_n) correspond to conjugacy of Fn_2 (Thm_6). For topological groups G and length n+1 >= 1, continuous Fn_6-invariant functions factor through continuous conjugation-invariant functions of Fn_2 (Thm_12), and endpoint-trivial (a_0 = a_{n+1} = 1) continuous invariants factor through continuous functions of Fn_2 (Thm_21). On extended space Fn_9 G n = G^n x G x G with action Fn_10 and invariants Fn_11 = g_1^{-1} Fn_2(x) g_2 and Fn_12 = g_1^{-1} g_2, full continuous invariants factor through Fn_11 for all n >= 0 (Thm_19), endpoint-identified continuous invariants factor through (Fn_11, Fn_12) for length n+1 >= 1 (Thm_20), and at n = 0 Fn_2 = 1 and Fn_11 = Fn_12 (Thm_22). (B) For unit quaternions Fn_13 = unitary (Quaternion R), Thm_23-Thm_32 prove conjugacy iff equal real part Fn_15 in [-1, 1] (Thm_31) and unique continuous factorization of C(Fn_13, C) class functions through C([-1, 1], C) (Thm_32). (C) Fn_19 and Fn_20 give multiplicative and topological isomorphisms unitary (Quaternion R) ~= SU(2), unused in Blocks D-E. (D) On quaternion lists/chains, differential operators Fn_24 and Fn_29 scale polynomial characters y |-> UpstreamFn_1 n (Fn_2 y).re (and fixed-endpoint shifted variants, Thm_64) by UpstreamFn_2 (N*kappa) n = N*kappa*(n/2)*(n/2+1) (Thm_54, Thm_56, Thm_63, Thm_74; requiring normSq L.prod = 1 in Thm_48/53/54/56), vanish on Fn_5-invariant functions (giving spectrum {0} in Thm_70) and at N = 0 (Thm_71), and vanish on fixed-endpoint constants (Thm_65); Thm_67-Thm_68 combine Blocks A and B for Fn_13^{n+1}. Separately, Thm_57-Thm_60 characterize eigenvalues of the abstract diagonal multiplier UpstreamFn_8 (N*kappa) on sequence space and (conditional on unconstructed B : UpstreamStruct_1, without invoking B.ufield_2 or connecting to Fn_29) on Lp 2 UpstreamFn_6, proving 1D eigenspaces for 0 < N, 0 < kappa (Thm_59) and collapse to 0 when N*kappa = 0 (Thm_60). (E) Standalone block-diagonal sequence space Fn_31 V with multiplier Fn_33 s (UpstreamFn_2 s n on Fin(n+1) x Fin(n+1) blocks): for [Nontrivial V] and any s : R, real/complex point spectrum is {UpstreamFn_2 s n} (Thm_79-Thm_80); for 0 < s, eigenspaces Fn_35 V s (UpstreamFn_2 s m) are isomorphic to (Fn_30 m -> V) (Fn_36), have finrank (m+1)^2 for V = C (Thm_81), and at E = 0 are isomorphic to V (Fn_37, specialized to l^2 space Fn_38 in Fn_39). Block E is not formally linked via Haar measure or Peter-Weyl to Fn_29, and Fn_29 uses totalized deriv without smoothness guards on general non-Fn_5 inputs."
+stage1_sha256: 62561b6d2abe4334a5293b0076d18753e822f5877c73398f3ba0b4b3d5ec77e7
+stage1_locked_at: "2027-01-01T13:59:40Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T13:59:55Z"
+edge_cases_tested: "Tested positive-scale witness N = 2, κ = 1, n = 1 with concrete chebyshevCharacterBasis, nonzero character value 2 at identity, and matrixSU2Equiv/matrixSU2Homeomorph/trace agreement (matrixSU2_equiv_homeomorph_and_trace, su2_chain_nonvacuity_witness); N = 0 framed-coordinate non-surjectivity at (1, -1) and (N : ℝ) * κ = 0 spectrum collapse and chain_simple_level failure (zero_length_and_zero_scale_degeneracies); s = 0 failure of markedSolution_support, markedSolutions_in_domain, and marked_block_dimension (markedSolutions = ⊤ is infinite-dimensional, so Mathlib totalized finrank = 0 != 1) plus V = PUnit failure of marked_levels (marked_zero_scale_and_trivial_space_sharp); s = -1 strict anti-monotonicity, single-block support, and eigenvalues unbounded below (negative_scale_injective_and_unbounded_below); non-unit quaternion list L = [2] (normSq = 4) giving chainKinetic = 24 != 30 (chainKinetic_character_normSq_sharp); and non-constant TiedInvariant Dirichlet indicator dirichletChain satisfying intrinsicKinetic κ dirichletChain x = 0 everywhere via totalized deriv (totalized_deriv_nonsmooth_tied_invariant)."
+summary: "Certified T001-220: blind Stage-1 analysis matches free_iff_constant, based_iff_product, su2_tied_continuous, framed_free_functions, framed_tied_functions, intrinsic_free_levels, intrinsic_character_energy, chain_levels, chain_simple_level, marked_block_dimension, and tiedMarkedZeroEquiv, and Ai:2024vfa#EQ-15, #EQ-16, and #CLAIM-03 retain honest partially_proved status (finite-chain scope in EQ-15, separate continuum surface-generator/flux caveat in EQ-16, partial continuum commutator caveat in CLAIM-03, and the regular Peter-Weyl identification caveat documented in T001_220.lean). Lean witness R001_220.lean proves non-vacuity at N = 2, κ = 1, n = 1 using chebyshevCharacterBasis (including character nonvanishing at identity and matrixSU2Equiv = matrixSU2Homeomorph with trace match), N = 0 framed-pair non-surjectivity and N * κ = 0 collapse/non-simplicity, s = 0 infinite-dimensionality and [Nontrivial V] necessity in the marked model, s = -1 strict anti-monotonicity, single-block support, and unboundedness below, normSq L.prod = 1 necessity in chainKinetic_character (24 != 30), and a non-constant TiedInvariant Dirichlet function in the totalized-deriv kernel of intrinsicKinetic."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_220.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_220.matrixSU2_equiv_homeomorph_and_trace
+  - LeanHEP.Topics.StrongCP.Audits.R001_220.su2_chain_nonvacuity_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_220.zero_length_and_zero_scale_degeneracies
+  - LeanHEP.Topics.StrongCP.Audits.R001_220.marked_zero_scale_and_trivial_space_sharp
+  - LeanHEP.Topics.StrongCP.Audits.R001_220.negative_scale_injective_and_unbounded_below
+  - LeanHEP.Topics.StrongCP.Audits.R001_220.chainKinetic_character_normSq_sharp
+  - LeanHEP.Topics.StrongCP.Audits.R001_220.dirichlet_trig_not_differentiableAt
+  - LeanHEP.Topics.StrongCP.Audits.R001_220.totalized_deriv_nonsmooth_tied_invariant
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2027-01-01T14:31:26Z"
