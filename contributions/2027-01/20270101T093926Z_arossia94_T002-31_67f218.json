@@ -1,0 +1,34 @@
+{
+  "id": "20270101T093926Z_arossia94_T002-31_67f218",
+  "task_id": "T002-31",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "On a periodic chain of n ≥ 1 independent fair signs, give each edge the sum of its endpoint spins. Edge families with disjoint endpoints are independent, and neighboring edge charges have covariance one for n ≥ 3. The normalized tilt of the total edge charge is cos(2θ)^n, so its nearest real zero is at distance π/4 for every n ≥ 1. For comparison, summing one copy of a single shared fair sign per site gives distance π/(2n), which tends to zero as n grows. Both results concern the specified one-dimensional probability laws.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_31.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 9,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1191,
+  "created_at": "2027-01-01T09:39:26Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "6000f1061b66ccb2bc5a057ca29d4fd83bcd0673d869368dec5f04c2a163c711",
+    "report_sha256": "c182466a12781533f25afca8479488a97358645bf2cca70abaa08aaf72d8faf6",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T09:36:27Z"
+  }
+}
