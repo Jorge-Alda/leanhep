@@ -3133,13 +3133,20 @@ items:
     validity_limits:
       - "Ai:2024vfa#LIMIT-14"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_221.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_221.reflect_iff_sector
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_221.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_221.ground_levels
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_221.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_221.disjoint_levels
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T19:06:08Z"
-    notes: "See Ai:2024vfa#EQ-17 for the primed constraint and Ai:2024vfa#LIMIT-14 for its scope."
+    notes: "See Ai:2024vfa#EQ-17 for the primed constraint and Ai:2024vfa#LIMIT-14 for its scope.
+      T001-221 takes the class Peter–Weyl basis as input for a separate circle model. Connected invariance admits both central phases. For positive kinetic scale κ their lowest energies are 0 and 3κ/4. The derivative constraint on the continuum boundary is outside this calculation."
   - id: "Ai:2024vfa#CLAIM-10"
     kind: claim
     title: Simultaneous phase removal
@@ -3330,13 +3337,20 @@ items:
       - "Ai:2024vfa#ASSUMP-18"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_221.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_221.sector_energies
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_221.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_221.twist_sector
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_221.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_221.continuous_odd_vanishes
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:35:22Z"
-    notes: "The comparison restriction is Ai:2024vfa#LIMIT-09."
+    notes: "The comparison restriction is Ai:2024vfa#LIMIT-09.
+      T001-221 assumes that the circle gauge functions have periodic or antiperiodic SU(2) lifts. Integer and half-integer spins occur in the respective sectors. A measurable sign of the half-trace exchanges the two L² constraints. For positive kinetic scale their energy levels are disjoint. The connectedness claim for the continuum transformation group remains open here."
   - id: "Ai:2024vfa#CLAIM-18"
     kind: claim
     title: Extension of the Minkowski constraint
