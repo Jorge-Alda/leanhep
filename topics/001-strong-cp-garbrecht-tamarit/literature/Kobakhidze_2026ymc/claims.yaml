@@ -47,7 +47,10 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:22:33Z"
-    notes: "Smoothness assumption recorded separately. Answered in Ai:2024cnp#ASSUMP-41, Ai:2024cnp#LIMIT-27, Ai:2024cnp#LIMIT-28, and Ai:2024cnp#CLAIM-88."
+    notes: |-
+      Ai:2024cnp#ASSUMP-41 specifies the surface data. Ai:2024cnp#LIMIT-27 and
+      Ai:2024cnp#LIMIT-28 introduce additional interior extensions for Ai:2024cnp#CLAIM-88.
+      Boundary smoothness alone leaves these extensions open. See EQ-11.
   - id: "Kobakhidze:2026ymc#ASSUMP-03"
     kind: assumption
     title: Smoothness of bulk fields on M for the variational boundary term and finite-volume reference potential
@@ -217,7 +220,13 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:22:35Z"
-    notes: "Conventions printed verbatim on L200-217 (labels field and potential). Parallels Ai:2024cnp#ASSUMP-41 and Ai:2024cnp#ASSUMP-43."
+    notes: |-
+      Compare Ai:2024cnp#ASSUMP-41 and Ai:2024cnp#ASSUMP-43. The following working-copy
+      conventions for strongCP.tex keep D = d + A and the matching law in EQ-03. With the usual
+      matrix commutator, use \(+[A_\mu,A_\nu]\) at L209 and likewise for the exterior curvature.
+      At L214 write \(g_{\mu\nu}\in\mathfrak g\). For real coordinates and anti-Hermitian generators
+      use \(g=\exp(\phi^a T^a)\) locally at L216. The extra i makes the exponent Hermitian.
+      A global smooth logarithm would contract the map to the identity by scaling the logarithm.
   - id: "Kobakhidze:2026ymc#EQ-01"
     kind: equation
     title: Standard theta-vacuum state and Euclidean generating functional
@@ -280,7 +289,13 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:23:33Z"
-    notes: "Characterizes Ai:2020ptm#EQ-04, Ai:2024cnp#EQ-01, Ai:2024cnp#EQ-07, Ai:2024cnp#EQ-43, Ai:2024cnp#CLAIM-01, and Ai:2024cnp#CLAIM-63; compared against limit-order models in LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean."
+    notes: |-
+      The paper attributes the fixed-sector limit to Ai et al. Compare Ai:2020ptm#EQ-04,
+      Ai:2024cnp#EQ-01, Ai:2024cnp#EQ-07 and Ai:2024cnp#EQ-43 for the order of operations.
+      Ai:2024cnp#CLAIM-01 concerns winding density and Ai:2024cnp#CLAIM-63 concerns normalization.
+      LeanHEP/Topics/StrongCP/Claims/OrderOfLimits.lean treats a normalized ratio at fixed cutoff
+      under asymptotic and nonvanishing hypotheses. These comparisons leave the limit of the
+      unnormalized matrix element in EQ-02 open.
   - id: "Kobakhidze:2026ymc#EQ-03"
     kind: equation
     title: Boundary gauge-matching condition between interior A_mu and exterior calA_mu
@@ -309,7 +324,10 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:23:34Z"
-    notes: "Directly answered in Ai:2024cnp#ASSUMP-41 and Ai:2024cnp#EQ-51."
+    notes: |-
+      Ai:2024cnp#ASSUMP-41 and Ai:2024cnp#EQ-51 describe surface data. To compare their
+      formula with EQ-03 take \(t=g^{-1}\) and multiply both anti-Hermitian potentials by i.
+      This gives \(A^{\rm H}=t^{-1}\mathcal A^{\rm H}t+i t^{-1}dt\) on the surface.
   - id: "Kobakhidze:2026ymc#EQ-04"
     kind: equation
     title: Classical Yang-Mills action with boundary edge-mode Lagrange multiplier term
@@ -335,7 +353,13 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:23:35Z"
-    notes: "Answered in Ai:2024cnp#CLAIM-84 and Ai:2024cnp#CLAIM-91."
+    notes: |-
+      Ai:2024cnp#CLAIM-84 and Ai:2024cnp#CLAIM-91 discuss the added phase in EQ-12
+      (reply_to_recents.tex L363, L367). Neither derives or tests the classical multiplier term here.
+      With full index sums the bulk variation gives twice the normal flux in bc1. To retain bc1
+      and a positive Euclidean bulk action with the ordinary trace on anti-Hermitian matrices,
+      replace the coefficients at strongCP.tex L190 and L193 by \(-1/(2g^2)\) and \(+2/g^2\),
+      respectively. This rescales the multiplier relative to the bulk term.
   - id: "Kobakhidze:2026ymc#EQ-05"
     kind: equation
     title: Gauge transformations non-vanishing on the boundary partial M
@@ -360,7 +384,12 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:23:35Z"
-    notes: "Transformation law cited in Kobakhidze:2026ymc#CLAIM-02 and Kobakhidze:2026ymc#CLAIM-04. Connects to Ai:2024cnp#ASSUMP-44, Ai:2024cnp#CLAIM-87, and boundary-transformation Lean models in LeanHEP/Topics/StrongCP/Extensions/T001_152.lean, LeanHEP/Topics/StrongCP/Extensions/T001_159.lean, and LeanHEP/Topics/StrongCP/Extensions/T001_220.lean."
+    notes: |-
+      Transformation law cited in Kobakhidze:2026ymc#CLAIM-02 and Kobakhidze:2026ymc#CLAIM-04. Connects to Ai:2024cnp#ASSUMP-44, Ai:2024cnp#CLAIM-87, and boundary-transformation Lean models in LeanHEP/Topics/StrongCP/Extensions/T001_152.lean, LeanHEP/Topics/StrongCP/Extensions/T001_159.lean, and LeanHEP/Topics/StrongCP/Extensions/T001_220.lean.
+      For fixed exterior potential, substituting hg in EQ-03 adds \(+h\,dh^{-1}\) to the
+      conjugated matching field. With the DEF-01 working conventions use
+      \(A_\mu\mapsto h A_\mu h^{-1}+h\partial_\mu h^{-1}\) at strongCP.tex L239–240.
+      The minus sign in the extraction is the one printed.
   - id: "Kobakhidze:2026ymc#EQ-06"
     kind: equation
     title: "Boundary equations of motion from varying A_nu^a, g_{mu nu}^a, and phi^a"
@@ -393,7 +422,13 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:23:36Z"
-    notes: "Dynamical open boundary conditions contrasted against fixed finite-surface pure-gauge boundaries in Ai:2024cnp#EQ-02 and Ai:2024cnp#CLAIM-28 (compare general finite-boundary data in Ai:2024cnp#CLAIM-04 and Ai:2024cnp#LIMIT-06, open finite-volume boundary conditions in Ai:2024cnp#CLAIM-80, and Ai et al.'s restatement of the surface gluing condition bc3 in Ai:2024cnp#EQ-51)."
+    notes: |-
+      Compare the fixed and open boundary data in Ai:2024cnp#EQ-02, Ai:2024cnp#CLAIM-28,
+      Ai:2024cnp#CLAIM-04, Ai:2024cnp#LIMIT-06 and Ai:2024cnp#CLAIM-80. For the convention
+      change in Ai:2024cnp#EQ-51 see EQ-03. With the EQ-04 working coefficients keep bc1 and bc3.
+      Write \(K=gD[\mathcal A]g^{-1}\) and \(J^\mu=g^{\mu\nu}n_\nu\). Under \(X=\delta g\,g^{-1}\)
+      one has \(\delta K=[X,K]-dX\). Integration by parts on the closed surface gives the
+      working replacement for strongCP.tex L248, \(\operatorname{div}_{\partial M}J=[J^\mu,K_\mu]\).
   - id: "Kobakhidze:2026ymc#EQ-07"
     kind: equation
     title: Finite-volume topological charge with exterior Chern-Simons boundary term
@@ -465,7 +500,18 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:23:37Z"
-    notes: "Directly answered in Ai:2024cnp#EQ-52, Ai:2024cnp#CLAIM-83, Ai:2024cnp#CLAIM-88, and Ai:2024cnp#CLAIM-89; the Chern-Simons winding integral of SU(2)/SU(N) maps is formalized in LeanHEP/Topics/StrongCP/Extensions/T001_152.lean and LeanHEP/Topics/StrongCP/Extensions/T001_159.lean."
+    notes: |-
+      Ai:2024cnp#EQ-52 gives a flux difference. Compare Ai:2024cnp#CLAIM-83 and the
+      extension hypotheses for Ai:2024cnp#CLAIM-88 and Ai:2024cnp#CLAIM-89 discussed at EQ-11.
+      In LeanHEP/Topics/StrongCP/Extensions/T001_152.lean, winding divides the box integral by
+      24π². T001_159.lean uses that convention for winding_VkN (N ≥ 2). Neither gives the
+      printed 16π² denominator. With ordinary fundamental SU(2) trace and orientation
+      \(dx_4\wedge dx_1\wedge dx_2\wedge dx_3\) (outward normal first), the integral of
+      \(\mathrm{Tr}[(u^{-1}du)^3]\) for the unit map is \(12\,\mathrm{vol}(S^3)=24\pi^2\),
+      since \(\mathrm{Tr}(i\tau^a i\tau^b i\tau^c)=2\epsilon_{abc}\) for Pauli matrices.
+      Thus EQ-08 as printed gives 3/2. With the DEF-01 working conventions and
+      \(\tilde F^{\mu\nu}=\epsilon^{\mu\nu\rho\sigma}F_{\rho\sigma}/2\), use \(24\pi^2\)
+      at strongCP.tex L273. Keep \(16\pi^2\) in the component flux formula at L261–262.
   - id: "Kobakhidze:2026ymc#EQ-09"
     kind: equation
     title: Regular-gauge SU(2) BPST instanton inside a finite 4-ball B^4_R
@@ -490,7 +536,12 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:23:37Z"
-    notes: Concrete SU(2) example on B^4_R for comparing bulk vs total charge in L296-325.
+    notes: |-
+      Concrete SU(2) example on B^4_R for comparing bulk vs total charge in L296-325.
+      For a ball centred at the origin the printed domain moves with the instanton.
+      For example, with \(\bar x=R e_4/2\), the point \(-3R e_4/4\) lies inside the ball but
+      outside that domain. Use \(|x|<R\) at strongCP.tex L288 to match the exterior in EQ-11.
+      The regular potential extends across the centre even though u is undefined there.
   - id: "Kobakhidze:2026ymc#EQ-10"
     kind: equation
     title: Printed bulk topological charge nu_bulk(R, d, rho) of the BPST field inside B^4_R
@@ -524,7 +575,16 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:23:38Z"
-    notes: "Quoted verbatim from L297-303 (the regime rho >> R with nu_bulk approx 0 follows on L304). Parallels Ai:2024cnp#CLAIM-04 on non-integer finite-volume bulk charge and finite-domain non-integer bulk-charge Lean models in LeanHEP/Topics/StrongCP/Extensions/T001_52.lean and LeanHEP/Topics/StrongCP/Extensions/T001_167.lean."
+    notes: |-
+      Quoted verbatim from L297-303 (the regime rho >> R with nu_bulk approx 0 follows on L304). Parallels Ai:2024cnp#CLAIM-04 on non-integer finite-volume bulk charge and finite-domain non-integer bulk-charge Lean models in LeanHEP/Topics/StrongCP/Extensions/T001_52.lean and LeanHEP/Topics/StrongCP/Extensions/T001_167.lean.
+      For a centred field in the DEF-01 working convention set \(f=r^2/(r^2+\rho^2)\)
+      and \(w=u\,du^{-1}\). Then \(F=df\wedge w+(f^2-f)w\wedge w\). With the orientation
+      and trace in EQ-08, the charge is \(6\int_0^{f(R)}t(1-t)\,dt\). For a working copy
+      replace the first case at strongCP.tex L300 by
+      \(\dfrac{R^4(R^2+3\rho^2)}{(R^2+\rho^2)^3},\quad d=0\).
+      At \(R=\rho>0\) this gives 1/2, while the printed expression gives 1/4.
+      This calculation covers the centre. Write \(|d-R|\ll\rho\ll R\) at L301 to specify the
+      near-surface regime separately.
   - id: "Kobakhidze:2026ymc#EQ-11"
     kind: equation
     title: Singular-gauge exterior BPST field and boundary matching at r = R
@@ -568,7 +628,19 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:23:38Z"
-    notes: "Quoted verbatim from L306-323. Directly answered by Ai:2024cnp#EQ-51, Ai:2024cnp#LIMIT-27, Ai:2024cnp#LIMIT-28, and Ai:2024cnp#CLAIM-88."
+    notes: |-
+      Ai:2024cnp#EQ-51 concerns the surface. Ai:2024cnp#LIMIT-27 extends the exterior
+      potential into the ball. Ai:2024cnp#LIMIT-28 additionally extends the transition itself
+      before Ai:2024cnp#CLAIM-88 and Ai:2024cnp#CLAIM-89 infer equal densities and zero
+      difference (reply_to_recents.tex L365). The degree-one map in EQ-11 cannot extend
+      continuously over the ball. Its singular centre is allowed by ASSUMP-02.
+      For the printed fields at the centred north pole with \(R=\rho\), \(u=1\) and a nonzero
+      tangent, the coefficient of \(u\,du^{-1}\) is 1/2 on L288 and 3/2 on L315–316.
+      To implement bc3 set \(s=|x-\bar x|\) and use
+      \(\bar{\mathcal A}_\mu=\frac{\rho^2}{s^2+\rho^2}u^{-1}\partial_\mu u\)
+      on the exterior at strongCP.tex L308. At L315–316 use the tangential matrix equality
+      \(\bar A_t=\bar g D_t[\bar{\mathcal A}]\bar g^{-1}\) on \(r=R\).
+      With \(\bar g=u\), substitution gives \(s^2 u\partial_t u^{-1}/(s^2+\rho^2)\).
   - id: "Kobakhidze:2026ymc#EQ-12"
     kind: equation
     title: Path-integral transition amplitude with boundary edge-mode theta term
@@ -581,7 +653,7 @@ items:
       latex_label: path
       snippet_sha256: a1f04a5ced9ab1e3d500ec715cf510b906be2750f2ba09a8a115b6ae715a8b9f
     latex_verbatim: "Our goal is to evaluate the transition amplitude (\\ref{amp}). In the path integral representation, the integral over the fields must be taken in a given topological sector $\\nu$. This can be enforced by inserting $\\delta(\\nu -\\nu(R))\\equiv \\int_{-\\pi}^{\\pi}\\frac{d\\theta}{2\\pi}{\\rm e}^{i\\uptheta \\nu(R)}$ in the full functional integral. One thus obtains: \n\n\\begin{eqnarray}\n\\label{path}\n&\\langle n-\\nu \\lvert e^{-H_V T} \\rvert n \\rangle\n= \\\\\n&\\int_{-\\pi}^{\\pi}\\frac{d\\uptheta}{2\\pi}\\int DA_{\\mu}Dg^{\\mu\\nu}D\\phi^a\\,{\\rm e}^{-S_{\\rm bulk} -S_{\\rm bdry}+i\\theta \\nu(R)+\\text{g.f.+gh.}}\\,, \\nonumber \n\\end{eqnarray}"
-    mathematical_summary: "To evaluate Eq. (amp) in a fixed topological sector nu, the paper inserts delta(nu - nu(R)) === integral_{-pi}^{pi} (d theta / (2 pi)) e^{i theta nu(R)} (as printed on L335) into the functional integral and writes <n - nu | e^{-H_V T} | n> = integral_{-pi}^{pi} (d theta / (2 pi)) integral D A_mu D g^{mu nu} D phi^a exp(-S_bulk - S_bdry + i theta nu(R) + g.f. + gh.)."
+    mathematical_summary: "The paper proposes to select sector nu in Eq. (amp) by inserting delta(nu - nu(R)) === integral_{-pi}^{pi} (d theta / (2 pi)) e^{i theta nu(R)} into the functional integral and writes <n - nu | e^{-H_V T} | n> = integral_{-pi}^{pi} (d theta / (2 pi)) integral D A_mu D g^{mu nu} D phi^a exp(-S_bulk - S_bdry + i theta nu(R) + g.f. + gh.). This transcription uses theta for both glyphs. L335 prints d theta with uptheta in the exponent and L341 prints d uptheta with theta in the exponent."
     assumptions:
       - "Kobakhidze:2026ymc#ASSUMP-01"
       - "Kobakhidze:2026ymc#ASSUMP-02"
@@ -595,7 +667,14 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:23:39Z"
-    notes: "Quoted verbatim from L335-342 (note that the printed exponent has +i theta nu(R) without -i theta nu). Directly answered in Ai:2024cnp#CLAIM-84 and Ai:2024cnp#CLAIM-91."
+    notes: |-
+      Ai:2024cnp#CLAIM-84 and Ai:2024cnp#CLAIM-91 concern the origin of the phase.
+      Reading the two theta glyphs as one angle, the printed Fourier integral projects
+      onto zero for integral \(\nu(R)\). At \(\nu(R)=\nu=1\) it returns zero.
+      For an integer sector projector replace the identity at strongCP.tex L335 by
+      \(\delta_{\nu,\nu(R)}=\int_{-\pi}^{\pi}\frac{d\theta}{2\pi}e^{i\theta(\nu(R)-\nu)}\).
+      At L341 use \(d\theta\) and replace \(+i\theta\nu(R)\) by \(+i\theta(\nu(R)-\nu)\).
+      The external phase in EQ-01 still has the plus sign.
   - id: "Kobakhidze:2026ymc#CLAIM-01"
     kind: claim
     title: Characterization of the ACGT limit-order claim and open-boundary edge-mode thesis
@@ -644,7 +723,14 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:24:06Z"
-    notes: "Answered in Ai:2024cnp#ASSUMP-44, Ai:2024cnp#CLAIM-84, and Ai:2024cnp#CLAIM-87; related finite-domain boundary-transformation Lean models appear in LeanHEP/Topics/StrongCP/Extensions/T001_152.lean, LeanHEP/Topics/StrongCP/Extensions/T001_159.lean, and LeanHEP/Topics/StrongCP/Extensions/T001_220.lean."
+    notes: |-
+      Ai:2024cnp#ASSUMP-44 and Ai:2024cnp#CLAIM-87 discuss the charge. Ai:2024cnp#CLAIM-84
+      concerns the added phase. For related transformation models see T001_152.lean, T001_159.lean
+      and T001_220.lean under LeanHEP/Topics/StrongCP/Extensions/. Taking both potentials zero,
+      g = 1 and h varying along the surface gives opposite derivative signs in EQ-03 and EQ-05.
+      With the EQ-05 replacement and K from the EQ-06 note, use at strongCP.tex L243
+      \(A'-K'=h(A-K)h^{-1},\quad F'=hFh^{-1}\).
+      This preserves matching and the traced action for a smooth bulk transformation.
   - id: "Kobakhidze:2026ymc#CLAIM-03"
     kind: claim
     title: Dynamical edge-mode boundary conditions compensate bulk charge leakage
@@ -702,7 +788,17 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:24:07Z"
-    notes: "Conclusion separated from the topological premise Kobakhidze:2026ymc#ASSUMP-05 (L284). Directly answered in Ai:2024cnp#EQ-52, Ai:2024cnp#CLAIM-83, Ai:2024cnp#CLAIM-87, Ai:2024cnp#CLAIM-88, Ai:2024cnp#CLAIM-89, and Ai:2024cnp#CLAIM-90; winding numbers of SU(2)/SU(N) maps appear in LeanHEP/Topics/StrongCP/Extensions/T001_152.lean and LeanHEP/Topics/StrongCP/Extensions/T001_159.lean."
+    notes: |-
+      Compare Ai:2024cnp#EQ-52, Ai:2024cnp#CLAIM-83, Ai:2024cnp#CLAIM-87 through
+      Ai:2024cnp#CLAIM-90 and the winding normalization in EQ-08. For the ball, ASSUMP-05
+      already supplies the sphere. Collapsing the entire sphere gives a point. A map of
+      nonzero degree cannot deform to a constant. For strongCP.tex L280–284 use
+      \(\partial B_R^4=S_R^3,\quad W(hg)=W(h)+W(g)\)
+      with W the normalized SU(2) winding of EQ-08. The mixed terms in the cubic trace are
+      \(-3d\,\mathrm{Tr}(h^{-1}dh\wedge dg\,g^{-1})\) and integrate to zero on the closed sphere.
+      A smooth extension of h over the ball implies \(W(h)=0\), so that the winding is unchanged.
+      For a smooth bulk gauge transformation \(\mathrm{Tr}(F'\tilde F')=\mathrm{Tr}(F\tilde F)\) by conjugation,
+      even when the integral over the ball is fractional.
   - id: "Kobakhidze:2026ymc#CLAIM-05"
     kind: claim
     title: Unit charge of matched BPST instanton and rejection of infinite-volume-only quantization
@@ -730,7 +826,14 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:24:07Z"
-    notes: "Directly opposes Ai:2020ptm#ASSUMP-03, Ai:2022htq#LIMIT-01, Ai:2024cnp#LIMIT-06, Ai:2024cnp#CLAIM-04, and Ai:2024cnp#CLAIM-23; answered in Ai:2024cnp#CLAIM-88, Ai:2024cnp#CLAIM-89, Ai:2024cnp#CLAIM-90, and Ai:2024cnp#CLAIM-92."
+    notes: |-
+      Compare Ai:2020ptm#ASSUMP-03, Ai:2022htq#LIMIT-01, Ai:2024cnp#LIMIT-06,
+      Ai:2024cnp#CLAIM-04 and Ai:2024cnp#CLAIM-23. For Ai:2024cnp#CLAIM-88 through
+      Ai:2024cnp#CLAIM-90 and Ai:2024cnp#CLAIM-92 see the extension distinction in EQ-11.
+      With the EQ-08 normalization and EQ-11 matching, the working statement at
+      strongCP.tex L324 is \(\nu(R)=\deg(u|_{S_R^3})=1\) for \(|\bar x|<R\).
+      Moving the centre to zero gives a homotopy through nonsingular boundary maps.
+      This degree calculation by itself gives no convergence result for a sector sum.
   - id: "Kobakhidze:2026ymc#CLAIM-06"
     kind: claim
     title: Reversed limit order still yields theta-dependent correlators via frozen edge modes
@@ -781,7 +884,11 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:24:08Z"
-    notes: "Conclusion separated from Kobakhidze:2026ymc#ASSUMP-06 (L346) and Kobakhidze:2026ymc#LIMIT-02 (L348). Answered in Ai:2024cnp#LIMIT-29, Ai:2024cnp#CLAIM-84, Ai:2024cnp#CLAIM-90, Ai:2024cnp#CLAIM-91, and Ai:2024cnp#CLAIM-92."
+    notes: |-
+      Conclusion separated from Kobakhidze:2026ymc#ASSUMP-06 (L346) and Kobakhidze:2026ymc#LIMIT-02 (L348). Answered in Ai:2024cnp#LIMIT-29, Ai:2024cnp#CLAIM-84, Ai:2024cnp#CLAIM-90, Ai:2024cnp#CLAIM-91, and Ai:2024cnp#CLAIM-92.
+      The recovery of sector dependence is the author's conclusion. The phase displayed
+      in EQ-12 lacks the sector label in the exponent. The L335 and L341 replacements there
+      specify the projection step separately from the freezing assumption in LIMIT-02.
   - id: "Kobakhidze:2026ymc#CLAIM-08"
     kind: claim
     title: "Fermion zero modes, 't Hooft condensate phase, and Higgs-regime anomalous breaking via three-form coupling"
