@@ -4,9 +4,11 @@ title: "Extract the introduction and rotor section of the reply in Ai:2024cnp (r
 track: literature
 budget_tier: standard
 estimated_tokens: 15k-30k
-status: pending_review
+status: needs_fix
 github_issue: 1215
 depends_on: []
 target_files:
   - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
 instructions: "Source: reply_to_recents.tex L60-168. Only some lines of this range are in the registry. Cover at least: the statement that integer sectors follow from infinite volume and finite action (L64); the two listed differences between the rotor and Yang-Mills theory (L74-79); the local and global susceptibility (L85-95); boundary data on the surface of a finite volume, noninteger charge and the absence of a sum (L97-117); the projector, the surface term and the choice of theta^tr (L118-150); and the closing list together with the remarks on gauge functions that vanish at infinity (L151-168). Do not duplicate existing items; cite them in the notes. Run `./leanhep-cli lit sync --topic 001` first. Record each statement with exact 1-based line numbers through `./leanhep-cli lit record`, as claim, equation, definition, assumption or validity limit. Quote what the text asserts and what it assumes, without judging it. Where the text says that something follows, record the premises and the conclusion as separate items. In the notes, name the registry items of the Ai et al. papers that the statement answers, and any existing Lean result on the same point, without changing their status. Verify with `./leanhep-cli lit verify --topic 001 --require-source`. No Lean changes."
+fix_tasks:
+  - F001-212

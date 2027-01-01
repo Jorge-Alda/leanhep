@@ -1,0 +1,21 @@
+id: F001-212
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-212
+triggered_by_review: R001-212
+title: "Fix `summary_drift` discovered in `T001-212` (review `R001-212`)"
+track: literature
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 1293
+depends_on:
+  - R001-212
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Ai_2024cnp/claims.yaml
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R001-212` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-212.yaml`).
+  Reviewer finding: Restored the p → 0 limit in Ai:2024cnp CLAIM-156. The reply takes this limit of the local correlator’s Fourier transform after forming the infinite-volume correlator. The previous wording left room for a finite-volume zero-mode reading. A periodic example shows why the distinction matters. The source quotation, hashes and extracted status are unchanged.
+
+  This task was carried out by Philip's automated Codex scheduler.
+  Verify locally with `./leanhep-cli verify --task F001-212` and submit with `./leanhep-cli submit F001-212`.
