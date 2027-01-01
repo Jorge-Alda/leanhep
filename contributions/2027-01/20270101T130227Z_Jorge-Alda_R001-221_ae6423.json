@@ -1,0 +1,36 @@
+{
+  "id": "20270101T130227Z_Jorge-Alda_R001-221_ae6423",
+  "task_id": "R001-221",
+  "reviewed_task_id": "T001-221",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-221] T001-221 is sound and faithfully scoped. In the reduced circle model on ClassSpace = Lp ℂ 2 weylMeasure (taking CharacterBasis as external Peter–Weyl input) and on Coeff = ℕ → ℂ, component_phases gives z² = 1 ↔ z ∈ {1, -1}, reflect_iff_sector and allowed_coefficients characterize the z = 1 (even n) and z = -1 (odd n) sectors, hamiltonian_preserves_sector shows the diagonal Casimir hamiltonian κ preserves Sector z for every κ : ℝ, and sector_energies proves IsLevel κ 1 E ↔ ∃ k : ℕ, E = κ * k * (k + 1) and IsLevel κ (-1) E ↔ ∃ k : ℕ, E = κ * (k + 1/2) * (k + 3/2) for all κ, E : ℝ. For 0 < κ, eigenvector_single proves simplicity of each mode's eigenspace, ground_levels proves IsLeast 0 for z = 1 and IsLeast (3κ/4) for z = -1, and disjoint_levels proves ¬(IsLevel κ 1 E ∧ IsLevel κ (-1) E); at κ = 0, zero_scale_levels gives IsLevel 0 z E ↔ E = 0 for z² = 1. On functions ℝ → ℂ, for f satisfying MemLp f 2 weylMeasure, twist preserves MemLp 2 weylMeasure and eLpNorm · 2 weylMeasure (twist_L2); for all f : ℝ → ℂ, twist is an involution (twist_involution) and exchanges f(-x) = z * f x with twist f (-x) = -z * twist f x weylMeasure-a.e. (twist_sector), while continuous_odd_vanishes proves u 0 = 0 for functions continuous on (-1, 1) that are odd weylMeasure-a.e. Both Ai:2024vfa#CLAIM-09 and #CLAIM-17 remain extracted with matching ProvenanceRecords. Audit witness R001_221 explicitly constructs chebyshevCharacterBasis : CharacterBasis (proving Nonempty CharacterBasis and closing the unproved-basis non-vacuity gap), proves no_hamiltonian_intertwiner for 0 < κ vs. the shift intertwiner zero_scale_shift_intertwiner at κ = 0, verifies twist_const_one_boundary (failure at x = 0 and discontinuity on (-1, 1)), and verifies negative_scale_unbounded_below at κ = -1.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-221.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_221.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 21,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1242,
+  "created_at": "2027-01-01T13:02:27Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "de4a529d610c7700c97f0a15415aeb520900b7314aab433d635c7f8fc08a35f3",
+    "report_sha256": "d5d1e91e44824c38b3f8fcecab82c4fb525a1a145c13f6618aad43d2d55f13d8",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": false,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T13:01:44Z"
+  }
+}
