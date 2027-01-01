@@ -2,7 +2,7 @@
 
 - **Topic ID:** `002-continuum-qcd-topology`
 - **Status:** `active`
-- **Last Generated:** `2027-01-01T08:51:20Z`
+- **Last Generated:** `2027-01-01T09:19:25Z`
 
 Under which conditions does the vacuum angle affect local observables in massive QCD, and how does the answer depend on the continuum and thermodynamic limits?
 
@@ -18,7 +18,7 @@ Under which conditions does the vacuum angle affect local observables in massive
 | Partially Proved Claims | 0 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 0 |
-| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `1 / 0 / 1 / 0 / 54` |
+| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `7 / 0 / 1 / 0 / 54` |
 
 ## 2. Locked Literature Sources
 
@@ -138,6 +138,12 @@ Under which conditions does the vacuum angle affect local observables in massive
 | [`T002-23`](tasks/T002-23.yaml) | `extension` | `deep` | ✅ Audited & Completed | [`T002_23.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_23.lean) | — |
 | [`T002-24`](tasks/T002-24.yaml) | `extension` | `deep` | 🔍 Pending Adversarial Audit | [`T002_24.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_24.lean) | Constructed the horizon-eight gluonic density label, proved the four-index reflection law for each curvature pairing, and proved that its free projection is nonzero by evaluating it on a constant Maxwell field. The oddness of the combined label and its Euclidean two-point sign still depend on two negation lemmas. _(@arossia94, `gpt-6.2-astra`)_ |
 | [`T002-25`](tasks/T002-25.yaml) | `literature` | `standard` | ✅ Audited & Completed | [`claims.yaml`](literature/Aguado_2005kp/claims.yaml) | — |
+| [`T002-26`](tasks/T002-26.yaml) | `extension` | `standard` | ⚪ Open | [`T002_26.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_26.lean) | — |
+| [`T002-27`](tasks/T002-27.yaml) | `extension` | `standard` | ⚪ Open | [`T002_27.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_27.lean) | — |
+| [`T002-28`](tasks/T002-28.yaml) | `extension` | `standard` | ⚪ Open | [`T002_28.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_28.lean) | — |
+| [`T002-29`](tasks/T002-29.yaml) | `extension` | `standard` | ⚪ Open | [`T002_29.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_29.lean) | — |
+| [`T002-30`](tasks/T002-30.yaml) | `extension` | `standard` | ⚪ Open | [`T002_30.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_30.lean) | — |
+| [`T002-31`](tasks/T002-31.yaml) | `extension` | `standard` | ⚪ Open | [`T002_31.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_31.lean) | — |
 
 ## 5. Independent Adversarial Reviews
 
