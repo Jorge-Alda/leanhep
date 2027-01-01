@@ -53,7 +53,8 @@ def edge (s : Slot) (μ : Fin 4) (u : Slot → Spin) : sphere (0 : ℍ) 1 := u s
 @[fun_prop] theorem continuous_edge (s : Slot) (μ : Fin 4) : Continuous (edge s μ) :=
   (continuous_apply μ).comp (continuous_apply s)
 
-/-- The four leaves, all based at the origin with the same orientation in the μν plane.
+/-- For distinct axes μ and ν, the four leaves are based at the origin with the same orientation
+in the μν plane.
 The first leaf starts in direction +μ, and subsequent leaves start in +ν, −μ and −ν. -/
 def leaf (μ ν : Fin 4) (k : Fin 4) (u : Slot → Spin) : sphere (0 : ℍ) 1 :=
   match k with
@@ -273,7 +274,8 @@ theorem clover_mayer_small {β : ℝ} {z : ℂ} (hb : |β| ≤ cloverRadius) (hz
   · exact clover_small hb hz
   · exact (hk rfl).elim
 
-/-- Each complex finite-box normalization is nonzero throughout the closed small-angle disk. -/
+/-- For |β| ≤ cloverRadius, each finite-box normalization is nonzero on the closed complex
+disk of radius cloverRadius about zero. -/
 theorem clover_partition_ne_zero {β : ℝ} {z : ℂ} (hb : |β| ≤ cloverRadius)
     (hz : ‖z‖ ≤ cloverRadius) (b : CubeBoundary) (n : ℕ) (e : CubeSite 4 → Spin) :
     let T := (base β).angleTable cloverInsertion z
@@ -374,8 +376,8 @@ theorem realize_stencil_total (β : ℝ) (u : Slot → Spin) :
     apply h
     simp [CubeInteractionTable.activeLabels, base, InCenteredCube]
 
-/-- Comparison of two box prescriptions uses the T001-192 overlap graph on 81 sites
-and two label species (one physical species and one marked insertion). -/
+/-- Each radius-one stencil has 81 sites. With one physical species and one marked insertion,
+the T001-192 comparison of two box prescriptions has the following degree bound. -/
 theorem clover_degree : cubeInteractionDegree Bool Slot = 26244 := by
   simp [cubeInteractionDegree, Slot]
 
