@@ -1,0 +1,37 @@
+review_task_id: R002-26
+reviewed_task_id: T002-26
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: fault_found
+fault_category: other
+blind_backtranslation: "For h>0, centered half-open h-squares indexed by the integer pairs partition the plane, each has area h², and membership agrees with the coordinatewise floor of y/h+1/2. The radius and squares and closed radial annulus are measurable. An annulus with inner radius ε>h√2/2 misses the entire origin cell. At equality its included lower-left corner can meet the annulus. The data assume nonnegative b, nonnegative off-origin weights, summability of their h² multiples, and a nonnegative difference D=b/h²−S, with S=Σ(off origin) h²w. Thus 0≤S≤b/h², Σh⁴w≤b, and a positive off-origin weight forces b>0. The origin weight is unrestricted. Witnesses at h=1/2, b=1 attain S=2,D=2,Σh⁴w=1/2 and separately S=1,D=3 with a positive weight at (1,0). For each separated annulus, integrating the nonnegative part of the cell extension over its clipped cells costs at most S. Given integrable F≥0 a.e. on that annulus and |W−F|≤F/2 a.e. there, ∫F/2≤S and ∫F≤2b/h². If also β>0 and b≤c/β², ∫F≤2c/(β²h²). These are fixed-spacing statements. Neither existence of a converging family nor control on a larger region is established. Empty annuli give zero integrals. At h=1/2, one off-origin square of height 16 has mass 4. Taking F=2W on a separated annulus containing that square attains ∫F=8 with b=1."
+stage1_sha256: 72041bc07a8f18f0a9f300db0384e7e9975c6b3f8a52f56e66107169b9585125
+stage1_locked_at: "2027-01-01T10:09:29Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T10:09:29Z"
+edge_cases_tested: Checked the source labels in main.tex at lines 211, 216 and 298. At spacing 1/2 the factor of two is attained on the annulus with radii 3/4 and 3/2. At unit spacing the area of the cell centered at (2,0) clipped to radii 1 and 2 is between 1/8 and 1/2. The origin cell meets the closed annulus at its lower-left corner at the separation threshold. The proof uses positive spacing, summability, off-origin nonnegativity, a nonnegative susceptibility and an integrable nonnegative comparison with almost-everywhere relative error at most one half on the separated annulus. It supplies a fixed-spacing estimate. The further bound assumes positive beta and an upper bound on the contact variance.
+summary: The fixed-spacing lattice bounds pass the independent mathematical checks. With spacing 1/2, contact variance 1 and one off-origin cell of height 16, the separated sum is 4 and the continuum test integral is 8 at relative error one half. Three source records omit the anchors recorded in the pinned paper and registry. For EQ-03, EQ-04 and EQ-08 respectively, set the Lean latexLabel fields to ineq, canc and replace. Their file and line ranges already agree.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_26.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_26.testCell_subset_annulus
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_26.testProfile_indicator
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_26.testProfile_integrable
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_26.testProfile_integral
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_26.testProfile_nonneg
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_26.testProfile_relative_eq
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_26.sum_testWeights
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_26.example_contact
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_26.corner_at_threshold
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_26.origin_not_disjoint_at_threshold
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_26.clipped_cell_area_bounds
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_26.factor_two_attained
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_26.omitted_equation_anchors
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-helium
+created_at: "2027-01-01T10:16:57Z"
