@@ -53,9 +53,10 @@ Continuum 4D three-form path integrals remain separate.
      `⟨η_x η_y⟩ = (1 / m0sq) δ_{xy} + (γ / m0sq)² ⟨q_x q_y⟩` (with `γ = g` real, giving
      `+(g² / m0sq²)`, and `γ = i g` imaginary, giving `-(g² / m0sq²)`), exact `ε → 0⁺` limits
      for `N ≥ 1`, `im D = 1^⊥`, `m0sq > 0` (`coupledReal_correlators_tendsto` for subcritical
-     `g² < m0sq`; `coupledImag_correlators_tendsto` for all `g : ℝ`), exact `O(1/ε)` critical
-     blow-up `⟨q_x q_y⟩_ε = (1 / eps) (D Dᵀ)_{xy}` at `g² = m0sq` for `N ≥ 2`, `im D = 1^⊥`,
-     `eps > 0` (`coupledReal_critical_correlators_eps`), and direct unregularized `eps = 0`
+     `g² < m0sq`; `coupledImag_correlators_tendsto` for all `g : ℝ`), the critical formula
+     `⟨q_x q_y⟩_ε = (1 / eps) (D Dᵀ)_{xy}` at `g² = m0sq` for `N ≥ 2`, `im D = 1^⊥`,
+     `eps > 0` (entries with zero coefficient stay zero in
+     `coupledReal_critical_correlators_eps`), and direct unregularized `eps = 0`
      real-coupled convergence on `chainDiv N` (`N ≥ 2`, `m0sq > 0`, `g² < m0sq`) contrasted with
      the `(η = 0, L = 1)` `eps = 0` zero mode of `cycleDiv N`
      (`chainDiv_eps_zero_and_cycleDiv_comparison`).
@@ -75,7 +76,7 @@ Continuum 4D three-form path integrals remain separate.
      `g² = m0sq` divergence to `+∞` for `W.card < N`), and `(m0sq / (m0sq + g²)) (1 - |W|/N)` for
      imaginary (all `g : ℝ`) with the limiting value tending to `0` as `m0sq → 0⁺` for `g ≠ 0`
      (`coupled_susc_tendsto_and_screening`).
-   - For `κ ≠ 0`, a fixed window gives limit `κ` while the full window gives zero at every
+   - For `κ ≠ 0`, a fixed nonempty window gives limit `κ` while the full window gives zero at every
      positive size. These are different window scalings. On the chain with `N = (k + 1)² + 1`
      and prefix size `k + 1`, the two orders of `k → ∞` and `eps → 0⁺` give zero and `κ`,
      respectively, for the subcritical real case and for every imaginary coupling (`coupled_largeN_and_limits_do_not_commute`).
@@ -85,7 +86,8 @@ Continuum 4D three-form path integrals remain separate.
      the uniform flux from `D L` in the real action. The scalar integrals at fixed `η` add
      `∓ g² P₀` to the Hessian (real sign first). If `im D = 1^⊥`, combining this shift with
      the `eps → 0⁺` limit in `effMat_mode_shifts_and_tendsto` gives `(m0sq ∓ g²) I_N`.
-     With a smaller image, some nonconstant modes can keep their bare mass squared.
+     For each sign, `coupled_freeFlux_limits_iff` proves that this image condition is also
+     necessary when `g ≠ 0`. At `g = 0` both Hessians tend to `m0sq I_N` for any such `D`.
    - Set `κ = m0sq / (m0sq ∓ g²)`, with `g² < m0sq` for the real weight. The stated scalar
      Gaussian has variance `κ/N`. Adding `M_W` times that variance to `coupledSuscLim κ N M_W`
      gives `κ` algebraically. Identifying that function with the limiting zero-flux
@@ -516,8 +518,8 @@ def coupledActionImag {N M : ℕ} (m0sq g eps : ℝ) (D : Matrix (Fin N) (Fin M)
     (1 / 2 : ℝ) * eps * dotProduct L L : ℝ) : ℂ) +
   I * ((g * dotProduct eta (D *ᵥ L) : ℝ) : ℂ)
 
-/-- Real-coupled effective `η`-Hessian (exact Schur complement after integrating out `L`) in the
-orthonormal eigenbasis of `B = D Dᵀ = cellOp 1 D`:
+/-- For `eps > 0`, integrating out `L` gives the real-coupled `η`-Hessian.
+Its Schur complement formula in the orthonormal eigenbasis of `B = D Dᵀ = cellOp 1 D`:
 `A_eff(ε) = U diag(m0sq - g² λ_k / (λ_k + eps)) Uᵀ`. -/
 def effMatReal {N M : ℕ} (m0sq g eps : ℝ) (D : Matrix (Fin N) (Fin M) ℝ) :
     Matrix (Fin N) (Fin N) ℝ :=
@@ -526,8 +528,8 @@ def effMatReal {N M : ℕ} (m0sq g eps : ℝ) (D : Matrix (Fin N) (Fin M) ℝ) :
       ((cellOp_isHermitian 1 D).eigenvalues k / ((cellOp_isHermitian 1 D).eigenvalues k + eps))) *
     ((cellOp_isHermitian 1 D).eigenvectorUnitary : Matrix (Fin N) (Fin N) ℝ)ᵀ
 
-/-- Imaginary-coupled effective `η`-Hessian (exact Schur complement after integrating out `L`) in
-the orthonormal eigenbasis of `B = D Dᵀ = cellOp 1 D`:
+/-- For `eps > 0`, integrating out `L` gives the imaginary-coupled `η`-Hessian.
+Its Schur complement formula in the orthonormal eigenbasis of `B = D Dᵀ = cellOp 1 D`:
 `A^I_eff(ε) = U diag(m0sq + g² λ_k / (λ_k + eps)) Uᵀ`. -/
 def effMatImag {N M : ℕ} (m0sq g eps : ℝ) (D : Matrix (Fin N) (Fin M) ℝ) :
     Matrix (Fin N) (Fin N) ℝ :=
@@ -544,8 +546,9 @@ def projSpanOne (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
 def projPerp (N : ℕ) : Matrix (Fin N) (Fin N) ℝ :=
   Matrix.of fun i j => (if i = j then (1 : ℝ) else 0) - 1 / (N : ℝ)
 
-/-- Effective `L`-sector symmetric matrix `(1/2) (c_eff Dᵀ D + eps I_M)` obtained after integrating
-out `η`. -/
+/-- Symmetric matrix `(1/2) (c_eff Dᵀ D + eps I_M)`. For `m0sq > 0`, integrating
+out `η` at fixed `L` gives `c_eff = 1 - g²/m0sq` for real coupling and
+`c_eff = 1 + g²/m0sq` for imaginary coupling. -/
 def marginalLOp {N M : ℕ} (c_eff eps : ℝ) (D : Matrix (Fin N) (Fin M) ℝ) :
     Matrix (Fin M) (Fin M) ℝ :=
   ((1 / 2 : ℝ) * c_eff) • (Dᵀ * D) + ((1 / 2 : ℝ) * eps) • (1 : Matrix (Fin M) (Fin M) ℝ)
@@ -3421,7 +3424,8 @@ theorem coupled_largeN_and_limits_do_not_commute {m0sq g : ℝ} (hm0 : 0 < m0sq)
 2. The two scalar integrals at fixed `η` give the Hessian corrections `∓ g² P₀`.
    The matrix identities apply these corrections to the two explicit projector sums.
    To identify those sums with the limiting Hessians, `effMat_mode_shifts_and_tendsto`
-   uses `im D = 1^⊥`. Under that hypothesis the corrected limits are `(m0sq ∓ g²) • 1`.
+   uses `im D = 1^⊥`. See `coupled_freeFlux_limits_iff` for the precise conditions under
+   which the corrected Hessians tend to `(m0sq ∓ g²) • 1`.
 3. Under the explicit 1D Gaussian free-flux weights `exp(-(1/2) N (1 ∓ g² / m0sq) θ²)`, the
    variance `⟨θ²⟩ = m0sq / (N (m0sq ∓ g²))` (for `g² < m0sq` in the real case and all `g : ℝ` in
    the imaginary case) satisfies
@@ -3556,6 +3560,82 @@ theorem coupled_freeFlux_vs_zeroFlux {N M : ℕ} (hN : 0 < N) {m0sq : ℝ} (hm0 
     refine ⟨haI, hvar, fun M_W => ?_⟩
     rw [hvar]; unfold coupledSuscLim; field_simp [hsum.ne', hNpos.ne']; ring
 
+/-- On a zero-sum vector the uniform projector vanishes. The change in the Hessian
+therefore lies in the closed range of `D`, so its limit belongs to that range too. -/
+theorem flux_limit_requires_full_image {N M : ℕ} (D : Matrix (Fin N) (Fin M) ℝ)
+    (hD : ∀ L, ∑ i, (D *ᵥ L) i = 0) (b c : ℝ) (hc : c ≠ 0)
+    (H : ℝ → Matrix (Fin N) (Fin N) ℝ)
+    (hH : ∀ e, 0 < e → ∃ A : Matrix (Fin M) (Fin M) ℝ,
+      H e = b • (1 : Matrix (Fin N) (Fin N) ℝ) + c • (D * A * Dᵀ + projSpanOne N))
+    (hlim : ∀ i j, Tendsto (fun e => H e i j) (𝓝[>] 0)
+      (𝓝 (((b + c) • (1 : Matrix (Fin N) (Fin N) ℝ)) i j))) :
+    ∀ q : Fin N → ℝ, (∃ L, D *ᵥ L = q) ↔ ∑ i, q i = 0 := by
+  intro q
+  refine ⟨by rintro ⟨L, rfl⟩; exact hD L, fun hq => ?_⟩
+  have hp : projSpanOne N *ᵥ q = 0 := by
+    funext i
+    simp [projSpanOne, mulVec, dotProduct, ← Finset.mul_sum, hq]
+  have hv : Tendsto (fun e => H e *ᵥ q) (𝓝[>] 0)
+      (𝓝 (((b + c) • (1 : Matrix (Fin N) (Fin N) ℝ)) *ᵥ q)) := by
+    refine tendsto_pi_nhds.mpr fun i => ?_
+    unfold mulVec dotProduct
+    exact tendsto_finsetSum _ fun j _ => (hlim i j).mul_const (q j)
+  have hd := hv.sub_const (b • q)
+  rw [smul_mulVec, one_mulVec, add_smul, add_sub_cancel_left] at hd
+  let V := LinearMap.range D.mulVecLin
+  change q ∈ V
+  apply (V.smul_mem_iff hc).mp
+  apply V.isClosed_of_finiteDimensional.mem_of_tendsto hd
+  filter_upwards [self_mem_nhdsWithin] with e he
+  obtain ⟨A, hA⟩ := hH e he
+  rw [hA, add_mulVec, smul_mulVec, one_mulVec, add_sub_cancel_left,
+    smul_mulVec, add_mulVec, hp, add_zero, ← mulVec_mulVec, ← mulVec_mulVec]
+  exact V.smul_mem c ⟨_, rfl⟩
+
+/-- Suppose `N ≥ 1`, `b > 0` and the columns of `D` sum to zero. For each sign the
+flux-corrected Hessian tends entrywise to `(b ∓ g²) I` as `eps → 0⁺` exactly when
+`g = 0` or `im D = 1^⊥`. This limit does not require joint Gaussian integrability. -/
+theorem coupled_freeFlux_limits_iff {N M : ℕ} (hN : 0 < N) {b : ℝ} (hb : 0 < b) (g : ℝ)
+    (D : Matrix (Fin N) (Fin M) ℝ) (hD : ∀ L, ∑ i, (D *ᵥ L) i = 0) :
+    ((∀ i j, Tendsto (fun e => (effMatReal b g e D - g ^ 2 • projSpanOne N) i j) (𝓝[>] 0)
+      (𝓝 (((b - g ^ 2) • (1 : Matrix (Fin N) (Fin N) ℝ)) i j))) ↔
+      g = 0 ∨ ∀ q : Fin N → ℝ, (∃ L, D *ᵥ L = q) ↔ ∑ i, q i = 0) ∧
+    ((∀ i j, Tendsto (fun e => (effMatImag b g e D + g ^ 2 • projSpanOne N) i j) (𝓝[>] 0)
+      (𝓝 (((b + g ^ 2) • (1 : Matrix (Fin N) (Fin N) ℝ)) i j))) ↔
+      g = 0 ∨ ∀ q : Fin N → ℝ, (∃ L, D *ᵥ L = q) ↔ ∑ i, q i = 0) := by
+  by_cases hg : g = 0
+  · subst g
+    simp only [zero_pow (by decide : 2 ≠ 0), zero_smul, sub_zero, add_zero,
+      true_or, iff_true]
+    constructor <;> intro i j <;> apply tendsto_const_nhds.congr' <;>
+      filter_upwards [self_mem_nhdsWithin] with e he
+    · simp [(effMat_eq_schur b 0 he D).1]
+    · simp [(effMat_eq_schur b 0 he D).2]
+  simp only [hg, false_or]
+  obtain ⟨hr, hi⟩ := (coupled_freeFlux_vs_zeroFlux hN hb g D hD).2.2.1
+  constructor
+  · constructor
+    · intro h
+      apply flux_limit_requires_full_image D hD b (-(g ^ 2)) (neg_ne_zero.mpr (pow_ne_zero _ hg))
+        (fun e => effMatReal b g e D - g ^ 2 • projSpanOne N) _ h
+      intro e he
+      simp only [(effMat_eq_schur b g he D).1, smul_add]
+      simp only [neg_smul, sub_eq_add_neg, ← add_assoc]
+      exact ⟨_, rfl⟩
+    · intro h i j
+      rw [← hr]
+      exact ((effMat_mode_shifts_and_tendsto hN b g D h).2.2 i j).1.sub_const _
+  · constructor
+    · intro h
+      apply flux_limit_requires_full_image D hD b (g ^ 2) (pow_ne_zero _ hg)
+        (fun e => effMatImag b g e D + g ^ 2 • projSpanOne N) _ h
+      intro e he
+      simp only [(effMat_eq_schur b g he D).2, smul_add, ← add_assoc]
+      exact ⟨_, rfl⟩
+    · intro h i j
+      rw [← hi]
+      exact ((effMat_mode_shifts_and_tendsto hN b g D h).2.2 i j).2.add_const _
+
 /-! ============================================================================
 ## Section 5: Source-Linked `ProvenanceRecord`s (`Ai:2024cnp`)
 ============================================================================ -/
@@ -3663,6 +3743,26 @@ def claim131_coupled_provenance : ProvenanceRecord where
     github := "Jorge-Alda"
     model := "gemini-4-neon"
     reasoningEffort := .xhigh
+  }
+
+/-- Finite lattice criterion for the comparison discussed in `Ai:2024cnp#CLAIM-131`. -/
+def claim131_flux_limits_provenance : ProvenanceRecord where
+  registryId := "Ai:2024cnp#CLAIM-131"
+  leanDecl := "LeanHEP.Topics.StrongCP.Extensions.T001_206.coupled_freeFlux_limits_iff"
+  kind := .claim
+  source := {
+    inspireKey := "Ai:2024cnp"
+    arxivEprint := "2404.16026v2"
+    file := "cpconservation.tex"
+    lineStart := 1104
+    lineEnd := 1104
+  }
+  assumptions := ["Ai:2024cnp#ASSUMP-76", "Ai:2024cnp#ASSUMP-65"]
+  validityLimits := []
+  signedBy := {
+    github := "philip-soerensen-physics"
+    model := "GPT-6.3-Astra"
+    reasoningEffort := .ultra
   }
 
 end

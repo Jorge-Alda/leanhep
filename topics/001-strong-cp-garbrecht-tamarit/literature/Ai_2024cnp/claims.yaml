@@ -11578,6 +11578,8 @@ items:
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupled_freeFlux_vs_zeroFlux
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupled_freeFlux_limits_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupled_fullVolume_susc_eq_zero
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_206.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_206.coupled_susc_tendsto_and_screening
@@ -11588,6 +11590,7 @@ items:
     recorded_at: "2026-12-29T02:37:26Z"
     notes: "See Ai:2024cnp#EQ-86, Ai:2024cnp#CLAIM-130 and Ai:2024cnp#EQ-97.
       T001-206 compares q = D L with q = theta 1 + D L for N >= 1 and m0sq > 0. With zero column sums, coupled_freeFlux_vs_zeroFlux separates theta from D L in the real action. The scalar integrals at fixed eta add -g^2 P_0 (real) or +g^2 P_0 (imaginary) to the Hessian. For im D = 1^perp, effMat_mode_shifts_and_tendsto supplies the complementary shift as eps -> 0+, giving (m0sq - g^2) I_N or (m0sq + g^2) I_N respectively.
+      F001-206 proves the converse for each sign in coupled_freeFlux_limits_iff. With zero column sums and g != 0, either predicted Hessian limit forces im D = 1^perp. At g = 0 both limits reduce to m0sq I_N regardless of the image.
       Zero column sums alone allow missing modes. For the column (1,-1,0) at m0sq = 2 and g = 1, the flux-corrected third diagonal is 5/3 or 7/3 for every eps > 0. The real zero-flux susceptibility on the isolated site vanishes even though coupledSuscLim 2 3 1 = 4/3.
       For kappa = m0sq / (m0sq -/+ g^2), with g^2 < m0sq in the real case, the stated scalar Gaussian has variance kappa/N. For every M_W, adding M_W times this variance to coupledSuscLim kappa N M_W gives kappa. Identifying the latter function with the zero-flux limit for all nonempty windows uses im D = 1^perp in coupled_susc_tendsto_and_screening. This finite lattice calculation leaves the continuum pole question open."
   - id: "Ai:2024cnp#EQ-98"
