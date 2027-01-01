@@ -1,0 +1,34 @@
+{
+  "id": "20270101T095114Z_arossia94_T002-29_323771",
+  "task_id": "T002-29",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "At a finite regulator with nonzero partition function, for a bounded measurable real charge Q and bounded measurable complex observable O, the first two derivatives at zero real tilt are i times the covariance of O and Q and minus the joint cumulant of O, Q, Q. If Q is odd almost everywhere on the nonzero gauge weight under a signed lattice pullback, the first derivative vanishes exactly when the mixed first moment vanishes. Invariance of O under the same pullback almost everywhere on the nonzero weight suffices.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_29.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 10,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1189,
+  "created_at": "2027-01-01T09:51:14Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "85faeaac9ff0a1cb87f09bd922d60973d8c1e8e16feea39b4a3f447f8b794b93",
+    "report_sha256": "2e90eac6ddb35d99574cdefc304b1e1611b6686199fba5b1451398e39bf9bac5",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T09:51:06Z"
+  }
+}
