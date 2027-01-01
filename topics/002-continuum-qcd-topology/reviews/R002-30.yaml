@@ -1,0 +1,26 @@
+review_task_id: R002-30
+reviewed_task_id: T002-30
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "Working at a fixed arbitrary index n : Side with no limits taken and using Mathlib's partial order on C (where (0 : C) < z means z.re > 0 and z.im = 0, and (0 : C) <= z means z.re >= 0 and z.im = 0), Thm_1 establishes that (bareD t U m).det is a strictly positive real number for all t : Site n, U : Grid n, and m > 0, while Thm_2 establishes that at m = 0 it is real and non-negative for all U, strictly positive at U = 1, and equal to 0 at the explicitly constructed configuration UpstreamFn_7 t (assigning diag(-1,-1,1) to edges with e.1 e.2 + 1 = t e.2 and 1 elsewhere). Thm_3 and Thm_4 prove that for any fixed t : Site n and a : R, (0 : C) < (bareD t U m).det holds for all U : Grid n and all m > a (respectively m >= a) iff 0 <= a (respectively 0 < a), using only the m = 0 zero witness UpstreamFn_7 t and saying nothing individually about negative m < 0. Specializing to Regulator n 6 and Flavor 6, Thm_5 shows that if 0 < R.m i for all i, then (0 : C) < (bareD R.t U (R.m i)).det for all U, i, 0 < R.gaugeRate U for all U, 0 < R.Z.re, and (0 : C) < R.Z. Under the precondition forall i, 0 <= R.m i, Thm_6 proves (forall U, 0 < R.gaugeRate U) <-> (forall i, 0 < R.m i), leaving negative R.m i unaddressed. Under forall i, 0 <= R.m i and exists i, R.m i = 0, Thm_7 proves forall U, 0 <= R.gaugeRate U, R.gaugeRate (UpstreamFn_7 R.t) = 0, and 0 < R.Z.re. Substantive properties of bareD, R.gaugeRate, and R.Z enter via upstream theorems (realD, det_strict, det_sign, UpstreamThm_1..6), and non-vacuity requires inhabited Site n, Regulator n 6, and Flavor 6."
+stage1_sha256: ed98bf740541a94fd8ad33e55b772c0399f7b9106572f01043aab4e36c130e2c
+stage1_locked_at: "2027-01-01T10:25:35Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T10:25:35Z"
+edge_cases_tested: "Tested open vs closed threshold boundaries (a = −1 falsifying the uniform-positivity LHS of open_mass_threshold_iff, ¬ ∀ m > −1, ∀ U, (0 : ℂ) < (bareD t U m).det, and a = 0 falsifying the uniform-positivity LHS of closed_mass_threshold_iff, ¬ ∀ m ≥ 0, ∀ U, (0 : ℂ) < (bareD t U m).det), complex partial order (0 : ℂ) < z meaning positive real part and zero imaginary part, pairwise distinct positive masses 1..6 (no flavor pairing), pairwise distinct boundary masses 0..5 (gaugeRate 1 > 0, gaugeRate (zeroModeConfig t) = 0, (0 : ℂ) < R.Z), non-redundancy of ∀ i, 0 ≤ R.m i (showing it cannot be dropped from the forward implication of gaugeRate_pos_everywhere_iff_mass_pos) via distinct negative masses −9..−14 (all < −8, still giving ∀ i, R.m i < 0, ∀ U, 0 < R.gaugeRate U, and (0 : ℂ) < R.Z), and Stage-1 vs Stage-2 prose alignment."
+summary: "T002-30 is sound and faithfully scoped. For every finite lattice side n and reference site t, open_mass_threshold_iff and closed_mass_threshold_iff prove exact biconditionals characterizing uniform strict positivity of (bareD t U m).det across all link configurations U for m > a (iff 0 ≤ a) and m ≥ a (iff 0 < a), using the massless seam-twisted zero witness zeroModeConfig t. For six nonnegative bare masses, gaugeRate_pos_everywhere_iff_mass_pos proves strict positivity of R.gaugeRate everywhere iff every mass is strictly positive (with pairwise distinct masses allowed), and when at least one bare mass equals zero (∃ i : Flavor 6, R.m i = 0), zero_mass_boundary proves nonnegative gauge weight vanishing at zeroModeConfig R.t with strictly positive R.Z.re. The audit witness R002_30 instantiates all three regimes on every side n, coupling β, and seam t: distinct positive masses 1..6, distinct boundary masses 0..5, and distinct negative masses −9..−14 (all < −8), where ∀ i, R.m i < 0, ∀ U, 0 < R.gaugeRate U, and (0 : ℂ) < R.Z confirm that the nonnegative-mass hypothesis ∀ i, 0 ≤ R.m i cannot be dropped from the forward implication of gaugeRate_pos_everywhere_iff_mass_pos."
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_30.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_30.positive_and_boundary_six_flavor_witness
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_30.below_neg_eight_gaugeRate_pos_witness
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2027-01-01T10:54:09Z"
