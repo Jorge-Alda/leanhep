@@ -1,0 +1,33 @@
+review_task_id: R-F002-20
+reviewed_task_id: F002-20
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Writing D for the open disk of radius r about zero, the elementary family is G=1−p+p cos(az) and its real-axis energy is E=−log(G)/V. For 0≤p<1/2, real G lies in [1−2p,1]. For V>0 the energy is bounded by 2p/[V(1−2p)], with E′(0)=0 and E″(0)=pa²/V. The three explicit real-axis sequences converge uniformly to zero while their second derivatives at zero are fixed c>0, diverge in real part, or alternate between 0 and 1. In the first family every sufficiently late member has a zero in any given positive-radius disk, and its real part at ir/2 diverges. A different entire exponential family is nowhere zero with a normalized negative log whose real restriction converges uniformly to zero with curvature c>0. Another normalized family has the bound exp((r+1)V_k) on each disk, uniform real-axis convergence of the energies to zero and curvature one. At c=0 the fixed-curvature mismatch disappears. The real positivity estimate excludes p=1/2, which can admit zeros.
+  For a holomorphic f on an open set, all real-restriction derivatives agree with complex derivatives at interior real points. Locally uniform convergence of holomorphic functions on D gives a holomorphic limit and convergence of all derivatives there. An M bound on D yields derivative and Lipschitz bounds 2M/(r−ρ) on the smaller closed disk (M≥0 for the latter). Holomorphy of every F_k on D, one common norm bound and pointwise complex convergence for every real |t|<δ give uniform convergence on each closed subdisk of positive radius, a holomorphic locally uniform limit on D agreeing with the real-axis data for |t|<min(r,δ), and convergence of every real derivative at zero.
+  For r>0, holomorphic G with G(0)=1 and no zeros in D has a normalized holomorphic logarithm. Given exp L=G on D, L holomorphic, L(0)=0, V>0, C≥0 and |G|≤exp(CV), one has |−L(z)/V|≤2C|z|/(r−|z|) inside D. For sequences with those hypotheses, convergence of complex −L_k(t)/V_k at every |t|<δ yields a holomorphic extension, locally uniform convergence on D and convergence of every real derivative at zero. With conjugate symmetry on the real diameter and convergence only of −log|G_k(t)|/V_k for every |t|<δ, the stated conclusion supplies a holomorphic extension of the real data on the overlap and convergence of the second real derivative at zero. It does not assert convergence of the full complex family.
+  The weighted exponential integral and its Z⁻¹ normalization are entire and recover the real-axis transforms. Nonzero Z gives value one at zero. For Z=0 the normalized function vanishes identically. Conjugation at −t need not mean reality at t. A holomorphic log on D gives the same second derivative at zero as the upstream energy for nonzero Z and positive V. The unconditional real-part identity uses totalized log and division. In the three sequence applications, each Z_k is nonzero, each V_k positive, r,δ positive, C≥0 and the exponential disk bound uniform in k. The respective additional hypotheses are normalized holomorphic logs with convergence of the complex normalized logs, disk zero-freeness with convergence of real parts of the upstream energies, or disk zero-freeness and real-valued diameter transforms with complex energy convergence. Each concludes existence of a holomorphic extension agreeing on |t|<min(r,δ) and convergence of the second real-variable energy derivatives at zero. No V_k→∞ or closed-disk boundary conclusion occurs.
+stage1_sha256: 4d7efaa8d14554803d30dd86b916f4af9bc5ae39a73e3d8b0f1a9852077ce6a5
+stage1_locked_at: "2026-12-31T23:04:21Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2026-12-31T23:04:21Z"
+edge_cases_tested: For the unit-volume witness the even and odd energies at t=1/2 are 1/4 and 1/4−i/2. The exponentials of the two log branches obey the common bound exp(2) on the open unit disk, and the conjugate-symmetry theorem applies with real limit t². For the three-point tilt the lower bound 1−2p is positive for 0≤p<1/2. The CLI grid at p=1/2 and a=1 detected a zero at θ=π at every sampled cutoff N=1,…,12. This endpoint lies outside the positivity hypothesis.
+summary: "The corrected overview states the common-disk holomorphy hypothesis of `vitali_ball` and the real-interval pointwise convergence hypothesis for the complex energies in `tendsto_curvature_of_zerofree_exp_bound`. The counterexample captions identify the energy densities that converge uniformly. At unit volume the review witness alternates the logarithms −z² and −z²+iz. The negative log modulus equals t² on the real axis. The complex energies have no limit at t=1/2, while their second real derivatives at zero converge to 2 by the conjugate-symmetry theorem."
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R_F002_20.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R_F002_20.neg_log_norm_real
+  - LeanHEP.Topics.ContinuumQCD.Audits.R_F002_20.no_complex_energy_limit
+  - LeanHEP.Topics.ContinuumQCD.Audits.R_F002_20.curvature_tends_to_two
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gemini-4-neon
+  - gpt-6-3-astra
+created_at: "2026-12-31T23:12:30Z"
