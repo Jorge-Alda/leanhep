@@ -1,0 +1,48 @@
+review_task_id: R001-219
+reviewed_task_id: T001-219
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "BlindModule_1 defines a 4D lattice system on (Fin 4 -> sphere (0 : H) 1) with 3^4=81-site local stencil Fn_3 : (Fin 4 -> Fin 3) -> [-1,1]^4 (Thm_1), four-plaquette loop maps Fn_8 mu nu k, clover imaginary part Fn_9 mu nu (bounded by 1, Thm_14), 6-pair plaquette real sum Fn_11 (|Fn_11| <= 6, Thm_15), and quartic combination Fn_13 (|Fn_13| <= 1, Thm_16), all continuous (Thm_2-Thm_8) and packaged into UpstreamStruct_3 (Fn_19 beta, K=Bool, ufield_12=true, product Haar probability measure on (S^3)^4) and UpstreamStruct_4 (Fn_20). Setting D = UpstreamFn_17 Bool Fn_2 = 26244 (Thm_26) and Fn_21 = log(1 + UpstreamFn_1 26244)/7 > 0 (Thm_17, ~8.94e-15812): for any fixed beta : R with |beta| <= Fn_21 and ||z|| <= Fn_21, Thm_20 verifies the smallness bound and Thm_21 proves non-vanishing of the partition denominator UpstreamFn_3 for all boundary modes b, box radii n, and exteriors e (which at z=0, b=.openBoundary also ensures (int W)^2 != 0 in UpstreamFn_24). For |beta| <= Fn_21, Thm_22 proves existence of F : C -> C holomorphic on the open ball Metric.ball 0 Fn_21 such that for all z in that open ball and arbitrary sequences mode : N -> UpstreamStruct_2 and e : N -> Z^4 -> Fn_1, UpstreamFn_18 converges to F z, and i * UpstreamFn_24 n (open-boundary covariance) converges to deriv (fun t : R => F t) 0. Thm_22 does NOT prove whether F or deriv F 0 is zero/nonzero or odd/even, and does not cover |beta| > Fn_21 or ||z|| >= Fn_21. Thm_27-Thm_37 prove S_4-equivariance of Fn_8/Fn_9, antisymmetry of Fn_9 (requiring mu != nu, since Fn_9 mu mu != 0 in general), and single-stencil invariance of Fn_11 and sign-flip of Fn_13 under Equiv.swap 0 1 (not lifted to integrals or F). Thm_9-Thm_11 evaluate Fn_13 on an explicit configuration Fn_16 to 1/(32*pi^2) (not in Z), and Thm_23-Thm_25 & Thm_38 realize this at box radius n=1 ONLY for arbitrary beta (beta unused in UpstreamFn_21), giving a non-integer value of UpstreamFn_21 1 (whereas at n=0 UpstreamFn_21/23/24 vanish identically, and Fn_16 restricted to n>=2 cancels to 0)."
+stage1_sha256: 27f1857bf42928efb47a56a4c06a4b2233397d33259fd17a12a55146cc3dcf48
+stage1_locked_at: "2027-01-01T13:36:04Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T13:36:14Z"
+edge_cases_tested: "Tested nonzero strong coupling β = cloverRadius / 2 and nonzero angle z = cloverRadius / 2 inside Metric.ball 0 cloverRadius (cloverRadius_half_witness); unconditional non-vanishing of (∫ openBaseWeight ∂μ)^2 for all β : ℝ and n : ℕ (openBaseWeight_integral_sq_ne_zero); diagonal-axis failure μ = ν = 0 for facePair_swap, leaf_reverse, and clover_reverse with faceScalar 0 0 u = 1 (clover_diag_precondition_sharp); box radius n = 0 open-boundary collapse (radius_zero_open_degeneracy); exact site-by-site shift classification of witnessField showing cancellation to 0 on open cubes for all n ≥ 2 (charge_witnessField_shift, witnessField_openCharge_zero_of_two_le); and shifted realization of openCharge = 1/(32 π²) ∉ ℤ for all β : ℝ and n ≥ 1 (open_total_noninteger_of_one_le)."
+summary: "Certified T001-219: blind Stage-1 analysis matches clover_bulk_response, clover_partition_ne_zero, charge_axis_reflection, wilson_axis_reflection, and open_total_noninteger, and Ai:2022htq#CLAIM-01 retains honest partially_proved status with fixed-spacing, strong-coupling, no-continuum-limit caveats. Lean witness R001_219.lean proves non-vacuity at β = cloverRadius / 2 and z = cloverRadius / 2, unconditional non-vanishing of the openConnected denominator (∫ openBaseWeight ∂μ)^2 for all β : ℝ and n : ℕ, strict necessity of μ ≠ ν at μ = ν = 0, radius-0 open-boundary collapse, exact cancellation of witnessField on open cubes for n ≥ 2, and non-integer open total charge 1/(32 π²) for all n ≥ 1."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_219.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.cloverRadius_half_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.openBaseWeight_re_pos
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.openBaseWeight_integral_sq_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.diagWitness_leaves
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.clover_diag_precondition_sharp
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.not_all_slots_in_zero_box
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.radius_zero_open_degeneracy
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.clover_of_all_leaves_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.witnessField_dir_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.witnessField_dir_two
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.clover_02_witnessField_shift
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.witnessField_dir_one_eq_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.witnessField_dir_one_eq_one_of_03
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.witnessField_dir_three_eq_one
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.witnessField_dir_three_eq_one_of_12
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.clover_01_witnessField_shift_eq_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.clover_23_witnessField_shift_eq_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.clover_03_witnessField_shift_eq_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.clover_12_witnessField_shift_eq_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.leaf_witness_partner
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.charge_witnessField_partner
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.charge_witnessField_shift
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.witnessField_openCharge_zero_of_two_le
+  - LeanHEP.Topics.StrongCP.Audits.R001_219.open_total_noninteger_of_one_le
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2027-01-01T13:52:03Z"
