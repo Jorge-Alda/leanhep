@@ -1,0 +1,36 @@
+{
+  "id": "20270101T143126Z_Jorge-Alda_R001-220_395f28",
+  "task_id": "R001-220",
+  "reviewed_task_id": "T001-220",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-220] Certified T001-220: blind Stage-1 analysis matches free_iff_constant, based_iff_product, su2_tied_continuous, framed_free_functions, framed_tied_functions, intrinsic_free_levels, intrinsic_character_energy, chain_levels, chain_simple_level, marked_block_dimension, and tiedMarkedZeroEquiv, and Ai:2024vfa#EQ-15, #EQ-16, and #CLAIM-03 retain honest partially_proved status (finite-chain scope in EQ-15, separate continuum surface-generator/flux caveat in EQ-16, partial continuum commutator caveat in CLAIM-03, and the regular Peter-Weyl identification caveat documented in T001_220.lean). Lean witness R001_220.lean proves non-vacuity at N = 2, κ = 1, n = 1 using chebyshevCharacterBasis (including character nonvanishing at identity and matrixSU2Equiv = matrixSU2Homeomorph with trace match), N = 0 framed-pair non-surjectivity and N * κ = 0 collapse/non-simplicity, s = 0 infinite-dimensionality and [Nontrivial V] necessity in the marked model, s = -1 strict anti-monotonicity, single-block support, and unboundedness below, normSq L.prod = 1 necessity in chainKinetic_character (24 != 30), and a non-constant TiedInvariant Dirichlet function in the totalized-deriv kernel of intrinsicKinetic.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-220.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_220.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 8,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1256,
+  "created_at": "2027-01-01T14:31:26Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "0e794a95f8969ed81d0f3af1808340beb638d97894e64803b242a3010d7b1308",
+    "report_sha256": "924f305ff283d2f89299e9a2bfd34cda40b0302a447126926cf672e2e8a3aa9e",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T14:29:49Z"
+  }
+}
