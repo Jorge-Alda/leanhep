@@ -1,0 +1,34 @@
+{
+  "id": "20270101T113551Z_philip-soerensen-physics_T001-207_e7b687",
+  "task_id": "T001-207",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "literature",
+  "status": "complete",
+  "summary": "Recorded 57 entries from the Specific Rebuttal in Bhattacharya:2025qsk. They separate the premises for the boundary and superselection arguments from the conclusions and distinguish fixed Q from the proposed choice Q(V) = ⟨Q⟩θ(V). The notes identify the corresponding Ai et al. registry items and the scope of related Lean results. All entries retain extracted status.\n\nThe CLI counts 609 entries for this contributor across topic 001 in the manifest. This PR adds 57 of them.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Bhattacharya_2025qsk/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 0,
+    "literature_items_extracted": 609,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1210,
+  "created_at": "2027-01-01T11:35:51Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "69acc1a4b8de62f479568a421ddf7dd44349daab1684f08364fdaa7883d3adb5",
+    "report_sha256": "3753738cc6af166d874f41c942f82a34890b2600b0768638d2b16c76899ae876",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2027-01-01T11:29:56Z"
+  }
+}
