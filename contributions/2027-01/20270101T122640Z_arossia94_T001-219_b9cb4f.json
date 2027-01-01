@@ -1,0 +1,34 @@
+{
+  "id": "20270101T122640Z_arossia94_T001-219_b9cb4f",
+  "task_id": "T001-219",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "At fixed lattice spacing, the four-dimensional SU(2) Wilson model with clover charge has a common holomorphic local expectation for open, periodic and arbitrary fixed exterior cubes when the inverse coupling has absolute value at most cloverRadius and the complex angle has norm strictly below it. The real-angle derivative at zero is i times the large-box limit of the connected covariance between the central and total open-box charges. Transposing axes 0 and 1 reverses the charge and preserves the local Wilson weight. An open radius-one cube realizes noninteger total charge 1/(32 pi^2).",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_219.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 38,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1222,
+  "created_at": "2027-01-01T12:26:40Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "4b99f489836578681bb6d87275c8c769db941f8510fd36c532e86e31fb8edb44",
+    "report_sha256": "063284233e717d8e50170e74b3a13d4d34504147a88aec027e1a7ce2fcf40cfb",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T12:26:34Z"
+  }
+}
