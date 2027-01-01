@@ -1,6 +1,6 @@
 id: ANOM-001-24
 topic: 001-strong-cp-garbrecht-tamarit
-status: proposed
+status: approved
 kind: derivation_gap
 title: "Truncated pendulum saddle prefactor drop, Dirichlet-kernel zero/sign singularity, and false non-convergence of -(1/beta) log Z in Aghaie:2026pkf (L863-885)"
 summary: "In Aghaie:2026pkf revised_manuscript.tex L863-885 (EQ-41, EQ-42, EQ-43, CLAIM-22, CLAIM-25), the large-beta fixed-Delta saddle evaluation of Z(theta, beta; Delta) = (1/(2 pi)) int_0^{2 pi} dtheta' f(theta'; theta, Delta) exp(-omega beta/2 + 2 K beta e^{-S} cos theta') has four compounding mathematical defects: (1) for every Delta >= 1, the Dirichlet kernel f(0; theta, Delta) = sum_{j=-Delta}^Delta e^{i j theta} vanishes at theta = 2 pi m / (2 Delta + 1) (m = 1..2 Delta), causing f'(0)/f(0) in L868/L870 to divide by zero, and is negative on alternating intervals, making Z(theta, beta; Delta) < 0 at large beta so real log Z fails; (2) passing from L866-868 to L869-870 drops f(0; theta, Delta)/pi (exact leading prefactor is f(0; theta, Delta) / (2 sqrt(pi K beta e^{-S})), off by f(0)/pi from (1/2) sqrt(pi/(K beta e^{-S}))), while exponentiating the linear Taylor term manufactures a spurious O(1/beta) exponent r^2/(4 u) without the comparable f''(0) and quartic cosine O(1/beta) terms; (3) L876 drops +(log 2)/beta (or +(log(2 pi / f(0)))/beta for f(0) > 0) from -beta^{-1} log Z; and (4) L879 and L885 falsely claim the -(1/(2 beta)) log(pi/(K beta e^{-S})) term prevents taking a well-defined beta -> infinity limit, whereas lim_{beta -> infinity} (log beta)/(2 beta) = 0 yields the finite limit omega/2 - 2 K e^{-S} = E_0(0) for f(0; theta, Delta) > 0 (and for |Z| whenever f(0; theta, Delta) != 0)."
@@ -15,4 +15,5 @@ discovered_by:
   reasoning_effort: xhigh
 created_at: "2027-01-01T19:25:15Z"
 github_issue: 1284
-spawned_task_id: null
+spawned_task_id: T001-226
+approved_at: "2027-01-01T19:55:45Z"

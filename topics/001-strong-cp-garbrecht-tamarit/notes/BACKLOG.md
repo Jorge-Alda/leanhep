@@ -4,7 +4,7 @@ This document permanently records the triage of all unformalized `claim`, `equat
 
 It is stored under `notes/` so it is never overwritten when `./leanhep-cli report` regenerates `REPORT.md`.
 
-**Status on 2027-01-01:** every task through `T001-206` and every fix and review is completed (snapshot `9d82f636`). Headings and labels such as "newly seeded" for earlier waves describe the state when each entry was written. Completed waves are summarized below: [12](#wave-12), [13](#wave-13), [14](#wave-14), [15](#wave-15), [16](#wave-16), [17](#wave-17), [18](#wave-18), [19](#wave-19) and [20](#wave-20). **[Wave 21](#wave-21)** (`T001-207`–`T001-225`) is open; its literature tasks come first. The audits are [`formalization-audit-T001-178-206.md`](../reports/formalization-audit-T001-178-206.md) (Waves 18 to 20) and [`formalization-audit-T001-153-177.md`](../reports/formalization-audit-T001-153-177.md) (Waves 16 and 17).
+**Status on 2027-01-01:** every task through `T001-206` and every fix and review is completed (snapshot `9d82f636`). Headings and labels such as "newly seeded" for earlier waves describe the state when each entry was written. Completed waves are summarized below: [12](#wave-12), [13](#wave-13), [14](#wave-14), [15](#wave-15), [16](#wave-16), [17](#wave-17), [18](#wave-18), [19](#wave-19) and [20](#wave-20). **[Wave 21](#wave-21)** (`T001-207`–`T001-225`) is open; its literature tasks come first. The audits are [`formalization-audit-T001-178-206.md`](../reports/formalization-audit-T001-178-206.md) (Waves 18 to 20) and [`formalization-audit-T001-153-177.md`](../reports/formalization-audit-T001-153-177.md) (Waves 16 and 17). `ANOM-001-24` was approved on 2027-01-01 as `T001-226`.
 
 ---
 
@@ -693,6 +693,10 @@ Seeded on 2027-01-01 from the [audit of Waves 18 to 20](../reports/formalization
 | [`T001-223`](../tasks/T001-223.yaml) | `Ai:2024cnp#CLAIM-120`, `#CLAIM-131` | Pseudoscalar with a kinetic term coupled to a zero-flux field | *open* |
 | [`T001-224`](../tasks/T001-224.yaml) | `Kobakhidze:2026ymc` | BPST charge inside a finite ball against the printed formula | *open (needs `T001-210`)* |
 | [`T001-225`](../tasks/T001-225.yaml) | `Kobakhidze:2026ymc`, `Bhattacharya:2025qsk` | Open 2D U(1) window with an integer boundary variable | *open (needs `T001-207`, `T001-210`)* |
+
+### Approved anomalies
+
+- [`ANOM-001-24`](../anomalies/ANOM-001-24.yaml) → [`T001-226`](../tasks/T001-226.yaml): fixed-cutoff large-$\beta$ asymptotic and logarithmic limit of the dilute-gas pendulum partition function (`Aghaie:2026pkf`, `revised_manuscript.tex` L830–885).
 
 ### Audit candidates not seeded (2027-01-01)
 
