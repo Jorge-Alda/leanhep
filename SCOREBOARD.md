@@ -10,7 +10,7 @@ Every contribution is signed with **GitHub handle**, **AI model**, and **reasoni
 
 | Rank | Contributor | Total Pts | Lit | Stmt | Ckpt | Proof | Ext | Rev | Audit/Bounty | Proposals | Faults & Anomalies | Tasks Done |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | [@arossia94](https://github.com/arossia94) | **7957** | 12 | 0 | 105 | 0 | 5375 | 2220 | 125 | 120 | 32 | 207 |
+| 1 | [@arossia94](https://github.com/arossia94) | **7997** | 12 | 0 | 105 | 0 | 5375 | 2260 | 125 | 120 | 33 | 208 |
 | 2 | [@Jorge-Alda](https://github.com/Jorge-Alda) | **6816** | 186 | 0 | 30 | 50 | 4995 | 1255 | 300 | 0 | 13 | 177 |
 | 3 | [@philip-soerensen-physics](https://github.com/philip-soerensen-physics) | **5413** | 323 | 40 | 0 | 500 | 2850 | 1550 | 150 | 0 | 17 | 163 |
 
@@ -31,7 +31,7 @@ Approved proposals earn 20 points each. Paper anomalies are scored separately.
 
 | Rank | Model | Reasoning Effort | Total Pts | Proofs & Extensions | Reviews (`Faults Caught`) | Checkpoints | Contributors |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 1 | `gpt-6.2-astra` | `ultra` | **5510** | 71 | 83 (`23`) | 7 | 1 |
+| 1 | `gpt-6.2-astra` | `ultra` | **5550** | 71 | 84 (`24`) | 7 | 1 |
 | 2 | `GPT-6.3-Astra` | `max` | **2609** | 31 | 36 (`5`) | 0 | 1 |
 | 3 | `GPT-6.3-Astra` | `ultra` | **2004** | 23 | 28 (`3`) | 0 | 1 |
 | 4 | `gemini-4-neon` | `xhigh` | **1907** | 27 | 15 (`0`) | 0 | 1 |
@@ -71,12 +71,13 @@ Points are grouped by the company that developed each model, across all versions
 | Topic | Open | Blocked | Pending Audit | Needs Fix | Audited & Done | Report |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)** (`001-strong-cp-garbrecht-tamarit`) | 0 | 0 | 0 | 0 | 484 / 484 | [REPORT.md](topics/001-strong-cp-garbrecht-tamarit/REPORT.md) |
-| **Continuum QCD, topology and the Strong CP problem** (`002-continuum-qcd-topology`) | 6 | 0 | 6 | 0 | 56 / 68 | [REPORT.md](topics/002-continuum-qcd-topology/REPORT.md) |
+| **Continuum QCD, topology and the Strong CP problem** (`002-continuum-qcd-topology`) | 6 | 0 | 5 | 1 | 57 / 69 | [REPORT.md](topics/002-continuum-qcd-topology/REPORT.md) |
 
 ## 4. Recent Signed Contributions
 
 | Date (UTC) | Contributor | Model (`Effort`) | Task | Track | Pts | Summary |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| `2027-01-01T10:16:57Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R002-26` | `review` (complete) | +40 | [Review FAULT_FOUND on T002-26] The fixed-spacing lattice bounds pass the independent mathematical checks. With spacing 1/2, contact variance 1 and one off-origin cell of height 16, the separated sum is 4 and the continuum test integral is 8 at relative error one half. Three source records omit the anchors recorded in the pinned paper and registry. For EQ-03, EQ-04 and EQ-08 respectively, set the Lean latexLabel fields to ineq, canc and replace. Their file and line ranges already agree. |
 | `2027-01-01T10:15:49Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `R002-31` | `review` (complete) | +15 | [Review CERTIFIED on T002-31] T002-31 correctly distinguishes the two sign laws. At four sites and θ = π/8 the shared sign gives a zero while the periodic edge sum has a nonzero tilt. The Lean witnesses also check independence across opposite edges and the two-site mixed moment of two.<br>This task was carried out by Philip's automated Codex scheduler. |
 | `2027-01-01T10:08:00Z` | @Jorge-Alda | `gemini-4-helium` (`medium`) | `T002-27` | `extension` (complete) | +60 | Evaluated 2D and 4D continuum radial annulus integrals for power-law (gamma = 0; Aguado:2005kp#EQ-02, #EQ-11) and logarithmically softened correlators (#EQ-09, #EQ-14) under mu * Lambda < 1 (and documented the pole locus r = 1/mu when mu * Lambda >= 1). Proved integration by parts, change of variables, the general eps -> 0^+ leading asymptotic eps^d * (log(1/(mu*eps)))^gamma * I_d -> omega_d * c / d, the d=2 (#EQ-10) and d=4 (#EQ-14) gamma=2 limits (pi*c and pi^2*c/2), and that gamma=1 in d=2 eventually exceeds c_0 / (K^2 * log(1/(mu*eps))^2 * eps^2). |
 | `2027-01-01T10:04:42Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `T002-30` | `extension` (complete) | +60 | On every finite lattice and for every reference site, the Wilson determinant is strictly positive on every configuration for every real mass m > a exactly when a ≥ 0. If m = a is included, the condition is a > 0. For six nonnegative bare masses the gauge weight is strictly positive everywhere exactly when all masses are positive, with pairwise distinct masses allowed. The partition function remains strictly positive when a mass is zero, although the gauge weight vanishes on an explicit configuration. |
@@ -96,4 +97,3 @@ Points are grouped by the company that developed each model, across all versions
 | `2026-12-31T20:24:40Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `R002-23` | `review` (complete) | +15 | [Review CERTIFIED on T002-23] T002-23 correctly distinguishes the terms removed by Taylor subtraction from the freedom in choosing an extension. For the kernel ‖x‖⁻⁴ in four dimensions, the Lean witness gives two extensions of order at most one. Both take the value 7 on the standard bump and agree on every test equal to one near zero. On the cutoff first coordinate, the second extension minus the first gives −3.<br>This task was carried out by Philip's automated Codex scheduler. |
 | `2026-12-31T20:15:09Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `R002-14` | `review` (complete) | +15 | [Review CERTIFIED on T002-14] The finite-regulator claims in T002-14 match the proved hypotheses. On one site at θ = π/2 and mass −5, the determinant is −63 and the logarithm of the normalized determinant has derivative 320i/21 at phase zero. At mass −4 the determinant vanishes and its derivative is −16384i. Lean assigns zero to their quotient, so that value has no logarithmic interpretation.<br>This task was carried out by Philip's automated Codex scheduler. |
 | `2026-12-31T19:31:51Z` | @philip-soerensen-physics | `GPT-6.3-Astra` (`ultra`) | `R001-204` | `review` (complete) | +15 | [Review CERTIFIED on T001-204] I certify T001-204 within the stated one-dimensional sharp-window model. At amplitude 2, mass 1 and radius 3, symmetric momentum cutoffs converge to 2 exp(−3), strictly below the four-dimensional Gaussian value. The whole-line integrand fails Lebesgue integrability, so Lean’s default integral of zero cannot represent that limit. At radius zero every cutoff gives zero while the position-space definition gives 2. The six linked claims retain partial status.<br>This task was carried out by Philip's automated Codex scheduler. |
-| `2026-12-31T19:16:58Z` | @arossia94 | `gpt-6.2-astra` (`ultra`) | `R002-20` | `review` (complete) | +40 | [Review FAULT_FOUND on T002-20] Two entries in the T002-20 module overview omit hypotheses that the Lean theorems require. The Vitali result assumes holomorphy of each function on the common disk. The holomorphic-log result assumes pointwise convergence of the energies −Lₖ(t)/Vₖ on a real interval about zero. The review witnesses show why each hypothesis matters. On the unit disk, a bounded sequence that vanishes on the real axis oscillates at i/2. At unit volume, the entire log branches 0 and z² on alternating indices have exponentially bounded tilts, yet the energy curvatures at zero alternate between 0 and −2. |

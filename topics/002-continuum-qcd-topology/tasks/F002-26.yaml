@@ -1,0 +1,19 @@
+id: F002-26
+topic: 002-continuum-qcd-topology
+fixes_task: T002-26
+triggered_by_review: R002-26
+title: "Fix `other` discovered in `T002-26` (review `R002-26`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 1207
+depends_on:
+  - R002-26
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_26.lean
+target_declarations: []
+instructions: |-
+  Resolve the `other` fault identified by adversarial review `R002-26` (`topics/002-continuum-qcd-topology/reviews/R002-26.yaml`).
+  Reviewer finding: The fixed-spacing lattice bounds pass the independent mathematical checks. With spacing 1/2, contact variance 1 and one off-origin cell of height 16, the separated sum is 4 and the continuum test integral is 8 at relative error one half. Three source records omit the anchors recorded in the pinned paper and registry. For EQ-03, EQ-04 and EQ-08 respectively, set the Lean latexLabel fields to ineq, canc and replace. Their file and line ranges already agree.
+  Verify locally with `./leanhep-cli verify --task F002-26` and submit with `./leanhep-cli submit F002-26`.
