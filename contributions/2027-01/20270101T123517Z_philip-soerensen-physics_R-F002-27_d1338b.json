@@ -1,0 +1,36 @@
+{
+  "id": "20270101T123517Z_philip-soerensen-physics_R-F002-27_d1338b",
+  "task_id": "R-F002-27",
+  "reviewed_task_id": "F002-27",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F002-27] For the two-dimensional radial integral with γ = 1, fix c, K, μ, Λ > 0 with μΛ < 1. The corrected comparison gives an eventual strict lower bound c₀/(K² log²(1/(με)) ε²) as ε → 0⁺ for every fixed real c₀. For c₀ ≥ 0, the new witness shows that this bound also requires c > 0. At γ = 0, c = μ = 2 and radii 1/4 and 1/2, the integral is 24π even though the logarithm vanishes at the outer radius.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R-F002-27.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R_F002_27.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1234,
+  "created_at": "2027-01-01T12:35:17Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "592379defc63b6794b7fc13f59243cabbb5c582a58a37d710039bb97030ba080",
+    "report_sha256": "34a401e34f1aeda7f2e7cd1773750b06cb5d3cfb4c7fe992c8c1055c956be894",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T12:13:11Z"
+  }
+}
