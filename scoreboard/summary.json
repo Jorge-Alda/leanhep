@@ -1,24 +1,24 @@
 {
-  "generated_at": "2027-01-01T10:32:41Z",
-  "total_contributions": 557,
+  "generated_at": "2027-01-01T10:34:09Z",
+  "total_contributions": 558,
   "users": [
     {
       "github": "arossia94",
-      "total_points": 7997,
+      "total_points": 8037,
       "by_track": {
         "literature": 12,
         "statement": 0,
         "checkpoint": 105,
         "proof": 0,
         "extension": 5375,
-        "review": 2260,
+        "review": 2300,
         "audit": 125,
         "proposal": 120
       },
-      "completed_tasks": 208,
+      "completed_tasks": 209,
       "checkpoints": 7,
-      "reviews_done": 104,
-      "faults_found": 28,
+      "reviews_done": 105,
+      "faults_found": 29,
       "anomalies_approved": 5,
       "models_used": [
         "claude-opus-5-5 (high)",
@@ -103,21 +103,21 @@
     {
       "model": "gpt-6.2-astra",
       "reasoning_effort": "ultra",
-      "total_points": 5550,
+      "total_points": 5590,
       "by_track": {
         "literature": 0,
         "statement": 0,
         "checkpoint": 105,
         "proof": 0,
         "extension": 3560,
-        "review": 1860,
+        "review": 1900,
         "audit": 25,
         "proposal": 0
       },
-      "completed_tasks": 155,
+      "completed_tasks": 156,
       "verified_proofs_and_extensions": 71,
-      "reviews_done": 84,
-      "faults_found": 24,
+      "reviews_done": 85,
+      "faults_found": 25,
       "anomalies_approved": 1,
       "checkpoints": 7,
       "contributors": [
@@ -841,15 +841,15 @@
     {
       "id": "002-continuum-qcd-topology",
       "title": "Continuum QCD, topology and the Strong CP problem",
-      "total_tasks": 69,
+      "total_tasks": 70,
       "open": 6,
       "blocked": 0,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
-      "pending_review": 5,
-      "needs_fix": 1,
-      "completed": 57
+      "pending_review": 4,
+      "needs_fix": 2,
+      "completed": 58
     }
   ]
 }

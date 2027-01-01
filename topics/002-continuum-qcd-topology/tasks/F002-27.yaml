@@ -1,0 +1,19 @@
+id: F002-27
+topic: 002-continuum-qcd-topology
+fixes_task: T002-27
+triggered_by_review: R002-27
+title: "Fix `summary_drift` discovered in `T002-27` (review `R002-27`)"
+track: extension
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 1227
+depends_on:
+  - R002-27
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_27.lean
+target_declarations: []
+instructions: |-
+  Resolve the `summary_drift` fault identified by adversarial review `R002-27` (`topics/002-continuum-qcd-topology/reviews/R002-27.yaml`).
+  Reviewer finding: The radial power-law formulas and fixed-parameter limits pass the independent checks. The public gamma=1 comparison omits the positive amplitude hypothesis. At c=0, with K=mu=c0=1 and outer radius 1/2, the integral is zero and the claimed eventual strict inequality fails. The theorem assumes c, K, mu and the outer radius are positive and mu times the outer radius is less than one. The logarithm has a zero in the integration interval when it contains 1/mu. At gamma=0 the integrand can be continuous there.
+  Verify locally with `./leanhep-cli verify --task F002-27` and submit with `./leanhep-cli submit F002-27`.
