@@ -1,0 +1,31 @@
+review_task_id: R001-215
+reviewed_task_id: T001-215
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "BlindModule_1 is self-contained on R over [0, 2*pi] (no semantic use of BlindUpstreamDefs). It defines Fn_1 k = -I * k, Fn_2 V k f t = exp(-V * f t - I * k * t) (modulus exp(-V * f t), Thm_27), Fn_3 V k f b = int_0^{2*pi} Fn_2 V k f t * b t dt, Fn_4 V k f b = Fn_3 V k f b / Fn_3 V k f 1, and Fn_5 a c p d k = (d - c * (p / a)) / (2 * a) - I * k * (p / a). Thm_4 proves periodic integration by parts for globally C^1 f, b with f(2*pi) = f 0 and b(2*pi) = b 0; Thm_8 (V != 0, Fn_3 V k f 1 != 0) and Thm_12 (0 < V, f(t) = A*(1 - cos t), assuming Fn_3 V k f 1 != 0) prove exact ratio identity Fn_4 V k f (b_0 + f') = b_0 - I * k / V. Thm_5-Thm_11 establish algebraic properties of Fn_5 (note Thm_5, Thm_6, Thm_11 omit a != 0 and hold at a = 0 via totalized p / 0 = 0): for j != k, (Fn_5(k) - Fn_5(j)) / (-I*(k-j)) = p / a (Thm_6), matching two sectors identifies p / a and (d - c*(p/a))/(2*a) (Thm_11), and for a > 0 local factorization b = b_0 + u*H with u(t) = 0, u'(t) = a, u''(t) = c yields Fn_5 a c (b' t) (b'' t) k = H'(t) - I * k * H(t) (Thm_10). Thm_14-Thm_30 assemble two-step IBP remainder bounds, smooth Hadamard division with compact support in (0, 2*pi), and minimum/gap extraction. Thm_31-Thm_32 prove shift covariance of Fn_3 (factor exp(I*k*a)) and invariance of Fn_4 for 2*pi-periodic f, b. Main theorems Thm_33 (fixed k : Z, ContDiff R infty f and O, t in (0, 2*pi), unique strict min on [0, 2*pi], 0 < f''(t), f(2*pi) = f 0, no periodicity on O) and Thm_34 (same with 2*pi-periodic f and O, arbitrary t : R, unique strict min mod 2*pi) prove existence of C >= 0 (depending on k, f, O, t) such that eventually for V -> +infty: Fn_3 V k f 1 != 0 and ||Fn_4 V k f O - (O t + V^{-1} * Fn_5 (f'' t) (f''' t) (O' t) (O'' t) k)|| <= C * V^{-2}. The formula Fn_5 is exact by Laplace expansion; when O'(t) = 0, the k-dependent term vanishes while O''(t)/(2 f''(t)) generically remains; strict unique min, positive curvature, eventual large V, periodicity of O at boundary minima, and fixed k are all sharp."
+stage1_sha256: 09843456f3c5cc646b74fc5896a0bef5d788f1f280aa984164caaaa88a1cf284
+stage1_locked_at: "2027-01-01T14:40:05Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T14:40:33Z"
+edge_cases_tested: "Audited T001_215.lean in R001_215.lean via 7 sorry-free, axiom-clean declarations: (1) non-vacuity and exactness on f(t) = 1 - cos t with O₁(t) = 2 + sin t at k = 1 (firstCoefficient = -i and exact radRatio = 2 - i/V whenever radMoment V 1 f 1 ≠ 0, V > 0) and O₂(t) = cos t at all k : ℤ (O₂'(0) = 0 leaves nonzero k-independent firstCoefficient = -1/2 ≠ 0); (2) curvature non-identifiability comparing A = 1 vs A = 2 (distinct curvatures 1 ≠ 2, identical firstCoefficient for all k : ℤ, and identical radRatio for b₀ + A sin t at every V > 0, k : ℤ, b₀ : ℂ where both denominators radMoment V k f_A 1 ≠ 0) and two-charge jet recovery at j = 0, k = 1 on (a,c,p,d) = (2,6,4,14) vs (1,0,2,1); (3) strict-minimum and denominator-nonzero sharpness on double-well f₂(t) = 1 - cos(2t) (curvature 4 at 0, radMoment V 1 f₂ 1 = 0 and totalized radRatio = 0 for all V; at k = 0 with O(t) = cos t, radMoment V 0 f₂ 1 ≠ 0 yet radRatio = 0 ≠ 1 = O 0 for all V) and flat potential A = 0 (radMoment V k 0 1 = 0 for all k ≠ 0, V ∈ ℝ, giving totalized 0 ≠ -i at V = 1, k = 1, b₀ = 0); (4) totalized zero-curvature collapse firstCoefficient 0 c p d k = 0 showing the identity of compatible_jets fails when ha : 0 < a is dropped (witnessed at a = 0, c = 0, s = 0, d = 1, k = 0); (5) boundary observable-periodicity sharpness on f(t) = 1 - cos t with non-periodic O(t) = t at k = 0 (radMoment V 0 f 1 ≠ 0 and exact radRatio = π ≠ 0 = O 0 for all V : ℝ)."
+summary: "Certified T001-215: independent Laplace expansion and Stage-1 blind analysis confirm all 34 theorems in T001_215.lean are mathematically sound, sorry-free, and kernel-clean (only propext, Classical.choice, Quot.sound). At a unique global strict minimum t (mod 2π) with f''(t) > 0 of a smooth 2π-periodic real potential f and smooth 2π-periodic complex observable O, periodic_first_correction establishes for each fixed integer charge k as V → +∞ eventual denominator nonvanishing radMoment V k f (fun _ => 1) ≠ 0 and ‖radRatio V k f O - (O t + V⁻¹ * firstCoefficient (f'' t) (f''' t) (O' t) (O'' t) k)‖ ≤ C * (V⁻¹)² (C ≥ 0), where firstCoefficient (f'' t) (f''' t) (O' t) (O'' t) k = (O'' t - f''' t * (O' t / f'' t)) / (2 * f'' t) - i * k * (O' t / f'' t); interior_first_correction proves the corresponding V → +∞ bound for smooth real f and smooth complex O (neither required to be 2π-periodic) when f(2π) = f(0) and t ∈ (0, 2π) is the unique strict minimum of f on the closed interval [0, 2π] with f''(t) > 0. ProvenanceRecords (finiteVolume_provenance, firstCorrection_provenance) match Ai:2024cnp#CLAIM-03 (reply_to_recents.tex:L92), claims.yaml retains an honest partially_proved status, and R001_215.lean proves concrete non-vacuity, exact finite-volume agreement, curvature non-identifiability, multi-minimum / flat-potential denominator degeneracies, zero-curvature totalization, and non-periodic boundary-observable sharpness witnesses."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_215.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_215.radMoment_zero_one_ne_zero
+  - LeanHEP.Topics.StrongCP.Audits.R001_215.unitCosine_hypotheses
+  - LeanHEP.Topics.StrongCP.Audits.R001_215.cosine_nonvacuity_and_exact_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_215.curvature_nonidentifiability_and_two_charge_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_215.double_minimum_and_flat_potential_degeneracies
+  - LeanHEP.Topics.StrongCP.Audits.R001_215.firstCoefficient_zero_curvature_totalized
+  - LeanHEP.Topics.StrongCP.Audits.R001_215.nonperiodic_observable_boundary_limit
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2027-01-01T15:04:07Z"
