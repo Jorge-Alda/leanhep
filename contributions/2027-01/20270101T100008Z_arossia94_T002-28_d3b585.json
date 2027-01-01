@@ -1,0 +1,34 @@
+{
+  "id": "20270101T100008Z_arossia94_T002-28_d3b585",
+  "task_id": "T002-28",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "For every finite regulator with nonnegative gauge rate, positive real partition function and positive volume V, there is a nonempty closed excision whose disconnected open complement carries a continuous integer charge attaining zero and one. Its extension by zero is bounded, measurable and discontinuous on the full grid. The vacuum-energy curvature at zero real tilt equals p(1-p)/V and is strictly positive, where p is the normalized gauge weight of the charge-one set.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_28.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 10,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1188,
+  "created_at": "2027-01-01T10:00:08Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "8791cb199b1ab3a7900d10c02ea3575544c86f7fa5fe52b0c3bcd8d16767011f",
+    "report_sha256": "defbd678b5507665b9b43f16c82e87a3134584693abed433d964111ead747a15",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T10:00:03Z"
+  }
+}
