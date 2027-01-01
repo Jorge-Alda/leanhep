@@ -1,0 +1,19 @@
+id: F001-208
+topic: 001-strong-cp-garbrecht-tamarit
+fixes_task: T001-208
+triggered_by_review: R001-208
+title: "Fix `other` discovered in `T001-208` (review `R001-208`)"
+track: literature
+budget_tier: micro
+estimated_tokens: 6k-18k
+status: open
+github_issue: 1282
+depends_on:
+  - R001-208
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Khoze_2025auv/claims.yaml
+target_declarations: []
+instructions: |-
+  Resolve the `other` fault identified by adversarial review `R001-208` (`topics/001-strong-cp-garbrecht-tamarit/reviews/R001-208.yaml`).
+  Reviewer finding: EQ-15 correctly transcribes the fixed-order Bessel prefactor, but its note attributes that result to T001-98. In T001-98 the square-root factor depends on the cutoff M in a tail estimate. The fixed-order coefficient as x tends to infinity follows from T001-147.scaledBessel_expansion at K = 0. Keep T001-147 as the reference for the prefactor and reserve T001-98 for tail and relative-error bounds. All 41 Khoze records have extracted status.
+  Verify locally with `./leanhep-cli verify --task F001-208` and submit with `./leanhep-cli submit F001-208`.
