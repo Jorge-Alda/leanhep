@@ -3885,12 +3885,16 @@ items:
       - "Ai:2024cnp#ASSUMP-13"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_214.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_214.finiteAction_probability_zero
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:08:38Z"
+    notes: >-
+      T001-214 studies sampling from a countable independent-site product with a nonnegative measurable action. If the one-site probability of positive action is positive, finite total action has probability zero. The existence of a classical continuum minimum remains open in this formalization.
   - id: "Ai:2024cnp#CLAIM-14"
     kind: claim
     title: Integer winding of the minima
@@ -3909,13 +3913,22 @@ items:
     validity_limits:
       - "Ai:2024cnp#LIMIT-12"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_214.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_214.tendsto_capped_local_expectation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_214.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_214.unconditioned_local_expectation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_214.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_214.atomless_cap_oscillates
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_214.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_214.cap_null_of_not_small
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:08:38Z"
-    notes: "The asymptotic field is Ai:2024cnp#EQ-22."
+    notes: "The asymptotic field is Ai:2024cnp#EQ-22.
+      T001-214 tests a fixed cap B > 0 on the total nonnegative measurable action of independent sites. With positive one-site mass at zero, bounded measurable real block expectations converge to those of independent sites conditioned on zero action. The original product gives the unconditioned expectations at every volume. With zero mass at zero but positive mass below every positive threshold, a bounded one-site indicator has no limiting conditioned expectation. A gap above zero in the essential range makes the cap eventually null if zero also has zero mass. The integer winding of classical continuum minima remains open in this formalization."
   - id: "Ai:2024cnp#CLAIM-15"
     kind: claim
     title: Flat directions of the action
