@@ -1,4 +1,3182 @@
 inspire_key: "Aghaie:2026pkf"
 arxiv_eprint: 2601.18248v2
 title: "A particle on a ring or: how I learned to stop worrying and love θ-vacua"
-items: []
+items:
+  - id: "Aghaie:2026pkf#ASSUMP-01"
+    kind: assumption
+    title: Free motion on the circle
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 98
+      line_end: 105
+      latex_label: "eq:gen_lag"
+      snippet_sha256: 5c0b82ddcad20d57e42a21b3a3d6beceff9ba91b09265d560b504138f0131981
+    latex_verbatim: |-
+      Let us consider a free particle of mass $m$ constrained to move on a ring of radius $R$. The Lagrangian for this system is
+      %%
+      \begin{equation}
+          L(\phi, \dot{\phi}) = \frac{1}{2} I \dot{\phi}^2 + \frac{\theta}{2\pi}\dot{\phi},
+          \label{eq:gen_lag}
+      \end{equation}
+      %%
+      where $I = m R^2$ is the moment of inertia and $\theta$ is a vacuum angle conjugate to the winding number. As is well known, the second term is a total derivative and therefore does not contribute to the classical equations of motion. Nevertheless, when the configuration space satisfies $\phi \sim \phi + 2\pi$, this term has nontrivial quantum-mechanical consequences.
+    mathematical_summary: The coordinate has period 2π and the particle has moment of inertia I = mR².
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:15Z"
+    notes: "Ai:2024cnp#ASSUMP-07 compares the domains of the two systems. T001_40, RotorWinding.liftedDisplacements_eq, concerns the endpoint lifts."
+  - id: "Aghaie:2026pkf#ASSUMP-02"
+    kind: assumption
+    title: Constant twist
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 122
+      line_end: 131
+      latex_label: "eq:twisted_bc"
+      snippet_sha256: c37a6a42be2cba37652221dee8e6fea45eabcbd0715558c6dc5273d9bc0dd9d1
+    latex_verbatim: |-
+      Since the angular coordinate $\phi$ is periodic, $\phi \sim \phi + 2\pi$, the most general boundary condition consistent with a single-valued probability density is
+      %%
+      \begin{equation}
+          |\psi(\phi + 2\pi)|^2 = |\psi(\phi)|^2
+          \quad \Rightarrow \quad
+          \psi(\phi + 2\pi) = e^{i\theta}\psi(\phi),
+          \label{eq:twisted_bc}
+      \end{equation}
+      %%
+      which is known as the twisted boundary condition. The parameter $\theta \in [0,2\pi)$ plays the role of a vacuum angle, analogous to the $\theta$-parameter in Yang--Mills theory.
+    mathematical_summary: "The authors impose ψ(φ+2π) = exp(iθ)ψ(φ) for a fixed θ in [0,2π), citing single-valued probability density."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:15Z"
+    notes: Periodicity of the modulus leaves the phase unspecified. A domain for the twisted Laplacian uses the same constant twist for ψ and its derivative.
+  - id: "Aghaie:2026pkf#ASSUMP-03"
+    kind: assumption
+    title: Periodicity of the finite-time kernel
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 273
+      line_end: 273
+      latex_label: null
+      snippet_sha256: d91e3b592d5206c42a4b92c96243ebe47aae8d4863fea187ab52a9c8205d47d2
+    latex_verbatim: "Importantly, our results are consistent with the remark in Schulman’s textbook~\\cite{Schulman:1981vu} that indicates for a particle on a ring, the propagator, $K(\\phi_f,T;\\phi_i,0)$, must be a periodic function of both the initial and final angles, $\\phi_i$ and $\\phi_f$. This periodicity, and hence the equivalence between the canonical and path-integral representations of the propagator, is guaranteed only when contributions from all integer winding sectors are included. Prescriptions that effectively restrict the sum over winding numbers therefore do not reproduce the full quantum-mechanical propagator."
+    mathematical_summary: "The kernel must be periodic in each endpoint separately, as in Schulman:1981vu."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:15Z"
+  - id: "Aghaie:2026pkf#ASSUMP-04"
+    kind: assumption
+    title: Stationary vacuum
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 364
+      line_end: 371
+      latex_label: "eq:chi_local"
+      snippet_sha256: 576519445d483f2e12b65e101b64e5036289317e0e699ef9525f0bdb3b786acd
+    latex_verbatim: |-
+      If the vacuum is translationally invariant, and taking the infinite-volume limit yields the equivalent representation
+      %
+      \begin{equation}
+          \chi_{\rm loc} = \lim_{\beta\to\infty} \int d\tau\, \langle q(\tau) q(0)\rangle .
+          \label{eq:chi_local}
+      \end{equation}
+      %
+      Equations~\eqref{eq:chi_global} and~\eqref{eq:chi_local} are referred to as the ``global'' and ``local'' representations of the susceptibility, respectively. In the standard formulation of the theory, these two expressions should coincide as a consequence of translational invariance. Thus, they are simply different representations of the same quantity. Indeed, we can see this equivalence when the path integral includes the sum over all topological sectors before the infinite-volume limit is taken. Nevertheless, as thoroughly explained by Martin L\"uscher~\cite{Luscher:2004fu,Luscher:2010ik}, one needs to be very careful when using the so-called local definition as it contains a divergent contact term that might be very scheme dependent. This expectation is supported by lattice studies in which the topological susceptibility is defined nonperturbatively and shown to have a universal continuum limit once the short-distance contact term is treated properly.
+    mathematical_summary: The reduction of a double time integral to a single integral assumes time translation invariance.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:16Z"
+    notes: "Compare the definitions in Ai:2024cnp#DEF-02 and Ai:2024cnp#DEF-03."
+  - id: "Aghaie:2026pkf#ASSUMP-05"
+    kind: assumption
+    title: Fluctuations at fixed endpoints
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 408
+      line_end: 419
+      latex_label: "eq:phi_decomposition"
+      snippet_sha256: 4ac03089975dcfe03eeb40a4d1846382945baa2abf9264923c85e59e54fd2ee9
+    latex_verbatim: |-
+      We now expand the path integral semiclassically around classical winding solutions,
+      %
+      \begin{equation}
+          \phi(\tau)=\phi_{\rm cl}(\tau)+\eta(\tau),
+          \qquad
+          \phi_{\rm cl}(\tau)=\phi_0+\frac{2\pi n}{\beta}\tau,
+          \qquad
+          \eta(0)=\eta(\beta)=0 .
+          \label{eq:phi_decomposition}
+      \end{equation}
+      %
+      As a result, the measure factorizes into winding and fluctuation parts and substituting $\dot{\phi}(\tau)$,
+    mathematical_summary: In winding n the path is φ₀ + 2πnτ/β + η(τ) with η(0) = η(β) = 0. The calculation separates the winding sum from the fluctuation integral.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:16Z"
+    notes: "Compare Ai:2025quf#EQ-01 and the pinned covariance in T001_120.position_bridge_limit."
+  - id: "Aghaie:2026pkf#ASSUMP-06"
+    kind: assumption
+    title: Zero momentum in the rotor ground state
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 519
+      line_end: 519
+      latex_label: null
+      snippet_sha256: ceef13b58ab00893edefe18b0da0d300ff79604db093459292cfd957f7d92181
+    latex_verbatim: "Since the ground state of the quantum rotor satisfies $p|0\\rangle = 0$, we find that this result in exact agreement with Method A."
+    mathematical_summary: At θ = 0 the momentum operator annihilates the free ground state.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:16Z"
+  - id: "Aghaie:2026pkf#ASSUMP-07"
+    kind: assumption
+    title: Twisted wells
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 615
+      line_end: 623
+      latex_label: "eq:twist bdry condtion"
+      snippet_sha256: a72d8eeb4dd871ef8fc3bdf7d7b975473a7b1dffa772ee390a47a6679d983150
+    latex_verbatim: "with the twisted boundary condition for $\\psi$:\n\\begin{align}\n\t\\psi(\\phi + 2\\pi) = e^{i\\theta} \\psi(\\phi). \\label{eq:twist bdry condtion}\n\\end{align}\nWithout loss of generality, we can assume $V(\\phi)$ has the global minimum at $\\phi=0$ and $V(\\phi)$ around the minimum can be expanded as\n\\begin{align}\n\tV(\\phi) \\simeq \\frac{1}{2} I \\omega^2 \\phi^2.\n\\end{align}\nThe ground state wave function is localized around $\\phi\\simeq 2\\pi n$ with integer $n$, and the wave function should satisfy the boundary condition eq.~\\eqref{eq:twist bdry condtion} at the same time. Thus, the construction of the ground state in this system is quite similar to $\\theta$-vacua in gauge theories. See, e.g., \\cite{Rubakov:2002fi}."
+    mathematical_summary: The pendulum obeys the same twist. The potential has a minimum at zero with V(φ) ≃ Iω²φ²/2 nearby and the state is localized near the copies 2πn.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:16Z"
+  - id: "Aghaie:2026pkf#ASSUMP-08"
+    kind: assumption
+    title: Shape of the barriers
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 652
+      line_end: 657
+      latex_label: null
+      snippet_sha256: 5c99a6dc375b4ad1bfaf228bf6f121b43f6cfd0b12676804cbdf296686afc6b5
+    latex_verbatim: |-
+      The reduced potential $v(z)$ has minima at $z = np$ with integer $n$, corresponding to a periodic array of identical wells. We assume that the potential is sufficiently deep and smooth so that, in the vicinity of each minimum, it may be approximated by a harmonic oscillator. More precisely, there exists a small parameter $\epsilon$ such that
+      \begin{equation}
+          v(z) \simeq \frac{(z-np)^2}{2},
+          \qquad np-\epsilon < z < np+\epsilon ,
+      \end{equation}
+      while in the region $np+\epsilon \le z \le (n+1)p-\epsilon$ the potential is large enough to justify the WKB approximation. In this regime, the low-energy states are localized near individual minima, and for the ground state the parameter $\nu$ appearing in the parabolic cylinder functions is expected to satisfy $\nu \simeq 0$. Without loss of generality, we focus on the minimum at $z=0$.
+    mathematical_summary: The wells are smooth, deep and identical. Near np the reduced potential is approximately (z−np)²/2 and the barrier admits WKB matching.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:16Z"
+  - id: "Aghaie:2026pkf#ASSUMP-09"
+    kind: assumption
+    title: Saddles and dilute gas
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 750
+      line_end: 757
+      latex_label: null
+      snippet_sha256: 78a5df7be9ba28ba7a9911c980a684bd6a0d11eddb9e958c19a48656eb7de76c
+    latex_verbatim: |-
+      For large $\beta$, the path integral is dominated by configurations around classical solutions, i.e., saddle points of $S_E$. One such solution is the \emph{bounce} (instanton) $\phi_B(\tau)$, which satisfies the classical equation of motion and interpolates between physically equivalent vacua:
+      \begin{align}
+          I \frac{d^2 \phi_B}{d\tau^2} = V'(\phi_B(\tau)), \qquad
+          \lim_{\tau \to -\infty} \phi_B(\tau) = 0, \quad
+          \lim_{\tau \to +\infty} \phi_B(\tau) = 2\pi.
+      \end{align}
+      %
+      with $\phi=0$ and $\phi=2\pi$ identified. Using the dilute instanton gas approximation~\cite{Coleman:1985rnk}, we can sum over configurations with arbitrary numbers of instantons ($n_+$) and anti-instantons ($n_-$) to obtain
+    mathematical_summary: "At large β the calculation uses classical saddles and the dilute gas approximation of Coleman:1985rnk, with arbitrary instanton and anti-instanton counts."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:16Z"
+    notes: "Compare the weights in Ai:2024cnp#EQ-27 and Ai:2020ptm#EQ-03."
+  - id: "Aghaie:2026pkf#ASSUMP-10"
+    kind: assumption
+    title: Saddle at zero angle
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 863
+      line_end: 868
+      latex_label: null
+      snippet_sha256: 53e9643e2a4815f45669bf72e8dae496808f6f97d3d5e209d080783524416af8
+    latex_verbatim: "For large $\\beta$ with finite $\\Delta$, the integral is dominated by $\\theta' \\simeq 0$. Expanding around this saddle point gives\n\\begin{align}\n    Z(\\theta, \\beta; \\Delta) \n    &\\simeq \\frac{f(0; \\theta, \\Delta)}{2\\pi} \\int d\\theta' \\,\n        \\exp\\Big[ -\\tfrac{1}{2} \\omega \\beta + 2 K \\beta e^{-S} \\big( 1 - \\tfrac{1}{2} \\theta'^2 \\big) \n        + \\frac{f'(0; \\theta, \\Delta)}{f(0; \\theta, \\Delta)} \\theta' \\Big] \\nonumber \\\\"
+    mathematical_summary: At fixed cutoff the paper expands near θ′ = 0. The written ratio f′(0)/f(0) implicitly needs f(0) ≠ 0.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:44Z"
+    notes: "The real Gaussian requires K exp(−S) > 0. For Δ ≥ 1 f(0,θ,Δ) vanishes at θ = 2πj/(2Δ+1) for j = 1,…,2Δ."
+  - id: "Aghaie:2026pkf#ASSUMP-11"
+    kind: assumption
+    title: Gauge theory dictionary
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 895
+      line_end: 898
+      latex_label: null
+      snippet_sha256: 068d85026106bc31ce04e312da5488620af312a6253a9e1986184f25049cce5e
+    latex_verbatim: "Let us denote the state localized at $\\phi \\simeq 2\\pi n$ by $|2\\pi n\\rangle$ and the shift transformation $\\phi \\to \\phi + 2\\pi$ by $G$, which is equivalent to $\\exp(2\\pi i p)$ used in section \\ref{sec:Top_Susceptibility}.\nThe states $|2\\pi n\\rangle$, the transformation $G$, and the instantons discussed in section~\\ref{sec:quantum-pendulum} correspond to the $n$ vacua, large gauge transformations, and instantons in gauge theory, respectively.\n%\nThe transformation generated by $G$ is a gauge transformation in this system, because the physical region of $\\phi$ is $[0,2\\pi)$ and extending $\\phi$ to $\\mathbb{R}$ merely introduces a redundancy in the description of the physics.  "
+    mathematical_summary: The analogy identifies a localized well with an n vacuum, a full turn with a large gauge transformation and a tunnelling path with an instanton. It treats the extension to the real line as redundant.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:17Z"
+    notes: "Compare Ai:2020ptm#CLAIM-06, Ai:2024cnp#ASSUMP-07 and Ai:2024cnp#CLAIM-05 on the scope of the analogy."
+  - id: "Aghaie:2026pkf#ASSUMP-12"
+    kind: assumption
+    title: Restriction to a single sector
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 899
+      line_end: 900
+      latex_label: null
+      snippet_sha256: 48ae182a9e98f4e06bc049fa9f3cc89a9cc973e257814f8c6c027d9227cecc68
+    latex_verbatim: "The operator $G$ commutes with the Hamiltonian $H$, and the Hilbert space decomposes into subspaces in which $G$ has eigenvalue $e^{i\\theta}$.  \nA superselection rule applies in each sector, and one must choose a single such subspace."
+    mathematical_summary: The paper takes G to commute with H and assumes superselection by the eigenvalue exp(iθ) of G.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:17Z"
+    notes: Superselection also restricts observables. T001_177, AngleObservables.superselection_of_commutation, assumes commutation of an observable with the shift.
+  - id: "Aghaie:2026pkf#LIMIT-01"
+    kind: validity_limit
+    title: Finite propagation time
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 272
+      line_end: 273
+      latex_label: null
+      snippet_sha256: 81f63fc62baac127f893812c645f56ea05f3033e6e0104e3a1e60a55a6e416a1
+    latex_verbatim: |-
+      Here we have focused on the propagator $K(\phi_f,T;\phi_i,0)$ with finite $T$ and we can see that eq.~\eqref{eq:propagator_PI} cannot be equivalent to eq.~\eqref{eq:propagator_Sch} if we take a summation over $k$ with a finite upperbound in eq.~\eqref{eq:propagator_PI}.
+      Importantly, our results are consistent with the remark in Schulman’s textbook~\cite{Schulman:1981vu} that indicates for a particle on a ring, the propagator, $K(\phi_f,T;\phi_i,0)$, must be a periodic function of both the initial and final angles, $\phi_i$ and $\phi_f$. This periodicity, and hence the equivalence between the canonical and path-integral representations of the propagator, is guaranteed only when contributions from all integer winding sectors are included. Prescriptions that effectively restrict the sum over winding numbers therefore do not reproduce the full quantum-mechanical propagator.
+    mathematical_summary: The endpoint periodicity test concerns finite T.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:17Z"
+  - id: "Aghaie:2026pkf#LIMIT-02"
+    kind: validity_limit
+    title: Fixed rotor cutoff
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 317
+      line_end: 324
+      latex_label: "eq:Z-truncated"
+      snippet_sha256: 53a528cf324ecdf9f7a61d36d302d63de2eeb076f743d7ba0cc6667d632ea85d
+    latex_verbatim: |-
+      We can use this framework to examine the order of limits discussed by ACGT. Consider instead a truncated partition function in which only a finite range of winding numbers is included. This truncation should be viewed purely as a technical device to make the order of limits explicit, and its rationale and interpretation are discussed in detail in section~\ref{sec:Top_Susceptibility}. So, let's define a truncated partition function as,
+      %
+      \begin{equation}
+      Z_{\Delta}(\theta) = \sqrt{\frac{2\pi I}{ \beta}} \sum_{n=-\Delta}^{\Delta} \exp\!\left[in\theta - \frac{2\pi^2 I n^2}{ \beta} \right],
+      \label{eq:Z-truncated}
+      \end{equation}
+      %
+      where $\Delta\in\mathbb{N}$ is held fixed. For fixed $\Delta$ and large $\beta$, the Gaussian factor varies slowly over $|n|\leq\Delta$ and may be neglected at leading order,
+    mathematical_summary: The authors introduce a finite natural Δ as a device to compare orders of limits. They hold it fixed as β grows.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:17Z"
+    notes: "Compare Ai:2024cnp#EQ-01 and Ai:2024cnp#EQ-02."
+  - id: "Aghaie:2026pkf#LIMIT-03"
+    kind: validity_limit
+    title: Short-distance prescription
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 371
+      line_end: 371
+      latex_label: null
+      snippet_sha256: 9e6dd5a35942e9814de74cef14936bc1aebc0fb49226ac43c17f031a693940ea
+    latex_verbatim: "Equations~\\eqref{eq:chi_global} and~\\eqref{eq:chi_local} are referred to as the ``global'' and ``local'' representations of the susceptibility, respectively. In the standard formulation of the theory, these two expressions should coincide as a consequence of translational invariance. Thus, they are simply different representations of the same quantity. Indeed, we can see this equivalence when the path integral includes the sum over all topological sectors before the infinite-volume limit is taken. Nevertheless, as thoroughly explained by Martin L\\\"uscher~\\cite{Luscher:2004fu,Luscher:2010ik}, one needs to be very careful when using the so-called local definition as it contains a divergent contact term that might be very scheme dependent. This expectation is supported by lattice studies in which the topological susceptibility is defined nonperturbatively and shown to have a universal continuum limit once the short-distance contact term is treated properly."
+    mathematical_summary: "The paper cautions that the local representation needs a prescription for the contact term and cites Luscher:2004fu and Luscher:2010ik."
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:17Z"
+  - id: "Aghaie:2026pkf#LIMIT-04"
+    kind: validity_limit
+    title: Ground-state expansion near zero
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 523
+      line_end: 536
+      latex_label: "eq:ts from e0"
+      snippet_sha256: d009357c7babdf2bf9e89d52973a57abd94e7aa6442c5ebe0f8ae043eec4b2d0
+    latex_verbatim: |-
+      For fixed $\theta$, the system has a discrete spectrum $E_n(\theta)$.
+      In large $\beta$ limit, $\log Z(\theta,\beta)$ behaves as $-\beta E_0(\theta)$.
+      Using the definition of the susceptibility already introduced in
+      eq.~\eqref{eq:chi_def}, we may write
+      \begin{align}
+          \chi \big|_{\theta=0}
+          =
+          \left.
+          \frac{\partial^2 E_0(\theta)}{\partial \theta^2}
+          \right|_{\theta=0}.
+          \label{eq:ts from e0}
+      \end{align}
+      %
+      For small $\theta$, $E_0(\theta)$ can be calculated by using perturbative expansion as
+    mathematical_summary: The authors use ground-state dominance at large β for a discrete spectrum and perturbation theory at small θ.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:17Z"
+  - id: "Aghaie:2026pkf#LIMIT-05"
+    kind: validity_limit
+    title: WKB matching regions
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 652
+      line_end: 659
+      latex_label: null
+      snippet_sha256: 18c6fc06cab5c9837d9c59e2dcd045ed89bf9350625d24bb1dc6b16072efc6d8
+    latex_verbatim: |-
+      The reduced potential $v(z)$ has minima at $z = np$ with integer $n$, corresponding to a periodic array of identical wells. We assume that the potential is sufficiently deep and smooth so that, in the vicinity of each minimum, it may be approximated by a harmonic oscillator. More precisely, there exists a small parameter $\epsilon$ such that
+      \begin{equation}
+          v(z) \simeq \frac{(z-np)^2}{2},
+          \qquad np-\epsilon < z < np+\epsilon ,
+      \end{equation}
+      while in the region $np+\epsilon \le z \le (n+1)p-\epsilon$ the potential is large enough to justify the WKB approximation. In this regime, the low-energy states are localized near individual minima, and for the ground state the parameter $\nu$ appearing in the parabolic cylinder functions is expected to satisfy $\nu \simeq 0$. Without loss of generality, we focus on the minimum at $z=0$.
+
+      Hence, in the region $-\epsilon < z < \epsilon$, the wavefunction can be written as a linear combination of parabolic cylinder functions,
+    mathematical_summary: The harmonic approximation is used for abs(z−np) < ε and the barrier approximation between np+ε and (n+1)p−ε. The low level has ν ≃ 0.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:18Z"
+  - id: "Aghaie:2026pkf#LIMIT-06"
+    kind: validity_limit
+    title: Pendulum ground-state approximation
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 635
+      line_end: 635
+      latex_label: null
+      snippet_sha256: 6f3d85a91d010ae5fee428e497ddb8ea12e15ab6b57e464086ab1083c263f33f
+    latex_verbatim: "Since the ground state gives the dominant contribution for large $\\beta$ as $Z \\simeq \\exp(-E_0 \\beta),$ we calculate the energy of the ground state $E_0$ by utilizing the WKB approximation. To this end, it is useful to define the following dimensionless variables:"
+    mathematical_summary: For large β the paper approximates the trace by exp(−βE₀).
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:18Z"
+  - id: "Aghaie:2026pkf#LIMIT-07"
+    kind: validity_limit
+    title: Order tested for the pendulum
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 835
+      line_end: 839
+      latex_label: null
+      snippet_sha256: 65da18850f7c88cf8725f6ca8eb93399ce82b043ee1e32657738b3a78a4a83a2
+    latex_verbatim: |-
+      We define a truncated partition function including only winding numbers $|\Delta'|\le \Delta$:
+      \begin{align}
+          Z(\theta, \beta; \Delta) \equiv \sum_{\Delta'=-\Delta}^{\Delta} Z_{\Delta'}(\beta) e^{i \Delta' \theta}.
+      \end{align}
+      The full partition function is recovered as $\lim_{\Delta \to \infty} Z(\theta, \beta; \Delta)$. The ACGT proposal corresponds to first taking the limit $\beta \to \infty$ with fixed $\Delta$ before letting $\Delta \to \infty$.
+    mathematical_summary: The cutoff includes windings from −Δ to Δ. In the prescription attributed to Ai et al. β tends to infinity before Δ.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:18Z"
+    notes: "Compare Ai:2024cnp#CLAIM-56 and Ai:2024cnp#EQ-43."
+  - id: "Aghaie:2026pkf#LIMIT-08"
+    kind: validity_limit
+    title: Continuum of angle sectors
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 914
+      line_end: 917
+      latex_label: null
+      snippet_sha256: 9f4678cd013da802f825274709ca83749461dabfee4a48f131b0eb9fedd3636f
+    latex_verbatim: "If, instead, one performs the sum over topological sectors \\textit{after} taking the limit $T \\to \\infty$, one is led to consider the partition function $Z$ with finite $\\Delta$, as discussed in sections~\\ref{sec:quantum-rotor} and \\ref{sec:quantum-pendulum}.  \nFor finite $\\Delta$, the partition function $Z$ can be expressed as a linear combination of partition functions associated with different values of $\\theta$, even though these sectors cannot communicate due to the superselection rule.  \nIn the limit $VT \\to \\infty$, the dominant contribution arises from the $\\theta$ vacuum with $\\theta \\simeq 0$.  \nThe prefactor $(VT)^{-1/2}$ found in ref.~\\cite{Khoze:2025auv} can also be understood as a consequence of the fact that the $\\theta$ vacua form a continuous spectrum."
+    mathematical_summary: For the proposed large-VT interpretation the paper takes the angle labels to be continuous and the dominant contributions to come from near zero.
+    assumptions: []
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:08:18Z"
+  - id: "Aghaie:2026pkf#DEF-01"
+    kind: definition
+    title: Free ring Lagrangian
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 98
+      line_end: 105
+      latex_label: "eq:gen_lag"
+      snippet_sha256: 5c0b82ddcad20d57e42a21b3a3d6beceff9ba91b09265d560b504138f0131981
+    latex_verbatim: |-
+      Let us consider a free particle of mass $m$ constrained to move on a ring of radius $R$. The Lagrangian for this system is
+      %%
+      \begin{equation}
+          L(\phi, \dot{\phi}) = \frac{1}{2} I \dot{\phi}^2 + \frac{\theta}{2\pi}\dot{\phi},
+          \label{eq:gen_lag}
+      \end{equation}
+      %%
+      where $I = m R^2$ is the moment of inertia and $\theta$ is a vacuum angle conjugate to the winding number. As is well known, the second term is a total derivative and therefore does not contribute to the classical equations of motion. Nevertheless, when the configuration space satisfies $\phi \sim \phi + 2\pi$, this term has nontrivial quantum-mechanical consequences.
+    mathematical_summary: L = Iφ̇²/2 + θφ̇/(2π). The total derivative leaves the classical equation unchanged.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:09:27Z"
+  - id: "Aghaie:2026pkf#EQ-01"
+    kind: equation
+    title: Kinetic operator
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 108
+      line_end: 120
+      latex_label: "eq:H_rotor"
+      snippet_sha256: 21a4d4f188c288e0257ca97caabee08baa4b1d6185bf4b4ed49dc484ae96914e
+    latex_verbatim: |-
+      In order to isolate the role of topology, we focus in this section on the simplest case with vanishing potential and, for the moment, ignore the explicit $\theta$-term in the Lagrangian. Using the canonical momentum $p = I \dot{\phi}$, the Hamiltonian of the system takes the form
+      %%
+      \begin{equation}
+          H = -\frac{1}{2I}\frac{\partial^2}{\partial \phi^2}.
+          \label{eq:H_rotor}
+      \end{equation}
+      %%
+      The time-independent Schr\"odinger equation (TISE) is therefore
+      %%
+      \begin{equation}
+          -\frac{1}{2I}\frac{\partial^2 \psi}{\partial \phi^2} = E \psi(\phi).
+          \label{eq:schroedinger_eq_free}
+      \end{equation}
+    mathematical_summary: With the explicit θ term dropped, p = Iφ̇ and Hψ = −ψ″(φ)/(2I).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+      - "Aghaie:2026pkf#ASSUMP-02"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:44Z"
+  - id: "Aghaie:2026pkf#EQ-02"
+    kind: equation
+    title: Twisted modes and spectrum
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 133
+      line_end: 150
+      latex_label: "eq:eigenfunctions"
+      snippet_sha256: cb4bc73d8d1e7c819ed81bbb0f2d2c12bbfa01e83821d066839d2974dd30b5c6
+    latex_verbatim: |-
+      Solving eq.~\eqref{eq:schroedinger_eq_free} subject to the boundary condition \eqref{eq:twisted_bc}, we obtain the normalized eigenfunctions
+      %%
+      \begin{equation}
+          \psi_n(\phi) = \frac{1}{\sqrt{2\pi}} e^{i k_n \phi},
+          \qquad
+          k_n = n + \frac{\theta}{2\pi},
+          \qquad
+          n \in \mathbb{Z},
+          \label{eq:eigenfunctions}
+      \end{equation}
+      %%
+      with corresponding energy eigenvalues
+      %%
+      \begin{equation}
+          E_n(\theta) = \frac{  k_n^2}{2I}
+          = \frac{1}{2I}\left(n + \frac{\theta}{2\pi}\right)^2.
+          \label{eq:spectrum_free}
+      \end{equation}
+    mathematical_summary: For integer n, kₙ = n + θ/(2π), ψₙ(φ) = exp(ikₙφ)/√(2π) and Eₙ = kₙ²/(2I).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+      - "Aghaie:2026pkf#ASSUMP-02"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:09:28Z"
+  - id: "Aghaie:2026pkf#CLAIM-01"
+    kind: claim
+    title: Periodic description
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 153
+      line_end: 153
+      latex_label: null
+      snippet_sha256: 3522df9094b31ea8e0a958881b4c0f16bfd15f02791a81e6531bf114b905dcac
+    latex_verbatim: "An equivalent description is obtained if we keep the $\\theta$-term in the Lagrangian, $\\mathcal{L}\\supset \\frac{\\theta}{2\\pi}\\dot{\\phi}$. In this case, the canonical momentum is shifted by $p \\to p  +\\theta/2\\pi$, and the wavefunctions are strictly periodic, $\\psi(\\phi+2\\pi)=\\psi(\\phi)$, while the Hamiltonian is modified by a corresponding momentum shift. The resulting energy spectrum is identical to \\eqref{eq:spectrum_free}, demonstrating the equivalence between twisted boundary conditions and the inclusion of a topological $\\theta$-term at the canonical level."
+    mathematical_summary: The authors recover the same spectrum with periodic wavefunctions and the momentum shift from the total derivative.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+      - "Aghaie:2026pkf#ASSUMP-02"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:09:28Z"
+  - id: "Aghaie:2026pkf#DEF-02"
+    kind: definition
+    title: Evolution kernel
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 162
+      line_end: 169
+      latex_label: null
+      snippet_sha256: 1988d93366fd7c48c11e26c15663c28ebda543421a04d001cfff4911607d9341
+    latex_verbatim: |-
+      The propagator is defined as
+      %%
+      \begin{align}
+          K(\phi_f,t_f;\phi_i,t_i)
+          &= \langle \phi_f | e^{-iH(t_f - t_i) } | \phi_i \rangle \notag\\
+          &= \sum_n \langle \phi_f | n \rangle \langle n | \phi_i \rangle
+          e^{-iE_n (t_f - t_i) }.
+      \end{align}
+    mathematical_summary: The matrix element of exp(−iHT) between the initial and final angle states is expanded in energy eigenstates.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:09:28Z"
+  - id: "Aghaie:2026pkf#EQ-03"
+    kind: equation
+    title: Canonical propagator
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 171
+      line_end: 189
+      latex_label: "eq:propagator_Sch"
+      snippet_sha256: 4efa00455e8c293fb2b1ec72179713f228f47c3e5a72b4b3374ceddabb3bc947
+    latex_verbatim: "Using the eigenfunctions $\\psi_n(\\phi) = e^{in\\phi}/\\sqrt{2\\pi}$, this expression becomes \n%%\n\\begin{align}\n    K(\\phi_f,t_f;\\phi_i,t_i)\n    &= \\frac{1}{2\\pi} \\sum_{n=-\\infty}^{\\infty}\n    e^{i n (\\phi_i - \\phi_f)}\n    e^{-iE_n T },\n    \\qquad T = t_f - t_i \\notag\\\\\n    &= \\frac{1}{2\\pi} \\sum_{n=-\\infty}^{\\infty}\n    \\exp\\!\\left[\n        i n (\\phi_i - \\phi_f)\n        - \\frac{i T}{2I}\\left(n + \\frac{\\theta}{2\\pi}\\right)^2\n    \\right] \\nonumber\\\\\n    &= \\frac{1}{2\\pi} \\exp\\left( -\\frac{i\\theta^2 T}{8\\pi^2 I} \\right) \\vartheta\\left(-\\frac{\\phi_f-\\phi_i}{2\\pi} -\\frac{ \\theta T}{4I\\pi^2};~ -\\frac{ T}{2\\pi I} \\right),\n    %&= \\sqrt{\\frac{I}{2\\pi i  T}} \\exp\\left(\\right) \\vartheta\\left( \\frac{\\pi I}{ T}(\\phi_f-\\phi_i) + \\frac{\\theta}{2},~ \\exp\\left( \\frac{2\\pi^2 i I}{ T} \\right) \\right)\n    \\label{eq:propagator_Sch}\n\\end{align}\nwhere $\\vartheta(z;\\tau)$ is Jacobi theta function defined as\n$\\vartheta(z;\\tau) = \\sum_{n=-\\infty}^\\infty \\exp\\left( i \\pi \\tau n^2 + 2\\pi i n z \\right)$."
+    mathematical_summary: With d = φ_f−φ_i, the printed kernel is (2π)⁻¹ Σₙ exp(−ind−iTEₙ). Its Jacobi arguments are −d/(2π)−θT/(4Iπ²) and −T/(2πI), with exterior phase exp(−iθ²T/(8π²I)).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+      - "Aghaie:2026pkf#ASSUMP-02"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:09:29Z"
+    notes: "At L171 the periodic modes have positive exponent. In L167 the product of those modes gives exp(ind). To keep L176 and the positive shift in Eₙ, use \\(\\psi_n(\\phi)=e^{-in\\phi}/\\sqrt{2\\pi}\\) at L171 in the periodic convention. The real-time sums admit a boundary-value reading from Im T < 0."
+  - id: "Aghaie:2026pkf#EQ-04"
+    kind: equation
+    title: Endpoint and winding phases
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 204
+      line_end: 235
+      latex_label: "eq:propagator_circ"
+      snippet_sha256: 50604a931518f9a89a627ba3cb828d7c2efab290f6022cd14a87eb2ff3476ad4
+    latex_verbatim: |-
+      The action, including a topological $\theta$-term, is
+      %%
+      \begin{equation}
+          S_{\theta}[\phi] =
+          \int_0^T dt\,
+          \left[
+              \frac{I}{2}\dot{\phi}^2
+              + \frac{\theta}{2\pi}\dot{\phi}
+          \right].
+      \end{equation}
+      %%
+      Then, the path integral becomes
+      %%
+      \begin{align}
+          K(\phi_f,T;\phi_i,0)
+          &=
+          \sum_{k=-\infty}^{\infty}
+          \int_{\phi(0)=\phi_i}^{\phi(T)=\phi_f + 2\pi k}
+          \mathcal{D}\phi\;
+          \exp\!\left[
+              i S_0[\phi]
+              + \frac{i\theta}{2\pi}(\phi_f - \phi_i + 2\pi k)
+          \right] \notag\\
+          &=
+          \exp\!\left[\frac{i\theta}{2\pi}(\phi_f - \phi_i)\right]
+          \sum_{k=-\infty}^{\infty}
+          e^{ik\theta}
+          \int_{\phi(0)=\phi_i}^{\phi(T)=\phi_f + 2\pi k}
+          \mathcal{D}\phi\;
+          \exp\!\left[i S_0[\phi]\right].
+          \label{eq:propagator_circ}
+      \end{align}
+    mathematical_summary: Integration of the total derivative gives exp(iθd/(2π)) times a sum of lifted free amplitudes weighted by exp(ikθ), with d = φ_f−φ_i and final lift φ_f+2πk.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:09:29Z"
+    notes: "Compare Ai:2024cnp#CLAIM-05. T001_40, RotorWinding.liftedDisplacements_eq, describes the set of displacements."
+  - id: "Aghaie:2026pkf#EQ-05"
+    kind: equation
+    title: Winding representation
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 237
+      line_end: 261
+      latex_label: "eq:propagator_PI"
+      snippet_sha256: ef94a2099a93cebe17f7fa075714a0fc6400798340b44f70b07273850e0fdbf0
+    latex_verbatim: |-
+      The remaining path integral corresponds to a free particle on the real line,
+      %%
+      \begin{equation}
+          \langle \phi_f + 2\pi k, T | \phi_i, 0 \rangle_{\mathbb{R}}
+          =
+          \sqrt{\frac{I}{2\pi i T}}
+          \exp\!\left[
+              \frac{iI(\phi_f - \phi_i + 2\pi k)^2}{2 T}
+          \right].
+      \end{equation}
+      %%
+      where we need to include the contribution of all winding sectors, $\phi(T) = \phi_f + 2\pi k$. Substituting this result into eq.~\eqref{eq:propagator_circ}, the propagator on the ring becomes
+      %%
+      \begin{align}
+          K(\phi_f,T;\phi_i,0)
+          &=
+          \sqrt{\frac{I}{2\pi i T}}
+          \exp\!\left[\frac{i\theta}{2\pi}(\phi_f - \phi_i)\right]
+          \sum_{k=-\infty}^{\infty}
+          e^{ik\theta}
+          \exp\!\left[
+              \frac{iI(\phi_f - \phi_i + 2\pi k)^2}{2 T}
+          \right] \nonumber\\
+          &= \sqrt{\frac{I}{2\pi i T}} \exp\left( \frac{iI(\phi_f-\phi_i)^2}{2 T} + \frac{I\theta(\phi_f-\phi_i)}{2\pi} \right) \vartheta\left(\frac{I(\phi_f-\phi_i)}{ T} + \frac{\theta}{2\pi} ; \frac{2 I \pi}{ T} \right).
+          \label{eq:propagator_PI}
+    mathematical_summary: Each term in the sum carries √(I/(2πiT)) exp(iI(d+2πk)²/(2T)), in addition to the two phases at L228–230. The paper rewrites the sum using ϑ(Id/T + θ/(2π), 2Iπ/T).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:09:29Z"
+    notes: "L260 and L266 print Iθd/(2π) in the exponent. The explicit phase at L254 gives \\(i\\theta(\\phi_f-\\phi_i)/(2\\pi)\\) in both places."
+  - id: "Aghaie:2026pkf#CLAIM-02"
+    kind: claim
+    title: Comparison by modular inversion
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 263
+      line_end: 270
+      latex_label: null
+      snippet_sha256: 15e64e2f77a85160b3c52ef4d0085e6a0d842104b09effc415e6da08594f38e8
+    latex_verbatim: |-
+      By using the modular transformation, $\vartheta(z/\tau; -1/\tau) = (-i\tau)^{1/2} \exp\left( i\pi z^2/\tau \right) \vartheta(z;\tau)$, we can rewrite the propagator in eq.~\eqref{eq:propagator_Sch} as
+      \begin{align}
+          K(\phi_f,T;\phi_i,0)|_{\rm eq.~\eqref{eq:propagator_Sch}}
+          =& \sqrt{\frac{I}{2\pi i T}} \exp\left( \frac{iI(\phi_f-\phi_i)^2}{2 T} + \frac{I\theta(\phi_f-\phi_i)}{2\pi} \right) \nonumber\\
+          & \times \vartheta\left(-\frac{I(\phi_f-\phi_i)}{ T} - \frac{\theta}{2\pi} ; \frac{2 I \pi}{ T} \right).
+      \end{align}
+      %%
+      The equivalence between eqs.~\eqref{eq:propagator_Sch} and \eqref{eq:propagator_PI} can be verified using $\vartheta(z;\tau) = \vartheta(-z;\tau)$.
+    mathematical_summary: The authors use the Jacobi transformation and evenness of ϑ in its first argument to identify the two kernels.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+      - "Aghaie:2026pkf#ASSUMP-02"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:09:29Z"
+  - id: "Aghaie:2026pkf#CLAIM-03"
+    kind: claim
+    title: Cutoff test at finite time
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 272
+      line_end: 273
+      latex_label: null
+      snippet_sha256: 81f63fc62baac127f893812c645f56ea05f3033e6e0104e3a1e60a55a6e416a1
+    latex_verbatim: |-
+      Here we have focused on the propagator $K(\phi_f,T;\phi_i,0)$ with finite $T$ and we can see that eq.~\eqref{eq:propagator_PI} cannot be equivalent to eq.~\eqref{eq:propagator_Sch} if we take a summation over $k$ with a finite upperbound in eq.~\eqref{eq:propagator_PI}.
+      Importantly, our results are consistent with the remark in Schulman’s textbook~\cite{Schulman:1981vu} that indicates for a particle on a ring, the propagator, $K(\phi_f,T;\phi_i,0)$, must be a periodic function of both the initial and final angles, $\phi_i$ and $\phi_f$. This periodicity, and hence the equivalence between the canonical and path-integral representations of the propagator, is guaranteed only when contributions from all integer winding sectors are included. Prescriptions that effectively restrict the sum over winding numbers therefore do not reproduce the full quantum-mechanical propagator.
+    mathematical_summary: The paper argues that a finite upper bound on winding spoils endpoint periodicity and agreement with the canonical kernel.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+      - "Aghaie:2026pkf#ASSUMP-03"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:09:30Z"
+    notes: T001_166.ZPer_eq_tsum_sectors treats the periodic Villain sum. Its model differs from this real-time kernel.
+  - id: "Aghaie:2026pkf#DEF-03"
+    kind: definition
+    title: Euclidean trace
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 277
+      line_end: 290
+      latex_label: "eq:Z_def"
+      snippet_sha256: a79d01c28305ea3d8cef6d7de5f4b7c12e594232e86e41666ca068b648d79009
+    latex_verbatim: "The partition function of the quantum rotor is defined in Euclidean time as\n%\n\\begin{equation}\nZ(\\theta, \\beta) \\equiv \\mathrm{Tr}\\!\\left( e^{-\\beta H } \\right),\n\\label{eq:Z_def}\n\\end{equation}\n%\nwhere $\\beta$ denotes the Euclidean time extent. This function can be evaluated equivalently using canonical quantization or the path-integral formalism.  \nIn the canonical approach, inserting a complete set of energy eigenstates of the Hamiltonian, one finds\n%\n\\begin{equation}\nZ(\\theta, \\beta) = \\sum_n \\langle n | e^{-\\beta H } | n \\rangle = \\sum_n e^{-\\beta E_n(\\theta) }.\n\\label{eq:partition_function1}\n\\end{equation}"
+    mathematical_summary: Z(θ,β) = Tr exp(−βH) = Σₙ exp(−βEₙ(θ)).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:09:30Z"
+  - id: "Aghaie:2026pkf#DEF-04"
+    kind: definition
+    title: Charge density and Euclidean action
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 292
+      line_end: 300
+      latex_label: "eq:Euclidean_action"
+      snippet_sha256: f084ab301ac76fbaa6618f97eaa6f6d0df9f4d289e6c3ed5c05fcd41407e1a29
+    latex_verbatim: |-
+      This representation makes the fact that the energy spectrum can be extracted from the exponential decomposition of $Z(\theta, \beta)$ explicit. Alternatively, the same quantity can be computed using the Euclidean path integral. For the quantum rotor, the Euclidean action in the presence of a $\theta$ term is
+      %
+      \begin{equation}
+      S_E[\phi;\theta] =
+          \frac{I}{2} \int_0^{\beta} d\tau \, \dot{\phi}^2(\tau) - i\theta \int_0^{\beta} d\tau \, q(\tau),
+          \label{eq:Euclidean_action}
+      \end{equation}
+      %
+      where $q(\tau)=\dot{\phi}(\tau)/2\pi$ is the topological charge density as it is defined in ref.~\cite{Ai:2025quf}.
+    mathematical_summary: "q = φ̇/(2π) and S_E = (I/2)∫φ̇² dτ − iθ∫q dτ on [0,β]."
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:09:30Z"
+    notes: "Compare the convention of Ai:2025quf#EQ-01."
+  - id: "Aghaie:2026pkf#EQ-06"
+    kind: equation
+    title: Poisson identity for the trace
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 303
+      line_end: 314
+      latex_label: "eq:partition_function2"
+      snippet_sha256: 2e2f05ddbb3cbc8e078eba86c024feb74ee48c4c92ac064bd9f0a1200048c690
+    latex_verbatim: "Then, the partition function takes the form \n%\n\\begin{align}\nZ(\\theta, \\beta) = \\int \\mathcal{D}\\phi \\, \\exp \\Big( - S_E[\\phi;\\theta] \\Big) &= \\sqrt{\\frac{2\\pi I}{  \\beta}}  \\sum_{n\\in\\mathbb{Z}}  \\exp\\left[- \\frac{2 \\pi^2 I }{ \\beta} \\, n^2 + i n \\theta \\right] \\notag\\\\\n&= \\sum_{n\\in\\mathbb{Z}} \\exp\\!\\left[ -\\frac{ \\beta}{2I} \\left(n+\\frac{\\theta}{2\\pi}\\right)^2 \\right],\n\\label{eq:partition_function2}\n\\end{align}\n%\nwhere we have used the results from section~\\ref{sec:propagatorsec} in the first line and we have used\n%the Poisson summation formula\nthe modular transformation $\\vartheta(z/\\tau; -1/\\tau) = (-i\\tau)^{1/2} \\exp\\left( i\\pi z^2/\\tau \\right) \\vartheta(z;\\tau)$ with $\\tau = 2\\pi i I  \\beta$ and $z = \\theta/2\\pi$\nin the second line."
+    mathematical_summary: √(2πI/β) Σₙ exp(−2π²In²/β+inθ) = Σₙ exp(−β(n+θ/(2π))²/(2I)). Both sums run over all integers.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+      - "Aghaie:2026pkf#ASSUMP-02"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:45Z"
+    notes: "In the convention of L189 the first sum uses \\(\\tau=2\\pi i I/\\beta\\) at L313. Compare the Gaussian identity RotorPoisson.poisson in T001_16 with a = 2πI/β, s = 0 and t = θ/(2π) for Ai:2025quf#EQ-02."
+  - id: "Aghaie:2026pkf#CLAIM-04"
+    kind: claim
+    title: Recovery of the canonical result
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 315
+      line_end: 315
+      latex_label: null
+      snippet_sha256: dacd6294cc07f6bc7b4711008f9db5de73bd41f280a5abd5afd1e3dc46f6d830
+    latex_verbatim: "This way, we can explicitly demonstrate that the path integral formalism can reproduce the results of the canonical quantization when the contribution of all winding sectors is summed over. "
+    mathematical_summary: The authors attribute the matching trace to summing all sectors.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+      - "Aghaie:2026pkf#ASSUMP-02"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:09:31Z"
+  - id: "Aghaie:2026pkf#DEF-05"
+    kind: definition
+    title: Finite winding window
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 317
+      line_end: 324
+      latex_label: "eq:Z-truncated"
+      snippet_sha256: 53a528cf324ecdf9f7a61d36d302d63de2eeb076f743d7ba0cc6667d632ea85d
+    latex_verbatim: |-
+      We can use this framework to examine the order of limits discussed by ACGT. Consider instead a truncated partition function in which only a finite range of winding numbers is included. This truncation should be viewed purely as a technical device to make the order of limits explicit, and its rationale and interpretation are discussed in detail in section~\ref{sec:Top_Susceptibility}. So, let's define a truncated partition function as,
+      %
+      \begin{equation}
+      Z_{\Delta}(\theta) = \sqrt{\frac{2\pi I}{ \beta}} \sum_{n=-\Delta}^{\Delta} \exp\!\left[in\theta - \frac{2\pi^2 I n^2}{ \beta} \right],
+      \label{eq:Z-truncated}
+      \end{equation}
+      %
+      where $\Delta\in\mathbb{N}$ is held fixed. For fixed $\Delta$ and large $\beta$, the Gaussian factor varies slowly over $|n|\leq\Delta$ and may be neglected at leading order,
+    mathematical_summary: "For I > 0, β > 0 and fixed Δ ∈ ℕ, Z_Δ keeps the factor √(2πI/β) and the weights exp(inθ−2π²In²/β) only for integers n with −Δ ≤ n ≤ Δ."
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:18:07Z"
+    notes: "Ai:2024cnp#CLAIM-112 and Ai:2024cnp#CLAIM-113 discuss the interpretation of a global cutoff."
+  - id: "Aghaie:2026pkf#EQ-07"
+    kind: equation
+    title: Leading rotor term
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 324
+      line_end: 328
+      latex_label: "eq:Z-truncated-largebeta"
+      snippet_sha256: 00080974c45ebf552f58507c40102bc2ce5bdd156913ba02e78ca6868381e822
+    latex_verbatim: |-
+      where $\Delta\in\mathbb{N}$ is held fixed. For fixed $\Delta$ and large $\beta$, the Gaussian factor varies slowly over $|n|\leq\Delta$ and may be neglected at leading order,
+      %
+      \begin{equation}
+      Z_{\Delta}(\theta) \;\xrightarrow[\beta\to\infty]{}\; \sqrt{\frac{2\pi I}{ \beta}} \sum_{n=-\Delta}^{\Delta} e^{in\theta} = \sqrt{\frac{2\pi I}{ \beta}} \frac{\sin\!\left[(\Delta+\tfrac12)\theta\right]}{\sin(\theta/2)} .
+      \label{eq:Z-truncated-largebeta}
+    mathematical_summary: Dropping the Gaussian at fixed Δ gives √(2πI/β) times the symmetric phase sum, written as sin((Δ+½)θ)/sin(θ/2).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:45Z"
+    notes: At multiples of 2π use the sum 2Δ+1. If the sum vanishes this expansion gives a zero coefficient at order β^(−1/2). Compare T001_97.dirichletSum_eq_zero_iff for a nonzero phase.
+  - id: "Aghaie:2026pkf#CLAIM-05"
+    kind: claim
+    title: Spectrum test for the truncated trace
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 331
+      line_end: 331
+      latex_label: null
+      snippet_sha256: f4797f0e83dc1c8f1aa40629d43902b8bbcb9e9345693231c39a8b1d0f297d07
+    latex_verbatim: "This truncated expression fails to reproduce the correct energy spectrum of the quantum rotor. Moreover, the prefactor $\\beta^{-1/2}$, is analogous to the $(VT)^{-1/2}$ factor in ref.~\\cite{Khoze:2025auv}."
+    mathematical_summary: "The paper reports a failure to recover the rotor spectrum and compares β^(−1/2) with the power in Khoze:2025auv."
+    assumptions: []
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:46Z"
+    notes: "Compare Ai:2024cnp#EQ-34 and Ai:2024cnp#CLAIM-53. T001_218.fixedWinding_asymptotic treats a discrete-time amplitude with a gapped leading band."
+  - id: "Aghaie:2026pkf#DEF-06"
+    kind: definition
+    title: Energy from the trace
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 333
+      line_end: 337
+      latex_label: "eq:gs_energy"
+      snippet_sha256: 30f5280a560b3973518a814318f5c080d479c9c8e45cd08a3b9a299962b052ec
+    latex_verbatim: |-
+      From eq.~\eqref{eq:partition_function1}, for $\beta \to \infty$ the partition function is dominated by the ground state, and one defines
+      %
+      \begin{equation}
+      E_0 = -\lim_{\beta\to\infty} \frac{1}{\beta}\log Z(\theta, \beta).
+      \label{eq:gs_energy}
+    mathematical_summary: Ground-state dominance motivates E₀ = −lim β⁻¹ log Z as β tends to infinity.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:09:31Z"
+  - id: "Aghaie:2026pkf#EQ-08"
+    kind: equation
+    title: Energy inferred at fixed cutoff
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 340
+      line_end: 344
+      latex_label: "eq:E0 from fixed topology"
+      snippet_sha256: 34996582325257fb2c2447ae1eb9969ca05ad185e0722bf654edc7b4b0c1dc64
+    latex_verbatim: |-
+      Using the truncated partition function, however, one obtains
+      %
+      \begin{equation}
+      E_0 \sim \frac{1}{\beta}\log Z_{\Delta} \;\xrightarrow[\beta\to\infty]{}\; 0 \qquad (\text{for fixed } \Delta). \label{eq:E0 from fixed topology}
+      \end{equation}
+    mathematical_summary: L343 prints +β⁻¹ log Z_Δ and assigns it limit zero at fixed Δ.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:46Z"
+    notes: "L336 uses the opposite sign. With the convention there, write \\(-\\beta^{-1}\\log Z_\\Delta\\) at L343 where Z_Δ > 0. For Δ = 1 and θ = π the leading phase sum is −1, so a real logarithm needs a domain restriction. T001_164.tendsto_freeEnergy_abs_order2 treats log of the norm in a two-dimensional Villain model for a nonzero Dirichlet kernel."
+  - id: "Aghaie:2026pkf#CLAIM-06"
+    kind: claim
+    title: Interpretation of the lost angle dependence
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 345
+      line_end: 345
+      latex_label: null
+      snippet_sha256: eaf6ca98eb21574759395d36909f207b02ceb767ee56eb50b0a062303015d439
+    latex_verbatim: "This result is equivalent to the claim by ACGT \\cite{Ai:2020ptm, Ai:2025quf} that $\\theta$-dependence in the partition function enters only through a normalization factor, $Z_\\theta = N(\\theta) Z_0$. However, it is in clear disagreement with the well‑known and solid results in quantum mechanics."
+    mathematical_summary: The paper compares the cutoff result to Z_θ = N(θ)Z₀ and contrasts it with the canonical spectrum.
+    assumptions: []
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:09:32Z"
+    notes: "See Ai:2024cnp#EQ-43 and Ai:2024cnp#CLAIM-63. The common-limit argument in fixed_cutoff_infinite_volume_theta_independent for Ai:2022htq#EQ-03 concerns a normalized observable and requires a nonzero phase sum."
+  - id: "Aghaie:2026pkf#DEF-07"
+    kind: definition
+    title: Curvature definition
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 351
+      line_end: 356
+      latex_label: "eq:chi_def"
+      snippet_sha256: f14c1bcf067bee11e354f89d4fc4995becf6631af70aab2d85b1d807ebc962b0
+    latex_verbatim: |-
+      In the standard treatment of Yang--Mills theory, and in particular in the Witten--Veneziano framework, the topological susceptibility is fundamentally defined as the curvature of the vacuum energy density with respect to the $\theta$ angle,
+      \begin{equation}
+          \chi \equiv \frac{\partial^2}{\partial \theta^2} E_0(\theta) \bigg|_{\theta=0}
+          = -\lim_{\beta\to\infty} \frac{1}{\beta}\left. \frac{\partial^2}{\partial \theta^2} \Big( \log Z(\theta, \beta) \Big) \right|_{\theta=0}.
+          \label{eq:chi_def}
+      \end{equation}
+    mathematical_summary: χ is E₀″(0), written as the β→∞ limit of −(1/β) d² log Z/dθ² at θ = 0.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-04"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:46Z"
+    notes: Identifying the two expressions requires control of the differentiated large-β limit near zero.
+  - id: "Aghaie:2026pkf#DEF-08"
+    kind: definition
+    title: Global susceptibility
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 357
+      line_end: 362
+      latex_label: "eq:chi_global"
+      snippet_sha256: 55acf4a2d0ebbd9f96d57663c807d8db5be3404a20b2408c683eeedb4da793a6
+    latex_verbatim: |-
+      Using $Q=\int d\tau\, q(\tau)$, one may rewrite this as
+      %
+      \begin{equation}
+          \chi_{\rm glob} = \lim_{\beta\to\infty} \frac{1}{\beta} \int d\tau\, d\tau'\, \langle q(\tau) q(\tau') \rangle = \lim_{\beta\to\infty}\frac{1}{\beta}\langle Q^2\rangle.
+          \label{eq:chi_global}
+      \end{equation}
+    mathematical_summary: With Q = ∫q, the global expression is the large-β limit of ⟨Q²⟩/β, or of the integrated two-point function divided by β.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:38Z"
+    notes: "Compare Ai:2024cnp#DEF-03. The one-point function vanishes at zero angle by winding symmetry."
+  - id: "Aghaie:2026pkf#DEF-09"
+    kind: definition
+    title: Local susceptibility
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 364
+      line_end: 369
+      latex_label: "eq:chi_local"
+      snippet_sha256: ae6f55f8292adc168276556f6d9a6e5f1517efea5d701783453718dea93b28ca
+    latex_verbatim: |-
+      If the vacuum is translationally invariant, and taking the infinite-volume limit yields the equivalent representation
+      %
+      \begin{equation}
+          \chi_{\rm loc} = \lim_{\beta\to\infty} \int d\tau\, \langle q(\tau) q(0)\rangle .
+          \label{eq:chi_local}
+      \end{equation}
+    mathematical_summary: The paper writes χ_loc as the large-β limit of ∫dτ ⟨q(τ)q(0)⟩.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-04"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:39Z"
+    notes: "Ai:2024cnp#DEF-02 instead specifies the infinite-volume correlator before the integral."
+  - id: "Aghaie:2026pkf#CLAIM-07"
+    kind: claim
+    title: Equality in the standard prescription
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 371
+      line_end: 371
+      latex_label: null
+      snippet_sha256: 9e6dd5a35942e9814de74cef14936bc1aebc0fb49226ac43c17f031a693940ea
+    latex_verbatim: "Equations~\\eqref{eq:chi_global} and~\\eqref{eq:chi_local} are referred to as the ``global'' and ``local'' representations of the susceptibility, respectively. In the standard formulation of the theory, these two expressions should coincide as a consequence of translational invariance. Thus, they are simply different representations of the same quantity. Indeed, we can see this equivalence when the path integral includes the sum over all topological sectors before the infinite-volume limit is taken. Nevertheless, as thoroughly explained by Martin L\\\"uscher~\\cite{Luscher:2004fu,Luscher:2010ik}, one needs to be very careful when using the so-called local definition as it contains a divergent contact term that might be very scheme dependent. This expectation is supported by lattice studies in which the topological susceptibility is defined nonperturbatively and shown to have a universal continuum limit once the short-distance contact term is treated properly."
+    mathematical_summary: The authors expect the two representations to agree in the translation invariant vacuum with all sectors summed before the volume limit.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-04"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:39Z"
+    notes: T001_57, LocalGlobal.order_of_limits, treats a connected rotor model. It assumes positive mass, twist away from half integers, a nonzero cutoff phase sum and a fixed local window containing zero.
+  - id: "Aghaie:2026pkf#EQ-09"
+    kind: equation
+    title: Path integral with two charge insertions
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 379
+      line_end: 392
+      latex_label: "eq:chi_path_integral"
+      snippet_sha256: ab9c12dfe2e2f5a6a3cc6fa5b576cf52dc43b7533d5ec4e6480d3551848e0e6c
+    latex_verbatim: "Taking two derivatives of \\eqref{eq:partition_function2} and evaluating the result at $\\theta=0$, we obtain\n%\n\\begin{equation}\n    \\chi = \\lim_{\\beta\\to\\infty} \\frac{- 1}{\\beta} \\frac{1}{Z(0,\\beta)} \\int \\mathcal{D}\\phi \\, \\left( i \\int_0^\\beta d\\tau \\, q(\\tau) \\right) \\left( i \\int_0^\\beta d\\tau' \\, q(\\tau') \\right) e^{-S_E[\\phi;0] } .\n    \\label{eq:chi_path_integral}\n\\end{equation}\n%\nThis equation can be rewritten as an expectation value of the squared integrated topological charge, $\\chi = \\beta^{-1}\\langle Q^2\\rangle$ with $Q=\\int_0^\\beta d\\tau\\, q(\\tau)$ as it is done in ref.~\\cite{Benabou:2025viy}. Moreover, using time-translation invariance, and taking the integral over $\\tau'$, it can be written as $\\chi = \\int_0^\\beta d\\tau\\,\\langle q(\\tau) q(0)\\rangle$, as in eq.~(1) of ref.~\\cite{Ai:2025quf}. However, in this form the $\\beta\\to\\infty$ limit is implicit, and its interplay with the temporal integrations is not manifest. As we show below, the two prescriptions are equivalent only when the order of limits is specified. \n\nIn contrast to the approach adopted in ref.~\\cite{Ai:2025quf}, here, we will proceed by evaluating the path integral directly. This is quite straight forwards as $\\int d\\tau \\, q(\\tau) = \\int d\\tau \\; \\dot{\\phi}(\\tau)/2\\pi = n\\in\\mathbb{Z}$. Therefore the susceptibility is simply,\n%\n\\begin{align}\n    \\chi = \\lim_{\\beta\\to\\infty}\\frac{1}{\\beta} \\frac{1}{Z(0,\\beta)} \\int \\mathcal{D}\\phi \\, n^2 \\, e^{-S_E[\\phi;0] } = \\lim_{\\beta\\to\\infty} \\frac{1}{\\beta} \\frac{ \\sum_{n\\in\\mathbb{Z}} n^2 \\, \\exp\\!\\big( -\\frac{2\\pi^2 I}{ \\beta} n^2 \\big) }{ \\sum_{n\\in\\mathbb{Z}} \\exp\\!\\big( -\\frac{2\\pi^2 I}{ \\beta} n^2 \\big) }.\n\\end{align}"
+    mathematical_summary: The source derivatives insert (iQ)². With Q = n the paper takes the large-β limit of Σ n²wₙ/(β Σ wₙ), where wₙ = exp(−2π²In²/β) and the sums include all integers.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:47Z"
+    notes: "T001_139.windingWeight_gaussian and T001_139.thermalVariance_tendsto give these weights and the unrestricted moment limit for I > 0."
+  - id: "Aghaie:2026pkf#EQ-10"
+    kind: equation
+    title: Classical and fluctuation terms
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 419
+      line_end: 435
+      latex_label: null
+      snippet_sha256: 670b1363b3827aca97cdb7a4efd9b1ae068b15f5b81f2ebb907525bd6012f784
+    latex_verbatim: |-
+      As a result, the measure factorizes into winding and fluctuation parts and substituting $\dot{\phi}(\tau)$,
+      %
+      \begin{align}
+          \chi &= \lim_{\beta\to\infty} \frac{1}{4\pi^2 \beta} \int_0^\beta d\tau \int_0^\beta d\tau' \, \sum_{n\in\mathbb{Z}} \frac{1}{Z(0,\beta)} \int \mathcal{D}\eta \, \left( \frac{2\pi n}{\beta} + \dot{\eta}(\tau) \right)
+          \left( \frac{2\pi n}{\beta} + \dot{\eta}(\tau') \right) \notag \\
+          &\quad \times \exp\!\left[ -\frac{I}{2} \int_0^\beta d\tau'' \, \dot{\eta}^2 \right]
+          \exp\!\left[ -\frac{2\pi^2 I}{ \beta} n^2 \right].
+      \end{align}
+      %
+      The cross terms between the classical configuration and the fluctuation field vanish identically due to the Dirichlet boundary conditions imposed on $\eta$. As a result, the topological susceptibility can be written as
+      %
+      \begin{align}
+          \chi &= \lim_{\beta\to\infty}\frac{1}{4\pi^2 \beta} \Bigg[\frac{ \int d\tau  d\tau'\, \sum_{n\in\mathbb{Z}} \, \left( \frac{2\pi n}{\beta} \right)^2 \, \exp\!\left[ -\frac{2\pi^2 I}{ \beta} n^2 \right] }{ \sum_{n\in\mathbb{Z}} \exp\!\left[ -\frac{2\pi^2 I}{ \beta} n^2 \right] } \nonumber\\
+          &\qquad\qquad\qquad~
+          + \frac{\int d\tau  d\tau'\, \int \mathcal{D}\eta \; \dot{\eta}(\tau) \dot{\eta}(\tau')\, \exp\!\left[ -\frac{I}{2} \int d\tau'' \, \dot{\eta}^2 \right] }{ \int \mathcal{D}\eta \, \exp\!\left[ -\frac{I}{2} \int d\tau'' \, \dot{\eta}^2 \right] }\Bigg]
+      \end{align}
+      %
+    mathematical_summary: The authors split the double integral into the square of 2πn/β and the correlator of η̇. The integrated cross terms vanish by the endpoint conditions.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:40Z"
+  - id: "Aghaie:2026pkf#EQ-11"
+    kind: equation
+    title: Time-ordered fluctuation contribution
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 436
+      line_end: 446
+      latex_label: "eq:chi_4"
+      snippet_sha256: b69073eb9ff30e43a41092a4ec92932bf955cb70e10ba5ff574ffa0631a326cb
+    latex_verbatim: |-
+      Using the identity,
+      %
+      \begin{align}
+          &\frac{1}{Z[0]}\int {\cal D}\eta~\dot \eta(\tau) \dot \eta(\tau') e^{-S_E[\eta;0]} = \frac{d}{d\tau} \frac{d}{d\tau'} \frac{1}{Z[0]}\int {\cal D}\eta~ \eta(\tau) \eta(\tau') e^{-S_E[\eta;0]} \equiv \frac{d}{d\tau} \frac{d}{d\tau'} \langle {\rm T }\, \eta(\tau) \eta(\tau') \rangle.
+      \end{align}
+      %
+      The susceptibility simplifies to
+      \begin{align}
+          \chi = \lim_{\beta\to\infty} \left[ \frac{\langle n^2\rangle}{\beta} + \frac{1}{4\pi^2\beta} \int_0^\beta d\tau\, \int_0^\beta d\tau'\, \frac{d}{d\tau}\frac{d}{d\tau'} \langle {\rm T}\, \eta(\tau) \eta(\tau') \rangle \right].
+          \label{eq:chi_4}
+      \end{align}
+    mathematical_summary: The paper writes χ as the limit of ⟨n²⟩/β plus the double integral of the mixed derivative of the time-ordered η propagator divided by 4π²β.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:40Z"
+  - id: "Aghaie:2026pkf#EQ-12"
+    kind: equation
+    title: Dirichlet Green function
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 448
+      line_end: 458
+      latex_label: null
+      snippet_sha256: a9ba25449faf5b247ce1bc5badbd26a1f1db675f69f60ce5a118242fbed9e042
+    latex_verbatim: "Then, defining the fluctuation propagator as $G(\\tau,\\tau'; \\beta)=\\langle\\eta(\\tau)\\eta(\\tau')\\rangle$ that \nsatisfies Dirichlet boundary conditions, $G(0,\\tau'; \\beta)=G(\\beta,\\tau'; \\beta)=0,$ we obtain (see, e.g., chapter 3 of \\cite{Kleinert:2004ev})\n\\begin{align}\n    G(\\tau,\\tau'; \\beta) = \\frac{\\tau + \\tau' - |\\tau-\\tau'|}{2I} - \\frac{\\tau \\tau'}{\\beta I},\n\\end{align}\n%\nSo,\n%\n\\begin{equation}\n    \\frac{d}{d\\tau}\\frac{d}{d\\tau'} G(\\tau,\\tau'; \\beta) = \\frac{1}{I}\\,\\delta(\\tau-\\tau') - \\frac{1}{\\beta I}.\n\\end{equation}"
+    mathematical_summary: G(s,t) = min(s,t)/I − st/(βI) gives ∂s∂t G = δ(s−t)/I − 1/(βI).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:41Z"
+    notes: "Ai:2025quf#EQ-01 also contains a displacement term. T001_122.velocity_rectangles integrates the centered, normalized velocity kernels on rectangles for m, β > 0."
+  - id: "Aghaie:2026pkf#CLAIM-08"
+    kind: claim
+    title: Cancellation over the whole interval
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 460
+      line_end: 467
+      latex_label: "eq:chi_5"
+      snippet_sha256: b299a6bad61f8036565ca709b2b144122a1650dcd77fe4b35769d6cddb581c3c
+    latex_verbatim: |-
+      Substituting this result in eq. \eqref{eq:chi_4}, we obtain
+      %
+      \begin{align}
+          \chi = \lim_{\beta\to\infty} \left[ \frac{\langle n^2\rangle}{\beta} + \frac{1}{4\pi^2\beta} \int_0^\beta d\tau\, \int_0^\beta d\tau' \left( \frac{1}{I}\,\delta(\tau-\tau') - \frac{1}{\beta I} \right) \right].
+          \label{eq:chi_5}
+      \end{align}
+      %
+      Eq.~\eqref{eq:chi_5} makes explicit that the Gaussian fluctuation contribution vanishes identically for any finite $\beta$, due to an exact cancellation between the local $\delta$-function term and the $\beta$-dependent boundary contribution imposed by Dirichlet conditions.
+    mathematical_summary: "For I > 0 the contact and constant terms cancel on the full square [0,β]² at every finite β > 0."
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:18:07Z"
+    notes: "For displacement d = 2πn, T001_131.fixed_full gives n²/β for positive mass and β at each fixed-endpoint mode cutoff. Compare Ai:2025quf#EQ-02."
+  - id: "Aghaie:2026pkf#CLAIM-09"
+    kind: claim
+    title: Limit inside the integral
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 468
+      line_end: 468
+      latex_label: null
+      snippet_sha256: 6dabfe78a0b593bb748e3e3d63382b6e56f45c3296079601ec25393568df05ea
+    latex_verbatim: "The nonzero result reported in ref.~\\cite{Ai:2025quf} for a fixed topological sector stems from interchanging the limit $\\beta\\to\\infty$ with the temporal integrations which is not valid as the integrand contains a $\\beta$-dependent constant whose integral exactly cancels the $\\delta$-function contribution."
+    mathematical_summary: The authors attribute the nonzero fixed-sector answer to taking β to infinity inside the time integral, which removes a constant with finite integrated weight.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:42Z"
+    notes: "Compare Ai:2025quf#EQ-01 and rotor_correlator_limit_first_susceptibility_pos for a fixed window counting one contact."
+  - id: "Aghaie:2026pkf#CLAIM-10"
+    kind: claim
+    title: Scope stated for the cancellation
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 470
+      line_end: 470
+      latex_label: null
+      snippet_sha256: 58c097c20948a7a93d2e5747f7f669048666c1ad35c5eaa8be43d74d7b2eb7c9
+    latex_verbatim: "Moreover, eq.~\\eqref{eq:chi_5} makes the validity of our argument explicit, as the susceptibility is evaluated without assuming time-translation invariance. In this formulation, the Gaussian contribution vanishes regardless of the order in which infinite-time limit and temporal integrations are performed. A nonzero susceptibility emerges only upon summing over all winding sectors, demonstrating that the result is a genuine consequence of the full topological sum rather than an artifact of integration order or symmetry assumptions."
+    mathematical_summary: The authors also say that in their double-integral formulation the fluctuation term vanishes regardless of order, without assuming translation invariance.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:42Z"
+    notes: "L468 and L592–597 discuss a different operation, taking a local limit inside a time integral. The finite-square cancellation uses both integrations on [0,β]."
+  - id: "Aghaie:2026pkf#EQ-13"
+    kind: equation
+    title: Local source derivative
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 474
+      line_end: 491
+      latex_label: "eq:diff of chi"
+      snippet_sha256: 673c17658b6a9f25d3930e50688d447d045b98616d8a1651a7008294487cf950
+    latex_verbatim: "The derivative of the partition function $Z$ given in eq.~\\eqref{eq:chi_def} can be written as the correlation function of the momentum operators.\nPromoting $\\theta$ to a $\\tau$-dependent source $\\theta(\\tau)$, functional derivatives of $\\log Z$ generate correlation functions of the momentum operator. \n%\nThen, eq.~\\eqref{eq:chi_path_integral} can be rewritten as\n\\begin{align}\n    \\chi = \\lim_{\\beta\\to\\infty} \\frac{- 1}{\\beta} \\frac{1}{Z(0,\\beta)}\n    \\int_0^\\beta d\\tau \\int_0^\\beta d\\tau' \n    \\frac{\\delta}{\\delta \\theta(\\tau)}\\frac{\\delta}{\\delta \\theta(\\tau')} Z \\biggr|_{\\theta(\\tau)=0}\n\\end{align}\n%\nand we find,\n\\begin{align}\n    \\frac{\\delta}{\\delta \\theta(\\tau)}\\frac{\\delta}{\\delta \\theta(0)} \\log Z \\biggr|_{\\theta(\\tau)=0}\n    &=\n    \\left[ -\\left( \\frac{1}{Z} \\frac{\\delta Z}{\\delta \\theta(0)} \\right)^2\n    + \\frac{1}{Z} \\frac{\\delta}{\\delta \\theta(\\tau)}\\frac{\\delta}{\\delta \\theta(0)} Z \\right]_{\\theta(\\tau)=0} \\nonumber\\\\\n    &= -\\frac{1}{4\\pi^2 I^2} \\langle 0|p |0\\rangle^2 - \\frac{1}{4\\pi^2 I}\\delta(\\tau) + \\frac{1}{4\\pi^2 I^2} \\langle 0|T p(\\tau) p(0) |0\\rangle, \\label{eq:diff of chi}\n\\end{align}"
+    mathematical_summary: At zero source the second functional derivative of log Z is the connected time-ordered momentum correlator divided by 4π²I² minus δ(τ)/(4π²I).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:43Z"
+  - id: "Aghaie:2026pkf#EQ-14"
+    kind: equation
+    title: Integrated momentum formula
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 492
+      line_end: 505
+      latex_label: "eq:ts from pi"
+      snippet_sha256: cd717e321fd1385b45345a2f7d104fc47d3c4a6f9d13b95b17dcee8485d2b1ed
+    latex_verbatim: |-
+      where $p(\tau) = e^{H\tau} p(0) e^{-H\tau}$ and $|0\rangle$ denotes the ground state. Using the same prescription for extracting $\chi$ as in the previous subsection, we integrate over $\tau$ to obtain
+      \begin{align}
+          \chi \big|_{\theta=0}
+          &=
+          \frac{1}{4\pi^2 I}
+          -
+          \frac{1}{4\pi^2 I^2}
+          \int_{-\infty}^{\infty} d\tau
+          \left[
+              \langle 0 | T p(\tau) p(0) | 0 \rangle
+              - \langle 0 | p | 0 \rangle^2
+          \right].
+          \label{eq:ts from pi}
+      \end{align}
+    mathematical_summary: At θ = 0 the paper subtracts the full-line integral of the connected momentum correlator divided by 4π²I² from 1/(4π²I).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:43Z"
+  - id: "Aghaie:2026pkf#EQ-15"
+    kind: equation
+    title: Integral of the spectral series
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 507
+      line_end: 513
+      latex_label: "eq:ts from pi 2"
+      snippet_sha256: 2f340456cfec8308ddad59f8ee63bc49e7f75dfee4ef5b7d09ebbb1b7b126592
+    latex_verbatim: |-
+      Using the spectral representation of the Euclidean correlator,
+      \begin{align}
+          \int_{-\infty}^\infty d\tau \left[ \langle 0| Tp(\tau) p(0)|0\rangle - \langle 0| p|0 \rangle^2 \right]
+          &= 2 \int_0^\infty d\tau \left[ \sum_n \langle 0|p(\tau) |n\rangle \langle n|  p(0)|0\rangle - \langle 0|p |0\rangle^2 \right] \nonumber\\
+          &= 2 \int_0^\infty d\tau \sum_{n\neq 0} \left[ |\langle n| p(0)|0\rangle|^2 \exp\left( -(E_n-E_0)\tau\right) \right] \nonumber\\
+          &= 2 \sum_{n\neq 0} \frac{1}{E_n-E_0} |\langle n| p(0)|0\rangle|^2. \label{eq:ts from pi 2}
+      \end{align}
+    mathematical_summary: "With M = Σ_{n≠0} abs(⟨n∣p∣0⟩)²/(Eₙ(0)−E₀(0)), the integrated connected momentum correlator is 2M."
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:47Z"
+    notes: The exponential integral uses positive excitation gaps.
+  - id: "Aghaie:2026pkf#EQ-16"
+    kind: equation
+    title: Perturbation of the lowest level
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 536
+      line_end: 543
+      latex_label: null
+      snippet_sha256: d8878bd3eef74a2b63efe3578a84af717206bb5f6cf21e88946daf2115a9f510
+    latex_verbatim: |-
+      For small $\theta$, $E_0(\theta)$ can be calculated by using perturbative expansion as
+      \begin{align}
+          E_0(\theta)
+          =
+          E_0(0)
+          + \frac{\theta}{2I\pi} \langle 0 |p|0 \rangle
+          +  \theta^2 \left[ \frac{1}{8I\pi^2} - \frac{1}{4I^2\pi^2} \sum_{n\neq 0} \frac{|\langle n|p|0\rangle|^2}{E_n(0) - E_0(0)} \right] + \cdots,
+      \end{align}
+    mathematical_summary: The linear coefficient is ⟨p⟩₀/(2Iπ). The quadratic coefficient is 1/(8Iπ²) minus the excited-state sum of squared momentum matrix elements over gaps divided by 4I²π².
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-04"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:44Z"
+  - id: "Aghaie:2026pkf#CLAIM-11"
+    kind: claim
+    title: Susceptibility from the three methods
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 545
+      line_end: 555
+      latex_label: "eq:ts from e0 2"
+      snippet_sha256: 12ee1f079d799c161d9f2467fbac3a19f0bb4059b1339dc47132919821092515
+    latex_verbatim: |-
+      Taking two derivatives with respect to $\theta$ and evaluating the result at $\theta=0$, we obtain
+      %
+      \begin{align}
+          \chi|_{\theta=0} = \frac{1}{4\pi^2 I} - \frac{1}{2\pi^2 I^2} \sum_{n\neq 0} \frac{|\langle n|p|0\rangle|^2}{E_n(0) - E_0(0)}. \label{eq:ts from e0 2}
+      \end{align}
+      We obtained the result equivalent to eq.~\eqref{eq:ts from methodB}.
+      Again, by using $p|0\rangle = 0$, we obtain $\chi = 1/4\pi^2 I$.
+
+      \subsubsection*{Comments on the ACGT Order-of-Limits}
+
+      We have demonstrated that all three approaches yield the same result for the topological susceptibility, $\chi = 1/4\pi^2 I$. This result, together with its interpretation, is in full agreement with the findings of Albandea \emph{et al.}~\cite{Albandea:2024fui} and Benabou \emph{et al.}~\cite{Benabou:2025viy}. Now let us discuss the implications on ACGT proposal on the order of the limits in the path integral formulation and the discussion on the topological susceptibility in ref.~\cite{Ai:2025quf}.
+    mathematical_summary: The authors recover the spectral subtraction by differentiating E₀ twice and report χ = 1/(4π²I) from all three calculations.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-06"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-04"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:45Z"
+  - id: "Aghaie:2026pkf#EQ-17"
+    kind: equation
+    title: Cutoff moment with time taken first
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 559
+      line_end: 564
+      latex_label: "eq:chiDelta"
+      snippet_sha256: 5ad784a5030e87cc9ad1e73455799c88dfc1205063b8d97a5d232035f80fd21d
+    latex_verbatim: "We now return to eq.~\\eqref{eq:chi_5}, where the nonzero contribution to $\\chi$ appears to arise from winding configurations. Introducing the finite cutoff $\\Delta$, eq.~\\eqref{eq:chi_5} can be rewritten as\n%\n\\begin{align}\n    \\chi(\\Delta) = \\lim_{\\Delta\\to\\infty}\\lim_{\\beta\\to\\infty}\\frac{1}{\\beta}\\, \\frac{\\sum_{|n|\\leq \\Delta} n^2  \\exp\\!\\left(-\\frac{2\\pi^2 I}{\\beta}n^2\\right)} {\\sum_{|n|\\leq \\Delta}  \\exp\\!\\left(-\\frac{2\\pi^2 I}{\\beta}n^2\\right)}, \n    \\label{eq:chiDelta}\n\\end{align}"
+    mathematical_summary: "L562 orders the limits as lim_{Δ→∞} lim_{β→∞} of Σ n²wₙ/(β Σ wₙ) over −Δ ≤ n ≤ Δ, with wₙ = exp(−2π²In²/β)."
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-05"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:45Z"
+    notes: "Compare Ai:2024cnp#CLAIM-03. L562 uses χ(Δ) for the iterated limit and L568 reuses it inside limits. Denote the finite ratio by \\(R(\\Delta,\\beta)\\) to distinguish the two operations."
+  - id: "Aghaie:2026pkf#CLAIM-12"
+    kind: claim
+    title: Finite winding result
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 565
+      line_end: 565
+      latex_label: null
+      snippet_sha256: 62920b2c8912d1e1addaabdcd4a3e6f8a70898c2e9065d7b19fa37047334c75a
+    latex_verbatim: "Here \\(\\Delta\\) denotes the maximal winding number allowed to contribute to the path integral. For any fixed, finite $\\Delta$, the explicit $1/\\beta$ prefactor suppresses the result as \\(\\beta\\to\\infty\\), and $\\chi(\\Delta)=0$. In contrast, performing the winding sum first yields"
+    mathematical_summary: At fixed finite Δ the authors obtain zero from the explicit factor 1/β.
+    assumptions: []
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-02"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:46Z"
+    notes: The ratio of sums is at most Δ² at zero angle. Compare RotorPoisson.FixedCutoff.tendsto_zero_iff in T001_24.
+  - id: "Aghaie:2026pkf#EQ-18"
+    kind: equation
+    title: Sum before time
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 565
+      line_end: 570
+      latex_label: "eq:chiFinal"
+      snippet_sha256: 8380d54b86293e71a496a9d5f0da9ccbed8f96318c7cf594702cb8f10cef2056
+    latex_verbatim: |-
+      Here \(\Delta\) denotes the maximal winding number allowed to contribute to the path integral. For any fixed, finite $\Delta$, the explicit $1/\beta$ prefactor suppresses the result as \(\beta\to\infty\), and $\chi(\Delta)=0$. In contrast, performing the winding sum first yields
+      %
+      \begin{equation}
+          \chi = \lim_{\beta\to\infty} \lim_{\Delta\to\infty} \chi(\Delta) = \frac{1}{4\pi^2 I},
+          \label{eq:chiFinal}
+      \end{equation}
+    mathematical_summary: Removing the cutoff first and then sending β to infinity gives 1/(4π²I) in the paper.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:46Z"
+    notes: For the connected rotor, T001_63, LocalGlobalLimits.global_order_dependent, separates the global values when the two limits exist and the offset phase differs from −1.
+  - id: "Aghaie:2026pkf#CLAIM-13"
+    kind: claim
+    title: Spectrum as a check of the order
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 573
+      line_end: 574
+      latex_label: null
+      snippet_sha256: 062cdd1588de33967ca4b7a805009e0967b6fb1a28fa0959e16241a20bde020f
+    latex_verbatim: |-
+      In particular, as shown in method C, the ground-state energy of the quantum rotor in the presence of a $\theta$ term is $E_0(\theta)=\frac{1}{2I}\left(\frac{\theta}{2\pi}\right)^2$, which in turn implies a nonvanishing topological susceptibility, $\chi=\left.\partial_\theta^2 E_0\right|_{\theta=0}=1/(4\pi^2 I)$.
+      The conclusion is therefore unambiguous: if the limit $\beta\to\infty$ is taken at fixed winding number (or within any finite subset of winding sectors), the susceptibility vanishes, whereas a nonzero topological susceptibility arises only when the sum over all winding sectors is performed prior to the infinite-time limit. This feature lies at the core of the Euclidean path-integral formulation and reflects the necessity of including all allowed paths in the functional integral.
+    mathematical_summary: The authors compare with the n = 0 branch E₀ = (θ/(2π))²/(2I) near zero and conclude that taking time first in any fixed finite set loses the physical curvature.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-04"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:47Z"
+    notes: "Compare Ai:2024cnp#CLAIM-03. The fixed-sector result in rotor_finite_beta_integral_eq_and_tendsto_zero concerns Ai:2025quf#EQ-02."
+  - id: "Aghaie:2026pkf#EQ-19"
+    kind: equation
+    title: Contact term in the comparison with Ai et al.
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 577
+      line_end: 586
+      latex_label: null
+      snippet_sha256: 32cd00801c2690dcfc23384b438e0a0bc8754b2896a38c5475f1801544e18d95
+    latex_verbatim: |-
+      Second, our method~B is equivalent to the calculation of $\chi$ in eq.~(4) of Ai \emph{et al.}~\cite{Ai:2025quf}.
+      For the quantum rotor, $\langle 0 |p|0\rangle = 0$ and $\langle 0 | T p(\tau) p(0)|0\rangle = 0$ are satisfied because of $p|0\rangle = 0$. Thus, eq.~\eqref{eq:diff of chi} tells us that
+      \begin{align}
+          \frac{\delta}{\delta \theta(\tau)}\frac{\delta}{\delta \theta(0)} \log Z
+          &= \frac{1}{4\pi^2 I^2}\delta(\tau),
+      \end{align}
+      and we obtain
+      \begin{align}
+          \chi = \int_{-\infty}^\infty d\tau \frac{\delta}{\delta \theta(\tau)}\frac{\delta}{\delta \theta(0)} \log Z
+          = \frac{1}{4\pi^2 I}.
+    mathematical_summary: After setting the momentum correlator to zero, L581 prints +δ(τ)/(4π²I²) for the log derivative and L585–586 integrate it to give 1/(4π²I).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-06"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:48Z"
+    notes: "L577 compares Eq. (4) of Ai:2025quf. The related registry entry Ai:2025quf#EQ-01 gives the local density correlator. In the conventions of L490 and L494–503 the replacements are \\(-\\delta(\\tau)/(4\\pi^2 I)\\) at L581 and \\(\\chi=-\\int d\\tau\\,\\delta^2\\log Z/(\\delta\\theta(\\tau)\\delta\\theta(0))\\) at L585, evaluated at zero source."
+  - id: "Aghaie:2026pkf#CLAIM-14"
+    kind: claim
+    title: Ground-state input to the comparison
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 589
+      line_end: 590
+      latex_label: null
+      snippet_sha256: 4c485e335d914cf2d0d7dbbe51dd7fd1939b089a64224369fe14bb2ce53364c0
+    latex_verbatim: |-
+      Although we have explicitly verified the correctness of the calculation of $\chi$ presented in ref.~\cite{Ai:2025quf}, this agreement at the level of the final result does not, by itself, justify the ACGT order-of-limits prescription. The reason is that the order of the limits in the path integral does not appear directly in ref.~\cite{Ai:2025quf} calculation.
+      The crucial point is that both our analysis in Method B and that of ref.~\cite{Ai:2025quf} rely on an implicit assumption about the ground state, namely $p|0\rangle = 0$, which is sufficient to obtain $\chi = 1/(4\pi^2 I)$, independently of any discussion of the path integral. In particular the condition $p|0\rangle = 0$ immediately implies $\exp\left( 2 \pi i p \right) |0\rangle = |0\rangle$. Since $p$ is the generator of translations, the operator $e^{2\pi i p}$ implements a $2\pi$ shift of the angular variable, corresponding to a large gauge transformation in the quantum rotor. Thus, assuming $p|0\rangle = 0$ is equivalent to selecting a large-gauge-invariant ground state. If such a gauge-invariant state is imposed as a boundary condition in the path-integral formulation, the functional integral necessarily includes a sum over all topological sectors. Consequently, the calculation of the topological susceptibility in ref.~\cite{Ai:2025quf}, while correct, is not equivalent to the path-integral prescription proposed by ACGT refs.~\cite{Ai:2020ptm, Ai:2024cnp, Ai:2025quf}. The latter requires a gauge-variant boundary condition at finite spacetime volume, with gauge invariance recovered only after taking the $VT \to \infty$ limit.
+    mathematical_summary: The authors infer invariance under exp(2πip) from zero momentum and describe the two conditions as equivalent. They say the numerical agreement alone cannot settle the integral prescription.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-06"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:48Z"
+    notes: The implication from p = 0 on the state uses only that eigenvalue. Invariance alone also allows nonzero integer momentum.
+  - id: "Aghaie:2026pkf#CLAIM-15"
+    kind: claim
+    title: Boundary interpretation
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 590
+      line_end: 590
+      latex_label: null
+      snippet_sha256: 67db472de389de1fe8e15a3b5556321bdc08c97b4fb3bcce674428a0979a8df8
+    latex_verbatim: "The crucial point is that both our analysis in Method B and that of ref.~\\cite{Ai:2025quf} rely on an implicit assumption about the ground state, namely $p|0\\rangle = 0$, which is sufficient to obtain $\\chi = 1/(4\\pi^2 I)$, independently of any discussion of the path integral. In particular the condition $p|0\\rangle = 0$ immediately implies $\\exp\\left( 2 \\pi i p \\right) |0\\rangle = |0\\rangle$. Since $p$ is the generator of translations, the operator $e^{2\\pi i p}$ implements a $2\\pi$ shift of the angular variable, corresponding to a large gauge transformation in the quantum rotor. Thus, assuming $p|0\\rangle = 0$ is equivalent to selecting a large-gauge-invariant ground state. If such a gauge-invariant state is imposed as a boundary condition in the path-integral formulation, the functional integral necessarily includes a sum over all topological sectors. Consequently, the calculation of the topological susceptibility in ref.~\\cite{Ai:2025quf}, while correct, is not equivalent to the path-integral prescription proposed by ACGT refs.~\\cite{Ai:2020ptm, Ai:2024cnp, Ai:2025quf}. The latter requires a gauge-variant boundary condition at finite spacetime volume, with gauge invariance recovered only after taking the $VT \\to \\infty$ limit."
+    mathematical_summary: The authors say imposing that invariant state requires all windings, whereas the prescription they attribute to Ai et al. recovers gauge invariance only at infinite volume.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-06"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:48Z"
+    notes: "Compare Ai:2024cnp#EQ-01, Ai:2024cnp#EQ-02 and Ai:2024cnp#ASSUMP-07."
+  - id: "Aghaie:2026pkf#CLAIM-16"
+    kind: claim
+    title: Full-time integral at fixed winding
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 592
+      line_end: 597
+      latex_label: null
+      snippet_sha256: c2ebfc793ca9c32e703fede9420007d2679a0973b9adf5835685acecda96c5ed
+    latex_verbatim: |-
+      Third, we comment on the order of limit $\beta \to \infty$ and the temporal integration. Ref.~\cite{Ai:2025quf} claimed that $\chi = 1/(4\pi^2 I)$ can be obtained even within a fixed topological sector; however, this derivation relies on interchanging the $\beta\to\infty$ limit with the temporal integration as
+      \begin{align}
+          \chi = \int_{-\infty}^\infty d\tau \left( \lim_{\beta\to\infty} \frac{1}{4\pi^2}\frac{d}{d\tau} \frac{d}{d\tau'} G(\tau,\tau';\beta)   \right),
+      \end{align}
+      which is not justified as the integrand contains a $\beta$-dependent constant whose integral exactly cancels the $\delta$-function contribution.
+      As shown explicitly in eq.~\eqref{eq:chi_5} in the method A, the fluctuation contribution to $\chi$ vanishes identically for any finite $\beta$, leaving only the winding-sector term $\langle n^2\rangle/\beta$, which goes to zero as $\beta\to\infty$ for any fixed winding number.
+    mathematical_summary: The paper contrasts integrating the local limit with integrating at finite β first, which leaves only ⟨n²⟩/β and hence zero at fixed n.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-05"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:48Z"
+    notes: "Ai:2025quf#EQ-01 and Ai:2025quf#EQ-02 record the correlator and finite-time integral. T001_131.fixed_full gives the full fixed-endpoint integral."
+  - id: "Aghaie:2026pkf#CLAIM-17"
+    kind: claim
+    title: Physical meaning assigned to χ
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 599
+      line_end: 601
+      latex_label: null
+      snippet_sha256: 64f7f0be34fa52d630da23eb9a5210c447ed5201ff145c64d55eab580f68ff17
+    latex_verbatim: |-
+      The rotor provides an instructive example in which the local and global representations of the susceptibility agree in the physical vacuum, but for different-looking reasons. In the global formulation, the nonzero result arises from the unrestricted sum over winding sectors, which reproduces the exact $\theta$-dependence of the ground-state energy. In the local formulation, the same value arises as a contact term fixed by the canonical commutation relations, as in Method~B. These are not competing definitions of different observables; rather, they are two representations of the same susceptibility in the correctly defined vacuum. The apparent tension arises only if one takes the infinite-time limit before summing over all topological sectors. In that case the global expression vanishes, but this vanishing susceptibility no longer reproduces the exact $\theta$-dependence of the energy spectrum and therefore does not correspond to the physical susceptibility.
+
+      Finally, we emphasize that nonzero $\chi$ directly means that $\theta$ is a physical parameter because it affects $E_0(\theta)$, which is a physical observable. As illustrated in the appendix \ref{sec:charged particle}, nonzero $\theta$ on a ring can be understood as the Aharonov-Bohm effect due to a magnetic flux inside the ring. Also, for small $\theta$, we can show that $\langle 0|p|0 \rangle \simeq \theta \chi$, which is analogous to $\langle (g_s^2/32\pi^2) G_{\mu\nu} \tilde G^{\mu\nu} \rangle \simeq \theta \chi_t$ in QCD \cite{Shifman:1979if}.
+    mathematical_summary: The paper identifies the canonical contact term and unrestricted winding fluctuations as two descriptions of one susceptibility. It interprets nonzero curvature as observable angle dependence.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-06"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-03"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:10:49Z"
+    notes: "Compare Ai:2024cnp#CLAIM-03 and the distinct local and global limits of LocalGlobal.order_of_limits."
+  - id: "Aghaie:2026pkf#EQ-20"
+    kind: equation
+    title: Pendulum eigenvalue problem
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 611
+      line_end: 618
+      latex_label: "eq:schroedinger eq with V"
+      snippet_sha256: 46dc4e7efaa0bc1a8b34eb9e5764330bbed140e9d4358494d1d8914543e701ca
+    latex_verbatim: "Now the Schr\\\"odinger equation of this system is given as\n\\begin{align}\n\t-\\frac{1}{2I} \\frac{\\partial^2\\psi}{\\partial\\phi^2} + V(\\phi) \\psi(\\phi) = E\\psi(\\phi) \\label{eq:schroedinger eq with V}\n\\end{align}\nwith the twisted boundary condition for $\\psi$:\n\\begin{align}\n\t\\psi(\\phi + 2\\pi) = e^{i\\theta} \\psi(\\phi). \\label{eq:twist bdry condtion}\n\\end{align}"
+    mathematical_summary: The operator −(1/(2I))d²/dφ² + V acts on states with ψ(φ+2π) = exp(iθ)ψ(φ).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-07"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:33Z"
+  - id: "Aghaie:2026pkf#DEF-10"
+    kind: definition
+    title: Pendulum trace
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 625
+      line_end: 630
+      latex_label: null
+      snippet_sha256: 1c7997fcd2dedfcf090f5ed3e4d212c365b9163166bf6c877a92d698b3f3741e
+    latex_verbatim: |-
+      \subsection{The partition function}
+      As section \ref{sec:quantum-rotor}, we calculate the partition function $Z$.
+      The partition function $Z$ is defined as similar to eq.~\eqref{eq:partition_function1}, and we obtain
+      \begin{align}
+          Z &= \sum_n e^{-E_n \beta }.
+      \end{align}
+    mathematical_summary: Z is the sum of exp(−βEₙ) over levels of the problem with potential.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-07"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:33Z"
+  - id: "Aghaie:2026pkf#DEF-11"
+    kind: definition
+    title: Dimensionless variables
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 635
+      line_end: 644
+      latex_label: null
+      snippet_sha256: 4c8bb8bed4964b5bb6520d584fa9ac6d7b2d0c01850ab70717932cd4feff18ff
+    latex_verbatim: "Since the ground state gives the dominant contribution for large $\\beta$ as $Z \\simeq \\exp(-E_0 \\beta),$ we calculate the energy of the ground state $E_0$ by utilizing the WKB approximation. To this end, it is useful to define the following dimensionless variables:\n\\begin{align}\n\tz \\equiv \\sqrt{I\\omega} \\phi, \\qquad\n\tv(z) \\equiv \\frac{V( \\sqrt{  1/I\\omega}z)}{\\omega}, \\qquad\n\t\\nu \\equiv \\frac{E}{\\omega} - 1/2.\n\\end{align}\n$v(z)$ is a periodic function as $v(z) = v(z+p)$ where the period $p$ is\n\\begin{align}\n\tp = 2\\pi\\sqrt{I\\omega}.\n\\end{align}"
+    mathematical_summary: The paper sets z = √(Iω)φ, v(z) = V(z/√(Iω))/ω, ν = E/ω−½ and period p = 2π√(Iω).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-07"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-06"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:34Z"
+  - id: "Aghaie:2026pkf#EQ-21"
+    kind: equation
+    title: Reduced equation
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 646
+      line_end: 650
+      latex_label: null
+      snippet_sha256: c04d1c5cc82e6d715f878a4ecae79312dcdbd44c1f2a7ae64009e93f8dbf0827
+    latex_verbatim: "Then, we obtain the reduced Schr\\\"odinger equation and boundary condition as\n\\begin{align}\n\t-\\frac{1}{2} \\psi''(z) + v(z) \\psi(z) = \\left( \\frac{1}{2} + \\nu \\right) \\psi(z), \\qquad\n    \\psi(z + p) = e^{i\\theta} \\psi(z).\n\\end{align}"
+    mathematical_summary: −ψ″/2 + vψ = (½+ν)ψ and ψ(z+p) = exp(iθ)ψ(z).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-07"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:34Z"
+  - id: "Aghaie:2026pkf#EQ-22"
+    kind: equation
+    title: Near-well solutions
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 659
+      line_end: 669
+      latex_label: "eq:psi at z=0"
+      snippet_sha256: 8e6ce18e91d1a354c97b5459475ab992b0af39698b1067eb02735351c45656b0
+    latex_verbatim: "Hence, in the region $-\\epsilon < z < \\epsilon$, the wavefunction can be written as a linear combination of parabolic cylinder functions,\n\\begin{equation}\n\t\\psi(z) \\equiv \\xi\\, D_\\nu(-\\sqrt{2}\\,z) + (1-\\xi)\\, D_\\nu(\\sqrt{2}\\,z),\n\t\\label{eq:psi at z=0}\n\\end{equation}\nwhere $\\xi$ is a coefficient to be fixed by the boundary condition. For $\\nu \\simeq 0$, the asymptotic behavior of \\eqref{eq:psi at z=0} is\n%\n\\begin{align}\n\t\\psi(z) &\\to e^{-z^2/2} + (1-\\xi) \\frac{\\nu \\sqrt{\\pi}}{z} e^{z^2/2}, & (z\\to-\\infty) \\label{eq:psi -infty} \\\\\n\t\\psi(z) &\\to e^{-z^2/2} - \\xi \\frac{\\nu \\sqrt{\\pi}}{z} e^{z^2/2}. & (z\\to+\\infty) \\label{eq:psi +infty}\n\\end{align}"
+    mathematical_summary: The paper combines D_ν(−√2 z) and D_ν(√2 z) with coefficients ξ and 1−ξ. The growing tails have coefficients (1−ξ)ν√π/z on the left and −ξν√π/z on the right.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-08"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:34Z"
+  - id: "Aghaie:2026pkf#EQ-23"
+    kind: equation
+    title: Matching on the two barriers
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 671
+      line_end: 689
+      latex_label: "eq:psi negative z"
+      snippet_sha256: 26528ea3071d7b171a10a452ac03212a700499ce1b5f69e522d3ae5d4f55a443
+    latex_verbatim: "Using \\eqref{eq:psi -infty}, the wavefunction in the region $-p+\\epsilon \\le z \\le -\\epsilon$ can be matched to $\\psi(-\\epsilon)$ via the WKB approximation,\n%\n\\begin{align}\n\t\\psi(z) \\simeq  \\left( \\frac{v(z) - 1/2}{v(-\\epsilon) - 1/2} \\right)^{1/4} \\Biggl[ %\\nonumber\\\\\n\t\t%& \\qquad \n        & e^{-\\epsilon^2/2} \\exp\\left( \\int_{-\\epsilon}^z dz' \\sqrt{ 2 v(z') - 1} \\right) \\nonumber\\\\\n\t\t& + (1-\\xi) \\frac{\\nu\\sqrt{\\pi}}{-\\epsilon} e^{\\epsilon^2/2} \\exp\\left( - \\int_{-\\epsilon}^z dz' \\sqrt{ 2 v(z') - 1} \\right)\n\t\\Biggr]. \\label{eq:psi negative z}\n\\end{align}\n%\nSimilarly, using \\eqref{eq:psi +infty}, the wavefunction in the region $\\epsilon \\le z \\le p-\\epsilon$ is\n%\n\\begin{align}\n\t\\psi(z) \\simeq \\left( \\frac{v(z) - 1/2}{v(\\epsilon) - 1/2} \\right)^{1/4} \\Biggl[ %\\nonumber\\\\\n\t\t%& \\qquad\n        & e^{-\\epsilon^2/2} \\exp\\left( -\\int_\\epsilon^z dz' \\sqrt{ 2 v(z') - 1} \\right) \\nonumber\\\\\n\t\t& -\\xi \\frac{\\nu\\sqrt{\\pi}}{\\epsilon} e^{\\epsilon^2/2} \\exp\\left( + \\int_\\epsilon^z dz' \\sqrt{ 2 v(z') - 1} \\right)\n\t\\Biggr]. \\label{eq:psi positive z}\n\\end{align}"
+    mathematical_summary: The WKB exponentials use opposite signs of the integral of √(2v−1) from −ε or ε to z. L674 and L684 print the positive fourth root of the local potential ratio.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-08"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:18:54Z"
+    notes: "The expression requires an overlap where the oscillator tails and barrier approximations apply. The ratio in the text has v(z)−½ in the numerator. For leading WKB transport with ν neglected and slowly varying q = √(2v−1) > 0 away from turning points, 2qA′ + q′A = 0 gives the amplitude ratio \\(\\left[(v(z_0)-1/2)/(v(z)-1/2)\\right]^{1/4}\\) at L674, L684 and L694. Use z₀ = −ε on the left and +ε on the right."
+  - id: "Aghaie:2026pkf#DEF-12"
+    kind: definition
+    title: Action and tunnelling coefficient
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 701
+      line_end: 705
+      latex_label: "eq:S from Schroedinger eq"
+      snippet_sha256: 52f66c397ae525ba844ac9cc22c2eb0fd27dc0739ef1ebf54d208e4752922972
+    latex_verbatim: "where $S$ and $k$ are defined as\n\\begin{align}\n\tS &\\equiv \\int_0^p dz' \\sqrt{2v(z')}, \\label{eq:S from Schroedinger eq}\\\\\n\tk &\\equiv \\frac{\\epsilon}{\\sqrt{\\pi}} \\exp\\left( -\\epsilon^2 + \\int_0^p dz' \\sqrt{2v(z')} - \\int_\\epsilon^{-\\epsilon + p} dz' \\sqrt{2v(z')-1}\\right). \\label{eq:K from Schroedinger eq}\n\\end{align}"
+    mathematical_summary: "S = ∫₀ᵖ√(2v) dz and k = (ε/√π) exp(−ε² + S − ∫_ε^{p−ε}√(2v−1) dz)."
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-08"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:35Z"
+  - id: "Aghaie:2026pkf#EQ-24"
+    kind: equation
+    title: Twisted matching result
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 707
+      line_end: 712
+      latex_label: null
+      snippet_sha256: e79b74167e8869a773211d9ecfece227daf030fa08dffbc780b0400dd1d7963c
+    latex_verbatim: "Solving the twisted boundary condition using \\eqref{eq:psi negative z} and \\eqref{eq:psi positive z2}, we obtain\n\\begin{equation}\n\t\\nu = -2k e^{-S} \\cos\\theta,\n\t\\qquad\n\t\\xi = \\frac{e^{i\\theta}}{2\\cos\\theta}.\n\\end{equation}"
+    mathematical_summary: The paper finds ν = −2k exp(−S) cos θ and ξ = exp(iθ)/(2 cos θ).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-07"
+      - "Aghaie:2026pkf#ASSUMP-08"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:35Z"
+    notes: The displayed ξ requires cos θ ≠ 0.
+  - id: "Aghaie:2026pkf#EQ-25"
+    kind: equation
+    title: Lowest band
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 713
+      line_end: 717
+      latex_label: "eq:E0 from schroedinger eq"
+      snippet_sha256: 1b10ec4200d2679368d1c3c25be1ebd69d7c382c806460be5bc081c0c8a7ddc5
+    latex_verbatim: "Defining $K \\equiv k\\omega$, the ground-state energy takes the form\n\\begin{equation}\n\tE_0 = \\frac{1}{2}\\omega - 2K e^{-S} \\cos\\theta.\n\t\\label{eq:E0 from schroedinger eq}\n\\end{equation}"
+    mathematical_summary: With K = kω the authors obtain E₀ = ω/2 − 2K exp(−S) cos θ in the matching approximation.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-07"
+      - "Aghaie:2026pkf#ASSUMP-08"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:36Z"
+  - id: "Aghaie:2026pkf#EQ-26"
+    kind: equation
+    title: Trace from the lowest band
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 723
+      line_end: 727
+      latex_label: "eq:Z from schroedinger eq"
+      snippet_sha256: 226c32fdc3c58850abe5bd4253f7bb282c36abcba171929a678232bbfa18e797
+    latex_verbatim: |-
+      Using the ground-state energy defined as eq.~\eqref{eq:E0 from schroedinger eq}, the partition function $Z$ for large $T$ behaves as
+      %
+      \begin{align}
+          Z \simeq \exp\left( -\frac{1}{2}\omega \beta + 2 K \beta e^{-S} \cos\theta \right). \label{eq:Z from schroedinger eq}
+      \end{align}
+    mathematical_summary: The large-β expression is Z ≃ exp(−ωβ/2 + 2Kβ exp(−S) cos θ).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-07"
+      - "Aghaie:2026pkf#ASSUMP-08"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-05"
+      - "Aghaie:2026pkf#LIMIT-06"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:36Z"
+  - id: "Aghaie:2026pkf#EQ-27"
+    kind: equation
+    title: Pendulum curvature
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 729
+      line_end: 735
+      latex_label: "eq:chi from schroedinger eq"
+      snippet_sha256: f978147c9a5fd82acc91646a2673c730a541428250c770d93ad9eb8f75927ac2
+    latex_verbatim: "where the $\\theta$-dependence originates from tunneling between adjacent minima. Moreover, the topological susceptibility $\\chi$ is calculated as \n\\begin{align}\n    \\chi\n    = -\\lim_{\\beta\\to\\infty} \\frac{1}{\\beta} \\frac{\\partial^2}{\\partial\\theta^2} \\log Z\n    = \\frac{\\partial^2 E_0}{\\partial \\theta^2}\n    = 2 K e^{-S} \\cos\\theta. \\label{eq:chi from schroedinger eq}\n\\end{align}"
+    mathematical_summary: The authors differentiate the band energy to get χ(θ) = 2K exp(−S) cos θ. Here the angle is left variable.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-07"
+      - "Aghaie:2026pkf#ASSUMP-08"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-05"
+      - "Aghaie:2026pkf#LIMIT-06"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:36Z"
+  - id: "Aghaie:2026pkf#CLAIM-18"
+    kind: claim
+    title: Semiclassical suppression
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 737
+      line_end: 737
+      latex_label: null
+      snippet_sha256: 9a26ecb4b6b1c2e24b8a91a2c21ad06242ac4fd1ba5fddaaaa96896eb50a19f1
+    latex_verbatim: which shows that the susceptibility is entirely controlled by the tunneling amplitude and is exponentially suppressed in the semiclassical limit.
+    mathematical_summary: The authors attribute the suppression of the curvature to the tunnelling amplitude.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-08"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:37Z"
+  - id: "Aghaie:2026pkf#EQ-28"
+    kind: equation
+    title: Pendulum Euclidean action
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 741
+      line_end: 748
+      latex_label: null
+      snippet_sha256: 407d31132cc58a8d57c3939f56f747beb9e925a656fc348757359f1aea230ba3
+    latex_verbatim: "We now calculate the partition function $Z(\\theta, \\beta)$ from the Euclidean path integral, which provides a complementary perspective to the Schrödinger approach. For a finite Euclidean time interval $\\beta$, the action is\n%\n\\begin{align}\n    S_E[\\phi] = \\int_0^\\beta d\\tau \\, \\Bigg[ \n        \\frac{1}{2} I \\left( \\frac{d\\phi}{d\\tau} \\right)^2 + V(\\phi(\\tau)) \n        + \\frac{i\\theta}{2\\pi} \\frac{d\\phi}{d\\tau} \n    \\Bigg].\n\\end{align}"
+    mathematical_summary: "The paper prints the integral of Iφ̇²/2 + V(φ) + iθφ̇/(2π) on [0,β]."
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-07"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:37Z"
+    notes: "With weight exp(−S_E), a positive turn here contributes exp(−iθ). To label the increasing bounce by n₊ as in L750–761 and keep the phase of L761, use \\(-i\\theta\\dot\\phi/(2\\pi)\\) at L746, as at L296. Exchanging the labels leaves the summed cosine unchanged."
+  - id: "Aghaie:2026pkf#EQ-29"
+    kind: equation
+    title: Classical bounce
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 750
+      line_end: 755
+      latex_label: null
+      snippet_sha256: 3d35cd814c2bc72adf40fd0f278f99078fb2f07b05cd2137353f4954bd38f190
+    latex_verbatim: |-
+      For large $\beta$, the path integral is dominated by configurations around classical solutions, i.e., saddle points of $S_E$. One such solution is the \emph{bounce} (instanton) $\phi_B(\tau)$, which satisfies the classical equation of motion and interpolates between physically equivalent vacua:
+      \begin{align}
+          I \frac{d^2 \phi_B}{d\tau^2} = V'(\phi_B(\tau)), \qquad
+          \lim_{\tau \to -\infty} \phi_B(\tau) = 0, \quad
+          \lim_{\tau \to +\infty} \phi_B(\tau) = 2\pi.
+      \end{align}
+    mathematical_summary: Iφ_B″ = V′(φ_B) with limits 0 and 2π at negative and positive infinite time respectively.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:38Z"
+  - id: "Aghaie:2026pkf#EQ-30"
+    kind: equation
+    title: Sum over both signs of tunnelling
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 757
+      line_end: 761
+      latex_label: null
+      snippet_sha256: f7a934ebfbf0b23e922224b3f4a4c0f1e6f6d8c3faa00227dc681c6230ca66fe
+    latex_verbatim: "with $\\phi=0$ and $\\phi=2\\pi$ identified. Using the dilute instanton gas approximation~\\cite{Coleman:1985rnk}, we can sum over configurations with arbitrary numbers of instantons ($n_+$) and anti-instantons ($n_-$) to obtain\n\\begin{align}\n    Z(\\theta, \\beta) \n    = \\int_{\\phi(0)=0}^{\\phi(\\beta)=0} \\mathcal{D}\\phi \\, e^{-S_E[\\phi]} &= e^{-\\omega \\beta/2} \\sum_{n_+, n_-=0}^\\infty \\frac{1}{n_+! \\, n_-!} \n        \\left( K_B \\beta \\, e^{-S_B} \\right)^{n_+ + n_-} e^{i n_+ \\theta} e^{-i n_- \\theta} \\nonumber \\\\\\nonumber \\\\"
+    mathematical_summary: "For initial and final angle zero the paper sums exp(−ωβ/2)(K_B β exp(−S_B))^(n₊+n₋) exp(i(n₊−n₋)θ)/(n₊! n₋!) over independent nonnegative counts."
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:38Z"
+    notes: "Compare the count weights of Ai:2024cnp#EQ-27. The matrix element at specified endpoints is used here for the semiclassical calculation of Z."
+  - id: "Aghaie:2026pkf#EQ-31"
+    kind: equation
+    title: Exponential from the unrestricted gas
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 759
+      line_end: 764
+      latex_label: "eq:Z from path integral"
+      snippet_sha256: d5f0323285b533f0eda93a7579dac13e17d9b1325be85c1b7ab3d518fc734cf9
+    latex_verbatim: "    Z(\\theta, \\beta) \n    = \\int_{\\phi(0)=0}^{\\phi(\\beta)=0} \\mathcal{D}\\phi \\, e^{-S_E[\\phi]} &= e^{-\\omega \\beta/2} \\sum_{n_+, n_-=0}^\\infty \\frac{1}{n_+! \\, n_-!} \n        \\left( K_B \\beta \\, e^{-S_B} \\right)^{n_+ + n_-} e^{i n_+ \\theta} e^{-i n_- \\theta} \\nonumber \\\\\\nonumber \\\\\n    &= \\exp\\left[ -\\frac{1}{2} \\omega \\beta + 2 K_B \\beta \\, e^{-S_B} \\cos\\theta \\right].\n    \\label{eq:Z from path integral}\n\\end{align}"
+    mathematical_summary: The two series give exp(−ωβ/2 + 2K_B β exp(−S_B) cos θ).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:48Z"
+    notes: "Compare Ai:2024cnp#EQ-40 and Ai:2024cnp#EQ-42, keeping the sector phase convention of each paper. T001_103.full_sum sums the pair weights to exp(2t cos θ) with t = K_B β exp(−S_B), before the oscillator factor."
+  - id: "Aghaie:2026pkf#DEF-13"
+    kind: definition
+    title: Bounce parameters
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 766
+      line_end: 772
+      latex_label: "eq:SB"
+      snippet_sha256: 812e9a37e180cb460137f0752621a6cdd441551ab163418b11227b4946427faa
+    latex_verbatim: "where the summation goes over all possible winding configurations. Here, $S_B$ is the bounce action, and $K_B$ arises from the functional determinant associated with small fluctuations around the instanton:\n%\n\\begin{align}\n    S_B &\\equiv \\int_0^{2\\pi} d\\phi \\sqrt{2IV(\\phi)}, \\label{eq:SB}\\\\\n    K_B &\\equiv \\sqrt{\\frac{S_B}{2\\pi}} \\left| \\frac{ \\det(-\\partial_t^2 + \\omega^2) }{\\det'(-\\partial^2 + V''( \\phi_B)/I)} \\right|^{1/2}. \\label{eq:KB}\n\\end{align}\nwhere $\\det'$ indicates that the zero mode is omitted in the determinant. "
+    mathematical_summary: S_B integrates √(2IV) over one turn. K_B is √(S_B/(2π)) times the square root of the absolute harmonic-to-bounce determinant ratio with the bounce zero mode omitted.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:38Z"
+  - id: "Aghaie:2026pkf#CLAIM-19"
+    kind: claim
+    title: Action comparison
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 774
+      line_end: 775
+      latex_label: null
+      snippet_sha256: 48dc98c58fe66d16b4b034ab15d0f15803e81acdf33875c3e7485162b771a877
+    latex_verbatim: "We now show that $S_B$ and $K_B$ correspond precisely to $S$ and $K=k\\omega$ defined in the semiclassical Schrödinger analysis (eqs.~\\eqref{eq:S from Schroedinger eq} and \\eqref{eq:K from Schroedinger eq}).  \nClearly, $S_B$ is equivalent to $S$ up to a rescaling of variables. For $K_B$, the determinant can be expressed as~\\cite{Gelfand:1959nq,Coleman:1985rnk}"
+    mathematical_summary: The paper identifies S_B with S by rescaling the coordinate.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-08"
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:39Z"
+  - id: "Aghaie:2026pkf#EQ-32"
+    kind: equation
+    title: Determinant and bounce tail
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 775
+      line_end: 784
+      latex_label: null
+      snippet_sha256: 8e9b247a3eb2aaa5064a3627b8a1eac9d95207ecbe96197726d1953d61000c91
+    latex_verbatim: |-
+      Clearly, $S_B$ is equivalent to $S$ up to a rescaling of variables. For $K_B$, the determinant can be expressed as~\cite{Gelfand:1959nq,Coleman:1985rnk}
+      %
+      \begin{align}
+          K_B = \sqrt{\frac{I\omega}{\pi}} A,
+      \end{align}
+      You can refer to appendix \ref{sec:KB formula} for a detailed calculation of $K_B$. Here, $A$ is a constant related to the behavior of $\phi_B(\tau)$ as discussed in~\cite{Gelfand:1959nq, Coleman:1985rnk} and characterizes the asymptotic decay of the instanton:
+      %
+      \begin{align}
+          \frac{d\phi_B}{d\tau} \to A e^{-\omega |\tau|}. \qquad (\tau\to\pm\infty)
+      \end{align}
+    mathematical_summary: "The paper quotes K_B = √(Iω/π) A, where φ̇_B behaves as A exp(−ω abs(τ)) at both ends, citing Gelfand:1959nq and Coleman:1985rnk."
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:39Z"
+  - id: "Aghaie:2026pkf#EQ-33"
+    kind: equation
+    title: Approximation to the matching coefficient
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 786
+      line_end: 791
+      latex_label: null
+      snippet_sha256: 33db8954a2010273d9bdcd7f56e9c055c51a25020442ffea54418345dc0a7608
+    latex_verbatim: "On the other hand, the Schrödinger-based quantity $K$, eq.~\\eqref{eq:K from Schroedinger eq}, can be rewritten as\n%\n\\begin{align}\n\tK = k \\omega\n\t&\\simeq \\frac{\\epsilon \\omega}{\\sqrt{\\pi}} \\exp\\left(  \\int_\\epsilon^{p/2} dz' \\frac{1}{\\sqrt{2v(z')}}\\right).\n\\end{align}"
+    mathematical_summary: The authors write K ≃ (εω/√π) exp(J) with J the integral of 1/√(2v) from ε to p/2.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-08"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:40Z"
+    notes: This comparison uses the harmonic endpoint action, a barrier expansion of √(2v−1) and matching contributions from both halves of the barrier.
+  - id: "Aghaie:2026pkf#EQ-34"
+    kind: equation
+    title: Inverse bounce substitution
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 793
+      line_end: 799
+      latex_label: null
+      snippet_sha256: 0410f7a86b5e42d2072e14b2a10311a83fe0012c6ee91de4459f0deb6ec47921
+    latex_verbatim: "Introducing the inverse of the bounce, $\\tau_B(\\phi)$ such that $\\tau_B(\\phi_B(\\tau)) = \\tau$, we have\n%\n\\begin{align}\n    \\int_\\epsilon^{p/2} dz' \\frac{1}{\\sqrt{2v(z')}}\n    ~=~ \\omega \\left[ \\tau_B\\left( \\sqrt{\\frac{1}{I\\omega}}\\frac{p}{2} \\right) - \\tau_B\\left( \\sqrt{\\frac{1}{I\\omega}}\\epsilon \\right) \\right] \n    ~\\simeq~ \\frac{A}{\\epsilon} \\log \\sqrt{I\\omega}.\n\\end{align}"
+    mathematical_summary: Writing τ_B for the inverse trajectory, the paper identifies J with ω times the travel time from ε/√(Iω) to π and prints J ≃ (A/ε) log √(Iω).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-08"
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:48Z"
+    notes: "For a monotone zero-energy bounce centered at φ_B(0) = π, the negative-time tail satisfies φ_B ≃ (A/ω) exp(ωτ). With L783 and L790, the corresponding working expression at L798 is \\(J\\simeq\\log[(A/\\epsilon)\\sqrt{I/\\omega}]\\)."
+  - id: "Aghaie:2026pkf#CLAIM-20"
+    kind: claim
+    title: Prefactor identification
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 801
+      line_end: 803
+      latex_label: null
+      snippet_sha256: 3e95594c7f311cfb35033e1a7f7f5fdfcf2f8f75e429c5e734719b51a8ce343d
+    latex_verbatim: "which reproduces the same prefactor as $K = \\sqrt{\\frac{I\\omega}{\\pi}} A = K_B$.\n%\nThus we have shown that this $K_B$ is equivalent to $K$ in eq.~\\eqref{eq:K from Schroedinger eq}. "
+    mathematical_summary: The authors state K = √(Iω/π) A = K_B.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-08"
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-05"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:40Z"
+  - id: "Aghaie:2026pkf#EQ-35"
+    kind: equation
+    title: Ground energy from the gas
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 805
+      line_end: 809
+      latex_label: "eq:E0 from path integral"
+      snippet_sha256: 15a1b4f8cdfa0906d0993c7a84f38b14da8cc4e0bfc992c05d0dbc72d38ca293
+    latex_verbatim: |-
+      Finally, the ground-state energy and partition function derived from the path integral are
+      %
+      \begin{align}
+          E_0 = -\lim_{\beta\to\infty} \frac{1}{\beta} \log Z(\theta, \beta) = \frac{1}{2} \omega -  2 K_B e^{-S_B} \cos\theta. \label{eq:E0 from path integral}
+      \end{align}
+    mathematical_summary: The unrestricted sum gives −lim β⁻¹ log Z = ω/2 − 2K_B exp(−S_B) cos θ.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-06"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:41Z"
+  - id: "Aghaie:2026pkf#CLAIM-21"
+    kind: claim
+    title: Comparison of the two pendulum methods
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 811
+      line_end: 815
+      latex_label: null
+      snippet_sha256: a6579c35c12f7da0e9bb4e6ae740fa326f204519889ec866860d41e114a2a4e6
+    latex_verbatim: |-
+      which is fully consistent with the result obtained from the semiclassical Schrödinger method (eq.~\eqref{eq:E0 from schroedinger eq}). Similarly, the topological susceptibility $\chi$ obtained from this path integral agrees with eq.~\eqref{eq:chi from schroedinger eq}.
+
+      \subsection{The partition function and topological susceptibility by ACGT method}
+
+      It is important to emphasize that the ground-state energy $E_0$ in eq.~\eqref{eq:E0 from path integral} is obtained because all possible instanton and anti-instanton configurations have been summed in $Z$ (eq.~\eqref{eq:Z from path integral}). In contrast, the approach of refs.~\cite{Ai:2020ptm,Ai:2024cnp, Ai:2025quf} considers the limit $\beta \to \infty$ before summing over all winding numbers. This subtle difference leads to different conclusions for the ground-state energy and topological susceptibility.
+    mathematical_summary: The authors report agreement of the energy and susceptibility with the Schrödinger approximation and attribute the result to summing all counts before taking β to infinity.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-08"
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-05"
+      - "Aghaie:2026pkf#LIMIT-06"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:11:41Z"
+    notes: "Compare the limit choice in Ai:2024cnp#CLAIM-56 and the normalization discussion in Ai:2024cnp#CLAIM-63."
+  - id: "Aghaie:2026pkf#DEF-14"
+    kind: definition
+    title: Fixed-winding coefficients
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 817
+      line_end: 822
+      latex_label: "eq:Z from Zdelta"
+      snippet_sha256: f77fe870b67b074914e55773090f4b5f3efa6acf26409421437507652debc847
+    latex_verbatim: |-
+      The partition function in eq.~\eqref{eq:Z from path integral} can be decomposed into contributions with finite winding number $\Delta$:
+      %
+      \begin{align}
+          Z(\theta, \beta) = \sum_{\Delta = -\infty}^\infty Z_\Delta(\beta) e^{i\Delta \theta}, \label{eq:Z from Zdelta}
+      \end{align}
+      where $Z_\Delta(\beta)$ is the contribution from paths with winding number $\Delta$. Using the series representation of the modified Bessel function of the first kind,
+    mathematical_summary: Z(θ,β) = Σ_Δ Z_Δ(β) exp(iΔθ), with Z_Δ the contribution at winding Δ.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:49Z"
+    notes: "Here a subscript denotes one sector. At L320 it denotes a cutoff. Compare Ai:2020ptm#EQ-03 and Ai:2024cnp#EQ-06. T001_103.full_by_sector regroups the unrestricted pair sum by charge."
+  - id: "Aghaie:2026pkf#EQ-36"
+    kind: equation
+    title: Bessel series as printed
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 822
+      line_end: 826
+      latex_label: null
+      snippet_sha256: 3155c2ef0dbdd56eaf94e485201b5e74c85c154c3b9fef7de6d191df2489d7bb
+    latex_verbatim: |-
+      where $Z_\Delta(\beta)$ is the contribution from paths with winding number $\Delta$. Using the series representation of the modified Bessel function of the first kind,
+      %
+      \begin{equation}
+          I_n(x) = \sum_m \frac{(2x)^{n+2m}}{[m! (m+n)!]},
+      \end{equation}
+    mathematical_summary: "The paper writes Iₙ(x) as a sum of (2x)^(n+2m)/(m!(m+n)!)."
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:46Z"
+    notes: "For integer n ≥ 0 the series in the convention of L832 is \\(I_n(x)=\\sum_{m=0}^\\infty (x/2)^{n+2m}/[m!(m+n)!]\\) at L825."
+  - id: "Aghaie:2026pkf#EQ-37"
+    kind: equation
+    title: Gas weight at one winding
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 828
+      line_end: 833
+      latex_label: null
+      snippet_sha256: e35ca2f1951397f0688287cbeb481212365507345f240ed869fba3dd570a2c22
+    latex_verbatim: "one finds~\\cite{Ai:2020ptm, Ai:2024cnp, Khoze:2025auv} \n\\begin{align}\n    Z_\\Delta(\\beta) \n    &= \\sum_{m=0}^\\infty \\frac{e^{-\\omega \\beta/2}}{|\\Delta|! (|\\Delta|+m)!} \\left( K \\beta e^{-S} \\right)^{|\\Delta|+2m} \n    = e^{-\\omega \\beta/2} I_{|\\Delta|} \\left( 2 K \\beta e^{-S} \\right).\n\\end{align}"
+    mathematical_summary: "With n = abs(Δ) and u = Kβ exp(−S), L831 sums exp(−ωβ/2) u^(n+2m)/(n!(n+m)!) over m ≥ 0. L832 identifies this with exp(−ωβ/2) Iₙ(2u)."
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:49Z"
+    notes: "Counting n+m events of one sign and m of the other in L760 yields \\(m!(|\\Delta|+m)!\\) for the denominator at L831. T001_92.sectorZ_eq_besselI gives the fixed-charge count sum. Compare Ai:2024cnp#EQ-06 and the phase conventions of T001_194.sectorWeight_printed."
+  - id: "Aghaie:2026pkf#DEF-15"
+    kind: definition
+    title: Truncated pendulum trace
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 835
+      line_end: 839
+      latex_label: null
+      snippet_sha256: 65da18850f7c88cf8725f6ca8eb93399ce82b043ee1e32657738b3a78a4a83a2
+    latex_verbatim: |-
+      We define a truncated partition function including only winding numbers $|\Delta'|\le \Delta$:
+      \begin{align}
+          Z(\theta, \beta; \Delta) \equiv \sum_{\Delta'=-\Delta}^{\Delta} Z_{\Delta'}(\beta) e^{i \Delta' \theta}.
+      \end{align}
+      The full partition function is recovered as $\lim_{\Delta \to \infty} Z(\theta, \beta; \Delta)$. The ACGT proposal corresponds to first taking the limit $\beta \to \infty$ with fixed $\Delta$ before letting $\Delta \to \infty$.
+    mathematical_summary: Z(θ,β,Δ) sums Z_j(β) exp(ijθ) for −Δ ≤ j ≤ Δ. Removing Δ at fixed β recovers the full trace.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-07"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:47Z"
+  - id: "Aghaie:2026pkf#EQ-38"
+    kind: equation
+    title: Fourier projection
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 841
+      line_end: 844
+      latex_label: null
+      snippet_sha256: 3e571c9889980a7c0330c0fa79ce5494d06f7104c755da727e9584ee68a09200
+    latex_verbatim: |-
+      From eq.~\eqref{eq:Z from Zdelta}, each $Z_\Delta(\beta)$ can be expressed as
+      \begin{align}
+          Z_\Delta(\beta) = \frac{1}{2\pi} \int_0^{2\pi} d\theta \, e^{-i \Delta \theta} Z(\theta, \beta).
+      \end{align}
+    mathematical_summary: "Z_Δ is the average over [0,2π] of exp(−iΔθ)Z(θ,β)."
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:47Z"
+  - id: "Aghaie:2026pkf#DEF-16"
+    kind: definition
+    title: Finite Fourier kernel
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 851
+      line_end: 854
+      latex_label: null
+      snippet_sha256: d83ce0ae7c718bf1748869878c3c73a1549c32efdddab518e37287f7aa1d5863
+    latex_verbatim: |-
+      where
+      \begin{align}
+          f(\theta'; \theta, \Delta) \equiv \sum_{\Delta'=-\Delta}^{\Delta} e^{i \Delta' (\theta - \theta')}.
+      \end{align}
+    mathematical_summary: "f(θ′,θ,Δ) = Σ_{j=−Δ}^Δ exp(ij(θ−θ′))."
+    assumptions: []
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-07"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:48Z"
+    notes: For zeros of this phase sum compare T001_97.dirichletSum_eq_zero_iff and the exceptional cutoff condition in T001_194.cutoff_exceptional_iff.
+  - id: "Aghaie:2026pkf#EQ-39"
+    kind: equation
+    title: Mixture over angles
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 846
+      line_end: 850
+      latex_label: "eq:Z with finite delta from Ztheta"
+      snippet_sha256: dbbff2f95f4c5514cb569c66571ac7e432afe777bda91b0349a7846689ca43e3
+    latex_verbatim: "This allows rewriting the truncated partition function as\n\\begin{align}\n    Z(\\theta, \\beta; \\Delta) = \\frac{1}{2\\pi} \\int_0^{2\\pi} d\\theta' \\, f(\\theta'; \\theta, \\Delta) \\, Z(\\theta', \\beta), \n    \\label{eq:Z with finite delta from Ztheta}\n\\end{align}"
+    mathematical_summary: The truncated trace is (2π)⁻¹ times the integral of f(θ′,θ,Δ) Z(θ′,β) from 0 to 2π in θ′.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-07"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:48Z"
+  - id: "Aghaie:2026pkf#EQ-40"
+    kind: equation
+    title: Gas integral at finite cutoff
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 856
+      line_end: 862
+      latex_label: null
+      snippet_sha256: 782847f2749ea577a2810e697fc236f3652c74ca8e2e9db4d64004f537beb09d
+    latex_verbatim: "Applying the dilute gas instanton approximation to eq.~\\eqref{eq:Z with finite delta from Ztheta}, we obtain\n%\n\\begin{align}\n    Z(\\theta, \\beta; \\Delta) \n    &= \\frac{1}{2\\pi} \\int_0^{2\\pi} d\\theta' \\, f(\\theta'; \\theta, \\Delta) \\, \n        \\exp\\Big[-\\tfrac{1}{2} \\omega \\beta + 2 K \\beta e^{-S} \\cos \\theta' \\Big].\n\\end{align}"
+    mathematical_summary: The full trace in the angular integral is replaced by exp(−ωβ/2 + 2Kβ exp(−S) cos θ′).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-07"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:48Z"
+  - id: "Aghaie:2026pkf#EQ-41"
+    kind: equation
+    title: Gaussian before integration
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 863
+      line_end: 868
+      latex_label: null
+      snippet_sha256: 53e9643e2a4815f45669bf72e8dae496808f6f97d3d5e209d080783524416af8
+    latex_verbatim: "For large $\\beta$ with finite $\\Delta$, the integral is dominated by $\\theta' \\simeq 0$. Expanding around this saddle point gives\n\\begin{align}\n    Z(\\theta, \\beta; \\Delta) \n    &\\simeq \\frac{f(0; \\theta, \\Delta)}{2\\pi} \\int d\\theta' \\,\n        \\exp\\Big[ -\\tfrac{1}{2} \\omega \\beta + 2 K \\beta e^{-S} \\big( 1 - \\tfrac{1}{2} \\theta'^2 \\big) \n        + \\frac{f'(0; \\theta, \\Delta)}{f(0; \\theta, \\Delta)} \\theta' \\Big] \\nonumber \\\\"
+    mathematical_summary: Writing u = Kβ exp(−S) and r = f′(0)/f(0), the saddle integral has exterior factor f(0)/(2π) and exponent −ωβ/2 + 2u − uθ′² + rθ′.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+      - "Aghaie:2026pkf#ASSUMP-10"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-07"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:49Z"
+    notes: The derivative is in θ′. The periodic neighborhoods of 0 and 2π together give the full Gaussian.
+  - id: "Aghaie:2026pkf#EQ-42"
+    kind: equation
+    title: Reported saddle prefactor
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 869
+      line_end: 871
+      latex_label: null
+      snippet_sha256: e0b091c12dfb63d5cc9e0f42b7a675c7665dc7bc752d381c407c9e1a33e6ccc3
+    latex_verbatim: "    &= \\frac{1}{2} \\sqrt{\\frac{\\pi}{K \\beta e^{-S}}} \n        \\exp\\Big[ -\\tfrac{1}{2} \\omega \\beta + 2 K \\beta e^{-S} + \\frac{(f'(0; \\theta, \\Delta)/f(0; \\theta, \\Delta))^2}{4 K \\beta e^{-S}} \\Big].\n\\end{align}"
+    mathematical_summary: The next line gives ½√(π/u) exp(−ωβ/2 + 2u + r²/(4u)), with u = Kβ exp(−S) and r = f′(0)/f(0).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+      - "Aghaie:2026pkf#ASSUMP-10"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-07"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:49Z"
+    notes: "Keeping L866 gives \\(\\frac{f(0;\\theta,\\Delta)}{2\\pi}\\sqrt{\\frac{\\pi}{K\\beta e^{-S}}}\\) at L869. The printed coefficient drops f(0)/π. Compare Ai:2024cnp#EQ-34 and Ai:2024cnp#CLAIM-53. For a single winding, T001_97.besselIC_asymp_ray at phase zero gives the leading Bessel normalization. T001_218.fixedWinding_asymptotic retains the overlap at zero under a smooth, nondegenerate dominant band and spectral gap in discrete time."
+  - id: "Aghaie:2026pkf#EQ-43"
+    kind: equation
+    title: Sign and size of the logarithm
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 873
+      line_end: 878
+      latex_label: "eq:logZ/beta a la ACGT"
+      snippet_sha256: 3234302d299ce82d51f4007042680f88a7f9970dbf83ef968d8fe6cb137974df
+    latex_verbatim: "We observe that the functional form of the prefactor $\\sqrt{\\pi/KT e^{-S}}$ closely resembles the result presented in ref.~\\cite{Khoze:2025auv}. From the above, the effective large-$\\beta$ behavior of $-(1/\\beta) \\log Z$ becomes\n\\begin{align}\n    - \\frac{1}{\\beta} \\log Z \n    \\;\\to\\; \\frac{1}{2} \\omega - 2 K e^{-S} - \\frac{1}{2 \\beta} \\log \\frac{\\pi}{K \\beta e^{-S}}.\n    \\label{eq:logZ/beta a la ACGT}\n\\end{align}"
+    mathematical_summary: The paper gives −β⁻¹ log Z → ω/2 − 2K exp(−S) − log(π/u)/(2β), where u = Kβ exp(−S).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+      - "Aghaie:2026pkf#ASSUMP-10"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-07"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:50Z"
+    notes: "Both the minus sign and the factor 1/(2β) agree with the square root in L869, giving +log β/(2β). For the entire printed L869–870 expression add \\(+\\log 2/\\beta-r^2/(4u\\beta)\\) at L876. Retaining L866 replaces log 2 by \\(\\log(2\\pi/f(0))\\) for f(0) > 0. These are logarithms of the respective Gaussian expressions. The linearized exponent alone does not determine the full order β⁻² correction."
+  - id: "Aghaie:2026pkf#CLAIM-22"
+    kind: claim
+    title: Interpretation of the logarithmic correction
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 879
+      line_end: 879
+      latex_label: null
+      snippet_sha256: 78ff0bee0d018dc38270157eb0e046bc4792eb0f1997a5c81dc1675db1c025f7
+    latex_verbatim: "The last term vanishes slowly as $\\beta \\to \\infty$ but introduces a $\\log \\beta$ correction, which prevents a well-defined extraction of the ground-state energy. Moreover, the $\\theta$-dependence disappears, leading to a vanishing topological susceptibility in this procedure."
+    mathematical_summary: The authors say the last term vanishes slowly but obstructs a well-defined ground-state energy extraction. They also report loss of angle dependence and vanishing susceptibility.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+      - "Aghaie:2026pkf#ASSUMP-10"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-07"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:50Z"
+    notes: "For the displayed real expression at L876, \\(\\lim_{\\beta\\to\\infty}(\\log\\beta)/\\beta=0\\). Its limiting value and the question of a pure exponential with constant prefactor are distinct. Compare Ai:2024cnp#CLAIM-63 and Ai:2024cnp#CLAIM-64."
+  - id: "Aghaie:2026pkf#CLAIM-23"
+    kind: claim
+    title: Comparison with the band energy
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 881
+      line_end: 881
+      latex_label: null
+      snippet_sha256: 51b0de7baf27e54b6199698300031596d33886064c7bfc704e542b96e663c142
+    latex_verbatim: "Let us discuss the result in eq.~\\eqref{eq:logZ/beta a la ACGT}. First, we note that this result does not agree with eq.~\\eqref{eq:E0 from schroedinger eq}. This suggests that the ACGT procedure does not correctly reproduce the quantum mechanics of a particle on a ring with a potential in the presence of a nonzero $\\theta$ parameter."
+    mathematical_summary: The paper says the prescription fails to recover the Schrödinger result at nonzero angle.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-07"
+      - "Aghaie:2026pkf#ASSUMP-09"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-07"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:50Z"
+  - id: "Aghaie:2026pkf#CLAIM-24"
+    kind: claim
+    title: What dominates the mixture
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 883
+      line_end: 883
+      latex_label: null
+      snippet_sha256: e312a2ceb73b7d76430e8f1f170c99823bb5e9427291ea6e323796162b8da0d6
+    latex_verbatim: "Second, the physical interpretation of eq.~\\eqref{eq:Z with finite delta from Ztheta} appears to be subtle. The first two terms on the right-hand side in eq.~\\eqref{eq:logZ/beta a la ACGT} coincide with the ground state energy at $\\theta = 0$. Technically, this behavior can be traced to the fact that, for finite $\\Delta$, $Z(\\theta,T;\\Delta)$ can be written in the form of eq.~\\eqref{eq:Z with finite delta from Ztheta}, and that $Z(\\theta',\\beta)$ with $\\theta'$ close to zero provides the dominant contribution in the large $T$ limit. However, eq.~\\eqref{eq:Z with finite delta from Ztheta} represents a sum over partition functions $Z(\\theta, \\beta)$ with different values of $\\theta$. Since each value of $\\theta$ corresponds to a distinct superselection sector, it is not obvious how to assign a direct physical meaning to such a summation."
+    mathematical_summary: The authors identify the two constant terms with the energy at θ = 0, trace this to the saddle and question the physical meaning of summing over superselected angles.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-09"
+      - "Aghaie:2026pkf#ASSUMP-10"
+      - "Aghaie:2026pkf#ASSUMP-12"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-07"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:51Z"
+    notes: "Compare Ai:2024cnp#EQ-42, Ai:2024cnp#EQ-43 and Ai:2024cnp#CLAIM-63."
+  - id: "Aghaie:2026pkf#CLAIM-25"
+    kind: claim
+    title: Continuous spectrum interpretation
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 885
+      line_end: 885
+      latex_label: null
+      snippet_sha256: 8017a667db8c23353bbbb048ff0f487199f233e5fb5b4345d0cfce5953332500
+    latex_verbatim: "Furthermore, as already pointed out in ref.~\\cite{Khoze:2025auv}, the expression in eq.~\\eqref{eq:logZ/beta a la ACGT} contains a $\\log \\beta$ term, which prevents taking a well-defined limit $\\beta \\to \\infty$. The appearance of this logarithmic term can be understood from the fact that the $\\theta$ states form a continuous spectrum, so that states with $\\theta$ near zero contribute dominantly to the partition function $Z$."
+    mathematical_summary: The authors attribute the logarithm to the continuum near zero and say that it prevents a well-defined β→∞ limit.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-10"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-07"
+      - "Aghaie:2026pkf#LIMIT-08"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:51Z"
+    notes: "This records the assertion separately from L879. For the formula in L876 a working-copy clarification at L885 is \\( -\\beta^{-1}\\log Z\\to\\omega/2-2Ke^{-S}\\) where the real saddle approximation applies, with a nonconstant prefactor in Z."
+  - id: "Aghaie:2026pkf#CLAIM-26"
+    kind: claim
+    title: Noncommuting limits
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 891
+      line_end: 892
+      latex_label: null
+      snippet_sha256: 246ac12e3715e875d269a12a5a49f83e694bd65358b9cea910c711cae38d9af9
+    latex_verbatim: |-
+      In sections~\ref{sec:quantum-rotor} and \ref{sec:quantum-pendulum}, we studied simple examples of one-dimensional quantum mechanics and showed that summation over all possible configurations is required to obtain consistent results for a finite time interval $T$. We also found that imposing a restriction on the winding number leads to a mixture of different $\theta$ states. Note that a similar argument has been done in QCD \cite{Brower:2003yx}.
+      Since only the lowest-energy state contributes to the partition function in the limit $T \to \infty$, the two limits $T \to \infty$ and $\Delta \to \infty$ do not commute.
+    mathematical_summary: The paper combines its finite-time test and lowest-energy dominance to argue that the time limit and removal of the winding cutoff do not commute.
+    assumptions: []
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-01"
+      - "Aghaie:2026pkf#LIMIT-06"
+      - "Aghaie:2026pkf#LIMIT-07"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:50Z"
+    notes: "Compare Ai:2024cnp#EQ-01 and Ai:2024cnp#CLAIM-56. LocalGlobal.order_of_limits treats the corresponding connected rotor susceptibility."
+  - id: "Aghaie:2026pkf#DEF-17"
+    kind: definition
+    title: Localized states and shift
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 895
+      line_end: 896
+      latex_label: null
+      snippet_sha256: 3d650db7bd7599b8a1100d47af72a148e8a0047e2745d66d1729123e37f74f73
+    latex_verbatim: |-
+      Let us denote the state localized at $\phi \simeq 2\pi n$ by $|2\pi n\rangle$ and the shift transformation $\phi \to \phi + 2\pi$ by $G$, which is equivalent to $\exp(2\pi i p)$ used in section \ref{sec:Top_Susceptibility}.
+      The states $|2\pi n\rangle$, the transformation $G$, and the instantons discussed in section~\ref{sec:quantum-pendulum} correspond to the $n$ vacua, large gauge transformations, and instantons in gauge theory, respectively.
+    mathematical_summary: The label n denotes localization near 2πn and G = exp(2πip) shifts the angular coordinate by one turn.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-11"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:52Z"
+  - id: "Aghaie:2026pkf#EQ-44"
+    kind: equation
+    title: Shift on the localized basis
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 902
+      line_end: 905
+      latex_label: null
+      snippet_sha256: 3cff407bcc5ae01e5dc1857667956b96a7ca1ab2b862237582ca6ca6bcc698e0
+    latex_verbatim: |-
+      The states $|2\pi n\rangle$ themselves are not invariant under $G$, since
+      \begin{align}
+          G |2\pi n \rangle = |2\pi(n+1)\rangle.
+      \end{align}
+    mathematical_summary: G sends the state at 2πn to that at 2π(n+1).
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-11"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:52Z"
+  - id: "Aghaie:2026pkf#EQ-45"
+    kind: equation
+    title: Angle-state convention
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 906
+      line_end: 909
+      latex_label: null
+      snippet_sha256: 4f2f84020d599f7bc738598bf2d9b0c01a8e4403e24afda97e1071a2e52f0dd2
+    latex_verbatim: |-
+      Instead, one can construct ``$\theta$ states,'' which satisfy $G|\theta\rangle = e^{i\theta}|\theta\rangle$, as
+      \begin{align}
+          |\theta\rangle \equiv \sum_n e^{in\theta} |2\pi n\rangle.
+      \end{align}
+    mathematical_summary: The paper pairs the sum with coefficients exp(inθ) with eigenvalue exp(iθ) for G.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-11"
+      - "Aghaie:2026pkf#ASSUMP-12"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:52Z"
+    notes: "Reindexing the formal sum under L904 gives exp(−iθ). For eigenvalue exp(iθ) at L906, use \\(\\sum_n e^{-in\\theta}\\lvert2\\pi n\\rangle\\) at L908. The bilateral sum is formal for orthonormal wells. Compare Ai:2024vfa#EQ-10 and T001_177, AngleObservables.commutes_iff_multiplier."
+  - id: "Aghaie:2026pkf#CLAIM-27"
+    kind: claim
+    title: Selecting a single angle
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 910
+      line_end: 912
+      latex_label: null
+      snippet_sha256: 1b76b7d97a86ebed97ed4633048dcfb73c9e50ee0a76494cdaf9fec17c0d1c4c
+    latex_verbatim: "This state has the lowest energy within the Hilbert subspace characterized by $G = e^{i\\theta}$, and this construction is consistent with the twisted boundary condition given in eq.~\\eqref{eq:twist bdry condtion}.  \nWe have seen that, in order to define the partition function for a given sector, one must sum over all topological sectors \\textit{before} taking the limit $T \\to \\infty$.  \nThe construction of $\\theta$ vacua in gauge theory proceeds in a parallel manner."
+    mathematical_summary: The paper associates the lowest state in the chosen shift sector with the twist, requires all windings before taking infinite time and draws a parallel with gauge vacua.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-11"
+      - "Aghaie:2026pkf#ASSUMP-12"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:53Z"
+    notes: "Compare Ai:2020ptm#CLAIM-06 and Ai:2024cnp#ASSUMP-07. The identification of the gauge redundancies is an input to the analogy."
+  - id: "Aghaie:2026pkf#CLAIM-28"
+    kind: claim
+    title: Large-volume interpretation
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 914
+      line_end: 917
+      latex_label: null
+      snippet_sha256: 9f4678cd013da802f825274709ca83749461dabfee4a48f131b0eb9fedd3636f
+    latex_verbatim: "If, instead, one performs the sum over topological sectors \\textit{after} taking the limit $T \\to \\infty$, one is led to consider the partition function $Z$ with finite $\\Delta$, as discussed in sections~\\ref{sec:quantum-rotor} and \\ref{sec:quantum-pendulum}.  \nFor finite $\\Delta$, the partition function $Z$ can be expressed as a linear combination of partition functions associated with different values of $\\theta$, even though these sectors cannot communicate due to the superselection rule.  \nIn the limit $VT \\to \\infty$, the dominant contribution arises from the $\\theta$ vacuum with $\\theta \\simeq 0$.  \nThe prefactor $(VT)^{-1/2}$ found in ref.~\\cite{Khoze:2025auv} can also be understood as a consequence of the fact that the $\\theta$ vacua form a continuous spectrum."
+    mathematical_summary: "The authors say finite cutoff combines sectors that cannot communicate, attribute dominance at large VT to angles near zero and connect the continuous family with the (VT)^(−1/2) factor in Khoze:2025auv."
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-11"
+      - "Aghaie:2026pkf#ASSUMP-12"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-08"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:50Z"
+    notes: "Compare Ai:2024cnp#CLAIM-53 and Ai:2024cnp#CLAIM-77. T001_218.fixedWinding_asymptotic concerns a fixed Fourier coefficient of a transfer matrix."
+  - id: "Aghaie:2026pkf#EQ-46"
+    kind: equation
+    title: Completeness at finite time
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 919
+      line_end: 929
+      latex_label: "eq:path integral definition"
+      snippet_sha256: 8f02737a4c77d451042a656cc9697b807f184e4ed6785d9e62a72fe92a39850c
+    latex_verbatim: "The conventional formulation of the path integral for a finite time interval $T$ is obtained by inserting a large number of completeness relations,\n\\begin{align}\n    \\langle \\phi_f | e^{-HT } |\\phi_i \\rangle\n    &= \\lim_{N\\to\\infty}\n    \\left( \\prod_{k'=1}^{N-1} \\int_0^{2\\pi} d\\phi_{k'} \\right)\n    \\left( \\prod_{k''=1}^N \\sum_{p_{k''}=-\\infty}^\\infty \\right)\n    \\prod_{k=1}^N\n    \\langle \\phi_k | e^{-HT  N} |p_k\\rangle\n    \\langle p_k | \\phi_{k-1}\\rangle, \\label{eq:path integral definition}\n\\end{align}\nwhere we identify $\\phi_0 = \\phi_i$ and $\\phi_N = \\phi_f$.  "
+    mathematical_summary: The paper inserts N−1 intermediate angle integrals and N sums over integer momentum. L926 prints exp(−HTN) in each of N factors.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:12:53Z"
+    notes: "For total duration T, the factor at L926 is \\(e^{-HT/N}\\)."
+  - id: "Aghaie:2026pkf#CLAIM-29"
+    kind: claim
+    title: Endpoint identification and path sum
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 930
+      line_end: 933
+      latex_label: null
+      snippet_sha256: da3c1e01e0c01c489ec75d61bfcc2abe76bc00b21b593c418aa5088190ccc276
+    latex_verbatim: "After integrating over the momentum variables $p_{k''}$, we obtain the path-integral expression, such as eq.~\\eqref{eq:Z from path integral}.  \nThis formulation shows that one must sum over \\textit{all} possible paths $\\phi(\\tau)$ satisfying $\\phi(0) = \\phi_i$ and $\\phi(T) = \\phi_f$.\n%\nThis implies that, once $\\phi = 0$ and $\\phi = 2\\pi$ are identified as physically equivalent points, one must sum over \\textit{all} topological sectors.  "
+    mathematical_summary: The authors infer that all paths between fixed endpoints are required and that identifying 0 and 2π therefore requires every winding.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:50Z"
+    notes: "Compare Ai:2024cnp#CLAIM-05 and RotorWinding.liftedDisplacements_eq for the endpoint geometry."
+  - id: "Aghaie:2026pkf#CLAIM-30"
+    kind: claim
+    title: Order advocated on the ring
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 934
+      line_end: 935
+      latex_label: null
+      snippet_sha256: 2c04733f3e5badf00ef3df5f7bcdb92fa69e34c702cae750c4792b951e4fa020
+    latex_verbatim: "In sections~\\ref{sec:quantum-rotor} and \\ref{sec:quantum-pendulum}, we explicitly demonstrated that consistent results for quantum mechanics on a ring are obtained only by summing over all topological sectors.  \nThe correct large $T$ behavior is therefore obtained by consistently calculating at finite $T$ and then taking the limit $T \\to \\infty$."
+    mathematical_summary: The authors conclude that the complete finite-time calculation must precede the large-time limit.
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits:
+      - "Aghaie:2026pkf#LIMIT-01"
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:51Z"
+    notes: "Ai:2024cnp#ASSUMP-07 distinguishes the phase spaces. The ring argument alone supplies no Yang–Mills limit theorem."
+  - id: "Aghaie:2026pkf#EQ-47"
+    kind: equation
+    title: Spectral subtraction in the susceptibility
+    inspire_key: "Aghaie:2026pkf"
+    arxiv_eprint: 2601.18248v2
+    source_ref:
+      file: revised_manuscript.tex
+      line_start: 515
+      line_end: 518
+      latex_label: "eq:ts from methodB"
+      snippet_sha256: 8452e44319d9e0a322123ab0187d0364e16804284011c72c8311d0205fe3ce46
+    latex_verbatim: |-
+      we recover
+      \begin{align}
+          \chi \big|_{\theta=0} = \frac{1}{4 \pi^2 I} - \frac{1}{2 \pi^2 I^2} \sum_{n\neq 0} \frac{|\langle n | p | 0 \rangle|^2}{E_n(0) - E_0(0)}. \label{eq:ts from methodB}
+      \end{align}
+    mathematical_summary: "The paper inserts the integral from Aghaie:2026pkf#EQ-15 to obtain χ = 1/(4π²I) − M/(2π²I²) at zero angle, with M the sum of squared momentum matrix elements divided by excitation gaps."
+    assumptions:
+      - "Aghaie:2026pkf#ASSUMP-01"
+    validity_limits: []
+    formalization_status: extracted
+    lean_refs: []
+    extracted_by:
+      github: philip-soerensen-physics
+      model: GPT-6.3-Astra
+      reasoning_effort: ultra
+    recorded_at: "2027-01-01T17:15:51Z"
