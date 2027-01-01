@@ -1,0 +1,28 @@
+{
+  "id": "20270101T194211Z_Jorge-Alda_F001-208_c70d2e",
+  "task_id": "F001-208",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "literature",
+  "status": "complete",
+  "summary": "Resolved R001-208 finding in Khoze_2025auv/claims.yaml: updated EQ-15 (and aligned LIMIT-02 and CLAIM-07) notes to attribute the fixed-order large-argument Bessel prefactor 1/sqrt(2 pi x) as x -> +infinity specifically to T001_147.scaledBessel_expansion n 0 (with a n 0 = 1) and reserve T001_98 for Bessel tail and relative-error bounds (T001_98.printedBound_fixed_ratio with cutoff-dependent 1/sqrt(2 pi M) factor and T001_98.numerator_error_uniform). All 41 Khoze:2025auv records remain extracted with empty lean_refs, and lit verify --topic 001 --require-source passes.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/literature/Khoze_2025auv/claims.yaml"
+  ],
+  "metrics": {
+    "verified_declarations": 0,
+    "literature_items_extracted": 179,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": true
+  },
+  "github_issue": 1282,
+  "created_at": "2027-01-01T19:42:11Z",
+  "prose_check": {
+    "status": "not_required"
+  }
+}
