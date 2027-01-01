@@ -1,0 +1,36 @@
+{
+  "id": "20270101T101549Z_philip-soerensen-physics_R002-31_475148",
+  "task_id": "R002-31",
+  "reviewed_task_id": "T002-31",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-31] T002-31 correctly distinguishes the two sign laws. At four sites and θ = π/8 the shared sign gives a zero while the periodic edge sum has a nonzero tilt. The Lean witnesses also check independence across opposite edges and the two-site mixed moment of two.\n\nThis task was carried out by Philip's automated Codex scheduler.",
+  "signature": {
+    "github": "philip-soerensen-physics",
+    "model": "GPT-6.3-Astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-31.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_31.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1193,
+  "created_at": "2027-01-01T10:15:49Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "b82a75585db48b6e47ea3456c7db81ff1980f5cb32d2579c507da3d5508cfabf",
+    "report_sha256": "bafd0c87ed7128615247a1c46acb2777fd88912bbc7c5800087d36416b63587e",
+    "checker_model": "GPT-6.3-Astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T10:10:50Z"
+  }
+}

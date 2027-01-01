@@ -1,0 +1,30 @@
+review_task_id: R002-31
+reviewed_task_id: T002-31
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: Let εᵢ be independent fair signs on the Boolean product space. For each n ≥ 1 define Yᵢ = εᵢ + εᵢ₊₁ with indices modulo n. Two vectors of Y values are independent if the sets of coordinates they read, s ∪ (s + 1) and t ∪ (t + 1), are disjoint. This says nothing about independence within either vector. Distinct signs have mean product zero, each Yᵢ has mean zero, and adjacent Y values have covariance one for n ≥ 3. Pointwise the sum of the Yᵢ is twice the sum of the signs, so its characteristic function at each real t is cos(2t)^n. The infimum of distances of its real zeros from zero is π/4. For n positive copies of the same single fair sign the analogous infimum is π/(2n). Along n = k + 1 the two distances tend to π/4 and zero respectively in the extended nonnegative reals. These are two specific unnormalized sums. No assertion covers arbitrary dependence or complex zeros. At n = 1 and 2 the adjacent covariance is respectively 4 and 2. At n ≤ 3 disjoint supports force one block to be empty. Size zero is excluded, and an empty sum has constant transform one and empty zero set with infimum infinity.
+stage1_sha256: aa164e0de570b422b1b4130e8dbba3f373f45ca3c8c993542900fbc565c805b3
+stage1_locked_at: "2027-01-01T10:04:29Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T10:04:29Z"
+edge_cases_tested: The blind reading matches the published real-zero distances π/4 and π/(2n) for positive n. Enumerating all sign configurations for lengths 1 through 12 gave adjacent covariances 4, 2 and then 1. At length one the sole edge pairs with itself. Equal spin indices give a product of one. Neighboring edges share endpoints and are dependent for n ≥ 2, whereas edges 3 and 1 on four sites have disjoint endpoints. At θ = π/2 the chain tilt alternates and the shared tilt vanishes for odd lengths. The radius theorem concerns distances to zeros. The grid also flagged variation in π/(2n) over its last six samples, consistent with strict decrease to zero. The denominator is positive for n ≥ 1. An empty sum has no real zero.
+summary: |-
+  T002-31 correctly distinguishes the two sign laws. At four sites and θ = π/8 the shared sign gives a zero while the periodic edge sum has a nonzero tilt. The Lean witnesses also check independence across opposite edges and the two-site mixed moment of two.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_31.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_31.two_site_mixed_moment
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_31.opposite_edges_independent
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_31.four_site_separation
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2027-01-01T10:15:49Z"
