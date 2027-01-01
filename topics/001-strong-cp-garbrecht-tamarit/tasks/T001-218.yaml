@@ -1,0 +1,12 @@
+id: T001-218
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Long-time behaviour of fixed-winding and fixed-angle amplitudes for a periodic transfer operator (Ai:2024cnp#CLAIM-74, #CLAIM-75, #CLAIM-77, #CLAIM-78)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_218.lean
+instructions: "The reply (reply_to_recents.tex L306-340) expects ground-state dominance with exponential convergence and sees no evidence against a gap at fixed topology. Khoze:2025auv and Aghaie:2026pkf point to a power prefactor. Consider a strictly positive symmetric finite-range transfer operator on the integers times a finite set, invariant under integer translations, with Bloch matrices T(t) and largest eigenvalue lambda(t) that has a unique nondegenerate maximum at t = 0. Determine the large-T asymptotics, including prefactor and rate of approach, of the amplitude at fixed winding n, and compare it with the amplitude at fixed angle t. State whether normalized fixed-winding expectations approach their limit exponentially or with a power of T, and how this depends on the observable. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes, reports or audit files. State every hypothesis explicitly and report whatever the calculation gives, including failure on part of the parameter range. Include headline source-linked ProvenanceRecord(s), sorry-free proofs, and links in claims.yaml with honest statuses. Keep continuum QCD statements separate."

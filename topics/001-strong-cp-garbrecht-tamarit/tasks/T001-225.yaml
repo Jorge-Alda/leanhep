@@ -1,0 +1,14 @@
+id: T001-225
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Two-dimensional Abelian open window with and without an integer boundary variable (Kobakhidze:2026ymc, Bhattacharya:2025qsk; compare T001-165)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-207
+  - T001-210
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+instructions: "T001-165 evaluates an open Gaussian integral with real plaquette variables and no integer charge. Add an integer boundary variable: P real plaquette variables x_p with weight exp(-beta/2 sum x_p^2), total flux F = sum x_p, and an integer n with weight exp(-mu/2 (F - 2 pi n)^2) exp(i t n), mu > 0. (1) Determine the limit P -> infinity of window expectations of exp(i c x_p) after the sum over n, as a function of t and mu, and compare it with T001-165's integral, whose phase is exp(i t F/(2 pi)) and which has no n, including its dependence on t -> t + 2 pi. (2) Determine the limit P -> infinity at fixed n. Say which statements of the two cited papers each result bears on, and what is special to two dimensions. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes, reports or audit files. State every hypothesis explicitly and report whatever the calculation gives, including failure on part of the parameter range. Include headline source-linked ProvenanceRecord(s), sorry-free proofs, and links in claims.yaml with honest statuses. Keep continuum QCD statements separate."

@@ -1,0 +1,12 @@
+id: T001-214
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Finite total action in infinite-volume lattice measures and the effect of conditioning on it (Ai:2024cnp#CLAIM-13, #CLAIM-14)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_214.lean
+instructions: "Ai:2024cnp (cpconservation.tex L224-245, CLAIM-13, CLAIM-14) infers integer charge from finite action in infinite volume. Test the role of that condition in a solvable lattice setting. Let the sites of a countable lattice carry independent identically distributed fields with law proportional to exp(-s(x)) for a measurable s >= 0 that is not almost surely zero. (1) Determine the probability, under the infinite product measure, that the total action sum_x s(x) is finite. (2) For a fixed bound B > 0, condition the measure on N sites on total action at most B and determine the limit N -> infinity of expectations of bounded functions of finitely many sites. Compare with the unconditioned expectations. Say what would change for a semiclassical expansion around finite-action configurations, which this model does not test. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes, reports or audit files. State every hypothesis explicitly and report whatever the calculation gives, including failure on part of the parameter range. Include headline source-linked ProvenanceRecord(s), sorry-free proofs, and links in claims.yaml with honest statuses. Keep continuum QCD statements separate."

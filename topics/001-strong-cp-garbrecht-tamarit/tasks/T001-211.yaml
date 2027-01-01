@@ -1,0 +1,12 @@
+id: T001-211
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Extract the order-of-limits, chiral-Lagrangian and superposition arguments of Benabou:2025viy"
+track: literature
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - topics/001-strong-cp-garbrecht-tamarit/literature/Benabou_2025viy/claims.yaml
+instructions: "Source: main.tex of arXiv:2510.18951, L392-534 (order of limits; theta in the chiral Lagrangian), L571-900 only where the two-dimensional model is compared with the strong CP problem, L1001-1044 (Witten-Veneziano relation) and L1045-1085 (superposition of theta states and cluster decomposition). Leave the parity-gauging sections out. Cover the ring example with both orders, what is concluded for Yang-Mills theory, the use of the eta-prime mass, the argument on the phase xi of the determinant term, and the premises of the cluster-decomposition argument. Run `./leanhep-cli lit sync --topic 001` first. Record each statement with exact 1-based line numbers through `./leanhep-cli lit record`, as claim, equation, definition, assumption or validity limit. Quote what the text asserts and what it assumes, without judging it. Where the text says that something follows, record the premises and the conclusion as separate items. In the notes, name the registry items of the Ai et al. papers that the statement answers, and any existing Lean result on the same point, without changing their status. Verify with `./leanhep-cli lit verify --topic 001 --require-source`. No Lean changes."

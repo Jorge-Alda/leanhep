@@ -1,0 +1,12 @@
+id: T001-216
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Two-flavour group-integral sector weights in both orders of limits and at small and large volume (compare Ai:2024cnp#EQ-07, #CLAIM-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on: []
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_216.lean
+instructions: "The sector weights tested so far come from the dilute gas. Use instead the leading chiral weight for two flavours: Z(t,x) = I_1(x R(t))/(x R(t)) with R(t)^2 = a^2 + b^2 + 2 a b cos t, masses a, b > 0, x proportional to the volume, and Z_n(x) its n-th Fourier coefficient in t. Take this formula as an input and cite its source (Leutwyler and Smilga 1992, checked by the worker). (1) Determine the limits x -> infinity of (1/x) d/da log at fixed n and at fixed t, and of the response to t at fixed t, including a = b at t = pi. (2) Determine the leading behaviour of Z_n(x)/Z_0(x) as x -> 0. Say which results agree with the dilute-gas results of T001-183 and T001-185 and which do not. Do the calculation in a fresh context-isolated Blind Math Worker subagent, given only neutral formulas, before consulting registry notes, reports or audit files. State every hypothesis explicitly and report whatever the calculation gives, including failure on part of the parameter range. Include headline source-linked ProvenanceRecord(s), sorry-free proofs, and links in claims.yaml with honest statuses. Keep continuum QCD statements separate."
