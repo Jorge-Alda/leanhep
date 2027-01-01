@@ -1,0 +1,13 @@
+id: T001-227
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Formalize the Dirichlet Green function and spectral-series second moment of the quantum rotor (Aghaie:2026pkf#EQ-12..#EQ-19)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-209
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+instructions: "Formalize the quantum-rotor fluctuation calculation of Aghaie:2026pkf (revised_manuscript.tex, EQ-12..EQ-19): define the Dirichlet Green function on [0, beta] (EQ-12) and evaluate the integrated momentum and spectral-series formulas (EQ-13..EQ-16), then compare the fixed-cutoff time-first second moment (EQ-17) against the sum-first second moment (EQ-18) and the contact-term comparison with Ai et al. (EQ-19, linking to T001-16/T001-57). Keep continuum QFT analogies separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

@@ -669,30 +669,30 @@ Seeded on 2027-01-01 from the [audit of Waves 18 to 20](../reports/formalization
 
 | Task | Source | Scope | Status |
 | :--- | :--- | :--- | :--- |
-| [`T001-207`](../tasks/T001-207.yaml) | `Bhattacharya:2025qsk` | Boundary conditions, superselection, fixed charge | *open* |
-| [`T001-208`](../tasks/T001-208.yaml) | `Khoze:2025auv` | Connected correlators, order of limits, supersymmetric examples | *open* |
-| [`T001-209`](../tasks/T001-209.yaml) | `Aghaie:2026pkf` | Rotor and pendulum, winding cutoff, superselection | *open* |
-| [`T001-210`](../tasks/T001-210.yaml) | `Kobakhidze:2026ymc` | Boundary variables and charge quantization in a finite volume | *open* |
-| [`T001-211`](../tasks/T001-211.yaml) | `Benabou:2025viy` | Order of limits, chiral Lagrangian, superposition of angles | *open* |
-| [`T001-212`](../tasks/T001-212.yaml) | `Ai:2024cnp`, `reply_to_recents.tex` L60–168 | Rotor comparison, boundary data, canonical conditions | *open* |
-| [`T001-213`](../tasks/T001-213.yaml) | `Ai:2024cnp`, `Ai:2024vfa`, `Ai:2022htq` | Link registered items to existing Lean results; note on `#CLAIM-150` | *open* |
+| [`T001-207`](../tasks/T001-207.yaml) | `Bhattacharya:2025qsk` | Boundary conditions, superselection, fixed charge | *completed; certified by `R001-207`* |
+| [`T001-208`](../tasks/T001-208.yaml) / [`F001-208`](../tasks/F001-208.yaml) | `Khoze:2025auv` | Connected correlators, order of limits, supersymmetric examples | *fix `F001-208` merged (`R-F001-208` open)* |
+| [`T001-209`](../tasks/T001-209.yaml) | `Aghaie:2026pkf` | Rotor and pendulum, winding cutoff, superselection | *completed; certified by `R001-209`* |
+| [`T001-210`](../tasks/T001-210.yaml) | `Kobakhidze:2026ymc` | Boundary variables and charge quantization in a finite volume | *merged (`R001-210` open)* |
+| [`T001-211`](../tasks/T001-211.yaml) | `Benabou:2025viy` | Order of limits, chiral Lagrangian, superposition of angles | *completed; certified by `R001-211`* |
+| [`T001-212`](../tasks/T001-212.yaml) | `Ai:2024cnp`, `reply_to_recents.tex` L60–168 | Rotor comparison, boundary data, canonical conditions | *merged (`R001-212` open)* |
+| [`T001-213`](../tasks/T001-213.yaml) | `Ai:2024cnp`, `Ai:2024vfa`, `Ai:2022htq` | Link registered items to existing Lean results; note on `#CLAIM-150` | *completed* |
 
 ### Calculations
 
 | Task | Claim IDs | Question | Status |
 | :--- | :--- | :--- | :--- |
-| [`T001-214`](../tasks/T001-214.yaml) | `Ai:2024cnp#CLAIM-13`, `#CLAIM-14` | Probability of finite total action in infinite-volume lattice measures, and the effect of conditioning on it | *open* |
-| [`T001-215`](../tasks/T001-215.yaml) | `Ai:2024cnp#CLAIM-03` | First $1/V$ correction to fixed-charge expectations | *open* |
-| [`T001-216`](../tasks/T001-216.yaml) | `Ai:2024cnp#EQ-07`, `#CLAIM-03` | Two-flavour chiral sector weights in both orders of limits | *open* |
-| [`T001-217`](../tasks/T001-217.yaml) | `Ai:2024cnp#CLAIM-12`, `#CLAIM-18`, `#CLAIM-21`, `#CLAIM-22` | Normalized expectations on a connected domain with growing barriers | *open* |
-| [`T001-218`](../tasks/T001-218.yaml) | `Ai:2024cnp#CLAIM-74`, `#CLAIM-75`, `#CLAIM-77`, `#CLAIM-78` | Long-time form of fixed-winding and fixed-angle amplitudes | *open* |
-| [`T001-219`](../tasks/T001-219.yaml) | `Ai:2022htq#CLAIM-01` | Response of a local charge density in 4D SU(2) lattice gauge theory at strong coupling | *open* |
-| [`T001-220`](../tasks/T001-220.yaml) | `Ai:2024vfa#CLAIM-03`, `#EQ-15`, `#EQ-16` | SU(2) chain with independent or identified endpoint transformations | *open* |
-| [`T001-221`](../tasks/T001-221.yaml) | `Ai:2024vfa#CLAIM-09`, `#CLAIM-17` | SO(3) gauge fields on a circle: states and spectrum for each phase | *open* |
-| [`T001-222`](../tasks/T001-222.yaml) | `Ai:2024cnp#CLAIM-150`, `#EQ-73` | Cubic pseudoscalar coefficient for two and three flavours | *open* |
-| [`T001-223`](../tasks/T001-223.yaml) | `Ai:2024cnp#CLAIM-120`, `#CLAIM-131` | Pseudoscalar with a kinetic term coupled to a zero-flux field | *open* |
+| [`T001-214`](../tasks/T001-214.yaml) | `Ai:2024cnp#CLAIM-13`, `#CLAIM-14` | Probability of finite total action in infinite-volume lattice measures, and the effect of conditioning on it | *completed; certified by `R001-214`* |
+| [`T001-215`](../tasks/T001-215.yaml) | `Ai:2024cnp#CLAIM-03` | First $1/V$ correction to fixed-charge expectations | *completed; certified by `R001-215`* |
+| [`T001-216`](../tasks/T001-216.yaml) | `Ai:2024cnp#EQ-07`, `#CLAIM-03` | Two-flavour chiral sector weights in both orders of limits | *completed; certified by `R001-216`* |
+| [`T001-217`](../tasks/T001-217.yaml) | `Ai:2024cnp#CLAIM-12`, `#CLAIM-18`, `#CLAIM-21`, `#CLAIM-22` | Normalized expectations on a connected domain with growing barriers | *completed; certified by `R001-217`* |
+| [`T001-218`](../tasks/T001-218.yaml) | `Ai:2024cnp#CLAIM-74`, `#CLAIM-75`, `#CLAIM-77`, `#CLAIM-78` | Long-time form of fixed-winding and fixed-angle amplitudes | *completed; certified by `R001-218`* |
+| [`T001-219`](../tasks/T001-219.yaml) | `Ai:2022htq#CLAIM-01` | Response of a local charge density in 4D SU(2) lattice gauge theory at strong coupling | *completed; certified by `R001-219`* |
+| [`T001-220`](../tasks/T001-220.yaml) | `Ai:2024vfa#CLAIM-03`, `#EQ-15`, `#EQ-16` | SU(2) chain with independent or identified endpoint transformations | *completed; certified by `R001-220`* |
+| [`T001-221`](../tasks/T001-221.yaml) | `Ai:2024vfa#CLAIM-09`, `#CLAIM-17` | SO(3) gauge fields on a circle: states and spectrum for each phase | *completed; certified by `R001-221`* |
+| [`T001-222`](../tasks/T001-222.yaml) | `Ai:2024cnp#CLAIM-150`, `#EQ-73` | Cubic pseudoscalar coefficient for two and three flavours | *completed; certified by `R001-222`* |
+| [`T001-223`](../tasks/T001-223.yaml) | `Ai:2024cnp#CLAIM-120`, `#CLAIM-131` | Pseudoscalar with a kinetic term coupled to a zero-flux field | *completed; certified by `R001-223`* |
 | [`T001-224`](../tasks/T001-224.yaml) | `Kobakhidze:2026ymc` | BPST charge inside a finite ball against the printed formula | *open (needs `T001-210`)* |
-| [`T001-225`](../tasks/T001-225.yaml) | `Kobakhidze:2026ymc`, `Bhattacharya:2025qsk` | Open 2D U(1) window with an integer boundary variable | *open (needs `T001-207`, `T001-210`)* |
+| [`T001-225`](../tasks/T001-225.yaml) | `Kobakhidze:2026ymc`, `Bhattacharya:2025qsk` | Open 2D U(1) window with an integer boundary variable | *open (needs `T001-210`)* |
 
 ### Approved anomalies
 
@@ -703,6 +703,29 @@ Seeded on 2027-01-01 from the [audit of Waves 18 to 20](../reports/formalization
 - **Sharp ball in four dimensions.** Separates the window shape from the dimension in `T001-199` and `T001-204`. Small effect on the central question.
 - **Conditional distributions of fixed-charge limits** for general $d$-dimensional lattice models, extending `T001-184` and `T001-192`. Too large for one task.
 - **Further sources:** `Ringwald:2026apz`, `Albandea:2024fui`, after the first five.
+
+---
+
+<a id="wave-22"></a>
+
+## Wave 22 — Focused Tests of Newly Extracted Disputing Papers (`T001-227`–`T001-231`)
+
+Seeded on 2027-01-01 after certification of `T001-207` (`Bhattacharya:2025qsk`), `T001-209` (`Aghaie:2026pkf`), `T001-211` (`Benabou:2025viy`), and `T001-214`–`T001-223`. Each task asks one focused question.
+
+### Tier 1 — Analytic & Algebraic Targets (`T001-227`–`T001-229`)
+
+| Task | Claim IDs | Question | Depends on |
+| :--- | :--- | :--- | :--- |
+| [`T001-227`](../tasks/T001-227.yaml) | `Aghaie:2026pkf#EQ-12`–`#EQ-19` | Formalize the Dirichlet Green function on $[0, \beta]$ and integrated momentum/spectral-series second moment of the quantum rotor, comparing fixed-cutoff time-first (`#EQ-17`) vs sum-first (`#EQ-18`) and contact term (`#EQ-19`). | `T001-209` |
+| [`T001-228`](../tasks/T001-228.yaml) | `Benabou:2025viy#EQ-16`–`#EQ-21` | Formalize the 1D two-charge dipole analogue in a background field (`#EQ-16`–`#EQ-21`), compute the field energy and relative Hamiltonian, and determine how the $\theta$-dependent linear confining force depends on the sign of $x_2 - x_1$. | `T001-211` |
+| [`T001-229`](../tasks/T001-229.yaml) | `Benabou:2025viy#EQ-28`–`#EQ-31`, `Bhattacharya:2025qsk#EQ-02`, `#EQ-03` | Test cluster-decomposition factorization for a superposition of $\theta$-superselection sectors against block-diagonal gauge-invariant observables. | `T001-207`, `T001-211` |
+
+### Tier 2 — Pendulum & Chiral Auxiliary-Density Toy Models (`T001-230`–`T001-231`)
+
+| Task | Claim IDs | Question | Depends on |
+| :--- | :--- | :--- | :--- |
+| [`T001-230`](../tasks/T001-230.yaml) | `Aghaie:2026pkf#EQ-25`–`#EQ-27`, `#EQ-37`–`#EQ-39`, `#EQ-44`–`#EQ-47` | Formalize the pendulum lowest-band model $E_0(\theta) = E_* - 2\Delta\cos\theta$ and localized-well shift basis, proving Fourier-projection recovery of the Bessel weight (`#EQ-37`–`#EQ-38`), $\theta$-mixture (`#EQ-39`), and spectral subtraction (`#EQ-47`). | `T001-209` |
+| [`T001-231`](../tasks/T001-231.yaml) | `Benabou:2025viy#EQ-11`–`#EQ-13` | Formalize the saddle-point elimination of the auxiliary topological density $q$ in the chiral determinant-interaction model (`#EQ-11`–`#EQ-13`) and determine how the stationary value of $q$ and $\eta'$ mass shift depend on $\bar\theta$. | `T001-211` |
 
 ---
 

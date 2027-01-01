@@ -1,0 +1,13 @@
+id: T001-230
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Formalize the pendulum lowest-band trace, Fourier-projected Bessel weight, and spectral subtraction (Aghaie:2026pkf#EQ-25..#EQ-27, #EQ-37..#EQ-39, #EQ-44..#EQ-47)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-209
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+instructions: "Formalize the lowest-band pendulum model of Aghaie:2026pkf (EQ-25..EQ-27, EQ-37..EQ-39, EQ-44..EQ-47): taking the dispersion E_0(theta) = E_* - 2 * Delta * cos(theta) and localized-well shift basis (EQ-44..EQ-46), compute the trace and curvature (EQ-26, EQ-27), prove that Fourier projection of exp(-beta * E_0(theta)) recovers the modified-Bessel single-winding weight (EQ-37, EQ-38), evaluate the angle-averaged mixture (EQ-39), and verify the exact spectral-subtraction identity (EQ-47) for the susceptibility. Keep WKB bounce derivations separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

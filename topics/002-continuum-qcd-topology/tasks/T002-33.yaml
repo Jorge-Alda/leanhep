@@ -1,0 +1,13 @@
+id: T002-33
+topic: 002-continuum-qcd-topology
+title: Determine the real zero set and asymptotic zero-free radius of a non-factorizing 2x2 positive transfer-matrix tilt on a periodic ring
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T002-31
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_33.lean
+instructions: "Use a fresh blind worker on neutral formulas before physical interpretation. See topics/002-continuum-qcd-topology/README.md and T002-31 (which analyzed a 1-dependent edge-sum chain whose tilt factored via independent spins). For a genuine non-factorizing 2x2 positive transfer matrix T(theta) = !![a * exp(i * theta), b; b, a * exp(-i * theta)] with real parameters a > 0, b > 0 on a periodic ring of length n >= 1, compute the normalized tilted partition function Tr(T(theta)^n) / Tr(T(0)^n) via its eigenvalues lambda_+(theta), lambda_-(theta), determine the exact real zero set in theta for each n >= 1, and determine the limit as n -> infinity of the distance from 0 to the nearest real zero (comparing against the phase-transition point where the eigenvalues become degenerate/complex). This is an abstract 1D model; do not claim it describes 4D QCD. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a signed LeanProvenance record citing the pinned declarations. Run checkSource on each reference."

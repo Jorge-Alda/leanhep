@@ -1,0 +1,14 @@
+id: T002-32
+topic: 002-continuum-qcd-topology
+title: "Upgrade the 2D lattice contact-vs-separated susceptibility decomposition and clipped-cell annulus bound to 4D (Aguado:2005kp#EQ-12, #EQ-13, #CLAIM-06)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T002-26
+  - T002-27
+target_files:
+  - topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
+instructions: "Use a fresh blind worker on neutral formulas before physical interpretation. Extending T002-26 (which formalized the 2D lattice decomposition and clipped-cell annulus bound) and combining with T002-27 (4D continuum annulus integrals), formalize the 4D lattice topological susceptibility decomposition chi_t = a^(-4) * <q(0)^2> - sum_{z != 0} a^4 * F_a(z) (Aguado:2005kp#EQ-12, with unscaled a^8 contact weight), prove the 4D clipped-cell annulus bound (Aguado:2005kp#EQ-13) under explicit uniform-convergence and reflection-positivity sign hypotheses, and formalize the two scenarios of Aguado:2005kp#CLAIM-06 when combined with T002-27's 4D annulus divergence rates. Keep nonperturbative 4D Yang-Mills renormalization separate. Import LeanHEP.Topics.ContinuumQCD.Defs.Upstream. Supply a sorry-free Lean result with explicit hypotheses and a source-linked ProvenanceRecord."

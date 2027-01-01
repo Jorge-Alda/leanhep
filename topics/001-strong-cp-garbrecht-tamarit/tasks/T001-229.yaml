@@ -1,0 +1,14 @@
+id: T001-229
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Test cluster-decomposition factorization for superpositions of theta-superselection sectors (Benabou:2025viy#EQ-28..#EQ-31, Bhattacharya:2025qsk#EQ-02, #EQ-03)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-207
+  - T001-211
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_229.lean
+instructions: "Formalize the superselection-and-clustering argument of Benabou:2025viy (EQ-28..EQ-31) and Bhattacharya:2025qsk (EQ-02, EQ-03) on a finite-dimensional or separable Hilbert space decomposed into orthogonal theta-sectors where every gauge-invariant observable O is block-diagonal (<theta_i | O | theta_j> = 0 for i != j). For a normalized superposition |Psi> = sum_j c_j |theta_j>, evaluate the one-point average (EQ-29) and diagonal resolution (EQ-31), and determine the exact necessary and sufficient condition on the weights |c_j|^2 and sector expectation values for cluster factorization <Psi | O_1 O_2 | Psi> = <Psi | O_1 | Psi> * <Psi | O_2 | Psi> (EQ-30) to hold across all sector-diagonal observables. Keep continuum QFT operator algebras separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

@@ -1,0 +1,13 @@
+id: T001-228
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Formalize the 1D two-charge dipole analogue in a background field and its relative Hamiltonian (Benabou:2025viy#EQ-16..#EQ-21)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-211
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_228.lean
+instructions: "Formalize the 1D two-charge electrostatics / dipole-in-background-field analogue of Benabou:2025viy (EQ-16..EQ-21): given the Gauss-law constraint (EQ-16), the piecewise-constant electric field for x_1 < x_2 versus x_1 > x_2 (EQ-17, EQ-18), and the background field eigenvalue (EQ-19), compute the exact field energy (EQ-20) and relative Hamiltonian (EQ-21), and determine whether the theta-dependent linear confining potential depends on the sign of x_2 - x_1 (comparing theta in pi*Z versus generic theta). Keep 4D QCD analogies separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."

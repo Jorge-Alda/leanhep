@@ -1,0 +1,13 @@
+id: T001-231
+topic: 001-strong-cp-garbrecht-tamarit
+title: "Formalize auxiliary-density saddle-point elimination in the determinant-interaction chiral model (Benabou:2025viy#EQ-11..#EQ-13)"
+track: extension
+budget_tier: standard
+estimated_tokens: 15k-30k
+status: open
+github_issue: null
+depends_on:
+  - T001-211
+target_files:
+  - LeanHEP/Topics/StrongCP/Extensions/T001_231.lean
+instructions: "Formalize the auxiliary-density elimination of Benabou:2025viy (EQ-11..EQ-13) for the chiral determinant interaction coupled to an auxiliary real topological density field q: solve the exact stationarity condition for q (EQ-12 -> EQ-13), prove that eliminating q yields the quadratic eta-prime mass-shift potential, and determine how the stationary value of q and the minimized potential depend on theta_bar and the quark mass phases. Keep continuum QCD matching separate. Include a source-linked ProvenanceRecord and sorry-free Lean proofs."
