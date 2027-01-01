@@ -1,0 +1,36 @@
+{
+  "id": "20270101T135203Z_Jorge-Alda_R001-219_856ca1",
+  "task_id": "R001-219",
+  "reviewed_task_id": "T001-219",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-219] Certified T001-219: blind Stage-1 analysis matches clover_bulk_response, clover_partition_ne_zero, charge_axis_reflection, wilson_axis_reflection, and open_total_noninteger, and Ai:2022htq#CLAIM-01 retains honest partially_proved status with fixed-spacing, strong-coupling, no-continuum-limit caveats. Lean witness R001_219.lean proves non-vacuity at β = cloverRadius / 2 and z = cloverRadius / 2, unconditional non-vanishing of the openConnected denominator (∫ openBaseWeight ∂μ)^2 for all β : ℝ and n : ℕ, strict necessity of μ ≠ ν at μ = ν = 0, radius-0 open-boundary collapse, exact cancellation of witnessField on open cubes for n ≥ 2, and non-integer open total charge 1/(32 π²) for all n ≥ 1.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-219.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_219.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 24,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1257,
+  "created_at": "2027-01-01T13:52:03Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "5eed27ffee80d4b15809d1b8992218a45749c3c4eafd03e9eb97b7fb0b61b5e2",
+    "report_sha256": "a93453accbb09eb74d89e08301f5370a91c1c2dae4d2f4ca6aa133ff9e7d2b10",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-01T13:50:52Z"
+  }
+}
