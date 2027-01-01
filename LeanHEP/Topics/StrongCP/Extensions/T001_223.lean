@@ -916,13 +916,13 @@ def momentumGrid (d N : ℕ) : Set (Fin d → ℝ) :=
 def gridAverage {d : ℕ} (N : ℕ) (F : (Fin d → ℝ) → ℝ) : ℝ :=
   (∑' u : momentumGrid d N, F u) / (N:ℝ)^d
 
-private theorem gridCell_ball (d : ℕ) :
+theorem gridCell_ball (d : ℕ) :
     Metric.closedBall (0 : Fin d → ℝ) (1/2) =
       Set.Icc (fun _ => -(1/2:ℝ)) (fun _ => (1/2:ℝ)) := by
   rw [closedBall_pi (0 : Fin d → ℝ) (by norm_num : (0:ℝ) ≤ 1/2)]
   simp only [Pi.zero_apply, Real.closedBall_eq_Icc, zero_sub, zero_add, pi_univ_Icc]
 
-private theorem gridCell_bounded (d : ℕ) : Bornology.IsBounded (gridCell d) := by
+theorem gridCell_bounded (d : ℕ) : Bornology.IsBounded (gridCell d) := by
   apply (Metric.isBounded_closedBall (x := (0 : Fin d → ℝ)) (r := 1/2)).subset
   rw [gridCell_ball]
   intro x hx
@@ -951,7 +951,7 @@ theorem fiberGrid_tendsto {A : ℝ} (hA : 0 < A) (d j : ℕ) :
         infiniteColumn (root (transverseMass A u)) j)) :=
   centeredGrid_tendsto (continuous_fiberColumn hA d j)
 
-private theorem momentumGrid_finite {N : ℕ} (hN : 0 < N) (d : ℕ) :
+theorem momentumGrid_finite {N : ℕ} (hN : 0 < N) (d : ℕ) :
     (momentumGrid d N).Finite := by
   have hn : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
   unfold momentumGrid
@@ -1032,10 +1032,10 @@ theorem periodicFiberGrid_tendsto {A : ℝ} (hA : 0 < A) (d j : ℕ) :
         (root_pos _) (root_antitone (transverseMass_ge A (u : Fin d → ℝ))) (root_lt_one hA) hN j)
       (hpos u)
 
-private def centeredPoint {d N : ℕ} [NeZero N] (k : Fin d → ZMod N) : Fin d → ℝ :=
+def centeredPoint {d N : ℕ} [NeZero N] (k : Fin d → ZMod N) : Fin d → ℝ :=
   fun i => ((k i).valMinAbs : ℝ) / N
 
-private theorem centeredPoint_mem {d N : ℕ} [NeZero N] (k : Fin d → ZMod N) :
+theorem centeredPoint_mem {d N : ℕ} [NeZero N] (k : Fin d → ZMod N) :
     centeredPoint k ∈ momentumGrid d N := by
   have hn : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_neZero N
   constructor
@@ -1047,7 +1047,7 @@ private theorem centeredPoint_mem {d N : ℕ} [NeZero N] (k : Fin d → ZMod N) 
     intro i
     exact ⟨(k i).valMinAbs, by change ((k i).valMinAbs : ℝ) = N * (((k i).valMinAbs : ℝ)/N); field_simp⟩
 
-private def gridEquiv (d N : ℕ) [NeZero N] : (Fin d → ZMod N) ≃ momentumGrid d N :=
+def gridEquiv (d N : ℕ) [NeZero N] : (Fin d → ZMod N) ≃ momentumGrid d N :=
   Equiv.ofBijective (fun k => ⟨centeredPoint k, centeredPoint_mem k⟩) <| by
     have hn : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_neZero N
     constructor
@@ -1075,7 +1075,7 @@ private def gridEquiv (d N : ℕ) [NeZero N] : (Fin d → ZMod N) ≃ momentumGr
         · exact_mod_cast (show (m i : ℝ)*2 ≤ N by linarith [hm i])
       rw [hm', hm, mul_div_cancel_left₀ _ hn.ne']
 
-private theorem cos_centered {N : ℕ} [NeZero N] (k : ZMod N) :
+theorem cos_centered {N : ℕ} [NeZero N] (k : ZMod N) :
     Real.cos (2*Real.pi*((k.valMinAbs:ℝ)/N)) = Real.cos (2*Real.pi*((k.val:ℝ)/N)) := by
   have hn : (N:ℝ) ≠ 0 := by exact_mod_cast (NeZero.ne N)
   rw [ZMod.valMinAbs_def_pos]
@@ -1328,7 +1328,7 @@ def finiteAxis (A : ℝ) (d j N : ℕ) : ℝ :=
 
 open Filter Topology
 
-private theorem axis_eq_grid (A : ℝ) (d j N : ℕ) (hj : j < N+1) :
+theorem axis_eq_grid (A : ℝ) (d j N : ℕ) (hj : j < N+1) :
     finiteAxis A d j N = gridAverage (N+1) (fun u : Fin d → ℝ =>
       periodic (root (transverseMass A u)) (N+1) j) := by
   let i : Fin (N+1) := ⟨j%(N+1), Nat.mod_lt _ (Nat.succ_pos N)⟩
