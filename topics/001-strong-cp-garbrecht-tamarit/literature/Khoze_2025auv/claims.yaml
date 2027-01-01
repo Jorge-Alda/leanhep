@@ -167,7 +167,7 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:08:18Z"
-    notes: "Fixed-index asymptotic invoked in L361-388 and L396-419. Parallels Ai:2024cnp#ASSUMP-02, Ai:2024cnp#EQ-34, Ai:2024cnp#EQ-35, and Ai:2020ptm#EQ-16; formalized in LeanHEP/Topics/StrongCP/Extensions/T001_27.lean, LeanHEP/Topics/StrongCP/Extensions/T001_98.lean, and LeanHEP/Topics/StrongCP/Extensions/T001_147.lean."
+    notes: "Fixed-index asymptotic invoked in L361-388 and L396-419. Parallels Ai:2024cnp#ASSUMP-02, Ai:2024cnp#EQ-34, Ai:2024cnp#EQ-35, and Ai:2020ptm#EQ-16; the fixed-order large-argument prefactor 1/sqrt(2 pi x) and Bessel ratio expansion are formalized in LeanHEP/Topics/StrongCP/Extensions/T001_147.lean (T001_147.scaledBessel_expansion n 0 with a n 0 = 1; T001_147.besselRatio_expansion), normalized ratio asymptotics in LeanHEP/Topics/StrongCP/Extensions/T001_27.lean (AnalyticInsertion.normalized_asymptotic), and Bessel tail and relative-error bounds in LeanHEP/Topics/StrongCP/Extensions/T001_98.lean (T001_98.printedBound_fixed_ratio with cutoff-dependent 1/sqrt(2 pi M) factor; T001_98.numerator_error_uniform)."
   - id: "Khoze:2025auv#LIMIT-03"
     kind: validity_limit
     title: Weak-coupling scope of instanton-based semiclassical methods
@@ -658,7 +658,7 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:09:03Z"
-    notes: "Directly answered in Ai:2024cnp#EQ-43, Ai:2024cnp#CLAIM-52, Ai:2024cnp#CLAIM-53, and Ai:2024cnp#CLAIM-63; large-argument Bessel prefactor 1/sqrt(2 pi x) is formalized in LeanHEP/Topics/StrongCP/Extensions/T001_98.lean and LeanHEP/Topics/StrongCP/Extensions/T001_147.lean."
+    notes: "Directly answered in Ai:2024cnp#EQ-43, Ai:2024cnp#CLAIM-52, Ai:2024cnp#CLAIM-53, and Ai:2024cnp#CLAIM-63; the fixed-order large-argument Bessel prefactor 1/sqrt(2 pi x) as x -> +infinity follows from T001_147.scaledBessel_expansion n 0 (in LeanHEP/Topics/StrongCP/Extensions/T001_147.lean, with a n 0 = 1), whereas LeanHEP/Topics/StrongCP/Extensions/T001_98.lean addresses Bessel tail and relative-error bounds (T001_98.printedBound_fixed_ratio with cutoff-dependent 1/sqrt(2 pi M) factor, and T001_98.numerator_error_uniform)."
   - id: "Khoze:2025auv#EQ-16"
     kind: equation
     title: Non-vanishing on-shell LSZ reduction of a singular-gauge BPST instanton
@@ -867,7 +867,7 @@ items:
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:09:48Z"
-    notes: "Directly answered in Ai:2024cnp#EQ-43, Ai:2024cnp#CLAIM-52, Ai:2024cnp#CLAIM-53, Ai:2024cnp#CLAIM-63, and Ai:2024cnp#CLAIM-64; the large-argument Bessel 1/sqrt(2 pi x) prefactor and sum-cutoff comparison are formalized in LeanHEP/Topics/StrongCP/Extensions/T001_74.lean, LeanHEP/Topics/StrongCP/Extensions/T001_98.lean, LeanHEP/Topics/StrongCP/Extensions/T001_102.lean, and LeanHEP/Topics/StrongCP/Extensions/T001_147.lean."
+    notes: "Directly answered in Ai:2024cnp#EQ-43, Ai:2024cnp#CLAIM-52, Ai:2024cnp#CLAIM-53, Ai:2024cnp#CLAIM-63, and Ai:2024cnp#CLAIM-64; the fixed-order large-argument Bessel 1/sqrt(2 pi x) prefactor as x -> +infinity follows from T001_147.scaledBessel_expansion n 0 (LeanHEP/Topics/StrongCP/Extensions/T001_147.lean, with a n 0 = 1), sum-cutoff comparisons are formalized in LeanHEP/Topics/StrongCP/Extensions/T001_74.lean and LeanHEP/Topics/StrongCP/Extensions/T001_102.lean, and Bessel tail and relative-error bounds in LeanHEP/Topics/StrongCP/Extensions/T001_98.lean."
   - id: "Khoze:2025auv#CLAIM-08"
     kind: claim
     title: Conclusion that the volume-first ACGT correlator loses connected-correlator meaning in DIGA
