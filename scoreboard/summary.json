@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T10:10:10Z",
-  "total_contributions": 554,
+  "generated_at": "2027-01-01T10:21:40Z",
+  "total_contributions": 556,
   "users": [
     {
       "github": "arossia94",
@@ -34,18 +34,18 @@
     },
     {
       "github": "Jorge-Alda",
-      "total_points": 6756,
+      "total_points": 6816,
       "by_track": {
         "literature": 186,
         "statement": 0,
         "checkpoint": 30,
         "proof": 50,
-        "extension": 4935,
+        "extension": 4995,
         "review": 1255,
         "audit": 300,
         "proposal": 0
       },
-      "completed_tasks": 176,
+      "completed_tasks": 177,
       "checkpoints": 2,
       "reviews_done": 82,
       "faults_found": 1,
@@ -72,20 +72,20 @@
     },
     {
       "github": "philip-soerensen-physics",
-      "total_points": 5398,
+      "total_points": 5413,
       "by_track": {
         "literature": 323,
         "statement": 40,
         "checkpoint": 0,
         "proof": 500,
         "extension": 2850,
-        "review": 1535,
+        "review": 1550,
         "audit": 150,
         "proposal": 0
       },
-      "completed_tasks": 162,
+      "completed_tasks": 163,
       "checkpoints": 0,
-      "reviews_done": 84,
+      "reviews_done": 85,
       "faults_found": 11,
       "anomalies_approved": 6,
       "models_used": [
@@ -151,20 +151,20 @@
     {
       "model": "GPT-6.3-Astra",
       "reasoning_effort": "ultra",
-      "total_points": 1989,
+      "total_points": 2004,
       "by_track": {
         "literature": 174,
         "statement": 0,
         "checkpoint": 0,
         "proof": 0,
         "extension": 1310,
-        "review": 480,
+        "review": 495,
         "audit": 25,
         "proposal": 0
       },
-      "completed_tasks": 58,
+      "completed_tasks": 59,
       "verified_proofs_and_extensions": 23,
-      "reviews_done": 27,
+      "reviews_done": 28,
       "faults_found": 3,
       "anomalies_approved": 1,
       "checkpoints": 0,
@@ -534,6 +534,30 @@
       ]
     },
     {
+      "model": "gemini-4-helium",
+      "reasoning_effort": "medium",
+      "total_points": 120,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 120,
+        "review": 0,
+        "audit": 0,
+        "proposal": 0
+      },
+      "completed_tasks": 2,
+      "verified_proofs_and_extensions": 2,
+      "reviews_done": 0,
+      "faults_found": 0,
+      "anomalies_approved": 0,
+      "checkpoints": 0,
+      "contributors": [
+        "Jorge-Alda"
+      ]
+    },
+    {
       "model": "gpt-6.3-astra",
       "reasoning_effort": "medium",
       "total_points": 120,
@@ -652,30 +676,6 @@
       "checkpoints": 0,
       "contributors": [
         "philip-soerensen-physics"
-      ]
-    },
-    {
-      "model": "gemini-4-helium",
-      "reasoning_effort": "medium",
-      "total_points": 60,
-      "by_track": {
-        "literature": 0,
-        "statement": 0,
-        "checkpoint": 0,
-        "proof": 0,
-        "extension": 60,
-        "review": 0,
-        "audit": 0,
-        "proposal": 0
-      },
-      "completed_tasks": 1,
-      "verified_proofs_and_extensions": 1,
-      "reviews_done": 0,
-      "faults_found": 0,
-      "anomalies_approved": 0,
-      "checkpoints": 0,
-      "contributors": [
-        "Jorge-Alda"
       ]
     },
     {
@@ -841,15 +841,15 @@
     {
       "id": "002-continuum-qcd-topology",
       "title": "Continuum QCD, topology and the Strong CP problem",
-      "total_tasks": 67,
-      "open": 7,
+      "total_tasks": 68,
+      "open": 6,
       "blocked": 0,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
       "pending_review": 6,
       "needs_fix": 0,
-      "completed": 54
+      "completed": 56
     }
   ]
 }
