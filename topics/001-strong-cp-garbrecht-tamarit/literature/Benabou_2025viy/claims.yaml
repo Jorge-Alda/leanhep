@@ -2455,13 +2455,16 @@ items:
       - "Benabou:2025viy#ASSUMP-17"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_229.lean
+        declaration: LeanHEP.Topics.StrongCP.T001_229.phase_action_apply
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:39:26Z"
-    notes: "Compare Ai:2024vfa#EQ-10. This passage uses positive phases, while the wave-functional convention at L674 uses a negative exponent."
+    notes: "Compare Ai:2024vfa#EQ-10. This passage uses positive phases, while the wave-functional convention at L674 uses a negative exponent.
+      In T001-229 a diagonal phase operator multiplies each coordinate of a finite superposition by its sector phase."
   - id: "Benabou:2025viy#CLAIM-28"
     kind: claim
     title: State invariance
@@ -2504,12 +2507,15 @@ items:
       - "Benabou:2025viy#ASSUMP-19"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_229.lean
+        declaration: LeanHEP.Topics.StrongCP.T001_229.expectation_eq_sum
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:39:26Z"
+    notes: T001-229 computes the expectation of a scalar diagonal observable as the sum of its sector values weighted by the squared moduli of the amplitudes.
   - id: "Benabou:2025viy#CLAIM-29"
     kind: claim
     title: Observables versus the state
@@ -2563,13 +2569,16 @@ items:
     validity_limits:
       - "Benabou:2025viy#LIMIT-08"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_229.lean
+        declaration: LeanHEP.Topics.StrongCP.T001_229.factorizes_all_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:40:37Z"
-    notes: "Compare Ai:2024cnp#ASSUMP-04 on cluster decomposition. Ai:2024cnp#EQ-10 is related to T001_48, ClusterCancellation.finiteClusterCancellable_normalized_unit_iff_exists_real_angle, a criterion for finite convolution cancellation with normalized unit-modulus weights."
+    notes: "Compare Ai:2024cnp#ASSUMP-04 on cluster decomposition. Ai:2024cnp#EQ-10 is related to T001_48, ClusterCancellation.finiteClusterCancellable_normalized_unit_iff_exists_real_angle, a criterion for finite convolution cancellation with normalized unit-modulus weights.
+      In T001-229 a normalized finite superposition factorizes for every pair of scalar diagonal observables if and only if one sector carries all the weight. This tests the algebraic equality without taking a spacelike limit."
   - id: "Benabou:2025viy#EQ-31"
     kind: equation
     title: Value from the diagonal resolution
@@ -2599,13 +2608,16 @@ items:
     validity_limits:
       - "Benabou:2025viy#LIMIT-08"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_229.lean
+        declaration: LeanHEP.Topics.StrongCP.T001_229.product_expectation_eq_sum
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:39:27Z"
     notes: If each sector also has excited states, diagonality between sectors alone gives the mean of the sector two-point functions. Their reduction to products in the limit then requires clustering within each sector.
+      T001-229 computes the weighted sum of the products of sector values for two scalar diagonal observables on finitely many sectors.
   - id: "Benabou:2025viy#CLAIM-30"
     kind: claim
     title: Conclusion about the candidate vacuum
