@@ -1,0 +1,36 @@
+{
+  "id": "20270102T102353Z_Jorge-Alda_R001-224_b467c6",
+  "task_id": "R001-224",
+  "reviewed_task_id": "T001-224",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-224] Certified T001-224 after blind Stage-1 back-translation and Stage-2 audit. Verified that ballCharge_eq, centred_excess, printed_lt_ballCharge, tendsto_ballCharge_radius, and tendsto_ballCharge_size hold for the centred positive-orientation BPST density (s = true, c = 1) with explicit positivity guards R > 0 and rho > 0, zero sorry/custom axioms, verbatim Kobakhidze:2026ymc#EQ-10 provenance, and honest claims.yaml statuses (partially_proved on EQ-10, extracted on Ai:2024cnp#CLAIM-14). Added sorry-free witness file LeanHEP/Topics/StrongCP/Audits/R001_224.lean proving concrete evaluations at (R, rho) = (1, 1), (2, 1), and (1, 2), strict unit-interval bounds 0 < ballCharge R rho < 1 for all R > 0, rho > 0, the diagonal scaling identity ballCharge rho rho = 1/2 for all rho > 0 (limit 1/2 as r -> infinity), and nonpositive-radius boundary checks (ballCharge R rho = 0 for all R <= 0 and rho, profile (-1) 1 = 1/2, ballCharge (-1) 1 != profile (-1) 1, and ballCharge 0 1 = profile 0 1 = 0^4*(0^2+1^2)/(0^2+1^2)^3 = 0).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-224.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_224.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 5,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1318,
+  "created_at": "2027-01-02T10:23:53Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "9f9a32fb941d92e3ee7df1fe5dda902a7cf34847f10363765f187fe8c95c4878",
+    "report_sha256": "b6d4b3d022f752445965a33471f74f9e5a04bd668faf6b974ad5fa8e49bc49b0",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2027-01-02T10:22:48Z"
+  }
+}

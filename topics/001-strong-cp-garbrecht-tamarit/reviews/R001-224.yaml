@@ -1,0 +1,29 @@
+review_task_id: R001-224
+reviewed_task_id: T001-224
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Given upstream rational functions on R^4 (parameterized by s : Bool, c : R, rho : R) and relying on three upstream theorems (4D unit-ball volume pi^2/2 and the radial density identity UpstreamFn_14(true, rho, x) = (6/pi^2) * rho^4 / (||x||^2 + rho^2)^4 for rho > 0, c = 1), the module proves: (1) Thm_1: for every f : R -> R (no integrability assumption; totalized Bochner integral) and R > 0, int_{B(0,R)} f(||x||) dx = 2*pi^2 * int_0^R r^3 f(r) dr; (2) Thm_2: for fixed R > 0 and rho > 0, the open-ball integral Fn_1(R, rho) with hardcoded s = true and c = 1 equals R^4 (R^2 + 3*rho^2) / (R^2 + rho^2)^3 (failing at rho = 0 where Fn_1 = 0 != 1, and at R < 0 where Fn_1 = 0 != Fn_2 > 0); (3) Thm_3 & Thm_4: for all R > 0 and rho > 0, Fn_1(R, rho) - R^4 (R^2 + rho^2) / (R^2 + rho^2)^3 = 2 R^4 rho^2 / (R^2 + rho^2)^3 > 0, hence strictly exceeds R^4 (R^2 + rho^2) / (R^2 + rho^2)^3; (4) Thm_5: for all a : R, lim_{r->+infty} a^2 / (a^2 + r^2) = 0; (5) Thm_6: for every fixed rho > 0, lim_{R->+infty} Fn_1(R, rho) = 1; and (6) Thm_7: for every fixed R > 0, lim_{rho->+infty} Fn_1(R, rho) = 0. Nothing is established for s = false, c != 1, non-centered balls (d != 0), R <= 0, or rho <= 0."
+stage1_sha256: 16299d398e3bbdd7de57a392b88a7617369df99e93d16ef0ed307c112670e081
+stage1_locked_at: "2027-01-02T10:09:35Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-02T10:09:52Z"
+edge_cases_tested: "Tested (1) concrete non-vacuous evaluations at (R, rho) = (1, 1) (ballCharge = 1/2 vs printed 1/4, excess 1/4), (2, 1) (112/125, excess 32/125), and (1, 2) (13/125, excess 8/125); (2) strict bounds 0 < ballCharge R rho < 1 for all R > 0, rho > 0; (3) diagonal identity ballCharge r r = 1/2 for all r > 0 and limit r -> infinity (1/2), contrasting with fixed rho > 0 as R -> infinity (1, tendsto_ballCharge_radius) and fixed R > 0 as rho -> infinity (0, tendsto_ballCharge_size); (4) boundary necessity of R > 0 (R <= 0 gives empty ballCharge R rho = 0 for all rho while profile (-1) 1 = 1/2 != 0, and at (R, rho) = (0, 1) both ballCharge 0 1 = 0 and the first printed branch 0^4 (0^2 + 1^2) / (0^2 + 1^2)^3 = 0 vanish, violating printed_lt_ballCharge); (5) degenerate rho = 0 (for x != 0, normSq x > 0 so potential is genuinely differentiable and curvature true 1 0 x = 0 by pure-gauge cancellation, while totalized deriv and 0/0 = 0 occur only at the measure-zero origin x = 0, giving ballCharge R 0 = 0 vs profile R 0 = 1 for R > 0) and non-integrable f in radial_integral (avoided in ballCharge_eq via Continuous proof); (6) hardcoded orientation s = true vs s = false and c = 1; (7) claims.yaml statuses and ProvenanceRecord line numbers against strongCP.tex L296-303."
+summary: "Certified T001-224 after blind Stage-1 back-translation and Stage-2 audit. Verified that ballCharge_eq, centred_excess, printed_lt_ballCharge, tendsto_ballCharge_radius, and tendsto_ballCharge_size hold for the centred positive-orientation BPST density (s = true, c = 1) with explicit positivity guards R > 0 and rho > 0, zero sorry/custom axioms, verbatim Kobakhidze:2026ymc#EQ-10 provenance, and honest claims.yaml statuses (partially_proved on EQ-10, extracted on Ai:2024cnp#CLAIM-14). Added sorry-free witness file LeanHEP/Topics/StrongCP/Audits/R001_224.lean proving concrete evaluations at (R, rho) = (1, 1), (2, 1), and (1, 2), strict unit-interval bounds 0 < ballCharge R rho < 1 for all R > 0, rho > 0, the diagonal scaling identity ballCharge rho rho = 1/2 for all rho > 0 (limit 1/2 as r -> infinity), and nonpositive-radius boundary checks (ballCharge R rho = 0 for all R <= 0 and rho, profile (-1) 1 = 1/2, ballCharge (-1) 1 != profile (-1) 1, and ballCharge 0 1 = profile 0 1 = 0^4*(0^2+1^2)/(0^2+1^2)^3 = 0)."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_224.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_224.equal_radius_size_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_224.asymmetric_radius_size_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_224.ballCharge_mem_Ioo
+  - LeanHEP.Topics.StrongCP.Audits.R001_224.diagonal_charge_and_limit
+  - LeanHEP.Topics.StrongCP.Audits.R001_224.nonpositive_radius_boundary_witness
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2027-01-02T10:23:53Z"
