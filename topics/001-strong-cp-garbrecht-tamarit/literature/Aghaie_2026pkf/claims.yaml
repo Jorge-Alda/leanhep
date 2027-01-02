@@ -2626,13 +2626,20 @@ items:
       - "Aghaie:2026pkf#ASSUMP-09"
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-07"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: defined
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.Z
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.Z_winding
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:12:47Z"
+    notes: |-
+      T001-226 uses the L832 Bessel weights in L837. Pairing j and −j gives the real cosine sum Z.
+      The cutoff is fixed throughout the large-β calculation. Removing it at fixed β is a separate limit.
   - id: "Aghaie:2026pkf#EQ-38"
     kind: equation
     title: Fourier projection
@@ -2680,14 +2687,26 @@ items:
     assumptions: []
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-07"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: defined
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.coeff_zero_eq_kernel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.coeff_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.coeff_zero_eq_div
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.coeff_zero_eq_card
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:12:48Z"
-    notes: For zeros of this phase sum compare T001_97.dirichletSum_eq_zero_iff and the exceptional cutoff condition in T001_194.cutoff_exceptional_iff.
+    notes: |-
+      For zeros of this phase sum compare T001_97.dirichletSum_eq_zero_iff and the exceptional cutoff condition in T001_194.cutoff_exceptional_iff.
+      T001-226 identifies the kernel at θ′ with the zeroth coefficient at θ−θ′.
+      At θ′=0 it equals \(\sin((\Delta+1/2)\theta)/\sin(\theta/2)\) when the denominator
+      is nonzero, and \(2\Delta+1\) at multiples of \(2\pi\).
   - id: "Aghaie:2026pkf#EQ-39"
     kind: equation
     title: Mixture over angles
@@ -2729,13 +2748,18 @@ items:
       - "Aghaie:2026pkf#ASSUMP-09"
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-07"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.Z_integral
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:12:48Z"
+    notes: |-
+      T001-226 proves the full-period integral identity for the finite sum of L832 weights.
+      It takes the dilute-gas model as input and makes no estimate of the physical approximation.
   - id: "Aghaie:2026pkf#EQ-41"
     kind: equation
     title: Gaussian before integration
@@ -2754,14 +2778,31 @@ items:
       - "Aghaie:2026pkf#ASSUMP-10"
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-07"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.coeff_zero_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.coeff_one_ne
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.coeff_one_at_root
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:12:49Z"
-    notes: The derivative is in θ′. The periodic neighborhoods of 0 and 2π together give the full Gaussian.
+    notes: |-
+      The derivative is in θ′. The periodic neighborhoods of 0 and 2π together give the full Gaussian.
+      T001-226 locates the singularities of L868 and computes the surviving coefficient
+      from the Bessel expansion. ASSUMP-10 describes the printed calculation. The proof
+      does not divide by the leading kernel at its zeros. For a working copy of
+      revised_manuscript.tex replace L863–868 by the following definitions, for
+      \(K>0\), fixed \(\Delta\in\mathbb N_0\) and fixed real \(\omega,S,\theta\). Set
+      \(a=2Ke^{-S},\ E=\omega/2-a,\ D_k=\sum_{j=-\Delta}^{\Delta}\cos(j\theta)b_k(j)\),
+      \(b_0=1,\ b_1=(1-4j^2)/8,\ b_2=(1-4j^2)(9-4j^2)/128\).
+      Take \(m=0\) if \(D_0\ne0\) and \(m=1\) otherwise. The latter angles are
+      \(\theta=2\pi j/(2\Delta+1)\) with \(j\in\mathbb Z\) and \((2\Delta+1)\nmid j\).
+      There \(D_1=-(2\Delta+1)(-1)^j\cos(\theta/2)/(4\sin^2(\theta/2))\ne0\).
   - id: "Aghaie:2026pkf#EQ-42"
     kind: equation
     title: Reported saddle prefactor
@@ -2780,14 +2821,35 @@ items:
       - "Aghaie:2026pkf#ASSUMP-10"
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-07"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.first_two_weights
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.relative_expansion
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.scaled_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.leading_pos_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:15:49Z"
-    notes: "Keeping L866 gives \\(\\frac{f(0;\\theta,\\Delta)}{2\\pi}\\sqrt{\\frac{\\pi}{K\\beta e^{-S}}}\\) at L869. The printed coefficient drops f(0)/π. Compare Ai:2024cnp#EQ-34 and Ai:2024cnp#CLAIM-53. For a single winding, T001_97.besselIC_asymp_ray at phase zero gives the leading Bessel normalization. T001_218.fixedWinding_asymptotic retains the overlap at zero under a smooth, nondegenerate dominant band and spectral gap in discrete time."
+    notes: |-
+      Keeping L866 gives \(\frac{f(0;\theta,\Delta)}{2\pi}\sqrt{\frac{\pi}{K\beta e^{-S}}}\) at L869. The printed coefficient drops f(0)/π. Compare Ai:2024cnp#EQ-34 and Ai:2024cnp#CLAIM-53. For a single winding, T001_97.besselIC_asymp_ray at phase zero gives the leading Bessel normalization. For a discrete-time comparison see
+      T001_218.fixedWinding_asymptotic. Its hypotheses include a C⁴ even normalized
+      band with a strict nondegenerate maximum in modulus, a C² overlap, a spectral
+      gap, a uniform bound on the sum of absolute weights and trace integrability.
+      T001-226 gives the corrected asymptotic as \(\beta\to+\infty\) for \(K>0\)
+      and fixed \(\Delta,\theta,S,\omega\). With the EQ-41 notation replace L869–871 by
+      \[
+       A=\frac{D_m}{\sqrt{2\pi a}\,a^m},\quad B=\frac{D_{m+1}}{aD_m},\qquad
+       Z=e^{-E\beta}A\beta^{-m-1/2}\left(1+\frac{B}{\beta}+O(\beta^{-2})\right).
+      \]
+      The sign is that of \(D_m\). Off the zeros \(B=(1/8+D_0''/(2D_0))/a\).
+      Exponentiating the linear term in L868 misses the kernel curvature and the quartic
+      term of the cosine. For \(\Delta=0\) the printed derivative vanishes but \(B=1/(8a)\).
   - id: "Aghaie:2026pkf#EQ-43"
     kind: equation
     title: Sign and size of the logarithm
@@ -2806,14 +2868,32 @@ items:
       - "Aghaie:2026pkf#ASSUMP-10"
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-07"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.log_abs_expansion
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.real_log_domain
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.real_log_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.negative_tail
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:12:50Z"
-    notes: "Both the minus sign and the factor 1/(2β) agree with the square root in L869, giving +log β/(2β). For the entire printed L869–870 expression add \\(+\\log 2/\\beta-r^2/(4u\\beta)\\) at L876. Retaining L866 replaces log 2 by \\(\\log(2\\pi/f(0))\\) for f(0) > 0. These are logarithms of the respective Gaussian expressions. The linearized exponent alone does not determine the full order β⁻² correction."
+    notes: |-
+      Both the minus sign and the factor 1/(2β) agree with the square root in L869, giving +log β/(2β). For the entire printed L869–870 expression add \(+\log 2/\beta-r^2/(4u\beta)\) at L876. Retaining L866 replaces log 2 by \(\log(2\pi/f(0))\) for f(0) > 0. These are logarithms of the respective Gaussian expressions. The linearized exponent alone does not determine the full order β⁻² correction.
+      For \(K>0\) and fixed \(\Delta,\theta,S,\omega\), take \(\beta\to+\infty\)
+      with the EQ-42 coefficients. At L873–878 write
+      \begin{align}
+       -\beta^{-1}\log|Z| &= \omega/2-2Ke^{-S}+\frac{(m+1/2)\log\beta-\log|A|+o(1)}{\beta}.
+       \label{eq:logZ/beta a la ACGT}
+      \end{align}
+      The real logarithm of Z exists for all sufficiently large β exactly when \(D_m>0\).
+      Then the same formula holds without absolute values. T001-226 proves both the
+      domain condition and the constant term after subtracting the logarithm.
   - id: "Aghaie:2026pkf#CLAIM-22"
     kind: claim
     title: Interpretation of the logarithmic correction
@@ -2832,14 +2912,29 @@ items:
       - "Aghaie:2026pkf#ASSUMP-10"
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-07"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.log_abs_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.real_log_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.cutoff_one_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.no_constant_prefactor
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:12:50Z"
-    notes: "For the displayed real expression at L876, \\(\\lim_{\\beta\\to\\infty}(\\log\\beta)/\\beta=0\\). Its limiting value and the question of a pure exponential with constant prefactor are distinct. Compare Ai:2024cnp#CLAIM-63 and Ai:2024cnp#CLAIM-64."
+    notes: |-
+      For the displayed real expression at L876, \(\lim_{\beta\to\infty}(\log\beta)/\beta=0\). Its limiting value and the question of a pure exponential with constant prefactor are distinct. Compare Ai:2024cnp#CLAIM-63 and Ai:2024cnp#CLAIM-64.
+      For L879 use “For \(K>0\) and fixed \(\Delta,\theta,S,\omega\), the correction
+      \((\log\beta)/\beta\) vanishes as \(\beta\to+\infty\). The rate is \(E\) wherever the
+      real logarithm exists eventually. No normalization \(e^{c\beta}Z\) with real c
+      has a finite nonzero limit.” At \(K>0,\Delta=1,\theta=\pi\), \(D_0=-1\) and Z is
+      eventually negative. T001-226 treats fixed angles and does not interchange
+      differentiation with this limit or draw a conclusion about susceptibility.
   - id: "Aghaie:2026pkf#CLAIM-23"
     kind: claim
     title: Comparison with the band energy
@@ -2910,14 +3005,24 @@ items:
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-07"
       - "Aghaie:2026pkf#LIMIT-08"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.log_abs_limit
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.no_constant_prefactor
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:12:51Z"
-    notes: "This records the assertion separately from L879. For the formula in L876 a working-copy clarification at L885 is \\( -\\beta^{-1}\\log Z\\to\\omega/2-2Ke^{-S}\\) where the real saddle approximation applies, with a nonconstant prefactor in Z."
+    notes: |-
+      This records the assertion separately from L879. For the formula in L876 a working-copy clarification at L885 is \( -\beta^{-1}\log Z\to\omega/2-2Ke^{-S}\) where the real saddle approximation applies, with a nonconstant prefactor in Z.
+      T001-226 corrects the limit assertion only. For L885 use “For \(K>0\) and
+      fixed \(\Delta,\theta,S,\omega\), as \(\beta\to+\infty\) we have
+      \(-\beta^{-1}\log|Z|\to\omega/2-2Ke^{-S}\) even at the zeros of the Dirichlet
+      kernel, where the logarithmic coefficient increases from \(1/2\) to \(3/2\).”
+      The calculation needs no spectral interpretation or continuum QCD hypothesis.
   - id: "Aghaie:2026pkf#CLAIM-26"
     kind: claim
     title: Noncommuting limits
