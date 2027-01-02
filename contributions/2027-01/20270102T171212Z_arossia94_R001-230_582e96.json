@@ -1,0 +1,36 @@
+{
+  "id": "20270102T171212Z_arossia94_R001-230_582e96",
+  "task_id": "R001-230",
+  "reviewed_task_id": "T001-230",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-230] Certified T001-230 within the lowest-band pendulum model. Fourier projection gives the modified-Bessel coefficient for every integer winding. At E*=3, Δ=1 and θ=π, the cutoff traces converge to Z at fixed β. As β→+∞, −log(Z)/β tends to 5 and, at every fixed cutoff N, −log(|Z_N|)/β tends to 1. Spectral matching is conditional. At inertia 1 a single unit gap with weight 1/4 yields a susceptibility of 1/(8π²), half the contact term.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-230.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_230.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 3,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1336,
+  "created_at": "2027-01-02T17:12:12Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "84b7ba52e408ac28fe5cfd6a36a0abda3fb70d72d13ebb25ef5d2667cb4fd744",
+    "report_sha256": "17072763a2b51fb0a21034984ab9ed8191760ef49c281096dcd9fdd9191e81d4",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-02T17:11:51Z"
+  }
+}

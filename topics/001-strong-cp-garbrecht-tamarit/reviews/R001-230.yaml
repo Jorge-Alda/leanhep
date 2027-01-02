@@ -1,0 +1,27 @@
+review_task_id: R001-230
+reviewed_task_id: T001-230
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Write E(θ)=E*−2Δcosθ and Z=exp(−βE). For unrestricted real parameters Z is positive. For β≠0 the scaled log and its angular curvature recover E and 2Δcosθ exactly, hence also as β→+∞. Curvature vanishes when Δcosθ=0 and is positive when the factors have the same strict sign. The normalized negative-phase Fourier coefficient is c_k=exp(−βE*) I_|k|(2Δβ). The sine integral vanishes, the m!(|k|+m)! series sums to c_k, and the positive-phase series reconstructs Z. Doubling the series base gives I_n(4x), which agrees with I_n(x) or I_n(2x) only at zero. Replacing m! by |k|! gives exp(u²) for k=0, equality with I_k(2u) iff u=0 for |k|≤1, and a strict discrepancy at k=2,u=1. The symmetric cosine truncation equals the finite kernel convolution and converges to Z for each fixed β. For Δ=K exp(−S), K>0, the full large-β rate is E(θ), while at any fixed cutoff the rate using log of the absolute value is E(0). They differ iff cosθ≠1. No joint limit is established. The cutoff-zero leading coefficient ratio is π. On ℓ²(ℤ) the integer shifts compose by addition and translate the orthonormal coordinate vectors. Each finite unnormalised phase sum has an explicit two-endpoint shift residual of norm √2 with the opposite phase; the phases agree iff sinθ=0. The bounded nearest-neighbour operator has the stated boundary residual on the negative-phase sum. The exponential shift power series yields c_k as its evolution matrix element against e₀ and the symmetric partial sum on a finite positive-phase input. For N>0 the Nth powers of the time-T/N and time-TN exponentials give times T and TN². T=0 or N=1 characterizes equality of the scalar times only. For I>0 the affine matching equation determines M=I(1−8π²IΔ)/2. With M=Σ′w_k/g_k, nonnegative weights and positive gaps give the contact upper bound. Summability is needed to characterize equality by all weights vanishing; a divergent tsum can be zero. Under summability, matching to 2Δ, and a strict deficit below the contact term, the weighted sum is positive, 8π²IΔ<1, and some weight is positive. Neither matching nor strict suppression is derived for a particular spectrum."
+stage1_sha256: ba62ae76664bed0226a109403ec095197e629607e59ed413baedbaad00ab7716
+stage1_locked_at: "2027-01-02T17:04:59Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-02T17:05:00Z"
+edge_cases_tested: The Lean witnesses cover every fixed natural cutoff at θ=π, including zero, a strictly positive one-level spectral weight with a strict deficit, and constant unit weights and gaps on ℕ. In the last example the series diverges. Lean assigns it a tsum of zero, so the susceptibility equals the contact term. The equality criterion requires summability. The CLI grid at Bessel argument 400 gave a negative scaled truncated sum at θ=π and cutoff 1. The source comparison checked the winding factorial and the time step printed in the pinned equations.
+summary: "Certified T001-230 within the lowest-band pendulum model. Fourier projection gives the modified-Bessel coefficient for every integer winding. At E*=3, Δ=1 and θ=π, the cutoff traces converge to Z at fixed β. As β→+∞, −log(Z)/β tends to 5 and, at every fixed cutoff N, −log(|Z_N|)/β tends to 1. Spectral matching is conditional. At inertia 1 a single unit gap with weight 1/4 yields a susceptibility of 1/(8π²), half the contact term."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_230.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_230.rates_at_pi
+  - LeanHEP.Topics.StrongCP.Audits.R001_230.one_level_matching
+  - LeanHEP.Topics.StrongCP.Audits.R001_230.divergent_unit_weights
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2027-01-02T17:12:12Z"
