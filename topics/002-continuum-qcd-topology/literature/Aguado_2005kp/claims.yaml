@@ -934,14 +934,19 @@ items:
     validity_limits:
       - "Aguado:2005kp#LIMIT-01"
       - "Aguado:2005kp#LIMIT-03"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
+        declaration: LeanHEP.Topics.ContinuumQCD.Extensions.T002_32.chiT_decomp_and_bounds
+      - file: LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
+        declaration: LeanHEP.Topics.ContinuumQCD.Extensions.T002_32.unscaled_contact_bound_a8
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2026-12-31T09:57:45Z"
-    notes: "Audit note (blind math check): Algebraically valid for a > 0 given chi_t^a = -sum_x a^4 F_a(x) >= 0, F_a(x) >= 0 for x != 0, and <q(0)^2> < infty. Replaces 2D weights a^{-2} and a^2 with a^{-4} and a^4. For nonlocal overlap-Dirac densities where RP is only evidenced at lattice distance > 2 (L355-L356), negative F_a(x) at short lattice separations 0 < |x|/a <= 2 would contribute positively alongside the coincident-point term."
+    notes: "Audit note (blind math check): Algebraically valid for a > 0 given chi_t^a = -sum_x a^4 F_a(x) >= 0, F_a(x) >= 0 for x != 0, and <q(0)^2> < infty. Replaces 2D weights a^{-2} and a^2 with a^{-4} and a^4. For nonlocal overlap-Dirac densities where RP is only evidenced at lattice distance > 2 (L355-L356), negative F_a(x) at short lattice separations 0 < |x|/a <= 2 would contribute positively alongside the coincident-point term.
+      T002-32 formalizes (under LatticeCorrelator4D: a > 0, q2 >= 0, F(z) >= 0 for z != 0, summability of sum_{z != 0} a^4 F(z), and chi_t >= 0) the exact 4D decomposition, two-sided bounds, exact a^8 unscaled contact bound, a = 1/2 counterexample to separatedSum <= q2, and exact positivity characterization 0 < q2 <-> 0 < chi_t or exists z != 0 with 0 < F(z) (leaving near-cancellation separate)."
   - id: "Aguado:2005kp#EQ-13"
     kind: equation
     title: 4D annulus integral bound by contact variance
@@ -963,14 +968,19 @@ items:
       - "Aguado:2005kp#LIMIT-01"
       - "Aguado:2005kp#LIMIT-03"
       - "Aguado:2005kp#LIMIT-05"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
+        declaration: LeanHEP.Topics.ContinuumQCD.Extensions.T002_32.annulus4_bound_factor_two
+      - file: LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
+        declaration: LeanHEP.Topics.ContinuumQCD.Extensions.T002_32.annulus4_bound_with_perturbative_contact
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2026-12-31T09:57:45Z"
-    notes: "Audit note (blind math check): Replaces 2D factor a^{-2} and d^2x by a^{-4} and d^4x. Sufficient hypotheses (with nontrivial annulus ad < l_0) are a > 0, d >= 1 in 4D (so |A cap C_0| = 0 for C_0 = [-a/2,a/2)^4, whose half-diagonal is a), F_0 > 0 in L^1(A), continuum-pointwise uniformity |F_a(y)/F_0(y) - 1| <= 1/2 a.e. on A for the cell extension, F_a(x) >= 0 for all x in a Z^4 \\ {0} (not merely covering sites; negative values at non-covering sites such as 0 < |x/a| <= 2 can break sum_{covering} a^4 F_a(x) <= sum_{x!=0} a^4 F_a(x)), <q(0)^2> < infty, summability of sum_{x!=0} a^4 F_a(x), and chi_t^a >= 0. Combining with ASSUMP-11 (for max(beta_0, 0) < beta < beta_crt) yields <= 2c/(beta^2 a^4)."
+    notes: "Audit note (blind math check): Replaces 2D factor a^{-2} and d^2x by a^{-4} and d^4x. Sufficient hypotheses (with nontrivial annulus ad < l_0) are a > 0, d >= 1 in 4D (so |A cap C_0| = 0 for C_0 = [-a/2,a/2)^4, whose half-diagonal is a), F_0 > 0 in L^1(A), continuum-pointwise uniformity |F_a(y)/F_0(y) - 1| <= 1/2 a.e. on A for the cell extension, F_a(x) >= 0 for all x in a Z^4 \\ {0} (not merely covering sites; negative values at non-covering sites such as 0 < |x/a| <= 2 can break sum_{covering} a^4 F_a(x) <= sum_{x!=0} a^4 F_a(x)), <q(0)^2> < infty, summability of sum_{x!=0} a^4 F_a(x), and chi_t^a >= 0. Combining with ASSUMP-11 (for max(beta_0, 0) < beta < beta_crt) yields <= 2c/(beta^2 a^4).
+      T002-32 formalizes (for a > 0) the 4D hypercube tiling, sharp origin-corner norm a, measure-zero overlap at 0 < a <= eps (strict disjointness at 0 < a < eps), the clipped-cell annulus bounds (1/2) int_A F_0 <= separatedSum, int_A F_0 <= 2 a^{-4} q2, and a^4 int_A F_0 <= 2 q2 (under LatticeCorrelator4D, 0 < a <= eps, F_0 integrable on A, and a.e. |cellExt4 a F - F_0| <= (1/2) F_0), plus the ASSUMP-11 bounds int_A F_0 <= 2 c_pt / (beta^2 a^4) and a^4 int_A F_0 <= 2 c_pt / beta^2 (under 0 < beta and q2 <= c_pt / beta^2)."
   - id: "Aguado:2005kp#EQ-14"
     kind: equation
     title: "4D short-distance profile of minus the separated correlator"
@@ -1154,14 +1164,21 @@ items:
       - "Aguado:2005kp#LIMIT-01"
       - "Aguado:2005kp#LIMIT-03"
       - "Aguado:2005kp#LIMIT-05"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
+        declaration: LeanHEP.Topics.ContinuumQCD.Extensions.T002_32.scenarioA_powerlaw_contradiction
+      - file: LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
+        declaration: LeanHEP.Topics.ContinuumQCD.Extensions.T002_32.scenarioA_log2_necessary
+      - file: LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
+        declaration: LeanHEP.Topics.ContinuumQCD.Extensions.T002_32.scenarioB_powerlaw_iff
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2026-12-31T09:58:07Z"
-    notes: "Mirrors CLAIM-03 in 4D: under EQ-13 (including F_a(x) >= 0 for all x in a Z^4 \\ {0}, a > 0, and a-independent d >= 1, l_0 > 0) and ASSUMP-11, a(beta) -> 0^+ with beta -> infty forces 0 <= a^4 int_A F_0 d^4x <= 2c/beta^2 -> 0, ruling out F_0(x) >= c_0 |x|^{-8} (c_0 > 0) on any punctured neighborhood 0 < |x| <= r_0 since for r_1 = min(r_0, l_0) > 0 and 0 < a < r_1/d, a^4 int_{ad<=|x|<=l_0} F_0 d^4x >= (pi^2*c_0/2)*(d^{-4} - a^4*r_1^{-4}) -> pi^2*c_0/(2 d^4) > 0; see EQ-14 notes for the constant-dependent borderline condition when p = 2."
+    notes: "Mirrors CLAIM-03 in 4D: under EQ-13 (including F_a(x) >= 0 for all x in a Z^4 \\ {0}, a > 0, and a-independent d >= 1, l_0 > 0) and ASSUMP-11, a(beta) -> 0^+ with beta -> infty forces 0 <= a^4 int_A F_0 d^4x <= 2c/beta^2 -> 0, ruling out F_0(x) >= c_0 |x|^{-8} (c_0 > 0) on any punctured neighborhood 0 < |x| <= r_0 since for r_1 = min(r_0, l_0) > 0 and 0 < a < r_1/d, a^4 int_{ad<=|x|<=l_0} F_0 d^4x >= (pi^2*c_0/2)*(d^{-4} - a^4*r_1^{-4}) -> pi^2*c_0/(2 d^4) > 0; see EQ-14 notes for the constant-dependent borderline condition when p = 2.
+      T002-32 formalizes the lattice-to-radial bridge (for L i : LatticeCorrelator4D, d >= 1, 0 < beta i, (L i).q2 <= c_pt / (beta i)^2, IntegrableOn F_0 on A = annulus4 ((L i).a * d) Lambda, a.e. |cellExt4 (L i).a (L i).F - F_0| <= (1/2) F_0 on A, and I i <= int_A F_0) plus both scenarios via T002-27's 4D radial annulus integrals along a -> 0^+ with fixed d, Lambda > 0 (and l.NeBot for necessity/contradiction/biconditional): Scenario A eventual power-law bound contradiction (beta -> +infty, c_0 > 0, real c_pt, mu), gamma = 2 necessary (<=) and strict-sufficient (<) prefactor thresholds (real c, c_pt) and gamma = 1 violation 2 c_pt / beta^2 < a^4 I_4 (c > 0, real c_pt) under beta / |log a| -> K > 0 with mu > 0 and mu * Lambda < 1, and the exact Scenario B power-law biconditional (gamma = 0, c_0 > 0, 0 < beta_c, real c_pt, mu) for beta -> beta_c^-."
   - id: "Aguado:2005kp#CLAIM-07"
     kind: claim
     title: "Contact terms and the scope of the proposed 2D and 4D alternatives"

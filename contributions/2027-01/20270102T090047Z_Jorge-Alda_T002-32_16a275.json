@@ -1,0 +1,34 @@
+{
+  "id": "20270102T090047Z_Jorge-Alda_T002-32_16a275",
+  "task_id": "T002-32",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Under a > 0, q2 >= 0, F_a(z) >= 0 (z != 0), summability of sum_{z != 0} a^4 F_a(z), and chi_t >= 0, formalized the 4D lattice topological susceptibility decomposition chi_t = a^(-4) q2 - sum_{z != 0} a^4 F_a(z) and exact a^8 unscaled contact bound (Aguado:2005kp#EQ-12, with an a = 1/2 counterexample to separatedSum <= q2 and the exact positivity biconditional 0 < q2 <-> 0 < chi_t or exists z != 0 with 0 < F_a(z)); proved for a > 0 the 4D hypercube tiling with sharp origin-corner norm a and measure-zero overlap at 0 < a <= eps (strict disjointness at 0 < a < eps); established the conditional factor-of-2 clipped-cell 4D annulus bound (for 0 < a <= eps, F_0 integrable on the annulus, and a.e. |cellExt4 a F - F_0| <= F_0 / 2) and ASSUMP-11 perturbative bound (for 0 < beta and q2 <= c_pt / beta^2; Aguado:2005kp#EQ-13); and combined with T002-27's 4D radial annulus integrals (via a d >= 1 lattice-to-radial bridge) along a -> 0^+ with fixed d, Lambda > 0 (and l.NeBot for necessity/contradiction/biconditional) to prove both scenarios of Aguado:2005kp#CLAIM-06: Scenario A eventual power-law bound contradiction for beta -> +infty (c_0 > 0), double-log necessary/strict-sufficient prefactor thresholds (real c) and single-log violation 2 c_pt / beta^2 < a^4 I_4 (c > 0) under beta / |log a| -> K > 0 with mu > 0 and mu * Lambda < 1, and the exact Scenario B power-law biconditional for beta -> beta_c^- (c_0 > 0, beta_c > 0), keeping lattice positivity, uniformity, contact-bound, and radial-comparison hypotheses explicit while leaving nonperturbative 4D Yang-Mills renormalization and continuum existence of F_0 or chi_t separate.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 31,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1312,
+  "created_at": "2027-01-02T09:00:47Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "886aef1651bbce0e4dbdc59b660c2c23c35bea5ae26335ab43bcb4c778f7ca88",
+    "report_sha256": "fbd3cfe9240608a2a9d51972449ef6973a233f5985513cdd45956f9e043cc0f3",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-02T08:58:06Z"
+  }
+}
