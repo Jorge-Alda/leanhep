@@ -1,0 +1,593 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\chit}{\chi_t}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Id}{\mathbb{I}}
+\newcommand{\GN}{\mathcal{G}_n}
+\newcommand{\Conf}{\mathcal{C}}
+
+\title{\textbf{Preliminary Physics Report: Finite-Volume Wilson Regulators, Continuum Scaling, and Topological Response in Massive Six-Flavour QCD}}
+\author{LeanHEP Collaboration --- Topic 002 (\texttt{002-continuum-qcd-topology})}
+\date{January 2, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained preliminary physics report synthesizing our ongoing investigation of how a topological vacuum angle $\theta$ can enter local observables and vacuum energies in massive four-dimensional six-flavour Quantum Chromodynamics (QCD), and how those conclusions depend on the continuum and thermodynamic limits. Starting from an explicit finite-volume $SU(3)$ Wilson lattice regulator with six massive quark flavours and antiperiodic fermion seams (carrying no built-in $\theta$ parameter) coupled to a continuum Euclidean/Wightman target framework~\cite{OpenAIQCD2026}, we have completed 31 focused investigations (30 independently certified, plus one submitted calculation of the continuum gluonic pseudoscalar density currently awaiting independent review) alongside an independent audit of Aguado and Seiler's analysis of the ``clash of positivities''~\cite{Aguado:2005kp}.
+
+Our preliminary findings fall into four physical pillars. First, at the finite-volume Wilson regulator, the sign and positivity of the six-flavour gauge weight depend sharply on the bare-mass spectrum: three degenerate pairs guarantee a nonnegative gauge weight everywhere for arbitrary real masses, and six nonnegative (possibly distinct) masses guarantee $Z_R > 0$ with sharp uniform strict determinant positivity for $m > 0$ (and $m < -8$). By contrast, pairwise distinct bare masses intersecting $(-8,0)$ induce a genuine finite-volume sign problem on \emph{every} lattice size $n \ge 1$ (compatible with $Z_R > 0$), while all signed hypercubic symmetries and seam shifts leave the gauge weight invariant and force vanishing first moments for parity-odd charges. Second, because $SU(3)$ is path-connected, every globally continuous integer-valued lattice charge on the full configuration space is constant with identically zero $\theta$-response; nontrivial integer charges with positive curvature $p(1-p)/V > 0$ require excising a closed subset (an admissibility cut) or discontinuous bounded measurable charges. Smooth fermionic axial mass-phase charges $Q_{\mathrm{ax}} = m\RePart\Tr(D_W^{-1}\gamma_5)$ are globally continuous, non-constant, and mirror-odd precisely for $m \notin [-8,0]$ (diverging on $[-8,0)$), while the exact single-flavour local axial Ward identity has unit Berezin Jacobian and isolates the explicit Wilson breaking operator as the sole finite-lattice anomaly source. Third, toward infinite volume and the continuum, worst-case Lipschitz zero-free radii shrink as $\Theta(1/n)$ or $\Theta(1/\sqrt{n})$ even when true Lee--Yang zeros remain fixed (as proved for independent and locally correlated 1D chains); uniform real-axis convergence of vacuum-energy densities alone fails to control curvatures, whereas joint complex-disc zero-freeness and uniform exponential bounds $|g_k(z)| \le e^{C V_k}$ force curvature convergence via Borel--Carath\'eodory and Vitali's theorem; and convergence along one joint scaling path places no constraint on the two iterated limits. Fourth, Euclidean reflection positivity forces separated two-point functions of nonzero time-odd fields (including the continuum $F\tilde F$ candidate) to be nonpositive and strictly negative somewhere, ruling out positive Borel measures and placing the contact ambiguity in the $\binom{k+4}{4}$-dimensional space of $\delta_0$-derivative distributions (where susceptibility pairing shifts solely by $c_0$, unconstrained by $O(4)$). Auditing Aguado and Seiler~\cite{Aguado:2005kp} repairs cancelling $a^2$ omissions, establishes the 2D clipped-cell bound and exact 2D/4D annulus asymptotics, and sharpens the link between asymptotic freedom and short-distance softening. Finally, ensemble vacuum averaging preserves proper-rotation rules componentwise but can conceal spontaneous parity breaking in pure vacua, while off-diagonal continuum PCAC leaves the singlet axial anomaly open.
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+%======================================================================
+\section{Overview, Physical Framework, and Scope}
+\label{sec:overview}
+%======================================================================
+
+A central open question in nonperturbative quantum field theory is how topological charge, axial anomalies, and the vacuum angle $\theta$ operate once four-dimensional massive QCD is constructed rigorously from a finite-volume lattice regulator to the infinite-volume continuum limit. In particular, debates over the Strong $CP$ problem—such as whether the continuum and thermodynamic limits commute with topological sector summation, whether local observables retain $\theta$-dependence, and how the continuum topological susceptibility $\chit$ reconciles Euclidean reflection positivity with measure positivity—turn on delicate analytic, topological, and distributional properties that are easily obscured in formal path-integral manipulations.
+
+Rather than assuming a continuum topological charge or a $\theta$-dependent measure from the outset, this programme starts from an explicit, well-defined baseline: a finite-volume four-dimensional $SU(3)$ Wilson lattice regulator for six massive quark flavours coupled to an axiomatic continuum Euclidean/Wightman target statement~\cite{OpenAIQCD2026}. Crucially, this baseline regulator has \emph{no} built-in $\theta$ parameter. Introducing a candidate lattice charge $Q$, testing its regularity and symmetry properties, tilting the finite-volume measure by $e^{i\theta Q}$, controlling the resulting zero-free domain and vacuum-energy curvature, relating separated Euclidean correlators to contact terms, and tracking what survives the continuum and infinite-volume limits are treated as separate, explicit physical problems.
+
+\subsection{The Finite-Volume Massive Wilson Regulator}
+\label{subsec:baseline}
+
+Fix a four-dimensional periodic hypercubic lattice $\Lambda_n = (\Z/n\Z)^4$ of side $n \ge 1$ (scaling trajectories use even $n \ge 4$ to accommodate site-based reflection positivity). A gauge configuration $U \in \GN := SU(3)^{4n^4}$ assigns a link variable $U_{x,\mu} \in SU(3)$ to every oriented nearest-neighbour edge $(x, \mu)$ ($\mu \in \{0,1,2,3\}$, with axis $3$ denoting Euclidean time). The gauge prior $\mathrm{d}\mu_0[U]$ is the normalized product Haar probability measure on the compact space $\GN$.
+
+The pure-gauge Wilson action $S_{\mathrm{W}}[U] = \sum_p \mathcal{E}(U_p) \ge 0$ sums the standard nonnegative plaquette energy over oriented positive-axis plaquettes $p$, giving a strictly positive, continuous, gauge- and hypercubic-invariant Boltzmann weight
+\begin{equation}
+  w_{\mathrm{W}}(\beta; U) = \exp\bigl(-\beta S_{\mathrm{W}}[U]\bigr) > 0, \qquad \beta \in \R.
+\end{equation}
+For $F$ quark flavours (with $F = 6$ in the physical target) carrying diagonal real bare masses $m_1, \dots, m_F \in \R$ and a chosen antiperiodic fermion seam location $t \in \Lambda_n$, define the antiperiodic seam sign $\eta_t(x,\mu) = -1$ if $x_\mu + 1 \equiv t_\mu \pmod n$ and $+1$ otherwise, and the twisted covariant forward shift operator $(T_\mu \psi)(x) = \eta_t(x,\mu)\,U_{x,\mu}\psi(x+\hat\mu)$. Using Euclidean spin projectors $P_\mu^\pm = \frac{1}{2}(\Id \pm \gamma_\mu)$ ($\gamma_\mu^\dagger = \gamma_\mu$, $\{\gamma_\mu,\gamma_\nu\} = 2\delta_{\mu\nu}\Id$, $\gamma_5^\dagger = \gamma_5$, $\gamma_5^2 = \Id$), the single-flavour Wilson Dirac operator in lattice counting units is
+\begin{equation}
+  D_W(t, U; m) = m\,\Id + \sum_{\mu=0}^3 \bigl(\Id - H_\mu(t, U)\bigr),
+  \qquad
+  H_\mu(t, U) = P_\mu^- T_\mu + P_\mu^+ T_\mu^\dagger.
+  \label{eq:wilson-dirac}
+\end{equation}
+Equivalently, $D_W = m\,\Id + D_{\mathrm{Dirac}} + W$ separates the bare mass term, the naive antihermitian hopping term $D_{\mathrm{Dirac}} = \frac{1}{2}\sum_\mu \gamma_\mu(T_\mu - T_\mu^\dagger)$, and the Hermitian Wilson term $W = \sum_\mu \bigl(\Id - \frac{1}{2}(T_\mu + T_\mu^\dagger)\bigr)$. Note that the seam location $t$ is a boundary-condition coordinate for antiperiodic fermions, \emph{not} a vacuum angle.
+
+Integrating out the Grassmann quark fields yields the real gauge marginal density and real partition function
+\begin{equation}
+  \rho_R(U) = w_{\mathrm{W}}(\beta; U)\prod_{f=1}^F \RePart\det D_W(t, U; m_f),
+  \qquad
+  Z_R = \int_{\GN} \rho_R(U)\,\mathrm{d}\mu_0[U] \in \R,
+  \label{eq:gauge-rate}
+\end{equation}
+where $\gamma_5$-Hermiticity $D_W^\dagger = \gamma_5 D_W \gamma_5$ ensures $\det D_W(t,U;m) \in \R$ for every $m \in \R$ and $U \in \GN$. For any continuous Grassmann-valued insertion $\mathcal{O}$ on $\GN$, the unnormalized expectation $\langle \mathcal{O} \rangle_{R,\mathrm{raw}}$ integrates the Berezin product $w_{\mathrm{W}}(\beta; U)\,\exp(\text{action})\,\mathcal{O}$ over fermions and links, and whenever $Z_R \neq 0$ the normalized expectation is $\langle \mathcal{O} \rangle_R = Z_R^{-1} \langle \mathcal{O} \rangle_{R,\mathrm{raw}}$.
+
+\subsection{Continuum Target Structure and Epistemic Standard}
+\label{subsec:target-standard}
+
+The continuum massive QCD target statement~\cite{OpenAIQCD2026} posits that for every target tolerance $\varepsilon > 0$ and all sufficiently large reference couplings $\beta$, there exists a renormalization-group scaling trajectory indexed by $i \in \N$—with strictly increasing ultraviolet scales $N_i \to \infty$, growing even infrared lattice sizes $R_i \ge 4$ ($R_i \to \infty$), shrinking physical spacing $a_i \downarrow 0$, six pairwise distinct bare masses, and normalized positive-partition-function runs—whose separated $n$-point Schwinger functions converge uniformly on compact subsets of the separated configuration space $\Conf_n = \{(x_1,\dots,x_n) \in (\R^4)^n : x_j \neq x_k \text{ for } j \neq k\}$ to a smooth, translation-, rotation-, and reflection-positive continuum Euclidean kernel $S_n$. The target further supplies off-diagonal (flavour non-singlet) PCAC Ward identities and an integral decomposition of the ensemble kernel $S_n$ over a compact probability space of pure vacuum components.
+
+Throughout this report we maintain a strict epistemic boundary:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item Every finite-lattice identity, sign threshold, topological obstruction, complex-analytic theorem, distributional classification, and countermodel reported below is a verified mathematical consequence of its explicitly stated hypotheses.
+  \item All continuum statements are formulated \emph{conditionally} on the stated Euclidean, scaling, PCAC, or vacuum-decomposition axioms; this programme neither assumes nor asserts a proof of continuum QCD existence or a resolution of the Strong $CP$ problem.
+  \item Thirty of the 31 completed investigations summarized here have passed independent adversarial review; the single completed result currently awaiting independent review—the sign and nonvanishing check for the continuum horizon-eight gluonic pseudoscalar density in Section~\ref{subsec:rp-gluon}—is explicitly flagged as pending review. Two follow-up investigations (the 4D lattice clipped-cell annulus bound and a non-factorizing $2\times 2$ transfer-matrix model) are open and marked accordingly in Section~\ref{sec:synthesis}.
+\end{enumerate}
+
+%======================================================================
+\section{Finite-Volume Wilson Regulator: Normalization, Sign Structure, and Symmetries}
+\label{sec:regulator}
+%======================================================================
+
+Before introducing a $\theta$ angle, one must establish when the baseline six-flavour Wilson measure is well-normalized, when its gauge weight $\rho_R(U)$ is nonnegative (so that probabilistic bounds and susceptibility positivity apply at $\theta = 0$), and which exact lattice symmetries survive for arbitrary real bare masses.
+
+\subsection{Normalization Dichotomy and Scaling-Path Positivity}
+\label{subsec:normalization}
+
+Because $\det D_W(t,U;m)$ is real but not automatically positive, the partition function $Z_R \in \R$ can in principle be positive, negative, or zero. An exact algebraic dichotomy governs unit normalization:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item $\langle 1 \rangle_R = 1$ holds \emph{if and only if} $Z_R \neq 0$ (equivalently $\RePart Z_R \neq 0$, covering both $Z_R > 0$ and $Z_R < 0$).
+  \item Whenever $Z_R = 0$, normalization fails completely; under any totalized convention setting $0^{-1} = 0$, the entire functional collapses identically to $\langle \mathcal{O} \rangle_R = 0$ for every insertion $\mathcal{O}$.
+\end{itemize}
+For zero flavours ($F = 0$), $\rho_R(U) = w_{\mathrm{W}}(\beta; U) > 0$ guarantees $Z_R > 0$ unconditionally at every coupling $\beta \in \R$. For massive six-flavour scaling trajectories, identifying the terminal renormalization-group run density with the finite Wilson regulator density transfers the run's strict positivity condition directly to the finite regulator: at every step $i$ along an actual scaling path, $Z_{R_i} > 0$ (with $\ImPart Z_{R_i} = 0$) and $\langle 1 \rangle_{R_i} = 1$. Crucially, however, this positivity enters from the scaling trajectory's own normalization axioms rather than from the bare-mass pattern alone.
+
+\subsection{Determinant Sign Domains: Flavour Pairing, Sharp Mass Thresholds, and the Indefinite Sign Problem}
+\label{subsec:determinant-signs}
+
+What sign information follows solely from the bare-mass vector $(m_1, \dots, m_6) \in \R^6$ at fixed finite lattice side $n \ge 1$, seam $t \in \Lambda_n$, and coupling $\beta \in \R$? Our analysis yields a complete classification across all lattice sizes $n \ge 1$:
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Three degenerate flavour pairs ($m_{2j-1} = m_{2j}$, $j = 1,2,3$):}
+  Because each single-flavour determinant is real, pairing the six flavours into three equal-mass doublets turns the fermion product into a square:
+  \begin{equation}
+    \prod_{f=1}^6 \det D_W(t, U; m_f) = \left(\prod_{j=1}^3 \det D_W(t, U; m_{2j-1})\right)^{\!2} \ge 0.
+  \end{equation}
+  Hence $\rho_R(U) \ge 0$ at every configuration $U \in \GN$ and $Z_R \ge 0$ for \emph{arbitrary} real paired masses—including negative bare masses (e.g.\ $(-1,-1,-2,-2,-3,-3)$) outside the single-flavour positivity domain—with $\rho_R(U) = 0$ if and only if at least one paired determinant vanishes.
+
+  \item \textbf{Sharp single-flavour mass threshold on all lattice sizes $n \ge 1$:}
+  Because each hopping operator $H_\mu$ in Eq.~\eqref{eq:wilson-dirac} is unitary, the eigenvalues of $\sum_{\mu=0}^3 (\Id - H_\mu)$ have real parts in $[0, 8]$, confining all real eigenvalues of $D_W(t,U;m)$ away from zero whenever $m \notin [-8,0]$. Specifically:
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+    \item For every $m > 0$ or $m < -8$, $\det D_W(t, U; m) > 0$ strictly at every link configuration $U \in \GN$; at the endpoints $m = 0$ and $m = -8$, $\det D_W(t, U; m) \ge 0$ everywhere. Thus a negative single-flavour determinant can occur \emph{only} inside the open spectral strip $m \in (-8, 0)$.
+    \item At $m = 0$, the exact kernel is characterized by $D_W(t,U;0)\psi = 0 \iff T_\mu \psi = \psi$ for all $\mu \in \{0,1,2,3\}$. On the flat identity configuration $U = \Id$, the antiperiodic seam enforces $T_0^n = -\Id$, excluding constant zero modes and yielding $\det D_W(t, \Id; 0) > 0$ for every $n \ge 1$. Conversely, constructing the explicit seam-twisted flat configuration $U_{\mathrm{zm}}(t)$ that places $\operatorname{diag}(-1,-1,1) \in SU(3)$ on every seam link ($x_\mu + 1 \equiv t_\mu$) and $\Id$ elsewhere cancels the antiperiodic sign in the first two colour components, producing an exact constant zero mode and $\det D_W(t, U_{\mathrm{zm}}(t); 0) = 0$ for every $n \ge 1$ and $t \in \Lambda_n$.
+    \item Consequently, the uniform positivity thresholds are sharp on every lattice size $n \ge 1$ and seam $t$:
+    \begin{align}
+      \bigl(\forall m > a,\; \forall U \in \GN,\; \det D_W(t, U; m) > 0\bigr) &\iff a \ge 0, \\
+      \bigl(\forall m \ge a,\; \forall U \in \GN,\; \det D_W(t, U; m) > 0\bigr) &\iff a > 0.
+    \end{align}
+  \end{itemize}
+
+  \item \textbf{Six nonnegative (or outside $(-8,0)$) pairwise distinct bare masses:}
+  For six bare masses satisfying $m_f \ge 0$ for all $f$ (allowing pairwise distinct masses), $\rho_R(U) \ge 0$ everywhere on $\GN$, $\rho_R(\Id) > 0$, and continuity of $\rho_R$ together with full open support of the Haar prior guarantees strictly positive partition function $Z_R > 0$—even on the boundary where one flavour is massless ($m_f = 0$), where $\rho_R$ vanishes at $U_{\mathrm{zm}}(t)$. Among nonnegative mass assignments, $\rho_R(U) > 0$ holds at every $U \in \GN$ \emph{if and only if} $m_f > 0$ for all six flavours. (Notice that the nonnegative-mass hypothesis is non-redundant for this equivalence: six distinct negative masses all below $-8$, such as $-9,\dots,-14$, also yield $\rho_R(U) > 0$ everywhere and $Z_R > 0$.) More generally, whenever every bare mass lies outside $(-8,0)$ ($m_f \le -8$ or $m_f \ge 0$), an explicit constant diagonal $SU(3)$ configuration $U_{\mathrm{pos}} = \operatorname{diag}(e^{i\pi/(4n)}, e^{i\pi/(4n)}, e^{-i\pi/(2n)})$ satisfies $\det D_W(t, U_{\mathrm{pos}}; m) > 0$ for \emph{all} $m \in \R$ and $n \ge 1$, guaranteeing $\rho_R \ge 0$ everywhere and $Z_R > 0$.
+
+  \item \textbf{Indefinite sign problem for pairwise distinct bare masses intersecting $(-8, 0)$:}
+  Physical massive six-flavour QCD trajectories require six pairwise distinct bare masses ($m_i \neq m_j$ for $i \neq j$), which eliminates flavour pairing. Since additive mass renormalization in Wilson fermions generically drives bare masses into negative values, it is crucial to know whether pairwise distinctness forces $\rho_R \ge 0$. It does \emph{not}. Defining an explicit one-parameter family $W_n(\theta) \in \GN$ of $SU(3)$ configurations:
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+    \item On a single-site torus ($n = 1$) at $\theta = \pi/2$, the single-flavour determinant evaluates in closed form to
+    \begin{equation}
+      \det D_W\bigl(t, W_1(\pi/2); m\bigr) = (m+4)(m+6)^5\bigl((m+5)^2 + 3\bigr)^2\bigl((m+5)^2 + 7\bigr),
+      \label{eq:side1-det}
+    \end{equation}
+    giving $\det D_W(t, W_1(\pi/2); -5) = -63 < 0$. On $n = 1$, for six pairwise distinct bare masses, a negative gauge weight $\rho_R(U) < 0$ exists \emph{if and only if} at least one bare mass lies in $(-8,0)$.
+    \item Using a unitary seam-adapted discrete Fourier transform that block-diagonalizes constant $SU(3)$ configurations across $\Lambda_n$ and isolates a $1 \oplus 2 \oplus 2 \oplus 7$ decomposition of the zero-momentum block while keeping nonzero-momentum blocks strictly positive near $(\theta, m) = (0,0)$, this lifts uniformly to \emph{every} finite lattice size $n \ge 1$ (including all even $n \ge 4$ used in scaling paths), every seam $t$, and every coupling $\beta \in \R$: there always exist six pairwise distinct bare masses for which $\rho_R(U)$ takes negative, zero (by the intermediate value theorem along $\theta \mapsto \rho_R(W_n(\theta))$), and positive values on $\GN$.
+    \item Importantly, a sign-changing gauge weight does not automatically spoil $Z_R > 0$: on every $n \ge 1$, $t$, and $\beta$, there exist six distinct bare masses with $m_1 \in (-8,0)$ where $\rho_R$ takes all three signs while $Z_R > 0$ still holds. Conversely, replacing the Wilson weight $w_{\mathrm{W}}(\beta; U)$ by a generic strictly positive continuous weight can produce a negative integral. Whether the \emph{specific} Wilson plaquette weight $w_{\mathrm{W}}(\beta; U)$ can ever yield $Z_R \le 0$ for six distinct bare masses remains open.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Signed Hypercubic Symmetries, Seam Independence, and First-Moment Constraints}
+\label{subsec:symmetries}
+
+Let $(s, b)$ be any signed hypercubic lattice isometry—comprising an arbitrary signed axis permutation $s$ (both proper rotations and improper reflections) and a lattice translation $b \in \Lambda_n$—acting on link configurations by pullback $U \mapsto g_{s,b} \cdot U$. Combining the unitary spin lift of $s$ with an explicit seam-relocating cocycle constructs, for any two antiperiodic seam locations $t, t' \in \Lambda_n$, a unitary matrix $V_{s,b,t,t'}$ on the spin-colour-site space such that
+\begin{equation}
+  D_W(t, g_{s,b}\cdot U; m) = V_{s,b,t,t'}\,D_W(t', U; m)\,V_{s,b,t,t'}^\dagger.
+\end{equation}
+Consequently, $\det D_W(t, g_{s,b}\cdot U; m) = \det D_W(t', U; m)$, $\rho_R(g_{s,b}\cdot U) = \rho_R(U)$, and $Z_R$ are \emph{strictly invariant} under all proper and improper hypercubic lattice symmetries and completely independent of the antiperiodic seam location $t$, for arbitrary real $\beta$ and arbitrary real bare masses $m_1,\dots,m_F$.
+
+Because the Haar prior $\mathrm{d}\mu_0[U]$ is also invariant under $g_{s,b}$, any continuous (or bounded measurable) real charge $Q$ obeying an affine transformation law $Q(g_{s,b}\cdot U) = \alpha Q(U) + \beta_0$ almost everywhere on $\{\rho_R \neq 0\}$ satisfies the unconditional raw moment identity
+\begin{equation}
+  (1 - \alpha)\langle Q \rangle_{R,\mathrm{raw}} = \beta_0 Z_R,
+\end{equation}
+requiring neither $Z_R \neq 0$ nor $\rho_R \ge 0$. Three sharp corollaries follow:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Parity-odd charges ($\alpha = -1$, $\beta_0 = 0$):} Both $\langle Q \rangle_{R,\mathrm{raw}} = 0$ (genuine cancellation) and $\langle Q \rangle_R = 0$ hold unconditionally. Every mirror reflection $r_\mu$ is an involution, so $f - f \circ r_\mu$ generates a large family of continuous mirror-odd charges with vanishing first moment.
+  \item \textbf{General affine law ($\alpha \neq 1$):} When $Z_R \neq 0$, $\langle Q \rangle_R = \beta_0/(1-\alpha)$ (collapsing to $0$ when $Z_R = 0$ under totalized division).
+  \item \textbf{Rigidity of pure shifts and non-unit scalings:} For continuous $Q$ on $\GN$, an a.e.\ shift law $Q(g_{s,b}\cdot U) = Q(U) + \beta_0$ forces $\beta_0 = 0$, while a pointwise affine law with $|\alpha| \neq 1$ forces $Q$ to be identically constant $Q \equiv \beta_0/(1-\alpha)$. Thus odd symmetry ($\alpha = -1$) is the unique nontrivial scaling law that constrains the first moment of a non-constant continuous charge on $\GN$.
+\end{itemize}
+
+%======================================================================
+\section{Lattice Charges, Finite-Volume \texorpdfstring{$\theta$}{theta}-Response, and Axial Identities}
+\label{sec:finite-tilt}
+%======================================================================
+
+Given a real-valued lattice charge $Q : \GN \to \R$, we probe how a $\theta$-term modifies the finite-volume theory by introducing the tilted partition function, normalized tilt factor, tilted observable expectation, and principal-branch finite-volume vacuum-energy density (for a volume parameter $V > 0$):
+\begin{align}
+  Z_R(\theta) &= \int_{\GN} e^{i\theta Q(U)}\rho_R(U)\,\mathrm{d}\mu_0[U], &
+  g_R(\theta) &= \frac{Z_R(\theta)}{Z_R}, \nonumber\\
+  \langle \mathcal{O} \rangle_{R,\theta} &= \frac{\langle e^{i\theta Q}\mathcal{O}\rangle_R}{g_R(\theta)}, &
+  E_{R,Q,V}(\theta) &= -\frac{1}{V}\log g_R(\theta).
+  \label{eq:tilt-defs}
+\end{align}
+Crucially, the choice of regularity class for $Q$—globally continuous vs.\ excised/discontinuous integer-valued vs.\ smooth fermionic—fundamentally changes what finite-volume $\theta$-response is even possible.
+
+\subsection{Topological Obstruction to Globally Continuous Integer Charges and Excised Sectors}
+\label{subsec:topology-obstruction}
+
+Constructively factoring every $U \in SU(3)$ as a product of three embedded $SU(2)$ rotations, each joined to $\Id$ by an explicit division-free polar path, proves that $SU(3)$—and therefore the full lattice configuration space $\GN = SU(3)^{4n^4}$—is \emph{path-connected} (and connected). This immediately yields a sharp finite-lattice no-go theorem:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Globally continuous integer charges are trivial:} A globally continuous real charge $Q \in C(\GN, \R)$ takes values in $\Z$ everywhere on $\GN$ \emph{if and only if} $Q(U) \equiv k$ for a unique constant integer $k \in \Z$.
+  \item \textbf{Complete cancellation of $\theta$-dependence:} For any such globally continuous integer charge (when $Z_R \neq 0$), $g_R(\theta) = e^{ik\theta}$ is $2\pi$-periodic and nowhere vanishing, every normalized observable is completely $\theta$-independent ($\langle \mathcal{O}\rangle_{R,\theta} = \langle \mathcal{O}\rangle_R$ for all $\theta \in \R$), the vacuum energy has zero real part everywhere, and the vacuum-energy curvature at $\theta = 0$ vanishes identically: $E''_{R,Q,V}(0) = 0$ (while the unsubtracted second-moment ratio $k^2/V$ vanishes iff $k = 0$). Note also that when $k \neq 0$, the principal branch equals $-i\theta k/V$ only on the central window $|\theta k| < \pi$, crosses the branch cut at $|\theta k| = \pi$ ($g_R = -1$), and returns to $0$ at $\theta = 2\pi/k$ rather than following the affine continuation.
+\end{itemize}
+
+To realize nontrivial integer-valued topological charges on a finite lattice, one must therefore either excise a nonempty closed subset $D^c \subset \GN$ (disconnecting the remaining open configuration space $D$ into topological sectors, just as in L\"uscher's plaquette-admissibility condition) or admit discontinuous bounded measurable charges on $\GN$. Doing so immediately restores nontrivial $\theta$-curvature:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Existence of excised sectors with positive curvature:} For \emph{every} finite regulator $R$ with $\rho_R \ge 0$, $Z_R > 0$, and $V > 0$, there exists a nonempty closed excision $D^c \subset \GN$ whose disconnected open complement $D = A \cup B$ carries a continuous $\{0,1\}$-valued integer charge $q \in C(D, \Z)$ attaining both $0$ and $1$. Extending $q$ by $0$ across $D^c$ defines a discontinuous, bounded, Borel-measurable $\{0,1\}$-valued charge $Q$ on $\GN$ whose vacuum-energy curvature at $\theta = 0$ is strictly positive:
+  \begin{equation}
+    E''_{R,Q,V}(0) = \frac{p(1 - p)}{V} > 0, \qquad p := \frac{1}{Z_R}\int_{\{Q = 1\}} \rho_R(U)\,\mathrm{d}\mu_0[U] \in (0, 1).
+    \label{eq:excised-curvature}
+  \end{equation}
+  (In particular, for any $\{0,1\}$-valued measurable charge at unit volume $V = 1$, the curvature is bounded above by $1/4$ and vanishes on the empty or full sector.)
+  \item \textbf{Weakening of the zero-curvature criterion:} Passing from continuous to bounded measurable charges preserves all nonvanishing-domain, differentiation, curvature, and branch-independence formulas verbatim (Section~\ref{subsec:response-formulas}), but strictly weakens the zero-curvature condition under $\rho_R \ge 0$, $Z_R > 0$, $V > 0$: $E''_{R,Q,V}(0) = 0$ holds \emph{if and only if} $Q(U) = \langle Q \rangle_R$ \emph{almost everywhere} on $\{\rho_R \neq 0\}$, rather than pointwise everywhere. Because every singleton $\{U_0\} \subset \GN$ has zero Haar measure (by left-invariance of Haar measure on infinite $SU(3)$), the indicator $\mathbf{1}_{\{U_0\}}$ of a positive-weight configuration gives $E''_{R,Q,V}(0) = 0$ despite disagreeing with its mean at $U_0$.
+\end{itemize}
+
+\subsection{Local Nonvanishing Domain, Observable Response, and Vacuum-Energy Curvature}
+\label{subsec:response-formulas}
+
+For any bounded Borel-measurable (in particular continuous) real charge $Q : \GN \to \R$, the finite-volume $\theta$-tilt obeys exact Lipschitz, analytic, and cumulant-response laws at fixed lattice size:
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Lipschitz continuity and explicit zero-free radii:} Using $|e^{ia} - e^{ib}| \le |a - b|$ ($a, b \in \R$) gives the global Lipschitz bound $|Z_R(\theta_1) - Z_R(\theta_2)| \le M_1^{\mathrm{abs}}|\theta_1 - \theta_2|$, where $M_1^{\mathrm{abs}} := \int_{\GN} |Q(U)|\,|\rho_R(U)|\,\mathrm{d}\mu_0[U]$. Consequently, the nonvanishing domain $\{\theta \in \R : g_R(\theta) \neq 0\}$ is open in $\R$, and it contains an open interval $(-\delta, \delta)$ around $\theta = 0$ \emph{if and only if} $Z_R \neq 0$. Whenever $Z_R \neq 0$:
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+    \item $\RePart g_R(\theta) \ge 1 - |Z_R|^{-1} M_1^{\mathrm{abs}} |\theta|$ for all $\theta \in \R$, keeping $g_R(\theta)$ strictly inside the right half-plane (and hence the principal logarithm's cut slit plane) on
+    \begin{equation}
+      |\theta| < \frac{|Z_R|}{M_1^{\mathrm{abs}}} \quad (M_1^{\mathrm{abs}} > 0),
+      \qquad\text{and unconditionally on}\qquad
+      |\theta| < \frac{|Z_R|}{M_1^{\mathrm{abs}} + 1}.
+      \label{eq:lipschitz-radius}
+    \end{equation}
+    (If $M_1^{\mathrm{abs}} = 0$, then $g_R(\theta) \equiv 1$ globally.)
+    \item Under the additional positivity hypotheses $\rho_R \ge 0$, $Z_R > 0$, and $|Q(U)| \le Q_{\max}$ ($Q_{\max} > 0$), $\RePart g_R(\theta) > 0$ holds on the sharper positive-weight interval $|\theta| < \frac{\pi}{2 Q_{\max}}$.
+    \item Without positivity, sign-changing real weights with $|Q| \le 1$ and $Z_R > 0$ can place a real zero of $g_R(\theta)$ at \emph{any} prescribed $\theta_0 \in (0, \pi/2)$ (proved on a three-point space), showing that $\pi/(2 Q_{\max})$ genuinely relies on $\rho_R \ge 0$.
+  \end{itemize}
+
+  \item \textbf{Linear and quadratic observable response at $\theta = 0$:} Under $Z_R \neq 0$, differentiating inside the finite-volume integral (keeping the Grassmann density strictly to the left of continuous Grassmann insertions $\mathcal{O}$, or integrating bounded measurable complex observables $\mathcal{O} : \GN \to \C$ against $\rho_R$) yields exact connected cumulants at $\theta = 0$:
+  \begin{equation}
+    \left.\frac{\mathrm{d}}{\mathrm{d}\theta}\langle \mathcal{O} \rangle_{R,\theta}\right|_{\theta=0}
+    = i\,\Cov_R(\mathcal{O}, Q),
+    \qquad
+    \left.\frac{\mathrm{d}^2}{\mathrm{d}\theta^2}\langle \mathcal{O} \rangle_{R,\theta}\right|_{\theta=0}
+    = -\kappa_3(\mathcal{O}, Q, Q),
+    \label{eq:obs-response}
+  \end{equation}
+  where $\Cov_R(\mathcal{O}, Q) = \langle \mathcal{O} Q \rangle_R - \langle \mathcal{O}\rangle_R \langle Q \rangle_R$ and $\kappa_3(\mathcal{O}, Q, Q) = \langle \mathcal{O} Q^2\rangle_R - \langle \mathcal{O}\rangle_R \langle Q^2\rangle_R - 2\langle \mathcal{O} Q\rangle_R \langle Q \rangle_R + 2\langle \mathcal{O}\rangle_R \langle Q \rangle_R^2$. When $Q$ is odd a.e.\ on $\{\rho_R \neq 0\}$ under a signed lattice symmetry $g_{s,b}$, $\langle Q \rangle_R = 0$ implies that linear response vanishes \emph{if and only if} the mixed first moment $\langle \mathcal{O} Q \rangle_R = 0$; in particular, every symmetry-invariant ($P$-even) observable has vanishing linear response at $\theta = 0$ (retaining quadratic response $-\kappa_3(\mathcal{O},Q,Q)$), whereas odd observables can exhibit strictly nonzero imaginary linear response (verified explicitly on a side-2 six-flavour lattice with distinct positive masses $1,\dots,6$ and a continuous mirror-odd charge, for $\mathcal{O}_{\mathrm{even}} = Q^2$ vs.\ $\mathcal{O}_{\mathrm{odd}} = Q$).
+
+  \item \textbf{Vacuum-energy derivatives, branch independence, and sign dependence on $\rho_R$:} For $Z_R \neq 0$ and $V > 0$,
+  \begin{equation}
+    E'_{R,Q,V}(0) = -\frac{i}{V}\langle Q \rangle_R,
+    \qquad
+    E''_{R,Q,V}(0) = \frac{\langle Q^2 \rangle_R - \langle Q \rangle_R^2}{V} \in \R,
+    \label{eq:energy-curvature}
+  \end{equation}
+  and any other continuous local logarithm branch $L(\theta)$ satisfying $e^{L(\theta)} = g_R(\theta)$ near $0$ agrees with the principal branch up to an integer multiple of $2\pi i$, leaving both derivatives at $\theta = 0$ strictly branch-independent. Stationarity $E'_{R,Q,V}(0) = 0$ and the pure second-moment simplification $E''_{R,Q,V}(0) = \langle Q^2\rangle_R / V$ each hold if and only if $\langle Q \rangle_R = 0$ (automatic for symmetry-odd charges). Crucially, reality of $E''_{R,Q,V}(0)$ follows unconditionally from reality of $\rho_R$, whereas \emph{nonnegativity} $E''_{R,Q,V}(0) \ge 0$ relies specifically on $\rho_R \ge 0$ and $Z_R > 0$:
+  \begin{equation}
+    E''_{R,Q,V}(0) = \frac{1}{V Z_R}\int_{\GN} \bigl(Q(U) - \langle Q \rangle_R\bigr)^2 \rho_R(U)\,\mathrm{d}\mu_0[U].
+  \end{equation}
+  Explicit three-point countermodels (with $g_R(\theta)$ staying inside the slit plane for all $\theta \in \R$) demonstrate that dropping weight nonnegativity allows strictly negative real curvature $E''(0) = -2/V < 0$, and dropping weight reality allows purely imaginary curvature $E''(0) = 2i/V$.
+\end{enumerate}
+
+\subsection{Fermionic Axial Mass-Phase Charge and the Exact Local Axial Identity}
+\label{subsec:axial-identities}
+
+Beyond abstract or excised gauge-field charges, the Wilson Dirac operator itself suggests two canonical fermionic probes of topology and chiral symmetry at fixed finite lattice spacing.
+
+\paragraph{Axial mass-phase charge.}
+Replacing the single-flavour bare mass term $m\,\Id$ in $D_W(t, U; m)$ by a chirally rotated mass $m(\cos\alpha\,\Id + i\sin\alpha\,\gamma_5)$ defines a smooth one-parameter operator family $D_W^{(\alpha)}(t, U; m)$ satisfying $\det D_W^{(-\alpha)} = (\det D_W^{(\alpha)})^*$. Consequently, the modulus derivative $\frac{\mathrm{d}}{\mathrm{d}\alpha}|\det D_W^{(\alpha)}||_{\alpha=0}$ vanishes wherever $\det D_W \neq 0$, and the first-order variation at $\alpha = 0$ is purely a phase derivative. By Jacobi's determinant formula and $\gamma_5$-Hermiticity (which makes $\operatorname{adj}(D_W)\gamma_5$ and $D_W^{-1}\gamma_5$ Hermitian with strictly real trace), wherever $\det D_W(t,U;m) \neq 0$,
+\begin{equation}
+  \left.\frac{\mathrm{d}}{\mathrm{d}\alpha}\log\frac{\det D_W^{(\alpha)}(t,U;m)}{\det D_W(t,U;m)}\right|_{\alpha=0}
+  = i\,Q_{\mathrm{ax}}(t, U; m),
+  \quad
+  Q_{\mathrm{ax}}(t, U; m) := m\,\RePart\Tr\!\bigl(D_W(t, U; m)^{-1}\gamma_5\bigr).
+  \label{eq:axial-charge}
+\end{equation}
+(Using the normalized ratio $\det D_W^{(\alpha)} / \det D_W$ makes the logarithm valid for both positive and negative real determinants, whereas $\log\det D_W^{(\alpha)}$ requires $\det D_W > 0$.) Testing the global regularity and symmetries of $Q_{\mathrm{ax}}$ across all lattice sizes $n \ge 1$ establishes a sharp domain dichotomy:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Global continuity outside $[-8, 0]$:} Across all $n \ge 1$ and seams $t$, $\det D_W(t, U; m) \neq 0$ holds everywhere on $\GN$ \emph{if and only if} $m < -8$ or $m > 0$. In this regime, $Q_{\mathrm{ax}}(t, \cdot; m)$ is globally continuous on $\GN$, non-constant (on $n = 1$, $Q_{\mathrm{ax}}(t, \Id; m) = 0$ while at $W_1(\pi/2)$ it evaluates to $64/58695$ for $m = 1$ and $-192/2185$ for $m = -9$, using the exact rational expression along $W_1(\theta)$), translation-invariant, seam-independent, and strictly odd under every mirror reflection: $Q_{\mathrm{ax}}(t, r_\mu \cdot U; m) = -Q_{\mathrm{ax}}(t, U; m)$. By Section~\ref{subsec:symmetries}, inserting $Q_{\mathrm{ax}}$ into \emph{any} finite regulator $R$ gives $\langle Q_{\mathrm{ax}}\rangle_R = 0$, stationary vacuum energy at $\theta = 0$, and curvature $\langle Q_{\mathrm{ax}}^2\rangle_R/V$ whenever $Z_R \neq 0$.
+  \item \textbf{Massless triviality and blow-up throughout $[-8,0)$:} At $m = 0$, $D_W^{(\alpha)}$ is $\alpha$-independent and $Q_{\mathrm{ax}} \equiv 0$ on $\{\det D_W \neq 0\}$, extending trivially by $0$. By contrast, for \emph{every} $m \in [-8, 0)$ (including the endpoint $m = -8$), already on $n = 1$ the magnitude $|Q_{\mathrm{ax}}(t, W_1(\theta); m)|$ diverges unboundedly as $\theta \to \arccos(1 + m/4)$ (for example, at $n=1, \theta=\pi/2, m=-5$ the determinant is $-63$ with $Q_{\mathrm{ax}} = 320/21$, while at $m=-4$ the determinant vanishes with nonzero derivative $-16384i$). Thus for every $m \neq 0$ on $n = 1$, $Q_{\mathrm{ax}}$ admits a continuous extension to $\GN$ \emph{if and only if} $m < -8$ or $m > 0$. At fixed finite spacing, $Q_{\mathrm{ax}}$ is neither integer-quantized nor identified with a continuum topological index without multiplicative renormalization and a continuum limit.
+\end{itemize}
+
+\paragraph{Exact single-flavour local axial Ward identity.}
+Performing a local chiral rotation on a single flavour $f_0$ with arbitrary site profile $\alpha : \Lambda_n \to \R$, $\psi_{f_0}(x) \mapsto e^{z\alpha(x)\gamma_5}\psi_{f_0}(x)$ and $\bar\psi_{f_0}(x) \mapsto \bar\psi_{f_0}(x)e^{z\alpha(x)\gamma_5}$ ($z \in \C$), has unit determinant ($\det e^{z\alpha\gamma_5} = 1$) and locally traceless generator ($\Tr(\alpha\gamma_5) = 0$). Consequently, the finite-lattice Berezin integration measure is \emph{strictly invariant}—the change-of-variables Jacobian term vanishes identically. Decomposing the anticommutator $\{\alpha\gamma_5, D_W\}$ across the mass, Dirac hopping, and Wilson parts of Eq.~\eqref{eq:wilson-dirac} produces an exact four-term integrated identity for arbitrary $\beta, m_f$, arbitrary profile $\alpha$, and any continuous Grassmann insertion $\mathcal{O}$:
+\begin{align}
+  \left\langle \Bigl(\sum_{x \in \Lambda_n}\alpha(x)\sum_{\mu=0}^3 \nabla_\mu^- J_{5,\mu}^{(f_0)}(x)\Bigr)\mathcal{O} \right\rangle_{\!R,\mathrm{raw}}
+  &= 2 m_{f_0}\left\langle \Bigl(\sum_{x \in \Lambda_n}\alpha(x) P_{f_0}(x)\Bigr)\mathcal{O} \right\rangle_{\!R,\mathrm{raw}} \nonumber\\
+  &\quad + \left\langle \Bigl(\sum_{x \in \Lambda_n}\alpha(x) X_{W,f_0}(x)\Bigr)\mathcal{O} \right\rangle_{\!R,\mathrm{raw}}
+  + \langle \delta_\alpha \mathcal{O} \rangle_{R,\mathrm{raw}},
+  \label{eq:local-axial-ward}
+\end{align}
+where $\nabla_\mu^- J_{5,\mu}^{(f_0)}(x) = J_{5,\mu}^{(f_0)}(x) - J_{5,\mu}^{(f_0)}(x - \hat\mu)$ is the backward divergence of the point-split link axial current, $P_{f_0}(x)$ is the local pseudoscalar bilinear, $\delta_\alpha\mathcal{O}$ is the infinitesimal axial variation of $\mathcal{O}$, and $X_{W,f_0}(x) = 8 P_{f_0}(x) - \frac{1}{2}\sum_\mu\bigl(W_\mu^{(f_0)}(x) + W_\mu^{(f_0)}(x-\hat\mu)\bigr)$ is the explicit site-localized Wilson axial-breaking bilinear (holding also normalized by $Z_R$ whenever $Z_R \neq 0$). For a constant global profile $\alpha \equiv c \neq 0$, the discrete divergence vanishes identically while the Wilson anticommutator $\{c\gamma_5, W\} = 2c\gamma_5 W$ is provably nonzero as a matrix on every lattice of side $n \ge 2$. Thus, in this Wilson regulator, no anomaly arises from a finite-lattice Berezin Jacobian; recovering the continuum $U(1)_A$ anomaly requires controlling the continuum scaling limit of the explicit Wilson operator $X_{W,f_0}$.
+
+%======================================================================
+\section{Zero-Free Scaling, Analyticity, and Continuum vs.\ Thermodynamic Limits}
+\label{sec:limits}
+%======================================================================
+
+Moving from a fixed finite lattice to the thermodynamic ($V \to \infty$) and continuum ($a \to 0$) limits introduces three distinct analytic obstructions: (i) how the real and complex zero-free radius of the tilted partition function scales with volume, (ii) when convergence of vacuum-energy densities implies convergence of topological susceptibilities (second derivatives at $\theta = 0$), and (iii) what a single renormalization-group scaling trajectory can and cannot say about iterated limits and coincident insertions.
+
+\subsection{Extensive Volume Scaling of Zero-Free Radii: Local vs.\ Correlated vs.\ Global Charges}
+\label{subsec:zero-free-scaling}
+
+In Eq.~\eqref{eq:lipschitz-radius}, the general finite-volume Lipschitz radius $r_{\mathrm{Lip}} = |Z_R|/(M_1^{\mathrm{abs}} + 1)$ depends on the extensive first absolute moment of the total charge $S_n = \sum_{j=1}^n q_j$. Testing how $r_{\mathrm{Lip}}$ compares to the \emph{actual} distance $d_{\mathrm{zero}}$ from $\theta = 0$ to the nearest real zero of the normalized tilt $g_n(\theta) = \E[e^{i\theta S_n}]$ across controlled probabilistic models reveals a sharp separation between moment-bound shrinkage and true Lee--Yang zero migration:
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+\textbf{Charge Model ($n \ge 1$)} & \textbf{Normalized Tilt $g_n(\theta)$} & \textbf{Lipschitz Bound $(1+\E|S_n|)^{-1}$} & \textbf{Exact Nearest Real Zero $d_{\mathrm{zero}}$} \\
+\midrule
+$n$ i.i.d.\ bounded charges, $\E[q]\neq 0$ & $g_1(\theta)^n$ & $\Theta(1/n) \to 0$ & Independent of $n$ ($= d_{\mathrm{zero}}(g_1)$, possibly $\infty$) \\[3pt]
+$n$ i.i.d.\ centered charges, $\Var(q)>0$ & $g_1(\theta)^n$ & $\Theta(1/\sqrt{n}) \to 0$ & Independent of $n$ ($= d_{\mathrm{zero}}(g_1)$) \\[3pt]
+$n$ i.i.d.\ fair signs $q_j \in \{\pm 1\}$ & $\cos^n(\theta)$ & $\Theta(1/\sqrt{n}) \to 0$ & $\pi/2$ (constant in $n$) \\[3pt]
+1D periodic ring of edge sums $e_i = s_i + s_{i+1}$ & $\cos^n(2\theta)$ & $\Theta(1/\sqrt{n}) \to 0$ & $\pi/4$ (constant in $n$) \\[3pt]
+Globally coherent sign $S_n = n s_1$ & $\cos(n\theta)$ & $1/(n+1) \to 0$ & $\pi/(2n) \to 0$ \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of the general moment-based zero-free lower bound against the exact nearest real zero distance $d_{\mathrm{zero}}$ as the number of degrees of freedom $n \to \infty$ (the unit-rate specialization $\rho_R \equiv 1$ links the probability-law radius directly to Eq.~\eqref{eq:lipschitz-radius}).}
+\label{tab:zero-radius}
+\end{table}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Independent local charges:} Under a product probability law, $g_n(\theta) = g_1(\theta)^n$ factorizes identically, so for every $n \ge 1$ the real zero set and $d_{\mathrm{zero}}$ are completely \emph{independent of $n$}—even while the moment-based Lipschitz lower bound decays as $\Theta(1/n)$ for nonzero-mean charges and as $\Theta(1/\sqrt{n})$ for bounded centered positive-variance charges (established via exact second- and fourth-moment inequalities). A biased product law can even have an empty real zero set ($d_{\mathrm{zero}} = \infty$) while its Lipschitz radius decays as $\Theta(1/n)$.
+  \item \textbf{Finite-range local correlations:} Assigning edge charges $e_i = s_i + s_{i+1}$ on a periodic ring of $n \ge 1$ independent fair site spins $s_i \in \{\pm 1\}$ introduces genuine local correlations (adjacent edge charges have covariance $\Cov(e_i, e_{i+1}) = 1$ for $n \ge 3$, while edge groups with disjoint endpoints remain independent). Because $\sum_{i=1}^n e_i = 2\sum_{i=1}^n s_i$, the tilted partition function is $\cos^n(2\theta)$ with nearest real zero fixed at $d_{\mathrm{zero}} = \pi/4$ for all $n \ge 1$.
+  \item \textbf{Global coherence vs.\ local fluctuations:} By contrast, summing $n$ copies of a \emph{single} shared fair sign yields $\cos(n\theta)$, whose nearest real zero collapses as $\pi/(2n) \to 0$. Thus shrinkage of the naive moment bound $r_{\mathrm{Lip}}$ is an artefact of bounding an extensive sum by its absolute moment and does not imply collapse of the physical zero-free interval; genuine zero-free shrinkage requires long-range correlations or complex Lee--Yang zero accumulation (to be tested next in a non-factorizing $2\times 2$ transfer-matrix model; see Section~\ref{sec:synthesis}).
+\end{itemize}
+
+\subsection{Energy-Density Convergence vs.\ Susceptibility-Curvature Convergence}
+\label{subsec:vitali}
+
+Even if a sequence of finite-volume vacuum-energy densities $E_k(\theta) = -V_k^{-1}\log g_k(\theta)$ converges nicely on the real $\theta$-axis as $k \to \infty$, does its curvature at $\theta = 0$ (the finite-volume topological susceptibility) converge to the curvature of the limiting vacuum energy?
+
+\paragraph{Failure of real-axis uniform convergence and of single complex-disc hypotheses.}
+Real-axis convergence alone is radically insufficient, even for symmetric positive probability measures whose characteristic functions remain strictly inside the slit plane on all of $\R$. Using explicit three-point probability laws $(1-p_k)\delta_0 + \frac{p_k}{2}(\delta_{a_k}+\delta_{-a_k})$ ($p_k \in [0, 1/2)$, entire tilt $g_k(z) = 1 - p_k + p_k\cos(a_k z) \in [1-2p_k, 1]$ on $\R$), we construct explicit sequences with $E_k(\theta) \to 0$ \emph{uniformly on all of $\R$} whose curvatures $E_k''(0)$ exhibit every pathology:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{Constant jump:} $E_k''(0) = c \neq 0$ for every $k$ (for any prescribed $c > 0$).
+  \item \emph{Unbounded divergence:} $E_k''(0) = k + 3 \to +\infty$.
+  \item \emph{Indefinite oscillation:} $E_k''(0)$ alternates between $0$ and $1$.
+\end{itemize}
+In these failure models, complex zeros of $g_k(z)$ enter every disc $|z| < r$ and $|g_k(i r/2)| \to +\infty$. Crucially, \emph{neither} complex-disc hypothesis suffices on its own:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \emph{Zero-freeness without exponential boundedness fails:} The entire zero-free tilts $g_k(z) = \exp\!\bigl(\frac{c}{(k+1)^2}(\cos((k+1)z) - 1)\bigr)$ ($V_k = 1$, $c > 0$) satisfy $E_k \to 0$ uniformly on $\R$, yet $E_k''(0) = c \neq 0$.
+  \item \emph{Uniform exponential boundedness without zero-freeness fails:} Three-point positive measures with $V_k = (k+4)^3$, $p_k = (k+4)^{-1}$, $a_k = (k+4)^2$ satisfy $|g_k(z)| \le e^{(r+1)V_k}$ on $|z| < r$ for every $r > 0$ and $E_k \to 0$ uniformly on $\R$, yet $E_k''(0) = 1 \neq 0$ (complex zeros pinch the origin).
+\end{itemize}
+
+\paragraph{Sufficient complex-analytic criterion for finite Wilson regulators.}
+For any finite regulator $(R_k, Q_k, V_k)$ with $Z_{R_k} \neq 0$ and $V_k > 0$, the complexified tilt $g_k(z) = Z_{R_k}^{-1}\int_{\GN} e^{iz Q_k(U)}\rho_{R_k}(U)\,\mathrm{d}\mu_0[U]$ is an \emph{entire} function of $z \in \C$ satisfying $g_k(0) = 1$ and conjugate symmetry $g_k(-\theta) = g_k(\theta)^*$ on $\R$. Combining the Borel--Carath\'eodory inequality with Vitali's normal-families theorem establishes a sharp sufficient condition:
+
+Suppose there exist $r > 0$, $\delta > 0$, and $C \ge 0$ (independent of $k$) such that on the common open complex disc $|z| < r$, every $g_k$ is \emph{both} (i) zero-free (hence admits a unique holomorphic logarithm $L_k(z)$ on $|z| < r$ with $L_k(0) = 0$) and (ii) uniformly exponentially bounded:
+\begin{equation}
+  |g_k(z)| \le \exp(C V_k) \qquad \forall |z| < r,\;\forall k.
+  \label{eq:exp-bound}
+\end{equation}
+Then Borel--Carath\'eodory enforces a volume-independent uniform bound on the holomorphic energy densities $E_k^{\mathrm{hol}}(z) = -L_k(z)/V_k$,
+\begin{equation}
+  \bigl|E_k^{\mathrm{hol}}(z)\bigr| \le \frac{2 C |z|}{r - |z|} \qquad (|z| < r),
+\end{equation}
+without requiring $g_k$ to stay in the cut slit plane. Consequently:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item If the complex energies $E_k^{\mathrm{hol}}(\theta)$ converge pointwise on $(-\delta, \delta)$, then $E_k^{\mathrm{hol}}$ converges locally uniformly on $|z| < r$ to a holomorphic limit $E$, and \emph{all} real derivatives at $\theta = 0$—in particular the susceptibility curvatures $E_{R_k, Q_k, V_k}''(0)$—converge to those of $E$.
+  \item Exploiting the automatic conjugate symmetry $g_k(-\theta) = g_k(\theta)^*$ of real gauge weights, pointwise convergence of \emph{only the real part} $\RePart E_{R_k, Q_k, V_k}(\theta) = -V_k^{-1}\log|g_k(\theta)|$ on $(-\delta, \delta)$ already suffices to force convergence of the second derivatives $E_{R_k, Q_k, V_k}''(0)$ (even when the imaginary parts oscillate, as confirmed by alternating $L_k(z) = -z^2$ and $-z^2 + iz$). When $g_k$ is real on $(-r, r)$ (e.g.\ for parity-odd charges), direct pointwise convergence of $E_{R_k, Q_k, V_k}(\theta)$ on $(-\delta,\delta)$ suffices.
+\end{enumerate}
+Whether a uniform complex-disc zero-free exponential bound~\eqref{eq:exp-bound} actually holds along a continuum-and-thermodynamic massive QCD scaling trajectory remains an open nonperturbative question.
+
+\subsection{Threshold Quantifiers, Separated Scaling vs.\ Collisions, and Iterated Limits}
+\label{subsec:path-vs-iterated}
+
+Three structural boundaries of the continuum scaling formulation~\cite{OpenAIQCD2026} directly constrain how finite-volume results transfer to the continuum:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Tolerance-dependent coupling thresholds:} A statement of the form ``for every $\varepsilon > 0$, there exists a threshold $\beta_0(\varepsilon)$ such that an approximate continuum theory exists for all $\beta \ge \beta_0(\varepsilon)$'' is logically equivalent to admitting a single shared coupling threshold across every \emph{finite} set of positive tolerances, but does \emph{not} imply a uniform threshold over $(0,\infty)$—nor even over a compact interval such as $[1,2]$—and leaves all continuum witnesses free to depend on both $\beta$ and $\varepsilon$. Any uniform choice requires separate justification.
+  \item \textbf{Moving separated positions vs.\ coincident collisions:} Along a scaling trajectory whose $n$-point lattice evaluations converge uniformly on compact subsets of the separated domain $\Conf_n$ to a smooth Euclidean kernel $S_n$, openness of $\Conf_n$ guarantees that any sequence of lattice positions converging to a separated point $x_0 \in \Conf_n$ eventually enters a fixed compact ball in $\Conf_n$, forcing evaluation convergence to $S_n(x_0)$ and uniquely determining $S_n$ on $\Conf_n$. By contrast, for $n \ge 2$, any sequence approaching a \emph{coincident point} ($x_0 \notin \Conf_n$) eventually escapes every compact subset of $\Conf_n$: compact-set separated estimates impose \emph{no} asymptotic control on coincident insertions or integrals passing through $x = y$.
+  \item \textbf{Single joint scaling path vs.\ iterated continuum and thermodynamic limits:} A renormalization-group trajectory specifies a single cofinal sequence $(N_i, R_i)$ sending ultraviolet scale $N_i \to \infty$ and infrared volume radius $R_i \to \infty$ jointly. Abstracting those two cofinal coordinates proves that convergence of a bounded observable $f(N, R) \to L$ along one joint path places \emph{no constraint whatsoever} on existence, equality, or values of the two iterated limits $\lim_{N\to\infty}\lim_{R\to\infty} f(N,R)$ and $\lim_{R\to\infty}\lim_{N\to\infty} f(N,R)$. By path surgery, four bounded arrays can agree identically with $L$ on the path while their iterated limits commute at $L$, commute at any $c \neq L$, disagree at arbitrary $a \neq b$, or fail to exist in both orders; even the smooth rational array $f(m,k) = m/(m+k)$ has opposite iterated limits $0$ and $1$ while converging to $1/3$ along the admissible path $(i, 2(i+2))$. Commutation of continuum and thermodynamic limits requires genuine joint-filter uniformity across $(N, R)$ together with eventual existence of inner limits.
+\end{itemize}
+
+%======================================================================
+\section{Reflection Positivity, Contact Terms, and the Clash of Positivities}
+\label{sec:rp-clash}
+%======================================================================
+
+Even in the infinite-volume continuum theory, extracting the topological susceptibility $\chit$ from the separated Euclidean two-point function $G(x) = \langle q(0) q(x)\rangle$ confronts a celebrated structural tension: reflection positivity forces $G(x) \le 0$ for all $x \neq 0$, whereas Euclidean measure positivity at $\theta = 0$ demands $\chit = \int \mathrm{d}^4 x\,G(x) \ge 0$.
+
+\subsection{Reflection Positivity for Time-Odd Fields and the Gluonic Pseudoscalar}
+\label{subsec:rp-gluon}
+
+From the continuum Euclidean axioms (reflection positivity, translation and rotation invariance, faithfulness, and smoothness on $\Conf_2$), multilinearity implies that for \emph{any} nonzero field insertion $v$ that is odd under Euclidean time reflection ($\Theta v = -v$):
+\begin{equation}
+  G_{vv}(z, z + r\hat{e}_3) \le 0 \quad \forall z \in \R^4,\;\forall r > 0,
+  \qquad\text{and}\qquad
+  \exists\, r > 0 \;\text{ such that }\; G_{vv}(0, r\hat{e}_3) < 0,
+  \label{eq:rp-neg}
+\end{equation}
+with the same nonpositivity holding on every properly rotated time-separated pair, and with $\RePart G_{vv}(0,x)$ failing to be almost-everywhere nonnegative on $\R^4 \setminus \{0\}$.
+
+\paragraph{Concrete horizon-eight gluonic pseudoscalar candidate \emph{(submitted; pending independent review)}.}
+Within the continuum composite-operator label algebra at engineering dimension $4$ (horizon $8$), constructing the oriented curvature contraction
+\begin{equation}
+  q_{\mathrm{gl}} = F_{01}\!\cdot\! F_{23} - F_{02}\!\cdot\! F_{13} + F_{03}\!\cdot\! F_{12}
+\end{equation}
+(where the dot denotes the colour inner product over $\mathfrak{su}(3)$) checks that: (i) its free-field projection is nonzero—detected explicitly by an on-shell constant Maxwell field with equal unit-colour $01$ and $23$ components; and (ii) because each of the three pairings contains the Euclidean time index $3$ exactly once, Euclidean time reflection flips the sign of every term, yielding $\Theta q_{\mathrm{gl}} = -q_{\mathrm{gl}}$. Applying Eq.~\eqref{eq:rp-neg} under the continuum frame-reality and Euclidean axioms then establishes that the gluonic pseudoscalar two-point function is nonpositive for all positive time separations and strictly negative at some positive separation at every comparison scale. \emph{(As noted in Section~\ref{subsec:target-standard}, this gluonic-density construction is complete without gaps and is currently awaiting independent adversarial review.)}
+
+\subsection{Contact-Term Ambiguity: Positive Measures vs.\ Signed Finite-Order Distributions}
+\label{subsec:contact-distributions}
+
+Because separated scaling convergence controls $G(x)$ only on punctured Euclidean space $\R^4 \setminus \{0\}$, one must ask what freedom remains in extending $G$ across the origin $x = 0$:
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Positive Borel measure class:} If a relative two-point channel on $\R^4 \setminus \{0\}$ is represented by a finite nonnegative Borel measure $\mu$, any other finite nonnegative extension $\nu$ agreeing with $\mu$ on $\R^4 \setminus \{0\}$ differs strictly by a nonnegative Dirac atom at the origin, $\nu = \mu|_{\R^4\setminus\{0\}} + \nu(\{0\})\delta_0$. Consequently, the attainable total integrated masses $\nu(\R^4)$ form precisely the closed half-line $[\mu(\R^4\setminus\{0\}), \infty)$.
+
+  \item \textbf{Exclusion by reflection positivity and short-distance non-integrability:} For any nonzero time-reflection-odd field $v$, Eq.~\eqref{eq:rp-neg} guarantees continuity of $K(x) := G_{vv}(0, x)$ on $\R^4 \setminus \{0\}$ together with a point $x_0 \neq 0$ where $\RePart K(x_0) < 0$. This immediately proves that \emph{no} positive Borel measure (finite or infinite) can agree with $\RePart K$ away from $0$, excluding all pseudoscalar topological channels from the positive-measure class. Independently, Euclidean short-distance bounds $|K(x)| \le A |x|_\infty^{-m}$ ($0 < |x|_\infty \le 1$) admit non-integrable singularities once $m \ge 4$ ($|x|^{-m} \notin L^1(B_1(0))$ in $\R^4$ for every $m \ge 4$, including the canonical dimension-4 scaling $m = 8$).
+
+  \item \textbf{Complete classification of signed/complex finite-order extensions in $\R^4$:} Consider linear functionals $T : C_c^\infty(\R^4) \to \C$ (or $\R$) of finite distributional order $\le k$ agreeing with $K$ away from $0$ ($T[\varphi] = \int K(x)\varphi(x)\,\mathrm{d}^4 x$ whenever $0 \notin \supp\varphi$). Using scaled smooth bump functions and downward mean-value-theorem bounds on vanishing jets, we establish an exact representation and existence theorem:
+  \begin{itemize}[leftmargin=*,itemsep=1pt]
+    \item \emph{Exact difference space:} A functional $\Delta$ of order $\le k$ is supported at $\{0\}$ \emph{if and only if} there exist unique coefficients $\{c_\alpha\}_{|\alpha| \le k}$ (a vector space of dimension $\binom{k+4}{4}$: $1$ for $k=0$, $5$ for $k=1$, $15$ for $k=2$, $\dots$, and $126$ for $k=5$) such that
+    \begin{equation}
+      \Delta[\varphi] = \sum_{|\alpha| \le k} c_\alpha\,\partial^\alpha\varphi(0).
+      \label{eq:delta-combo}
+    \end{equation}
+    Any two order-$\le k$ extensions of $K$ differ uniquely by such a combination, and adding any such combination preserves the extension class.
+    \item \emph{Existence via Taylor subtraction:} Whenever $K$ is continuous on $\R^4 \setminus \{0\}$ with $|K(x)| \le A |x|_\infty^{-m}$ near $0$, dyadic cube-shell integration shows that $|x|^k |x|_\infty^{-m}$ is locally integrable whenever $m \le k + 3$. Hence Taylor-subtracted integration on a cube of radius $R > 0$ constructs a genuine order-$\le k$ extension for every $k \ge \max(0, m - 3)$ (in particular $k = 5$ for canonical $m = 8$); changing the subtraction radius $R_1 \le R_2$ shifts the extension by derivatives of order strictly less than $k$. Every Euclidean two-point kernel $G_{v_1 v_2}$ automatically satisfies a polynomial inverse-distance bound and therefore admits finite-order extensions.
+    \item \emph{Susceptibility pairing and $O(4)$ invariance:} On any smooth test function $\psi \in C_c^\infty(\R^4)$ satisfying $\psi \equiv 1$ in a neighborhood of $0$ (the distributional proxy for $\int \mathrm{d}^4x\,G(x)$), all derivatives $\partial^\alpha\psi(0)$ with $\alpha \neq 0$ vanish, so
+    \begin{equation}
+      (T_1 - T_2)[\psi] = c_0,
+    \end{equation}
+    depending \emph{exclusively} on the zeroth-order $\delta_0$ coefficient and completely independent of both higher-order coefficients and the choice of $\psi$. Fixing $T[\psi_0]$ for one such $\psi_0$ uniquely determines $T[\psi]$ for all others (via $T[\psi] = T[\psi_0] + \int K(\psi-\psi_0)$), fixes $T$ entirely when $k = 0$, and leaves $T$ non-unique whenever $k \ge 1$. Moreover, $O(4)$ invariance leaves $\delta_0$ invariant (never killing $c_0$) and for $k \ge 2$ also preserves the nonzero Laplacian $\Delta\delta_0$ (which vanishes on every $\psi \equiv 1$ near $0$). Crucially, in the signed/complex class, \emph{any} target value $z \in \C$ (or $t \in \R$ for $\RePart K$) can be realized for $T[\psi]$—removing the positive-measure lower bound entirely. Separated continuum Euclidean data therefore leave the topological susceptibility completely undetermined without an independent contact prescription.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Independent Audit of Aguado \& Seiler (2005): Lattice Contact Bounds and Annulus Asymptotics}
+\label{subsec:aguado-seiler}
+
+To connect the abstract contact-term freedom above directly to lattice field theory, we carried out a complete independent audit of Aguado and Seiler~\cite{Aguado:2005kp} (extracting and checking all 12 assumptions, 6 validity limits, 8 definitions, 14 equations, and 7 claims) and rigorously established its 2D lattice decomposition, clipped-cell annulus bound, and 2D/4D continuum radial annulus asymptotics.
+
+\paragraph{The clash of positivities on a $d$-dimensional lattice ($d \in \{2, 4\}$).}
+Define the rescaled negative two-point correlator $F_a(x) := -a^{-2d}\langle q(0) q(x/a) \rangle$ ($x \in a\Z^d$) for a dimension-$d$ topological density $q$ ($d = 2$ for 2D $O(3)$ and $\C P^{N-1}$ sigma models; $d = 4$ for 4D Yang--Mills/QCD), and assume at $\theta = 0$ both lattice reflection positivity $F_a(x) \ge 0$ ($x \neq 0$) and susceptibility nonnegativity $\chit^a := -\sum_{x \in a\Z^d} a^d F_a(x) \ge 0$ (with $\langle q(0)^2\rangle < \infty$ and summable separated sum). Separating the origin yields the exact lattice decomposition
+\begin{equation}
+  \chit^a = a^{-d}\langle q(0)^2 \rangle - \sum_{x \in a\Z^d \setminus \{0\}} a^d F_a(x) \ge 0,
+  \qquad\text{equivalently}\qquad
+  \langle q(0)^2 \rangle \ge \sum_{x \in a\Z^d \setminus \{0\}} a^{2d} F_a(x).
+  \label{eq:lattice-decomp}
+\end{equation}
+Whenever $F_a(x) > 0$ at even a single separated site, the coincident-point variance must be strictly positive ($\langle q(0)^2\rangle > 0$), and $\chit^a$ is the remainder of a cancellation between two positive terms.
+
+\paragraph{Rigorous 2D clipped-cell annulus bound and verified source corrections.}
+In Ref.~\cite{Aguado:2005kp}, the printed unscaled 2D contact inequality writes $\langle q(0)^2\rangle \ge \sum_{x\neq 0} a^2 F_a(x)$, omitting a factor of $a^2$ (violated directly at $a = 1/2$, $\langle q(0)^2\rangle = 1$, separated sum $2$, $\chit^a = 2$, where the true $a^4$-weighted sum is $1/2 \le 1 < 2$). The subsequent Riemann-sum display omits a matching cell-area factor $a^2$, so the two omissions cancel in the final factor-of-$2$ bound.
+
+Formulating the continuum comparison rigorously via piecewise-constant extension of $F_a$ onto half-open cells $C_x = x + [-a/2,a/2)^2$ ($x \in a\Z^2$) over the annulus $A = \{y \in \R^2 : \varepsilon \le |y| \le \Lambda\}$ proves the exact 2D clipped-cell theorem: assuming inner-radius clearance $\varepsilon > a\sqrt{2}/2$ (so the origin cell $C_0$, where $F_a(0) \le 0$, is disjoint from $A$; in 4D the half-diagonal requires $\varepsilon > a$), full-lattice positivity $F_a(x) \ge 0$ for all $x \neq 0$, summability, $\chit^a \ge 0$, integrability of $F_0 \ge 0$ on $A$, and almost-everywhere continuum-pointwise relative uniformity $|F_a(y) - F_0(y)| \le \frac{1}{2} F_0(y)$ on $A$,
+\begin{align}
+  \frac{1}{2}\int_{\varepsilon \le |y| \le \Lambda} F_0(y)\,\mathrm{d}^2y
+  &\le \sum_{x \neq 0} |A \cap C_x|\,F_a(x)
+  \le \sum_{x \neq 0} a^2 F_a(x)
+  \le a^{-2}\langle q(0)^2 \rangle, \nonumber\\
+  \implies\qquad
+  \int_{\varepsilon \le |y| \le \Lambda} F_0(y)\,\mathrm{d}^2y &\le 2 a^{-2}\langle q(0)^2 \rangle,
+  \label{eq:annulus-2d}
+\end{align}
+without requiring any whole-space limit interchange. Combined with the tree-level perturbative bound $\langle q(0)^2 \rangle \le c_{\mathrm{pt}}/\beta^2$ ($\beta > 0$), this yields $\int_A F_0(y)\,\mathrm{d}^2 y \le 2 c_{\mathrm{pt}}/(\beta^2 a^2)$.
+
+\paragraph{Exact 2D and 4D continuum radial annulus asymptotics and the two scenarios.}
+For the canonical power-law ($\gamma = 0$) and logarithmically softened ($\gamma \in \R$) short-distance profiles $F_0(x) = c\,|x|^{-2d}\bigl(\log\frac{1}{\mu|x|}\bigr)^{-\gamma}$ on the annulus $\varepsilon \le |x| \le \Lambda$ ($\omega_2 = 2\pi$, $\omega_4 = 2\pi^2$), exact radial evaluation gives:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Naive power law ($\gamma = 0$):} Closed forms $I_2(\varepsilon,\Lambda) = \pi c(\varepsilon^{-2} - \Lambda^{-2})$ and $I_4(\varepsilon,\Lambda) = \frac{\pi^2 c}{2}(\varepsilon^{-4} - \Lambda^{-4})$ for all $\varepsilon, \Lambda > 0$.
+  \item \textbf{Pole-avoidance condition ($\mu\Lambda < 1$):} For $\mu > 0$, $\log(1/(\mu r))$ stays strictly positive on $[\varepsilon, \Lambda]$ when $\mu\Lambda < 1$, whereas if $\mu\Lambda \ge 1$ and $\varepsilon \le 1/\mu$ the logarithm vanishes at $r = 1/\mu$ inside the integration interval (producing a non-integrable double pole at $\gamma = 2$).
+  \item \textbf{Universal leading asymptotic ($\mu, \Lambda > 0$, $\mu\Lambda < 1$):} Changing variables to $t = \log(1/(\mu r))$ and integrating by parts proves that for $d \in \{2, 4\}$ (with unit-sphere area $\omega_d = 2\pi^{d/2}/\Gamma(d/2)$, and analogously for general $d \ge 1$) and every real $\gamma$:
+  \begin{equation}
+    \lim_{\varepsilon \to 0^+} \varepsilon^d \left(\log\frac{1}{\mu\varepsilon}\right)^{\!\gamma} I_d(\varepsilon, \Lambda; c, \mu, \gamma)
+    = \frac{\omega_d c}{d}
+    = \begin{cases}
+      \pi c & (d = 2), \\
+      \dfrac{\pi^2 c}{2} & (d = 4).
+    \end{cases}
+    \label{eq:annulus-asymp}
+  \end{equation}
+  \item \textbf{Sharp physical dichotomy ($\beta_{\mathrm{crt}} = \infty$ vs.\ finite $\beta_{\mathrm{crt}}$):} Setting $\varepsilon = a d_{\mathrm{cut}}$ ($d_{\mathrm{cut}} \ge \sqrt{2}/2$ in 2D and $d_{\mathrm{cut}} \ge 1$ in 4D ensure $|A \cap C_0| = 0$, with strict inequality giving $A \cap C_0 = \emptyset$) and combining Eq.~\eqref{eq:annulus-asymp} with the annulus bound $a^d I_d(a d_{\mathrm{cut}}, \Lambda) \le 2\langle q(0)^2\rangle \le 2 c_{\mathrm{pt}}/\beta^2$ yields three exact consequences:
+  \begin{enumerate}[leftmargin=*,itemsep=1pt]
+    \item If $\beta_{\mathrm{crt}} = \infty$ (asymptotic freedom, $\beta \to \infty$ as $a(\beta) \to 0^+$), then $a^d I_d \to 0$, which \emph{rules out} any unsuppressed positive power-law lower bound $F_0(x) \ge c_0 |x|^{-2d}$ ($c_0 > 0$) near $0$. (An upper bound $O(|x|^{-2d})$ alone produces no contradiction.)
+    \item Under logarithmic asymptotic scaling $\beta \sim K |\log a|$ ($K > 0$), single-log softening ($\gamma = 1$) in 2D with $c > 0$ \emph{strictly exceeds} $c_0/(K^2 \log^2(1/(\mu\varepsilon))\varepsilon^2)$ for every real $c_0$ as $\varepsilon \to 0^+$ and is therefore ruled out (the positivity hypothesis $c > 0$ is sharp: for $c_0 \ge 0$, setting $c = 0$ makes the integral vanish identically and breaks the strict inequality). Double-log RG-improved softening ($\gamma = 2$, $F_0(x) \sim c\,|x|^{-2d}(\log(\mu|x|))^{-2}$) matches the $O(a^{-d}|\log a|^{-2})$ order and is consistent with the perturbative bound provided the prefactor inequality $\pi c/d_{\mathrm{cut}}^2 \le 2 c_{\mathrm{pt}}/K^2$ (2D) or $\pi^2 c/(2 d_{\mathrm{cut}}^4) \le 2 c_{\mathrm{pt}}/K^2$ (4D) holds.
+    \item Conversely, a finite critical coupling $\beta_{\mathrm{crt}} < \infty$ permits an unsuppressed power law $c_0 |x|^{-2d}$ subject to $\pi c_0 / d_{\mathrm{cut}}^2 \le 2 c_{\mathrm{pt}} / \beta_{\mathrm{crt}}^2$ (2D) or $\pi^2 c_0 / (2 d_{\mathrm{cut}}^4) \le 2 c_{\mathrm{pt}} / \beta_{\mathrm{crt}}^2$ (4D).
+  \end{enumerate}
+\end{itemize}
+
+\paragraph{Additional verified audit points in Aguado \& Seiler~\cite{Aguado:2005kp}.}
+Our source audit also recorded six technical caveats and printed conventions to track when citing Ref.~\cite{Aguado:2005kp}:
+(i) the printed 2D $O(3)$ action $S = +\sum_{\langle xy\rangle} s(x)\cdot s(y)$ with weight $e^{-\beta S}$ is \emph{antiferromagnetic} for $\beta > 0$, reversing the sign of the field-theoretic correlator $F_a(x)$ on odd bipartite sites relative to the ferromagnetic action $S = -\sum_{\langle xy\rangle} s(x)\cdot s(y)$;
+(ii) the printed 4D continuum density coefficient $\frac{g^2}{32}\pi^2$ differs by $\pi^4$ from the standard $\frac{g^2}{32\pi^2}$;
+(iii) the massive decay rate is printed as ``exponentially in $\ell_0|x|$'' instead of $|x|/\ell_0$, and the Schwinger-model remark cross-references the annulus inequality instead of the two-term susceptibility decomposition;
+(iv) the perturbative upper estimate $\langle q(0)^2\rangle \le c_{\mathrm{pt}}/\beta^2$ alone neither establishes the lower annulus inequality $a^d I_d \le 2\langle q(0)^2\rangle$ nor forces relative near-cancellation $T/m \to 1$ (e.g.\ a trial contact moment $m = \beta^{-3}$ satisfies the upper bound yet violates the annulus lower bound at small $a$);
+(v) in the RG expansion $F_0(x) = g^2(x)|x|^{-4} + O(g^3(x))$, the running coupling $g(x)$ is distinct from the bare parameter $1/\beta$; and
+(vi) for nonlocal chiral/overlap 4D densities where reflection positivity is only evidenced at lattice distances $> 2$, negative short-distance terms at $0 < |x|/a \le 2$ would sit on the same side as the contact term and invalidate the full-lattice sum bound unless excluded separately.
+
+%======================================================================
+\section{Continuum Vacuum Structure and Non-Singlet vs.\ Singlet Axial Identities}
+\label{sec:vacua-pcac}
+%======================================================================
+
+Two final structural checks test what the continuum vacuum-decomposition and PCAC axioms of Ref.~\cite{OpenAIQCD2026} actually fix—and what they leave open for Strong $CP$ physics.
+
+\subsection{Ensemble Averaging vs.\ Pure Vacuum Components and Spontaneous Parity Breaking}
+\label{subsec:vacua}
+
+In the continuum Wightman decomposition, the ensemble Schwinger kernel $S_n(x)$ is expressed as an average over a compact probability space $(X, \mu)$ of pure vacuum kernels $S_n^{(p)}(x)$ (with full open support of $\mu$ and continuous $p \mapsto S_n^{(p)}(x)$ on separated configurations $x \in \Conf_n$). Defining the mean squared complex deviation $\sigma^2(x) := \int_X |S_n^{(p)}(x) - S_n(x)|^2\,\mathrm{d}\mu(p)$, the exact variance identity
+\begin{equation}
+  \sigma^2(x) = \int_X \bigl|S_n^{(p)}(x)\bigr|^2\,\mathrm{d}\mu(p) - |S_n(x)|^2 \ge 0
+  \label{eq:vac-variance}
+\end{equation}
+establishes an exact equivalence: every pure vacuum component agrees with the ensemble value ($S_n^{(p)}(x) = S_n(x)$ for all $p \in X$) \emph{if and only if} $S_n^{(p)}(x)$ is constant across $p$, \emph{if and only if} $S_n^{(p)}(x) = S_n(x)$ $\mu$-almost everywhere, \emph{if and only if} $\sigma^2(x) = 0$ (equivalently $\int |S_n^{(p)}(x)|^2\,\mathrm{d}\mu = |S_n(x)|^2$). Concrete countermodels show that full open support, continuity, and probability normalization $\mu(X) = 1$ are each non-redundant, and that an ensemble average alone never forces constancy across pure components.
+
+Applying this decomposition to one-point functions exposes a sharp physical split between \emph{proper rotations} and \emph{improper reflections} ($P$/$CP$):
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Ensemble-level improper-reflection selection rule:} If the scaling kernel $S$ satisfies full improper-reflection covariance, any reflection-odd field $v$ ($R v = -v$) has identically vanishing ensemble one-point function $\langle v(x)\rangle_{\mathrm{ens}} = 0$ everywhere.
+  \item \textbf{Proper vs.\ improper split inside pure vacua:} Because each individual pure vacuum component obeys Euclidean covariance under \emph{proper} rotations, any one-point function odd under a proper rotation vanishes identically in \emph{every} pure component, and reflected adjunction conjugates each component's one-point value. By contrast, Euclidean covariance inside pure components does \emph{not} enforce covariance under improper reflections: componentwise improper-reflection covariance holds for component $p$ if and only if $\langle v(x)\rangle_p = 0$, and every pure component has $\langle v(x)\rangle_p = 0$ if and only if $\int_X |\langle v(x)\rangle_p|^2\,\mathrm{d}\mu(p) = 0$.
+  \item \textbf{Concrete spontaneous parity-breaking mixture:} An explicit all-arity two-component Euclidean model satisfying all thirteen continuum Euclidean axioms on both components and on their $50/50$ ensemble average gives pseudoscalar one-point values $+3/2$ and $-3/2$ in the two pure components (breaking improper-reflection covariance in every pure vacuum, with second moment $9/4$) while the ensemble average vanishes identically. Physically, a parity-conserving ensemble average constructed from a parity-symmetric regulator can therefore conceal spontaneous $P$/$CP$ breaking in every pure vacuum component (the exact mechanism relevant to Dashen-type $\theta = \pi$ degeneracy or $\theta$-vacuum mixtures).
+\end{itemize}
+
+\subsection{Off-Diagonal PCAC Relations vs.\ the Missing Singlet Axial Anomaly}
+\label{subsec:pcac}
+
+In the continuum massive QCD target~\cite{OpenAIQCD2026}, the built-in PCAC relations apply strictly to \emph{distinct} flavour pairs $i \neq j$. For every $i \neq j$, they uniquely fix the divergence coefficient of the off-diagonal axial current $\partial_\mu A_\mu^{ij}$ against both normalizations of the pseudoscalar density:
+\begin{equation}
+  \partial_\mu A_\mu^{ij} = c\,P^{ij} \iff c = c_{\mathrm{ax}}^{ij},
+  \qquad\text{and}\qquad
+  \partial_\mu A_\mu^{ij} = c\,P_{\mathrm{ren}}^{ij} \iff c = m_i + m_j,
+\end{equation}
+where the renormalized pseudoscalar $P_{\mathrm{ren}}^{ij}$ is strictly nonzero under the continuum mass-fit hypotheses (and would collapse to zero if either $c_{\mathrm{ax}}^{ij} = 0$ or $m_i + m_j = 0$). Crucially, the \emph{flavour-singlet} ($i = j$) axial Ward identity—with its anomaly coefficient, contact terms, and matching onto the finite-lattice Wilson breaking operator $X_{W,f_0}$ of Eq.~\eqref{eq:local-axial-ward}—is not supplied by these off-diagonal identities and must be constructed as a separate dynamical step.
+
+%======================================================================
+\section{Consolidated Synthesis and Open Physics Questions}
+\label{sec:synthesis}
+%======================================================================
+
+Table~\ref{tab:synthesis} summarizes the consolidated status of all physics pillars investigated in Topic~002 to date.
+
+{\scriptsize
+\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{8.85cm}@{}}
+\caption{Consolidated preliminary physics status for Topic~002 (\texttt{002-continuum-qcd-topology}).}
+\label{tab:synthesis}\\
+\toprule
+\textbf{Physics Pillar} & \textbf{Status} & \textbf{Established Result and Exact Scope} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Physics Pillar} & \textbf{Status} & \textbf{Established Result and Exact Scope} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Regulator normalization \& scaling-path positivity & Certified & $\langle 1\rangle_R = 1 \iff Z_R \neq 0$ (totalized collapse to $0$ at $Z_R = 0$). Actual scaling paths transfer $Z_{R_i} > 0$ and $\langle 1\rangle_{R_i} = 1$ at every step $i$ via their terminal-density normalization axioms. \\[3pt]
+Six-flavour determinant signs \& mass thresholds & Certified & Three paired doublets $\implies \rho_R \ge 0$, $Z_R \ge 0$ for all real masses. Sharp single-flavour threshold: $\det D_W > 0$ for all $U$ on $m > a$ iff $a \ge 0$ (on $m \ge a$ iff $a > 0$), and outside $[-8,0]$. Six nonnegative distinct masses $\implies Z_R > 0$ (strict $\rho_R > 0$ iff all $m_f > 0$; explicit zero mode at $m=0$). Distinct bare masses intersecting $(-8,0)$ induce a genuine sign problem ($\rho_R < 0, =0, >0$) on every $n \ge 1$, compatible with $Z_R > 0$; whether Wilson $w_{\mathrm{W}}$ allows $Z_R \le 0$ is open. \\[3pt]
+Hypercubic symmetries \& first moments & Certified & Every signed lattice isometry $(s,b)$ and seam shift $t \mapsto t'$ acts unitarily on $D_W$, leaving $\rho_R$ and $Z_R$ invariant. Symmetry-odd charges have $\langle Q\rangle_{R,\mathrm{raw}} = \langle Q\rangle_R = 0$ unconditionally; odd parity is the unique nontrivial affine law constraining continuous charges. \\[3pt]
+Continuous vs.\ excised integer charges & Certified & $SU(3)$ and $\GN$ are path-connected $\implies$ every globally continuous integer charge is constant ($E''(0) = 0$, zero $\theta$-response). Excising a closed subset $D^c$ restores discontinuous $\{0,1\}$-valued charges with $E''(0) = p(1-p)/V > 0$ on every positive-weight regulator; zero curvature weakens from pointwise to a.e.\ constancy. \\[3pt]
+Finite-volume $\theta$-tilt response & Certified & For bounded measurable $Q$, local nonvanishing around $\theta=0$ holds iff $Z_R \neq 0$, with radii $|Z_R|/(M_1^{\mathrm{abs}}+1)$ and $\pi/(2Q_{\max})$ (for $\rho_R \ge 0$). Observable derivatives at $\theta = 0$ give $i\Cov_R(\mathcal{O},Q)$ and $-\kappa_3(\mathcal{O},Q,Q)$; $E''(0) = (\langle Q^2\rangle_R - \langle Q\rangle_R^2)/V$ is real and branch-independent, with nonnegativity requiring $\rho_R \ge 0, Z_R > 0$. \\[3pt]
+Fermionic axial charge \& local Ward identity & Certified & $Q_{\mathrm{ax}} = m\RePart\Tr(D_W^{-1}\gamma_5)$ is globally continuous, non-constant, and mirror-odd iff $m \notin [-8,0]$ (diverges on $[-8,0)$). Exact single-flavour local axial Ward identity has unit Berezin Jacobian and isolates the nonzero Wilson term $X_{W,f_0}$ as the sole finite-lattice anomaly source. \\[3pt]
+Extensive zero-free radius scaling & Certified (1D models); transfer matrix open & Moment bounds shrink as $\Theta(1/n)$ or $\Theta(1/\sqrt{n})$, while true nearest real zeros remain fixed for i.i.d.\ charges ($\pi/2$) and 1D locally correlated edge-sum chains ($\pi/4$), vs.\ $\pi/(2n) \to 0$ for globally coherent charges. Non-factorizing $2\times 2$ transfer matrix is open. \\[3pt]
+Energy-density vs.\ curvature convergence & Certified & Real-axis uniform convergence $E_k \to 0$ fails to control $E_k''(0)$ (jump, divergence, oscillation); neither complex-disc zero-freeness nor $|g_k(z)| \le e^{CV_k}$ suffices alone. Both together force curvature convergence via Borel--Carath\'eodory + Vitali (even from $\RePart E_k$ alone via conjugate symmetry). \\[3pt]
+Scaling path vs.\ iterated limits \& collisions & Certified & Finite-set coupling thresholds do not imply uniform thresholds over $(0,\infty)$ or $[1,2]$. Separated compact-uniform estimates determine $S_n$ on $\Conf_n$ but impose no constraint at collisions. Convergence along one joint $(N_i, R_i)$ path imposes no constraint on iterated limits. \\[3pt]
+Reflection positivity \& gluonic density & RP certified; $q_{\mathrm{gl}}$ pending review & Time-reflection-odd fields obey $G_{vv}(z, z+r\hat e_3) \le 0$ and $< 0$ at some $r > 0$. Horizon-8 contraction $q_{\mathrm{gl}} = F_{01}\!\cdot\!F_{23} - F_{02}\!\cdot\!F_{13} + F_{03}\!\cdot\!F_{12}$ is nonzero and time-odd (complete; awaiting independent review). \\[3pt]
+Contact-term distributions & Certified & RP excludes positive Borel measures. Signed order-$\le k$ extensions exist via Taylor subtraction for $m \le k+3$ ($k=5$ for $m=8$) and differ uniquely by $\binom{k+4}{4}$ $\delta_0$-derivatives. Pairing against $\psi \equiv 1$ near $0$ shifts only by $c_0$ (arbitrary in $\C$ or $\R$, unconstrained by $O(4)$). \\[3pt]
+Clash of positivities (Aguado--Seiler~\cite{Aguado:2005kp}) & Audit, 2D lattice \& 2D/4D integrals certified; 4D lattice open & Repaired cancelling $a^2$ omissions and action/coefficient conventions; proved 2D clipped-cell bound ($\varepsilon > a\sqrt{2}/2$) and exact 2D/4D radial asymptotics ($\pi c$, $\pi^2 c/2$, pole threshold $\mu\Lambda < 1$, sharp 2D $\gamma=1$ failure). Rules out unsuppressed $c_0|x|^{-2d}$ at $\beta_{\mathrm{crt}} = \infty$. 4D lattice upgrade is open. \\[3pt]
+Pure vacua \& off-diagonal PCAC & Certified & Variance identity characterizes constant vacuum components; proper-rotation odd one-point functions vanish in every pure component, whereas ensemble-level parity can mask spontaneous $P$-breaking in pure vacua. Built-in PCAC fixes $i \neq j$ only, leaving singlet $U(1)_A$ open. \\
+\end{longtable}
+}
+
+\paragraph{Open physics frontiers.}
+The results above draw a sharp boundary between what follows from finite-volume lattice structure and axiomatic Euclidean analysis, and what requires genuinely new analytical or nonperturbative 4D QCD input:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Immediate analytical milestones in progress:} (a) upgrading the 2D lattice contact-vs.-separated decomposition and clipped-cell annulus bound (Eqs.~\eqref{eq:lattice-decomp}--\eqref{eq:annulus-2d}) to 4D ($a^4$/$a^8$ weights and $\varepsilon > a$ clearance) to complete the formal 4D dichotomy of Ref.~\cite{Aguado:2005kp}; (b) analyzing a genuine non-factorizing $2\times 2$ positive transfer matrix $T(\theta) = \bigl(\begin{smallmatrix} a e^{i\theta} & b \\ b & a e^{-i\theta}\end{smallmatrix}\bigr)$ ($a,b > 0$) on a periodic ring to characterize Lee--Yang zero accumulation in correlated systems; and (c) completing independent adversarial verification of the horizon-eight gluonic pseudoscalar density sign theorem.
+  \item \textbf{Lattice-to-continuum topological charge and renormalization:} Constructing an explicit renormalized 4D lattice topological density (via admissibility-cut geometric charges, gradient flow, or chiral/overlap operators), determining whether reflection positivity holds down to short lattice separations or fails at $|x|/a \le 2$, and controlling the multiplicative renormalization and physical contact-term prescription that fix $c_0$ and $\chit$ in the continuum limit.
+  \item \textbf{Continuum singlet $U(1)_A$ anomaly matching:} Controlling the continuum scaling limit of the explicit Wilson axial-breaking operator $X_{W,f_0}$ in Eq.~\eqref{eq:local-axial-ward} and matching its anomaly coefficient and contact terms to the continuum gluonic pseudoscalar density $q_{\mathrm{gl}}$.
+  \item \textbf{Uniform Lee--Yang zero-freeness and limit-order comparison in 4D massive QCD:} Determining whether a volume- and spacing-uniform complex-disc zero-free exponential bound~\eqref{eq:exp-bound} holds along a six-flavour massive QCD scaling trajectory—and establishing whether the continuum-first and thermodynamic-first limits commute for local observables and the topological susceptibility. Only after matching observables, boundary conditions, contact prescriptions, and vacuum selection can the continuum massive QCD framework be confronted directly with the Strong $CP$ order-of-limits claims audited in Topic~001.
+\end{enumerate}
+
+%======================================================================
+\begin{thebibliography}{9}
+
+\bibitem{Aguado:2005kp}
+M.~Aguado and E.~Seiler,
+\emph{The Clash of positivities in topological density correlators},
+Phys.\ Rev.\ D \textbf{72}, 094502 (2005),
+\href{https://arxiv.org/abs/hep-lat/0503015}{arXiv:hep-lat/0503015v2} [hep-lat].
+
+\bibitem{OpenAIQCD2026}
+Yang--Mills Group,
+\emph{Massive Six-Flavour Wilson QCD Finite Regulator and Continuum Target Specification},
+pinned reference archive \texttt{OpenAI-QCD-20261104} (commit \texttt{53f81ca}),
+\url{https://github.com/yang-mills-group/OpenAI-QCD-20261104}.
+
+\end{thebibliography}
+
+\end{document}
