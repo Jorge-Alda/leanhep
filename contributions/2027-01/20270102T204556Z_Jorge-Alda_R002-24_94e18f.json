@@ -1,0 +1,36 @@
+{
+  "id": "20270102T204556Z_Jorge-Alda_R002-24_94e18f",
+  "task_id": "R002-24",
+  "reviewed_task_id": "T002-24",
+  "topic": "002-continuum-qcd-topology",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T002-24] Certified T002-24 (LeanHEP.Topics.ContinuumQCD.GluonicDensity): all 24 proved theorems and supporting definitions are sorry-free, depend only on standard axioms, cite 47 verified pinned declarations via checkSource, and match their docstrings and public summary with no division-by-zero hazards (the only inverse is the self-inverse orthogonal reflection Signed.reflect r). The audit witness R002_24.lean proves index antisymmetry, pair-symmetry, and repeated-axis vanishing of UV.dotF at horizon 8; proves that the 24-term S_4 Levi-Civita contraction of UV.dotF equals 8 • density.val; verifies that density is odd under UV.adj r and A.adj 8 r for all four axes r (contrasted with time-reflection-even dotF 0 1 0 1, dotF 0 3 0 3, and Complex.I • density); independently probes all three signed pairings of density (+1, -1, +1) plus a pure-01 vanishing probe via constant Maxwell fields to establish C-linear independence of Free.projection density and Free.projection squareLabel; conditionally on hc : X.Content P T and hS : Fields.Euclidean S at each scale k, proves that scaling density by Complex.I yields a nonzero time-reflection-even field whose two-point function is >= 0 at every positive time separation from any base point and > 0 at some positive time separation r > 0 from the origin, and applies ReflectionOdd.not_ae_nonneg to X.choice k density; and conditionally on hc : X.Content P T alone derives strict negativity of the free Wick two-point function of density at every positive time separation r > 0 from the origin via hc.detects.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/reviews/R002-24.yaml",
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_24.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 32,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1166,
+  "created_at": "2027-01-02T20:45:56Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "c9d4682cc31d29df392e8b58c97572cfb5f671869a6bd432ddf62c321e5666c6",
+    "report_sha256": "02cef54ab5034b2ace478174b4ee7941fc2bb3559636da0fce04e2829b450134",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-02T20:44:58Z"
+  }
+}
