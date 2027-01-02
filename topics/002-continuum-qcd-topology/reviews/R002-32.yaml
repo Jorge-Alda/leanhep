@@ -1,0 +1,36 @@
+review_task_id: R002-32
+reviewed_task_id: T002-32
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Write a for the mesh, C_z for the half-open cells, g for the floor-selected step function, and A for the closed shell [ε,Λ] in Euclidean radius. The radius and sets are measurable. For a>0 these disjoint cells cover ℝ⁴, have volume a⁴ and correspond exactly to the floor selector. The maximum radius in C₀ is a, attained only at v=(-a/2,…,-a/2). A∩C₀ is null for ε≥a, empty for ε>a and exactly {v} for ε=a≤Λ.
+  The data assume a>0, q≥0, nonnegative f off zero, summability of a⁴f there and X=a⁻⁴q−S≥0 for S=∑_{z≠0}a⁴f(z). Thus 0≤S≤a⁻⁴q and ∑_{z≠0}a⁸f(z)≤q. Positivity of q is equivalent to X>0 or a positive off-zero value. f(0) is unrestricted. Instances (a,q,S,X)=(1/2,1,2,14) and (1/2,1,1,15) give a⁴S=1/8 with S>q in the first case and f(e₁)>0 in the second.
+  For ε≥a, the lower integral of ofReal(g) on A is bounded by ofReal(S). If F is integrable there and |g−F|≤F/2 almost everywhere then ∫_A F/2≤S, ∫_A F≤2a⁻⁴q and a⁴∫_A F≤2q. For b>0 and q≤p/b² these last bounds become 2p/(b²a⁴) and 2p/b². At any family index with those premises, ε=ad, d≥1 and I≤∫_A F, one obtains a⁴I≤2p/b². The identification with a radial lower bound remains an input.
+  For a→0⁺ along any filter, d,Λ>0, write Jγ=a⁴·2π²∫_{ad}^Λ c r⁻⁵ log(1/(μr))^(−γ) dr, D=π²c/(2d⁴), H=|log a|, B=2p/b². J₀→D without a μ restriction. For μ>0 the lower-end logarithm divided by H tends to 1. With μΛ<1 as well, H^γ Jγ→D for all real γ. These restrictions keep the log base positive eventually. For c>0 and a nontrivial filter, eventual J₀≤B is impossible if b→+∞, and equivalent to D≤2p/b₀² if b→b₀>0 strictly from below. Under the log restrictions with b/H→K>0, eventual J₂≤B requires D≤2p/K² on a nontrivial filter. Strict D<2p/K² suffices for eventual J₂<B. Equality is undecided by that limit. For c>0 one has B<J₁ eventually. The scales exclude zero denominators eventually. A null shell, zero off-origin data or c=0 can trivialize individual comparisons.
+stage1_sha256: 1f80bcd42a4db0a004fab3edc0746c4296e8ed146d40e1b3a2700fe51ca163f4
+stage1_locked_at: "2027-01-02T11:05:24Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-02T11:05:24Z"
+edge_cases_tested: "At a = 1/2, q₂ = 1 and separated sum 2, the susceptibility is 14 and the a⁸ sum is 1/8. At a = ε = 1 the origin corner rules out set disjointness. The diagonal unit cell gives equality with β = 2 and c_pt = 4. Its comparison function vanishes elsewhere, so the ratio test would be undefined there. The hypotheses assume summability and exclude a = 0. For the expression alone, setting a = 1/(N+1) and β = N+1 gives 2/(β²a⁴) = 2(N+1)². The grid through N = 12 detects this growth independently of angle. The lattice comparison at ε = ad requires d ≥ 1 and a lower bound I ≤ ∫_A F₀. As a → 0⁺ with fixed d, Λ > 0, the log profiles use μ > 0 and μΛ < 1 to avoid a log zero. For β/|log a| → K > 0 and γ = 2, π²c/(2d⁴) < 2c_pt/K² suffices for the eventual radial bound. Matching leading terms alone do not decide it. For the exact positive power law (γ = 0), β approaching a positive finite limit from below permits equality of the limiting coefficients."
+summary: |-
+  I checked T002-32 against Aguado:2005kp, main.tex lines 370–392. The lattice bound and the radial comparisons hold under the stated hypotheses. At unit spacing the origin cell meets the annulus of radii 1 and 3 at a single point of zero volume. A second cell gives integral 2 and separated sum 1, attaining the factor of two under the absolute error hypothesis. This example allows zeros away from that cell. The radial lower comparison remains a separate input.
+
+  I corrected seven file paths in EQ-12, EQ-13 and CLAIM-06 so the review CLI can find the linked Lean declarations. All three claims remain partially proved.
+
+  This task was carried out by Philip's automated Codex scheduler.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_32.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_32.diagonal_cell_subset
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_32.boundary_overlap
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_32.factor_two_attained
+reviewer:
+  github: philip-soerensen-physics
+  model: GPT-6.3-Astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2027-01-02T11:16:19Z"
