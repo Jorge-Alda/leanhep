@@ -1405,14 +1405,21 @@ items:
     assumptions:
       - "Aghaie:2026pkf#ASSUMP-05"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.dirichletGreen_eq_min
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.dirichletGreen_boundary
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.dirichletGreen_bilinear_deriv
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:10:41Z"
-    notes: "Ai:2025quf#EQ-01 also contains a displacement term. T001_122.velocity_rectangles integrates the centered, normalized velocity kernels on rectangles for m, β > 0."
+    notes: "Ai:2025quf#EQ-01 also contains a displacement term. T001_122.velocity_rectangles integrates the centered, normalized velocity kernels on rectangles for m, β > 0.
+      T001-227 proves the algebraic/boundary/IBP and C1-bilinear distributional identities for dirichletGreen on [0, β] (I ≠ 0, β > 0); the path-integral derivation of ⟨η(τ)η(τ')⟩ = G is not formalized."
   - id: "Aghaie:2026pkf#CLAIM-08"
     kind: claim
     title: Cancellation over the whole interval
@@ -1437,14 +1444,17 @@ items:
     assumptions:
       - "Aghaie:2026pkf#ASSUMP-05"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.fluctuationSquareIntegral_eq_zero
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:18:07Z"
-    notes: "For displacement d = 2πn, T001_131.fixed_full gives n²/β for positive mass and β at each fixed-endpoint mode cutoff. Compare Ai:2025quf#EQ-02."
+    notes: "For displacement d = 2πn, T001_131.fixed_full gives n²/β for positive mass and β at each fixed-endpoint mode cutoff. Compare Ai:2025quf#EQ-02.
+      T001-227 proves fluctuationSquareIntegral_eq_zero for the Dirac-plus-constant fluctuation integral over [0, β]² (I ≠ 0, β > 0); the path-integral splitting eq:chi_4 -> eq:chi_5 is not formalized."
   - id: "Aghaie:2026pkf#CLAIM-09"
     kind: claim
     title: Limit inside the integral
@@ -1461,14 +1471,17 @@ items:
     assumptions:
       - "Aghaie:2026pkf#ASSUMP-05"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.fluctuation_order_noncommute
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:10:42Z"
-    notes: "Compare Ai:2025quf#EQ-01 and rotor_correlator_limit_first_susceptibility_pos for a fixed window counting one contact."
+    notes: "Compare Ai:2025quf#EQ-01 and rotor_correlator_limit_first_susceptibility_pos for a fixed window counting one contact.
+      T001-227 proves fluctuation_order_noncommute contrasting the (4π²β)⁻¹-normalized finite-β [0, β]² integral (limit 0 as β → ∞) against the pointwise β → ∞ kernel limit (-1/(β I) → 0) followed by the (4π²)⁻¹-normalized window integral (1 / (4 π² I) ≠ 0) for I > 0 and a ≤ 0 ≤ b; attribution to Ai:2025quf is interpretive."
   - id: "Aghaie:2026pkf#CLAIM-10"
     kind: claim
     title: Scope stated for the cancellation
@@ -1486,13 +1499,18 @@ items:
       - "Aghaie:2026pkf#ASSUMP-05"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.fluctuationSquareIntegral_eq_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.fluctuation_order_noncommute
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:10:42Z"
-    notes: "L468 and L592–597 discuss a different operation, taking a local limit inside a time integral. The finite-square cancellation uses both integrations on [0,β]."
+    notes: "L468 and L592–597 discuss a different operation, taking a local limit inside a time integral. The finite-square cancellation uses both integrations on [0,β].
+      T001-227 links fluctuationSquareIntegral_eq_zero ((4π²β)⁻¹-normalized finite-[0, β]² integral = 0 for I ≠ 0, β > 0) and fluctuation_order_noncommute (pointwise β → ∞ kernel limit -1/(β I) → 0 followed by (4π²)⁻¹-normalized window integral gives 1 / (4 π² I) ≠ 0 for I > 0, a ≤ 0 ≤ b); kept extracted because the full L470 claim of order-independence for the Gaussian piece is not proved."
   - id: "Aghaie:2026pkf#EQ-13"
     kind: equation
     title: Local source derivative
@@ -1509,13 +1527,18 @@ items:
     assumptions:
       - "Aghaie:2026pkf#ASSUMP-01"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.logZSecondDerivSmooth
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.logZSecondDeriv_sign_check
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:10:43Z"
+    notes: "T001-227 checks the disconnected c₁² cancellation and overall minus sign from L490 to #EQ-14 in logZSecondDeriv_sign_check (for I, c₁ : ℝ, countable ι, w_k ≥ 0, Δ_k > 0, and Summable (w_k / Δ_k)); the functional-derivative path-integral derivation from Z[θ(τ)] is not formalized."
   - id: "Aghaie:2026pkf#EQ-14"
     kind: equation
     title: Integrated momentum formula
@@ -1546,13 +1569,18 @@ items:
     assumptions:
       - "Aghaie:2026pkf#ASSUMP-01"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.integratedMomentum_eq_spectralSubtraction
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.logZSecondDeriv_sign_check
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:10:43Z"
+    notes: "T001-227 proves integratedMomentum_eq_spectralSubtraction (and logZSecondDeriv_sign_check) for I : ℝ, countable ι, w_k ≥ 0, Δ_k > 0, and Summable (w_k / Δ_k); the operator-level path-integral derivation is not formalized."
   - id: "Aghaie:2026pkf#EQ-15"
     kind: equation
     title: Integral of the spectral series
@@ -1576,14 +1604,20 @@ items:
     assumptions:
       - "Aghaie:2026pkf#ASSUMP-01"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.integral_Ioi_spectralCorr_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.integral_spectralCorr_eq_two_mul_tsum
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:15:47Z"
-    notes: The exponential integral uses positive excitation gaps.
+    notes: >-
+      The exponential integral uses positive excitation gaps.
+      T001-227 proves integral_spectralCorr_eq_two_mul_tsum via Tonelli under countable ι, w_k ≥ 0, Δ_k > 0, and Summable (w_k / Δ_k); Hilbert-space completeness inserting ∑ |n⟩⟨n| is an input.
   - id: "Aghaie:2026pkf#EQ-16"
     kind: equation
     title: Perturbation of the lowest level
@@ -1609,13 +1643,16 @@ items:
       - "Aghaie:2026pkf#ASSUMP-01"
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-04"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.perturbativeGroundEnergy_secondDeriv
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:10:44Z"
+    notes: "T001-227 proves perturbativeGroundEnergy_secondDeriv verifying the first and second derivatives at θ = 0 of the perturbative expansion (for I : ℝ, with Mathlib's a/0 = 0 at I = 0) for any remainder R with HasDerivAt R (R' θ) θ on a neighborhood of 0, R'(0) = 0, and HasDerivAt R' 0 0; Rayleigh-Schrodinger perturbation theory from H(θ) is not formalized."
   - id: "Aghaie:2026pkf#CLAIM-11"
     kind: claim
     title: Susceptibility from the three methods
@@ -1644,13 +1681,22 @@ items:
       - "Aghaie:2026pkf#ASSUMP-06"
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-04"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.perturbativeGroundEnergy_secondDeriv
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.rotorFreeGroundEnergy_secondDeriv
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.integratedMomentum_eq_spectralSubtraction
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.tendsto_rotorFullSecondMoment_atTop_beta
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:10:45Z"
+    notes: "T001-227 proves agreement of the spectral subtraction (integratedMomentum_eq_spectralSubtraction for countable ι, w_k ≥ 0, Δ_k > 0, Summable (w_k / Δ_k), reducing to 1/(4π²I) at w = 0), perturbative second derivative (perturbativeGroundEnergy_secondDeriv with M = 0 and remainder R satisfying HasDerivAt R (R' θ) θ near 0, R'(0) = 0, HasDerivAt R' 0 0), free-rotor branch curvature (rotorFreeGroundEnergy_secondDeriv), and sum-first Gaussian second moment limit (tendsto_rotorFullSecondMoment_atTop_beta for I > 0); full operator/path-integral equivalence and literature comparisons are not formalized."
   - id: "Aghaie:2026pkf#EQ-17"
     kind: equation
     title: Cutoff moment with time taken first
@@ -1668,14 +1714,23 @@ items:
       - "Aghaie:2026pkf#ASSUMP-05"
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-02"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.rotorCutoffSecondMoment
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.rotorCutoffSecondMoment_eq_cutoffVar
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.tendsto_beta_mul_rotorCutoffSecondMoment
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.tendsto_rotorCutoffSecondMoment_atTop_beta
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:10:45Z"
-    notes: "Compare Ai:2024cnp#CLAIM-03. L562 uses χ(Δ) for the iterated limit and L568 reuses it inside limits. Denote the finite ratio by \\(R(\\Delta,\\beta)\\) to distinguish the two operations."
+    notes: "Compare Ai:2024cnp#CLAIM-03. L562 uses χ(Δ) for the iterated limit and L568 reuses it inside limits. Denote the finite ratio by \\(R(\\Delta,\\beta)\\) to distinguish the two operations.
+      T001-227 proves rotorCutoffDenom_ge_one, tendsto_beta_mul_rotorCutoffSecondMoment (→ Δ(Δ+1)/3), tendsto_rotorCutoffSecondMoment_atTop_beta (→ 0 for every fixed Δ), and rotorCutoffSecondMoment_eq_cutoffVar linking to T001_57; the path-integral derivation of the Gaussian weights is an input."
   - id: "Aghaie:2026pkf#CLAIM-12"
     kind: claim
     title: Finite winding result
@@ -1692,14 +1747,20 @@ items:
     assumptions: []
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-02"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.tendsto_beta_mul_rotorCutoffSecondMoment
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.tendsto_rotorCutoffSecondMoment_atTop_beta
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:10:46Z"
-    notes: The ratio of sums is at most Δ² at zero angle. Compare RotorPoisson.FixedCutoff.tendsto_zero_iff in T001_24.
+    notes: >-
+      The ratio of sums is at most Δ² at zero angle. Compare RotorPoisson.FixedCutoff.tendsto_zero_iff in T001_24.
+      T001-227 proves tendsto_beta_mul_rotorCutoffSecondMoment (→ Δ(Δ+1)/3) and tendsto_rotorCutoffSecondMoment_atTop_beta (→ 0 for all fixed Δ : ℕ and I : ℝ); the path-integral interpretation of Δ is an input.
   - id: "Aghaie:2026pkf#EQ-18"
     kind: equation
     title: Sum before time
@@ -1722,14 +1783,28 @@ items:
     assumptions:
       - "Aghaie:2026pkf#ASSUMP-01"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.rotorFullSecondMoment
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.rotorFullSecondMoment_eq_connected
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.tendsto_rotorCutoffSecondMoment_atTop_cutoff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.rotorFullSecondMoment_eq_dual
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.tendsto_rotorFullSecondMoment_atTop_beta
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.secondMoment_order_noncommute
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:10:46Z"
-    notes: For the connected rotor, T001_63, LocalGlobalLimits.global_order_dependent, separates the global values when the two limits exist and the offset phase differs from −1.
+    notes: >-
+      For the connected rotor, T001_63, LocalGlobalLimits.global_order_dependent, separates the global values when the two limits exist and the offset phase differs from −1.
+      T001-227 proves tendsto_rotorCutoffSecondMoment_atTop_cutoff, rotorFullSecondMoment_eq_dual (via RotorPoisson.connected_eq_image_variance), tendsto_rotorFullSecondMoment_atTop_beta (→ 1 / (4 π² I) for I > 0), and secondMoment_order_noncommute; the path-integral derivation of the Gaussian weights is an input.
   - id: "Aghaie:2026pkf#CLAIM-13"
     kind: claim
     title: Spectrum as a check of the order
@@ -1749,14 +1824,19 @@ items:
       - "Aghaie:2026pkf#ASSUMP-01"
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-04"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.rotorFreeGroundEnergy_secondDeriv
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.secondMoment_order_noncommute
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:10:47Z"
-    notes: "Compare Ai:2024cnp#CLAIM-03. The fixed-sector result in rotor_finite_beta_integral_eq_and_tendsto_zero concerns Ai:2025quf#EQ-02."
+    notes: "Compare Ai:2024cnp#CLAIM-03. The fixed-sector result in rotor_finite_beta_integral_eq_and_tendsto_zero concerns Ai:2025quf#EQ-02.
+      T001-227 proves rotorFreeGroundEnergy_secondDeriv (= 1 / (4 π² I)) and secondMoment_order_noncommute for the 1D quantum rotor (I > 0); general path-integral interpretation is not formalized."
   - id: "Aghaie:2026pkf#EQ-19"
     kind: equation
     title: Contact term in the comparison with Ai et al.
@@ -1784,13 +1864,18 @@ items:
       - "Aghaie:2026pkf#ASSUMP-06"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.eq19_printed_discrepancy
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.logZSecondDeriv_sign_check
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:15:48Z"
-    notes: "L577 compares Eq. (4) of Ai:2025quf. The related registry entry Ai:2025quf#EQ-01 gives the local density correlator. In the conventions of L490 and L494–503 the replacements are \\(-\\delta(\\tau)/(4\\pi^2 I)\\) at L581 and \\(\\chi=-\\int d\\tau\\,\\delta^2\\log Z/(\\delta\\theta(\\tau)\\delta\\theta(0))\\) at L585, evaluated at zero source."
+    notes: "L577 compares Eq. (4) of Ai:2025quf. The related registry entry Ai:2025quf#EQ-01 gives the local density correlator. In the conventions of L490 and L494–503 the replacements are \\(-\\delta(\\tau)/(4\\pi^2 I)\\) at L581 and \\(\\chi=-\\int d\\tau\\,\\delta^2\\log Z/(\\delta\\theta(\\tau)\\delta\\theta(0))\\) at L585, evaluated at zero source.
+      T001-227 proves eq19_printed_discrepancy (for I > 0, printed L581 1/(4π²I²) equals 1/(4π²I) iff I = 1, and −1/(4π²I) ≠ 1/(4π²I)); kept extracted because the printed L581/L586 powers are inconsistent for I ≠ 1 and the L581 contact sign is opposite to L490 (with the overall minus sign omitted at L585) for all I > 0."
   - id: "Aghaie:2026pkf#CLAIM-14"
     kind: claim
     title: Ground-state input to the comparison
@@ -1810,13 +1895,17 @@ items:
       - "Aghaie:2026pkf#ASSUMP-06"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.zero_momentum_implies_shift_invariant_not_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:10:48Z"
-    notes: The implication from p = 0 on the state uses only that eigenvalue. Invariance alone also allows nonzero integer momentum.
+    notes: >-
+      The implication from p = 0 on the state uses only that eigenvalue. Invariance alone also allows nonzero integer momentum.
+      T001-227 proves zero_momentum_implies_shift_invariant_not_iff (p = 0 ⇒ exp(2πip) = 1, while p = 1 ≠ 0 witnesses failure of the converse over ℤ); kept extracted because the equivalence claim at L590 fails in the reverse direction and the broader ACGT comparison is not formalized.
   - id: "Aghaie:2026pkf#CLAIM-15"
     kind: claim
     title: Boundary interpretation
@@ -1863,14 +1952,21 @@ items:
     assumptions:
       - "Aghaie:2026pkf#ASSUMP-05"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.fluctuationSquareIntegral_eq_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.fluctuation_order_noncommute
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.combinedKernel_algebraic_cancellation
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:10:48Z"
-    notes: "Ai:2025quf#EQ-01 and Ai:2025quf#EQ-02 record the correlator and finite-time integral. T001_131.fixed_full gives the full fixed-endpoint integral."
+    notes: "Ai:2025quf#EQ-01 and Ai:2025quf#EQ-02 record the correlator and finite-time integral. T001_131.fixed_full gives the full fixed-endpoint integral.
+      T001-227 proves fluctuationSquareIntegral_eq_zero, fluctuation_order_noncommute, and combinedKernel_algebraic_cancellation (showing the unrestricted winding sum cancels the −1/(4π²βI) Dirichlet background at every finite β > 0 for I > 0); attribution to Ai:2025quf is interpretive."
   - id: "Aghaie:2026pkf#CLAIM-17"
     kind: claim
     title: Physical meaning assigned to χ
@@ -1891,14 +1987,21 @@ items:
       - "Aghaie:2026pkf#ASSUMP-06"
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-03"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.rotor_local_global_order_of_limits
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.combinedKernel_algebraic_cancellation
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.tendsto_combinedKernel_background
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:10:49Z"
-    notes: "Compare Ai:2024cnp#CLAIM-03 and the distinct local and global limits of LocalGlobal.order_of_limits."
+    notes: "Compare Ai:2024cnp#CLAIM-03 and the distinct local and global limits of LocalGlobal.order_of_limits.
+      T001-227 proves rotor_local_global_order_of_limits (specializing LocalGlobal.order_of_limits at s = t = 0, K = [-Δ, Δ], I > 0, a ≤ 0 ≤ b), combinedKernel_algebraic_cancellation (I > 0, β > 0), and tendsto_combinedKernel_background (I > 0); Aharonov-Bohm and 4D QCD analogies are not formalized."
   - id: "Aghaie:2026pkf#EQ-20"
     kind: equation
     title: Pendulum eigenvalue problem
@@ -3278,10 +3381,15 @@ items:
     assumptions:
       - "Aghaie:2026pkf#ASSUMP-01"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.susceptibilitySpectral
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_227.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_227.integratedMomentum_eq_spectralSubtraction
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:15:51Z"
+    notes: "T001-227 proves integratedMomentum_eq_spectralSubtraction deriving susceptibilitySpectral from the integrated spectral correlator under countable ι, w_k ≥ 0, Δ_k > 0, and Summable (w_k / Δ_k); operator-level derivation is not formalized."
