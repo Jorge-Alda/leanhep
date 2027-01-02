@@ -489,7 +489,8 @@ items:
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T11:24:21Z"
-    notes: "The author refers to Supplementary Eq. S66 of Ai:2020ptm. Compare Ai:2020ptm#EQ-34. LatticeParity.sector_iff in T001_77 treats functions on ℤ with a shift eigenvalue. The displayed sum here is formal."
+    notes: "The author refers to Supplementary Eq. S66 of Ai:2020ptm. Compare Ai:2020ptm#EQ-34. LatticeParity.sector_iff in T001_77 treats functions on ℤ with a shift eigenvalue. The displayed sum here is formal.
+      T001-229 takes the sector phases as input. The construction of states by the infinite sum over winding numbers is outside the finite model."
   - id: "Bhattacharya:2025qsk#EQ-03"
     kind: equation
     title: Matrix elements of a gauge-invariant operator
@@ -509,13 +510,16 @@ items:
       - "Bhattacharya:2025qsk#ASSUMP-08"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_229.lean
+        declaration: LeanHEP.Topics.StrongCP.T001_229.offDiagonal_eq_zero
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T11:24:21Z"
-    notes: "The delta and phase follow the printed convention. Compare Ai:2020ptm#CLAIM-06. AngleObservables.superselection_of_commutation in T001_177 gives a vanishing matrix element for disjoint angular supports in a lattice model."
+    notes: "The delta and phase follow the printed convention. Compare Ai:2020ptm#CLAIM-06. AngleObservables.superselection_of_commutation in T001_177 gives a vanishing matrix element for disjoint angular supports in a lattice model.
+      T001-229 proves that a finite matrix commuting with a diagonal phase operator has zero entries between sectors whose phase eigenvalues differ."
   - id: "Bhattacharya:2025qsk#CLAIM-01"
     kind: claim
     title: Point of disagreement over physical CP violation

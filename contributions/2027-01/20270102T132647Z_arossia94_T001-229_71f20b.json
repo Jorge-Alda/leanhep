@@ -1,0 +1,34 @@
+{
+  "id": "20270102T132647Z_arossia94_T001-229_71f20b",
+  "task_id": "T001-229",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "In a finite complex Hilbert space with one-dimensional sectors, diagonal expectations are weighted by squared amplitudes. For normalized weights, factorization for every pair of scalar diagonal observables holds exactly when one sector has unit weight. For a fixed pair the defect is the weighted covariance, equal to (a₀ − a₁)(b₀ − b₁)/4 for two equal weights. This tests the finite algebraic equality in Benabou EQ-29 through EQ-31.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_229.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 8,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1309,
+  "created_at": "2027-01-02T13:26:47Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "adf5bc126fc3aae203799d63549113ab60dd3fe3c2baeb3b2b166a5005aad3f3",
+    "report_sha256": "72e9f534f816ea192d83461cae523a8d6009ad44380c9025dcc7adb59f709e18",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 5,
+    "attested_at": "2027-01-02T13:07:29Z"
+  }
+}
