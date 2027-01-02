@@ -2,7 +2,7 @@
 
 - **Topic ID:** `002-continuum-qcd-topology`
 - **Status:** `active`
-- **Last Generated:** `2027-01-01T13:28:16Z`
+- **Last Generated:** `2027-01-02T07:39:04Z`
 
 Under which conditions does the vacuum angle affect local observables in massive QCD, and how does the answer depend on the continuum and thermodynamic limits?
 
@@ -18,7 +18,7 @@ Under which conditions does the vacuum angle affect local observables in massive
 | Partially Proved Claims | 0 |
 | Proved Claims (Pending Audit) | 0 |
 | Adversarially Audited / Extended Claims | 0 |
-| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `1 / 0 / 1 / 0 / 70` |
+| Micro-Tasks (`Open / Blocked / Pending Audit / Needs Fix / Audited`) | `3 / 0 / 1 / 0 / 70` |
 
 ## 2. Locked Literature Sources
 
@@ -154,6 +154,8 @@ Under which conditions does the vacuum angle affect local observables in massive
 | [`T002-29`](tasks/T002-29.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T002_29.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_29.lean) | — |
 | [`T002-30`](tasks/T002-30.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T002_30.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_30.lean) | — |
 | [`T002-31`](tasks/T002-31.yaml) | `extension` | `standard` | ✅ Audited & Completed | [`T002_31.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_31.lean) | — |
+| [`T002-32`](tasks/T002-32.yaml) | `extension` | `standard` | ⚪ Open | [`T002_32.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean) | — |
+| [`T002-33`](tasks/T002-33.yaml) | `extension` | `standard` | ⚪ Open | [`T002_33.lean`](lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_33.lean) | — |
 
 ## 5. Independent Adversarial Reviews
 
