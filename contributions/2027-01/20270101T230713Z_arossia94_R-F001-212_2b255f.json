@@ -1,0 +1,29 @@
+{
+  "id": "20270101T230713Z_arossia94_R-F001-212_2b255f",
+  "task_id": "R-F001-212",
+  "reviewed_task_id": "F001-212",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on F001-212] Certified the correction to Ai:2024cnp CLAIM-156. The reply takes p → 0 after forming the infinite-volume local correlator. For a rotor with m > 0 and fixed periodic winding n, the full-period integral is n²/β and tends to zero. Taking the infinite-time correlator first gives a contact term with Fourier transform 1/(4π²m). The finite-volume corrections in the cited fixed-sector result concern the spectrum. The QCD statement remains a literature extraction.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R-F001-212.yaml"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 0,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1297,
+  "created_at": "2027-01-01T23:07:13Z",
+  "prose_check": {
+    "status": "not_required"
+  }
+}

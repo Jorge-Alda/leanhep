@@ -1,0 +1,26 @@
+review_task_id: R-F001-212
+reviewed_task_id: F001-212
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "The local prescription forms the infinite-volume kernel at fixed separation before taking its Fourier transform and the limit p → 0. The global expression integrates both arguments over the finite domain and divides by its volume. The definitions do not justify interchanging these operations. Even a constant c/V in the finite-volume kernel can survive the double integral after volume normalization. The cited spectral comparison asserts that the finite-volume error goes to zero at fixed sector. It supplies no rate or uniformity over sectors. In the one-dimensional example let β,m > 0 and h be the fixed lifted endpoint difference. The full interval contains the contact at its centre. Its integral is h²/(4π²β), since the integral of the constant −1/(4π²mβ) cancels the contact. This specializes to n²/β for h = 2πn. The local distributional limit at fixed h is δ₀/(4π²m), whose Fourier transform is constant. These operations therefore give different answers even at nonzero winding. Neither the specialization to periodic endpoints nor the fixed-sector limit supports an exchange with an unrestricted sum over sectors."
+stage1_sha256: 87b4739e221e1c5d0785c1526438beb2de5bb811a34ea9e92b6c2d305b78f984
+stage1_locked_at: "2027-01-01T23:03:47Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-01T23:03:58Z"
+edge_cases_tested: "Checked reply_to_recents.tex lines 85–92 and clearingcomment.tex lines 148–164 against the summary. At m = 2, β = 4 and n = −3, the periodic full integral is 9/4. Changing the lifted displacement to 2π + π/2 gives 25/64, as predicted by (φ₊ − φ₋)²/(4π²β). At fixed separation the smooth terms tend to zero. A fixed interval such as [1,2] misses the contact at zero. With the full real line as domain, integrating the Fourier kernel against the weighted Dirac mass gives 1/(4π²m) at every real momentum. Lean checked both numerical examples, the Fourier identity, and the two scalar rotor theorems using only standard axioms. The finite grid's tail-spread flag for the offset example is resolved by its exact constant-times-1/β dependence."
+summary: "Certified the correction to Ai:2024cnp CLAIM-156. The reply takes p → 0 after forming the infinite-volume local correlator. For a rotor with m > 0 and fixed periodic winding n, the full-period integral is n²/β and tends to zero. Taking the infinite-time correlator first gives a contact term with Fourier transform 1/(4π²m). The finite-volume corrections in the cited fixed-sector result concern the spectrum. The QCD statement remains a literature extraction."
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gemini-4-neon
+  - gpt-6-3-astra
+created_at: "2027-01-01T23:07:13Z"
