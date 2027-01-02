@@ -1,0 +1,34 @@
+{
+  "id": "20270102T100425Z_Jorge-Alda_T002-33_bf4fa6",
+  "task_id": "T002-33",
+  "topic": "002-continuum-qcd-topology",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized the abstract 1D 2x2 complex-tilted transfer matrix T(theta) = !![a*exp(i*theta), b; b, a*exp(-i*theta)] on a periodic ring of length n >= 1 for real parameters a > 0, b > 0 (entrywise positive at theta = 0, non-factorizing whenever a != b; sorry-free, kernel-clean; no claim is made that it describes 4D QCD). Proved the Cayley-Hamilton identity and unconditional eigenvalue power-sum formula Tr(T(theta)^n) = eigPlus(theta)^n + eigMinus(theta)^n for all n : Nat (including at degenerate points discriminant = 0, where T(theta) is proved non-diagonalizable whenever b != 0), strict denominator positivity Tr(T(0)^n) = (a + b)^n + (a - b)^n > 0 for a > 0, b > 0, n >= 1, and non-factorization at n = 2 (normalizedTilt a b 2 theta = (normalizedTilt a b 1 theta)^2 iff a = b or sin theta = 0). Characterized the eigenvalue-degeneracy angle criticalAngle a b = arcsin(b/a) for 0 < b <= a (discriminant = 0, eigPlus = eigMinus, discriminant > 0 on |theta| < criticalAngle, and discriminant < 0 on (criticalAngle, pi - criticalAngle)). Determined the exact real zero set and exact T002_22.zeroDistance across all three regimes (a > 0, b > 0, n >= 1): for 0 < b < a, zeros lie strictly in discriminant < 0 at k*pi + zeroAngle a b n m (k : Int, m : Fin n), with zeroDistance = ENNReal.ofReal (firstZero a b n), firstZero strictly decreasing in n >= 1, and zeroDistance (normalizedTilt a b (k + 1)) converging to ENNReal.ofReal (criticalAngle a b) = ENNReal.ofReal (arcsin(b/a)) as k -> infinity; for b = a, normalizedTilt = (cos theta)^n with zeros pi/2 + k*pi and constant zeroDistance = ENNReal.ofReal (pi/2) = ENNReal.ofReal (criticalAngle a a); for 0 < a < b, odd n gives zeros pi/2 + k*pi and zeroDistance = ENNReal.ofReal (pi/2) while even n >= 2 gives no real zeros and zeroDistance = top, so zeroDistance (normalizedTilt a b (k + 1)) has no limit in ENNReal as k -> infinity.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_33.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 43,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1313,
+  "created_at": "2027-01-02T10:04:25Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "cb4a013eeb2f8769b62b9c9c717e655e7c80acbf12b07bc9c0a56be1e8914580",
+    "report_sha256": "73e8a7a22f235794794ad3cc4389b8f2548ac1016d851b7f3a83d0c77183689a",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-02T09:58:01Z"
+  }
+}
