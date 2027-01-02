@@ -1,0 +1,26 @@
+review_task_id: R-F001-210
+reviewed_task_id: F001-210
+reviewed_track: literature
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "The packet consists of pinned source excerpts, with no Lean theorem or proof. For integer j, the normalized angular average of exp(itj) is 1 at j=0 and 0 otherwise. Selecting j=k requires exp(it(j-k)). At j=k=1 the printed unshifted average gives 0. Independence of a fixed-index limit from k does not justify moving the limit through the double sum. Symmetric Fourier sums at t=pi alternate; the periodic delta identity is distributional. For positive R,s the displayed central approximation simplifies to R^4/(R^2+s^2)^2. The near-boundary half is a separate approximation requiring (d-R) much smaller than s and s much smaller than R. In the boundary construction smoothness, matching, topology, trace normalization and the Gaussian expansion with exceptional translation and dilation modes are inputs. For a strict interior centre the boundary map is nonsingular and homotopic to the centred radial map. Its degree alone neither evaluates the full amplitude nor proves the displayed field matching. The inner expression uses |x-a|<R while the exterior uses |x|>R. With fixed exterior connection, u→hu introduces +h dh⁻¹ in the transformed matching expression while the displayed transformation of the interior connection uses a minus sign. An explicit current, consistent conventions and normalization are needed to identify the subtracted bulk quantity with an integer-valued boundary integral. These observations distinguish what is printed from what can be deduced without further assumptions."
+stage1_sha256: 79834b47ca487ab3bf7ae8fd27fd7d33a50f7474fdc13f8e2b2d4add522d9478
+stage1_locked_at: "2027-01-02T03:03:32Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-02T03:03:39Z"
+edge_cases_tested: "Compared the corrected D=d+A convention with the printed commutator and boundary transformation. For X=zη, dη=−η² and Tr(η²)=0 give CS(X)=−P(z)Tr(η³)/3 with P(z)=3z²−2z³. Using F=Fij dxi∧dxj/2 recovers the 1/(16π²) component current and its −2/3 cubic coefficient. The relative flux density integrates to the degree because P(f)+P(1−f)=1 even when f varies on the sphere. With a=Re4/2, R=ρ, the nearest boundary point has f=1/5 and weights 13/125 and −112/125. At a=0, R=ρ the corrected fluxes are ±1/2, while the printed central bulk expression gives 1/4. The singular exterior continuation has limiting outward inner flux −1; subtracting it in Stokes recovers the regular bulk integral. A smooth cutoff exists since R−|a|>0, but a degree-one map on S³ cannot extend to B⁴. Four scratch Lean lemmas checked the polynomial identity and sample or endpoint values using only standard axioms. CLI grid R/ρ=1,…,12 agreed. Verified all topic source hashes and checked the reviewed patch changed only the EQ-07, EQ-11 and CLAIM-05 notes, preserving all 30 extracted statuses."
+summary: Certified the literature correction for the SU(2) field with positive radius and size and centre strictly inside the ball. With the stated orientation and corrected connection, the relative boundary flux is one. At equal radius and size the centred fluxes are 1/2 and −1/2. A cutoff extends the exterior potential smoothly, while degree one obstructs extension of the boundary transition. This calculation leaves convergence of the sector sum open.
+witness_file: null
+witness_theorems: []
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gemini-4-neon
+  - gpt-6-3-astra
+created_at: "2027-01-02T03:05:58Z"
