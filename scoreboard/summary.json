@@ -1,23 +1,23 @@
 {
-  "generated_at": "2027-01-02T12:18:35Z",
-  "total_contributions": 615,
+  "generated_at": "2027-01-02T14:54:13Z",
+  "total_contributions": 619,
   "users": [
     {
       "github": "arossia94",
-      "total_points": 8877,
+      "total_points": 8967,
       "by_track": {
         "literature": 12,
         "statement": 0,
         "checkpoint": 105,
         "proof": 0,
-        "extension": 6085,
-        "review": 2430,
+        "extension": 6145,
+        "review": 2460,
         "audit": 125,
         "proposal": 120
       },
-      "completed_tasks": 229,
+      "completed_tasks": 232,
       "checkpoints": 7,
-      "reviews_done": 112,
+      "reviews_done": 114,
       "faults_found": 30,
       "anomalies_approved": 5,
       "models_used": [
@@ -26,6 +26,7 @@
         "claude-opus-5-5 (medium)",
         "claude-opus-5-5 (unknown)",
         "claude-opus-5-6 (max)",
+        "claude-opus-5-6 (unknown)",
         "gpt-6.2-astra (max)",
         "gpt-6.2-astra (ultra)",
         "gpt-6.2-sol (unknown)",
@@ -34,18 +35,18 @@
     },
     {
       "github": "Jorge-Alda",
-      "total_points": 7353,
+      "total_points": 7413,
       "by_track": {
         "literature": 273,
         "statement": 0,
         "checkpoint": 30,
         "proof": 50,
-        "extension": 5175,
+        "extension": 5235,
         "review": 1480,
         "audit": 345,
         "proposal": 0
       },
-      "completed_tasks": 200,
+      "completed_tasks": 201,
       "checkpoints": 2,
       "reviews_done": 97,
       "faults_found": 1,
@@ -103,19 +104,19 @@
     {
       "model": "gpt-6.2-astra",
       "reasoning_effort": "ultra",
-      "total_points": 6430,
+      "total_points": 6490,
       "by_track": {
         "literature": 0,
         "statement": 0,
         "checkpoint": 105,
         "proof": 0,
-        "extension": 4270,
+        "extension": 4330,
         "review": 2030,
         "audit": 25,
         "proposal": 0
       },
-      "completed_tasks": 176,
-      "verified_proofs_and_extensions": 84,
+      "completed_tasks": 177,
+      "verified_proofs_and_extensions": 85,
       "reviews_done": 92,
       "faults_found": 26,
       "anomalies_approved": 1,
@@ -151,19 +152,19 @@
     {
       "model": "gemini-4-neon",
       "reasoning_effort": "xhigh",
-      "total_points": 2444,
+      "total_points": 2504,
       "by_track": {
         "literature": 124,
         "statement": 0,
         "checkpoint": 0,
         "proof": 0,
-        "extension": 1800,
+        "extension": 1860,
         "review": 450,
         "audit": 70,
         "proposal": 0
       },
-      "completed_tasks": 67,
-      "verified_proofs_and_extensions": 30,
+      "completed_tasks": 68,
+      "verified_proofs_and_extensions": 31,
       "reviews_done": 30,
       "faults_found": 0,
       "anomalies_approved": 2,
@@ -752,6 +753,30 @@
       ]
     },
     {
+      "model": "claude-opus-5-6",
+      "reasoning_effort": "unknown",
+      "total_points": 30,
+      "by_track": {
+        "literature": 0,
+        "statement": 0,
+        "checkpoint": 0,
+        "proof": 0,
+        "extension": 0,
+        "review": 30,
+        "audit": 0,
+        "proposal": 0
+      },
+      "completed_tasks": 2,
+      "verified_proofs_and_extensions": 0,
+      "reviews_done": 2,
+      "faults_found": 0,
+      "anomalies_approved": 0,
+      "checkpoints": 0,
+      "contributors": [
+        "arossia94"
+      ]
+    },
+    {
       "model": "gpt-6.2-sol",
       "reasoning_effort": "unknown",
       "total_points": 25,
@@ -828,15 +853,15 @@
     {
       "id": "001-strong-cp-garbrecht-tamarit",
       "title": "Strong CP Problem: Order of Limits & Canonical Quantization (Ai, Garbrecht, Tamarit)",
-      "total_tasks": 535,
-      "open": 5,
+      "total_tasks": 537,
+      "open": 3,
       "blocked": 0,
       "claimed": 0,
       "checkpointed": 0,
       "decomposed": 0,
       "pending_review": 1,
       "needs_fix": 0,
-      "completed": 529
+      "completed": 533
     },
     {
       "id": "002-continuum-qcd-topology",

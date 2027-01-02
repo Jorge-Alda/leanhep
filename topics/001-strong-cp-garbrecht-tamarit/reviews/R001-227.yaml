@@ -1,0 +1,40 @@
+review_task_id: R001-227
+reviewed_task_id: T001-227
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: |-
+  Let G(s,t) = min(s,t)/I - s t/(beta I). G is symmetric for all reals; it vanishes when either argument is 0 or beta (other argument in [0,beta], beta != 0, any I); for I, beta > 0 it is nonnegative on [0,beta]^2 and positive on (0,beta)^2. Its s-slope is 1/I - t/(beta I) for s < t and -t/(beta I) for s > t, and off the diagonal (s != t only) its mixed derivative is -1/(beta I). For I != 0, beta > 0, s in [0,beta], and f with HasDerivAt f f', HasDerivAt f' f'' at every point of [0,beta] and f', f'' continuous there, integral_0^beta G(s,t)(-I f''(t)) dt = f(s) - ((beta-s)/beta) f(0) - (s/beta) f(beta). For f, g differentiable on [0,beta] with continuous derivatives (no boundary conditions), the double integral of G f'(s) g'(t) is (1/I) int f g - (1/(beta I)) (int f)(int g). Separately, a prescribed point mass 1/I plus constant -1/(beta I) has total exactly zero on [0,beta] (I != 0, beta > 0), so its beta -> infinity limit is that of an identically zero function; with the constant REPLACED by a literal 0, on a window a <= 0 <= b, the mass times 1/(4 pi^2) is c_I = 1/(4 pi^2 I) != 0 (I > 0). No theorem identifies these constants with the mixed derivative of G.
+
+  For a countable family with w_k >= 0, Delta_k > 0 and sum w_k/Delta_k summable, F(tau) = sum w_k exp(-Delta_k |tau|) is integrable on R with integral 2 sum w_k/Delta_k. Hence 1/(4 pi^2 I) - (1/(4 pi^2 I^2)) int F = 1/(4 pi^2 I) - (1/(2 pi^2 I^2)) sum w_k/Delta_k; a c1^2 term subtracted and added back in a definition cancels by algebra, and the overall sign-flipped version is its negation. Independently, E(theta) = E0 + c1 theta/(2 pi I) + (1/(8 pi^2 I) - M/(4 pi^2 I^2)) theta^2 + R(theta), with HasDerivAt R (R' theta) theta near 0, R'(0) = 0, HasDerivAt R' 0 0, has E'(0) = c1/(2 pi I) and E''(0) = 1/(4 pi^2 I) - M/(2 pi^2 I^2), where the expansion is ASSUMED and M, c1, E0 are free reals, not identified with the family sum. The function (theta/2pi)^2/(2I) has second derivative c_I at 0.
+
+  Let V_D(beta) be 1/beta times the mean of n^2 under weights exp(-2 pi^2 I n^2/beta) on |n| <= D, and V(beta) the same over all integers. For fixed D and any real I, beta V_D(beta) -> D(D+1)/3, so V_D(beta) -> 0 as beta -> infinity (identically 0 for D = 0). For I, beta > 0, V_D(beta) -> V(beta) as D -> infinity, and V(beta) = c_I - (beta/(4 pi^2 I^2)) <k^2>, <k^2> being the mean under weights exp(-beta k^2/(2I)). For I > 0, V(beta) -> c_I != 0 as beta -> infinity, so the two iterated limits differ. Also (V(beta) - c_I)/beta = -<k^2>/(4 pi^2 I^2) for I, beta > 0, tending to 0. If point mass c_I and constant (V - c_I)/beta are PRESCRIBED, the normalised full-interval average is V itself (c cancels) while on a fixed window a <= 0 <= b the total tends to the inserted c_I for truncated and full sums alike. For I > 0: 1/(4 pi^2 I^2) = 1/(4 pi^2 I) iff I = 1, and -c_I != c_I. exp(2 pi i p) = 1 for p = 0 and also for some nonzero integer p.
+
+  Not established: any relation between the family (w, Delta_k), the number M, the kernel G, the prescribed point mass and the integer sums; any derivation of the assumed expansion from a Hamiltonian or spectrum; any joint limit, rate or uniformity; any sign for 1/(4 pi^2 I) - (1/(2 pi^2 I^2)) sum w_k/Delta_k. Junk values: I = 0 makes G, c_I and the spectral expressions 0; I/beta <= 0 makes the full integer sums non-summable and hence 0; F(0) may be a non-summable 0 although F(tau) grows as tau -> 0.
+stage1_sha256: 47c1bc62f50bb7f64627dfe82019d2b3b6e66ae09ebc19bf60e27ed8db83f5b9
+stage1_locked_at: "2027-01-02T14:30:53Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-02T14:31:19Z"
+edge_cases_tested: "(1) dirichletGreen_bilinear_deriv at I = 2, β = 3, f t = g t = t with f 3 = g 3 = 3: double integral 9/2 - 27/8 = 9/8. (2) w k = 1, Δ k = (k + 1)^2 over ℕ: w/Δ summable, w not summable, spectralCorr w Δ 0 = 0 by the tsum convention, integral over ℝ equal to 2 * spectralMomentSum w Δ with spectralMomentSum w Δ > 0. (3) M = spectralMomentSum w Δ in the assumed quadratic expansion with R = 0 gives susceptibilitySpectral I w Δ. (4) rotorCutoffSecondMoment I β Δ > 0 for Δ ≥ 1, β > 0 and every real I, so the time-first limit 0 is not that of a zero function. (5) I < 0: rotorFullSecondMoment I β = 0 for every β > 0 while rotorContactSusceptibility I ≠ 0, so the limit theorem fails there. (6) Window with 0 < a ≤ b: the contact contribution is 0. (7) Contact sign and powers of I compared with L457, L490, L496-L499, L512, L517, L542, L548, L562, L568, L581 and L586. Non-fault remarks: the eq19_printed_discrepancy docstring cites L497 for a coefficient printed on L496; dirichletGreen_reproduces_dirichlet proves that G undoes -I d²/dt² on functions vanishing at 0 and β, which is one direction of the docstring's \"exact inverse\"."
+summary: "Certified T001-227 after a blind Stage-1 back-translation and a Stage-2 comparison with revised_manuscript.tex L444-L601. The Lean statements match the module prose, the public summary and the claims.yaml notes, including their hypotheses, and the partially_proved / extracted statuses are justified: the path-integral, operator and perturbation-theory derivations are declared as inputs. The sorry-free witness LeanHEP/Topics/StrongCP/Audits/R001_227.lean checks a bilinear identity with test functions not vanishing at t = β (I = 2, β = 3, value 9/8), an infinite spectral family with non-summable weights, the identification M = spectralMomentSum w Δ in the assumed expansion with zero remainder, strict positivity of the cutoff moment for Δ ≥ 1 and β > 0, and the failure of two conclusions when a hypothesis is dropped (I < 0 for the full second moment; a window with 0 < a ≤ b for the limit-first contact value)."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_227.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_227.bilinear_nonvanishing_endpoint_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_227.infinite_family_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_227.perturbative_eq_spectral_subtraction
+  - LeanHEP.Topics.StrongCP.Audits.R001_227.cutoff_moment_pos
+  - LeanHEP.Topics.StrongCP.Audits.R001_227.negative_inertia_boundary
+  - LeanHEP.Topics.StrongCP.Audits.R001_227.window_missing_contact
+  - LeanHEP.Topics.StrongCP.Audits.R001_227.ground_slope_eq
+  - LeanHEP.Topics.StrongCP.Audits.R001_227.twisted_momentum_eq_slope_iff
+reviewer:
+  github: arossia94
+  model: claude-opus-5-6
+  reasoning_effort: unknown
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2027-01-02T14:46:56Z"
+paper_anomaly_id: ANOM-001-25

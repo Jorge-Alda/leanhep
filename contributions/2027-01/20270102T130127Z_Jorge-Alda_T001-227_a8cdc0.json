@@ -1,0 +1,34 @@
+{
+  "id": "20270102T130127Z_Jorge-Alda_T001-227_a8cdc0",
+  "task_id": "T001-227",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalize the 1D quantum-rotor Dirichlet Green function, spectral-series momentum correlator, and Gaussian second-moment order-of-limits analysis from Aghaie:2026pkf#EQ-12..#EQ-19 and #EQ-47 (sorry-free, linking RotorPoisson and LocalGlobal; continuum 4D QFT kept separate): prove Dirichlet boundary conditions on [0, β]² (β ≠ 0), nonnegativity on [0, β]² and strict positivity on (0, β)² (I > 0, β > 0), off-diagonal derivatives, integration-by-parts (s ∈ [0, β]) and distributional mixed-derivative identities on [0, β] (I ≠ 0, β > 0, for functions with HasDerivAt and continuous derivatives on [0, β]), and finite-β fluctuation cancellation (I ≠ 0, β > 0) vs. limit-first noncommutativity (I > 0, a ≤ 0 ≤ b); prove Tonelli integrability of the countable nonnegative spectral series under Summable (w_k / Δ_k) with Δ_k > 0, the #EQ-13/#EQ-14 sign check, and first/second perturbative ground-state derivatives at θ = 0 (for a remainder R with HasDerivAt R (R' θ) θ near 0, R'(0) = 0, HasDerivAt R' 0 0); prove fixed-cutoff time-first vanishing (β * R_Δ → Δ(Δ+1)/3, R_Δ → 0 as β → ∞ for all I : ℝ, Δ : ℕ) vs. sum-first Poisson dual limit (R_∞ → 1/(4π²I) ≠ 0 for I > 0) and specialize LocalGlobal.order_of_limits (I > 0, a ≤ 0 ≤ b); and formalize the printed #EQ-19 discrepancy (for I > 0: 1/(4π²I²) = 1/(4π²I) iff I = 1 and opposite contact sign), exact finite-β algebraic background cancellation (I > 0, β > 0), and non-equivalence of p = 0 and exp(2πip) = 1 over ℤ.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_227.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 45,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1307,
+  "created_at": "2027-01-02T13:01:27Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "46db1a182626c39f5cb20f70ce86630481dadcd8e4c40cd71e74199285377533",
+    "report_sha256": "08ab452d3c3dcb838ab29830f4a8729e01e265a4ffeb5f2351d91331ba6db2ad",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 3,
+    "attested_at": "2027-01-02T13:00:12Z"
+  }
+}
