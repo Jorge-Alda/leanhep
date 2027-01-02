@@ -789,13 +789,20 @@ items:
       - "Kobakhidze:2026ymc#ASSUMP-04"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.boundaryWindowExp_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.tendsto_boundaryWindowExp_atTop
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.boundaryWindowLimit_jump_at_odd_pi
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:24:06Z"
-    notes: "Contrasts with Ai:2024cnp#CLAIM-04, Ai:2024cnp#CLAIM-05, Ai:2024cnp#CLAIM-26, and Ai:2024cnp#CLAIM-28; answered in Ai:2024cnp#CLAIM-83, Ai:2024cnp#CLAIM-85, Ai:2024cnp#CLAIM-86, and Ai:2024cnp#CLAIM-90; boundary-flux leakage on finite domains is modeled in LeanHEP/Topics/StrongCP/Extensions/T001_52.lean and LeanHEP/Topics/StrongCP/Extensions/T001_167.lean."
+    notes: "Contrasts with Ai:2024cnp#CLAIM-04, Ai:2024cnp#CLAIM-05, Ai:2024cnp#CLAIM-26, and Ai:2024cnp#CLAIM-28; answered in Ai:2024cnp#CLAIM-83, Ai:2024cnp#CLAIM-85, Ai:2024cnp#CLAIM-86, and Ai:2024cnp#CLAIM-90; boundary-flux leakage on finite domains is modeled in LeanHEP/Topics/StrongCP/Extensions/T001_52.lean and LeanHEP/Topics/StrongCP/Extensions/T001_167.lean.
+      T001-225 tests a 2D Abelian Gaussian open window coupled to an integer boundary variable n (beta > 0, mu > 0): summing over n with phase exp(i t n) restores exact 2*pi-periodicity at every finite P >= W (with convergent sum and nonzero denominator) and as P -> infinity (with a jump discontinuity at odd multiples of pi when S1 != 0, and a limit independent of mu > 0); status kept extracted because this 2D model lacks Bianchi constraints, spatial distance, and 4D non-Abelian dynamics."
   - id: "Kobakhidze:2026ymc#CLAIM-04"
     kind: claim
     title: Integrality and large-gauge invariance of total charge nu(R) versus bulk-only charge
@@ -855,7 +862,15 @@ items:
     validity_limits:
       - "Kobakhidze:2026ymc#LIMIT-01"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.summable_boundarySector
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.boundaryWindowExp_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.tendsto_boundaryWindowExp_atTop
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.not_summable_boundarySector_mu_zero
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
@@ -891,6 +906,7 @@ items:
       For L328 a conclusion supported by this example is “At finite \(R\) the
       matched pair has integer relative charge. Convergence of a sum over sectors
       requires a separate argument.”
+      T001-225 shows in a 2D Abelian Gaussian open-window model (beta > 0) that for mu > 0 the sum over integer boundary variable n converges absolutely at every finite P >= W and yields 2*pi-periodic expectations with a mu-independent P -> infinity limit, whereas setting mu = 0 before summing makes the n-series diverge for every P >= W (status kept extracted; 2D toy model only, separate from 4D continuum QCD).
   - id: "Kobakhidze:2026ymc#CLAIM-06"
     kind: claim
     title: Reversed limit order still yields theta-dependent correlators via frozen edge modes
@@ -910,13 +926,20 @@ items:
     validity_limits:
       - "Kobakhidze:2026ymc#LIMIT-02"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.tendsto_fixedSectorExp_atTop
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.tendsto_fixedSectorPartition_ratio_one
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.fixedSectorLimit_ne_boundaryWindowLimit
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
       reasoning_effort: xhigh
     recorded_at: "2027-01-01T17:24:08Z"
-    notes: "Preview thesis for L335-348, opposing Ai:2020ptm#CLAIM-01 and Ai:2024cnp#EQ-01; answered in Ai:2024cnp#CLAIM-91 and Ai:2024cnp#CLAIM-92."
+    notes: "Preview thesis for L335-348, opposing Ai:2020ptm#CLAIM-01 and Ai:2024cnp#EQ-01; answered in Ai:2024cnp#CLAIM-91 and Ai:2024cnp#CLAIM-92.
+      T001-225 shows in the 2D Abelian Gaussian boundary-variable model (beta > 0, mu > 0) that taking P -> infinity at fixed n before summing collapses E_P^{fixed}(n; c) -> exp(-S2/(2*beta)) (independent of n and mu) and Z_P(n; 0)/Z_P(0; 0) -> 1, strictly disagreeing with the summed-first limit for all t not in 2*pi*Z when S1 != 0 (status kept extracted; 2D toy model only, separate from 4D continuum QCD)."
   - id: "Kobakhidze:2026ymc#CLAIM-07"
     kind: claim
     title: "Wess-Zumino-Witten boundary theta term and recovery of standard nu-dependence as R -> infty"

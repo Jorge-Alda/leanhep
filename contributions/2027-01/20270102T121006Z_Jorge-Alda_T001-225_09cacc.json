@@ -1,0 +1,34 @@
+{
+  "id": "20270102T121006Z_Jorge-Alda_T001-225_09cacc",
+  "task_id": "T001-225",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalized the 2D Abelian open Gaussian window with an integer boundary variable n (mu > 0, beta > 0) in LeanHEP/Topics/StrongCP/Extensions/T001_225.lean, sorry-free and kernel-clean. Proved for W <= P exact fixed-n Gaussian integrals (fixedSectorInt_eq, fixedSectorExp_eq, fixedSectorInt_zero_ne_zero), Poisson-summation dual form (boundaryWindowInt_eq_dual, boundaryWindowExp_eq_dual, boundaryWindowInt_zero_ne_zero), exact 2*pi-periodicity (boundaryWindowExp_periodic), and the mu-independent P -> infinity limit boundaryWindowLimit (tendsto_boundaryWindowExp_atTop), including jump discontinuities at every (2m+1)*pi when cSumR c != 0 (boundaryWindowLimit_jump_at_odd_pi), the finite-P (P >= W) mu -> 0+ limit (tendsto_boundaryWindowExp_mu_zero), divergence for P >= W when mu = 0 is set before summing (not_summable_boundarySector_mu_zero), and the fixed-(W >= 1, P2 >= 1, P = W + P2) mu -> infinity limit recovering T001_165.EWindowFull on expObs (imagCoupling c) (tendsto_boundaryWindowExp_mu_top). Proved exact comparison with T001_165.openFullExpA on expObs (imagCoupling c): non-periodicity under t -> t + 2*pi when cSumR c != 0 (openFullExpA_shift_two_pi, openFullExpA_not_periodic_of_cSumR_ne_zero) and exact agreement iff t in (-pi, pi) when cSumR c != 0 (modelA_limit_eq_openFullExpA_iff). For Part (2), proved fixed-n collapse to exp(-cSqSumR c / (2*beta)) as P -> infinity (tendsto_fixedSectorExp_atTop, disagreeing with the summed-first limit for all t not in 2*pi*Z when cSumR c != 0 via fixedSectorLimit_ne_boundaryWindowLimit), Z_P(n; 0)/Z_P(0; 0) -> 1 (tendsto_fixedSectorPartition_ratio_one), and collapse to exp(-cSqSumR c / (2*beta) + i*2*pi*cSumR c*q) (modulus exp(-cSqSumR c / (2*beta))) along real scaling n_P / P -> q (tendsto_fixedSectorExp_scaled, disagreeing with boundaryWindowLimit for all t not in 2*pi*Z when cSumR c != 0 via scaledFixedSectorLimit_ne_boundaryWindowLimit), plus single-plaquette specialization (singlePlaquette_summary) and literature links in Kobakhidze_2026ymc/claims.yaml and Bhattacharya_2025qsk/claims.yaml (status kept extracted with 2D-vs-4D separation noted in each item).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_225.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 54,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1306,
+  "created_at": "2027-01-02T12:10:06Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "26d80d2238f198b97e8bbdd851b903ee577c5e9a7af594894ee4707ab599f6b3",
+    "report_sha256": "f7379b05b1ab3fe473fe6e69d3f2b797ffa5e5b22e9f4efc53ec6e65276a28e8",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 10,
+    "attested_at": "2027-01-02T11:45:09Z"
+  }
+}

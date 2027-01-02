@@ -818,13 +818,26 @@ items:
     validity_limits:
       - "Bhattacharya:2025qsk#LIMIT-01"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.openFullExpA_shift_two_pi
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.openFullExpA_not_periodic_of_cSumR_ne_zero
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.boundaryWindowExp_periodic
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.tendsto_boundaryWindowExp_atTop
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.modelA_limit_eq_openFullExpA_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.tendsto_boundaryWindowExp_mu_top
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T11:24:27Z"
-    notes: "See Bhattacharya:2025qsk#CLAIM-12. Compare Ai:2024cnp#CLAIM-04 and Ai:2024cnp#CLAIM-80. T001_164.ZOpen_not_two_pi_periodic concerns a finite two-dimensional U(1) partition function. The comment concerns the large-volume behavior of local quantities."
+    notes: "See Bhattacharya:2025qsk#CLAIM-12. Compare Ai:2024cnp#CLAIM-04 and Ai:2024cnp#CLAIM-80. T001_164.ZOpen_not_two_pi_periodic concerns a finite two-dimensional U(1) partition function. The comment concerns the large-volume behavior of local quantities.
+      T001-225 proves (for beta > 0) that in T001-165's 2D non-compact Gaussian open integral without n, exponential window expectations expObs (imagCoupling c) fail 2*pi-periodicity at every P2 when S1 != 0 (multiplying by exp(-S1/beta) under t -> t + 2*pi) because 2D plaquettes factorize with no distance-to-boundary screening; adding an integer boundary variable n (mu > 0, beta > 0) restores 2*pi-periodicity at every finite P >= W (with convergent sum and nonzero denominator) and as P -> infinity (agreeing with T001-165 iff t in (-pi, pi) when S1 != 0, and for fixed W >= 1, P2 >= 1 with P = W + P2 converging as mu -> infinity to T001-165's periodic Villain expectation EWindowFull). Status kept extracted because this 2D Gaussian toy model is separate from 4D gapped QCD."
   - id: "Bhattacharya:2025qsk#CLAIM-14"
     kind: claim
     title: Reported lattice comparison of boundary conditions
@@ -1109,13 +1122,18 @@ items:
     assumptions: []
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.tendsto_fixedSectorExp_atTop
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.fixedSectorLimit_ne_boundaryWindowLimit
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T11:24:33Z"
-    notes: "See Bhattacharya:2025qsk#CLAIM-24. Compare Ai:2024cnp#CLAIM-24 and Ai:2020ptm#LIMIT-04. T001_103.fixed_sector and T001_103.fixed_limit treat the raw second moment per volume at fixed charge."
+    notes: "See Bhattacharya:2025qsk#CLAIM-24. Compare Ai:2024cnp#CLAIM-24 and Ai:2020ptm#LIMIT-04. T001_103.fixed_sector and T001_103.fixed_limit treat the raw second moment per volume at fixed charge.
+      T001-225 proves in the 2D Gaussian boundary-variable model (beta > 0, mu > 0) that fixed-n window expectations converge as P -> infinity to exp(-S2/(2*beta)) independently of n and mu, strictly differing from the summed-first limit for all t not in 2*pi*Z when S1 != 0. Status kept extracted because this 2D Abelian Gaussian toy model does not formalize the 4D lattice QCD simulation claim."
   - id: "Bhattacharya:2025qsk#CLAIM-26"
     kind: claim
     title: Fourier interpretation of fixed-charge correlators
@@ -1226,13 +1244,16 @@ items:
     assumptions: []
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.fixedSectorExp_phase_cancel
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T11:24:35Z"
-    notes: "Compare Ai:2020ptm#EQ-03 and Ai:2024cnp#EQ-06. T001_201.subvolWeight_phase_cancel cancels the phase in a normalized fixed-total-charge Bessel weight."
+    notes: "Compare Ai:2020ptm#EQ-03 and Ai:2024cnp#EQ-06. T001_201.subvolWeight_phase_cancel cancels the phase in a normalized fixed-total-charge Bessel weight.
+      T001-225 proves fixedSectorExp_phase_cancel for the 2D Gaussian boundary-variable model: exp(i t n) cancels identically in the normalized expectation ratio at fixed n (with nonzero denominator for W <= P, beta > 0, mu > 0 via fixedSectorInt_zero_ne_zero). Status kept extracted because this 2D Abelian Gaussian toy-model identity does not formalize the 4D QCD path-integral claim."
   - id: "Bhattacharya:2025qsk#CLAIM-31"
     kind: claim
     title: Infinite volume with no growing charges
@@ -1249,13 +1270,18 @@ items:
     assumptions: []
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.tendsto_fixedSectorExp_atTop
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.fixedSectorLimit_ne_boundaryWindowLimit
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T11:24:36Z"
-    notes: "See Bhattacharya:2025qsk#CLAIM-27 and Bhattacharya:2025qsk#CLAIM-30. Compare Ai:2020ptm#CLAIM-03 and Ai:2024cnp#CLAIM-24. T001_93.localRatio_tendsto_C treats weighted Bessel ratios for sublinear charge."
+    notes: "See Bhattacharya:2025qsk#CLAIM-27 and Bhattacharya:2025qsk#CLAIM-30. Compare Ai:2020ptm#CLAIM-03 and Ai:2024cnp#CLAIM-24. T001_93.localRatio_tendsto_C treats weighted Bessel ratios for sublinear charge.
+      T001-225 proves in the 2D Gaussian boundary-variable model (beta > 0, mu > 0) that taking P -> infinity at fixed n yields solely the t = 0 value exp(-S2/(2*beta)), strictly disagreeing with the summed-first limit for every t not in 2*pi*Z when S1 != 0. Status kept extracted because this 2D Abelian Gaussian toy model is separate from 4D continuum/lattice QCD."
   - id: "Bhattacharya:2025qsk#CLAIM-32"
     kind: claim
     title: Availability of the mean charge
@@ -1297,13 +1323,18 @@ items:
     validity_limits:
       - "Bhattacharya:2025qsk#LIMIT-05"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.tendsto_fixedSectorExp_scaled
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_225.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_225.scaledFixedSectorLimit_ne_boundaryWindowLimit
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T11:24:36Z"
-    notes: "Ai:2024cnp#CLAIM-81 records this proposal and Ai:2024cnp#CLAIM-82 questions its ensemble premise. Ai:2024cnp#EQ-96 and T001_201.bessel_vs_fixed_sector_comparison concern the comparison of an imaginary gas mean density with a fixed real density at nonzero volume."
+    notes: "Ai:2024cnp#CLAIM-81 records this proposal and Ai:2024cnp#CLAIM-82 questions its ensemble premise. Ai:2024cnp#EQ-96 and T001_201.bessel_vs_fixed_sector_comparison concern the comparison of an imaginary gas mean density with a fixed real density at nonzero volume.
+      T001-225 proves in the 2D Gaussian boundary-variable model (beta > 0, mu > 0) that along any real scaling n_P / P -> q in R, E_P^{fixed}(n_P; c) -> exp(-S2/(2*beta) + i 2*pi*S1*q) of modulus exp(-S2/(2*beta)), so no real q matches the summed real-t limit for any t not in 2*pi*Z when S1 != 0. Status kept extracted because this 2D Abelian Gaussian toy model does not formalize the 4D QCD ensemble-equivalence claim."
   - id: "Bhattacharya:2025qsk#CLAIM-34"
     kind: claim
     title: Expected symmetry of the action with the added term
