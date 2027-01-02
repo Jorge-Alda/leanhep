@@ -1,0 +1,27 @@
+review_task_id: R002-33
+reviewed_task_id: T002-33
+reviewed_track: extension
+topic: 002-continuum-qcd-topology
+verdict: certified
+fault_category: null
+blind_backtranslation: "For real a,b,t the explicit two by two matrix has diagonal entries a exp(±it) and off-diagonal entries b. Its trace and determinant give the sum and product of the two roots a cos(t) ± s, where s is the real square root of D=b²−a²sin²(t) for D≥0 and i√(−D) for D<0. The trace of its nth power is the sum of the nth powers for every natural n, including repeated roots. At D=0 and b≠0 the shifted matrix is nonzero and square-zero and the matrix cannot be diagonalized. The quotient F_n divides the trace by the trace at zero. For positive a,b and n≥1 the denominator (a+b)^n+(a−b)^n is positive. F_n is even in t and acquires the factor (−1)^n under translation by π. Its radius d_n is the extended nonnegative infimum of distances of real zeros from zero. For 0<b<a, put r=√(a²−b²) and c=arcsin(b/a)=arccos(r/a). For n≥1 the zeros are precisely kπ+arccos((r/a) cos((2m+1)π/(2n))), k integral and 0≤m<n. D≥0 is free of zeros, and on D<0 the trace is 2r^n cos(n arccos(a cos(t)/r)). The m=0 angle gives d_n, strictly decreasing for positive n, tending to c at fixed a,b along n=k+1. For a=b>0 the quotient is cos(t)^n, with d_n=π/2 for all positive n. For 0<a<b odd n give exactly π/2+kπ with radius π/2, while positive even n give no real zeros and infinite radius, so the sequence does not converge even in the extended space. For positive weights F_2=(a² cos(2t)+b²)/(a²+b²) equals F_1² precisely when a=b or sin(t)=0. n=0 gives constant one by definition. For a=0, odd n have vanishing normalization outside the hypotheses. The zero classification is for real angles with the displayed matrix, and the limit concerns the radius only. A provenance check on imported declarations does not identify their mathematical objects with this matrix."
+stage1_sha256: a463b7df80cc8e569bc53b4659ac16f4c14041dff713607179c2defc31fc59c0
+stage1_locked_at: "2027-01-02T11:03:32Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-02T11:03:32Z"
+edge_cases_tested: Compared the three weight regimes and the repeated-root case with the theorem hypotheses. The CLI grid at (a,b)=(2,1),(1,1),(1,2), over its rational angles and lengths 1 through 12, found no zero normalization. The formal witness fixes (1,2) and π/2 and covers every natural k, including k=0. The distance in the reviewed result is taken over real zeros, with infinite distance for an empty zero set.
+summary: Certified the real-zero classification of the periodic two-state transfer matrix at fixed positive weights and positive integer length. At weights a=1, b=2 and angle π/2, the review witness gives traces 2·3^k and 0 at lengths 2k and 2k+1, and normalized values 0 and 3/5 at lengths one and two.
+witness_file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Audits/R002_33.lean
+witness_theorems:
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_33.quarterTurn_trace_and_square
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_33.quarterTurn_power_traces
+  - LeanHEP.Topics.ContinuumQCD.Audits.R002_33.quarterTurn_normalized_values
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - jorge-alda
+excluded_models_checked:
+  - gemini-4-neon
+created_at: "2027-01-02T11:09:59Z"
