@@ -1363,14 +1363,17 @@ items:
     assumptions:
       - "Benabou:2025viy#ASSUMP-04"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_231.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_231.determinant_term
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:37:32Z"
-    notes: "Compare Ai:2024cnp#EQ-60, Ai:2025quf#EQ-04 and Ai:2020ptm#EQ-29. T001_198.chiralPotential_stationary_iff concerns variation of the two-flavour potential with f ≠ 0."
+    notes: "Compare Ai:2024cnp#EQ-60, Ai:2025quf#EQ-04 and Ai:2020ptm#EQ-29. T001_198.chiralPotential_stationary_iff concerns variation of the two-flavour potential with f ≠ 0.
+      T001_231 evaluates the term with its conjugate on a diagonal three-flavour field. It does not derive the interaction or select ξ."
   - id: "Benabou:2025viy#CLAIM-10"
     kind: claim
     title: Phase selected in the account of Ai et al.
@@ -1521,14 +1524,19 @@ items:
       - "Benabou:2025viy#ASSUMP-07"
     validity_limits:
       - "Benabou:2025viy#LIMIT-05"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_231.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_231.log_term
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_231.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_231.stationary_iff
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:40:35Z"
-    notes: "Compare Ai:2025quf#EQ-09, Ai:2025quf#EQ-10 and the general basis in Ai:2025quf#EQ-12. For a shifting θ in that basis, T001_151.negative_change gives −4N_f βq for the printed log sign. With L506–507 the invariant general-basis coupling corresponding to L519 is \\(-\\frac{i}{2}q\\operatorname{Tr}(\\log U-\\log U^\\dagger)-\\theta q\\)."
+    notes: "Compare Ai:2025quf#EQ-09, Ai:2025quf#EQ-10 and the general basis in Ai:2025quf#EQ-12. For a shifting θ in that basis, T001_151.negative_change gives −4N_f βq for the printed log sign. With L506–507 an invariant general-basis alternative with reversed log sign relative to L519 is \\(-\\frac{i}{2}q\\operatorname{Tr}(\\log U-\\log U^\\dagger)-\\theta q\\).
+      T001_231 evaluates the printed coupling on conjugate log lifts and solves stationarity for a nonzero quadratic coefficient, holding the remaining terms fixed."
   - id: "Benabou:2025viy#EQ-13"
     kind: equation
     title: Eliminated density
@@ -1555,14 +1563,23 @@ items:
       - "Benabou:2025viy#ASSUMP-07"
     validity_limits:
       - "Benabou:2025viy#LIMIT-05"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_231.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_231.eliminate_density
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_231.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_231.printed_singlet
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_231.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_231.phase_minimum
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_231.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_231.phase_response
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:40:35Z"
-    notes: "For positive f, N, a and sign squared equal to one, T001_151.eliminate gives the stationary value on a diagonal phase chart. On conjugate log branches with Tr log U = iφ the printed square involves θ̄+φ. Comparing to L506–507 requires tracking the real-mass basis. With a shifting θ and φ both increasing by 2N_f β, the invariant difference would instead use \\(\\theta+\\frac{i}{2}\\operatorname{Tr}(\\log U-\\log U^\\dagger)\\) before fixing the mass basis."
+    notes: "For positive f, N, a and sign squared equal to one, T001_151.eliminate gives the stationary value on a diagonal phase chart. On conjugate log branches with Tr log U = iφ the printed square involves θ̄+φ. Comparing to L506–507 requires tracking the real-mass basis. With a shifting θ and φ both increasing by 2N_f β, the invariant difference would instead use \\(\\theta+\\frac{i}{2}\\operatorname{Tr}(\\log U-\\log U^\\dagger)\\) before fixing the mass basis.
+      T001_231 proves the strict minimum in q for positive f, a and N. The static potential has the opposite sign. With θ̄ = θ + Σαᵢ in the real-mass basis and C = a f²/(2N) > 0, the minimum over all real field lifts is periodic in θ̄ and has positive curvature at zero for positive mass coefficients. One zero coefficient makes it constant."
   - id: "Benabou:2025viy#CLAIM-14"
     kind: claim
     title: Singlet scaling
@@ -1581,14 +1598,17 @@ items:
       - "Benabou:2025viy#ASSUMP-07"
     validity_limits:
       - "Benabou:2025viy#LIMIT-05"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_231.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_231.canonical_shift
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:40:35Z"
-    notes: "The quadratic anomaly term controls the singlet contribution in this argument. Ai:2025quf#EQ-12 gives the auxiliary action. For the distinct determinant model of Ai:2020ptm#CLAIM-05, T001_96.singlet_mass_sq gives curvature 12 abs(λ) f² along the massless singlet path for f ≠ 0."
+    notes: "The quadratic anomaly term controls the singlet contribution in this argument. Ai:2025quf#EQ-12 gives the auxiliary action. For the distinct determinant model of Ai:2020ptm#CLAIM-05, T001_96.singlet_mass_sq gives curvature 12 abs(λ) f² along the massless singlet path for f ≠ 0.
+      For positive f and N at alignment with equal masses, T001_231 gives 2Bm + 3a/N in the canonical singlet direction. The anomaly contribution scales as 1/N for fixed a, B and m. The printed η₁ coordinate has kinetic coefficient 1/4."
   - id: "Benabou:2025viy#ASSUMP-23"
     kind: assumption
     title: Anomaly counting rule
