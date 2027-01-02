@@ -1,0 +1,34 @@
+{
+  "id": "20270102T091131Z_arossia94_T001-224_e25c90",
+  "task_id": "T001-224",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Integrated the positive BPST charge density over the centred Euclidean four-ball for every positive radius and size. The result exceeds the first printed branch of EQ-10 by 2 R^4 ρ^2 / (R^2 + ρ^2)^3. It tends to one as the radius grows at fixed size and to zero as the size grows at fixed radius.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_224.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 7,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1305,
+  "created_at": "2027-01-02T09:11:31Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "d0cdfe41ec74a6ee35295f7bb0d8cda70b0edde830915e5f15a7ef08abfa1b93",
+    "report_sha256": "6d0672f5fbf13494aae22e5cd513125d7cd2c44cc5e7ee636f9d57255dbaeeeb",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 1,
+    "attested_at": "2027-01-02T09:11:14Z"
+  }
+}
