@@ -936,9 +936,9 @@ items:
       - "Aguado:2005kp#LIMIT-03"
     formalization_status: partially_proved
     lean_refs:
-      - file: LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
+      - file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
         declaration: LeanHEP.Topics.ContinuumQCD.Extensions.T002_32.chiT_decomp_and_bounds
-      - file: LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
+      - file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
         declaration: LeanHEP.Topics.ContinuumQCD.Extensions.T002_32.unscaled_contact_bound_a8
     extracted_by:
       github: Jorge-Alda
@@ -970,9 +970,9 @@ items:
       - "Aguado:2005kp#LIMIT-05"
     formalization_status: partially_proved
     lean_refs:
-      - file: LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
+      - file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
         declaration: LeanHEP.Topics.ContinuumQCD.Extensions.T002_32.annulus4_bound_factor_two
-      - file: LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
+      - file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
         declaration: LeanHEP.Topics.ContinuumQCD.Extensions.T002_32.annulus4_bound_with_perturbative_contact
     extracted_by:
       github: Jorge-Alda
@@ -1166,11 +1166,11 @@ items:
       - "Aguado:2005kp#LIMIT-05"
     formalization_status: partially_proved
     lean_refs:
-      - file: LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
+      - file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
         declaration: LeanHEP.Topics.ContinuumQCD.Extensions.T002_32.scenarioA_powerlaw_contradiction
-      - file: LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
+      - file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
         declaration: LeanHEP.Topics.ContinuumQCD.Extensions.T002_32.scenarioA_log2_necessary
-      - file: LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
+      - file: topics/002-continuum-qcd-topology/lean/LeanHEP/Topics/ContinuumQCD/Extensions/T002_32.lean
         declaration: LeanHEP.Topics.ContinuumQCD.Extensions.T002_32.scenarioB_powerlaw_iff
     extracted_by:
       github: Jorge-Alda
