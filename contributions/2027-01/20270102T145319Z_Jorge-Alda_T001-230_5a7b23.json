@@ -1,0 +1,34 @@
+{
+  "id": "20270102T145319Z_Jorge-Alda_T001-230_5a7b23",
+  "task_id": "T001-230",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "extension",
+  "status": "complete",
+  "summary": "Formalize the lowest-band 1D quantum-pendulum model from Aghaie:2026pkf#EQ-25..#EQ-27, #EQ-35..#EQ-39, #EQ-42, and #EQ-44..#EQ-47 (sorry-free, reusing T001_226, T001_92, T001_103, and T001_177; WKB bounce derivations and continuum 4D QCD kept separate): compute the lowest-band dispersion E₀(θ) = E_* - 2 Δ cos θ, positive trace Z(θ, β) = exp(-β E₀(θ)), free energy (β ≠ 0 and β → ∞), and curvature 2 Δ cos θ (β ≠ 0 for finite-β trace curvature, and β → ∞) with exact sign classification; prove that exact Fourier projection of Z(θ, β) recovers the modified-Bessel single-winding weight exp(-β E_*) I_k(2 Δ β) for all k : ℤ and Estar, Δ, β : ℝ, prove the corrected #EQ-37 series and full Fourier reconstruction, and classify printed discrepancies in #EQ-36 (for n : ℕ, x : ℝ, L825 gives I_n(4x), equaling I_n(x) or I_n(2x) iff x = 0) and #EQ-37 (L831 stripped of exp(-ω β / 2) gives exp(u²) at k = 0, equals I_k(2u) iff u = 0 for |k| ≤ 1, and is strictly less than I_2(2) at k = 2, u = 1); prove the #EQ-39 Dirichlet-kernel mixture identity, separate sum-first free energy -(1/β) log Z(θ, β) → E₀(θ) from the fixed-cutoff time-first limit -log |Z(θ, β; N)| / β → E₀(0) (K > 0, with modulus since Z can be eventually negative, differing iff cos θ ≠ 1), and verify the L869 factor-of-π prefactor mismatch at N = 0 (K > 0); formalize the orthonormal localized-well shift basis and tight-binding Hamiltonian on AngleObservables.Lattice = ℓ²(ℤ, ℂ), prove the #EQ-45 shift-eigenvalue sign mismatch (exp(-iθ) = exp(iθ) iff sin θ = 0; boundary residual norm √2), prove the exact Bessel propagator matrix element and truncated-trace overlap, and check the #EQ-46 discrete time-slicing semigroup identity vs. L926 factor (N : ℕ, N ≠ 0); and prove the #EQ-47 spectral-subtraction matching condition, free-rotor upper bound 1/(4π²I), and necessity of positive excited-state spectral weight to match pendulumSpectralSusceptibility I w ΔE = 2 Δ whenever 2 Δ < 1/(4π²I) (I > 0, w_k ≥ 0, ΔE_k > 0, Summable (w_k/ΔE_k)).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "LeanHEP/Topics/StrongCP/Extensions/T001_230.lean"
+  ],
+  "metrics": {
+    "verified_declarations": 43,
+    "literature_items_extracted": 0,
+    "resumed_from_checkpoint": false,
+    "decomposition_depth": 0,
+    "is_fix_task": false
+  },
+  "github_issue": 1310,
+  "created_at": "2027-01-02T14:53:19Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "402ec4d1213e6908ed76ffc65ad0600368da8703c04c105fbd4ddecd8b641010",
+    "report_sha256": "c1be383ebdfd93a97cc5559ce4bcccc6f733a62481b96572f56ee0284437ab01",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 4,
+    "attested_at": "2027-01-02T14:01:46Z"
+  }
+}
