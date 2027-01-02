@@ -1,0 +1,32 @@
+review_task_id: R001-229
+reviewed_task_id: T001-229
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "BlindModule_1.lean proves elementary finite-dimensional linear algebra on EuclideanSpace ℂ ι ([Fintype ι] [DecidableEq ι], zero axioms/sorry): (1) Thm_1 gives coordinatewise action of diag(j ↦ exp(I * t j)) on arbitrary v : EuclideanSpace ℂ ι for t : ι → ℝ; (2) Thm_2 proves A i j = 0 whenever Commute (Matrix.diagonal u) A and u i ≠ u j (pointwise; does not rule out block-diagonal A when u i = u j or when t i - t j ∈ 2πℤ, and is not formally linked to Thm_1 or Thm_3..Thm_8); (3) Fn_1 v A := inner ℂ v (A.toEuclideanLin v) is unnormalized (conjugate-linear in first arg, linear in second), and Thm_3..Thm_6 give weighted-sum formulas and exact iff conditions for multiplicative factorization strictly for explicitly diagonal matrices Matrix.diagonal a, Matrix.diagonal b (note: if ∑ |v_i|² = S ∉ {0, 1}, Thm_6 forces a_i = 0 on supp(v), and at v = 0 both sides of Thm_6 hold vacuously); (4) Thm_7 proves that under normalization ∑ i, Complex.normSq (v i) = 1 (which excludes empty ι and v = 0), Fn_1 v (diag a * diag b) = Fn_1 v (diag a) * Fn_1 v (diag b) for all a, b : ι → ℂ iff ∃ j, |v_j|² = 1 ∧ ∀ i ≠ j, |v_i|² = 0 (fails for general non-diagonal matrices even when commuting); (5) Thm_8 specializes to Fin 2 with ∀ i, |v_i|² = 1/2 and proves Fn_1 v (diag a * diag b) - Fn_1 v (diag a) * Fn_1 v (diag b) = (a 0 - a 1) * (b 0 - b 1) / 4 (vanishes whenever a 0 = a 1 or b 0 = b 1; no nonzero assertion; division only by constants 2 and 4). Not established: infinite-dimensional Hilbert spaces, continuous spectra, non-diagonal/non-commuting operators, spatial/locality/asymptotic cluster separation, or any formal link from Commute (diag(exp(I*t))) A to diagonality."
+stage1_sha256: eb6e4cb23ad9cd278c3307f64041cf425bdbe04db7a3b152c1d899450aef7446
+stage1_locked_at: "2027-01-02T14:58:57Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-02T14:58:59Z"
+edge_cases_tested: "(1) Equal-weight unit vector equalPairVec = (1/√2, 1/√2) on Fin 2 with a = b = ![1, -1]: one-point average 0, product expectation 1, nonzero defect 1 ≠ 0 via equal_pair_defect, and failure of universal diagonal factorization via factorizes_all_iff (nonvacuity_equal_pair_witness). (2) Single-sector unit vector basisZeroVec = (1, 0) on Fin 2: universal diagonal factorization holds via factorizes_all_iff, whereas the self-commuting non-diagonal pair (pauliX, pauliX) with pauliX = !![0, 1; 1, 0] (Commute pauliX pauliX) fails factorization (1 ≠ 0 * 0), confirming the diagonal restriction is essential (single_sector_factorization_witness). (3) Phase-action boundary in offDiagonal_eq_zero: for t = ![0, π], distinct phases 1 ≠ -1 force A 0 1 = A 1 0 = 0 for every 2 × 2 complex matrix A commuting with the diagonal phase operator, while t = ![0, 2π] has t 0 ≠ t 1 yet identical phases exp(0) = exp(2πi) = 1 allowing commuting non-diagonal pauliX with pauliX 0 1 = 1 ≠ 0 (phase_distinct_and_2pi_boundary). (4) Zero-locus on Fin 2 with weights 1/2: equal-pair defect vanishes iff a 0 = a 1 ∨ b 0 = b 1 (equal_pair_defect_eq_zero_iff). (5) Normalized weighted covariance: for any finite ι and ∑ i, Complex.normSq (v i) = 1, the diagonal factorization defect equals ∑ i, |v i|² (a i - m_a) (b i - m_b) (normalized_defect_eq_weighted_covariance). (6) Unnormalized boundaries: v = 0 satisfies universal diagonal factorization while lacking a unit-weight coordinate (showing hn in factorizes_all_iff cannot be omitted), and v = (2, 0) (∑ |v i|² = 4) with a = b = const 1 gives defect -12 ≠ 36 for the doubly centered sum (unnormalized_vector_boundary). (7) Verified #print axioms on all 8 theorems of T001_229 ([propext, Classical.choice, Quot.sound]), zero division-by-zero hazards (only constant denominators 2 and 4), and exact match of factorization_provenance and claims.yaml notes against Benabou:2025viy L1053–1084 and Bhattacharya:2025qsk L57–59."
+summary: "Certified T001-229 after a blind Stage-1 back-translation and Stage-2 comparison against Benabou:2025viy#EQ-28..#EQ-31, Bhattacharya:2025qsk#EQ-02, #EQ-03, and the updated claims.yaml notes. All eight theorems in LeanHEP/Topics/StrongCP/Extensions/T001_229.lean compile sorry-free using only [propext, Classical.choice, Quot.sound], factorization_provenance matches Benabou:2025viy#EQ-30 (main.tex L1064–1072, eq:D4) verbatim, all six referenced claims.yaml items honestly keep formalization_status: extracted (five with lean_refs to T001_229.lean, while Bhattacharya:2025qsk#EQ-02 intentionally keeps lean_refs: [] with a scoping note), and the module docstring and contribution summary faithfully scope the results to a finite complex Hilbert space with one-dimensional sectors and scalar diagonal observables (excluding continuum sector resolution and spacelike cluster limits). Non-fault remark: factorizes_iff_centered_sum_zero and factorizes_against_all_iff do not require normalization, so their docstrings' terms \"weighted covariance\" and \"mean\" hold in their strict statistical sense under ∑ i, Complex.normSq (v i) = 1 (in the contribution summary, \"For normalized weights\" is stated on the universal factorization sentence immediately preceding the fixed-pair covariance sentence, while factorizes_against_all_iff is not restated there). The sorry-free witness LeanHEP/Topics/StrongCP/Audits/R001_229.lean proves six theorems certifying non-vacuity, boundary cases, and the normalized weighted-covariance identity."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_229.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_229.equalPairVec_weights
+  - LeanHEP.Topics.StrongCP.Audits.R001_229.equalPairVec_norm
+  - LeanHEP.Topics.StrongCP.Audits.R001_229.nonvacuity_equal_pair_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_229.single_sector_factorization_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_229.phase_distinct_and_2pi_boundary
+  - LeanHEP.Topics.StrongCP.Audits.R001_229.equal_pair_defect_eq_zero_iff
+  - LeanHEP.Topics.StrongCP.Audits.R001_229.normalized_defect_eq_weighted_covariance
+  - LeanHEP.Topics.StrongCP.Audits.R001_229.unnormalized_vector_boundary
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - arossia94
+excluded_models_checked:
+  - gpt-6-2-astra
+created_at: "2027-01-02T15:57:59Z"

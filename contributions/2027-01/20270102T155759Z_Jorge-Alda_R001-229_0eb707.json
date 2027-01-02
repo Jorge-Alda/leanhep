@@ -1,0 +1,36 @@
+{
+  "id": "20270102T155759Z_Jorge-Alda_R001-229_0eb707",
+  "task_id": "R001-229",
+  "reviewed_task_id": "T001-229",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-229] Certified T001-229 after a blind Stage-1 back-translation and Stage-2 comparison against Benabou:2025viy#EQ-28..#EQ-31, Bhattacharya:2025qsk#EQ-02, #EQ-03, and the updated claims.yaml notes. All eight theorems in LeanHEP/Topics/StrongCP/Extensions/T001_229.lean compile sorry-free using only [propext, Classical.choice, Quot.sound], factorization_provenance matches Benabou:2025viy#EQ-30 (main.tex L1064–1072, eq:D4) verbatim, all six referenced claims.yaml items honestly keep formalization_status: extracted (five with lean_refs to T001_229.lean, while Bhattacharya:2025qsk#EQ-02 intentionally keeps lean_refs: [] with a scoping note), and the module docstring and contribution summary faithfully scope the results to a finite complex Hilbert space with one-dimensional sectors and scalar diagonal observables (excluding continuum sector resolution and spacelike cluster limits). Non-fault remark: factorizes_iff_centered_sum_zero and factorizes_against_all_iff do not require normalization, so their docstrings' terms \"weighted covariance\" and \"mean\" hold in their strict statistical sense under ∑ i, Complex.normSq (v i) = 1 (in the contribution summary, \"For normalized weights\" is stated on the universal factorization sentence immediately preceding the fixed-pair covariance sentence, while factorizes_against_all_iff is not restated there). The sorry-free witness LeanHEP/Topics/StrongCP/Audits/R001_229.lean proves six theorems certifying non-vacuity, boundary cases, and the normalized weighted-covariance identity.",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-229.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_229.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 8,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1331,
+  "created_at": "2027-01-02T15:57:59Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "61b27e7e547865b8fffffedcf4f74923b3744eef36ad087fdef0273620c81212",
+    "report_sha256": "2c197337c28e7a4f0bc40c83c51ccab915dc85dc27b2f00be1223bbf47c102f9",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-02T15:15:09Z"
+  }
+}
