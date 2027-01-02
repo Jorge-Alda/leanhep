@@ -2115,13 +2115,18 @@ items:
       - "Aghaie:2026pkf#ASSUMP-08"
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-05"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulumEnergy
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.tightBindingH_thetaStateNeg
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:11:36Z"
+    notes: "T001-230 defines pendulumEnergy and proves tightBindingH_thetaStateNeg recovering Estar - 2 Δ cos θ as the bulk dispersion of tightBindingH on ℓ²(ℤ, ℂ) (boundary residual supported on {M + 1, -(M + 1), -M, M}, at most four sites); the WKB matching derivation of K and S is kept separate."
   - id: "Aghaie:2026pkf#EQ-26"
     kind: equation
     title: Trace from the lowest band
@@ -2146,13 +2151,20 @@ items:
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-05"
       - "Aghaie:2026pkf#LIMIT-06"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulumTrace
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulumTrace_eq_exp
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulumTrace_pos
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:11:36Z"
+    notes: "T001-230 defines pendulumTrace and proves pendulumTrace_eq_exp and pendulumTrace_pos for all ω, K, S, θ, β : ℝ; truncation of excited bands and WKB matching are inputs."
   - id: "Aghaie:2026pkf#EQ-27"
     kind: equation
     title: Pendulum curvature
@@ -2172,13 +2184,22 @@ items:
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-05"
       - "Aghaie:2026pkf#LIMIT-06"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulumEnergy_secondDeriv
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulumTrace_curvature
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.tendsto_pendulumTrace_curvature
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulumCurvature_sign_classification
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:11:36Z"
+    notes: "T001-230 proves pendulumEnergy_secondDeriv, pendulumTrace_curvature (β ≠ 0), tendsto_pendulumTrace_curvature (β → ∞), and pendulumCurvature_sign_classification for the lowest-band model; WKB matching derivation of E₀ is separate."
   - id: "Aghaie:2026pkf#CLAIM-18"
     kind: claim
     title: Semiclassical suppression
@@ -2196,13 +2217,18 @@ items:
       - "Aghaie:2026pkf#ASSUMP-08"
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-05"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulumTrace_curvature
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulumCurvature_requires_excited_weight
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:11:37Z"
+    notes: "T001-230 proves pendulumTrace_curvature (2 Δ cos θ, β ≠ 0) and pendulumCurvature_requires_excited_weight (for I > 0, w_k ≥ 0, ΔE_k > 0, Summable (w_k/ΔE_k), matching pendulumSpectralSusceptibility I w ΔE = 2 Δ with 2 Δ < 1/(4π²I) forces positive excited-state spectral weight); WKB derivation of S is separate."
   - id: "Aghaie:2026pkf#EQ-28"
     kind: equation
     title: Pendulum Euclidean action
@@ -2482,13 +2508,18 @@ items:
       - "Aghaie:2026pkf#ASSUMP-09"
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-06"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulumFreeEnergy_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.tendsto_pendulumFreeEnergy
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:11:41Z"
+    notes: "T001-230 proves pendulumFreeEnergy_eq (β ≠ 0) and tendsto_pendulumFreeEnergy (β → ∞) for pendulumTrace; dilute-gas bounce derivation of K_B and S_B is separate."
   - id: "Aghaie:2026pkf#CLAIM-21"
     kind: claim
     title: Comparison of the two pendulum methods
@@ -2513,14 +2544,17 @@ items:
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-05"
       - "Aghaie:2026pkf#LIMIT-06"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulum_order_of_limits_freeEnergy
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:11:41Z"
-    notes: "Compare the limit choice in Ai:2024cnp#CLAIM-56 and the normalization discussion in Ai:2024cnp#CLAIM-63."
+    notes: "Compare the limit choice in Ai:2024cnp#CLAIM-56 and the normalization discussion in Ai:2024cnp#CLAIM-63.
+      T001-230 proves pendulum_order_of_limits_freeEnergy (for K > 0, sum-first gives E₀(θ) while the fixed-cutoff β → ∞ limit of -log |Z(θ, β; N)| / β gives E₀(0) (modulus needed since Z(θ, β; N) can be eventually negative, e.g. at N = 1, θ = π), disagreeing iff cos θ ≠ 1); WKB/bounce equivalence K_B = K and S_B = S is separate."
   - id: "Aghaie:2026pkf#DEF-14"
     kind: definition
     title: Fixed-winding coefficients
@@ -2543,14 +2577,19 @@ items:
     assumptions:
       - "Aghaie:2026pkf#ASSUMP-09"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: defined
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulumSectorWeight
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.hasSum_pendulumTrace_fourier
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:15:49Z"
-    notes: "Here a subscript denotes one sector. At L320 it denotes a cutoff. Compare Ai:2020ptm#EQ-03 and Ai:2024cnp#EQ-06. T001_103.full_by_sector regroups the unrestricted pair sum by charge."
+    notes: "Here a subscript denotes one sector. At L320 it denotes a cutoff. Compare Ai:2020ptm#EQ-03 and Ai:2024cnp#EQ-06. T001_103.full_by_sector regroups the unrestricted pair sum by charge.
+      T001-230 defines pendulumSectorWeight and proves hasSum_pendulumTrace_fourier for all Estar, Δ, θ, β : ℝ."
   - id: "Aghaie:2026pkf#EQ-36"
     kind: equation
     title: Bessel series as printed
@@ -2573,13 +2612,18 @@ items:
       - "Aghaie:2026pkf#ASSUMP-09"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.printedBesselL825
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.eq36_printed_bessel_discrepancy
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:12:46Z"
-    notes: "For integer n ≥ 0 the series in the convention of L832 is \\(I_n(x)=\\sum_{m=0}^\\infty (x/2)^{n+2m}/[m!(m+n)!]\\) at L825."
+    notes: "For integer n ≥ 0 the series in the convention of L832 is \\(I_n(x)=\\sum_{m=0}^\\infty (x/2)^{n+2m}/[m!(m+n)!]\\) at L825.
+      T001-230 proves eq36_printed_bessel_discrepancy (for all n : ℕ, x : ℝ, printedBesselL825 n x = besselI n (4 * x), equaling besselI n x or besselI n (2 * x) iff x = 0); kept extracted because the printed L825 series disagrees with I_n(x) for every x ≠ 0."
   - id: "Aghaie:2026pkf#EQ-37"
     kind: equation
     title: Gas weight at one winding
@@ -2597,13 +2641,20 @@ items:
       - "Aghaie:2026pkf#ASSUMP-09"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.hasSum_pendulumSectorWeight
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.eq37_printed_sector_discrepancy
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.inner_wellState_exp_tightBindingH
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:15:49Z"
-    notes: "Counting n+m events of one sign and m of the other in L760 yields \\(m!(|\\Delta|+m)!\\) for the denominator at L831. T001_92.sectorZ_eq_besselI gives the fixed-charge count sum. Compare Ai:2024cnp#EQ-06 and the phase conventions of T001_194.sectorWeight_printed."
+    notes: "Counting n+m events of one sign and m of the other in L760 yields \\(m!(|\\Delta|+m)!\\) for the denominator at L831. T001_92.sectorZ_eq_besselI gives the fixed-charge count sum. Compare Ai:2024cnp#EQ-06 and the phase conventions of T001_194.sectorWeight_printed.
+      T001-230 proves hasSum_pendulumSectorWeight (with corrected m! (|k|+m)! denominator), inner_wellState_exp_tightBindingH, and eq37_printed_sector_discrepancy (printedSectorSeriesL831, the printed L831 series stripped of exp(-ω β / 2), equals exp(u²) at k = 0, equals besselI k (2u) iff u = 0 for |k| ≤ 1, and is strictly less than besselI 2 2 at k = 2, u = 1); kept extracted because the printed L831 denominator disagrees with L832."
   - id: "Aghaie:2026pkf#DEF-15"
     kind: definition
     title: Truncated pendulum trace
@@ -2660,13 +2711,16 @@ items:
     assumptions:
       - "Aghaie:2026pkf#ASSUMP-09"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.fourierProj_pendulumTrace
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:12:47Z"
+    notes: "T001-230 proves fourierProj_pendulumTrace for all Estar, Δ, β : ℝ and k : ℤ, recovering pendulumSectorWeight Estar Δ β k = exp(-β Estar) * besselI k (2 Δ β); dilute-gas derivation of Z is an input."
   - id: "Aghaie:2026pkf#DEF-16"
     kind: definition
     title: Finite Fourier kernel
@@ -2724,13 +2778,20 @@ items:
       - "Aghaie:2026pkf#ASSUMP-09"
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-07"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.fourierKernel
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.fourierKernel_eq_coeff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulumTruncatedTrace_eq_complex_mixture
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:12:48Z"
+    notes: "T001-230 proves pendulumTruncatedTrace_eq_complex_mixture and fourierKernel_eq_coeff for all N : ℕ and Estar, Δ, θ, β : ℝ (linking to T001_226.Z via pendulumTruncatedTrace_eq_T001_226_Z); dilute-gas derivation of Z is an input."
   - id: "Aghaie:2026pkf#EQ-40"
     kind: equation
     title: Gas integral at finite cutoff
@@ -2831,6 +2892,8 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.scaled_limit
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_226.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_226.leading_pos_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.eq42_printed_prefactor_discrepancy
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
@@ -2850,6 +2913,7 @@ items:
       The sign is that of \(D_m\). Off the zeros \(B=(1/8+D_0''/(2D_0))/a\).
       Exponentiating the linear term in L868 misses the kernel curvature and the quartic
       term of the cosine. For \(\Delta=0\) the printed derivative vanishes but \(B=1/(8a)\).
+      T001-230 adds eq42_printed_prefactor_discrepancy confirming that at N = 0 and K > 0 the ratio of the printed L869 prefactor (1/2)√(π/(K exp(-S))) to T001_226.leading 0 θ K S equals π ≠ 1.
   - id: "Aghaie:2026pkf#EQ-43"
     kind: equation
     title: Sign and size of the logarithm
@@ -2953,13 +3017,16 @@ items:
       - "Aghaie:2026pkf#ASSUMP-09"
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-07"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulum_order_of_limits_freeEnergy
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:12:50Z"
+    notes: "T001-230 proves pendulum_order_of_limits_freeEnergy (for K > 0 and fixed N : ℕ, the fixed-cutoff β → ∞ limit of -log |Z(θ, β; N)| / β, namely E₀(0) (with modulus since Z(θ, β; N) can be eventually negative, e.g. at N = 1, θ = π), disagrees with the sum-first energy E₀(θ) iff cos θ ≠ 1); full continuum Schrödinger-equation approximation is separate."
   - id: "Aghaie:2026pkf#CLAIM-24"
     kind: claim
     title: What dominates the mixture
@@ -3043,14 +3110,17 @@ items:
       - "Aghaie:2026pkf#LIMIT-01"
       - "Aghaie:2026pkf#LIMIT-06"
       - "Aghaie:2026pkf#LIMIT-07"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulum_order_of_limits_freeEnergy
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:15:50Z"
-    notes: "Compare Ai:2024cnp#EQ-01 and Ai:2024cnp#CLAIM-56. LocalGlobal.order_of_limits treats the corresponding connected rotor susceptibility."
+    notes: "Compare Ai:2024cnp#EQ-01 and Ai:2024cnp#CLAIM-56. LocalGlobal.order_of_limits treats the corresponding connected rotor susceptibility.
+      T001-230 proves pendulum_order_of_limits_freeEnergy (for K > 0, separating the N → ∞-first free energy -(1/β) log Z(θ, β) → E₀(θ) from the fixed-cutoff β → ∞ limit -log |Z(θ, β; N)| / β → E₀(0) (modulus required since Z(θ, β; N) can be eventually negative, e.g. at N = 1, θ = π), differing iff cos θ ≠ 1); QCD analogy is not formalized."
   - id: "Aghaie:2026pkf#DEF-17"
     kind: definition
     title: Localized states and shift
@@ -3069,13 +3139,20 @@ items:
     assumptions:
       - "Aghaie:2026pkf#ASSUMP-11"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: defined
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.wellState
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.wellState_orthonormal
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.shiftOp
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:12:52Z"
+    notes: "T001-230 defines wellState and shiftOp on AngleObservables.Lattice = ℓ²(ℤ, ℂ) and proves wellState_orthonormal; gauge-theory analogies are kept separate."
   - id: "Aghaie:2026pkf#EQ-44"
     kind: equation
     title: Shift on the localized basis
@@ -3096,13 +3173,16 @@ items:
     assumptions:
       - "Aghaie:2026pkf#ASSUMP-11"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.shiftOp_wellState
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:12:52Z"
+    notes: "T001-230 proves shiftOp_wellState (shiftOp (wellState n) = wellState (n + 1)) on ℓ²(ℤ, ℂ); continuum localized-well wavefunctions are an input."
   - id: "Aghaie:2026pkf#EQ-45"
     kind: equation
     title: Angle-state convention
@@ -3125,13 +3205,22 @@ items:
       - "Aghaie:2026pkf#ASSUMP-12"
     validity_limits: []
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.shiftOp_thetaStatePos
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.shiftOp_thetaStateNeg
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.eq45_eigenvalue_sign_mismatch
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.truncatedTrace_eq_wellState_sum
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:12:52Z"
-    notes: "Reindexing the formal sum under L904 gives exp(−iθ). For eigenvalue exp(iθ) at L906, use \\(\\sum_n e^{-in\\theta}\\lvert2\\pi n\\rangle\\) at L908. The bilateral sum is formal for orthonormal wells. Compare Ai:2024vfa#EQ-10 and T001_177, AngleObservables.commutes_iff_multiplier."
+    notes: "Reindexing the formal sum under L904 gives exp(−iθ). For eigenvalue exp(iθ) at L906, use \\(\\sum_n e^{-in\\theta}\\lvert2\\pi n\\rangle\\) at L908. The bilateral sum is formal for orthonormal wells. Compare Ai:2024vfa#EQ-10 and T001_177, AngleObservables.commutes_iff_multiplier.
+      T001-230 proves shiftOp_thetaStatePos (printed +inθ sum has approximate shift eigenvalue exp(-iθ) with residual norm √2), shiftOp_thetaStateNeg (-inθ sum gives exp(+iθ) with residual norm √2), eq45_eigenvalue_sign_mismatch (exp(-iθ) = exp(+iθ) iff sin θ = 0), and truncatedTrace_eq_wellState_sum (⟪wellState 0, NormedSpace.exp (-(β : ℂ) • tightBindingH Estar Δ) (thetaStatePos N θ)⟫_ℂ = pendulumTruncatedTrace N Estar Δ θ β); kept extracted because L906 and L908 have opposite phase signs for sin θ ≠ 0."
   - id: "Aghaie:2026pkf#CLAIM-27"
     kind: claim
     title: Selecting a single angle
@@ -3201,13 +3290,16 @@ items:
     validity_limits:
       - "Aghaie:2026pkf#LIMIT-01"
     formalization_status: extracted
-    lean_refs: []
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.timeSlicing_semigroup_and_eq46_discrepancy
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:12:53Z"
-    notes: "For total duration T, the factor at L926 is \\(e^{-HT/N}\\)."
+    notes: "For total duration T, the factor at L926 is \\(e^{-HT/N}\\).
+      T001-230 proves timeSlicing_semigroup_and_eq46_discrepancy (for bounded A on ℓ²(ℤ, ℂ), T : ℝ, N : ℕ with N ≠ 0: (exp(-(T/N)•A))^N = exp(-T•A) while (exp(-(T*N)•A))^N = exp(-(T*N²)•A), with T*N² = T iff T = 0 ∨ N = 1); kept extracted because L926 prints exp(-HTN) and continuum path-integral completeness is not formalized."
   - id: "Aghaie:2026pkf#CLAIM-29"
     kind: claim
     title: Endpoint identification and path sum
@@ -3278,10 +3370,19 @@ items:
     assumptions:
       - "Aghaie:2026pkf#ASSUMP-01"
     validity_limits: []
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulumSpectralSusceptibility
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.spectralSubtraction_eq_pendulumCurvature_iff
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.spectralSubtraction_le_freeRotor
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_230.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_230.pendulumCurvature_requires_excited_weight
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2027-01-01T17:15:51Z"
+    notes: "T001-230 proves spectralSubtraction_eq_pendulumCurvature_iff (I > 0), spectralSubtraction_le_freeRotor (I > 0, w_k ≥ 0, ΔE_k > 0, with equality iff ∀ k, w_k = 0 under Summable (w_k/ΔE_k)), and pendulumCurvature_requires_excited_weight (I > 0, w_k ≥ 0, ΔE_k > 0, Summable (w_k/ΔE_k), pendulumSpectralSusceptibility I w ΔE = 2 * Δ, 2 Δ < 1/(4π²I)); operator-level derivation of the spectral expansion is not formalized."
