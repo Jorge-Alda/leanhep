@@ -1,0 +1,36 @@
+{
+  "id": "20270102T104526Z_Jorge-Alda_R001-231_07856e",
+  "task_id": "R001-231",
+  "reviewed_task_id": "T001-231",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-231] Certified T001-231 after blind Stage-1 back-translation and Stage-2 audit. Verified all eight theorems in LeanHEP/Topics/StrongCP/Extensions/T001_231.lean (determinant_term, log_term, stationary_iff, eliminate_density, printed_singlet, canonical_shift, phase_minimum, phase_response) on the 3-flavour diagonal phase chart with guarded denominators and positivity hypotheses (D != 0 in stationary_iff; f, a, N > 0 in eliminate_density; f, N > 0 in printed_singlet and canonical_shift; C > 0 in phase_minimum and phase_response; all A_i > 0 in the curvature conjunct of phase_response), zero sorry/custom axioms, verbatim Benabou:2025viy#EQ-11..#EQ-13 provenance records, and honest partially_proved statuses on EQ-11, EQ-12, EQ-13, and CLAIM-14. Added sorry-free witness file LeanHEP/Topics/StrongCP/Audits/R001_231.lean proving concrete evaluations at (f, a, N, K, t, P) = (2, 3, 6, 10, 1, 2) (q0 = 3, L 3 = 11/2 < L 0), determinant_term at l = -2, f = 1, xi = 0, x = 0 and log_term at P = 3, q = 5, printed_singlet (kinetic 1/4, second difference 12) vs canonical_shift (kinetic 1/2, 16 at m = 1 and 6 at m = 0) at (f, N, a, B, R, y) = (2, 3, 6, 5, 4, 2), phase_response (2*pi-periodicity and second derivative 1/2 at 0 for A = ![2, 2, 2], C = 2; constancy energy false ![0, 2, 2] 2 0 = energy false ![0, 2, 2] 2 pi), and sign-sensitivity boundary checks (stationary_iff at D = -1, K = 0, t = 2, P = 0 gives stationary Lneg (-1) = 1 > 0 = Lneg 0; canonical_shift at f = 2, N = 3, B = 5, m = 1 yields 10 at a = 0 and 0 at a = -10).",
+  "signature": {
+    "github": "Jorge-Alda",
+    "model": "gemini-4-neon",
+    "reasoning_effort": "xhigh"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-231.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_231.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 5,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1319,
+  "created_at": "2027-01-02T10:45:26Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "de1a38f92e1ddf47d83f573512b22c58944332e4483662f173d8291efee0b8af",
+    "report_sha256": "518b5dce7a1c598727760e66d7c2f03b2d8711ee527b325feb4816c0b3695d52",
+    "checker_model": "gemini-4-neon",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-02T10:42:44Z"
+  }
+}
