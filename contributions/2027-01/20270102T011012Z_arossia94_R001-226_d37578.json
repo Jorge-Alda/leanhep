@@ -1,0 +1,36 @@
+{
+  "id": "20270102T011012Z_arossia94_R001-226_d37578",
+  "task_id": "R001-226",
+  "reviewed_task_id": "T001-226",
+  "topic": "001-strong-cp-garbrecht-tamarit",
+  "track": "review",
+  "status": "complete",
+  "review_verdict": "certified",
+  "summary": "[Review CERTIFIED on T001-226] Certified the fixed-cutoff asymptotic for K > 0. At cutoff one and angle 2π/3 the leading Dirichlet coefficient vanishes, the next coefficient is 1/2, and the trace is eventually positive. The ordinary logarithmic rate there is ω/2 − 2K exp(−S). Across fixed angles the general result uses the log magnitude and a signed prefactor.",
+  "signature": {
+    "github": "arossia94",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra"
+  },
+  "artifacts": [
+    "topics/001-strong-cp-garbrecht-tamarit/reviews/R001-226.yaml",
+    "LeanHEP/Topics/StrongCP/Audits/R001_226.lean"
+  ],
+  "metrics": {
+    "verdict": "certified",
+    "fault_category": null,
+    "witness_theorems": 2,
+    "stage1_subagent_used": true
+  },
+  "github_issue": 1302,
+  "created_at": "2027-01-02T01:10:12Z",
+  "prose_check": {
+    "status": "pass",
+    "fingerprint": "704a23c60765f4f7b1a6fab90dc634e835ccafcdb890bec1cd98ad74a8f0241e",
+    "report_sha256": "e8a3fe45802941ef11fbfbacb55b4aa66751fffde8d6d1ddeab6eff0a343d7e2",
+    "checker_model": "gpt-6.2-astra",
+    "subagent_used": true,
+    "findings_count": 0,
+    "attested_at": "2027-01-02T01:09:54Z"
+  }
+}
