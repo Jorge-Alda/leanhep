@@ -1,0 +1,29 @@
+review_task_id: R001-231
+reviewed_task_id: T001-231
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "Eight finite-parameter algebraic/calculus results with vector dimension fixed to Fin 3 (no asymptotic limits) and all variable denominators guarded by explicit hypotheses: (Thm_1) for all l, f, xi : R and x : Fin 3 -> R, setting z = exp(-i*xi) * det(diag(exp(i*x_j))), |l|*f^4*Re(z + conj(z)) = -UpstreamFn_2(|l|, f, xi, sum x_j) = 2*|l|*f^4*cos(sum x_j - xi); (Thm_2) for all P, q : R, (i/2)*q*(i*P - (-i*P)) = -q*P in C; (Thm_3) for D != 0 and K, t, P, q : R, HasDerivAt (r -> K + D*r^2 - r*P - t*r) 0 q iff q = (t + P)/(2*D) (s = -1 fixed, plus sign t + P); (Thm_4) for f, a, N > 0 and K, t, P : R, setting D = N/(a*f^2), q_0 = a*f^2/(2*N)*(t + P), L(q) = K + D*q^2 - (t + P)*q, q_0 is the unique stationary point and strict global minimizer with L(q_0) = K - a*f^2/(4*N)*(t + P)^2; (Thm_5) for f, N > 0 and unrestricted a, R, y : R, u = 1/(sqrt 3 * f) gives (f^2/4)*sum(u^2) = 1/4 and W(s) = a*f^2/(4*N)*(R + 3*u*s)^2 satisfies W(y) + W(-y) - 2*W(0) = 3*a/(2*N)*y^2 (unrestricted a, plus sign on W); (Thm_6) for f, N > 0 and unrestricted a, B, m : R, v = (sqrt(2/(3*f^2)))_{Fin 3} gives (f^2/4)*sum(v_i^2) = 1/2 and UpstreamFn_24 at p = false, uniform weights f^2*B*m, C = a*f^2/(2*N), t = 0, x = 0 equals 2*B*m + 3*a/N (no positivity/minimality claimed); (Thm_7) for all A, alpha : Fin 3 -> R, C > 0, theta : R, t = theta + sum alpha_j, W(x) = -sum A_j cos(x_j) + (C/2)*(t + sum x_j)^2 attains its infimum UpstreamFn_11 false A C (-t) at some global minimizer x, and every global minimizer satisfies C*(t + sum x_j) = -A_i sin(x_i) (necessary condition only); (Thm_8) for all A : Fin 3 -> R and C > 0, E = UpstreamFn_11 false A C is 2*pi-periodic, constant on R if any single A_i = 0, and if all A_i > 0 then HasDerivAt (deriv E) (C/(1 + C*sum (A_i)^(-1))) 0 with strictly positive value (at 0 only)."
+stage1_sha256: 0a7a16704d9dd0073480ded38d9f9aa462f9cbeadc635c1352fb0b57d0382b31
+stage1_locked_at: "2027-01-02T10:28:48Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-02T10:28:58Z"
+edge_cases_tested: "Tested (1) concrete non-vacuous saddle-point elimination at (f, a, N, K, t, P) = (2, 3, 6, 10, 1, 2) giving D = 1/2, q0 = 3, L 3 = 11/2 < L 0; (2) negative coupling l = -2 (with f = 1, xi = 0, x = 0) in determinant_term (using |l|) and P = 3, q = 5 in log_term; (3) singlet normalization contrast at f = 2, N = 3, a = 6, B = 5, R = 4, y = 2 between printed_singlet (kinetic 1/4, second difference 12) and canonical_shift (kinetic 1/2, 16 at m = 1 and 6 in the chiral limit m = 0); (4) phase_response at C = 2 with equal positive A = ![2, 2, 2] (2*pi-periodic, second derivative 1/2 at 0, genuine differentiability on a neighborhood via T001_151.relaxed) and single vanishing entry A0 = ![0, 2, 2] (energy false A0 2 0 = energy false A0 2 pi); (5) sign-sensitivity boundaries: D = -1 != 0 with (K, t, P) = (0, 2, 0) in stationary_iff gives a stationary point at q = -1 with Lneg (-1) = 1 > 0 = Lneg 0 (not a minimum, confirming why minimality requires D > 0, guaranteed in eliminate_density by f, a, N > 0, rather than D != 0 alone), and a <= 0 in canonical_shift at (f, N, B, m) = (2, 3, 5, 1) gives 10 at a = 0 and 0 at a = -10; (6) denominator guards across all theorems (zero unguarded divisions), ProvenanceRecord line numbers against Benabou:2025viy main.tex L495-530, and claims.yaml statuses."
+summary: "Certified T001-231 after blind Stage-1 back-translation and Stage-2 audit. Verified all eight theorems in LeanHEP/Topics/StrongCP/Extensions/T001_231.lean (determinant_term, log_term, stationary_iff, eliminate_density, printed_singlet, canonical_shift, phase_minimum, phase_response) on the 3-flavour diagonal phase chart with guarded denominators and positivity hypotheses (D != 0 in stationary_iff; f, a, N > 0 in eliminate_density; f, N > 0 in printed_singlet and canonical_shift; C > 0 in phase_minimum and phase_response; all A_i > 0 in the curvature conjunct of phase_response), zero sorry/custom axioms, verbatim Benabou:2025viy#EQ-11..#EQ-13 provenance records, and honest partially_proved statuses on EQ-11, EQ-12, EQ-13, and CLAIM-14. Added sorry-free witness file LeanHEP/Topics/StrongCP/Audits/R001_231.lean proving concrete evaluations at (f, a, N, K, t, P) = (2, 3, 6, 10, 1, 2) (q0 = 3, L 3 = 11/2 < L 0), determinant_term at l = -2, f = 1, xi = 0, x = 0 and log_term at P = 3, q = 5, printed_singlet (kinetic 1/4, second difference 12) vs canonical_shift (kinetic 1/2, 16 at m = 1 and 6 at m = 0) at (f, N, a, B, R, y) = (2, 3, 6, 5, 4, 2), phase_response (2*pi-periodicity and second derivative 1/2 at 0 for A = ![2, 2, 2], C = 2; constancy energy false ![0, 2, 2] 2 0 = energy false ![0, 2, 2] 2 pi), and sign-sensitivity boundary checks (stationary_iff at D = -1, K = 0, t = 2, P = 0 gives stationary Lneg (-1) = 1 > 0 = Lneg 0; canonical_shift at f = 2, N = 3, B = 5, m = 1 yields 10 at a = 0 and 0 at a = -10)."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_231.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_231.concrete_elimination_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_231.concrete_determinant_and_log_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_231.concrete_singlet_normalization_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_231.concrete_phase_response_witness
+  - LeanHEP.Topics.StrongCP.Audits.R001_231.boundary_necessity_witness
+reviewer:
+  github: Jorge-Alda
+  model: gemini-4-neon
+  reasoning_effort: xhigh
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2027-01-02T10:45:26Z"
