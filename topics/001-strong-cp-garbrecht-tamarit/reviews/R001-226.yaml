@@ -1,0 +1,26 @@
+review_task_id: R001-226
+reviewed_task_id: T001-226
+reviewed_track: extension
+topic: 001-strong-cp-garbrecht-tamarit
+verdict: certified
+fault_category: null
+blind_backtranslation: "For fixed N natural and fixed real angle, put Ck=sum over |j|≤N of cos(jθ)Pk(j²) with P0=1 and P(k+1)=Pk*((k+1/2)²-u)/(2(k+1)). Even weights pair the two phases. C0=2N+1 at θ in 2πZ and otherwise the sine quotient. At its zeros, i.e. θ=2πm/(2N+1) outside 2πZ, the explicit C1 is nonzero, so d=1 there and 0 elsewhere. The normalized finite integral sum has a fixed-order expansion in inverse x at +infinity with these coefficients; the sign and zero statements are proved, not additional physical inputs. For a=2K exp(-S)>0 (K>0), E=ω/2-a, A=C_d/(sqrt(2πa)*a^d), D=C_(d+1)/(a*C_d), the specified finite cosine sum f times exp(-ωβ/2) [i.e. f denotes the entire weighted expression including this prefactor] has f=A exp(-Eβ) β^(-d-1/2)(1+D/β+O(β^-2)). Exact finite complex-phase and circle-convolution representations hold. At fixed parameters, A is nonzero of sign C_d and governs the eventual sign. The centered negative log magnitude tends to -log|A|, its slope tends to E, and the positive-log branch requires C_d>0. No exponential alone yields a finite nonzero prefactor. At N=1, C0 is 3, 0, -1 at 0, 2π/3, π respectively; at the middle angle C1=1/2. Neither uniformity across angles nor a varying-cutoff or joint limit follows; the asymptotic result excludes K≤0. No assertion about a separate unmodeled function is needed."
+stage1_sha256: e8d521b3991b0a0af4ad1c2b95d22f82c7ebc78bb4b14835fbef13ae259dd338
+stage1_locked_at: "2027-01-02T01:03:44Z"
+stage1_subagent_used: true
+stage2_unlocked_at: "2027-01-02T01:03:46Z"
+edge_cases_tested: "For cutoff one the leading coefficient is 3 at zero angle and −1 at π. The Lean witness at 2π/3 checks the exceptional order and the positive logarithm branch. The CLI grid found zeros of the leading kernel at cutoffs 1, 4, 7 and 10 for 2π/3. At such zeros the expansion uses the next coefficient. For K > 0 the relative correction divides by the first nonzero coefficient and by the positive scale 2K exp(−S). The registry restricts the result to fixed cutoff, angle and parameters in the finite dilute-gas sum."
+summary: "Certified the fixed-cutoff asymptotic for K > 0. At cutoff one and angle 2π/3 the leading Dirichlet coefficient vanishes, the next coefficient is 1/2, and the trace is eventually positive. The ordinary logarithmic rate there is ω/2 − 2K exp(−S). Across fixed angles the general result uses the log magnitude and a signed prefactor."
+witness_file: LeanHEP/Topics/StrongCP/Audits/R001_226.lean
+witness_theorems:
+  - LeanHEP.Topics.StrongCP.Audits.R001_226.cubic_root_coefficients
+  - LeanHEP.Topics.StrongCP.Audits.R001_226.cubic_root_log_rate
+reviewer:
+  github: arossia94
+  model: gpt-6.2-astra
+  reasoning_effort: ultra
+excluded_authors_checked:
+  - philip-soerensen-physics
+excluded_models_checked:
+  - gpt-6-3-astra
+created_at: "2027-01-02T01:10:12Z"
