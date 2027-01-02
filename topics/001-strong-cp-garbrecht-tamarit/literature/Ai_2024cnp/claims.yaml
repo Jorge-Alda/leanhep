@@ -3649,12 +3649,15 @@ items:
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_214.atomless_cap_oscillates
       - file: LeanHEP/Topics/StrongCP/Extensions/T001_214.lean
         declaration: LeanHEP.Topics.StrongCP.Extensions.T001_214.cap_null_of_not_small
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_224.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_224.tendsto_ballCharge_radius
     extracted_by:
       github: philip-soerensen-physics
       model: GPT-6.3-Astra
       reasoning_effort: ultra
     recorded_at: "2026-12-28T17:08:38Z"
-    notes: "The asymptotic field is Ai:2024cnp#EQ-22. T001-214 tests a fixed cap B > 0 on the total nonnegative measurable action of independent sites. With positive one-site mass at zero, bounded measurable real block expectations converge to those of independent sites conditioned on zero action. The original product gives the unconditioned expectations at every volume. With zero mass at zero but positive mass below every positive threshold, a bounded one-site indicator has no limiting conditioned expectation. A gap above zero in the essential range makes the cap eventually null if zero also has zero mass. The integer winding of classical continuum minima remains open in this formalization."
+    notes: "The asymptotic field is Ai:2024cnp#EQ-22. T001-214 tests a fixed cap B > 0 on the total nonnegative measurable action of independent sites. With positive one-site mass at zero, bounded measurable real block expectations converge to those of independent sites conditioned on zero action. The original product gives the unconditioned expectations at every volume. With zero mass at zero but positive mass below every positive threshold, a bounded one-site indicator has no limiting conditioned expectation. A gap above zero in the essential range makes the cap eventually null if zero also has zero mass. The integer winding of classical continuum minima remains open in this formalization.
+      T001-224 recovers unit integrated charge at infinite radius for one explicit centred BPST field of fixed positive size."
   - id: "Ai:2024cnp#CLAIM-15"
     kind: claim
     title: Flat directions of the action

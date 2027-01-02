@@ -577,8 +577,18 @@ items:
       - "Kobakhidze:2026ymc#ASSUMP-04"
     validity_limits:
       - "Kobakhidze:2026ymc#LIMIT-01"
-    formalization_status: extracted
-    lean_refs: []
+    formalization_status: partially_proved
+    lean_refs:
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_224.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_224.ballCharge_eq
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_224.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_224.centred_excess
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_224.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_224.printed_lt_ballCharge
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_224.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_224.tendsto_ballCharge_radius
+      - file: LeanHEP/Topics/StrongCP/Extensions/T001_224.lean
+        declaration: LeanHEP.Topics.StrongCP.Extensions.T001_224.tendsto_ballCharge_size
     extracted_by:
       github: Jorge-Alda
       model: gemini-4-neon
@@ -594,6 +604,11 @@ items:
       At \(R=\rho>0\) this gives 1/2, while the printed expression gives 1/4.
       This calculation covers the centre. Write \(|d-R|\ll\rho\ll R\) at L301 to specify the
       near-surface regime separately.
+      T001-224 integrates the positive BPST density over the open four-ball at d = 0.
+      For every R, ρ > 0 the first printed branch underestimates this integral by
+      2 R^4 ρ^2 / (R^2 + ρ^2)^3. At fixed size the charge tends to one as R increases
+      to infinity. At fixed radius it tends to zero as ρ increases to infinity.
+      The displaced field and the near-surface branch remain open.
   - id: "Kobakhidze:2026ymc#EQ-11"
     kind: equation
     title: Singular-gauge exterior BPST field and boundary matching at r = R
